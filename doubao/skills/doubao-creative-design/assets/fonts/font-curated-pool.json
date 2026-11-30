@@ -26,9 +26,9 @@
         "body",
         "meta"
       ],
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "sans"
       ],
@@ -64,8 +64,8 @@
         "meta"
       ],
       "design_note": "亲和商务无衬线；目录仅有 Regular，不能假设附带粗体。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "sans",
         "friendly",
@@ -103,8 +103,8 @@
         "meta"
       ],
       "design_note": "正文宋体与编辑式标题；使用简体字形，不自动映射其他同名 CN/TW 条目。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "serif",
         "editorial",
@@ -139,9 +139,9 @@
         "sub",
         "body"
       ],
-      "design_note": "细节有辨识度的宋体候选；小字需实测。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "design_note": "细节有辨识度的宋体候选，保留清楚的阅读字号。",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "serif",
         "editorial",
@@ -174,8 +174,8 @@
         "body"
       ],
       "design_note": "仿宋方向；适合传统、文化与正式长文。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "fangsong",
         "traditional",
@@ -210,8 +210,8 @@
         "body"
       ],
       "design_note": "人文楷体；文艺、阅读和自然生活方式。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "kai",
         "humanist",
@@ -255,8 +255,8 @@
         "meta"
       ],
       "design_note": "圆润中性字体；可爱场景的正文基准。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "rounded",
         "friendly",
@@ -291,8 +291,8 @@
         "body"
       ],
       "design_note": "几何圆润方向；童趣和亲和品牌。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "rounded",
         "geometric",
@@ -329,8 +329,8 @@
         "sub"
       ],
       "design_note": "漫画、轻松和创意短句；不默认用于密集正文。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "handwritten-sans",
         "comic",
@@ -369,8 +369,8 @@
         "sub"
       ],
       "design_note": "活泼童趣的展示标题；先核实内嵌用途许可。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display",
         "playful",
@@ -412,8 +412,8 @@
         "sub"
       ],
       "design_note": "自带倾斜的展示黑体；运动、青年、短促口号，不重复叠加伪斜体。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display-sans",
         "oblique",
@@ -459,8 +459,8 @@
         "sub"
       ],
       "design_note": "有力度的促销标题；目录提供 Bold。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display-sans",
         "bold",
@@ -504,8 +504,8 @@
         "sub"
       ],
       "design_note": "几何、强视觉标题；确认真实文件和许可后使用。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display-sans",
         "geometric",
@@ -545,8 +545,8 @@
         "sub"
       ],
       "design_note": "圆钝转折、稚拙错落与亲切手作感，适合可爱软笔主标题；不因 brush 或主标题角色判为狂放。当前同文字样支持 cute；fresh 尚无充分证据，不按清新毛笔默认召回。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "brush",
         "handwritten",
@@ -595,8 +595,8 @@
         "sub"
       ],
       "design_note": "宽体量感；适合横向标题、街头和力量主题，长标题先测宽度。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display-sans",
         "wide",
@@ -641,8 +641,8 @@
         "sub"
       ],
       "design_note": "圆润块面与玩趣标题；适合零食、亲子和创意封面。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display-rounded",
         "bold",
@@ -681,8 +681,8 @@
         "sub"
       ],
       "design_note": "个性展示标题候选；用于青年活动和品牌口号，需字样试排。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "display",
         "youth",
@@ -719,8 +719,8 @@
         "sub"
       ],
       "design_note": "像素、游戏、复古数字标题；不用于正文、价格或事实信息。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "pixel",
         "game",
@@ -767,8 +767,8 @@
         "calligraphy"
       ],
       "design_note": "行笔起伏明显、识别度高；适合国风、文艺、生活方式与情绪短标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "辰宇落雁体",
@@ -810,8 +810,8 @@
         "formal"
       ],
       "design_note": "端正但保留书写气息；适合传统文化、阅读、文旅和克制的编辑排版。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉正楷体",
@@ -851,8 +851,8 @@
         "creative"
       ],
       "design_note": "字面圆润且节奏夸张；适合零食、亲子、潮流和趣味封面。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "大波浪圓體 CJK TC",
@@ -891,8 +891,8 @@
         "power"
       ],
       "design_note": "高黑、粗重、字腔紧凑；适合运动、促销和强冲击标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "德拉黑体",
@@ -934,8 +934,8 @@
         "warm"
       ],
       "design_note": "楷意清晰、气质温润；适合文艺、日系、国风和人文阅读。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "風楷",
@@ -974,8 +974,8 @@
         "calligraphy"
       ],
       "design_note": "介于仿宋与楷意之间；适合文化、档案、出版和传统信息排版。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉活仿楷",
@@ -1013,8 +1013,8 @@
         "creative"
       ],
       "design_note": "黑体骨架带不规则手作感；适合街头、手账、青年和创意封面。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉活黑体",
@@ -1053,8 +1053,8 @@
         "calligraphy"
       ],
       "design_note": "活字感楷体，兼具书写与编辑气质；适合文艺、复古和手作主题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉活楷体",
@@ -1092,8 +1092,8 @@
         "creative"
       ],
       "design_note": "宋体结构带活字印刷的不规则感；适合复古、出版和旧报刊标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉活宋体",
@@ -1131,8 +1131,8 @@
         "creative"
       ],
       "design_note": "有机曲线和不规则结构突出；适合实验、Y2K、潮流和怪诞标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉有机体",
@@ -1169,8 +1169,8 @@
         "creative"
       ],
       "design_note": "硬质几何与机械感突出；适合游戏、酸性和暗黑主题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "寒蝉无机体",
@@ -1209,8 +1209,8 @@
         "power"
       ],
       "design_note": "方整统一、字面醒目；适合现代编辑、品牌和力量标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "金字社统方体",
@@ -1247,8 +1247,8 @@
         "readable"
       ],
       "design_note": "统一字面配合圆润转角；适合消费品牌、亲和信息和轻松编辑。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "金字社统圆体",
@@ -1283,8 +1283,8 @@
         "experimental"
       ],
       "design_note": "带破损与印刷感的文宋结构；适合复古、悬疑、档案和实验标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "极影毁片文宋",
@@ -1322,8 +1322,8 @@
         "readable"
       ],
       "design_note": "柔和圆体，字面清晰；适合清新、亲子、美妆和生活方式。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "俊羽圆体",
@@ -1359,8 +1359,8 @@
         "elegant"
       ],
       "design_note": "明朝体的古典笔画对比；适合出版、复古、文化和高级编辑。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "萌神 明朝体 CN",
@@ -1394,8 +1394,8 @@
         "casual"
       ],
       "design_note": "自然手写、亲切轻松；适合手账、旅行、日常和情绪短句。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "萌神手写体",
@@ -1433,8 +1433,8 @@
         "calligraphy"
       ],
       "design_note": "毛笔笔势强、适合短句；用于国风、节庆和传统文化主标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "莫大毛筆",
@@ -1471,8 +1471,8 @@
         "casual"
       ],
       "design_note": "自然日常手写感；适合 Plog、手账、旅行与生活方式注释标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "清松手写体1",
@@ -1512,8 +1512,8 @@
         "casual"
       ],
       "design_note": "日系可爱手写气质；适合亲子、手账、旅行和轻松消费内容。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "日本濑户可爱风",
@@ -1551,8 +1551,8 @@
         "creative"
       ],
       "design_note": "尖锐、粗粝且具有强烈张力；适合街头、暗黑、摇滚和实验标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "铁蒺藜体",
@@ -1590,8 +1590,8 @@
         "readable"
       ],
       "design_note": "松弛的人文黑体；适合生活方式、清新内容和亲和品牌。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "香萃自在舒畅黑",
@@ -1625,8 +1625,8 @@
         "creative"
       ],
       "design_note": "朦胧颗粒和柔化黑体气质；适合复古数字、潮流和实验编辑。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "霞鹜975朦胧黑体",
@@ -1665,8 +1665,8 @@
         "readable"
       ],
       "design_note": "清晰现代的阅读黑体；用于替代单一思源黑体的通用信息层。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "霞鹜新晰黑",
@@ -1702,8 +1702,8 @@
         "readable"
       ],
       "design_note": "更具设计细节的中文宋体；适合高级编辑、文学、复古和美妆。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "霞鹜新致宋 简",
@@ -1739,8 +1739,8 @@
         "fresh"
       ],
       "design_note": "结构精致的楷体；适合文化、书卷、清新和传统内容。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "霞鹜臻楷",
@@ -1777,8 +1777,8 @@
         "creative"
       ],
       "design_note": "锐利方整的展示黑体；适合电竞、运动和硬朗标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "有爱锐方",
@@ -1814,8 +1814,8 @@
         "fresh"
       ],
       "design_note": "松弛自然的手写风格；适合日常、旅行、手账和生活方式。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "悠哉字体",
@@ -1853,8 +1853,8 @@
         "creative"
       ],
       "design_note": "强装饰与奇异结构；适合暗黑、奇幻、潮流和实验封面。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "宇文天穹",
@@ -1893,8 +1893,8 @@
         "calligraphy"
       ],
       "design_note": "草化省笔、牵丝回环与欹侧结体形成洒脱狂放、流动飘逸的短标题；不因笔画纤细直接判清新。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "钟齐流江毛笔草体",
@@ -1939,8 +1939,8 @@
         "formal"
       ],
       "design_note": "传统毛笔楷书，结体端正、起收有法；不强行归入狂放、可爱或清新，适合端正的国风与节庆短标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "钟齐马善政毛笔楷书",
@@ -1984,8 +1984,8 @@
         "creative"
       ],
       "design_note": "活泼萌趣、字形跳跃；适合亲子、零食、活动和可爱封面。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "逐浪萌芽字",
@@ -2022,8 +2022,8 @@
         "creative"
       ],
       "design_note": "高识别度像素点阵；适合游戏、数字复古和像素主题标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "精品点阵体9×9",
@@ -2062,8 +2062,8 @@
         "readable"
       ],
       "design_note": "甜润圆体且保持正文可读性；适合亲子、食品、美妆和生活方式。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "猫啃网糖圆体",
@@ -2100,8 +2100,8 @@
         "creative"
       ],
       "design_note": "打印机与打字机质感；适合档案、旧报刊、复古和手工拼贴。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "catalog_name": "香萃打印机",
@@ -2149,8 +2149,8 @@
         "literary"
       ],
       "design_note": "文艺几何展示方向；短标题先比较字腔。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 3,
@@ -2187,8 +2187,8 @@
         "creative"
       ],
       "design_note": "有个性的衬线展示；适合品牌与文化标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 4,
@@ -2226,8 +2226,8 @@
         "creative"
       ],
       "design_note": "醒目的商业展示字；实际视觉重量需试排。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 8,
@@ -2265,8 +2265,8 @@
         "creative"
       ],
       "design_note": "厚重标题候选；避免与另一强展示体争抢。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 9,
@@ -2303,8 +2303,8 @@
         "creative"
       ],
       "design_note": "趣味展示方向，适合短句和活动标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 92,
@@ -2344,8 +2344,8 @@
         "festival"
       ],
       "design_note": "圆润团聚语义，适合节庆与餐饮。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 95,
@@ -2388,9 +2388,9 @@
         "sans",
         "creative"
       ],
-      "design_note": "墨感展示方向；先核验实际笔画与清晰度。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "design_note": "墨感展示方向，适用于展示文字。",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 101,
@@ -2426,8 +2426,8 @@
         "readable"
       ],
       "design_note": "自然手写阅读方向；混排逐字验证。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 178,
@@ -2463,8 +2463,8 @@
         "fresh"
       ],
       "design_note": "个人笔迹与手帐方向，不默认用于参数。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 189,
@@ -2501,8 +2501,8 @@
         "creative"
       ],
       "design_note": "独特展示方向，适合年轻品牌和活动短标题。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 192,
@@ -2539,8 +2539,8 @@
         "creative"
       ],
       "design_note": "高窄字面方向；实际文件决定宽窄，禁止横向压缩。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 194,
@@ -2578,8 +2578,8 @@
         "ceremonial"
       ],
       "design_note": "东方书写与仪式标题；正文另选阅读字体。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 195,
@@ -2616,8 +2616,8 @@
         "creative"
       ],
       "design_note": "实验展示候选；样张与目标文案试排后才确定风格。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 197,
@@ -2654,8 +2654,8 @@
         "creative"
       ],
       "design_note": "点阵方向，适合游戏标题与数字复古。",
-      "selection_basis": "字体表条目与编辑排序；实际字体文件、字样和适配需在生产时核验",
-      "license_basis": "catalog metadata; runtime verification required",
+      "selection_basis": "字体表条目与编辑排序；HTML 声明依据当前 Web 字体清单，未作运行时验证",
+      "license_basis": "catalog metadata only; not runtime verification",
       "source": {
         "sheet": "中文",
         "row": 199,
@@ -2697,7 +2697,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2721,7 +2721,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2745,7 +2745,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2771,7 +2771,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2797,7 +2797,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2823,7 +2823,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2847,7 +2847,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2873,7 +2873,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2897,7 +2897,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2925,7 +2925,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2953,7 +2953,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -2979,7 +2979,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3003,7 +3003,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3027,7 +3027,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3051,7 +3051,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3077,7 +3077,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3103,7 +3103,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3129,7 +3129,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3155,7 +3155,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3180,7 +3180,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3204,7 +3204,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3234,7 +3234,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3260,7 +3260,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3286,7 +3286,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3312,7 +3312,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3338,7 +3338,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3362,7 +3362,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3387,7 +3387,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3415,7 +3415,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3441,7 +3441,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3467,7 +3467,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3493,7 +3493,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3517,7 +3517,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3546,7 +3546,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3576,7 +3576,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3600,7 +3600,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3628,7 +3628,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3658,7 +3658,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3682,7 +3682,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3706,7 +3706,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3734,7 +3734,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3762,7 +3762,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3792,7 +3792,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3820,7 +3820,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3848,7 +3848,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3876,7 +3876,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3906,7 +3906,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -3930,7 +3930,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3958,7 +3958,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "保留旧主题推荐；先核对精确家族/face，再用真实文案试排。未解析记录不能冒充可用资源。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -3990,9 +3990,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "unresolved",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4020,9 +4020,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "unresolved",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4050,9 +4050,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "unresolved",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4075,7 +4075,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4101,9 +4101,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "unresolved",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4126,7 +4126,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4149,7 +4149,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4179,7 +4179,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文粗黑笔画，字面倾斜与重心错落，切角和不规则轮廓明显。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4214,9 +4214,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "unresolved",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4239,7 +4239,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4262,7 +4262,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4291,7 +4291,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文细圆笔画略有摆动，结体松散，呈硬笔手写感，无明显毛笔提按。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。 本轮使用繁体字样，简体样句有缺字，不能默认简体全覆盖。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4327,7 +4327,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文由方格笔画构成，斜线呈阶梯状，具有低分辨率栅格特征。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4364,7 +4364,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文像素骨架带空心轮廓和偏移侧面，字形自身呈立体块状结构。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4401,7 +4401,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文栅格骨架由密集圆珠状单元组成，笔画边缘呈连续波点状。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4437,7 +4437,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文笔画拆为等距独立圆点，横竖与斜线均遵循点阵网格。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4473,7 +4473,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文阶梯状骨架由水平细条分割，上浅下深，呈扫描线式字形纹理。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4509,7 +4509,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "中文由间隔均匀的小方点排列，转折和撇捺均呈规则栅格。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4539,7 +4539,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4562,7 +4562,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4590,9 +4590,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "explicit_catalog_id",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4615,7 +4615,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "pending",
@@ -4642,7 +4642,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4673,7 +4673,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁字母右倾连写，细线带粗细变化，大写与数字有舒展回环；属西文书写形态。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4703,7 +4703,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4726,7 +4726,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4749,7 +4749,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4772,7 +4772,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4795,7 +4795,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4826,7 +4826,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁无衬线字形粗细交替，字宽与轮廓不规则，带手绘拼贴感。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4864,7 +4864,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁全大写采用细线与厚块混排，字腔和笔画比例夸张，轮廓略带手绘偏斜。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4900,7 +4900,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁粗体大写以连续黑块中的白色负形呈现，部分字腔封实，块面感强。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4938,7 +4938,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁笔画厚实膨圆，端点柔软，字腔紧凑，整体呈饱满软糖状。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -4968,7 +4968,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -4991,7 +4991,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5014,7 +5014,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5037,7 +5037,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5060,7 +5060,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5083,7 +5083,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5114,7 +5114,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁粗体右倾连写，粗细对比明显，首字母回卷且下伸笔画弯曲，具西文招牌书写感。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -5150,7 +5150,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁笔画由方块构成，曲线转为直角阶梯，数字零带栅格斜划。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -5185,9 +5185,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "explicit_catalog_id",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5210,7 +5210,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5240,7 +5240,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁大写高瘦窄长，笔画内部留白形成双线轮廓，整体匀整纤细。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -5270,7 +5270,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5293,7 +5293,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5316,7 +5316,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5346,7 +5346,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁厚字形由团簇圆泡构成，外缘密集起伏，呈蓬松颗粒状轮廓。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -5376,7 +5376,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5399,7 +5399,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5430,7 +5430,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "拉丁字形右倾，弧线流畅并有书写式收笔，连接较松，呈自然西文手写感。 仅作为所示语种的短主标题候选；不证明正文适配、目标文案覆盖或浏览器加载。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage",
       "style_classification": {
         "status": "visual_sample",
@@ -5460,7 +5460,7 @@
       "catalog_resolution": "unresolved",
       "design_note": "平台注册候选；保留精确family及已列face。尚未作主题角色分类，不自动用于正文或补满推荐。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5488,9 +5488,9 @@
       ],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "explicit_catalog_id",
-      "design_note": "依据已有平台说明与阅读角色补充的候选；列出的字重和样式不是任意组合，目标文案仍须实测。",
+      "design_note": "依据已有平台说明与阅读角色补充的候选；字重和样式以当前 Web 字体清单为准，不任意组合。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5516,7 +5516,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "韩文阅读候选；不借用简中family或未提供字重。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5540,9 +5540,9 @@
       "platform_families": [],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "explicit_catalog_id",
-      "design_note": "韩文衬线候选；核验Hangul、货币、标点和混排基线。",
+      "design_note": "韩文衬线候选；语言分类不代表全部字符覆盖。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5568,7 +5568,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "韩文无衬线候选；真实覆盖待测试。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5592,9 +5592,9 @@
       "platform_families": [],
       "recommendation_status": "editorial_candidate",
       "catalog_resolution": "explicit_catalog_id",
-      "design_note": "日文阅读候选；核验假名、汉字与地区字形。",
+      "design_note": "日文阅读候选；语言分类不代表全部字符覆盖。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5620,7 +5620,7 @@
       "catalog_resolution": "explicit_catalog_id",
       "design_note": "日文明体候选；不根据同名推断平台支持。",
       "selection_basis": "existing theme strategy or supplied platform registry; resource mapping reviewed separately",
-      "license_basis": "runtime verification required",
+      "license_basis": "not runtime verified",
       "scope_basis": "editorial retrieval scope; not proof of glyph coverage"
     },
     {
@@ -5635,7 +5635,7 @@
       ],
       "design_note": "古籍刻本方向，短标题候选；与齐伋其他包分别核对字形及覆盖。",
       "selection_basis": "用户推荐与目录核对；待真实字体试排，非参考字体识别结论",
-      "license_basis": "catalog metadata; runtime verification required",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "antique-serif"
       ],
@@ -5663,7 +5663,7 @@
       ],
       "design_note": "古籍刻本、金石古雅方向，短标题候选；不用于密集正文。",
       "selection_basis": "用户推荐与目录核对；待真实字体试排，非参考字体识别结论",
-      "license_basis": "catalog metadata; runtime verification required",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "antique-serif"
       ],
@@ -5691,7 +5691,7 @@
       ],
       "design_note": "齐伋系列另一目录版本；不可因 fallback 文件名假定覆盖或效果相同。",
       "selection_basis": "用户推荐与目录核对；待真实字体试排，非参考字体识别结论",
-      "license_basis": "catalog metadata; runtime verification required",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "antique-serif"
       ],
@@ -5719,7 +5719,7 @@
       ],
       "design_note": "宋韵留白、当代东方标题候选；正文须在目标字号另验细笔画与简繁覆盖。",
       "selection_basis": "用户推荐与目录核对；待真实字体试排，非参考字体识别结论",
-      "license_basis": "catalog metadata; runtime verification required",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "serif"
       ],
@@ -5747,7 +5747,7 @@
       ],
       "design_note": "宋／明体方向标题候选；真实文案试排后判断是否适合克制的东方留白。",
       "selection_basis": "用户推荐与目录核对；待真实字体试排，非参考字体识别结论",
-      "license_basis": "catalog metadata; runtime verification required",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "serif"
       ],
@@ -5775,7 +5775,7 @@
       ],
       "design_note": "复古明朝方向的补充候选；未确认等同参考图“Zen 老式明朝”，中文覆盖须逐字验证。",
       "selection_basis": "用户推荐与目录核对；待真实字体试排，非参考字体识别结论",
-      "license_basis": "catalog metadata; runtime verification required",
+      "license_basis": "catalog metadata only; not runtime verification",
       "tags": [
         "serif"
       ],
@@ -5804,7 +5804,7 @@
       ],
       "design_note": "窄长、紧凑的英文栏目或海报标题；与正文拉开尺度。目录绑定可变字体包，使用前验证轴和真实字重，不选同名 ExtraLight 冒充 Bold。",
       "selection_basis": "小红书明确列名/标注字样与内部目录匹配；作为试排候选，未完成当前环境渲染验证",
-      "license_basis": "沿用 catalog；帖子商用声明不代替许可核验",
+      "license_basis": "沿用 catalog 的许可记录，不据此新增授权承诺",
       "recommendation_sources": [
         {
           "url": "https://www.xiaohongshu.com/explore/67b813d3000000001201e1b4",
@@ -5840,9 +5840,9 @@
         "hero",
         "sub"
       ],
-      "design_note": "高反差英文衬线，适合杂志、优雅与浪漫标题；细线须在目标尺寸验证，不把参考中另一款 DEMO 字体的造型归给它。目录包实际为可变字体，Regular 实例需核验。",
+      "design_note": "高反差英文衬线，适合杂志、优雅与浪漫标题；不把另一款 DEMO 字体的造型归给它，字重与可变范围以当前 Web 字体清单为准。",
       "selection_basis": "小红书明确列名/标注字样与内部目录匹配；作为试排候选，未完成当前环境渲染验证",
-      "license_basis": "沿用 catalog；帖子商用声明不代替许可核验",
+      "license_basis": "沿用 catalog 的许可记录，不据此新增授权承诺",
       "recommendation_sources": [
         {
           "url": "https://www.xiaohongshu.com/explore/67b813d3000000001201e1b4",
@@ -5886,7 +5886,7 @@
       ],
       "design_note": "英文短标题候选；不替代中文或密集正文，按目标文案核对字腔、间距与数字。",
       "selection_basis": "小红书明确列名/标注字样与内部目录匹配；作为试排候选，未完成当前环境渲染验证",
-      "license_basis": "沿用 catalog；帖子商用声明不代替许可核验",
+      "license_basis": "沿用 catalog 的许可记录，不据此新增授权承诺",
       "recommendation_sources": [
         {
           "url": "https://www.xiaohongshu.com/explore/6a9e23ad000000000d02487d",
@@ -5929,7 +5929,7 @@
       ],
       "design_note": "自然生活、手帐短标题或短句，轻松手写笔触；固定第7款，不把第8/9款或其他清松版本视为同款，简体文案须逐字验覆盖。",
       "selection_basis": "小红书明确列名/标注字样与内部目录匹配；作为试排候选，未完成当前环境渲染验证",
-      "license_basis": "沿用 catalog；帖子商用声明不代替许可核验",
+      "license_basis": "沿用 catalog 的许可记录，不据此新增授权承诺",
       "recommendation_sources": [
         {
           "url": "https://www.xiaohongshu.com/explore/69cddc3f00000000230211d8",

@@ -17,8 +17,13 @@
 
 ### 使用指南
 
-- 数组参数（`--standard-evaluate-items`）传多个值时用逗号分隔并整体加引号，例如 `--standard-evaluate-items "url1,url2"`。
+- 数组参数（`--standard-evaluate-items`）传多个值时用逗号分隔并整体加引号，例如 `--standard-evaluate-items "vqscore,noise"`；填写的是已列出的评估维度枚举，不是 URL。
 - 单个值中的文件名或 URL 不能包含逗号（`,`），否则会被 CLI 当成多个元素拆开。遇到这种情况时，先向用户澄清，请其提供不含逗号的文件名或对应 URL 后再调用。
+
+### 参数关系（强制）
+
+- 显式提供 `standard_evaluate_items` 时，`tool_version` 只能为 `standard` 或省略（默认标准版）。不能与 `professional` 同时提供；该组合会被参数校验拒绝，不会忽略维度后继续执行。
+- 用户同时要求专业版和自定义标准版维度时，先澄清选择专业版固定评分，还是标准版指定维度；确认前不提交业务调用。
 
 ### 调用示例
 
@@ -60,7 +65,6 @@ mediakit-cli image evaluate-image-quality \
 | `texture` | number | 否 | Cloud | standard 的 texture 表示纹理的丰富程度，值越高表示纹理越丰富，取值范围为 0 到 255。 |
 | `tool_version` | string | 否 | Cloud | tool_version 在 standard 结果中固定为 standard，在 professional 结果中固定为 professional。 |
 | `vqscore` | number | 否 | Cloud | standard 的 vqscore 表示图片主观质量，值越高表示质量越好，取值范围为 0 到 100。 |
-
 | `usage` | object | 否 | Cloud | 可选顶层返回字段。仅对已开放该字段的账号，在 Cloud 同步调用成功，或 query_task 查询到 completed 终态，且服务实际产生并返回正向计费用量时透传；其他状态、异步提交及 Local 调用不返回。 |
 | `usage.normalized_usage` | number | 是 | Cloud | 归一化后的计费用量。由服务端按 BillingCount / 固定单位换算值 × list_price 计算，结果保留 6 位小数；客户端只校验并原样透传，不计算、推断或补齐。 |
 ### 机器合同

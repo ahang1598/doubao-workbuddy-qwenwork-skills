@@ -54,7 +54,6 @@
 | `scene` | `--scene` | string | 否 | "common" | 枚举: ["common","ugc","short_series","aigc","old_film"] | 用于选择一个针对特定业务场景的预设画质增强模板。scene 仅在 tool_version 为 standard 时生效，可选 common、ugc、short_series、aigc、old_film，默认 common。其中 common 表示通用模板，ugc 表示 UGC 短视频场景，short_series 表示短剧场景，aigc 表示 AIGC 内容场景，old_film 表示老片修复场景。 |
 | `tool_version` | `--tool-version` | string | 否 | "standard" | 枚举: ["standard","professional"] | 影响增强算法的强度、适用场景与计费。可选 standard 和 professional，默认 standard。其中 standard 表示标准版，兼顾处理速度与视频画质，内置高频使用的 10 余种增强算法，覆盖主流播放平台画质要求，适用于视频分发场景的画质增强；professional 表示专业版，提供极致画质增强，保障镜头级画质效果，内置 30 余种深度 AI 增强算法，适用于影视级视频制作。 |
 | `video_url` | `--video-url` | string | 是 | - | - | 待增强的视频 URL，支持本地文件路径和公网 HTTP/HTTPS URL 两种输入协议。支持 mp4、flv、ts、avi、mov、wmv、mkv 等主流视频格式。建议单个输入文件大小不超过 10 GB。输入视频分辨率最高支持 2K，长边范围为 360 到 2560，短边范围为 360 到 1440。 |
-
 | `bitrate` | `--bitrate` | integer | 否 | - | 最小值: 10；最大值: 150000 | 目标平均码率，单位为 kbps，取值范围 [10, 150000]。不填时按 bitrate_level 结合分辨率与帧率自动换算。当同时指定 bitrate 与 bitrate_level 时，仅 bitrate 生效。 |
 | `codec` | `--codec` | string | 否 | - | 枚举: ["h264","h265","prores","ffv1","exr"] | 视频编码格式，仅专业版（tool_version 为 professional）支持。指定 codec 时必须同时指定 bit_depth，且两者需为合法组合，若未指定 codec，系统将按 bit_depth 自动选择相应编码：8 的默认编码为 h264；10 和 12 的默认编码为 h265；16 的默认编码为 ffv1。支持的编码格式如下：h264；h265；prores；ffv1；exr 注意：prores、ffv1、exr 编码不支持指定码率，此时 bitrate、bitrate_level 参数均不生效。 |
 | `enhance_style` | `--enhance-style` | string | 否 | "hd" | 枚举: ["hd","natural"] | 画质增强风格。标准版（tool_version 为 standard）与专业版（tool_version 为 professional）均支持。可选值：hd：（默认）高清。增强强度适中，画面锐利清晰。natural：自然。降低画质增强强度，锐化痕迹更少，画面观感更自然。 |

@@ -34,4 +34,4 @@ AI Block 的环形 subtype 是 `donut`，普通 Dashboard 的 block 类型则是
 }
 ```
 
-常用配置包括 `radius/center/startAngle`、`label.show/position/fontSize/color`、`labelLine.show/length`、`itemStyle.borderColor/borderWidth`。`series[].type` 固定为 `pie`，不能使用 `donut`。
+常用配置包括 `radius/center/startAngle`、`label.show/position/fontSize/color`、`labelLine.show/length`、`itemStyle.borderColor/borderWidth`。`series[].type` 固定为 `pie`，不能使用 `donut`。玫瑰图、环形玫瑰图走 [玫瑰图](rose.md)（`chart_type:"rose"`），不在饼图或环形图上写 `roseType`。

@@ -52,9 +52,9 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 |模式|适用场景|关键参数|返回行为|
 |-|-|-|-|
 |`outline`|结构未知，先查看目录|`--max-depth`|扁平列出标题；返回的标题 ID 可作为 `section` 或 `range` 的端点|
-|`section`|读取某个标题对应的整节|`--start-block-id`（必填）|顶层标题展开到下一个同级或更高级标题之前；容器内节点（含内嵌标题）按最小包容单元返回容器或表格切片|
-|`range`|已知精确起止位置|`--start-block-id`、`--end-block-id` 至少一个|同一顶层序列按区间切片；同一容器返回整个容器；同一表格返回瘦身切片；跨顶层时完整返回端点所在的顶层块|
-|`keyword`|只有关键词或模糊线索|`--keyword`（必填）|按最小包容单元返回命中；同一容器的多处命中自动去重，同一表格的多行命中合并为切片|
+|`section`|读取某个标题对应的整节|`--start-block-id`（必填）|顶层标题展开到下一个同级或更高级标题之前；容器内节点（含内嵌标题）返回包含该节点的最小容器，节点在表格内时返回表头和命中的行|
+|`range`|已知精确起止位置|`--start-block-id`、`--end-block-id` 至少一个|同一顶层序列按区间切片；同一容器返回整个容器；同一表格返回表头和范围内的数据行；跨顶层时完整返回端点所在的顶层块|
+|`keyword`|只有关键词或模糊线索|`--keyword`（必填）|命中项在容器内时，返回包含该项的最小容器；同一容器的多处命中自动去重，同一表格的多行命中合并为一份节选，保留表头和命中的行|
 
 `keyword` 会依次尝试子串、归一化、分词形变和 RE2 正则匹配。多关键词使用 `|` 表示 OR，例如 `部署|发布|上线`；任一分支命中即返回。
 
@@ -102,7 +102,7 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
   "citations":[]
 }
 ```
-- `content` 的格式由 `--doc-format` 决定。`reference_map` 是结构化 sidecar，一级键表示引用组：普通资源组通常以 `block_type` 命名，二级键 `ref` 对应正文中的临时引用，其值由真实属性组成；保留组 `comments` 使用 `<ref>.data` 保存评论。XML、Markdown 和 IM Markdown 在存在可见评论时都会返回该组；Markdown 正文没有与评论 key 对应的内联引用，这是有意的协议设计。没有提取数据时，`reference_map` 可能为空。`data.tips` 与 `data.document` 同级，统一提供安全回放、依赖降级和评论提示；返回评论时会提醒结合正文读取，评论截断时会提示补查。`content` 和 `reference_map` 属于同一份响应，应保留完整 JSON 响应；`im-markdown` 仅用于获取内容后在 `lark-im` 场景下使用。设置 `--scope` 时会被 `<fragment>` 包裹，详见下文“局部读取的输出结构”。
+- `content` 的格式由 `--doc-format` 决定。`reference_map` 是随正文返回的引用对照表，一级键表示引用组：普通资源组通常以 `block_type` 命名，二级键 `ref` 对应正文中的临时引用，其值由真实属性组成；保留组 `comments` 使用 `<ref>.data` 保存评论。XML、Markdown 和 IM Markdown 在存在可见评论时都会返回该组；Markdown 正文没有与评论 key 对应的内联引用，这是有意的协议设计。没有提取数据时，`reference_map` 可能为空。`data.tips` 与 `data.document` 同级，提示如何原样写回引用数据、如何在依赖项不可用时继续处理，以及如何查看评论；返回评论时会提醒结合正文读取，评论截断时会提示补查。`content` 和 `reference_map` 属于同一份响应，应保留完整 JSON 响应；`im-markdown` 仅用于获取内容后在 `lark-im` 场景下使用。设置 `--scope` 时会被 `<fragment>` 包裹，详见下文“局部读取的输出结构”。
 - 同时读取 `content` 和 `reference_map.comments`（含回复），并关注 `data.tips`。
 - 图片评论的 `bbox` 为归一化坐标（0～1），顺序为 `x_min y_min x_max y_max`。x 乘原图宽、y 乘原图高定位选区，结合其中的文字和视觉元素确定评论指向的具体内容。
 - 出现评论或回复缺失或截断提示，或用户明确要求获取全部评论时，按需使用 [`lark-drive`](../../lark-drive/SKILL.md) 补查。

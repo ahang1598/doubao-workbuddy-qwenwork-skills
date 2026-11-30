@@ -10,12 +10,12 @@
 | --- | --- |
 | `lark-cli base +url-resolve --url "<url>" --as user` | 解析 URL 或分享链接，返回 `base_token` 及链接包含的相关对象 ID |
 | `lark-cli base +title-resolve --title "<keyword>" --as user` | 按标题关键词定位；`--title` 不超过 30 个字符 |
-| `lark-cli drive +search --doc-types bitable --as user` | 搜索用户可访问的 Base；支持最近访问、owner、创建人、时间或类型的筛选与排序 |
+| `lark-cli drive +search --doc-types bitable --as user` | 搜索用户可访问的 Base；支持最近访问、owner、创建人、时间或类型的筛选 |
 
-最近访问的调用示例；`--mine` 仅列我拥有的，`--created-by-me` 仅列我创建的：
+搜索条件与分页规则见 [Drive 搜索说明](../../lark-drive/references/lark-drive-search.md)。最近访问的调用示例；`--owned-by-me` 仅列我拥有的，`--created-by-me` 仅列我创建的：
 
 ```bash
-lark-cli drive +search --doc-types bitable --sort open_time --opened-since 3m --page-size 20 --as user
+lark-cli drive +search --doc-types bitable --opened-since 3m --page-size 20 --as user
 ```
 
 ## 文档嵌入标签

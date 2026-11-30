@@ -62,7 +62,6 @@ mediakit-cli shared query-task \
 | `poll_complete` | `--poll-complete` | boolean | 否 | false | - | 是否持续轮询直到任务进入终态。 |
 | `poll_interval_seconds` | `--poll-interval-seconds` | number | 否 | 10 | 大于: 0 | 轮询间隔，单位为秒；必须大于 0，仅在持续轮询时使用。 |
 | `task_id` | `--task-id` | string | 是 | - | - | 异步任务的唯一标识，用于查询任务状态并获取最终结果。 |
-
 | `max_poll_timeout_seconds` | `--max-poll-timeout-seconds` | number | 否 | 0 | 最小值: 0 | 轮询总时长上限，单位为秒；0 表示不限制。poll_interval_seconds × max_poll_attempts 不得超过该上限。 |
 ### 返回结果
 

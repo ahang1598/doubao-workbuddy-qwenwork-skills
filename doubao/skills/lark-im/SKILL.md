@@ -16,7 +16,7 @@ metadata:
 - **Chat**: A group chat or P2P conversation, identified by `chat_id` (oc_xxx).
 - **Thread**: A reply thread under a message, identified by `thread_id` (om_xxx or omt_xxx).
 - **Reaction**: An emoji reaction on a message.
-- **Flag**: A bookmark on a message or thread.
+- **Flag**: A bookmark on a message, thread, or chat.
 - **Feed Shortcut**: A chat pinned to the current user's feed sidebar, identified by `feed_card_id` (an `oc_xxx` open_chat_id for CHAT type).
 - **Feed Group**: A tag that groups feed cards in the feed list, identified by `feed_group_id` (ofg_xxx). Members are feed cards, each identified by `feed_id` + `feed_type`. Two types: `normal` (members managed explicitly) and `rule` (members auto-derived from rules).
 
@@ -81,17 +81,20 @@ When sending content fetched from a Lark doc as a message, fetch the doc with --
 Flags support two layers:
 
 - **Message-layer flag**: `(ItemTypeDefault, FlagTypeMessage)` — regular message bookmark
-- **Feed-layer flag**: `(ItemTypeThread/ItemTypeMsgThread, FlagTypeFeed)` — thread as feed-layer bookmark
+- **Feed-layer flag**: `(ItemTypeChat/ItemTypeThread/ItemTypeMsgThread, FlagTypeFeed)` — chat or thread as feed-layer bookmark
 
 Item types for feed-layer flags:
+- **ItemTypeChat** (1) = the chat itself; `item_id` is its `oc_` chat ID (`--chat-id` on `+flag-create` / `+flag-cancel`)
 - **ItemTypeThread** (4) = thread in a topic-style chat
 - **ItemTypeMsgThread** (11) = thread in a regular chat
+
+To check whether specific items are flagged, use `+flag-batch-query` with their `item_id` / `item_type` / `flag_type` triples rather than scanning `+flag-list`.
 
 ### Feed Shortcut
 
 Feed shortcuts add chats to the current user's feed sidebar. They are distinct from flags:
 
-- **Flag** = bookmark on a message/thread, scoped to the user's bookmark list.
+- **Flag** = bookmark on a message, thread, or chat, scoped to the user's bookmark list.
 - **Feed shortcut** = entry in the user's feed sidebar (currently only chats).
 
 Key limits:
@@ -123,9 +126,10 @@ Shortcut 是对常用操作的高级封装（`lark-cli im +<verb> [flags]`）。
 | [`+messages-search`](references/lark-im-messages-search.md) | Search messages across chats (supports keyword, sender, time range filters) with user identity; filters by chat/sender/attachment/time, supports auto-pagination via `--page-all` / `--page-limit`, enriches results via batched mget and chats batch_query. When using this tool, be sure to preserve the citation sources. |
 | [`+messages-send`](references/lark-im-messages-send.md) | Send a message to a chat or direct message; user; sends to chat-id or user-id with text/markdown/post/media, supports idempotency key |
 | [`+threads-messages-list`](references/lark-im-threads-messages-list.md) | List messages in a thread; user; accepts om_/omt_ input, resolves message IDs to thread_id, supports --order asc/desc sorting, auto-pagination |
-| [`+flag-create`](references/lark-im-flag-create.md) | Create a bookmark on a message; user-only; defaults to message-layer flag; use --flag-type feed for feed-layer flag (item_type auto-detected from chat mode) |
-| [`+flag-cancel`](references/lark-im-flag-cancel.md) | Cancel (remove) a bookmark. When no --flag-type is given, best-effort double-cancel: removes message layer and (when chat_type is determinable) feed layer |
-| [`+flag-list`](references/lark-im-flag-list.md) | List bookmarks; user-only; auto-enriches feed-type thread entries with message content; `--page-all` is capped by `--page-limit` (default 20, max 1000), and `has_more=true` means the result is incomplete |
+| [`+flag-create`](references/lark-im-flag-create.md) | Create a bookmark on a message or a chat; user-only; --chat-id bookmarks the chat itself; messages default to message-layer flag; use --flag-type feed for feed-layer flag (item_type auto-detected from chat mode) |
+| [`+flag-cancel`](references/lark-im-flag-cancel.md) | Cancel (remove) a bookmark on a message or a chat; --chat-id cancels the chat bookmark. For a message with no --flag-type, cancels the message layer and each feed-layer flag that a lookup finds active |
+| [`+flag-list`](references/lark-im-flag-list.md) | List bookmarks; user-only; auto-enriches chat entries with chat info and feed-type thread entries with message content; `--start-time`/`--end-time` filter by update time (Unix ms); `--page-all` is capped by `--page-limit` (default 20, max 1000), and `has_more=true` means the result is incomplete |
+| [`+flag-batch-query`](references/lark-im-flag-batch-query.md) | Check whether specific chats, messages, or threads are bookmarked; user-only; takes 1-50 item_id/item_type/flag_type triples; returns active, canceled, and not-found triples; auto-enriches active chat entries with chat info |
 | [`+feed-shortcut-create`](references/lark-im-feed-shortcut-create.md) | Add chats to the user's feed shortcuts; user-only; oc_xxx chat IDs only; batch up to 10 per call; `--head`/`--tail` controls insertion order; partial failures return an `ok:false` ledger |
 | [`+feed-shortcut-remove`](references/lark-im-feed-shortcut-remove.md) | Remove chats from the user's feed shortcuts; user-only; batch up to 10 per call; removing an absent shortcut is idempotent success; real per-item failures return an `ok:false` ledger |
 | [`+feed-shortcut-list`](references/lark-im-feed-shortcut-list.md) | List one page of the user's feed shortcuts; user-only; omit `--page-token` for the first page; default output enriches CHAT entries under `detail`; pass `--no-detail` to skip the extra lookup and `im:chat:read` scope |

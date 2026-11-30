@@ -1,10 +1,12 @@
 # `design-cli design-workspace +workspace-create`
 
+HTML 的制作必须已有用户明确的自由编辑意愿；预览与交付统一按 [HTML 交付规范](../references/canvas-delivery.md)，仅使用 `creative_design_preview` 返回的设计预览／编辑入口真实短链 + RichMediaCard；禁止交付 HTML 文件、源码附件、打包源文件或下载链接。以下 CLI 仅用于用户另行要求的画布对象读写，不替代该预览交付链路。
+
 建一张新画布。调用 Alice IDL 的 `CreateCanvasWorkspaceForCLI`。
 
 ## 用途
 
-仅用于 `image-coding`、`pure-coding` 的 PC Web 画布流程；`pure-image` 与 Mobile 不调用。路线、环境和最终交付统一按 [主入口](../SKILL.md#交付环境与画布)及 [Canvas 交付协议](../references/canvas-delivery.md)执行。
+用于实际需要保存或修改画布对象的任务，不因产物类型或宿主自动初始化画布。所有产物按 [主入口](../SKILL.md#交付规范)及 [交付协议](../references/canvas-delivery.md)使用 RichMediaCard + 真实短链交付。
 
 返回 `canvas_workspace_id`，供七个 Item／Frame 读写命令的 `--canvas-workspace-id` 使用。适用流程中没有当前任务的 Workspace ID 时，制作前调用；已有唯一有效 ID 时直接复用，不重复创建。
 
@@ -46,9 +48,9 @@ Content-Type: application/json
 
 只回 ID 与版本，不回画布内容——新画布本来就是空的。**记下 `canvas_workspace_id`**，后续所有命令都要用它。
 
-## Workspace 画布卡片交付门禁
+## Workspace ID 与产物交付
 
-读取响应中的 `canvas_workspace_id` 后，由主 Agent 立即调用一次独立的 `present_files(<canvas_workspace_id>)`：唯一输入必须是响应中的原始 Workspace ID，由该调用交付新建画布卡片；这不代表成品已交付，最终 HTML 须逐项回读并展示 Item 卡片。不得创建 `workspace-id.txt` 或其他中间文件，也不得加入字段名、标题、版本、XML、JSON、说明或任何包装。画布卡片交付成功前不开始依赖该 Workspace 的制作或写入；已授权的独立 `pure-image` 产物不受此门禁阻塞。
+读取并保留响应中的原始 `canvas_workspace_id`，用于后续 CLI 读写，不需要展示初始化卡片。HTML 交付仅用 `creative_design_preview` 返回的真实短链 + RichMediaCard；其他产物按主入口取得真实短链交付。Workspace 创建成功不代表产物已交付，Workspace ID 也不作为短链使用。
 
 `version` 是画布的全局版本号，新建时为 `1`。
 

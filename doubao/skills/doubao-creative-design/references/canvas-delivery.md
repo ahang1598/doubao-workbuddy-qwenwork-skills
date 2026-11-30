@@ -1,89 +1,41 @@
-# PC Web HTML 画布交付
+# 可编辑设计的预览与交付
 
-仅适用于 `image-coding`、`pure-coding` 的 PC Web HTML。`pure-image` 与 Mobile 不执行本文件；路线、环境、媒体展示和完整性交付按 [主入口](../SKILL.md#交付规范)。制作与检查仍按原题材和生产规范，不因交付改变路线。
+**读取方式**：按主入口的任务与阶段指引直接读取本文件；已有内容沿用，仅补读当前任务需要的关联规范。纯图阶段不执行 HTML 专属条款，模板资产仅在实际选中后读取完整正文及必要依赖。
 
-## 1. 绑定当前画布
+**结果处理（所有场景）**：所有产物返回即按[主入口](../SKILL.md#交付规范)用 RichMediaCard + 真实短链交付；HTML 仅交付 `creative_design_preview` 的设计预览／编辑入口短链，不交付源文件。非 HTML 产物一律不做产物校验，包括混合素材和拼接结果。HTML 可检查，但检查不延后交付；只有符合 [quality 单轮溢出例外](quality.md#内容溢出允许增长长度的有限例外)的 HTML 可自主增长长度，同一任务最多一轮。该例外优先于本文件中只记录、不自主改高或重排的一般限制；除此之外，必须用户明确说改才改。不得因效果不好自主重生、修图、替换或重排。继续完成原定未完成产物和首次预览，不擅自增加优化轮次。
 
-核验实际 `design-cli`、认证、`FileBatchUpload`、`present_files` 与当前 Workspace。已有唯一有效 ID 直接复用；多个 ID 无法确认归属时先澄清，不借用其他任务。`+get-workspace` 仅用于查询、恢复或排障，不作默认初始化入口。
+**HTML 规则**：仅在用户明确要求或同意可自由编辑时，才生成或修改 HTML 及相关产物，已有明确意愿直接沿用。预览必须调用 `creative_design_preview`，仅使用该工具返回的设计预览／编辑入口真实短链，通过 RichMediaCard 交付。HTML 只作为内部实现文件，禁止交付 HTML 文件、源码附件、打包源文件或下载链接。字体使用 head 内声明的豆包 CDN 远端首选字体及对应字重、样式，系统字体仅作备用，禁止检查字体可用性、字形覆盖或加载命中。 HTML 复刻以用户选中的图片为准，尽量保持风格、排版、布局和字体，题材默认样式不覆盖原图；艺术字按[混合制作](produce-hybrid.md#独立艺术标题的使用条件)复用或参考生成透明素材后排版。
 
-没有 ID 时按 [workspace-create](../cli/workspace-create.md) 创建：
+## 为什么交付设计入口
 
-```bash
-design-cli design-workspace +workspace-create --title "画布标题"
-```
+用户选择可编辑设计，是希望拿到作品后能方便地继续改字、换图、调布局。只收到 HTML 文件，还需要自己下载、打开或寻找编辑环境，会把使用作品的负担留给用户。HTML 是实现和保存设计的文件格式，最终服务的是可编辑设计；交付应让用户拿到对应设计入口，而不是停在“文件已经生成”。
 
-主 Agent 读取返回的原始 ID，调用 `present_files("真实WorkspaceID")` 展示初始化卡片后再制作依赖该画布的内容；独立纯图不受此门禁阻塞。CLI 的 `--canvas-workspace-id` 始终只传原始 ID。初始化卡片不替代成品卡片。
+因此，完整 HTML 仅在内部保存，用于预览和后续修改。所有 HTML 产物一律通过 `creative_design_preview` 生成设计入口短链，再用 RichMediaCard 展示给用户。交付的是可访问的设计结果，不是 HTML 文件。
 
-续做时先恢复本次所需源与有效版本：已知 ID 用 `+get`，位置不明用当前画布的 `+tree`／`+ls` 定位再读取。沿用仍有效的来源记录，不重复全量读取、不跨任务猜对象。子任务只回传完整源与检查结果，上传、写入及展示由主 Agent 执行。
+## 生产范围
 
-## 2. 上传完整 HTML
+仅用户明确要求或同意可自由编辑时，才生成、重建或修改 HTML 及其预览。已明确的意愿继续有效，不重复询问；未答复、仅指定导出格式或仅提供已有源，不自动启动 HTML 制作。具体承接见 [editable-upgrade](editable-upgrade.md)。
 
-按主入口的一页／面／屏分别处理，保持同版本、尺寸与顺序。用 `FileBatchUpload` 上传完整源：
+## 生成预览
 
-```json
-{"path_list":["本地完整HTML路径"]}
-```
+- 保存本次完整 HTML，包含准确文案、实际素材与指定尺寸；字体按 [fonts](fonts.md) 在 head 内声明豆包 CDN HTTPS 远端首选字体，系统字体仅作备用；不检查可用性、字形覆盖或加载命中。
+- **必须调用 `creative_design_preview`。** 按工具实际协议传入当前完整 HTML 及所需信息，不猜参数，不用本地截图、浏览器截图或画布回读替代预览。
+- 多页、双面或分屏分别提交对应完整版本，标明阅读顺序。用户明确要求修改，或符合 [quality 单轮溢出例外](quality.md#内容溢出允许增长长度的有限例外)并完成必要增长后，对新版本调用该工具；其余检查结果不触发改稿或重复预览。
 
-取对应文件返回的 `url`，不用 `path`、`uri` 或本地路径；已有对应当前版本的可持久访问 URL 直接复用。CLI 不负责上传文件。
+## 直接交付
 
-## 3. 创建并回读每个 Item
-
-每个 HTML 创建一个顶层 HTML Item，不用 HTML Frame 或 Frame 内嵌 HTML。XML 以 UTF-8 通过 stdin 传入，`--input` 只填 `-`：
-
-```xml
-<item type="HTML" path="/deliverables/题材目录" title="作品短名" brief="完整作品的内容描述">
-  <size width="750" height="1500"/>
-  <asset url="上传返回的真实URL"/>
-</item>
-```
-
-替换全部示例值。`type`、`path`、`title`、`brief` 为必填属性；`path` 为以 `/` 开头的画布目录，不是文件路径。尺寸须与完整 HTML 一致。XML 属性正确转义 `&` 与引号。有已核验的派生来源时，在 `</item>` 前加入：
-
-```xml
-<source_ids><source_id>同一Workspace的真实来源ID</source_id></source_ids>
-```
-
-无来源省略整个标签；来源可以是 Item、Frame 或成员，不编造、不跨画布。创建时不携带旧 `item_id`。
-
-```bash
-design-cli design-workspace +create --canvas-workspace-id "真实WorkspaceID" --input - < item.xml
-design-cli design-workspace +get --canvas-workspace-id "真实WorkspaceID" --item-ids "创建返回的ItemID"
-```
-
-上述重定向适用于 Bash；其他 Shell 按实际平台用子进程向 stdin 送入 UTF-8 字节，不将文件名当作 `--input` 值。协议与实际部署不一致时查当前帮助及原始响应，不能猜标签或参数。
-
-create 的 `xml_data` 为补全 ID 的对象；get 为 `<get_result>`，从 `<items>` 提取目标，不将响应包装当请求根。get 必须指定真实 ID，单次最多10个。逐项核对同一 Workspace 中的 ID、类型、目录、标题、描述、尺寸、解码后资产 URL 与声明来源；任一不一致不交付。
-
-## 4. 归档与版本
-
-同套对象归入同一任务目录，已在正确目录不再更新。需移动时提交：
-
-```xml
-<item item_id="已回读的ItemID" type="HTML" path="/deliverables/题材目录"/>
-```
-
-```bash
-design-cli design-workspace +update --canvas-workspace-id "真实WorkspaceID" --input - < move.xml
-```
-
-随后 get 确认仅目录变化。`+update` 仅支持顶层对象的 `path`、`brief`；归档只改 path，不提交空值。仅外部编辑使描述失真时修正 brief。
-
-HTML 内容、样式、资产、尺寸或标题改变时创建新版本；未变文件可复用 URL，`source_ids` 记录实际派生的旧对象 ID。不把含 ID 的响应原样再次 create，不以旧回读为新版本背书。
-
-## 5. 展示成品与预览
-
-回读及归档核对通过后，每个 HTML 分别调用：
+- **仅交付设计入口短链。** 必须调用 `creative_design_preview`，将其实际返回、对应本次设计预览／编辑入口的真实短链原样填入 RichMediaCard 的 `refs`。返回即交付，多页逐项展示，不等待整套完成。
+- **禁止交付 HTML 文件。** 不发送 `.html` 附件，不粘贴完整 HTML 源码，不打包源文件交付，也不提供 HTML 文件下载链接。即使预览工具同时返回源文件地址，也不把它填入 RichMediaCard 或作为补充交付。
+- **保留内部源，直接展示设计。** HTML 源仅用于内部保存、版本维护和后续修改；交付时不重新上传、不二次转短链、不自行拼接地址，不用 Workspace／Item ID、其他工具链接、Markdown 图片或普通附件替代设计入口。
 
 ```text
-present_files("真实WorkspaceID?item_id=当前ItemID")
+<RichMediaCard>{"refs":["creative_design_preview 返回的设计预览／编辑入口真实短链"]}</RichMediaCard>
 ```
 
-按单值传入，键名为 `item_id`，问号两侧无空格。使用同一画布内已回读的当前 Item ID；聊天文字、普通链接、截图或原始 HTML 附件不能替代卡片。
+RichMediaCard 是展示格式，不是工具。`refs` 填真实返回值，不保留示例占位，也不嵌套 Markdown 链接。
 
-每页／面／屏的完整预览分别上传 CDN，核验真实 HTTP(S) 地址后用 Markdown 图片展示；预览不写入画布、不调用 `present_files`。卡片和预览分别确认成功，不能互相替代；三折页内外侧须分别展示。最终按主入口核对全部应交产物，缺项不称完成。
+## 版本与异常
 
-## 6. 失败与重试
-
-- 退出码为0且业务 `code=0` 才算调用成功，创建仍须 get 核验。参数错误先纠正，不凭通用报错更换根标签。
-- Workspace 创建超时且未取得 ID 时按 workspace-create 的恢复规则处理，无法确认就停止重建。已知 Workspace 的写入超时或结果不明，先在同一 Workspace 用 tree／ls／get 对账，确认未成功再重试；无法确认就停止写入并报告，不重复创建。
-- 同一对象同一步骤失败最多重试一次；只重试失败环节，不重复上传、生成或重跑作品检查。协议不明或重试后仍失败时保留真实结果与诊断，说明缺项，不改用 HTML 附件冒充完成。用户明确索要源码时按主入口处理。
+- 记录短链对应的文件、页序与版本；已有本次版本的有效工具结果直接复用，不为交付重复制作。
+- 工具不可用、失败或未返回设计入口短链时，在内部保留完整源并如实说明交付未完成；不能退回发送 HTML 文件、源码或文件下载链接，也不改用其他工具链接冒充完成。
+- 工具已返回的有效设计入口短链立即交付；用户明确提出修改，或执行获准的单轮溢出增长时，才另存新版本并调用 `creative_design_preview`，不覆盖历史结果。异常不触发自主改稿或自动重试。

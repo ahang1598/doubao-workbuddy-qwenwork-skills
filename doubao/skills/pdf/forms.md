@@ -54,9 +54,7 @@ If the PDF has fillable form fields:
   }
 ]
 ```
-- Convert the PDF to PNGs (one image for each page) with this script (run from this file's directory):
-`python scripts/convert_pdf_to_images.py <file.pdf> <output_directory>`
-Then analyze the images to determine the purpose of each form field (make sure to convert the raw PDF/AcroForm bounding-box coordinates to image coordinates).
+- Match fields using `field_info.json` and extracted page text/structure (`extract_form_structure.py`). Only when field IDs and text labels are still ambiguous, render the relevant pages with `python scripts/convert_pdf_to_images.py <file.pdf> <output_directory>` to inspect them visually (converting raw bottom-left PDF/AcroForm coordinates to top-left image coordinates).
 - Create a `field_values.json` file in this format with the values to be entered for each field:
 ```json
 [
@@ -176,9 +174,9 @@ Examine each page image to identify form sections and get **rough estimates** of
 
 For each field, note approximate pixel coordinates (they don't need to be precise yet).
 
-### B.3: Zoom Refinement (CRITICAL for accuracy)
+### B.3: Zoom Refinement (When Needed)
 
-For each field, crop a region around the estimated position to refine coordinates precisely.
+When field boundaries are dense or unclear on the full-page image, crop a region around the estimated position (grouping nearby fields into a single crop when possible) to refine coordinates.
 
 **Create a zoomed crop using the bundled Pillow script:**
 ```bash
@@ -207,8 +205,6 @@ python scripts/crop_image.py images_dir/page_1.png crops/name_field.png 50 120 3
 Example: If the crop started at (50, 120) and the entry box starts at (52, 18) within the crop:
 - entry_x0 = 52 + 50 = 102
 - entry_top = 18 + 120 = 138
-
-**Repeat for each field**, grouping nearby fields into single crops when possible.
 
 ### B.4: Create fields.json with Refined Coordinates
 

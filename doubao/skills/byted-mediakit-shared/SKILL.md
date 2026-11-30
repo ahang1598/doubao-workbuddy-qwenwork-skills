@@ -1,23 +1,71 @@
 ---
 name: byted-mediakit-shared
-version: '0.2.2'
-license: 'MIT'
-description: 'MediaKit 是面向音视频与图像处理的专业工具集，覆盖音视频剪辑与合成、音频媒资探测与人声分离、视频理解与增强、图像增强与内容理解等工作流。用户明确提出叠加、字幕压制、滤镜、运镜、提取字幕、语音转字幕、裁剪、拼接、调速、混音、音视频处理、图片增强或擦除、视频分析或画质增强目标时，先加载本 Skill，再按对象和目标选择 audio、editing、image 或 video；仅说明媒体类型而未说明处理目标时先澄清。不承担具体能力参数说明。'
+version: 0.2.2
+license: MIT
+description: MediaKit 提供现成素材的字幕识别、擦除与压制，视频理解、画质增强与检测、转码、语义分段、人脸打码、抠像及暗水印添加和提取，图片背景移除、瘦身、文字识别、画质评估与人脸打码，音频转码、人声分离和人声片段定位，以及音视频和图片元信息查询。用户明确提出这些处理目标时，先加载本
+  Skill，再按对象和目标选择 audio、editing、image 或 video。仅提供素材或媒体类型、未说明处理目标时先澄清。
 permissions:
-  - shell
+- shell
 metadata:
   requires:
-    bins: ['mediakit-cli']
-  cliHelp: 'mediakit-cli --help'
-  product: 'mediakit-cli-doubao/skills'
+    bins:
+    - mediakit-cli
+  product: mediakit-cli-doubao/skill-experiment4s
   domain: shared
   capability_count: 0
 ---
 
-# MediaKit 专业媒体处理入口
+# MediaKit 媒体处理入口
 
-MediaKit 是面向音视频与图像处理的专业工具集。它将常见的媒体加工、内容理解和
-智能增强能力统一到 `mediakit-cli`，适合从素材处理到成片制作的完整工作流。
+## 第一准则：MediaKit 工具范围封闭（最高优先级，强制遵守）
+
+1. 本准则仅约束本套 MediaKit Skill 所管理的 MediaKit 工具及其说明。下方「允许工具列表」是本套 MediaKit 的完整白名单。调用这些工具前须读取所属 MediaKit 领域 Skill 和完整 reference；该准则优先于本套 MediaKit 的路由、前置检查、错误恢复和示例。
+2. 未列出的 MediaKit 工具不得加载说明、读取参数或执行调用。名称相似、mediakit-cli 能执行、模型已有知识、历史上下文、其他实验组或用户点名，均不能扩展本套 MediaKit 白名单。清单、领域说明或 reference 缺失或冲突时停止本套 MediaKit 流程，不猜测或补回工具。
+3. 禁止用 mediakit-cli 的 --domain、--domains、全量 --help 或领域级 --help 发现组外 MediaKit 工具。先从白名单选定工具，再读取所属 MediaKit 领域 Skill 和完整 reference；仅可读取该已选 MediaKit 工具的 --help、--schema 核对参数，不得从其他入口补回清单外的 MediaKit 工具。
+4. MediaKit 域间流程仅可组合本表列出的工具，并读取对应领域 Skill 和完整说明。通过本套 MediaKit 执行的前置探测、修复和重试同样须在白名单内。
+5. 每次 MediaKit 执行前核对该 MediaKit 处理流程需要的工具。需求超出清单时，停止本套 MediaKit 处理流程并说明该 Skill 不支持；不提交组外 MediaKit 调用，不先做无关 MediaKit 探测，不用已允许的 MediaKit 工具冒充缺失能力。目标不明确时先澄清。
+6. 下方 mediakit-cli shared query-task 仅查询本套白名单工具返回的真实 task_id，不计业务工具数。mediakit-cli --version 可用于版本检查。CLI 内部输入适配不增加公开 MediaKit 业务能力。
+
+## 允许工具列表（完整封闭清单）
+
+本套 MediaKit Skill 的工具调用范围以以下 26 项为完整白名单。清单外 MediaKit 工具不得加载说明、读取参数或执行调用；遇到超出范围的需求时，停止本套 MediaKit 处理流程并说明该 Skill 的边界。MediaKit 域间流程只能组合本表列出的工具，并读取对应领域 Skill 和完整说明。
+
+| 领域 | 允许的业务工具 | 完整说明 |
+| --- | --- | --- |
+| video | `mediakit-cli video erase-video-subtitle-pro` | [erase-video-subtitle-pro](../byted-mediakit-video/reference/erase-video-subtitle-pro.md) |
+| video | `mediakit-cli video asr-subtitles` | [asr-subtitles](../byted-mediakit-video/reference/asr-subtitles.md) |
+| video | `mediakit-cli video video-ocr` | [video-ocr](../byted-mediakit-video/reference/video-ocr.md) |
+| video | `mediakit-cli video video-understand-router` | [video-understand-router](../byted-mediakit-video/reference/video-understand-router.md) |
+| video | `mediakit-cli video enhance-video` | [enhance-video](../byted-mediakit-video/reference/enhance-video.md) |
+| video | `mediakit-cli video probe-video-metadata` | [probe-video-metadata](../byted-mediakit-video/reference/probe-video-metadata.md) |
+| video | `mediakit-cli video face-blur-video` | [face-blur-video](../byted-mediakit-video/reference/face-blur-video.md) |
+| video | `mediakit-cli video transcode-video` | [transcode-video](../byted-mediakit-video/reference/transcode-video.md) |
+| video | `mediakit-cli video add-video-invisible-watermark` | [add-video-invisible-watermark](../byted-mediakit-video/reference/add-video-invisible-watermark.md) |
+| video | `mediakit-cli video assess-video-quality` | [assess-video-quality](../byted-mediakit-video/reference/assess-video-quality.md) |
+| video | `mediakit-cli video martencode-video` | [martencode-video](../byted-mediakit-video/reference/martencode-video.md) |
+| video | `mediakit-cli video matte-portrait-video` | [matte-portrait-video](../byted-mediakit-video/reference/matte-portrait-video.md) |
+| video | `mediakit-cli video semantic-segment` | [semantic-segment](../byted-mediakit-video/reference/semantic-segment.md) |
+| video | `mediakit-cli video matte-greenscreen-video` | [matte-greenscreen-video](../byted-mediakit-video/reference/matte-greenscreen-video.md) |
+| video | `mediakit-cli video extract-video-invisible-watermark` | [extract-video-invisible-watermark](../byted-mediakit-video/reference/extract-video-invisible-watermark.md) |
+| image | `mediakit-cli image remove-image-background` | [remove-image-background](../byted-mediakit-image/reference/remove-image-background.md) |
+| image | `mediakit-cli image probe-image-metadata` | [probe-image-metadata](../byted-mediakit-image/reference/probe-image-metadata.md) |
+| image | `mediakit-cli image slim-image` | [slim-image](../byted-mediakit-image/reference/slim-image.md) |
+| image | `mediakit-cli image image-ocr` | [image-ocr](../byted-mediakit-image/reference/image-ocr.md) |
+| image | `mediakit-cli image evaluate-image-quality` | [evaluate-image-quality](../byted-mediakit-image/reference/evaluate-image-quality.md) |
+| image | `mediakit-cli image face-blur-image` | [face-blur-image](../byted-mediakit-image/reference/face-blur-image.md) |
+| audio | `mediakit-cli audio probe-audio-metadata` | [probe-audio-metadata](../byted-mediakit-audio/reference/probe-audio-metadata.md) |
+| audio | `mediakit-cli audio separate-voice` | [separate-voice](../byted-mediakit-audio/reference/separate-voice.md) |
+| audio | `mediakit-cli audio detect-voice-activity` | [detect-voice-activity](../byted-mediakit-audio/reference/detect-voice-activity.md) |
+| audio | `mediakit-cli audio transcode-audio` | [transcode-audio](../byted-mediakit-audio/reference/transcode-audio.md) |
+| editing | `mediakit-cli editing add-subtitle-to-video` | [add-subtitle-to-video](../byted-mediakit-editing/reference/add-subtitle-to-video.md) |
+
+### 允许的共享命令（不计入业务工具数量）
+
+| 允许命令 | 用途与限制 | 完整说明 |
+| --- | --- | --- |
+| `mediakit-cli shared query-task` | 查询白名单工具已返回的真实 task_id，包括等待成功终态；不能用于组外任务。 | [任务查询](reference/query_task.md) |
+
+MediaKit 用于处理现成的音视频和图片素材。当前提供字幕识别、擦除与压制，视频理解、增强、检测、转码、分段、隐私保护、抠像和暗水印处理，图片背景移除、瘦身、文字识别、画质评估与人脸打码，音频转码、人声分离和人声片段定位，以及各类素材元信息查询。
 
 ## 鉴权
 
@@ -26,36 +74,27 @@ MediaKit 是面向音视频与图像处理的专业工具集。它将常见的�
 
 ## 能力范围
 
-- **视频剪辑与合成**：裁剪、拼接与转场、调速、音量调整、画面翻转和滤镜、运镜、字幕压制、混音、音视频提取与合流、淡入淡出以及多画面编排。
-- **音频与音轨处理**：音频转码与媒资信息探测、语音边界定位，以及人声与背景声分离。
-- **图像处理与内容理解**：尺寸缩放与体积治理、元信息探测、裁剪旋转翻转与圆角、颜色与锐化、负片、模糊与打码、水印、背景移除、文字识别、画质评估与智能裁剪等。
-- **视频理解与增强**：视频内容理解、剧情/剧本与高光拆条、画质增强与画质检测、抽帧、从视频提取字幕、语音转字幕、字幕识别与擦除、水印与隐私保护、人像或绿幕抠像、媒资探测、场景与语义分段、画面文字识别、转码转封装等。
+MediaKit 用于处理现成的音视频和图片素材。当前提供字幕识别、擦除与压制，视频理解、增强、检测、转码、分段、隐私保护、抠像和暗水印处理，图片背景移除、瘦身、文字识别、画质评估与人脸打码，音频转码、人声分离和人声片段定位，以及各类素材元信息查询。
 
 ## 能力选择与优先加载
 
-按用户的处理对象和明确目标选择领域 Skill：
+| 用户目标 | 优先加载 |
+| --- | --- |
+| 语音转字幕；识别或擦除视频画面字幕；理解、增强、检测或转码视频；语义分段；视频人脸打码；人像或绿幕抠像；暗水印添加或提取；视频元信息查询 | byted-mediakit-video |
+| 图片背景移除、质量优先瘦身、文字识别、画质评估、人脸打码或元信息查询 | byted-mediakit-image |
+| 音频元信息查询、音频转码、人声与背景声分离或人声片段起止时间定位 | byted-mediakit-audio |
+| 把已有字幕文件或带时间信息的文本压制到现成视频中 | byted-mediakit-editing |
 
-| 用户目标                                                                                                         | 优先加载                 |
-| ---------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 对现有素材进行裁剪、拼接或转场、调速、滤镜、运镜、字幕压制、混音或合流                                     | `byted-mediakit-editing` |
-| 探测音频媒资信息、音频转码，或分离音频或视频中的人声与背景声                                                     | `byted-mediakit-audio`   |
-| 处理单张图片的尺寸体积治理、增强擦除、打码水印、文字识别、画质评估或背景移除                                     | `byted-mediakit-image`   |
-| 进行视频理解或高光拆条、抽帧、提取字幕、语音转字幕、字幕识别或擦除、画质增强或检测、抠像、媒资探测或场景分段 | `byted-mediakit-video`   |
+只说明媒体类型而没有说明目标时，先澄清。一个请求包含多个阶段时，按实际目标选择领域，并只组合当前工具列表中明确可用的能力。语音转字幕后再添加字幕，可按需组合 video 与 editing；不能把字幕识别、画面字幕读取、字幕擦除和字幕压制当作同一操作。
 
-如果一个请求同时包含多个阶段，先加载与主要产出最匹配的领域 Skill，再按工作流
-需要加载其他领域 Skill。只说明“处理一个视频”或“处理一张图片”而没有说明目标
-时，先向用户澄清，不要根据媒体类型猜测具体能力。
-
-选定领域后，必须先读取该领域 Skill，再读取最终选定工具的完整 reference，最后
-依据当前 CLI 的机器合同构造参数。共享入口只负责能力导航和通用 CLI 使用方式，
-不重复具体工具的参数、枚举或结果字段。
+上述音频和视频处理能力不恢复剪辑、拼接、混音、合流或滤镜。
 
 ## 可用性检查
 
+仅检查 CLI 版本；不得执行领域枚举、全量帮助或领域帮助。
+
 ```bash
 mediakit-cli --version
-mediakit-cli --help
-mediakit-cli --domains
 ```
 
 ## 媒体产物直接交付（强制）
@@ -80,22 +119,23 @@ mediakit-cli --domains
 
 ## 使用流程
 
+调用本套 MediaKit 工具前，必须遵守顶部第一准则并核对 MediaKit 白名单。需求超出清单时停止本套 MediaKit 处理流程并说明该 Skill 的边界。禁止使用 mediakit-cli 的领域枚举、全量帮助或领域帮助发现组外 MediaKit 工具，只能核对白名单中已选 MediaKit 工具的 help/schema。
+
 1. 按对象和目标选择领域 Skill；只说明媒体类型而未说明目标时，先向用户澄清。
 2. 选定工具后，先读取该工具的完整 reference，再读取实时 `--help` 与 `--schema`。
 3. 必填参数必须来自用户真实输入；可选参数只在用户明确提供，或可从意图准确确定时填写。不能准确确定时省略，确为完成任务所必需时先澄清；不得伪造 URL、文件、枚举或业务参数。
 4. 对象或对象数组参数按下方「JSON 参数传参」构造；Windows PowerShell 不得套用 bash 单引号。
 
-## 命令发现
+## 已选工具参数核对
+
+先从上方完整白名单选定工具并读取对应完整 reference。仅可读取这个已选工具的 help/schema；以下 domain 和 tool 必须替换为白名单中同一行的领域与工具，不能用于枚举或搜索新工具。
 
 ```bash
-mediakit-cli --domains
-mediakit-cli <domain> --help
 mediakit-cli <domain> <tool> --help
 mediakit-cli <domain> <tool> --schema
 ```
 
-`--schema` 只读取当前 Cloud 机器合同，不发起业务调用；顶层包含 `name`、
-`description`、`input_schema` 和 `output_schema`。
+`--schema` 仅核对已选工具的当前 Cloud 机器合同，不发起业务调用；顶层包含 `name`、`description`、`input_schema` 和 `output_schema`。
 
 ## 媒体输入
 

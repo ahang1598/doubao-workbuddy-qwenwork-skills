@@ -14,7 +14,7 @@
 
 ## 搜索原则
 
-1. 默认使用 `drive +search --mine` 召回当前用户 owner / 负责的 Workspace 资源。
+1. 默认使用 `drive +search --owned-by-me` 召回当前用户 owner / 负责的 Workspace 资源。
 2. 除非用户本来就要求限定范围，否则不要要求用户指定文件夹或 Wiki 范围。
 3. `SEARCH_RECALL` 和 `RECALL_ENHANCE` 必须保持为独立状态。
 4. `SEARCH_RECALL` 使用用户原始关键词、`owner_scope` 和显式限制。
@@ -22,7 +22,7 @@
 6. 每个候选项必须保留 query 证据，方便后续解释来源。
 7. 单页或单个最多 5 页的 query 批次不代表完整覆盖；`has_more=true` 时必须保存 `next_page_token` 并自动开始下一批，直到 `has_more=false` 或出现阻塞。
 8. 召回和增强召回可能耗时较长，执行超过 60 秒时必须输出进度提示，之后约每 60 秒提示一次。
-9. 只有用户在 `CONFIRM_CONTEXT` 明确确认 `owner_scope=all_visible` 时，才允许移除 `--mine`。
+9. 只有用户在 `CONFIRM_CONTEXT` 明确确认 `owner_scope=all_visible` 时，才允许移除 `--owned-by-me`。
 
 ### 分页优先级与完成语义
 
@@ -59,8 +59,8 @@
 1. 基于已确认的 `topic` 构造基础 query。
 2. 应用默认 `owner_scope=mine` 和 `constraints` 中的显式限制。
 3. 不隐式添加 `--folder-tokens` 或 `--space-ids`。
-4. 当 `owner_scope=mine` 时，所有基础 query 必须带 `--mine`。
-5. 当 `owner_scope=all_visible` 时，不带 `--mine`，并记录扩展召回风险。
+4. 当 `owner_scope=mine` 时，所有基础 query 必须带 `--owned-by-me`。
+5. 当 `owner_scope=all_visible` 时，不带 `--owned-by-me`，并记录扩展召回风险。
 6. 除非命令限制要求更低值，否则使用 `--page-size 20`。
 7. 每个基础 query 按每批最多 5 页执行；批次结束仍有更多结果时自动续批，并合并所有页面。
 8. 记录基础统计：query、搜索范围、页数、批次数、收集数量、重复数量、阻塞项。
@@ -114,7 +114,7 @@
 
 1. 基于已确认主题和基础召回证据生成增强 query。
 2. 确保增强 query 可解释且不引入明显污染。
-3. 每个增强 query 都必须继承 `owner_scope`；`owner_scope=mine` 时必须带 `--mine`。
+3. 每个增强 query 都必须继承 `owner_scope`；`owner_scope=mine` 时必须带 `--owned-by-me`。
 4. 每个 query 都必须按每批最多 5 页处理分页，并自动续批直到 `has_more=false`。
 5. 有稳定去重键时，按稳定去重键合并候选项。
 6. 为每个候选项保留 `source_queries` 和命中证据。
@@ -136,8 +136,8 @@
 |----------|------|
 | 精确短语 | 对明确短语使用 `"..."` 提高精确命中。 |
 | `intitle:` | 对项目名、客户名、制度名、报表名等标题特征强的主题执行标题召回。 |
-| `--only-title` | 当标题命中更可信时使用。 |
-| `--only-comment` | 当主题可能只出现在评论讨论中时使用。 |
+| `--search-field title` | 当标题命中更可信时使用。 |
+| `--search-field comment` | 当主题可能只出现在评论讨论中时使用。 |
 | 类型拆分 | 对 `docx`、`sheet`、`bitable`、`slides`、`file` 等分类型搜索，减少服务端排序偏差。 |
 | 同义词 / 别名 | 使用业务上明确的同义词、简称、英文名、中文名。 |
 | OR 扩展 | 对同一实体的别名做 OR 扩展。 |

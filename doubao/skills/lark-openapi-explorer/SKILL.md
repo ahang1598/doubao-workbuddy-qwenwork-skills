@@ -71,8 +71,10 @@ WebFetch https://open.feishu.cn/llms-docs/zh-CN/llms-<module>.txt
 
 ```
 WebFetch https://open.feishu.cn/document/server-docs/.../<api>.md
-  → 提取问题："返回完整 API 规范：HTTP 方法、URL 路径、路径参数、查询参数、请求体字段（名称/类型/必填/说明）、响应字段、所需权限、错误码"
+  → 提取问题："返回完整 API 规范：HTTP 方法、完整请求 URL（含原始路径）、路径参数、查询参数、请求体字段（名称/类型/必填/说明）、响应字段、所需权限、错误码"
 ```
+
+**CRITICAL — 调用前必须检查文档中的原始请求路径：** 仅当该路径以 `/open-apis/` 开头时，才继续 Step 5；否则停止，不调用 `lark-cli api`，并告知用户当前 CLI 不支持该接口。CLI 会自动补上 `/open-apis` 前缀，因此不能用补全后的路径或 `--dry-run` 结果判断接口是否受支持。
 
 ### Step 5：通过 CLI 调用 API
 
@@ -94,7 +96,7 @@ lark-cli api DELETE /open-apis/<path>
 
 ## 输出规范
 
-向用户呈现挖掘结果时，按以下格式组织：
+对于通过上述路径检查的 API，按以下格式呈现挖掘结果：
 
 1. **API 名称与功能**：一句话描述
 2. **HTTP 方法与路径**：`METHOD /open-apis/...`

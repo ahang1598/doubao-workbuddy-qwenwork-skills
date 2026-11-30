@@ -1,8 +1,8 @@
 ---
 name: lark-doc
-description: 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/<token>` 为妙搭应用，非飞书云文档
+description: 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档
 metadata:
-  version: v1
+  version: v6
   requires:
     bins: ["lark-cli"]
   cliHelp: "lark-cli docs --help;lark-cli mindnotes --help"
@@ -13,6 +13,16 @@ metadata:
 ## 权威经验
 
 在多轮对话的情况下，用户要求重新修改文档时，**必须重新阅读文档**，因为用户可能自己手动编辑过文件，此时文件的内容可能与上下文内容不一致，直接使用之前读取的内容会造成用户手动编辑的内容丢失。
+
+**写作业务优先级：用户本次明确指定的要求和风格 > 用户过往文档中有原文依据、且适用于当前场景的风格 > 本 skill 的[通用写作与体裁指南](references/writing-taxonomy.md)。** 此顺序适用于本文件及全部参考文件，包括体裁、XML、HTML 指导中的内容组织、篇幅、语言、编号、配色和组件建议，但不得违反事实准确性、接口语法及正确渲染所必需的技术约束。
+
+**遵循用户的写作风格**：无论是新建还是编辑已有文档，生成正文前通过需 [`scripts/personal_style.py`](scripts/personal_style.py) 获取并读取相关历史样文，并按[创建工作流](references/lark-doc-create-workflow.md)或[更新工作流](references/lark-doc-update.md)中的要求筛选原文片段、记录习惯并对照验稿，并在后续写作和编辑过程中遵照用户风格，除非用户明确要求不这么做。
+
+**关注路径权限**: 本文件所处路径为 `skill` 专用路径，为**只读权限**，当使用的指令需要新建文件时会报错，请关注 `SystemPrompt` 中 `Main project directory` 相关内容，该路径具备可写权限，当需要进行新建时需切换到该路径执行相关指令，例如执行 `scripts/personal_style.py` 或写入正文草稿。脚本和草稿均从用户可写的任务目录运行，使用 skill 的实际绝对路径定位脚本；不要在可能只读的 skill 安装目录创建输出。
+
+不使用“一、”“（一）”等格式的文字编号，而应该使用 `seq="auto"` 系统自动编号，除非用户要求，或者在用户的历史文档写作风格中出现类似风格，或写作指南有要求。
+
+不默认在文末罗列参考文档列表，除非用户要求，或者在用户过往写作风格中有体现，或写作指南有要求。
 
 用户要求将前轮对话转换为飞书文档时，须保留可视化组件的原始格式与交互，echarts 块及 HTML 组件（含原图叠加和内嵌 SVG）均可通过 html5-block 承接，可编辑的 SVG 和 mermaid 都使用画板承接并优先保留其原格式。
 
@@ -82,8 +92,8 @@ metadata:
 ### 文档内容
 
 - **读取 / 摘要 — [`+fetch`](references/lark-doc-fetch.md)**：先读参考再获取文档，可同时读取正文和评论。
-- **创建 — [`+create` 工作流](references/lark-doc-create-workflow.md)**：从零创作时完整执行 Step 1–6，**简单任务不是跳过的理由**；仅创建空文档或原样导入用户提供的完整内容时，按其中的 Shortcut 直接创建。
-- **编辑 / block 直达链接 — [`+update`](references/lark-doc-update.md)**：语义改写、润色、重组、补写或排版均按 update 参考完成。
+- **创建 — [`+create` 工作流](references/lark-doc-create-workflow.md)**。从零创作或基于原文改写后另建新稿时，完整执行 Step 1–7，**简单任务也须执行**。仅创建空文档或原样导入用户提供的完整内容时，按其中的 Shortcut 直接创建。
+- **编辑 / block 直达链接 — [`+update`](references/lark-doc-update.md)**。改写、润色、扩写、缩写、重组或补写需要生成新措辞时，按更新工作流在本次修改范围内准备并应用用户风格。纯排版等操作按常规更新流程完成。
 
 ### 辅助能力
 

@@ -679,7 +679,11 @@ def main():
                       saved=result, delivery=delivery)
         print(json.dumps(result, ensure_ascii=False))
         if result['status'] != 'edited_and_imported':
-            print('编辑文件已保存，源文件未修改。按delivery恢复取值或原导入任务；保留输出和状态文件，不重做编辑或另建状态文件重导。', file=sys.stderr)
+            guidance = '按delivery恢复取值或原导入任务；保留输出和状态文件'
+            if (delivery.get('status') == 'values_unavailable'
+                    and delivery.get('calculation', {}).get('status') == 'skipped_no_libreoffice'):
+                guidance = f"{delivery['action']}保留输出和已有状态文件"
+            print(f'编辑文件已保存，源文件未修改。{guidance}，不重做编辑或另建状态文件重导。', file=sys.stderr)
             return 4
         return 0
     print(json.dumps(result, ensure_ascii=False))

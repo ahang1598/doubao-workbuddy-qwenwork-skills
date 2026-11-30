@@ -61,7 +61,6 @@ mediakit-cli image face-blur-image \
 | `image_size` | integer | 否 | Cloud | 处理后图片大小，单位字节。 |
 | `image_url` | string | 否 | Cloud | 人脸打码后的图片文件下载地址，有效期为 24 小时，务必及时保存对应的产物。 |
 | `image_width` | integer | 否 | Cloud | 处理后图片宽度，单位 px。 |
-
 | `usage` | object | 否 | Cloud | 可选顶层返回字段。仅对已开放该字段的账号，在 Cloud 同步调用成功，或 query_task 查询到 completed 终态，且服务实际产生并返回正向计费用量时透传；其他状态、异步提交及 Local 调用不返回。 |
 | `usage.normalized_usage` | number | 是 | Cloud | 归一化后的计费用量。由服务端按 BillingCount / 固定单位换算值 × list_price 计算，结果保留 6 位小数；客户端只校验并原样透传，不计算、推断或补齐。 |
 ### 机器合同

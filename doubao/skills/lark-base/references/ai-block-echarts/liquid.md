@@ -20,10 +20,11 @@
 
 当前 contract 使用平台持有的 `custom` 系列承载水波图，不开放旧引擎的 liquid 类型或额外插件入口；不提交自定义渲染函数。轮廓形状、外轮廓和指标层写在 `ai_config.spec` 顶层，不写进 `series`。
 
-以下仅为 `ai_config.spec`（菱形轮廓、隐藏名称标题、保留中心数值）：
+以下仅为 `ai_config.spec`（总销售额目标 50 万、菱形轮廓、隐藏名称标题、保留中心数值）。“目标 50 万”换算成 `500000`，单位与度量一致：
 
 ```json
 {
+  "_targetValue": 500000,
   "maskShape": "diamond",
   "indicator": {"title": {"visible": false}},
   "tooltip": {"trigger": "item"},
@@ -49,4 +50,4 @@
 
 - 中心数值显隐不读 `label.show`；顶层 `content`、`label.style.fontSize`、`indicatorSmartInvert:true` 会导致图表渲染失败，不要写。
 - `series[].shape`、`series[].max/min`、`markLine` 对水波图不生效，`title.subtext` 只是文字：形状只认 `maskShape`，目标只认 `_targetValue`。
-- 写入后回读 `spec`，核对 `_targetValue`、`maskShape`、`indicator` 已按原话保存。
+- 写入后回读 `spec`，核对 `_targetValue`、`maskShape`、`indicator` 已按原话保存。多轮里每次修改水波图（改轮廓、改标题等）都回读一次 `_targetValue`；之前轮次没写或写错位置的，本次一并补到顶层。

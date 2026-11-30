@@ -6,12 +6,12 @@
 
 ## 相近能力选择
 
-缩小图片文件体积时，先读取 [图片体积治理选择指南](families/image-size-reduction.md)，再决定使用 slim-image 或 compress-image。
+缩小图片文件体积时，先读取[图片体积治理选择指南](families/image-size-reduction.md)，确认用户是否需要质量优先瘦身，以及是否有当前工具不支持的精确体积或quality控制要求。
 
 ## 参数填写规则
 
 - 提交一张图片并指定输出格式。支持本地文件路径和公网 HTTP/HTTPS URL 两种输入协议。 可选参数仅在用户明确指定，或可从用户意图准确确定时填写；不得伪造。不能准确确定时省略，确为正确完成任务所必需时先向用户澄清。
-- 与 `compress-image` 的边界：本工具用于质量优先的图片瘦身；若用户明确给出 `quality`、`max_size`、`output_format`，要求格式转换，或明确接受 PNG 有损压缩，应改用 `compress-image`；若只说压缩或变小且无法判断目标，先澄清。
+- 本工具用于质量优先的图片瘦身，不能设置精确文件大小上限或quality数值。用户明确提出这类控制要求时，说明当前可用能力的边界，不构造不存在的 MediaKit 参数或调用本套清单外的 MediaKit 压缩工具。只说“压缩”或“变小”且不能确定目标时先澄清。输出格式仍按下方支持的枚举和用户已明确的选择填写；用户未点名格式时省略对应可选参数，不从源文件扩展名推断补填。
 
 - 用户未点名格式时省略 output_format/format；用源容器或扩展名去填属于编造。用户点名了文档中的格式时即使等于默认值也要显式传递。调用成功或已被拦截后，不得再用编造的格式重试同一工具。
 ## Cloud
@@ -47,7 +47,6 @@ mediakit-cli image slim-image \
 | `image_size` | integer | 否 | Cloud | 生成图像的大小，单位为字节。 |
 | `image_url` | string | 否 | Cloud | 集智瘦身后的结果图片下载 URL，有效期 24 小时，必须及时保存指向的产物。 |
 | `image_width` | integer | 否 | Cloud | 生成图像的宽度，单位为 px。 |
-
 | `usage` | object | 否 | Cloud | 可选顶层返回字段。仅对已开放该字段的账号，在 Cloud 同步调用成功，或 query_task 查询到 completed 终态，且服务实际产生并返回正向计费用量时透传；其他状态、异步提交及 Local 调用不返回。 |
 | `usage.normalized_usage` | number | 是 | Cloud | 归一化后的计费用量。由服务端按 BillingCount / 固定单位换算值 × list_price 计算，结果保留 6 位小数；客户端只校验并原样透传，不计算、推断或补齐。 |
 ### 机器合同

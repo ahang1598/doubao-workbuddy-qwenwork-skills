@@ -107,6 +107,8 @@ $.{stepId}.{pathId}.{childPathId}.{grandChildPathId}
 | `fields.recordId` | 记录 ID 数组 |
 | `recordNum` | 找到的记录总数 |
 
+CLI 目前不能直接把「查找记录」的内置记录链接用作消息按钮链接。按钮要打开查到的记录时，若源表已保存该记录的 URL，就把该字段加入查找结果，再在按钮中引用返回的字段值。按钮要打开触发记录或本流程新增的记录时，可以引用对应节点的 `recordLink`。
+
 ### AddRecordAction（新增记录）
 
 `{fieldId}` 是用户配置字段值，可下钻；`.fieldId` / `.fieldName` 是字段 ID / 名称；`recordId` / `recordLink` 是新增记录 ID / URL。

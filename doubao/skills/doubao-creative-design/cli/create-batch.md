@@ -1,5 +1,7 @@
 # `design-cli design-workspace +create-batch`
 
+HTML 的制作必须已有用户明确的自由编辑意愿；预览与交付统一按 [HTML 交付规范](../references/canvas-delivery.md)，仅使用 `creative_design_preview` 返回的设计预览／编辑入口真实短链 + RichMediaCard；禁止交付 HTML 文件、源码附件、打包源文件或下载链接。以下 CLI 仅用于用户另行要求的画布对象读写，不替代该预览交付链路。
+
 ## 用途
 
 在一次请求中创建多个独立 Item，或多个含成员的 Frame，或两者混合。Frame 的成员属于同一个写入单元，不允许拆成几次不完整的创建。
@@ -31,9 +33,9 @@ design-cli design-workspace +create-batch \
 
 根节点为 `<batch>`，内部固定包含 `<items>` 与 `<frames>`，没有内容时输出空节点。所有 Item 与 Frame **均不携带 ID**。
 
-HTML 只能放在顶层 `<items>` 中并写成 `<item type="HTML">`；其 `.html` 必须先经 `FileBatchUpload` 上传，`<asset url>` 使用所得短链。禁止 `<frame type="HTML">`，也禁止把 HTML Item 放进 Frame。单个 HTML 作品默认使用 [`+create`](create.md)；只有确需一次原子创建多个独立对象时才使用本命令。
+HTML 只能放在顶层 `<items>` 中并写成 `<item type="HTML">`；`<asset url>` 仅使用 `creative_design_preview` 实际返回的对应 HTML 资源短链；缺少该资源时说明画布保存未完成，不另行上传或用预览地址冒充源文件。禁止 `<frame type="HTML">`，也禁止把 HTML Item 放进 Frame。单个 HTML 作品默认使用 [`+create`](create.md)；只有确需一次原子创建多个独立对象时才使用本命令。
 
-响应返回后保存每个 HTML Item 的服务端 `item_id`，逐项执行 `+get` 回读。整批回读完成后，每个 HTML Item 分别调用一次 `present_files` 输出画布卡片：每次把同一 `canvas_workspace_id` 与该项自己的 `item_id` 拼成 `<canvas_workspace_id>?item_id=<item_id>` 单值并原样传入；不得拆成两个参数、数组或两次调用，不得只传 Workspace ID，也不得用一次 Workspace 级卡片合并替代多个 HTML Item 的卡片。
+HTML 预览必须调用 `creative_design_preview`，直接以返回的真实短链 + RichMediaCard 逐项交付，不等待批量画布回读。用户另行要求保存画布时，保存真实 Item ID 并回读；画布地址不替代 HTML 交付短链。
 
 顶层对象给 `<size>`（要多大），**没有位置**；Frame 成员给 `<transform>`，
 其 `x` / `y` 是**相对所属 Frame 左上角的偏移**。
@@ -122,7 +124,7 @@ Frame 成员同样不带 ID，且不填 `path`。**创建时带上 `item_id` / `
 
 **`<asset url="…">` 里的短链解析失败会整批拒。** 短链解不出来说明它不是一条有效短链、或已经失效；此时宁可当场报错让你换一条重提，也不会「建成功但素材永远取不到」。带 `@` 前缀的本地路径同样一律拒 —— CLI 不上传文件。
 
-🔴 **已经有短链就直接用，不要再上传一遍**；只有手上仅有本地文件时才去换一条。
+🔴 **已经有短链就直接用，不要再上传一遍**；图片／视频仅有本地文件时才取得短链；HTML 始终使用 `creative_design_preview` 返回的对应短链。
 
 ## 原子性
 

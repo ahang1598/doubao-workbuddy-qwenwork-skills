@@ -57,12 +57,27 @@ def canonical(value, pool):
     aliases = {normalize(k):normalize(v) for k,v in pool['tag_aliases'].items()}
     return aliases.get(normalize(value), normalize(value))
 
-def resource_status(record, cdn_ids, root):
-    if any((Path(root)/p).is_file() for p in record.get('local_paths', [])):
-        return 'local_present'
-    if record.get('id') in cdn_ids:
-        return 'cdn_listed_not_rechecked'
-    return 'not_installed' if record else 'unresolved'
+def web_resources(font, families):
+    """Resolve exact catalogue identities only; no network or font-file probing."""
+    named = set(font.get('platform_families', []))
+    matches = [family for family in families if family['css_family'] in named]
+    if not matches:
+        matches = [family for family in families if family['label'] == font['display_name']]
+        if len(matches) != 1:
+            matches = []
+    return [{'css_family': family['css_family'],
+             'faces': [{key: face[key] for key in
+                        ('id', 'url', 'weight', 'style', 'format', 'weight_range') if key in face}
+                       for face in family['faces']],
+             'source': 'assets/fonts/web-font-manifest.json'} for family in matches]
+
+
+def binding_failure(combination, role, language, error):
+    return dict(combination=combination, role=role, language=language, candidates=[],
+                binding_diagnostics={'code': getattr(error, 'code', str(error).split(':', 1)[0]),
+                                     'detail': str(error), 'status': 'binding_unavailable'},
+                next_step='配方绑定不可用。用 --list-themes 或 --list-tags 查看分类，再按实际需求用 --theme 或 --shape/--tag 查询，保留原语言、文字职责和用户锁定条件；不自动替换字体。')
+
 
 def recommend(root=ROOT, theme=None, role='hero', shape=None, tags=None, limit=10,
               available_only=False, combination=None, exclude=None, language='zh',
@@ -75,7 +90,10 @@ def recommend(root=ROOT, theme=None, role='hero', shape=None, tags=None, limit=1
     language = pool['language_aliases'].get(language.casefold(), language.casefold())
     if language not in ('zh','en','ko','ja'):
         raise ValueError('No curated language lane: '+language+'; inspect catalogs and verify real text')
-    combo = combination_profile(root, pool, combination) if combination else None
+    try:
+        combo = combination_profile(root, pool, combination) if combination else None
+    except (ValueError, KeyError, TypeError) as error:
+        return binding_failure(combination, role, language, error)
     if combo and theme and theme != combo['theme']:
         raise ValueError('Explicit theme conflicts with combination font profile')
     resolved = theme or (combo['theme'] if combo else None)
@@ -89,7 +107,7 @@ def recommend(root=ROOT, theme=None, role='hero', shape=None, tags=None, limit=1
     wanted = {canonical(t,pool) for t in ([shape] if shape else [])+(tags or [])}
     muyao_intent = 'cute' in wanted and bool(wanted & {'brush', 'soft-brush'})
     excluded = {normalize(x) for x in (exclude or [])+pool['blocked_names']}
-    cdn_ids = {x['catalog_id'] for x in load_json(root/'assets/fonts/font-cdn-manifest.json')['files'] if x.get('verified') is True}
+    web_families = load_json(root/'assets/fonts/web-font-manifest.json')['families']
     platform = {x['family']:x for x in pool['platform_fonts']}
     ordered = []
     if combo:
@@ -129,8 +147,9 @@ def recommend(root=ROOT, theme=None, role='hero', shape=None, tags=None, limit=1
                       *f.get('aliases',[]),*f['platform_families']]
         if excluded.intersection(normalize(x) for x in identities):
             continue
-        status = resource_status(record,cdn_ids,root)
-        if available_only and status not in ('local_present','cdn_listed_not_rechecked'):
+        resources = web_resources(f, web_families)
+        status = 'web_manifest_listed' if resources else 'web_mapping_missing'
+        if available_only and not resources:
             continue
         if platform_only and not registered:
             continue
@@ -141,8 +160,9 @@ def recommend(root=ROOT, theme=None, role='hero', shape=None, tags=None, limit=1
             catalog_resolution=f['catalog_resolution'],shape=f['shape'],tags=f.get('tags',[]),roles=f['roles'],
             recommendation_languages=f['recommendation_languages'],language=record.get('language'),
             design_note=f['design_note'],resource_status=status,
+            web_font_resources=resources,usage='html_font_candidate' if resources else 'style_reference_only',
             platform_status='listed_not_runtime_verified' if registered else 'not_listed',
-            registered_faces=registered,license_status='catalog_permissive' if permissive else 'review_required',
+            registered_faces=registered,license_status='catalog_permissive' if permissive else 'catalog_unspecified',
             source_platform=record.get('source_platform'),source_url=record.get('source_url'),
             coverage_status='not_tested',face_status='not_tested'))
         if len(candidates) >= limit:
@@ -178,13 +198,12 @@ def recommend(root=ROOT, theme=None, role='hero', shape=None, tags=None, limit=1
         selection_policy={'muyao_cute_brush_intent': muyao_intent,
                           'deprioritized_fonts': ['muyao'],
                           'query_role': 'deterministic_query_and_diagnostics',
-                          'visual_review_required': True,
-                          'availability_scope': 'runtime',
+                          'availability_scope': 'web_manifest_only',
                           'recommendations_are_exhaustive': False},
         requested_traits={'shape':shape,'tags':tags or []},trait_diagnostics=trait_diagnostics,candidates=candidates,
         requested_count=limit,shortfall=max(0,limit-len(candidates)),selection_order=pool['selection_order'],
         note='Recommendation scope is not glyph coverage. Registered styles and resource metadata are not runtime approval. Preserve exact user/recipe constraints; never pad a shortfall with incompatible fonts.',
-        next_step='Compare 2–3 suitable candidates with real text. Before formal HTML, verify the target platform, license, actual family/face/weight, glyph coverage and Web loading. If a user-locked font cannot pass, request confirmation before substitution. Record the result in the existing validation and final HTML; do not create standalone font-contract.json unless explicitly required. Keep the existing production format.')
+        next_step='从符合用户要求且 web_font_resources 非空的候选中选型，直接采用清单中的 css_family、URL、字重、样式和格式声明 @font-face，不猜地址或任意组合字重。无映射的候选仅供风格参考；用户锁定字体缺少资源时说明缺口，不擅自替换。不下载、探测字体或检查字形覆盖和 Web 加载；清单登记不保证实际渲染成功。')
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -195,7 +214,7 @@ def main():
     parser.add_argument('--shape');parser.add_argument('--tag',action='append',default=[])
     parser.add_argument('--exclude',action='append',default=[])
     parser.add_argument('--limit',type=int,default=10)
-    parser.add_argument('--available-only',action='store_true',help='Local file or historical CDN listing; not actual render readiness')
+    parser.add_argument('--available-only',action='store_true',help='Only candidates mapped to the current Web font manifest; no runtime verification')
     parser.add_argument('--platform-only',action='store_true',help='Recorded platform family only; not current runtime verification')
     parser.add_argument('--list-themes',action='store_true')
     parser.add_argument('--list-tags',action='store_true')

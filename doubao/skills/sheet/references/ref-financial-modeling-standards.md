@@ -257,7 +257,7 @@ for col in ['E', 'F', 'G', 'H', 'I']:
     ws[f'{col}20'] = f'={col}18*(1-$B$9)'   # E18=EBIT, $B$9=Tax Rate
 ```
 
-新写公式尚无缓存时，`data_only=True` 读到的是 `None`；需取计算值时，使用可用引擎完成重算后的副本，本地缺少引擎时按 `references/ref-local-compat.md` 处理。
+新写公式尚无缓存时，`data_only=True` 读到的是 `None`；需取计算值时，读取重算成功的副本。本地工作簿因缺少 LibreOffice 无法重算时，按 `references/ref-local-compat.md` 说明依赖计算值的部分未完成。禁止使用其他引擎进行计算校验。
 
 ### 说明注释
 

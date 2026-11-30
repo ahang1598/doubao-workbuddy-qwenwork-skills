@@ -186,7 +186,7 @@ lark-cli base +form-questions-create --base-token "<base_token>" --table-id "<ta
 创建／更新响应：
 
 ```json
-{"ok":true,"data":{"items":[{"id":"q_001","title":"状态","required":true}]}}
+{"ok":true,"data":{"questions":[{"id":"q_001","title":"状态","required":true}]}}
 ```
 
 ## 更新题目（+form-questions-update）
@@ -196,9 +196,9 @@ lark-cli base +form-questions-create --base-token "<base_token>" --table-id "<ta
 ### 全量覆盖与更新基线
 
 - 本命令全量覆盖，不是 patch；未带属性回落默认值，空字符串／`null`／空数组写空。
-- 更新前用 `+form-questions-list` 读完整配置，将要保留的属性原样带回。只传 `{"id":"q_002","title":"新标题"}` 会清 `description`、使 `required=false`、清 `visible_rule`。
+- 更新前用 `+form-questions-list` 读完整配置，只从下表的可写键中带回保留项。字段的 `type/style/options` 不进更新 payload。`--questions` 传 JSON 数组，不使用 `@file`。只传 `{"id":"q_002","title":"新标题"}` 会清 `description`、使 `required=false`、清 `visible_rule`。
 - 仅在用户明确要求时传空值：`description:""` 清描述；`visible_rule:null` 或 `conditions:[]` 清条件；`input_range_limit:null` 清范围。
-- 更新不改题序；响应 `questions` 只含本次题目且不代表题序；请求排列不改变实际顺序。题序见[下节](#可见题目与排序)。
+- 更新不改题序；成功回包的 `.data.questions` 只含本次题目。题序见[下节](#可见题目与排序)。
 
 ### 更新请求与属性默认值
 

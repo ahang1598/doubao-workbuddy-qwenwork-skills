@@ -33,12 +33,12 @@
     "type": "line",
     "smooth": true,
     "showSymbol": false,
-    "lineStyle": {"width": 3},
-    "label": {"show": false}
+    "lineStyle": {"width": 3}
   }]
 }
 ```
 
+- 示例隐藏了数据点。数据点和数据标签是两项配置，打开一项不会带上另一项：“数据点显示”改为 `showSymbol:true`；“显示标签”“标签放底部”另写 `label:{"show":true,"position":"bottom"}`。原话两者都提到时两项都写。
 - `smoothLine` 使用 `smooth:true`；`stepLine` 使用 `step:"end"`，不同时启用平滑。
 - `verticalLine`（垂直折线图）只画一条线：只放 1 个分类维度（如周次）和度量，多传维度会被拒绝。用户只说“垂直折线图看趋势”时不要自行追加分组维度去画多条线；用户明确要求按组多条线时，说明垂直形态只支持单线，由用户选择单线垂直或 `multiSeriesLine` 横向多线，不擅自换类型。
 - `line` 与 `verticalLine` 之间交换 `xAxis.type`/`yAxis.type` 时，服务端会切换 subtype；其他折线 subtype 没有垂直形态，改方向会返回错误。

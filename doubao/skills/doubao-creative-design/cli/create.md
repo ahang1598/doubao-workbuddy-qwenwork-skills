@@ -1,5 +1,7 @@
 # `design-cli design-workspace +create`
 
+HTML 的制作必须已有用户明确的自由编辑意愿；预览与交付统一按 [HTML 交付规范](../references/canvas-delivery.md)，仅使用 `creative_design_preview` 返回的设计预览／编辑入口真实短链 + RichMediaCard；禁止交付 HTML 文件、源码附件、打包源文件或下载链接。以下 CLI 仅用于用户另行要求的画布对象读写，不替代该预览交付链路。
+
 ## 用途
 
 一次创建单个对象。调用方不提供 ID，创建时自动生成。要一次创建多个用 [`+create-batch`](create-batch.md)。
@@ -78,7 +80,7 @@ Frame 自己给 `<size>`，**成员给 `<transform>`，`x` / `y` 是相对 Frame
 上例中「左上窗格」贴在 Frame 内部左上角向内 80px 处，所以写 `x="80" y="80"` ——
 不需要知道这个 Frame 最终落在画布的哪个位置。
 
-创建 HTML Item 时，先用 `FileBatchUpload` 上传完整 `.html` 文件取得短链，再写入 `<asset url>`。下列 XML 是 `design-cli design-workspace +create` 的唯一合法 HTML 传输载荷；禁止 `<frame type="HTML">`：
+仅用户另行要求保存画布对象时，才创建 HTML Item；`<asset url>` 须使用 `creative_design_preview` 实际返回且可用于该对象的 HTML 资源短链。未返回对应资源时说明无法完成画布保存，不另行上传或把预览链接冒充 HTML 源地址。下列 XML 是 `design-cli design-workspace +create` 的唯一合法 HTML 传输载荷；禁止 `<frame type="HTML">`：
 
 ```xml
 <item type="HTML" path="/deliverables/detail-page" title="商品详情页" brief="可编辑的商品详情页 HTML 成品">
@@ -87,7 +89,7 @@ Frame 自己给 `<size>`，**成员给 `<transform>`，`x` / `y` 是相对 Frame
 </item>
 ```
 
-将上方完整 HTML Item XML 保存为 `item.xml`，替换真实尺寸、目录及上传返回的资产地址，再执行。以下仅为 Bash 写法；Windows 使用执行约束中的 Python 模板，通过 stdin 提交：
+将上方完整 HTML Item XML 保存为 `item.xml`，替换真实尺寸、目录及工具实际返回的内部资产地址，再执行。以下仅为 Bash 写法；Windows 使用执行约束中的 Python 模板，通过 stdin 提交：
 
 ```bash
 design-cli design-workspace +create \
@@ -97,7 +99,7 @@ design-cli design-workspace +create \
 
 从响应保存服务端生成的 Item ID，随后使用 `design-cli design-workspace +get` 回读该对象；禁止把带返回 ID 的 `xml_data` 再次用于 `+create`。
 
-HTML Item 回读成功并完成产后目录整理后，把本次使用的原始 `canvas_workspace_id` 与该回读对象的服务端 `item_id` 拼成 `<canvas_workspace_id>?item_id=<item_id>` 单值并原样传给 `present_files`，由该调用输出对应画布卡片。例如 Workspace ID 为 `workspaceid`、回读 Item ID 为 `xxx` 时，传入值必须是 `workspaceid?item_id=xxx`。问号两侧不得有空格，键名必须保持 `item_id`；不得拆成两个参数、数组或两次调用。两个 ID 必须指向同一 Workspace 中刚完成 `+get` 核验的 HTML Item；禁止只传 Workspace ID，也禁止传旧版本或其他对象的 Item ID。不得创建 Workspace ID 中间文件，也不得用普通聊天文字、Markdown 链接或 CLI stdout 代替画布卡片。HTML 自身的同尺寸预览图仍按 [Canvas 交付协议](../references/canvas-delivery.md#5-展示成品与预览) 先上传 CDN，再使用返回的公网链接以标准 Markdown 图片语法展示；该截图不调用 `present_files`、不创建 IMAGE Item 且不写入画布。原始 `.html` 也不进入 `present_files`。
+HTML 必须调用 `creative_design_preview` 预览，并直接使用该工具返回的真实短链按 [交付协议](../references/canvas-delivery.md#直接交付)通过 RichMediaCard 交付；不等待画布回读，不用上传工具或画布地址替代。
 
 多个单独看没有完整语义的 Item 才建 Frame。每个都能独立理解的内容应各自 create，或用 `+create-batch` 一次提交。
 
@@ -144,9 +146,9 @@ HTML Item 回读成功并完成产后目录整理后，把本次使用的原始 
 
 ## 资产
 
-`IMAGE`／`VIDEO`／`HTML` Item 的 `<asset url="…">` 只接受可持久访问的短链。**CLI 不上传本地文件，也不代为解析路径。** HTML 文件必须先经 `FileBatchUpload` 上传。
+`IMAGE`／`VIDEO`／`HTML` Item 的 `<asset url="…">` 只接受可持久访问的短链。**CLI 不上传本地文件，也不代为解析路径。** HTML 仅使用 `creative_design_preview` 返回的对应资源短链，不另行上传。
 
-🔴 **已经有短链就直接用**（生成、搜索、或画布上读回来的），**不要再上传一遍** —— 那会造出第二条指向同一份素材的短链。只有手上仅有本地文件时才去上传。
+🔴 **已经有短链就直接用**（生成、搜索、或画布上读回来的），**不要再上传一遍** —— 那会造出第二条指向同一份素材的短链。图片／视频仅有本地文件时才上传；HTML 始终使用 `creative_design_preview` 返回的对应短链。
 
 ## 输出
 
@@ -164,4 +166,4 @@ HTML Item 回读成功并完成产后目录整理后，把本次使用的原始 
 退出码与错误处理见 [`README.md`](README.md)。
 
 
-Workspace 初始化与 HTML Item 卡片交付属于不同阶段：`+workspace-create` 后使用原始 Workspace ID 调用 `present_files(<workspace_id>)`，交付 Workspace 画布卡片；只有 HTML Item 已创建并完成 `+get` 回读后，才使用 `<workspace_id>?item_id=<item_id>` 单值交付对应 Item 卡片。不得为初始化编造 Item ID，也不得将查询字符串传作 CLI 的 Workspace ID。
+Workspace 初始化仅建立后续 CLI 读写所需的对象空间。实际产物均使用 RichMediaCard + 真实短链交付；初始化不增加卡片展示步骤，也不能代替产物交付。

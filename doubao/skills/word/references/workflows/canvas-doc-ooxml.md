@@ -55,7 +55,7 @@
 
 使用本次 `+ooxml-fetch` 返回的 `current_user`，原生 `w:author` 写 `name`。
 
-- 新增批注的 `w:date` 写本次操作的本地墙钟时间，格式为 `YYYY-MM-DDTHH:mm:ssZ`，不得换算为 UTC。
+- 新增批注的 `w:date` 写本次操作的本地时间，格式为 `YYYY-MM-DDTHH:mm:ssZ`，不得换算为 UTC。
 - 修订的 `w:date` 写本次操作的真实 UTC 时间。
 
 不得照抄样例或硬编码。导入时仅通过 `userId` 识别用户。按取回协议处理缺少 `user_id` 的情况。

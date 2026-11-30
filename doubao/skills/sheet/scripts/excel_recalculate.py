@@ -35,6 +35,7 @@ FAILURE_TIMEOUT = "timeout"
 FAILURE_MACRO = "macro_setup_failed"
 FAILURE_UNKNOWN = "recalc_failed"
 PROFILE_PREFIX = "excel-recalculate-profile-"
+MISSING_LIBREOFFICE_GUIDANCE = "后续步骤依赖计算值时，若本地工作簿因缺少 LibreOffice 无法重算，直接说明该部分未完成。禁止使用其他引擎进行计算校验。"
 
 RECALCULATE_MACRO = """<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
@@ -424,9 +425,9 @@ def main():
     if result["status"] == "skipped_no_libreoffice":
         print("本机缺少 LibreOffice，本次公式重算未执行，源文件未修改。\n"
               "缺少 LibreOffice 只限制本地重算与格式转换，保存、导入和交付仍按原契约执行。\n"
-              "后续步骤依赖计算值时，先用已有可用引擎取得可靠结果，否则说明该部分未完成；"
+              f"{MISSING_LIBREOFFICE_GUIDANCE}"
               "不把未重算的缓存值当作新结果，也不得声称已完成重算。\n"
-              "不反复重跑，不因缺少引擎改用 HTML / 图片替代表格交付。", file=sys.stderr)
+              "不反复重跑，不因缺少引擎改用 HTML / 图片替代表格交付。禁止使用其他引擎进行视觉校验。", file=sys.stderr)
         return 4
     if result["status"] != "recalculated":
         print("重算未完成，源文件未修改。按返回原因处理；没有可用引擎时说明无法取得计算值。", file=sys.stderr)

@@ -6,7 +6,7 @@ keyword: str_replace
 
 ### str_replace：纯文本替换
 
-`str_replace` 要求纯文本 `pattern` 至少命中一次，并在一次事务中替换搜索范围内全部非重叠命中；同一 record 内命中相互重叠则整次拒绝。`content` 中形似标签的文本按字面写入。可选 `--block-id` 将搜索范围限定为该 block；省略时搜索全文。只想修改一处时，须确认 pattern 在实际搜索范围内唯一，否则改用 `block_replace`。
+`str_replace` 要求纯文本 `pattern` 至少命中一次，并在一次事务中替换搜索范围内全部非重叠命中；同一 record 内命中相互重叠则整次拒绝。`content` 中形似标签的文本按字面写入。可选 `--block-id` 将搜索范围限定为该 block；省略时搜索全文。只想修改一处时，须确认 pattern 在实际搜索范围内唯一，否则改用 `block_replace`。连续修改时用 `--revision-id` 指定本次写入版本，首笔取当前 Fetch 的 `revision_id`，后续取上一笔成功回执的 `new_revision_id`。
 
 省略 `--block-id` 时，搜索从 root page 正文沿实际引用遍历文本 record，包括表格及正文可达的 Note/TextBox，不沿 page/section 的 Header/Footer 槽位引用；也不按最近一次 Fetch 的选区缩小范围。传入 `--block-id` 时仅搜索该 block。需修改页眉页脚时按 layout/story 精确定位。
 
@@ -21,6 +21,7 @@ lark-cli docs +local-update --doc "<token>" \
 
 # 仅替换指定 block 内的匹配文本
 lark-cli docs +local-update --doc "<token>" \
+  --revision-id "<本次写入版本>" \
   --command str_replace --block-id "<最新目标 ID>" \
   --pattern '旧版本预计周五发布' \
   --content '新版本预计下周一发布'

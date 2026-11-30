@@ -314,7 +314,8 @@ int close(int fd) {
 if __name__ == "__main__":
     try:
         if shutil.which("soffice") is None:
-            raise RuntimeError("未找到可用的 soffice")
+            raise RuntimeError("未找到可用的 soffice。依赖本地重算的部分直接说明未完成。"
+                               "禁止使用其他引擎进行计算校验。禁止使用其他引擎进行视觉校验。")
         result = run_soffice(sys.argv[1:])
     except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"[excel_lo_runtime] 环境不可用，LibreOffice 调用未完成：{exc}\n"

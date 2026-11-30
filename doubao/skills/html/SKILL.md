@@ -1,6 +1,6 @@
 ---
 name: html
-version: 1.0.76
+version: 1.0.78
 description: 专门设计、生成和修改可直接在浏览器中打开的 HTML 页面或已发布的 doubao-html 链接。交付物以独立 .html 文件为主，可包含内联或本地 CSS、JavaScript，支持页面布局、视觉样式、交互效果、响应式适配、组件设计和内容展示。适用于静态网页、单页展示、活动页、原型页、HTML 模板及页面片段。不处理前后端工程、应用框架、服务端接口、数据库、用户系统、构建部署或运营数据。
 ---
 
@@ -12,30 +12,34 @@ description: 专门设计、生成和修改可直接在浏览器中打开的 HTM
   - CSS 写在 `<style>`、JS 写在 `<script>` 内联块里，**不拆出** `.js` **/** `.css` **/ 额外 HTML 文件**。
   - 多「页面」用页内 hash 路由切换视图，大段代码用分段注释组织（`<!-- ===== 视图：xxx ===== -->`）。
   - **原生 JS**：不用 React / Vue / JSX / Babel / 任何构建工具。状态管理用普通对象 + 重渲染函数。
+  - **顶部导航栏吸顶**：页面顶部导航栏（`nav` / `header`）**不使用 `position: fixed` 布局**；需要吸顶时用 `position: sticky; top: 0`。
+  - **容器内文字包裹**：`flex` / `grid` / `table` 类容器里的文字必须用 `<span>` 标签包起来。
   - **静态资源引用**：
     > 运行环境：云电脑 / 本地电脑，按下述顺序判定。
     > 1. SystemPrompt 中的 `Computer OS` 字段：值为 `Windows` 或 `Mac` 判为本地电脑；值为其他判为云电脑。
     > 2. SystemPrompt 未包含 `Computer OS` 字段时：`<system-reminder>` 包裹的内容中出现 `Runtime: local_pc` 判为本地电脑，出现 `Runtime: cloud_vm` 判为云电脑。
-    - 图片、音视频等**由元素 `src` 或 CSS `url()` 加载**的素材，先下载到 `assets/`；生图搜图返回的 URL 会过期，不能直接写进 html，下载后按运行环境选引用方式：
-      - **本地电脑**：用相对路径，如 `<img src="assets/hero.png">`，不写绝对路径。省掉上传这一步，交付更快。
-      - **云电脑**：
-        - 每张图跑一次 `lark-cli drive +html-image-upload --file assets/hero.png`，取返回里 `data.url` 写进 `<img src>`。这个链接不会过期；而搜图、生图得到的 URL 会过期，不能直接放到 html 中。
-        - 此场景下**严禁使用 `FileBatchUpload` 工具**，必须使用 `lark-cli drive`，否则图片也会过期。
+    - 图片、音视频等**由元素 `src` 或 CSS `url()` 加载**的素材，先下载到 `assets/`；生图搜图返回的 URL 会过期，不能直接写进 html：
+      - 每张图跑一次 `lark-cli drive +html-image-upload --file assets/hero.png`，取返回里 `data.url` 写进 `<img src>`。这个链接不会过期；而搜图、生图得到的 URL 会过期，不能直接放到 html 中。**严禁使用 `FileBatchUpload` 工具**，必须使用 `lark-cli drive`，否则图片也会过期。
+      - 仅当用户明确要求只要本地 HTML 文件且处于本地电脑环境时，才可直接使用相对路径（如 `<img src="assets/hero.png">`，不写绝对路径）。
     - **数据文件（JSON / CSV / TXT）不适用**：`file://` 页面不能依赖 `fetch` 或 `XMLHttpRequest` 读取本地数据文件。固定数据内联进 JS；用户要求更新时，按数据源选择可访问的 URL 或文件选择入口。
     - **图片路径只能写在 `src` 属性或 CSS `url()` 里**：推荐 `<img src="assets/img1.jpg">`。发布链路只静态扫描这两个位置——写在 JS 代码里的任何形式（含 `const imgs = ['assets/a.jpg']` 这样的常量数组）、以及 `data-src` / `srcset` / `poster` 等其它属性，发布后都会裂图。
 
 - **交付与发布**：
-  - 当用户没有明确的发布需求时：用 `present_files` 交付任务目录中的最终 `.html` 文件，**`artifacts[].name` 写产物文件名，不要另起标题**（`销售仪表盘.html`，不是「销售数据看板」）。**同一个产物只交付一个 `.html` 文件**——按运行环境选定一种图片引用方式就够了，不要再额外附一份「以防万一」的备份版或压缩包，用户拿到两份不知道该打开哪个。交付说明如实写清：没实现的功能、用的是示例数据、做不了的能力。**`present_files` 的 `artifacts` 只包含最终 HTML 文件，不单独交付 `assets/` 等依赖目录。依赖目录保留在本地原位置，需要转发时，仅在回复中提醒用户连同目录一起发送。**
+  > 发布能力会将 html 文件部署为一个可以设置访问权限的 doubao-html 链接，形如 `https://{xxx}.doubao.link/app/app_{xxxxxxx}/`
   
+  - **默认发布**：除非用户明确要求「只要本地 HTML 文件 / 不要发布」，否则无论在云电脑还是本地电脑，生成或修改完成后均默认使用 `lark-cli apps` 相关命令将 html 文件发布为 doubao-html 网页（新建应用默认仅创建者可见，不必额外设置权限）；此时无需交付 `.html` 文件，仅需使用 `present_files` 交付发布接口返回的 `online_url`。用户提出「存到飞书云盘」「保存到云盘 / 云空间」等要求时，同样走此发布流程（发布后的网页会自动保存在云盘中），**禁止使用 `lark-drive` 技能或 `lark-cli drive` 的文件上传命令直接上传 `.html` 文件**。
+  - **仅当用户明确要求只要本地 HTML 文件时（或发布失败 / `+release-get` 轮询超时未完成时）**：不发布（或停止等待发布），直接用 `present_files` 交付任务目录中的最终 `.html` 文件，**`artifacts[].name` 写产物文件名，不要另起标题**（`销售仪表盘.html`，不是「销售数据看板」）。同一个产物只交付一份 `.html` 文件，不附「以防万一」的备份版或压缩包；**`present_files` 的 `artifacts` 只包含最终 HTML 文件，不单独交付 `assets/` 等依赖目录。依赖目录保留在本地原位置，需要转发时，仅在回复中提醒用户连同目录一起发送。**
+  - 交付说明如实写清：没实现的功能、用的是示例数据、做不了的能力。
   - **`present_files` 调用后会直接向用户展示产物卡片，禁止在最终回复正文中输出任何链接**（包括发布返回的 `online_url` 如 `doubao.link` / `feishu.link`，以及 `present_files` 回执中的 `aka.doubaocdn.com` 等临时 CDN 地址），也不使用回执中的临时 CDN 地址再次调用交付工具或冒充网页链接。
-
-  - 当用户想要「发布」、「可访问的链接」、「给我链接」时：将你的 html 文件发布成一个 doubao-html 网页，此时无需交付 html 文件，仅需使用 `present_files` 交付发布接口返回的 `online_url`（卡片会自动展示，**不在回复正文里再贴一次链接**）。用户在文件交付后追加「链接发我」等要求时，同样先发布，再用 `present_files` 交付 `online_url`，不拿临时 CDN 地址代替发布。未发布时用 `present_files` 交付最终 `.html` 文件。
-  
   - **发布接口确认成功后，直接用 `present_files` 交付返回的 `online_url`，禁止再访问该链接做检查**，避免检查环境缺少用户登录态而把登录页当成产物。
   - **最终给用户的回复不要过长**：最重要的产物是你最终生成的 html 产物，而不是给用户的最终回复，所以在交付了 html 产物后的最终回复不应该太长，**不能超过300字，也不能超过 8 行**，只需要简单介绍一下你生成的 html 产物即可
 
-- **修改、参考已发布的 doubao-html 网页**：
-  - 当用户给你提供了一个 doubao-html 链接（形如 `https://{xxx}.doubao.link/app/app_{xxxxxxx}/`），并希望基于此修改或新建时，先用 `lark-cli apps +get --app-id <id>` 看 `app_type`：`html` / `modern_html` 是单页 HTML，下载源码、修改、重新发布即可；其他类型使用 `doubao-app-builder` 技能。
+- **修改、参考已发布的 doubao-html 网页**：用户给了 doubao-html 链接（形如 `https://{xxx}.doubao.link/app/app_{xxxxxxx}/`），希望基于此修改或新建时，下载源码、修改、重新发布即可（见下方 `§3 下载已发布应用的源码`）。
+  - 本轮会话里你自己发布的（`app_id` 还在手上）：直接带 `--app-id` 重新发布覆盖，不必查权限。
+  - 用户给的链接：先按下方 `§2 可见范围（scope）` 读可见范围，再决定。
+    - **仅当前用户可见**（`link_share_entity` 是 `closed` 且协作者只有 1 人）：直接重新发布覆盖。
+    - **已经分享出去**：下载源码、修改，交付 `.html` 文件后，**询问用户是否要更新已发布的页面**，得到确认再覆盖。用户给了链接让你改，不等于授权你覆盖线上那份。
+    - **不是当前用户建的**（`+release-list` 里最早那条 release 的 `creator` 不是本人）：不覆盖，改完另发一个新应用。
   
 
 ## 外部资源
@@ -47,7 +51,7 @@ description: 专门设计、生成和修改可直接在浏览器中打开的 HTM
 
 ---
 
-# doubao-html · 发布 HTML 与下载代码
+# doubao-html · 发布 HTML、设置可见范围与下载代码
 
 ## 术语与前提
 
@@ -73,25 +77,25 @@ cd <产物目录> && ls ./<file_name>.html && lark-cli apps +deploy --file-path 
 - 发布前用 `ls` 确认入口文件就在当前目录；`ls` 找不到就先修正目录或文件名，不要直接发布。
 - 只使用本文列出的参数。`+deploy` 没有 `--yes`，加了会报 `unknown flag`。不要改用 `--dir` 或 `+html-publish`：它们要求目录里有 `index.html`，本 skill 的产物通常没有。
 
-- **单文件（`--file-path`）是本 skill 的唯一主路径。** 该文件即入口，产物里恒为 `index.html`。**会自动爬取页面引用的本地依赖**（`<img src|srcset>`、`<link rel>`、`<script src>`、CSS 的 `url()` / `@import` 等），一并打包——页面引用了同目录 `assets/` 的素材也能正常渲染。
+- **单文件（`--file-path`）是本 skill 的唯一主路径。** 该文件即入口，产物里恒为 `index.html`。**会自动爬取页面引用的本地依赖**（`<img src|srcset>`、`<link rel>`、`<script src>`、CSS 的 `url()` / `@import` 等），一并打包——页面引用了同目录 `assets/` 的素材也能正常渲染。用户要求「存到飞书云盘 / 保存到云盘」时同样使用 `+deploy` 发布，**禁止使用 `lark-cli drive` 的文件上传命令上传 `.html` 文件**。
 
 ### app_id 怎么定
 
 - **更新已有应用时，默认带上上次返回的 `--app-id`**，无需做幂等查询，直接更新同一应用。**首次返回的 app_id 必须记住并复用。**
 - 不带 `--app-id` 时，入口文件的绝对路径是幂等标识——同一路径复发落回同一应用；改名 / 搬目录 / 换 cwd 会**新建**一个应用。
-- stderr 回显 `publishing to app <app_id> (from --app-id|has_html_app_created|+create)`，据此确认发到了哪个应用。`app_id` 不是本会话拿到的（来自历史/他人）时先与用户确认——发布会覆盖该应用线上内容。
+- stderr 回显 `publishing to app <app_id> (from --app-id|has_html_app_created|+create)`，据此确认发到了哪个应用。
 
 ### 输出契约
 - **判断成败看返回 JSON 的 `ok` 字段，不要看 exit code。** 参数校验失败时返回 `{"ok": false, "error": {...}}`，而包裹命令的工具层仍可能显示 `Exit code 0`。`error.hint` 一般给出了正确改法，优先照做并转述。
 - 发布单受理后命令**立即返回、不原地等待**：发布中返回 `data.release_id` + `data.poll_hint`，同步完成则直接返回 `data.online_url`。
-- 用 `+release-get --app-id <app_id> --release-id <release_id>` 轮询到 `status=finished` 再读 `online_url`（间隔 ≥3s，整体约 5 分钟上限；超时未完成就停下、报当前 status 和 release_id）。
-- 流水线失败 = 发布失败（`ok:false`，message 含各 step 的 `error_logs` 摘要）；产物已上传，修复后重新 `+deploy` 即可。
+- 用 `+release-get --app-id <app_id> --release-id <release_id>` 轮询到 `status=finished` 再读 `online_url`（间隔 ≥3s，整体约 5 分钟上限；**若轮询超时仍未完成或发布失败，停止等待，直接降级用 `present_files` 交付任务目录中的本地 `.html` 文件**）。
+- 流水线失败 = 发布失败（`ok:false`，message 含各 step 的 `error_logs` 摘要）；产物已上传，修复后重新 `+deploy` 即可，若重试仍失败则直接用 `present_files` 交付本地 `.html` 文件。
 - **命令被转到后台时不要重新发布**。工具返回「moved to the background」「Started background command」之类的提示时，发布可能已经受理：先等这个后台任务结束并读取它的输出；拿到 `release_id` 就用 `+release-get` 查结果。直接重发会报 `发布任务已存在`，或者新建出另一个应用。
 - **发布单还在处理时不要重复 `+deploy`**。返回 `发布任务已存在`（错误码 `400002553`）说明上一次发布还没结束，用 `+release-get` 查到 `finished` 或失败后再决定是否重发。
 - 按 `error.type` 区分处理，不要把所有失败都当作命令写错：
   - `validation`：参数或路径问题，按 `error.hint` 修正后重试。
-  - `network`（如 `TOS upload failed`、`server time out`、HTTP 502/503）：同一条命令间隔几秒重试，最多 2 次；重试报 `发布任务已存在` 时改为 `+release-get` 查询。
-  - `internal`（如 `pre_release … no artifact_url`）：服务端问题，同一条命令重试 1 次，仍失败就停下，向用户报告 `error.message` 和 `app_id`，不要换参数反复尝试。
+  - `network`（如 `TOS upload failed`、`server time out`、HTTP 502/503）：同一条命令间隔几秒重试，最多 2 次；重试报 `发布任务已存在` 时改为 `+release-get` 查询；仍失败则改用 `present_files` 交付本地 `.html` 文件。
+  - `internal`（如 `pre_release … no artifact_url`）：服务端问题，同一条命令重试 1 次，仍失败就停下，改用 `present_files` 交付本地 `.html` 文件，不要换参数反复尝试。
 - **只通过 `present_files` 交付 `online_url`，禁止在回复正文中输出链接**：调用 `present_files` 后客户端会直接渲染网页卡片，**最终回复正文中禁止再贴出 `online_url`（`doubao.link` / `feishu.link`）或 `aka.doubaocdn.com` 等临时 CDN 地址**。`present_files` 回执中的 CDN 地址是临时文件下载地址，不是发布链接，不作为预览、分享或下载入口再次交付。
 - **发布成功后直接交付**：发布接口确认完成并返回 `online_url` 后，直接通过 `present_files` 交付，**禁止再用 `curl`、浏览器或自写脚本访问链接检查可用性或渲染效果**。检查环境可能没有用户登录态，打开的是登录页；不要据此判断发布失败，或在交付名称、说明中添加“手机登录豆包后打开”等提示。
 
@@ -102,7 +106,53 @@ cd <产物目录> && ls ./<file_name>.html && lark-cli apps +deploy --file-path 
 
 ---
 
-## §2 下载已发布应用的源码：`+export`
+## §2 可见范围（scope）
+
+新建应用的默认范围就是「仅创建者可见」，不需要做任何事。
+
+### 读一个已有应用的可见范围
+> 更多详细命令与用法可参考 `lark-drive` 技能
+
+`meta_token` 从 `+get` 拿，再交给 drive：
+
+```bash
+lark-cli apps +get --app-id app_xxx                                      # 取 data.app.meta_token
+lark-cli drive +permission-get-setting --token <meta_token> --type apps  # 取 link_share_entity
+lark-cli drive +member-list --token <meta_token> --type apps             # 取 items 长度
+```
+
+判据：`link_share_entity == "closed"` 且 `items` 长度为 1 → 只有当前用户能访问。
+
+无需比对任何 id：链接分享既然是关闭状态，你还能读到这个应用，而 items 只有一个人，那个人就是你。其余取值（`tenant_*` / `anyone_*`）或 items 多于一人，一律按**已经分享出去**处理。
+
+应用的完整 URL 不能直接当 `--token` 传——`/app/app_xxx/` 这种路径 drive 不认，必须用 `meta_token` 配 `--type apps`。
+
+### 改可见范围：只在用户明确要求时做
+
+Agent 不主动改——默认已是最严一档，没有收紧的必要。用户明确要求放大（分享给组织 / 公开）时：
+
+```bash
+lark-cli drive permission.public patch --token <meta_token> --type apps \
+  --data '{"link_share_entity":"tenant_readable"}' --as user --yes
+```
+
+`high-risk-write`：不加 `--yes` 会返回 `exit 10` + `confirmation_required`，**必须先让用户确认具体档位再补 `--yes`**。
+
+**放大范围经常被密级策略挡住**，返回 `91012`（`blocked by the resource's security label`），此时范围没有任何改变。`91009` / `91010` / `91011` / `91012` 的处理话术见 `lark-drive` 技能的 `references/lark-drive-permission-guide.md`——大意是引导用户去页面内做密级豁免或降级，不要重试。
+
+**不要靠重新发布来「重设」范围**——那只会多出一个应用，而 apps 没有删除接口。
+
+### 判定页面归属
+
+```bash
+lark-cli apps +release-list --app-id app_xxx
+```
+
+返回 `data.releases[]`，每条都带 `creator: {email, username}`。取**最早那条**的 `creator.email`——它就是建这个应用的人。
+
+---
+
+## §3 下载已发布应用的源码：`+export`
 
 用户给了 doubao-html 链接、本地又没有原文件时，用它把应用代码打成 zip 取回本地。
 
@@ -117,7 +167,7 @@ lark-cli apps +export --app-id app_xxx                     # 省略 --output 则
 
 ---
 
-## §3 定位与收尾
+## §4 定位与收尾
 
 - **定位应用**：有 app_id 用 `+get --app-id app_xxx`；只有应用名用 `+list --keyword "名字"`。
 - **`is_published=true` 只代表历史上发布过，不代表最新代码已部署**——必须有本轮 `+release-get` 观察到 `finished`；不要凭 `is_published` 或 `+list` 判定「已上线」。
@@ -126,6 +176,8 @@ lark-cli apps +export --app-id app_xxx                     # 省略 --output 则
 1. 路径一律相对 cwd，先 `cd` 到产物目录；绝对路径会被拒。PowerShell 下用 `Set-Location …;`，不加 `2>&1`。
 2. 判断成败看返回里的 `ok`，不看 exit code。
 3. 转后台或 `发布任务已存在` 时等待和查询，不要重发。
-4. 发布是异步的，`+release-get` 到 `finished` 才算成。
-5. 复发布带上一次的 `--app-id`；不是本会话拿到的 app_id，覆盖前先与用户确认。
-6. `+export` 导出的是最后提交 / 检查点，不是沙箱当前态。
+4. 发布不传 `--access-scope`，新建应用默认就是仅创建者可见。
+5. 发布是异步的，`+release-get` 到 `finished` 才算成；轮询超时或发布失败时，降级用 `present_files` 交付本地 `.html` 文件。
+6. 覆盖不是本轮自己发布的页面前，先读可见范围：`link_share_entity == closed` 且成员只有 1 人才可直接覆盖，否则先问用户。
+7. 可见范围不用主动改，默认就是最严的一档；用户要放大时才改，且常被密级策略拦下（`91012`）。
+8. `+export` 导出的是最后提交 / 检查点，不是沙箱当前态。

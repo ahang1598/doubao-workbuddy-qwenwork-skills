@@ -32,13 +32,12 @@ ECharts 面积图使用 `series[].type:"line"` 与 `areaStyle`，不能把 `area
     "type": "line",
     "showSymbol": false,
     "lineStyle": {"width": 2},
-    "areaStyle": {"opacity": 0.24},
-    "label": {"show": false}
+    "areaStyle": {"opacity": 0.24}
   }]
 }
 ```
 
-- 示例隐藏了数据点和数据标签：原话要求“数据点显示”时写 `showSymbol:true`，要求显示标签或标签位置时写 `label.show:true` 和 `label.position`，不能沿用示例里的 `false`。
+- 示例隐藏了数据点。数据点和数据标签是两项配置，打开一项不会带上另一项：“数据点显示”改为 `showSymbol:true`；“显示标签”“标签放底部”另写 `label:{"show":true,"position":"bottom"}`。原话两者都提到时两项都写，例如“数据点显示，标签放底部”= `{"showSymbol":true,"label":{"show":true,"position":"bottom"}}`。
 - 平滑使用 `smooth:true`；阶梯使用 `step:"end"`。平滑堆叠、平滑百分比堆叠用 `stackedArea`/`percentArea` 加 `smooth:true`。
 - 是否堆叠由 subtype 决定：`multiSeriesArea` 与 `stackedArea` 之间可通过 patch `series[].stack` 切换；单系列面积图堆叠没有视觉差异。从 `area`/`smoothArea`/`stepArea` 改成堆叠或百分比堆叠时，只 patch `stack` 不生效：同时提交 `chart_type`、`sub_chart_type`（`stackedArea` 或 `percentArea`）和末位加入系列维度的完整 `data_sources`。百分比轴格式 `"{value}%"` 只是显示格式。
 - `verticalArea`（垂直面积图）只画一个系列：只放 1 个分类维度和度量，不自行追加分组维度；需要按组多系列时说明限制，由用户选择。

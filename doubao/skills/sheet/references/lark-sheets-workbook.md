@@ -14,6 +14,7 @@
 
 | 操作需求 | 使用工具 | 说明 |
 |---------|---------|------|
+| 查询当前环境可用字体 | `+font-list --output-path ./fonts.json` | 将目录落盘，按名称或别名检索后设置字体 |
 | 查看工作簿结构 | `+workbook-info` | 获取子表列表、名称、行列数、冻结位置等元数据。已通过产物交付工具交付的表格，在回复中用产物名称指代，不再追加 URL 引用。引用其他来源表的信息时，保留工具结果 `citations` 字段中 `<url>...</url>` 内的原始 URL，并紧随对应表述以 `<RichMediaReference>["url"]</RichMediaReference>` 格式标注。 |
 | 获取当前 revision | `+revision-get` | 获取当前文档 revision（版本号），可作为 recover / undo / changeset 复核的版本锚点 |
 | 新建工作簿（可预填数据） | `+workbook-create` | 从内存数据建一张新表（`--values` / `--sheets` typed） |
@@ -53,6 +54,7 @@
 | `+workbook-create` | write | 工作簿 |
 | `+workbook-export` | read | 工作簿 |
 | `+workbook-import` | write | 工作簿 |
+| `+font-list` | read | 工作簿 |
 
 ## Flags
 
@@ -179,6 +181,14 @@ _公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
 | `--file` | string | required | 本地文件路径（.xlsx / .xls / .csv） |
 | `--folder-token` | string | optional | 目标文件夹 token；省略则导入到云空间根目录 |
 | `--name` | string | optional | 导入后表格名称；省略则用本地文件名（去掉扩展名） |
+
+### `+font-list`
+
+_公共：URL/token（无 sheet 定位）_
+
+| Flag | Type | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `--output-path` | string | required | 字体目录 JSON 文件路径；stdout 只返回保存回执 |
 
 ## Schemas
 
@@ -466,6 +476,15 @@ lark-cli sheets +sheet-hide-gridline --url "..." --sheet-id "$SID"
 - `Validate`：XOR 公共四件套；`+sheet-create` 校验 `--title` 非空、`--row-count` ≤ 50000、`--col-count` ≤ 200；`+sheet-delete` 必须 `--yes` 或 `--dry-run`；`+workbook-create` 的 `--sheets` 与 `--values` **互斥**，给了 `--sheets` 则按 typed 协议校验 payload（其余约束同 `+table-put`）。
 - `DryRun`：`+sheet-*` 写操作输出"将要 PATCH 的 sheet metadata"；`--sheet-name` 在 dry-run 输出里生成为 `<resolve:Sheet1>` 占位符，不实际解析为 sheet-id。
 
+### `+font-list`
+
+查询目标表格渲染环境的字体：
+
+```bash
+lark-cli sheets +font-list --url '<spreadsheet-url>' --output-path ./fonts.json
+```
+
+- 在文件中检索，根据当前任务需要决定输出内容。检索未命中不能据此断言不支持。
 - 写入回执中的字体 warning 必须保留并告知用户，不因 warning 拒绝写入、重试或擅自替换字体。
 
-===== 全文完（共 471 行）=====
+===== 全文完（共 490 行）=====

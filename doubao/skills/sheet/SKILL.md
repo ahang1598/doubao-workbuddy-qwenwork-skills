@@ -1,13 +1,13 @@
 ---
 name: sheet
-version: 4.2.0
+version: 4.2.2
 description: "表格全场景（本地Excel/CSV与飞书/doubao在线表格）：创建、读写、分析、计算、财务建模、语义处理、可视化与美化。若用户上传附件、提供表格链接/token，或要求任何表格操作，必须加载。"
 metadata:
   requires:
     bins: ["lark-cli", "python3"]
   cliHelp: "lark-cli sheets --help"
 ---
-> ⚠️ **强制前置条件**：本文档共 220 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
+> ⚠️ **强制前置条件**：本文档共 221 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
 
 # 表格全场景处理技能（sheet）
 
@@ -105,7 +105,7 @@ metadata:
 
 保留回执 JSON 与 `.sheet-calculated`，需要其他值时读取其中准确的 `output`，不重新搜索目录；`values_only` 副本只供取值，交付 / 导入选原 `./output.xlsx`。首次调用或输入变化自动重算，`--fresh` 仅用于主动绕过复用，显式 `--output` 不覆盖已有文件。写入联动公式不自动触发改参数测试，用户要求核验或已有计算异常时按需处理。完整调用见 `references/guide-execution-flow.md`。
 
-退出5表示重算成功但取值失败，只读回执副本，不重复重算。退出4表示缺少 LibreOffice，不反复重跑；可选预览跳过，不安装引擎或另建 HTML / 浏览器截图链。明确要求或后续依赖的转换须用已有能力完成，否则说明未完成。**缺少 LibreOffice 只限制本地重算与格式转换，保存、导入和交付仍按原契约执行**；依赖计算值时按 `references/ref-local-compat.md` 处理，HTML / 图片不替代表格交付。不用 `| tail` 掩盖退出状态。
+退出5表示重算成功但取值失败，只读回执副本，不重复重算。退出4表示缺少 LibreOffice，跳过可选预览，不安装引擎或另建 HTML / 浏览器截图链。若因缺少 LibreOffice 未能生成用户要求的目标格式文件或预览，说明该项未完成，禁止使用其他工具补做该项转换或预览。后续步骤依赖转换或重算结果时，不得把未执行当成功。**缺少 LibreOffice 只限制本地重算与格式转换，保存、导入和交付仍按原契约执行**。后续步骤依赖计算值时，若本地工作簿因缺少 LibreOffice 无法重算，直接说明该部分未完成。禁止使用其他引擎进行计算校验。不反复重跑，不因缺少引擎改用 HTML / 图片替代表格交付。禁止使用其他引擎进行视觉校验。不用 `| tail` 掩盖退出状态。
 
 ## 二、标准模式动手前必读的 References
 
@@ -137,6 +137,7 @@ metadata:
 | 读数据 | `+csv-get`（纯值/CSV）、`+cells-get`（公式/样式/批注）<br>**默认读全量**，不必分页；结果过大时自动落盘，按回执的 `output_path` 读文件 | 读 `references/lark-sheets-read-data.md` |
 | 写入数据 | `+csv-put`（无类型歧义纯文本）、`+table-put`（typed；量值/真日期；标签/编号/前导零/文本数字用 object，禁裸 csv-put）、`+cells-set`（公式/富写入；多个区域合入 `--writes`，按数据量分批提交，仅补内容不带样式；模板内容与样式均可覆盖时才用 `--copy-to-range`）、`+cells-set-style`（样式）、`+cells-set-image`（单元格图片） | 读 `references/lark-sheets-write-cells.md` |
 | 格式继承（新列/新行） | 物理插行 / 插列用 `+dim-insert --inherit-style before\|after`；新区域用 `+range-copy --paste-type formats` 先铺样式再写值；已有格仅补内容时保留原样式，用户要求复制格式时才套模板 | 读 `references/lark-sheets-range-operations.md`；插行插列再读 `references/lark-sheets-sheet-structure.md` |
+| 查询字体 / 设置前确认字体 | `+font-list --output-path ./fonts.json` | 读 `references/lark-sheets-workbook.md` |
 | 工作簿操作 | `+workbook-create`、`+workbook-info`、`+workbook-import`、`+sheet-copy`、`+revision-get`、`+workbook-export`；读取导入回执的 `data.extra`，有合适方案时优先考虑替代，不强制替换；可交完整 Excel 或双交并说明差异 | 读 `references/lark-sheets-workbook.md` |
 | 行列操作 | 排序用 `+range-sort` 原子移动整行；布局变更才用 `+cells-merge` / `+cells-unmerge`，仅补内容保留合并区、写左上角，新增结果列不扩并原区；清空内容才用 `+cells-clear`；尺寸用 `+cols-resize` / `+rows-resize` | 读 `references/lark-sheets-range-operations.md`；涉结构布局再读 `references/lark-sheets-sheet-structure.md` |
 | 美化收尾 | `+styles-put`：样式 / 合并 / 行高列宽 / 冻结**一份规格一次交付**，不要拆成多次 `+cells-set-style` / `+cells-merge` / `+cols-resize`（十几次往返换同一个结果）；只冻结表头用 `+dim-freeze --rows 1`——**没有 `+sheet-freeze` 这个命令** | 读 `references/lark-sheets-styles-put.md` |
@@ -180,14 +181,14 @@ metadata:
 
 **公共四件套** = `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`：`spreadsheet` 指工作簿、`sheet` 指子表。默认按两组 XOR 定位，每组二选一必填；命令明确标注子表定位可选时允许省略，省略后的范围按该命令说明执行。条件格式 / 图表 / 筛选视图 / 透视表 / 迷你图 / 浮动图片等对象另用各自的 `--*-id` 定位：
 
+> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
+
 1. **spreadsheet 定位（必填）**：`--url`（解析 `/sheets/`、`/spreadsheets/`、`/wiki/` 三种链接；wiki 链接自动定位背后的电子表格）与 `--spreadsheet-token`（裸 token）二选一。**例外**：`+workbook-create` / `+workbook-import` 产出**还不存在**的表，不接受任何定位 flag。
 2. **sheet 定位**：支持 `--sheet-id` / `--sheet-name` 的命令按入参说明选一种；是否必填由该命令规定。徽章 `公共：URL/token（无 sheet 定位）` 指 URL/token 这一组只定位工作簿、不定位子表；命令仍可另有 `--sheet-id` / `--sheet-name` 参数，按该命令说明使用。
    - ⚠️ **不确定 sheet 名时禁止猜 `Sheet1`**：除非对话或上下文已出现具体值，第一步先 `+workbook-info` 拿 `sheets[].sheet_id/title` 再选——中文表的子表常叫"数据"/"工作表 1"/业务名，猜名大概率撞 `sheet not found`。
    - ⚠️ **要求 sheet 定位的命令，`--range` 里的 `Sheet1!` 前缀不能替代它**：仍须传 `--sheet-id` / `--sheet-name`。
    - ⚠️ **A1 引用含 `!` 时整段用单引号包裹**（`--range 'Sheet1!A1:B2'`，挡 bash history expansion；别用 `set +H`，sh/dash 下非法）。sheet 名要在 A1 里内层再包单引号时用 `'\''` 转义。
-   - **不接受 sheet 定位的命令**：工作簿级（`+workbook-info` / `+sheet-list` / `+sheet-create` / `+revision-get` / `+changeset-get` / `+history-list|revert|revert-status`）、批量与整表级（`+batch-update` / `+batch-chart-create|update` / `+cells-batch-clear` / `+styles-put` / `+dropdown-update|delete`），以及子表名写在 payload 里的 `+table-put`。`+workbook-export` 只接 `--sheet-id`（无 `--sheet-name`），`+pivot-create` 用 `--target-sheet-id/name`（XOR，可都不传）。本行是速记，完整定位约束见对应 reference。
-
-> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
+   - **不接受 sheet 定位的命令**：工作簿级（`+workbook-info` / `+sheet-list` / `+font-list` / `+sheet-create` / `+revision-get` / `+changeset-get` / `+history-list|revert|revert-status`）、批量与整表级（`+batch-update` / `+batch-chart-create|update` / `+cells-batch-clear` / `+styles-put` / `+dropdown-update|delete`），以及子表名写在 payload 里的 `+table-put`。`+workbook-export` 只接 `--sheet-id`（无 `--sheet-name`），`+pivot-create` 用 `--target-sheet-id/name`（XOR，可都不传）。本行是速记，完整定位约束见对应 reference。
 
 ```bash
 # +csv-get 要求两组定位（占位符别原样填；表名先 +workbook-info 查）
@@ -217,4 +218,4 @@ lark-cli sheets +csv-get --url "https://.../sheets/shtXXX" --sheet-name "<真实
 - **envelope**：所有 shortcut 返回统一外层 `{ok, identity, data, ...}`；执行结果按回执中的 `ok` 与业务状态处理；异步操作按对应 reference 等待完成，失败时按错误定位恢复。
 - **大 payload 走文件 / stdin，不在命令行内联**：Type 标 `File + Stdin` 的 flag 支持 `--flag "@./x.json"`（`@file` 只接受 cwd 下相对路径，绝对路径被拒）与 `--flag -`（stdin）；payload 含换行 / 引号或体量大时一律落文件。**stdin 每次调用只能给一个 flag**——`+table-put` 的 `--sheets` 与 `--styles` 都是大 JSON 时，一个走 `-`、另一个走 `@./x.json`。临时文件不要落进用户项目目录。
 
-===== 全文完（共 220 行）=====
+===== 全文完（共 221 行）=====

@@ -1,5 +1,7 @@
 # Design CLI 命令 Reference
 
+HTML 的制作必须已有用户明确的自由编辑意愿；预览与交付统一按 [HTML 交付规范](../references/canvas-delivery.md)，仅使用 `creative_design_preview` 返回的设计预览／编辑入口真实短链 + RichMediaCard；禁止交付 HTML 文件、源码附件、打包源文件或下载链接。以下 CLI 仅用于用户另行要求的画布对象读写，不替代该预览交付链路。
+
 用户引用素材资产时，使用 `design-cli design-asset +get --asset-ids <资产ID>`；参数和返回结构见 [素材资产详情](design-asset-get.md)。该命令无需画布 ID，不支持 revision-id。
 
 > 状态：CLI 与服务端均已实现（`+ls` / `+tree` / `+get` / `+create` / `+create-batch` / `+update` / `+update-batch` 七个接口已上线，不再是 mock）。请求与响应结构以 Alice IDL 的 `ItemContent` / `FrameContent` 为准。
@@ -54,11 +56,11 @@ domain 名与 `+` 都不可省略。三层 `--help` 都可用：`design-cli --he
 | `+update` | 修改顶层 Item／Frame 的 brief／path | [`update.md`](update.md) | `/creativity/canvas_workspace/cli/update` |
 | `+update-batch` | 批量修改顶层 brief／path | [`update-batch.md`](update-batch.md) | `/creativity/canvas_workspace/cli/update_batch` |
 
-### Workspace 初始化与画布卡片交付
+### Workspace 初始化与产物交付
 
-仅 `image-coding`、`pure-coding` 的 PC Web 流程初始化画布；`pure-image` 与 Mobile 不调用。按 [Canvas 交付协议](../references/canvas-delivery.md)复用当前任务唯一有效 ID；没有时按 [workspace-create](workspace-create.md) 创建并展示初始化卡片，再开展依赖该画布的制作。独立纯图不受此门禁阻塞。
+用户另行要求实际画布读写时，复用当前任务唯一有效 ID；没有时按 [workspace-create](workspace-create.md) 创建。Workspace 用于保存或修改对象，不是产物交付的前置；所有产物统一使用 RichMediaCard + 真实短链交付。
 
-`+get-workspace` 仅用于显式查询、恢复或排障，不作默认初始化入口。创建超时且无 ID 时先恢复，无法确认就停止重建。`+get-workspace` 与 `+workspace-create` 均不带 `--canvas-workspace-id`，其余七个命令只传原始 ID；最终成品卡片另按协议携带当前 Item ID。
+`+get-workspace` 仅用于显式查询、恢复或排障，不作默认初始化入口。创建超时且无 ID 时先恢复，无法确认就停止重建。`+get-workspace` 与 `+workspace-create` 均不带 `--canvas-workspace-id`，其余七个命令只传原始 ID；Workspace ID 与 Item ID 不用作交付短链。
 
 读取三个命令是渐进式披露：`+tree` 看骨架 → `+ls` 展开分支 → `+get` 读完整内容。不要用 `+get` 试探性地拉大量对象。
 

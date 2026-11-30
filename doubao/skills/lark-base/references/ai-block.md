@@ -43,12 +43,16 @@ AI Block 是独立的 `ai_chart` Block，使用 `ai_config`，不写普通 `data
 | 原话 | 写入位置 |
 |---|---|
 | 标签、数据标签、显示数值，及其位置 | `series[].label.show`、`series[].label.position`：折线/面积 `top`/`bottom`，柱状 `top`/`inside`，条形 `right`/`inside`，饼图 `outside`/`inside`。面积/折线默认不显示，柱/条默认显示 |
-| 图例、图例位置 | `legend.show`、`legend.top`/`legend.bottom`/`legend.left`/`legend.right` |
+| 折线/面积的数据点 | `series[].showSymbol`；与数据标签是两项，“数据点显示，标签放底部”两项都写 |
+| 图例、图例位置 | `legend.show`、`legend.top`/`legend.bottom`/`legend.left`/`legend.right`；“图例放底部”= `{"legend":{"bottom":0}}`。ECharts legend 没有 `position`：普通图表的 `legend.position:"bottom"` 在 AI Block 里会被忽略，图例仍在顶部 |
 | 坐标轴上的文字 | `xAxis.axisLabel`、`yAxis.axisLabel` |
 | 单位 | 写进组件名称（如“月度走势(万元)”）或 `yAxis.axisLabel.formatter:"{value}万"`；有图例时不写 `yAxis.name`，轴名会与顶部图例重叠，确需轴名时把图例改到 `legend.bottom:0` |
 | 仪表图中心数值 | `series[0].detail.show` |
+| 仪表图目标值 | 刻度上限 `series[0].max`，单位与度量一致，不用 `markLine` 代替，见 [仪表图](ai-block-echarts/gauge.md) |
+| 水波图目标值 | 顶层 `_targetValue`（“目标 50 万”写 `500000`），不写 `series[].max/min/target`，见 [水波图](ai-block-echarts/liquid.md) |
 | 水波图中心数值、名称标题 | `indicator.content[0].visible`；只隐藏名称标题用 `indicator.title.visible:false`；两者都隐藏用 `indicator.visible:false` |
 | 水波图轮廓形状、外轮廓 | 顶层 `maskShape`、`outline.visible`，见 [水波图](ai-block-echarts/liquid.md) |
+| 环形玫瑰、玫瑰中间留空 | 仍用 `chart_type:"rose"`，半径写成 `[内半径, 外半径]`，见 [玫瑰图](ai-block-echarts/rose.md#环形玫瑰)；不用 `donut` 加 `roseType` |
 
 ## 数据源
 

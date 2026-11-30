@@ -29,7 +29,7 @@ date 值可以是具体时间 `"2025/01/01"`、`"2025/01/01 11:00"`，或相对�
 ### RecordFieldValue
 `{"field_name":"客户名称","value":[{"value_type":"text","value":"名称"}]}`
 ### 字段值构造
-按字段类型选 `value_type`：文本 `text`、数字 `number`、单选 `option`（value 写 `{"name":"已完成"}`）、人员 `user`（value 写 `{"id":"ou_xxxx"}`）、引用 `ref`。
+按字段类型选 `value_type`：文本 `text`、数字 `number`、单选 `option`（value 写 `{"name":"已完成"}`）、人员 `user`（value 写 `{"id":"ou_xxxx"}`）、引用 `ref`。回写任务详情到超链接字段时，用 `value_type: "link"`，把前置节点的 `applink` 引用放在 `value.link`，直接用顶层 `ref` 会被拒。已要求清空的普通文本字段用 `{"value_type":"text","value":""}`，保持字符串类型。
 ### 关联字段赋值
 `value_type: "link"` 表示文字加 URL，不是 Base 的 SingleLink／DuplexLink 记录关系；不要把普通 Record CellValue 的 `[{"id":"rec..."}]` 塞进这个 ValueInfo。
 

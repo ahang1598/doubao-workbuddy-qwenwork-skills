@@ -2,23 +2,25 @@
 name: pdf
 description: 用于处理所有 PDF 相关任务，包括读取、创建、编辑、转换、内容提取、页面处理、表单填写和扫描件解析。用户提供、提及或要求生成 PDF 时使用。
 metadata:
-  version: v20
+  version: v21
 ---
 
 # PDF Processing Guide
 
 ## Overview
 
-This guide covers essential PDF processing operations using bundled Python libraries and scripts. For editing an existing PDF, read [editing.md](editing.md). For advanced features, JavaScript libraries, and detailed examples, see [reference.md](reference.md). If you need to fill out a PDF form, read [forms.md](forms.md) and follow its instructions.
+This guide covers essential PDF processing operations using bundled Python libraries and scripts. For advanced features and detailed examples, see [reference.md](reference.md). If you need to fill out a PDF form, read [forms.md](forms.md) and follow its instructions.
 
 
 ## Rules
-- For editing scenarios (such as document translation or editing), prioritize modifying the original PDF copy.
+- For existing-PDF editing, prioritize modifying a copy of the original PDF.
 - Prefer PyMuPDF for existing-PDF operations. Use pypdf only for canonical AcroForm handling, encryption/repair edge cases, or operations PyMuPDF cannot perform reliably; use pdfplumber only as a table/edge-case fallback.
 - Use the bundled Python libraries and scripts for all default workflows. Do not invoke a system CLI when PyMuPDF, pypdf, pdfplumber, reportlab, or Pillow can perform the operation.
-- Install the locked Python dependencies with `python -m pip install -r requirements.txt`.
-- **If the user has no explicit file format requirements, keep the same file extension as the source file.** If the user explicitly specifies an output format, follow it.
-- When users ask to translate a PDF, deliver it in a simple format (like Markdown) unless they explicitly ask for another format.
+- Install the locked Python dependencies with `python -m pip install -r requirements.txt` only when a required package is missing.
+- **Translation routing**: When users ask to translate a PDF without specifying an output format, deliver a simple format (such as Markdown) by default. If the user explicitly specifies an output format, follow it.
+- **Avoid size bloat and redundant `Read` calls**:
+  - Prefer built-in fonts and call `document.subset_fonts()` before `document.save(..., garbage=4, deflate=True)`. Some CFF `.otf` fonts unpacked from system `.ttc` collections (such as `NotoSansCJK`) may not be effectively shrunk by `subset_fonts()`, leaving multi-megabyte font streams; avoid unpacking full system `.ttc`/`.otf` fonts unless required (if subsetting an external CFF font with `fontTools.subset`, set `options.retain_gids = True`). When reusing an embedded image without an alpha mask, preserve its compressed stream (`document.extract_image(xref)["image"]`) instead of decoding it into a `Pixmap` and re-inserting.
+  - Do not render pages solely to obtain text and coordinates that PyMuPDF can extract directly; do not treat page-by-page visual inspection of generated PDFs as a routine step, and do not repeatedly read the same page without a new issue or relevant change.
 
 ## Quick Start
 
@@ -53,6 +55,12 @@ with pymupdf.open("input.pdf") as document:
         blocks = page.get_text("blocks", sort=True)
         words = page.get_text("words", sort=True)
 ```
+
+#### Edit Existing PDF Text
+
+- **Tool selection**: Prefer `page.insert_htmlbox()` when inserting Chinese, multilingual, or styled paragraphs that require automatic wrapping inside a bounding box. Use `page.insert_text()` for short labels or page numbers. Do not build custom word-wrapping engines around `insert_text()`; drawing a filled rectangle (`draw_rect`) only covers text visually without removing the underlying text layer.
+- **Redaction order and flags**: When replacing searchable text on a page, first collect all target rectangles on that page (`page.add_redact_annot(rect, fill=False, cross_out=False)`), apply redactions once (`page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE, text=pymupdf.PDF_REDACT_TEXT_REMOVE)`), and then insert the new content (`fill=False` alone does not protect underlying images or vector graphics).
+- **HTML input and fitting**: `page.insert_htmlbox()` parses HTML; escape special characters in plain text and structure true paragraphs/lists rather than treating every extracted line break as a paragraph break. It returns `(spare_height, scale)`; `spare_height < 0` means nothing was inserted. Do not ignore insertion failures or rely on unbounded downscaling to mask insufficient box space.
 
 #### Render Pages
 
@@ -182,6 +190,7 @@ doc.build(story)
 #### Subscripts and Superscripts
 
 **IMPORTANT**: Never use Unicode subscript/superscript characters (₀₁₂₃₄₅₆₇₈₉, ⁰¹²³⁴⁵⁶⁷⁸⁹) in ReportLab PDFs. The built-in fonts do not include these glyphs, causing them to render as solid black boxes.
+ReportLab's default fonts (`Helvetica`, `Times-Roman`, `Courier`) also only cover Latin-1; for CJK text, register a built-in CID font first (e.g., `pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))`).
 
 Instead, use ReportLab's XML markup tags in Paragraph objects:
 ```python
@@ -272,7 +281,7 @@ with pymupdf.open("input.pdf") as document:
 | Merge PDFs | PyMuPDF | `output.insert_pdf(source)` |
 | Split PDFs | PyMuPDF | `insert_pdf(..., from_page=i, to_page=i)` |
 | Extract text | PyMuPDF | `page.get_text("text", sort=True)` |
-| Edit existing PDF content | PyMuPDF | Follow [editing.md](editing.md) |
+| Edit existing PDF text | PyMuPDF | See [Edit Existing PDF Text](#edit-existing-pdf-text) |
 | Extract tables | PyMuPDF, then pdfplumber fallback | `page.find_tables()` |
 | Extract images | PyMuPDF | `document.extract_image(xref)` |
 | Add annotations/watermarks | PyMuPDF | `page.add_*_annot()` / `show_pdf_page()` |
@@ -283,6 +292,5 @@ with pymupdf.open("input.pdf") as document:
 ## Next Steps
 
 - For PyMuPDF coordinate extraction and advanced processing, see [reference.md](reference.md)
-- For JavaScript libraries (pdf-lib), see [reference.md](reference.md)
 - If you need to fill out a PDF form, follow the instructions in [forms.md](forms.md)
 - For troubleshooting guides, see [reference.md](reference.md)

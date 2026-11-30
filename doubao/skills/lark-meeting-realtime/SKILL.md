@@ -75,6 +75,7 @@ lark-cli vc +meeting-events --meeting-id <meeting_id> --page-all --format pretty
 - `--page-all` 和 `--page-token` 可同时传
 - `--page-token <returned_page_token>`
 - 使用 `--page-token` 拉取增量，page-token 为上一页或上一次查询结果中保存的 page_token；建议持久化保存，便于下次继续拉取新增事件
+- 若因超时改为单页查询，使用 `--page-size 100` 指定每页最多拉取 100 条事件。
 
 同时有多场会议时，需要先选择要查询的会议；只有一场会议时，直接查询该场会议的会议事件。返回空不代表当前用户没有在开会，只能说明没有找到该接口可发现的进行中会议。
 
@@ -108,6 +109,10 @@ lark-cli vc +meeting-events --meeting-id <meeting_id> --page-all --format pretty
 
 - **有共享文档**：读取该 Doc 的评论，关注未解决状态的评论。
 - **没有共享文档**：意图不明确，询问用户想总结哪个文档的评论。
+
+### 布置会后任务
+
+用户要求「会后帮我……」「会议结束后……」执行任务时，使用内置工具 `schedule_post_meeting_task` 登记会后任务。
 
 ## 场景手册
 

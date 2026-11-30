@@ -1,6 +1,6 @@
 # 用 +local-fetch 读取 Canvas
 
-`--doc` 使用客户端给出的 Canvas `token`。用 `--scope` 选读取范围，用 `--detail` 选返回的详细程度。
+`--doc` 使用客户端给出的 Canvas `token`。先用 `--scope` 选读取范围，再按该 scope 的参数要求调用。
 
 ## 命令示例
 
@@ -12,6 +12,10 @@ lark-cli docs +local-fetch --doc "<token>" \
 # 读取整篇正文和样式
 lark-cli docs +local-fetch --doc "<token>" \
   --scope full --detail full
+
+# 搜索文字并获取定位信息
+lark-cli docs +local-fetch --doc "<token>" \
+  --scope search --keyword "<关键词>"
 
 # 用标题定位章节
 lark-cli docs +local-fetch --doc "<token>" \
@@ -57,23 +61,25 @@ lark-cli docs +local-fetch --doc "<token>" --scope table_geometry --block-id "<t
 | 参数 | 必填 | 默认值 | 说明 |
 |---|---|---|---|
 | `--doc` | 是 | — | Canvas 上下文提供的 `<token>`；拒绝 URL 和文件路径 |
-| `--detail` | 否 | `simple` | `simple`、`with-ids`、`full` |
+| `--detail` | 否 | `simple` | 取值为 `simple`、`with-ids`、`full`；仅 `--scope` 取值在 `full/outline/section/range/page/layout` 内时可用 |
 | `--scope` | 否 | `full` | 见下方 scope 表 |
-| `--start-block-id` | 视 scope | — | `section` 的正文顶层锚点，或 `range` 起点 |
-| `--end-block-id` | 视 scope | — | 仅用于 `range`；`-1` 表示直到文末 |
-| `--max-depth` | 否 | `-1` | 用于 `outline`、`section`、`range`；限制标题层级，`-1` 表示不限 |
+| `--start-block-id` | 视 scope | — | `--scope` 为 `section` 时的正文顶层锚点，或为 `range` 时的起点 |
+| `--end-block-id` | 视 scope | — | 仅 `--scope` 为 `range` 时可用；`-1` 表示直到文末 |
+| `--max-depth` | 否 | `-1` | 仅 `--scope` 取值在 `outline/section/range` 内时可用；限制标题层级，`-1` 表示不限 |
 | `--revision-id` | 否 | — | 可填 `-1` 或非负安全整数。读取返回当前文档版本，不能用它打开旧版本或指定待审修订 |
-| `--start-page-index` | `page` 必填 | — | 用于 `page` 或 `pdf`；正整数页码，第 1 页是文档首页；PDF 指定页范围时也必须提供 start，不能只传 end |
-| `--end-page-index` | 否 | 与起始页相同 | 用于 `page` 或 `pdf`；正整数页码，且不小于起始页；PDF 起止页均省略时导出全文 |
-| `--data-id` | `chart_data` 必填 | — | 普通 Fetch 返回的图表 `data-id`；不得自行构造 |
-| `--quality` | 否 | `standard` | 仅用于 `pdf`；`standard` 或 `high` |
-| `--output-file-name` | 否 | 宿主生成 | 仅用于 `pdf`；只传文件名，不传路径 |
-| `--timeout-ms` | 否 | CLI 默认值 | 仅用于 `pdf`；正整数毫秒 |
-| `--export-style-context` | 否 | 关闭 | 仅 `full/outline/section/range/page` 可使用 `refs` 返回样式引用上下文；须配合 `with-ids` 或 `full` |
+| `--start-page-index` | `--scope` 为 `page` 时必填 | — | 仅 `--scope` 为 `page` 或 `pdf` 时可用；正整数页码，第 1 页是文档首页；PDF 指定页范围时也必须提供 start，不能只传 end |
+| `--end-page-index` | 否 | 与起始页相同 | 仅 `--scope` 为 `page` 或 `pdf` 时可用；正整数页码，且不小于起始页；PDF 起止页均省略时导出全文 |
+| `--data-id` | `--scope` 为 `chart_data` 时必填 | — | 仅 `--scope` 为 `chart_data` 时可用；使用普通 Fetch 返回的图表 `data-id`，不得自行构造 |
+| `--quality` | 否 | `standard` | 仅 `--scope` 为 `pdf` 时可用；`standard` 或 `high` |
+| `--output-file-name` | 否 | 宿主生成 | 仅 `--scope` 为 `pdf` 时可用；只传文件名，不传路径 |
+| `--timeout-ms` | 否 | CLI 默认值 | 仅 `--scope` 为 `pdf` 时可用；正整数毫秒 |
+| `--export-style-context` | 否 | 关闭 | 仅 `--scope` 取值在 `full/outline/section/range/page` 内时可用；传 `refs` 返回样式引用上下文，须配合 `--detail with-ids` 或 `--detail full` |
 | 结构化查询参数 | 视 scope | — | 按命中专项使用目标 ID、operation、分页和过滤参数；字段语义按目标查询 `comment`、`field_update`、`revisions`、`table_geometry` 或 `object` |
 | 样式查询参数 | 视 scope | — | 完整用法按目标查询 `style_catalog`、`style_usage` 或 `block_styles` |
 
 ## 选择 detail
+
+仅 `--scope` 取值在 `full/outline/section/range/page/layout` 内时，才可用 `--detail` 选择详细程度。正文读取按下表选择，`layout` 见下方说明。
 
 | 意图 | detail | 请求映射 |
 |---|---|---|
@@ -81,11 +87,9 @@ lark-cli docs +local-fetch --doc "<token>" --scope table_geometry --block-id "<t
 | 定位章节或 block | `with-ids` | 请求 block ID，不请求样式 |
 | 保真编辑、分页或布局分析 | `full` | 请求 block ID 和样式 |
 
-`--detail full` 请求样式和 block ID，`--scope full` 请求整篇正文。两者独立；`--scope page --detail full` 用于读取指定页的完整块。
+在正文读取中，`--scope full` 表示读取整篇正文，`--detail full` 表示返回 block ID 和样式；`--scope page --detail full` 用于读取指定页的完整块。
 
 `layout` 是例外：始终导出布局和样式属性，`detail` 只影响 ID；`with-ids` 与 `full` 都包含可写 ID 和完整布局样式。
-
-结构化 scope 不使用 detail，CLI 会忽略它，建议省略。
 
 正文的 `simple` 和 `with-ids` 会省略样式；为 `block_replace` 取底稿时用 `full`。
 
@@ -117,11 +121,11 @@ lark-cli docs +local-fetch --doc "<token>" --scope table_geometry --block-id "<t
 
 ### 搜索与待审修订
 
-- 知道文字但不知道块 ID 时，可以用 `search --keyword`。
+- 知道文字但不知道块 ID 时，可以用 `search --keyword`，调用时不传 `--detail`。
 
-  每条结果有 `block_id`、UTF-16 `range`、`matched_text`、可选 `context` 和 `read_only`。
+  搜索使用固定的结构化返回，每条结果包含 `block_id`、UTF-16 `range`、`matched_text`、可选 `context` 和 `read_only`。
 
-  用上下文区分候选，需要完整块 XML 时按 ID 读取目标范围。标为 `read_only=true` 的范围不能直接写入。
+  用上下文区分候选；需要完整块 XML 和样式时，读取目标所属的正文顶层范围并使用 `--detail full`。标为 `read_only=true` 的范围不能直接写入。
 - 搜索没有分页游标。`truncated=true` 时，只能用当前结果找候选。需要全部命中时，缩小关键词或分段读取，避免按截断的结果计数或替换。
 - 有待审修订时，搜索和普通正文读取都可能包含待删除和待插入的文字。
 
@@ -230,7 +234,7 @@ Update 不接受 `<fragment>`、`<outline>`；`<notes>` 可随正文片段写入
 用 CLI 本身的退出码和完整 JSON 判断结果。
 
 - 退出码为 0 且 `ok=true` 时，从 `data.document.content` 或 `data.command_result` 取内容。
-- 普通读取把结果写到 stdout，`--output-file-name` 只用于 PDF。
+- 普通读取把结果写到 stdout，`--output-file-name` 仅 `--scope` 为 `pdf` 时可用。
 - 失败详情可能在 stderr，尤其是 stdout 为空时。
 
 空输出、超时或文档还在加载都不能说明页码越界。下一步见[Canvas 遇到问题怎么办](../workflows/canvas-doc-recovery.md)。

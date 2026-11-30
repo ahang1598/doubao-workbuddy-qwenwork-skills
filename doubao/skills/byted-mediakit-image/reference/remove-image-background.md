@@ -64,7 +64,6 @@ mediakit-cli image remove-image-background \
 | `image_size`   | integer | 否   | Cloud | 生成图像的大小，单位为字节。               |
 | `image_url`    | string  | 否   | Cloud | 背景移除后的图片下载 URL，有效期 24 小时。 |
 | `image_width`  | integer | 否   | Cloud | 生成图像的宽度，单位 px。                  |
-
 | `usage` | object | 否 | Cloud | 可选顶层返回字段。仅对已开放该字段的账号，在 Cloud 同步调用成功，或 query_task 查询到 completed 终态，且服务实际产生并返回正向计费用量时透传；其他状态、异步提交及 Local 调用不返回。 |
 | `usage.normalized_usage` | number | 是 | Cloud | 归一化后的计费用量。由服务端按 BillingCount / 固定单位换算值 × list_price 计算，结果保留 6 位小数；客户端只校验并原样透传，不计算、推断或补齐。 |
 

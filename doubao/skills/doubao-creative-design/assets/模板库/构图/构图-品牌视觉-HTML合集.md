@@ -11,7 +11,7 @@
 cleaned-library-policy:v1 | composition-brand-visual-0017
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-三分色样出血大字-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-017；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -393,7 +393,7 @@ C:00% M:00%／Y:00% K:00%</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0029
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-三栏色样矩阵-中</title><style>
 :root{--canvas-w:8000;--canvas-h:4500}*{box-sizing:border-box}body{margin:0;background:#ededed;color:#252525;font-family:Arial,"PingFang SC",sans-serif}.canvas{position:relative;width:min(100vw,8000px);aspect-ratio:8000/4500;margin:auto;background:#d8d8d8;overflow:hidden;container-type:inline-size}.section{position:absolute;overflow:visible;background:#cfcfcf;outline:1px solid rgba(35,35,35,.16)}.tone-1{background:#b8b8b8}.tone-2{background:#969696}.tone-3{background:#6d6d6d}.tone-4{background:#e3e3e3}.section-caption{position:absolute;left:0;top:0;z-index:99999;max-width:64%;padding:.18em .45em;background:rgba(22,22,22,.72);color:#fff;font-size:clamp(5px,1.15cqw,9px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.layer{position:absolute;transform:rotate(var(--r));transform-origin:center;overflow:hidden}.type-text{display:flex;align-items:center;padding:0;background:transparent}.semantic-text{display:block;width:100%;max-height:100%;overflow:hidden;font-size:min(var(--font-target),var(--fit-w),var(--fit-h));font-weight:750;line-height:1.06;white-space:pre;overflow-wrap:normal;text-wrap:nowrap;text-orientation:mixed}.semantic-text.align-center{text-align:center}.semantic-text.align-right{text-align:right}.semantic-text.align-left{text-align:left}.type-image{background:linear-gradient(145deg,#bdbdbd 0%,#9f9f9f 100%);border:1px solid rgba(55,55,55,.34)}.image-wireframe{position:absolute;inset:0;z-index:1;overflow:hidden}.wire-subject{position:absolute;display:grid;place-items:center;transform:rotate(var(--subject-r));transform-origin:center;border:1px dashed rgba(45,45,45,.28);background:transparent;overflow:hidden;container-type:size}.wire-glyph{position:absolute;left:50%;top:50%;width:76%;height:58%;transform:translate(-50%,-50%);background:#929292;border:1px solid rgba(45,45,45,.68);box-shadow:0 2px 4px rgba(0,0,0,.12)}.wire-subject.square .wire-glyph,.wire-subject.circle .wire-glyph{width:min(72cqw,72cqh);height:min(72cqw,72cqh);aspect-ratio:1}.wire-subject.circle .wire-glyph,.wire-subject.ellipse .wire-glyph{border-radius:50%}.wire-subject.ellipse .wire-glyph{width:78%;height:48%}.wire-subject.zone{border:0;background:rgba(75,75,75,.12)}.wire-subject.zone .wire-glyph{width:100%;height:100%;border:0;box-shadow:none;background:rgba(88,88,88,.24)}.wire-subject.zone em{opacity:.62}.wire-subject em{position:absolute;left:4%;top:4%;z-index:2;max-width:88%;max-height:72%;overflow:hidden;padding:.1em .3em;background:rgba(245,245,245,.78);color:#333;font:normal 700 clamp(8px,1.6cqw,12px)/1.1 Arial,"PingFang SC",sans-serif;text-align:left;white-space:nowrap;text-overflow:ellipsis}.image-slot-label{position:absolute;right:2%;top:2%;z-index:2;max-width:38%;max-height:18%;overflow:hidden;padding:2px 4px;background:rgba(30,30,30,.68);color:#fff;font-size:clamp(6px,1.2cqw,10px);font-weight:700;line-height:1.14;white-space:nowrap;text-overflow:ellipsis}.type-container{border:1px solid rgba(55,55,55,.38);background:rgba(245,245,245,.28);box-shadow:0 2px 4px rgba(0,0,0,.12)}.type-transparent-subject{display:grid;place-items:center;background:transparent}.slot-shape{display:grid;place-items:center;width:74%;height:74%;background:#888;border:1px solid #555;overflow:hidden}.slot-shape.zone{width:100%;height:100%;background:rgba(95,95,95,.18);border:1px dashed rgba(55,55,55,.38)}.slot-shape.circle{aspect-ratio:1;border-radius:50%;height:auto}.slot-shape.ellipse-wide,.slot-shape.ellipse-tall{border-radius:50%}.slot-shape.ellipse-wide{height:58%}.slot-shape.ellipse-tall{width:58%}.slot-shape i{max-width:86%;max-height:74%;overflow:hidden;padding:.2em .35em;background:rgba(35,35,35,.72);color:#fff;font:normal 700 clamp(5px,1.1cqw,9px)/1.1 Arial,"PingFang SC",sans-serif;text-align:center}.type-effect{border:1px dashed #5c5c5c;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 4px,rgba(80,80,80,.07) 4px 8px)}.type-mask{border:1px dashed #555;background:linear-gradient(90deg,rgba(70,70,70,.2),rgba(255,255,255,.16),rgba(70,70,70,.2))}.type-decoration{border:1px dashed #666;background:rgba(255,255,255,.1)}.type-decoration:has(.repeat-swatch){display:grid;place-items:center;border:0;background:transparent}.repeat-swatch{display:block;width:78%;height:78%;border-radius:50%;background:#858585;border:1px solid rgba(55,55,55,.55)}.layer-label{position:absolute;left:2px;top:2px;max-width:70%;max-height:45%;overflow:hidden;padding:1px 3px;background:rgba(38,38,38,.46);color:#fff;font-size:clamp(5px,1cqw,8px)/1.1 Arial,"PingFang SC",sans-serif;white-space:nowrap;text-overflow:ellipsis}.export .image-slot-label,.export .layer-label,.export .section-caption{display:none}@container (max-width:70px){.layer-label{display:none}}
@@ -1625,7 +1625,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0004
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-三环叠压色样-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-004；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -2229,7 +2229,7 @@ CONSISTENT AND DISTINCTIVE BRAND EXPERIENCE.</span></div></section></main></body
 cleaned-library-policy:v1 | composition-brand-visual-0026
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-三联品牌展示-中</title><link rel="stylesheet" href="../共享样式/e0d3edb6dc3c578e42744f31949418ec05f3ae6cbef0d488b96165afd342032e.css" data-published-style="assets/模板库/共享样式/e0d3edb6dc3c578e42744f31949418ec05f3ae6cbef0d488b96165afd342032e.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-026；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -2608,7 +2608,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0007
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-三袋错层陈列-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-007；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -3087,7 +3087,7 @@ HAPPY MOMENTS IN EVERY BITE</span></div><div class="layer type-text" id="layer-c
 cleaned-library-policy:v1 | composition-brand-visual-0036
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-三袋面错高并列-中</title><link rel="stylesheet" href="../共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-published-style="assets/模板库/共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-036；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -4053,7 +4053,7 @@ a little joy from our brand.</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0037
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-上单下双品牌展板-高</title><link rel="stylesheet" href="../共享样式/15358816503259b2b8e57a27f2c9a2dee85e6026311b94f108ecf550377fa1aa.css" data-published-style="assets/模板库/共享样式/15358816503259b2b8e57a27f2c9a2dee85e6026311b94f108ecf550377fa1aa.css" data-style-attributes=""><style id="cleaning-pass-01">
 /* Local readability repair; original gray values, editable DOM and image briefs retained. */
@@ -5456,7 +5456,7 @@ DAYS</span></div><div class="layer type-text" id="play-description" style="left:
 cleaned-library-policy:v1 | composition-brand-visual-0022
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-中央服饰双语围合-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-022；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -5922,7 +5922,7 @@ MOMENTS OF YOUR LIFE</span></div><div class="layer type-decoration" id="layer-07
 cleaned-library-policy:v1 | composition-brand-visual-0020
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-半幅实景品牌留白-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-020；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -6288,7 +6288,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0021
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-半幅留白山野对照-低</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-021；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -6598,7 +6598,7 @@ FIND PEACE IN THE HILLS</span></div></section><section class="section tone-1" id
 cleaned-library-policy:v1 | composition-brand-visual-0016
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-双行字体对照-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-016；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -7136,7 +7136,7 @@ abcdefghijklmnopqrstuvwxyz
 cleaned-library-policy:v1 | composition-brand-visual-0018
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-双语宣言上下分屏-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-018；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -7558,7 +7558,7 @@ MOMENT OF STILLNESS</span></div><div class="layer type-text" id="layer-05" style
 cleaned-library-policy:v1 | composition-brand-visual-0009
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-双高单矮包装并列-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""><style id="cleaning-pass-01">
 /* Local readability repair; original gray values, editable DOM and image briefs retained. */
@@ -8276,7 +8276,7 @@ SINGLE SIP</span></div><div class="layer type-text" id="layer-12" style="left:70
 cleaned-library-policy:v1 | composition-brand-visual-0001
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-吉祥物与巨字对分-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-001；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -8850,7 +8850,7 @@ OF FRUIT JOY</span></div></section><section class="section tone-2" id="section-0
 cleaned-library-policy:v1 | composition-brand-visual-0038
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-周边高低错落陈列-中</title><link rel="stylesheet" href="../共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-published-style="assets/模板库/共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-style-attributes=""><style id="cleaning-pass-01">
 /* Local readability repair; original gray values, editable DOM and image briefs retained. */
@@ -9500,7 +9500,7 @@ OF LIFE NOVA</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0008
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-品牌图形实拍对分-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""><style id="cleaning-pass-01">
 /* Local readability repair; original gray values, editable DOM and image briefs retained. */
@@ -10035,7 +10035,7 @@ IDENTITY FOR A NEW GENERATION OF FRUIT SNACKS</span></div><div class="layer type
 cleaned-library-policy:v1 | composition-brand-visual-0027
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-四幅分栏品牌展示-中</title><link rel="stylesheet" href="../共享样式/e0d3edb6dc3c578e42744f31949418ec05f3ae6cbef0d488b96165afd342032e.css" data-published-style="assets/模板库/共享样式/e0d3edb6dc3c578e42744f31949418ec05f3ae6cbef0d488b96165afd342032e.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-027；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -11212,7 +11212,7 @@ experience.</span></div><div class="layer type-text" id="experience-copy-02" sty
 cleaned-library-policy:v1 | composition-brand-visual-0019
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-场景挂画底栏-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-019；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -11688,7 +11688,7 @@ MOMENT OF YOUR STAY</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0025
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-场景样机下接品牌横幅-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-025；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -12256,7 +12256,7 @@ QUIET REST</span></div><div class="layer type-text" id="layer-06" style="left:66
 cleaned-library-policy:v1 | composition-brand-visual-0002
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-大吉祥物侧置标语-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-002；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -12751,7 +12751,7 @@ FRESH FLAVOUR IN EVERY BITE</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0013
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-居中挂画拆字品牌-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-013；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -13341,7 +13341,7 @@ BRAND</span></div><div class="layer type-text" id="layer-poster-tagline" style="
 cleaned-library-policy:v1 | composition-brand-visual-0012
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-山景主视觉下置故事-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""><style id="cleaning-pass-01">
 /* Local readability repair; original gray values, editable DOM and image briefs retained. */
@@ -13826,7 +13826,7 @@ Close with a shared invitation to find rest, meaningful connection, and a lastin
 cleaned-library-policy:v1 | composition-brand-visual-0011
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-山景居中品牌-低</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-011；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -14125,7 +14125,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0024
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-左侧分格右侧双瓶-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-024；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -15311,7 +15311,7 @@ REST FOR THE SOUL</span></div><div class="layer type-text" id="text-bottle-02-ro
 cleaned-library-policy:v1 | composition-brand-visual-0033
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-左字样右吉祥物-中</title><link rel="stylesheet" href="../共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-published-style="assets/模板库/共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-033；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -16015,7 +16015,7 @@ creating a relaxed atmosphere through thoughtful details and a simple vision of 
 cleaned-library-policy:v1 | composition-brand-visual-0030
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-巨字双角色斜向呼应-中</title><style>
 :root{--canvas-w:2556;--canvas-h:1724}*{box-sizing:border-box}body{margin:0;background:#ededed;color:#252525;font-family:Arial,"PingFang SC",sans-serif}.canvas{position:relative;width:min(100vw,2556px);aspect-ratio:2556/1724;margin:auto;background:#d8d8d8;overflow:hidden;container-type:inline-size}.section{position:absolute;overflow:visible;background:#cfcfcf;outline:1px solid rgba(35,35,35,.16)}.tone-1{background:#b8b8b8}.tone-2{background:#969696}.tone-3{background:#6d6d6d}.tone-4{background:#e3e3e3}.section-caption{position:absolute;left:0;top:0;z-index:99999;max-width:64%;padding:.18em .45em;background:rgba(22,22,22,.72);color:#fff;font-size:clamp(5px,1.15cqw,9px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.layer{position:absolute;transform:rotate(var(--r));transform-origin:center;overflow:hidden}.type-text{display:flex;align-items:center;padding:0;background:transparent}.semantic-text{display:block;width:100%;max-height:100%;overflow:hidden;font-size:min(var(--font-target),var(--fit-w),var(--fit-h));font-weight:750;line-height:1.06;white-space:pre;overflow-wrap:normal;text-wrap:nowrap;text-orientation:mixed}.semantic-text.align-center{text-align:center}.semantic-text.align-right{text-align:right}.semantic-text.align-left{text-align:left}.type-image{background:linear-gradient(145deg,#bdbdbd 0%,#9f9f9f 100%);border:1px solid rgba(55,55,55,.34)}.image-wireframe{position:absolute;inset:0;z-index:1;overflow:hidden}.wire-subject{position:absolute;display:grid;place-items:center;transform:rotate(var(--subject-r));transform-origin:center;border:1px dashed rgba(45,45,45,.28);background:transparent;overflow:hidden;container-type:size}.wire-glyph{position:absolute;left:50%;top:50%;width:76%;height:58%;transform:translate(-50%,-50%);background:#929292;border:1px solid rgba(45,45,45,.68);box-shadow:0 2px 4px rgba(0,0,0,.12)}.wire-subject.square .wire-glyph,.wire-subject.circle .wire-glyph{width:min(72cqw,72cqh);height:min(72cqw,72cqh);aspect-ratio:1}.wire-subject.circle .wire-glyph,.wire-subject.ellipse .wire-glyph{border-radius:50%}.wire-subject.ellipse .wire-glyph{width:78%;height:48%}.wire-subject.zone{border:0;background:rgba(75,75,75,.12)}.wire-subject.zone .wire-glyph{width:100%;height:100%;border:0;box-shadow:none;background:rgba(88,88,88,.24)}.wire-subject.zone em{opacity:.62}.wire-subject em{position:absolute;left:4%;top:4%;z-index:2;max-width:88%;max-height:72%;overflow:hidden;padding:.1em .3em;background:rgba(245,245,245,.78);color:#333;font:normal 700 clamp(8px,1.6cqw,12px)/1.1 Arial,"PingFang SC",sans-serif;text-align:left;white-space:nowrap;text-overflow:ellipsis}.image-slot-label{position:absolute;right:2%;top:2%;z-index:2;max-width:38%;max-height:18%;overflow:hidden;padding:2px 4px;background:rgba(30,30,30,.68);color:#fff;font-size:clamp(6px,1.2cqw,10px);font-weight:700;line-height:1.14;white-space:nowrap;text-overflow:ellipsis}.type-container{border:1px solid rgba(55,55,55,.38);background:rgba(245,245,245,.28);box-shadow:0 2px 4px rgba(0,0,0,.12)}.type-transparent-subject{display:grid;place-items:center;background:transparent}.slot-shape{display:grid;place-items:center;width:74%;height:74%;background:#888;border:1px solid #555;overflow:hidden}.slot-shape.zone{width:100%;height:100%;background:rgba(95,95,95,.18);border:1px dashed rgba(55,55,55,.38)}.slot-shape.circle{aspect-ratio:1;border-radius:50%;height:auto}.slot-shape.ellipse-wide,.slot-shape.ellipse-tall{border-radius:50%}.slot-shape.ellipse-wide{height:58%}.slot-shape.ellipse-tall{width:58%}.slot-shape i{max-width:86%;max-height:74%;overflow:hidden;padding:.2em .35em;background:rgba(35,35,35,.72);color:#fff;font:normal 700 clamp(5px,1.1cqw,9px)/1.1 Arial,"PingFang SC",sans-serif;text-align:center}.type-effect{border:1px dashed #5c5c5c;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 4px,rgba(80,80,80,.07) 4px 8px)}.type-mask{border:1px dashed #555;background:linear-gradient(90deg,rgba(70,70,70,.2),rgba(255,255,255,.16),rgba(70,70,70,.2))}.type-decoration{border:1px dashed #666;background:rgba(255,255,255,.1)}.layer-label{position:absolute;left:2px;top:2px;max-width:70%;max-height:45%;overflow:hidden;padding:1px 3px;background:rgba(38,38,38,.46);color:#fff;font-size:clamp(5px,1cqw,8px)/1.1 Arial,"PingFang SC",sans-serif;white-space:nowrap;text-overflow:ellipsis}.export .image-slot-label,.export .layer-label,.export .section-caption{display:none}@container (max-width:70px){.layer-label{display:none}}
@@ -16680,7 +16680,7 @@ TAKE LIFE AT YOUR PACE</span></div><div class="layer type-text" id="layer-tag-co
 cleaned-library-policy:v1 | composition-brand-visual-0035
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-巨字衬底角色出框-中</title><link rel="stylesheet" href="../共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-published-style="assets/模板库/共享样式/a0463e206886bf5a353a542456b8d0dc11522e0310cf95303941c9ab48892661.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-035；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -17293,7 +17293,7 @@ with your companion.</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0005
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-异形框双排插画-低</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-005；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -18097,7 +18097,7 @@ OF OUR MASCOT</span></div><div class="layer type-text" id="layer-credit" style="
 cleaned-library-policy:v1 | composition-brand-visual-0034
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-散点插画展示-低</title><style>
 :root{--canvas-w:2557;--canvas-h:1724}*{box-sizing:border-box}body{margin:0;background:#ededed;color:#252525;font-family:Arial,"PingFang SC",sans-serif}.canvas{position:relative;width:min(100vw,2557px);aspect-ratio:2557/1724;margin:auto;background:#d8d8d8;overflow:hidden;container-type:inline-size}.section{position:absolute;overflow:visible;background:#cfcfcf;outline:1px solid rgba(35,35,35,.16)}.tone-1{background:#b8b8b8}.tone-2{background:#969696}.tone-3{background:#6d6d6d}.tone-4{background:#e3e3e3}.section-caption{position:absolute;left:0;top:0;z-index:99999;max-width:64%;padding:.18em .45em;background:rgba(22,22,22,.72);color:#fff;font-size:clamp(5px,1.15cqw,9px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.layer{position:absolute;transform:rotate(var(--r));transform-origin:center;overflow:hidden}.type-text{display:flex;align-items:center;padding:0;background:transparent}.semantic-text{display:block;width:100%;max-height:100%;overflow:hidden;font-size:min(var(--font-target),var(--fit-w),var(--fit-h));font-weight:750;line-height:1.06;white-space:pre;overflow-wrap:normal;text-wrap:nowrap;text-orientation:mixed}.semantic-text.align-center{text-align:center}.semantic-text.align-right{text-align:right}.semantic-text.align-left{text-align:left}.type-image{background:linear-gradient(145deg,#bdbdbd 0%,#9f9f9f 100%);border:1px solid rgba(55,55,55,.34)}.image-wireframe{position:absolute;inset:0;z-index:1;overflow:hidden}.wire-subject{position:absolute;display:grid;place-items:center;transform:rotate(var(--subject-r));transform-origin:center;border:1px dashed rgba(45,45,45,.28);background:transparent;overflow:hidden;container-type:size}.wire-glyph{position:absolute;left:50%;top:50%;width:76%;height:58%;transform:translate(-50%,-50%);background:#929292;border:1px solid rgba(45,45,45,.68);box-shadow:0 2px 4px rgba(0,0,0,.12)}.wire-subject.square .wire-glyph,.wire-subject.circle .wire-glyph{width:min(72cqw,72cqh);height:min(72cqw,72cqh);aspect-ratio:1}.wire-subject.circle .wire-glyph,.wire-subject.ellipse .wire-glyph{border-radius:50%}.wire-subject.ellipse .wire-glyph{width:78%;height:48%}.wire-subject.zone{border:0;background:rgba(75,75,75,.12)}.wire-subject.zone .wire-glyph{width:100%;height:100%;border:0;box-shadow:none;background:rgba(88,88,88,.24)}.wire-subject.zone em{opacity:.62}.wire-subject em{position:absolute;left:4%;top:4%;z-index:2;max-width:88%;max-height:72%;overflow:hidden;padding:.1em .3em;background:rgba(245,245,245,.78);color:#333;font:normal 700 clamp(8px,1.6cqw,12px)/1.1 Arial,"PingFang SC",sans-serif;text-align:left;white-space:nowrap;text-overflow:ellipsis}.image-slot-label{position:absolute;right:2%;top:2%;z-index:2;max-width:38%;max-height:18%;overflow:hidden;padding:2px 4px;background:rgba(30,30,30,.68);color:#fff;font-size:clamp(6px,1.2cqw,10px);font-weight:700;line-height:1.14;white-space:nowrap;text-overflow:ellipsis}.type-container{border:1px solid rgba(55,55,55,.38);background:rgba(245,245,245,.28);box-shadow:0 2px 4px rgba(0,0,0,.12)}.type-transparent-subject{display:grid;place-items:center;background:transparent}.slot-shape{display:grid;place-items:center;width:74%;height:74%;background:#888;border:1px solid #555;overflow:hidden}.slot-shape.zone{width:100%;height:100%;background:rgba(95,95,95,.18);border:1px dashed rgba(55,55,55,.38)}.slot-shape.circle{aspect-ratio:1;border-radius:50%;height:auto}.slot-shape.ellipse-wide,.slot-shape.ellipse-tall{border-radius:50%}.slot-shape.ellipse-wide{height:58%}.slot-shape.ellipse-tall{width:58%}.slot-shape i{max-width:86%;max-height:74%;overflow:hidden;padding:.2em .35em;background:rgba(35,35,35,.72);color:#fff;font:normal 700 clamp(5px,1.1cqw,9px)/1.1 Arial,"PingFang SC",sans-serif;text-align:center}.type-effect{border:1px dashed #5c5c5c;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 4px,rgba(80,80,80,.07) 4px 8px)}.type-mask{border:1px dashed #555;background:linear-gradient(90deg,rgba(70,70,70,.2),rgba(255,255,255,.16),rgba(70,70,70,.2))}.type-decoration{border:1px dashed #666;background:rgba(255,255,255,.1)}.type-decoration:has(.repeat-swatch){display:grid;place-items:center;border:0;background:transparent}.repeat-swatch{display:block;width:78%;height:78%;border-radius:50%;background:#858585;border:1px solid rgba(55,55,55,.55)}.layer-label{position:absolute;left:2px;top:2px;max-width:70%;max-height:45%;overflow:hidden;padding:1px 3px;background:rgba(38,38,38,.46);color:#fff;font-size:clamp(5px,1cqw,8px)/1.1 Arial,"PingFang SC",sans-serif;white-space:nowrap;text-overflow:ellipsis}.export .image-slot-label,.export .layer-label,.export .section-caption{display:none}@container (max-width:70px){.layer-label{display:none}}
@@ -18593,7 +18593,7 @@ SERIES</span></div><div class="layer type-text" id="layer-title-cn" style="left:
 cleaned-library-policy:v1 | composition-brand-visual-0023
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-斜置实物四角标识-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-023；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -19073,7 +19073,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0032
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-枕形色样错落排布-中</title><link rel="stylesheet" href="../共享样式/15358816503259b2b8e57a27f2c9a2dee85e6026311b94f108ecf550377fa1aa.css" data-published-style="assets/模板库/共享样式/15358816503259b2b8e57a27f2c9a2dee85e6026311b94f108ecf550377fa1aa.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-032；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -19707,7 +19707,7 @@ C0 M00 Y0 K0</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0010
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-样机原稿对照-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""><style id="cleaning-pass-01">
 /* Local readability repair; original gray values, editable DOM and image briefs retained. */
@@ -20206,7 +20206,7 @@ OF FRESH FRUIT IN EVERY BITE</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0006
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-波浪框三联展示-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-006；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -21223,7 +21223,7 @@ A SUNNY MOMENT IN EVERY BITE</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0014
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-留白居中品牌标识-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-014；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -21513,7 +21513,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0028
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-留白横幅四角叠字-中</title><link rel="stylesheet" href="../共享样式/e0d3edb6dc3c578e42744f31949418ec05f3ae6cbef0d488b96165afd342032e.css" data-published-style="assets/模板库/共享样式/e0d3edb6dc3c578e42744f31949418ec05f3ae6cbef0d488b96165afd342032e.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-028；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -22104,7 +22104,7 @@ enabled by innovation.</span></div></section></main></body></html>
 cleaned-library-policy:v1 | composition-brand-visual-0015
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-纵列大字与细节阵列-中</title><link rel="stylesheet" href="../共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-published-style="assets/模板库/共享样式/d57d520691c8989797cb35c6adc033de8135aa20533e4e48b7a1468e45d4d0ff.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-015；构图只保存灰度层级，来源色相见独立配色。
 {
@@ -22544,7 +22544,7 @@ DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点
 cleaned-library-policy:v1 | composition-brand-visual-0031
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-网格居中字标-中</title><style>
 :root{--canvas-w:2556;--canvas-h:1725}*{box-sizing:border-box}body{margin:0;background:#ededed;color:#252525;font-family:Arial,"PingFang SC",sans-serif}.canvas{position:relative;width:min(100vw,2556px);aspect-ratio:2556/1725;margin:auto;background:#d8d8d8;overflow:hidden;container-type:inline-size}.section{position:absolute;overflow:visible;background:#cfcfcf;outline:1px solid rgba(35,35,35,.16)}.tone-1{background:#b8b8b8}.tone-2{background:#969696}.tone-3{background:#6d6d6d}.tone-4{background:#e3e3e3}.section-caption{position:absolute;left:0;top:0;z-index:99999;max-width:64%;padding:.18em .45em;background:rgba(22,22,22,.72);color:#fff;font-size:clamp(5px,1.15cqw,9px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.layer{position:absolute;transform:rotate(var(--r));transform-origin:center;overflow:hidden}.type-text{display:flex;align-items:center;padding:0;background:transparent}.semantic-text{display:block;width:100%;max-height:100%;overflow:hidden;font-size:min(var(--font-target),var(--fit-w),var(--fit-h));font-weight:750;line-height:1.06;white-space:pre;overflow-wrap:normal;text-wrap:nowrap;text-orientation:mixed}.semantic-text.align-center{text-align:center}.semantic-text.align-right{text-align:right}.semantic-text.align-left{text-align:left}.type-image{background:linear-gradient(145deg,#bdbdbd 0%,#9f9f9f 100%);border:1px solid rgba(55,55,55,.34)}.image-wireframe{position:absolute;inset:0;z-index:1;overflow:hidden}.wire-subject{position:absolute;display:grid;place-items:center;transform:rotate(var(--subject-r));transform-origin:center;border:1px dashed rgba(45,45,45,.28);background:transparent;overflow:hidden;container-type:size}.wire-glyph{position:absolute;left:50%;top:50%;width:76%;height:58%;transform:translate(-50%,-50%);background:#929292;border:1px solid rgba(45,45,45,.68);box-shadow:0 2px 4px rgba(0,0,0,.12)}.wire-subject.square .wire-glyph,.wire-subject.circle .wire-glyph{width:min(72cqw,72cqh);height:min(72cqw,72cqh);aspect-ratio:1}.wire-subject.circle .wire-glyph,.wire-subject.ellipse .wire-glyph{border-radius:50%}.wire-subject.ellipse .wire-glyph{width:78%;height:48%}.wire-subject.zone{border:0;background:rgba(75,75,75,.12)}.wire-subject.zone .wire-glyph{width:100%;height:100%;border:0;box-shadow:none;background:rgba(88,88,88,.24)}.wire-subject.zone em{opacity:.62}.wire-subject em{position:absolute;left:4%;top:4%;z-index:2;max-width:88%;max-height:72%;overflow:hidden;padding:.1em .3em;background:rgba(245,245,245,.78);color:#333;font:normal 700 clamp(8px,1.6cqw,12px)/1.1 Arial,"PingFang SC",sans-serif;text-align:left;white-space:nowrap;text-overflow:ellipsis}.image-slot-label{position:absolute;right:2%;top:2%;z-index:2;max-width:38%;max-height:18%;overflow:hidden;padding:2px 4px;background:rgba(30,30,30,.68);color:#fff;font-size:clamp(6px,1.2cqw,10px);font-weight:700;line-height:1.14;white-space:nowrap;text-overflow:ellipsis}.type-container{border:1px solid rgba(55,55,55,.38);background:rgba(245,245,245,.28);box-shadow:0 2px 4px rgba(0,0,0,.12)}.type-transparent-subject{display:grid;place-items:center;background:transparent}.slot-shape{display:grid;place-items:center;width:74%;height:74%;background:#888;border:1px solid #555;overflow:hidden}.slot-shape.zone{width:100%;height:100%;background:rgba(95,95,95,.18);border:1px dashed rgba(55,55,55,.38)}.slot-shape.circle{aspect-ratio:1;border-radius:50%;height:auto}.slot-shape.ellipse-wide,.slot-shape.ellipse-tall{border-radius:50%}.slot-shape.ellipse-wide{height:58%}.slot-shape.ellipse-tall{width:58%}.slot-shape i{max-width:86%;max-height:74%;overflow:hidden;padding:.2em .35em;background:rgba(35,35,35,.72);color:#fff;font:normal 700 clamp(5px,1.1cqw,9px)/1.1 Arial,"PingFang SC",sans-serif;text-align:center}.type-effect{border:1px dashed #5c5c5c;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 4px,rgba(80,80,80,.07) 4px 8px)}.type-mask{border:1px dashed #555;background:linear-gradient(90deg,rgba(70,70,70,.2),rgba(255,255,255,.16),rgba(70,70,70,.2))}.type-decoration{border:1px dashed #666;background:rgba(255,255,255,.1)}.layer-label{position:absolute;left:2px;top:2px;max-width:70%;max-height:45%;overflow:hidden;padding:1px 3px;background:rgba(38,38,38,.46);color:#fff;font-size:clamp(5px,1cqw,8px)/1.1 Arial,"PingFang SC",sans-serif;white-space:nowrap;text-overflow:ellipsis}.export .image-slot-label,.export .layer-label,.export .section-caption{display:none}@container (max-width:70px){.layer-label{display:none}}
@@ -23237,7 +23237,7 @@ SHOWCASE</span></div></section><section class="section tone-2" id="section-03" s
 cleaned-library-policy:v1 | composition-brand-visual-0003
 命中仍按原品类 AI + Coding；模板仅供构图、组件与配色角色，图像槽、样例与参考裁片不是成品或当前任务事实，不扩大 pure-image。
 DIT 仅承接配图、场景摄影/插画、复杂材质及有职责的部分点缀；艺术大标题仅按原品类准入，准确与独立可编辑要求优先。正文、规格、价格、日期、表格及受保护准确文字由原生 DOM/CSS/SVG 承担；简单几何不为凑调用生图。
-电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用原流程、KV、字体、素材、shot.py 与交付。
+电商 Hero 默认无新增字主图加 DOM，仅明确选择且符合原规则时允许一体文字例外；社媒长图 Hero 沿原例外，三折页全部标题原生。reference-only 资产仅参考，不作成品、身份母版或事实证据。沿用主入口规定的流程、字体与素材策略；HTML 预览及交付使用 creative_design_preview。
 完整接入规则：references/templates/cleaned-library.md。
 --><html lang="zh-CN"><head><meta name="standalone-template" content="1"><style data-standalone-base>html,body{margin:0;padding:0}</style><style data-compiled-dependencies></style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌视觉-风格中性-节点线框居中字标-中</title><link rel="stylesheet" href="../共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-published-style="assets/模板库/共享样式/a6d1641e6577bf483b8eb984d6bcac9ad1af1f521bd8939dc3bcc7e6852e0316.css" data-style-attributes=""></head><body><!-- source:batch-20261027-brand-003；构图只保存灰度层级，来源色相见独立配色。
 {

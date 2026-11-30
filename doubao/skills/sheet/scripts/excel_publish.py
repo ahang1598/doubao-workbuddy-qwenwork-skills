@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 from _lo_reuse import output_file, publish_output
-from excel_recalculate import recalculate
+from excel_recalculate import MISSING_LIBREOFFICE_GUIDANCE, recalculate
 
 
 def _digest(path):
@@ -98,8 +98,13 @@ def publish(file, state, *, name=None, folder_token=None, read_ranges=None, time
             calculated = recalculate(str(source), read_ranges=read_ranges)
             result['calculation'] = calculated
             if calculated.get('status') != 'recalculated' or calculated.get('read_status') != 'read':
-                return dict(result, status='values_unavailable',
-                            action='尚未导入；按 calculation 处理取值失败，源文件仍可按原交付契约导入。')
+                action = '尚未导入；按 calculation 处理取值失败，源文件仍可按原交付契约导入。'
+                if calculated.get('status') == 'skipped_no_libreoffice':
+                    action = (f'尚未导入。{MISSING_LIBREOFFICE_GUIDANCE}'
+                              '仅当用户已允许在线交付，且导入不依赖这些计算值时，'
+                              '对已保存的文件再次运行 excel_publish.py，沿用同一 --state 路径和其余导入参数，'
+                              '去掉所有 --read-range 及其范围后继续导入。否则暂停导入。')
+                return dict(result, status='values_unavailable', action=action)
             if any(selection.get('error_cells') for selection in calculated.get('ranges', [])):
                 return dict(result, status='calculation_errors',
                             action='所需范围含公式错误，尚未导入；处理 calculation 中已报告的错误。')

@@ -28,7 +28,7 @@ Base、表、字段、选项、ID 必须来自本次任务的可信返回；未�
 | `+record-list` 默认 | 顶层 manifest `{records_count,has_more,record_file,manifest_file,columns}`，无 `data` 层 |
 | `+record-batch-create` | `data.record_id_list[]` |
 | `+view-create` / `+view-list` | `data.views[0].id` / `data.views[]` |
-| `+form-create` / `+form-questions-list` | `data.{id,name}` / `data.questions[].{id,title,type,required}` |
+| `+form-create` / `+form-questions-list` / `+form-questions-update` | 创建表单读 `data.{id,name}`；列出和更新题目读 `data.questions[].{id,title,type,required}`。更新只返回本次题目。 |
 | `+dashboard-create` | `data.dashboard.{dashboard_id,name,theme}`，取 ID：`--jq '.data.dashboard.dashboard_id'` |
 | `+dashboard-block-create` / `+dashboard-block-list` | `data.block.block_id` / `data.items[].{block_id,name,type,position}` |
 | `+dashboard-block-get-data` | `data.dimensions[].alias`；`data.main_data[]` 每项以 alias 为键 `{"<alias>":{"value":...}}`；先 dump 再取 |
@@ -44,7 +44,7 @@ Base、表、字段、选项、ID 必须来自本次任务的可信返回；未�
 |---|---|
 | +record-list 数量／抽样 | --format json --limit 200 --jq '.data.data \| length'；--jq 只配 --format json。data.data 行数组与 data.fields、data.field_id_list、data.record_id_list 同序，行内无 record_id。 |
 | 按字段名取列 | --jq '(.data.fields\|index("数量")) as $i \| .data.data[] \| .[$i]'；支持完整 jq：as、map、切片、select、join。读法见[记录读取](record-read.md#常用读取写法)。 |
-| jq 对象键 | 裸中文键会被拒：{日期:.[0]} 报 unexpected token；写 {"日期":.[0]} 或英文键。 |
+| jq 行投影 | 固定列先核对 `data.fields` 列顺序，再用[固定列投影](#固定列投影)取值。按字段名取列时先绑定列索引，再进入 `.data.data[]`；行内的 `.` 已是数组。对象键用英文，中文键须加双引号，如 `{"日期":.[0]}`。 |
 | +record-list 参数 | 只有 --filter-json、--sort-json、--field-id（可重复）、--view-id、--limit、--offset、--format、--output、--jq；无 --sort/--filter/--fields/--field-ids。 |
 | +record-list 全量 | 默认 NDJSON：stdout 是多行 manifest（record_file、records_count、has_more），记录在 record_file 里逐行；manifest 整体 json.load，不套 data 层。只看条数：\| grep -o '"records_count":[0-9]*'。 |
 | +record-batch-create | 只有 --json，无 --records/--data：--json '{"create_records":[{"名称":"A","单选":["待处理"],"负责人":[{"id":"ou_xxx"}],"关联表":[{"id":"recxxx"}],"日期":"2026-10-21 08:00:00","数量":3,"电话":"13800000001"}]}'；电话写完整号码，不写 138****5678 这类打码值（电话样式字段会拒绝或存成空，文本字段会原样存下打码值）；样例行未指定人员时 ou_xxx 取当前用户：lark-cli contact +get-user --as user --jq '.data.user.open_id'；写 Mock 样例前按 [Mock 开工必读](../scenes/mock-data.md#开工必读)。 |
@@ -81,6 +81,14 @@ Base、表、字段、选项、ID 必须来自本次任务的可信返回；未�
 | workflow step／trigger | step 含 id/type/title/next/data，next 是字符串或 null。AddRecordTrigger 必带 table_name、非空 watched_field_name，空值报 Watch Field is empty；SetRecordTrigger 用 `field_watch_info:[{"field_name":"<字段>"}]`。 |
 | ReminderTrigger | data 必带 table_name、field_name（日期字段）、unit（MINUTE/HOUR/DAY/WEEK/MONTH）、offset、hour、minute；缺 unit 报 unit 'undefined'。 |
 | workflow 条件 | 条件和 filter_info 的 value 都是数组：[{"value_type":"option","value":{"name":"x"}}]。operator 只有 is/isNot/containsAny/doesNotContainAny/containsAll/isEmpty/isNotEmpty/isGreater/isGreaterEqual/isLess/isLessEqual。最小请求体见[创建示例](workflow-commands.md#最小请求体)。 |
+
+#### 固定列投影
+
+```bash
+lark-cli base +record-list --base-token "$BASE_TOKEN" --table-id "$TABLE_ID" --as user \
+  --format json --jq '.data.data[] | {date:.[0], status:.[1]}'
+```
+
 ## 通用恢复
 
 | 错误 | 动作 |

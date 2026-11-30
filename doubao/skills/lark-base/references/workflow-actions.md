@@ -92,7 +92,7 @@
 | `attachments` | 否 | 附件引用数组，见 [附件](workflow-message-email.md#附件) |
 | `btn_list` | 是 | 按钮列表，不需要时为空数组 |
 
-`ButtonConfig`：`text`（string 按钮文字）；`btn_action`（string：`addRecord` / `setRecord` / `openLink`）；`link`（ValueInfo[]，用于 `openLink`）；`table_name`（string，`addRecord` 必填，先查询真实表名）；`record_values`（RecordFieldValue[]，用于 `addRecord` / `setRecord`）。
+`ButtonConfig`：`text`（string 按钮文字）；`btn_action`（string：`addRecord` / `setRecord` / `openLink`）；`link`（ValueInfo[]，用于 `openLink`）；`table_name`（string，`addRecord` 必填，先查询真实表名）；`record_values`（RecordFieldValue[]，用于 `addRecord` / `setRecord`；`openLink` 不传此参数）。
 
 富文本、图片与智能总结引用、多记录展示、标题背景色及按钮扩展（样式、触发 Workflow、修改前序记录、防重复点击、互斥）见 [消息与邮件](workflow-message-email.md)。新建需要这些能力，或更新前 GET 中已有 `rich_text_content`、图片／多记录引用、`title_template_color`、按钮扩展字段时，先读对应章节并保留原配置。
 
