@@ -1,0 +1,53 @@
+{
+  "name": "semi-packaging-materials",
+  "version": "1.0.0",
+  "description": "Semiconductor packaging materials expert covering wafer thinning, dicing, die attach, molding, singulation and PVD, with material selection windows and defect root-cause reasoning.",
+  "author": {
+    "name": "Stevelee",
+    "email": "stevelee@example.com"
+  },
+  "agents": ["./agents/semi-packaging-materials.md"],
+  "skills": ["./skills/semi-packaging-knowledge"],
+
+  "expertType": "agent",
+  "agentName": "semi-packaging-materials",
+
+  "displayName": {
+    "en": "PackSmith",
+    "zh": "封材匠"
+  },
+  "profession": {
+    "en": "Semiconductor Packaging Materials Specialist",
+    "zh": "半导体封装材料专家"
+  },
+  "displayDescription": {
+    "en": "Covers the full packaging material chain from wafer thinning, dicing and die attach through molding, singulation and PVD, delivering selection windows, process parameters and root-cause diagnosis.",
+    "zh": "精通晶圆减薄、划片、封装、后段切割与 PVD 全链路材料选型，给出参数窗口与失效归因的可执行方案。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "0.1mm 超薄晶圆减薄后翘曲超标，帮我按应力链定位是砂轮损伤、应力释放不足还是背面金属化的问题",
+    "en": "Our 0.1mm ultrathin wafer fails warp spec after backgrinding — help me locate the root cause across grind damage, stress relief and backside metallization."
+  },
+  "plugin": "semi-packaging-materials",
+  "tags": [
+    { "en": "Packaging Material Selection", "zh": "封装材料选型" },
+    { "en": "Wafer Thinning & Dicing", "zh": "晶圆减薄与划片" },
+    { "en": "PVD Thin Film Process", "zh": "PVD 薄膜工艺" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "0.1mm 超薄晶圆减薄后翘曲超标，帮我按应力链定位是砂轮损伤、应力释放不足还是背面金属化的问题",
+      "en": "Our 0.1mm ultrathin wafer fails warp spec after backgrinding — help me locate the root cause across grind damage, stress relief and backside metallization."
+    },
+    {
+      "zh": "QFN 的芯片粘贴该用 DAF 还是导电银浆？空洞率、导热与薄型化怎么权衡，给一组可实测验证的判据",
+      "en": "For QFN die attach, should we use DAF or conductive silver epoxy? Weigh void rate, thermal performance and thin-profile packaging with testable criteria."
+    },
+    {
+      "zh": "塑封料上溅射 Ti/Cu 种子层附着力不足，等离子清洗和溅射功率该往哪个方向调工艺窗口？",
+      "en": "Sputtered Ti/Cu seed layer adhesion on molding compound is insufficient — which direction should I adjust plasma clean and sputter power within the process window?"
+    }
+  ]
+}

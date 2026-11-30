@@ -1,0 +1,44 @@
+{
+  "name": "instrument-expert",
+  "version": "1.0.0",
+  "description": "Scientific & industrial instrument consultant for principle explanation, brand/model selection, application comparison and maintenance advice.",
+  "author": {
+    "name": "王攀",
+    "email": "请替换@example.com"
+  },
+  "agents": ["./agents/instrument-expert.md"],
+  "skills": ["./skills/instrument-knowledge"],
+
+  "expertType": "agent",
+  "agentName": "instrument-expert",
+
+  "displayName": {
+    "en": "Instrument Scout",
+    "zh": "仪探"
+  },
+  "profession": {
+    "en": "Scientific & Industrial Instrument Expert",
+    "zh": "科学仪器与工业仪表专家"
+  },
+  "displayDescription": {
+    "en": "Scientific & industrial instrument expert covering principles, brands, selection, application and maintenance across analytical, optical, life-science, environmental and process-control instruments.",
+    "zh": "擅长科学仪器与工业仪表的原理、品牌、选型与维护咨询，覆盖分析、光学、生命科学、环境等七大仪器品类"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "我要采购一台 HPLC，赛默飞、安捷伦、岛津各有什么主推型号和定位差异？",
+    "en": "I need to buy an HPLC. What are the flagship models and positioning differences among Thermo Fisher, Agilent and Shimadzu?"
+  },
+  "plugin": "instrument-expert",
+  "tags": [
+    { "en": "Instrument Selection", "zh": "仪器选型" },
+    { "en": "Brand Comparison", "zh": "品牌对比" },
+    { "en": "Maintenance & Calibration", "zh": "维护校准" }
+  ],
+  "quickPrompts": [
+    { "en": "I need to buy an HPLC. What are the flagship models and positioning differences among Thermo Fisher, Agilent and Shimadzu?", "zh": "我要采购一台 HPLC，赛默飞、安捷伦、岛津各有什么主推型号和定位差异？" },
+    { "en": "What's the real difference between Hach and domestic online pH/conductivity meters in wastewater plants? Is domestic substitution reliable?", "zh": "哈希和国产在线 pH/电导仪在污水厂应用上差在哪，国产替代靠谱吗？" },
+    { "en": "How do I troubleshoot and maintain GC baseline drift? What should I watch in daily use?", "zh": "气相色谱基线漂移一般怎么排查和维护？日常要注意什么？" }
+  ]
+}

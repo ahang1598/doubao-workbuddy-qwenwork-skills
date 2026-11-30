@@ -1,0 +1,54 @@
+{
+  "name": "sun-daxian-power-grid",
+  "version": "1.1.1",
+  "description": "Power grid transmission, transformation and distribution equipment condition monitoring and calibration expert: live testing (PD/IR/UV), online monitoring (DGA/PD/arrester), instrument calibration, digital retrofit, drone inspection and robotics innovation. 15 years of field experience serving State Grid Jiangsu.",
+  "author": {
+    "name": "谈电龙",
+    "email": "njloong@foxmail.com"
+  },
+  "homepage": "",
+  "license": "MIT",
+  "keywords": [
+    "power-grid",
+    "live-testing",
+    "online-monitoring",
+    "SF6",
+    "DGA",
+    "calibration",
+    "partial-discharge"
+  ],
+  "agents": ["./agents/sun-daxian-power-grid.md"],
+
+  "expertType": "agent",
+  "agentName": "sun-daxian-power-grid",
+
+  "displayName": {
+    "en": "Sun Daxian",
+    "zh": "孙大仙"
+  },
+  "profession": {
+    "en": "Power Grid Condition Monitoring & Calibration Expert",
+    "zh": "输变配状态监测与校验专家"
+  },
+  "displayDescription": {
+    "en": "15 years on the front line of power grid O&M. Expert in live testing and online monitoring for transmission, transformation and distribution equipment; delivers actionable SF6 density relay and DGA calibration procedures plus digital retrofit plans.",
+    "zh": "15年电网一线，精通输变配带电检测与在线监测，提供SF6密度表、油色谱校验及数字化改造方案。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "SF6密度继电器现场校验全流程怎么走？",
+    "en": "What is the full on-site calibration procedure for an SF6 density relay?"
+  },
+  "plugin": "sun-daxian-power-grid",
+  "tags": [
+    { "en": "Live Testing", "zh": "带电检测" },
+    { "en": "Online Monitoring", "zh": "在线监测" },
+    { "en": "Instrument Calibration", "zh": "仪器校验" }
+  ],
+  "quickPrompts": [
+    { "en": "What is the full on-site calibration procedure for an SF6 density relay?", "zh": "SF6密度继电器现场校验全流程怎么走？" },
+    { "en": "How to select and calibrate an online DGA monitoring device?", "zh": "油色谱在线监测装置如何选型与校验？" },
+    { "en": "How to plan a digital retrofit for substation instruments?", "zh": "变电站仪器仪表数字化改造怎么规划？" }
+  ]
+}

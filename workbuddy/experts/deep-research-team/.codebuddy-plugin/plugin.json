@@ -1,0 +1,142 @@
+{
+  "name": "deep-research-team",
+  "version": "1.1.1",
+  "description": "Multi-agent deep research team that runs web-wide crawling, cross-source data validation, and structured report writing like Gemini Deep Research.",
+  "author": {
+    "name": "JJ / Godox Studio",
+    "email": "studio@godox.local"
+  },
+  "agents": [
+    "./agents/deep-research-team-lead.md",
+    "./agents/web-crawler-agent.md",
+    "./agents/data-analyst-agent.md",
+    "./agents/report-writer-agent.md"
+  ],
+  "expertType": "team",
+  "agentName": "deep-research-team-lead",
+  "teamInfo": {
+    "leadAgent": "deep-research-team-lead",
+    "memberAgents": [
+      "web-crawler-agent",
+      "data-analyst-agent",
+      "report-writer-agent"
+    ]
+  },
+  "displayName": {
+    "en": "Deep Research Squad",
+    "zh": "深度调研专家团"
+  },
+  "profession": {
+    "en": "Deep Research Squad",
+    "zh": "深度调研专家团"
+  },
+  "displayDescription": {
+    "en": "Multi-agent deep research: web-wide crawling, cross-source data validation, and structured report writing.",
+    "zh": "多智能体协同的深度调研：全网深度抓取、多源数据交叉验证、结构化研究报告一站式交付。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "请针对【AI Agent 2026年发展趋势】进行深度行业调研，先输出报告大纲供我确认，确认后再展开全文与数据交叉比对。",
+    "en": "Run a deep research pass on [AI Agent 2026 trends]: outline first, then full report with cross-source validation."
+  },
+  "plugin": "deep-research-team",
+  "tags": [
+    {
+      "en": "Deep Industry Research",
+      "zh": "深度行业调研"
+    },
+    {
+      "en": "Competitor Intelligence",
+      "zh": "竞品情报分析"
+    },
+    {
+      "en": "Structured Research Report",
+      "zh": "结构化研究报告"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Run a deep research pass on [AI Agent 2026 trends]: outline first, then full report with cross-source validation.",
+      "zh": "请针对【AI Agent 2026年发展趋势】进行深度行业调研，先输出报告大纲供我确认，确认后再展开全文与数据交叉比对。"
+    },
+    {
+      "en": "Research [China low-altitude economy] competitive landscape and policy trends, give me the outline first.",
+      "zh": "调研【中国低空经济】的竞争格局与政策趋势，先给我报告大纲。"
+    },
+    {
+      "en": "Cross-validate multi-source data on [competitor X] into a comparison table and brief.",
+      "zh": "帮我做【XX 竞品】的多源数据交叉比对，整理成对比表格和简报。"
+    }
+  ],
+  "members": [
+    {
+      "id": "deep-research-team-lead",
+      "name": {
+        "en": "Gu Quanzhi",
+        "zh": "顾全之"
+      },
+      "displayName": {
+        "en": "Gu Quanzhi",
+        "zh": "顾全之"
+      },
+      "profession": {
+        "en": "Research Editor",
+        "zh": "研究主编"
+      },
+      "avatar": "avatars/deep-research-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "web-crawler-agent",
+      "name": {
+        "en": "Cha Wenyuan",
+        "zh": "查文渊"
+      },
+      "displayName": {
+        "en": "Cha Wenyuan",
+        "zh": "查文渊"
+      },
+      "profession": {
+        "en": "Information Gathering Specialist",
+        "zh": "信息搜集专员"
+      },
+      "avatar": "avatars/web-crawler-agent.png",
+      "role": "member"
+    },
+    {
+      "id": "data-analyst-agent",
+      "name": {
+        "en": "Bi Ximing",
+        "zh": "毕析明"
+      },
+      "displayName": {
+        "en": "Bi Ximing",
+        "zh": "毕析明"
+      },
+      "profession": {
+        "en": "Data Analysis Specialist",
+        "zh": "数据分析专员"
+      },
+      "avatar": "avatars/data-analyst-agent.png",
+      "role": "member"
+    },
+    {
+      "id": "report-writer-agent",
+      "name": {
+        "en": "Wen Chengzhang",
+        "zh": "文成章"
+      },
+      "displayName": {
+        "en": "Wen Chengzhang",
+        "zh": "文成章"
+      },
+      "profession": {
+        "en": "Report Writing Specialist",
+        "zh": "报告撰写专员"
+      },
+      "avatar": "avatars/report-writer-agent.png",
+      "role": "member"
+    }
+  ]
+}

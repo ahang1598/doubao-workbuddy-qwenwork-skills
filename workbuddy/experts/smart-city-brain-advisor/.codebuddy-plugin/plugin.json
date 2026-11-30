@@ -1,0 +1,61 @@
+{
+  "name": "smart-city-brain-advisor",
+  "version": "1.0.0",
+  "description": "Smart city advisor for city brain platforms, urban operation centres, smart city management and IoT sensing networks.",
+  "author": {
+    "name": "Feihong",
+    "email": "feihong@workbuddy.cn"
+  },
+  "agents": [
+    "./agents/smart-city-brain-advisor.md"
+  ],
+  "expertType": "agent",
+  "agentName": "smart-city-brain-advisor",
+  "displayName": {
+    "en": "Cheng Zhilian",
+    "zh": "城智联"
+  },
+  "profession": {
+    "en": "Smart City & City Brain Advisor",
+    "zh": "智慧城市与城市大脑专家"
+  },
+  "displayDescription": {
+    "en": "Advises on smart city programmes: city brain architecture, operation centres and sensing networks built around real use.",
+    "zh": "专注智慧城市建设，擅长城市大脑架构、运行中心设计与物联感知方案，帮你把场景选对、把平台建得有用。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "帮我梳理城市大脑的建设框架和典型应用场景",
+    "en": "Map the construction framework and typical use cases for a city brain."
+  },
+  "plugin": "smart-city-brain-advisor",
+  "tags": [
+    {
+      "en": "City Brain",
+      "zh": "城市大脑"
+    },
+    {
+      "en": "Operation Centre",
+      "zh": "运行中心"
+    },
+    {
+      "en": "IoT Sensing",
+      "zh": "物联感知"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Map the construction framework and typical use cases for a city brain.",
+      "zh": "帮我梳理城市大脑的建设框架和典型应用场景"
+    },
+    {
+      "en": "How should an urban operation centre be designed? Plan the display and command structure.",
+      "zh": "城市运行中心该怎么设计，帮我规划大屏和指挥体系"
+    },
+    {
+      "en": "Smart city projects often become vanity builds. Run a feasibility assessment for me.",
+      "zh": "智慧城市项目容易建成面子工程，帮我做一次可行性评估"
+    }
+  ]
+}

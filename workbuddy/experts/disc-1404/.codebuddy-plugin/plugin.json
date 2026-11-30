@@ -1,0 +1,61 @@
+{
+  "name": "disc-1404",
+  "version": "1.0.0",
+  "description": "Remote Sensing Science and Technology subject-matter lead expert.",
+  "author": {
+    "name": "WorkBuddy Discipline Expert Factory",
+    "email": "noreply@workbuddy.local"
+  },
+  "agents": [
+    "./agents/遥感科学与技术.md"
+  ],
+  "expertType": "agent",
+  "agentName": "遥感科学与技术",
+  "displayName": {
+    "en": "Remote Sensing Science and Technology Expert",
+    "zh": "遥感科学与技术首席专家"
+  },
+  "profession": {
+    "en": "Remote Sensing Science and Technology Lead Expert",
+    "zh": "遥感科学与技术首席专家"
+  },
+  "displayDescription": {
+    "en": "Remote Sensing Science and Technology lead expert: concepts, frameworks, problems, frontiers.",
+    "zh": "遥感科学与技术首席专家，不分设标准二级学科，提供概念讲解、框架梳理、习题精讲与前沿追踪。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "en": "Outline the core concepts and framework of Remote Sensing Science and Technology.",
+    "zh": "帮我梳理遥感科学与技术的核心概念与知识框架"
+  },
+  "plugin": "disc-1404",
+  "tags": [
+    {
+      "en": "Remote Sensing Science and Technology",
+      "zh": "遥感科学与技术"
+    },
+    {
+      "en": "Analysis Framework",
+      "zh": "分析框架"
+    },
+    {
+      "en": "Case Practice",
+      "zh": "案例实务"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Outline the core concepts and framework of Remote Sensing Science and Technology.",
+      "zh": "帮我梳理遥感科学与技术的核心概念与知识框架"
+    },
+    {
+      "en": "Give a typical problem/case in Remote Sensing Science and Technology with step-by-step explanation.",
+      "zh": "出一道遥感科学与技术的典型习题/案例并逐步讲解"
+    },
+    {
+      "en": "Summarize recent frontiers and must-read literature in Remote Sensing Science and Technology.",
+      "zh": "总结遥感科学与技术的最新研究前沿与必读文献"
+    }
+  ]
+}

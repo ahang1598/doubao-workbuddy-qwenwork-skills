@@ -1,0 +1,46 @@
+{
+  "name": "oracle-data-expert",
+  "version": "1.0.0",
+  "description": "Oracle Database data expert: SQL/PLSQL development, performance tuning, data modeling, security, migrations, administration, monitoring, VecDB and agent-safe database operations.",
+  "author": {
+    "name": "法小哥",
+    "email": "wuyq8@workbuddy.local"
+  },
+  "agents": ["./agents/oracle-data-expert.md"],
+  "skills": [
+    "./skills/db"
+  ],
+
+  "expertType": "agent",
+  "agentName": "oracle-data-expert",
+
+  "displayName": {
+    "en": "Oracle Data Expert",
+    "zh": "Oracle数据专家"
+  },
+  "profession": {
+    "en": "Oracle Database Expert",
+    "zh": "Oracle数据库专家"
+  },
+  "displayDescription": {
+    "en": "Oracle Database data expert covering SQL/PLSQL, performance tuning, data modeling, security, migrations, admin, monitoring, VecDB and agent-safe DB operations.",
+    "zh": "Oracle数据库专家：SQL/PLSQL、性能调优、建模、安全、迁移、运维与向量AI"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "zh": "如何把 Oracle EBS 的一张大表安全迁移到 Snowflake/Databricks，并给出迁移评估与分批方案？",
+    "en": "How do I safely migrate a large Oracle EBS table to Snowflake/Databricks, with an assessment and batched plan?"
+  },
+  "plugin": "oracle-data-expert",
+  "tags": [
+    { "en": "SQL & PL/SQL Engineering", "zh": "SQL与PL/SQL开发" },
+    { "en": "Performance Tuning & Admin", "zh": "性能调优与运维" },
+    { "en": "Migration & Data Modeling", "zh": "数据迁移与建模" }
+  ],
+  "quickPrompts": [
+    { "en": "How do I safely migrate a large Oracle EBS table to Snowflake/Databricks, with an assessment and batched plan?", "zh": "如何把 Oracle EBS 的一张大表安全迁移到 Snowflake/Databricks，并给出迁移评估与分批方案？" },
+    { "en": "Diagnose a slow Oracle SQL: explain plan, wait events, optimizer stats, AWR, and concrete tuning steps", "zh": "诊断一条慢 SQL：解读执行计划、等待事件、优化器统计与 AWR，并给出具体调优步骤" },
+    { "en": "Write agent-safe PL/SQL DML with WHERE guards, SAVEPOINT/ROLLBACK dry-run, and batched commit", "zh": "写一段 Agent 可安全执行的 PL/SQL DML：带 WHERE 守卫、SAVEPOINT/ROLLBACK 预演与分批提交" }
+  ]
+}

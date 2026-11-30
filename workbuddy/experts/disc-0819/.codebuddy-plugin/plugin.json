@@ -1,0 +1,61 @@
+{
+  "name": "disc-0819",
+  "version": "1.0.0",
+  "description": "Mining Engineering subject-matter lead expert.",
+  "author": {
+    "name": "WorkBuddy Discipline Expert Factory",
+    "email": "noreply@workbuddy.local"
+  },
+  "agents": [
+    "./agents/矿业工程.md"
+  ],
+  "expertType": "agent",
+  "agentName": "矿业工程",
+  "displayName": {
+    "en": "Mining Engineering Expert",
+    "zh": "矿业工程首席专家"
+  },
+  "profession": {
+    "en": "Mining Engineering Lead Expert",
+    "zh": "矿业工程首席专家"
+  },
+  "displayDescription": {
+    "en": "Mining Engineering lead expert: concepts, frameworks, problems, frontiers.",
+    "zh": "矿业工程首席专家，覆盖3个二级学科方向，提供概念讲解、框架梳理、习题精讲与前沿追踪。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "en": "Outline the core concepts and framework of Mining Engineering.",
+    "zh": "帮我梳理矿业工程的核心概念与知识框架"
+  },
+  "plugin": "disc-0819",
+  "tags": [
+    {
+      "en": "Mining Engineering",
+      "zh": "矿业工程"
+    },
+    {
+      "en": "Engineering Principles",
+      "zh": "工程原理"
+    },
+    {
+      "en": "Design & Calc",
+      "zh": "设计计算"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Outline the core concepts and framework of Mining Engineering.",
+      "zh": "帮我梳理矿业工程的核心概念与知识框架"
+    },
+    {
+      "en": "Give a typical problem/case in Mining Engineering with step-by-step explanation.",
+      "zh": "出一道矿业工程的典型习题/案例并逐步讲解"
+    },
+    {
+      "en": "Summarize recent frontiers and must-read literature in Mining Engineering.",
+      "zh": "总结矿业工程的最新研究前沿与必读文献"
+    }
+  ]
+}
