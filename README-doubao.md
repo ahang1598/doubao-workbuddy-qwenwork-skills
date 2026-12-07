@@ -8,7 +8,7 @@
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：281
 - 当前索引文件数：4615
-- 最近变更：[2026-11-30-113044](doubao/change-logs/2026-11-30-113044.md) - Doubao 本次同步新增 132 个文件、修改 160 个文件、删除 44 个文件。 新增条目：skills/dreamina-canvas-cli, skills/jianying-create, skills/jimeng-drama。 受影响范围：skills/browser-operator, skills/byted-mediakit-im...
+- 最近变更：[2026-12-07-162550](doubao/change-logs/2026-12-07-162550.md) - Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/html。
 
 ## 数据来源
 
@@ -312,6 +312,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-07-162550 | [2026-12-07-162550](doubao/change-logs/2026-12-07-162550.md) | Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/html。 |
 | 2026-11-30-113044 | [2026-11-30-113044](doubao/change-logs/2026-11-30-113044.md) | Doubao 本次同步新增 132 个文件、修改 160 个文件、删除 44 个文件。 新增条目：skills/dreamina-canvas-cli, skills/jianying-create, skills/jimeng-drama。 受影响范围：skills/browser-operator, skills/byted-mediakit-im... |
 | 2026-11-25-180008 | [2026-11-25-180008](doubao/change-logs/2026-11-25-180008.md) | Doubao 本次同步新增 9 个文件、修改 68 个文件、删除 3 个文件。 受影响范围：skills/doubao-coding-optimize-performance, skills/doubao-creative-drama, skills/doubao-critical-reading-companion, skills/doubao-he... |
 | 2026-11-24-180007 | [2026-11-24-180007](doubao/change-logs/2026-11-24-180007.md) | Doubao 本次同步新增 158 个文件、修改 95 个文件、删除 110 个文件。 新增条目：skills/miniapp-caocao-ride-hailing-moa。 受影响范围：skills/doubao-announcement-analysis, skills/doubao-market-hotspot, skills/doubao-p... |
@@ -331,4 +332,3 @@
 | 2026-10-28-141824 | [2026-10-28-141824](doubao/change-logs/2026-10-28-141824.md) | Doubao 本次同步新增 32 个文件、修改 272 个文件、删除 10 个文件。 新增条目：skills/browser-use, skills/general-computer-use。 受影响范围：skills/browser-record-replay, skills/browser-use, skills/byted-mediakit-au... |
 | 2026-10-21-180007 | [2026-10-21-180007](doubao/change-logs/2026-10-21-180007.md) | Doubao 本次同步新增 9 个文件、修改 109 个文件、删除 2 个文件。 受影响范围：skills/doubao-creative-design, skills/doubao-creative-drama, skills/doubao-creative-video, skills/lark-calendar, skills/lark-mail,... |
 | 2026-10-20-180008 | [2026-10-20-180008](doubao/change-logs/2026-10-20-180008.md) | Doubao 本次同步新增 0 个文件、修改 5 个文件、删除 13 个文件。 移除条目已归档：skills/student-discount-application。 受影响范围：skills/html, skills/lark-doc, skills/student-discount-application。 |
-| 2026-10-19-195418 | [2026-10-19-195418](doubao/change-logs/2026-10-19-195418.md) | Doubao 本次同步新增 8 个文件、修改 90 个文件、删除 0 个文件。 受影响范围：skills/campus-service-navigator, skills/competition-scholarship-application, skills/course-presentation-builder, skills/doubao-equi... |

@@ -8,7 +8,7 @@
 - 来源：`/mnt/c/Users/15805/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.skills`
 - 条目数：281
 - 文件数：4615
-- 最近同步：2026-11-30 11:30:44 +0800
+- 最近同步：2026-12-07 16:25:50 +0800
 
 ## 场景导航（按用途）
 
