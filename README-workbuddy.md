@@ -8,7 +8,7 @@
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：663
 - 当前索引文件数：18383
-- 最近变更：[2026-12-07-180007](workbuddy/change-logs/2026-12-07-180007.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 最近变更：[2026-12-08-180008](workbuddy/change-logs/2026-12-08-180008.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -731,6 +731,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-08-180008 | [2026-12-08-180008](workbuddy/change-logs/2026-12-08-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-07-180007 | [2026-12-07-180007](workbuddy/change-logs/2026-12-07-180007.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-30-180005 | [2026-11-30-180005](workbuddy/change-logs/2026-11-30-180005.md) | WorkBuddy 本次同步新增 246 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/chip-tech-explainer, experts/deep-research-team, experts/disc-0819, experts/disc-1404, experts/instrument-expert, expert... |
 | 2026-11-30-113044 | [2026-11-30-113044](workbuddy/change-logs/2026-11-30-113044.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -750,4 +751,3 @@
 | 2026-10-29-180008 | [2026-10-29-180008](workbuddy/change-logs/2026-10-29-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-10-28-180005 | [2026-10-28-180005](workbuddy/change-logs/2026-10-28-180005.md) | WorkBuddy 本次同步新增 15 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/miniprogram-studio。 受影响范围：experts/miniprogram-studio, skills/prompt-engineering-expert。 |
 | 2026-10-20-180008 | [2026-10-20-180008](workbuddy/change-logs/2026-10-20-180008.md) | WorkBuddy 本次同步新增 85 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/vibe-knowledge-film。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-10-17-180008 | [2026-10-17-180008](workbuddy/change-logs/2026-10-17-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 0 个文件、删除 30 个文件。 移除条目已归档：cb_teams_experts/ardot-design-generator。 受影响范围：cb_teams_experts/ardot-design-generator。 |
