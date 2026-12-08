@@ -25,7 +25,7 @@
           </span>
           <div>
             <h1 id="page-title">直播实时质检工作台</h1>
-            <p id="page-context" class="page-context">持续监测直播内容，实时展示质检结果</p>
+            <p id="page-context" class="page-context"></p>
           </div>
         </div>
         <div class="lite-edition"><span>Lite 体验版</span></div>
@@ -105,14 +105,14 @@
                 </div>
               </div>
             </header>
-            <div class="risk-overview" aria-label="风险概览">
+            <div id="risk-overview" class="risk-overview" aria-label="风险概览" hidden>
               <div><span>本页命中</span><strong id="risk-total">0</strong></div>
               <div><span title="已加载的确认命中和待复核记录涉及的规则，按规则去重；不随筛选变化">本页涉及规则</span><strong id="risk-rules">0</strong></div>
               <div><span title="相对直播开始时间">最新命中时点</span><strong id="risk-latest">—</strong></div>
               <div><span>主要命中规则</span><strong id="risk-top">—</strong></div>
             </div>
             <p id="audit-status-note" class="audit-scope" role="status" hidden></p>
-            <div class="rule-filter-row" aria-label="按规则类型筛选">
+            <div id="risk-filters" class="rule-filter-row" aria-label="按规则类型筛选" hidden>
               <div id="rule-filter" class="rule-filter" role="group">
                 <button class="rule-filter-chip active" type="button" data-rule="all" aria-pressed="true">全部</button>
               </div>

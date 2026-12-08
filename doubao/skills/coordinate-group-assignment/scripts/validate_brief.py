@@ -104,8 +104,8 @@ def main() -> int:
             for field in ("member_id", "task_id", "draft_content", "claims", "evidence"):
                 value = contribution.get(field)
                 if field in {"claims", "evidence"}:
-                    if not isinstance(value, list) or not value:
-                        errors.append(f"{prefix}.{field} must be a non-empty list")
+                    if not isinstance(value, list) or (field == "claims" and not value):
+                        errors.append(f"{prefix}.{field} must be a {'non-empty ' if field == 'claims' else ''}list")
                 elif not isinstance(value, str) or not value.strip():
                     errors.append(f"{prefix}.{field} must be a non-empty string")
 

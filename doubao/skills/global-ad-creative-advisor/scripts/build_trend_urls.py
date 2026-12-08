@@ -227,7 +227,7 @@ def build_plan(markets, domains, texts, keywords, hashtags, fb_accounts=(), ig_a
             tags.append(kw)  # 同时为每个关键词派生一个话题页
             add("yt-search", market, kw, *yt_search_url(kw, market))
             # FB 不做 Watch 主动搜索（红线），只通过下方 fb-account 已知公开主页直链采集
-        for tag in dict.fromkeys(tags):  # 去重保序
+        for tag in dict.fromkeys(_hashtag_slug(t) for t in tags):  # 归一化后去重保序
             # TT 话题页允许开放发现；IG 标签/Explore 对未登录关闭、不主动探查（红线），不生成 ig-tag
             add("tt-tag", market, "#" + _hashtag_slug(tag), *tt_tag_url(tag))
         for acc in fb_accounts:
@@ -359,7 +359,10 @@ def main(argv=None):
     else:
         if not args.source:
             raise ValueError("单入口模式需要 --source，或改用 --plan 批量生成")
-        market = normalize_markets([args.market])[0]
+        markets = normalize_markets([args.market])
+        if len(markets) != 1:
+            raise ValueError("单入口 --market 需对应一个国家；区域预设请用 --plan --markets")
+        market = markets[0]
         kw = args.keyword[0] if args.keyword else None
         s = args.source
         if s == "tt-search":

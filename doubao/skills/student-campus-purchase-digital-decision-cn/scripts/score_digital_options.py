@@ -135,7 +135,7 @@ def main() -> int:
             if not isinstance(constraints, dict):
                 raise ValueError(f"{name}.hard_constraints 必须是对象")
             failed_constraints = []
-            unknown_constraints = []
+            unknown_constraints = [] if constraints else ["hard_constraints"]
             for key, value in constraints.items():
                 nonempty_string(key, f"{name}.hard_constraints 键")
                 if value is False:
@@ -175,7 +175,7 @@ def main() -> int:
             price_source = candidate.get("price_source")
             price_access_method = candidate.get("price_access_method")
             price_authorization_status = candidate.get("price_authorization_status")
-            dynamic_price_missing = False
+            dynamic_price_missing = price is None and weights.get("price_value", 0) > 0
             dynamic_price_authorization_unavailable = False
             if price is not None:
                 price = finite_number(price, f"{name}.price", 0, MAX_AMOUNT)

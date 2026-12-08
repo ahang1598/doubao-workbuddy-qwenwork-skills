@@ -93,6 +93,13 @@
 - `allow_edit_and_modify_option_fields` 仅支持 `select`；无获授权字段时必须为 `[]`。
 - `allow_edit_and_download_file_fields` 仅在 `field_perm_mode=specify` 时设置；无对应授权时省略。
 
+附件下载或导出权限同时依赖两级开关：
+
+1. 在目标表的 `field_rule.allow_edit_and_download_file_fields` 列出获授权的附件字段名，并使用 `field_perm_mode: "specify"`。
+2. 为同一角色设置 `base_rule_map.download: true`。该总开关关闭时，即使字段权限已保存，附件下载或导出也不会生效。更新时保留其他 Base 级权限的原值。
+
+`base_rule_map.download: true` 开关同时控制创建副本、下载和打印。用户明确禁止其中任一项时，将该角色的 `base_rule_map.download` 设为 `false`，并告知用户这三项都会关闭。
+
 #### 新增记录与部分字段持续编辑的组合
 
 允许新增且仅金额、日期可持续修改时，其他可写字段用 `create`，自动编号用 `read`；仍须按 [TableRule](#数据表权限-tablerule) 补齐。

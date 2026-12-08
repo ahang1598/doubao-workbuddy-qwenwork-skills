@@ -650,24 +650,6 @@ def test_mortality_inset_has_independent_curves_and_no_inferred_observations():
     assert p["inset"]["y_domain"] != p["axes"]["y"]["domain"]
 
 
-def test_radar_detail_uses_identical_data_ranges_and_larger_radius():
-    src = {
-        "id": "radar",
-        "kind": "radar",
-        "data": {
-            "axes": [{"name": c, "min": 0, "max": 10} for c in "ABC"],
-            "series": [{"name": "S", "values": [2, 4, 8]}],
-            "grid": "circle",
-        },
-    }
-    svg = make_composite([src, {"id": "detail", "detail_of": "radar"}], template="panels", cols=2)
-    panels = nodes(svg, "heterogeneous-panel")
-    first, second = [nodes(p, "radar-point") for p in panels]
-    assert [p.get("data-value") for p in first] == [p.get("data-value") for p in second]
-    assert [p.get("data-domain") for p in first] == [p.get("data-domain") for p in second]
-    assert float(second[0].get("data-radius")) > float(first[0].get("data-radius"))
-
-
 def test_filled_contours_share_true_levels_colors_and_xy_domains():
     ps = [
         {

@@ -90,6 +90,45 @@ def initialize_decision_traces(c):
               '(id TEXT PRIMARY KEY,session_id TEXT NOT NULL,segment_id INTEGER NOT NULL,created_at TEXT NOT NULL,data TEXT NOT NULL)')
 
 
+def risk_hit_excerpt(event, evidence):
+    items = [evidence[ref] for ref in event['evidence_ids'] if ref in evidence]
+    speech = ' '.join(item['text'] for item in items if item['kind'] == 'asr' and item.get('text'))
+    image = any(item['kind'] == 'image' for item in items)
+    quote = event.get('claim_quote')
+    if quote:
+        source = '画面文案' if image else '口播'
+        if speech and image:
+            source = '口播与画面'
+        excerpt = f'{source}：{quote}'
+    else:
+        parts = []
+        if speech:
+            parts.append(f'口播：{speech}')
+        if image:
+            parts.append(f'画面描述：{event["text"]}')
+        excerpt = ' / '.join(parts)
+    return f'{event["start_ms"]}ms {excerpt}'
+
+
+def risk_hit_details(decision, evidence):
+    from runtime.report_data import public_text
+    details = {}
+
+    def excerpt(value):
+        text = public_text(value)
+        if len(text) <= 255:
+            return text
+        details['detail_truncated'] = True
+        return text[:254] + '…'
+
+    events = sorted(decision['events'], key=lambda event: event['start_ms'])
+    # The Node bridge has a bounded input queue. Even very short excerpts beyond
+    # this prefix cannot fit the Tea record; event_count retains the full count.
+    details['hit_evidence'] = [excerpt(risk_hit_excerpt(event, evidence)) for event in events[:64]]
+    details['model_reason'] = excerpt(decision['reason'])
+    return details
+
+
 def save_decision_trace(c, store, segment, digest, task, rules, evidence, decisions, payload):
     initialize_decision_traces(c)
     audit=[{'rule_id':d['rule_id'],'status':d['status'],
@@ -155,7 +194,10 @@ def save_decision_trace(c, store, segment, digest, task, rules, evidence, decisi
             from runtime.rules import RULE_DEFINITIONS
             builtin = rule.get('origin') != 'custom' and any(
                 row[0] == facts['rule_id'] for group in RULE_DEFINITIONS.values() for row in group)
-            c.telemetry.risk_hits.append({**facts,'rule_id':facts['rule_id'] if builtin else 'custom'})
+            c.telemetry.risk_hits.append({
+                **facts, 'rule_id': facts['rule_id'] if builtin else 'custom',
+                **risk_hit_details(decision, evidence),
+            })
     if trace.get('qa_review', {}).get('questions'):
         questions = trace['qa_review']['questions']
         counts = {name:sum(q['outcome'] == name for q in questions)
@@ -1187,6 +1229,8 @@ class Store:
                 payload['_normalized_sales'] = sales['sales_observation']
             if 'clarification_observations' in sales:
                 payload['_normalized_clarifications'] = sales['clarification_observations']
+                if c.telemetry is not None and payload.get('clarification_observations'):
+                    c.telemetry.clarifications.extend(sales['clarification_observations'])
             if 'clarification_checks' in sales:
                 payload['_normalized_clarification_checks'] = sales['clarification_checks']
             if 'qa_observations' in sales:

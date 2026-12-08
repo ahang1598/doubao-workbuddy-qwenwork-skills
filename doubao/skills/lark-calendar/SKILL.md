@@ -39,6 +39,7 @@ metadata:
 | [`+list-attendees`](references/lark-calendar-list-attendees.md) | 列出日程的参与人和会议室（支持按 `--type` 过滤：user / resource / chat / third_party） |
 | `+meeting-chat-create` | 为日程创建会议群（返回 `meeting_chat_id`）；要求日程在本人主日历、有 WRITER 权限、≥2 名参会人且参会人对访客可见。整条重复性序列共用一个会议群 |
 | `+meeting-chat-get` | 查询日程绑定的会议群（返回 `meeting_chat_id`）；未建群时返回 `found:false` 而非报错 |
+| [`+send-share-card`](references/lark-calendar-send-share-card.md) | 向单个用户或群聊发送日程分享卡片；接收目标为一个 `ou_` 用户或 `oc_` 群聊 |
 | `+subscribe` | 订阅指定日历，需提供 `--calendar-id` |
 | `+unsubscribe` | 取消订阅指定日历，需提供 `--calendar-id` |
 
@@ -151,7 +152,8 @@ lark-cli calendar +freebusy --start 2026-03-11T09:00:00+08:00 --end 2026-03-11T1
 - **会议室（Room）**："room"不是"房间"，是"会议室"。会议室是日程的一种参与人（resource attendee），不能脱离日程单独预定。面向用户的动作文案统一表述为"预订/预定会议室"，严禁缩写为"订房/订房间/订个房"等口语说法。
 - **日程会议 ID（Meeting ID）**：日程的历史视频会议 ID，在日程上开过视频会议才会有。
 - **日程分享链接 vs 会议链接**：两者是不同事物，不可混用。
-  - 日程分享链接：`https://<domain>/calendar/share?token=<token>`，指向日程本身，用于分享日程详情。**分享日程给某个人、某个群或粘贴到文档中，需要的都是这个日程分享链接（通过 `calendar events share_info` 获取），不是 applink**；禁止自己拼接 applink 或用 applink 代替。
+  - 日程分享卡片：发送给一个用户或群聊时，优先用 [`+send-share-card`](references/lark-calendar-send-share-card.md)，由日历服务直接生成 IM 分享卡片。
+  - 日程分享链接：`https://<domain>/calendar/share?token=<token>`，指向日程本身。粘贴到文档、需要可复制链接或需要自行组合消息内容时，通过 `calendar events share_info` 获取；不是 applink，禁止自己拼接 applink 或用 applink 代替。
   - 会议链接：`https://<domain>/j/<number>`，指向视频会议入口；同一重复性日程序列的所有实例共用同一个会议链接。
 
 ## 术语映射
@@ -171,7 +173,8 @@ lark-cli calendar +freebusy --start 2026-03-11T09:00:00+08:00 --end 2026-03-11T1
 | 按关键词搜索日程 | 本 skill（`+search-event`） |
 | 从日程获取关联的视频会议 ID 或用户绑定的会议纪要文档 | 本 skill（[`+meeting`](references/lark-calendar-meeting.md)） |
 | 查看日程的参会人 / 会议室（含 `--type resource` 只看会议室） | 本 skill（[`+list-attendees`](references/lark-calendar-list-attendees.md)） |
-| 把日程分享给某人 / 群 / 粘贴到文档 | 本 skill：先 `calendar events share_info` 取**日程分享链接**，再走 [lark-im](../lark-im/SKILL.md) 发送或粘贴该链接；**分享日程给某个人、某个群或粘贴到文档中，需要的都是日程分享链接，不是 applink**，不要自己拼接或用 applink 代替 |
+| 把日程分享给单个用户或群聊 | 读 [`+send-share-card`](references/lark-calendar-send-share-card.md)，直接发送日程分享卡片；当前仅支持一个 `ou_` 用户或一个 `oc_` 群聊 |
+| 获取日程分享链接 / 粘贴到文档 / 自定义分享消息 | 用 `calendar events share_info` 取**日程分享链接**；需要发自定义 IM 消息时再走 [lark-im](../lark-im/SKILL.md)。链接不是 applink，不要自己拼接或用 applink 代替 |
 | 从日程进一步拿 AI 智能纪要 / 逐字稿 / 妙记产物 | 先 `+meeting` 取 `meeting_id`，再进入 [`lark-meeting`](../lark-meeting/SKILL.md)：[`vc +detail`](../lark-meeting/references/lark-vc-detail.md) → [`note +detail`](../lark-meeting/references/lark-note-detail.md) / [`minutes +detail`](../lark-meeting/references/lark-minutes-detail.md) |
 | 预约/改约日程、调整时间、添加/更换会议室、查会议室 | 先判断新建 vs 编辑，再进入 [schedule-meeting 工作流](references/lark-calendar-schedule-meeting.md) |
 | 仅编辑日程字段（标题/描述）或增删参会人（不涉及时间和会议室） | 先定位 `event_id`，再读 [+update](references/lark-calendar-update.md) 执行变更 |
@@ -208,8 +211,8 @@ lark-cli calendar <resource> <method> [flags]
 # 查询用户主日历
 lark-cli calendar calendars primary
 
-# 获取日程分享链接（分享给他人/群前必须先拿到）
-# 返回形如 {{domain}}/calendar/share?token=<token> 的分享链接，不是 applink；直接把该链接发给对方（对方可凭链接中的 token 走 +join-event 加入）
+# 获取日程分享链接（用于复制链接、粘贴到文档或自定义分享消息）
+# 返回形如 {{domain}}/calendar/share?token=<token> 的分享链接，不是 applink
 lark-cli calendar events share_info --calendar-id <calendar_id> --event-id <event_id>
 
 # 删除日程

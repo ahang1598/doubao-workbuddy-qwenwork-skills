@@ -1,11 +1,13 @@
 # AI 新闻源推荐列表
 
-## Newsletter / 周报（信息密度最高 🔑）
+以下是检索候选入口，并非实时可用性或报道准确性的保证。按主题选用；周报/榜单用于发现，事实追到事件原页，社区讨论用于观察热度。具体日期、数字和状态按 SKILL.md 核验，不把栏目入口直接作为事件证据。
+
+## Newsletter / 周报（聚合线索）
 
 | 来源 | 网址 | 特点 |
 |------|------|------|
-| Last Week in AI | lastweekin.ai / medium.com/last-week-in-ai | 每周最全面的 AI 新闻汇总 |
-| The Batch (Andrew Ng) | deeplearning.ai/the-batch | 权威周报 |
+| Last Week in AI | lastweekin.ai / medium.com/last-week-in-ai | AI 新闻周度汇总候选 |
+| The Batch (Andrew Ng) | deeplearning.ai/the-batch | AI 周报候选 |
 | Import AI (Jack Clark) | importai.net | Anthropic 联创的 AI 周报 |
 | Platformer (Casey Newton) | platformer.news | 科技深度分析，覆盖 AI |
 | The Neuron | theneurondaily.com | 每日 AI 简报 |
@@ -18,7 +20,7 @@
 
 | 来源 | 网址 | 特点 |
 |------|------|------|
-| Gary Marcus | garymarcus.substack.com | AI 批评性分析，常首发安全/争议话题 |
+| Gary Marcus | garymarcus.substack.com | AI 批评性分析、安全与争议话题 |
 | Simon Willison | simonwillison.net | LLM 安全、工具生态，社区现象第一手报道 |
 | Ethan Mollick | oneusefulthing.substack.com | Wharton 教授，AI 应用洞察 |
 | Lenny's Newsletter | lennysnewsletter.com | AI 产品/增长 |
@@ -90,7 +92,7 @@
 
 | 来源 | 网址 | 特点 |
 |------|------|------|
-| GitHub Trending | github.com/trending | 热门项目，必查 |
+| GitHub Trending | github.com/trending | 社区/开源任务的热门线索，需追到仓库与近期活动 |
 | Product Hunt AI | producthunt.com/topics/artificial-intelligence | 新产品发布 |
 | Awesome LLM | github.com/Hannibal046/Awesome-LLM | LLM 资源汇总 |
 | Hugging Face Models | huggingface.co/models | 新模型发布 |
@@ -98,6 +100,8 @@
 ## 搜索关键词矩阵
 
 每个维度对应的推荐搜索词：
+
+这是可选词库，不要求每题覆盖全部维度或达到固定搜索次数。国内外社区专题应分别发现两边项目，再用仓库/官方发布核对用途与近期变化。
 
 **Newsletter/周报**：
 - `"last week in AI" [月份 年份]`
@@ -109,6 +113,9 @@
 - `"AI trending" site:reddit.com`
 - `"GitHub trending AI"`
 - `AI "everyone is talking about"`
+- `AI 开源 项目 本周`
+- `site:modelscope.cn 社区 项目`
+- `site:v2ex.com AI 工具 发布`
 
 **产品发布**：
 - `"AI model release" OR "LLM launch" [月份]`

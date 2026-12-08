@@ -9,7 +9,6 @@ import pytest
 from scripts.gen_svg_charts import (
     chart_slide,
     make_dumbbell,
-    make_gantt,
     make_grouped_bar,
     make_scatter,
     make_stress_strain,
@@ -85,79 +84,6 @@ def test_p_values_threshold_strings_and_float_warning():
         warnings.simplefilter("always")
         chart_slide("dumbbell", 40, 100, 600, 300, rows=rows, diagnostics=True)
     assert any("p='<0.05'" in str(w.message) for w in caught)
-
-
-# --- charts: gantt ---------------------------------------------------------------------------------------
-
-TRIALS = [
-    ("Resmetirom MAESTRO-NASH", "2019-03-01", "2023-12-31", "Phase 3"),
-    ("Semaglutide ESSENCE", "2021-04-01", "2024-11-30", "Phase 3"),
-    ("Efruxifermin SYNCHRONY", "2023-12-01", "2027-06-30", "Phase 3"),
-]
-MILESTONES = [
-    ("2024-03-14", "Resmetirom 获批"),
-    ("2024-11-01", "Semaglutide 3期读出"),
-    ("2025-08-15", "Semaglutide 获批"),
-]
-
-
-def _boxes(svg, labels):
-    out = []
-    for m in re.finditer(
-        r'<text x="([\d.]+)" y="([\d.]+)" text-anchor="middle"[^>]*font-size="([\d.]+)"[^>]*>([^<]+)</text>', svg
-    ):
-        x, y, fs, t = float(m[1]), float(m[2]), float(m[3]), m[4]
-        if t in labels:
-            w = _estimate_label_width_px(t, fs, bold=True)
-            out.append((x - w / 2, y - fs, x + w / 2, y))
-    return out
-
-
-@pytest.mark.parametrize("dict_tasks", [False, True])
-def test_gantt_milestone_labels_never_overlap_and_years_label_long_spans(dict_tasks):
-    tasks = [{"name": t[0], "start": t[1], "end": t[2], "stream": t[3]} for t in TRIALS] if dict_tasks else TRIALS
-    svg = make_gantt(tasks, milestones=MILESTONES, today="2025-10-12", width=900, height=420)
-    boxes = _boxes(svg, {m[1] for m in MILESTONES} | {"今天", "TODAY"})
-    assert len(boxes) >= 3
-    for i, a in enumerate(boxes):
-        for b in boxes[i + 1 :]:
-            assert a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], (a, b)
-    texts = _texts(svg)
-    assert sum(bool(re.fullmatch(r"20\d\d", t)) for t in texts) >= 3
-    assert not any(re.fullmatch(r"[A-Z][a-z]{2} \d\d", t) for t in texts)
-
-
-@pytest.mark.parametrize("extra", [[], [("2022-06-01", "NATiV3 入组完成"), ("2026-03-01", "SYNCHRONY 读出")]])
-def test_gantt_leaders_cross_no_label_and_markers_differ_from_bars(extra):
-    ms = MILESTONES + extra
-    svg = make_gantt(TRIALS, milestones=ms, today="2025-10-12", width=900, height=420)
-    boxes = _boxes(svg, {m[1] for m in ms})
-    leaders = [
-        (float(m[1]), float(m[2]), float(m[3]))
-        for m in re.finditer(
-            r'<line x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)" stroke="[^"]+" stroke-width="0.8"/>', svg
-        )
-    ]
-    for x, y0, y1 in leaders:
-        for bx0, by0, bx1, by1 in boxes:
-            assert not (bx0 < x < bx1 and y0 < by1 and by0 < y1 and not by1 <= y0 + 4), (
-                (x, y0, y1),
-                (bx0, by0, bx1, by1),
-            )
-
-    marker = _rgb_tuple(re.search(r'<polygon[^>]*fill="([^"]+)"', svg)[1])
-    bars = {
-        _rgb_tuple(c)
-        for c in re.findall(r'<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+" fill="([^"]+)"', svg)[1:]
-    }
-    assert bars and marker not in bars
-
-
-def test_gantt_reports_today_marker_colour():
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        chart_slide("gantt", 40, 100, 880, 380, tasks=TRIALS, milestones=MILESTONES, today="2025-10-12", diagnostics=True)
-    assert any("今天线 =" in str(w.message) for w in caught)
 
 
 # --- charts: line / scatter ------------------------------------------------------------------------------

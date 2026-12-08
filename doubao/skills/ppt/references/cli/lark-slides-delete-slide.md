@@ -1,67 +1,34 @@
-# slides +delete-slide（按 slide_id 删除单页）
+# slides +delete-slide
 
-从演示文稿删除**一页**，按 `slide_id` 指定。只改一页里的局部内容用 [`+replace-slide`](lark-slides-replace-slide.md)，不要删了重建。
-
-`--presentation` 接受 token / `/slides/` URL / `/wiki/` URL，ID 是普通 flag 而不是 `--params` JSON 串。
-
-> `--slide-id` 只接受单个 ID —— 不支持逗号分隔的列表（`+screenshot` 的 `--slide-id` 支持，这个不支持），也不支持按页号删。
+按 `slide_id` 删除单页。局部修改用 [`+replace-slide`](lark-slides-replace-slide.md)，不要删页重建。
 
 ## 命令
 
 ```bash
-# 直接传 xml_presentation_id
+# 不确定目标时先回读；删除前可先追加 --dry-run
 lark-cli slides +delete-slide \
   --presentation "$PID" \
   --slide-id "$SID"
-
-# slides URL / wiki URL 都可以（wiki 会自动解析并校验 obj_type=slides）
-lark-cli slides +delete-slide \
-  --presentation "https://xxx.feishu.cn/wiki/wikcnXXXXXX" \
-  --slide-id "$SID"
-
-# 删之前先确认打到哪份 PPT、哪一页
-lark-cli slides +delete-slide --presentation "$PID" --slide-id "$SID" --dry-run
 ```
 
 ## 参数
 
-| 参数 | 必需 | 说明 |
-|------|------|------|
-| `--presentation` | 是 | `xml_presentation_id`、`/slides/` URL 或 `/wiki/` URL |
-| `--slide-id` | 是 | 要删除的页面 ID |
-| `--revision-id` | 否 | 演示文稿版本号，默认 -1 表示最新版本。指定版本号不应被视为已确认的并发保护；写入前仍须回读目标页，发现变化时重新合并修改。 |
-| `--dry-run` | 否 | 打印将要发起的请求，不删除 |
+| 参数 | 必填 | 说明 |
+|---|---|---|
+| `--presentation` | 是 | token、Slides URL 或 wiki URL |
+| `--slide-id` | 是 | 单个页面 ID；不支持页码、列表或逗号分隔 |
+| `--revision-id` | 否 | 默认最新；不是严格并发锁 |
+| `--dry-run` | 否 | 只预览请求 |
 
-## 成功输出
+`slide_id` 不能从内容推导。优先使用 `+create` / `+add-slide` 的返回值；遗失时用：
 
-```json
-{
-  "xml_presentation_id": "slides_example_presentation_id",
-  "slide_id": "slide_example_id",
-  "deleted": true,
-  "revision_id": 43
-}
+```bash
+lark-cli slides +xml-get \
+  --presentation "$PID" --output ./readback.xml --json
 ```
 
-## 怎么拿 `slide_id`
+确认响应中的真实页面 ID 后再删。删错页的代价高于多跑一次回读；涉及用户原稿且仅凭 XML 难定位时，用 `+screenshot` 查看目标页。成功时检查 `ok: true`，并确认 `data.deleted`、`data.slide_id` 和 `data.revision_id`。
 
-`slide_id` 是服务端短 ID，**不能从 XML 里推导**。两个来源：
+删除后需要恢复时：`+history-list` 找 `history_version_id` → `+history-revert` → `+history-revert-status`，详见 [lark-slides-history.md](lark-slides-history.md)。不要把 `revision_id` 直接当回滚 ID。
 
-1. `+create` / `+add-slide` 的返回值里存下来；
-2. 事后回读：`slides +xml-get --presentation "$PID" --output ./readback.xml`。
-
-`./readback.xml` 表示当前工作目录 `<CWD>` 下的文件；实际文件名按任务/读取批次区分，避免覆盖已有文件。
-
-删错页的代价高于多跑一次回读 —— 不确定就先回读确认目标页；涉及用户原稿时，可结合原稿的 `+screenshot` 查看结果定位。
-
-## 删错了怎么办
-
-删除在原地不可撤销，但可以走历史版本回滚：`+history-list` 找 `history_version_id` → `+history-revert`（只接受 `history_version_id`，不能传 `revision_id`）→ `+history-revert-status` 轮询。命令用法见 [lark-slides-history.md](lark-slides-history.md)。
-
-## 常见错误
-
-| 现象 | 原因 | 解决 |
-|------|------|------|
-| `--slide-id cannot be empty` | 传了空串或纯空格 | 检查变量有没有取到值 |
-| 3350001 `invalid param` | `slide_id` 写错或该页已被删 | `+xml-get` 回读确认 `slide_id` 还在 |
-| 403 / 权限不足 | 当前身份对这份 PPT 没有编辑权限 | 检查是否拥有 `slides:presentation:update` 或 `slides:presentation:write_only` scope；wiki 链接另需 `wiki:node:read` |
+`3350001` 通常表示页面 ID 错误或已删除；先回读确认。权限失败时检查 Slides 编辑权限，wiki 还需读取节点权限。

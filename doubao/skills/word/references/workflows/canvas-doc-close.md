@@ -1,6 +1,6 @@
 # Canvas 关闭文件流程
 
-客户端明确报告文件关闭后，由 [Canvas 流程](canvas-doc.md) 进入本页。接下来操作原文件，无需调用 `+local-*` 或 `+ooxml-*`。
+由 [Canvas 流程](canvas-doc.md#文件状态)或[超时恢复流程](canvas-doc-recovery.md#停止条件)转入本页后，直接读取或编辑原文件，**禁止调用依赖该 Canvas 的 `+local-*`、`+ooxml-*` 和使用该文档 token 的媒体命令**，包括用 fetch 或 local-help 探测状态。
 
 文件仍打开时，即使 Canvas 连接不可用，也不能走本流程。
 
@@ -8,7 +8,7 @@
 
 ## 读取
 
-用 `scripts/read.py` 从客户端提供的 `<path>` 读取所需内容。只读任务读到所需内容后就可以回复。
+用 `python-docx` / `lxml` 从客户端提供的 `<path>` 读取所需内容。只读任务读到所需内容后就可以回复。
 
 ## 编辑前备份
 

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" data-report-id="merchant-weekly">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每周经营自查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5F7FA;color:#1D2129;font:16px/1.6 system-ui,'Microsoft YaHei',sans-serif}
+main{max-width:760px;margin:auto;padding:12px}header,.store-card,.tools{background:white;border:1px solid #E5E6EB;border-radius:12px;padding:16px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 8px}h2{font-size:20px}h3{font-size:17px}p{margin:8px 0}.note{font-size:14px;color:#4E5969}
+label{display:block;margin:12px 0}input,select,textarea,button{font:inherit;max-width:100%;min-height:44px}input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px;border:1px solid #86909C;border-radius:6px}
+textarea{resize:vertical;min-height:88px;overflow-wrap:anywhere}input[type=checkbox]{vertical-align:middle;width:24px;margin-right:8px}
+input[aria-invalid=true]{border:2px solid #B42318}
+.action{background:#F7F8FA;border-radius:8px;padding:12px}.buttons{display:flex;flex-wrap:wrap;gap:8px}button{padding:8px 14px;border:1px solid #165DFF;border-radius:8px;background:#fff;color:#165DFF;cursor:pointer}
+button.primary{background:#165DFF;color:#fff}#saveState,#copyState{overflow-wrap:anywhere}#summary{min-height:260px}small{display:block}section{min-width:0}label{overflow-wrap:anywhere}
+@media(min-width:600px){.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media print{button,.buttons{display:none}body{background:white}header,.store-card,.tools{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>每周经营自查</h1>
+<p class="note">空白模板；填写后为用户填报，未核验。先记录能取得的数字，拿不到的留空；确实为零填0。不以通用区间判定经营好坏。</p>
+<label>统计周<input id="period" type="week" aria-label="统计周"></label>
+<p id="saveState" role="status" aria-live="polite"></p>
+<p class="note">仅保存在这台设备的本机浏览器；换设备或清缓存会丢失，转发HTML不含填写数据。每周复制汇总另行留档。</p>
+<noscript>浏览器未启用脚本，保存和汇总不可用；仍可填写并打印留档。</noscript>
+</header>
+<section class="store-card" data-store="main">
+<h2>门店自查</h2>
+<label>填报人<input data-field="reporter" aria-label="填报人"></label>
+<div class="numbers">
+<label>本周核销订单数（单，可不填）<input data-field="orders" type="number" min="0" step="1" inputmode="numeric"></label>
+<label>本周核销金额（元，可不填）<input data-field="amount" type="number" min="0" step="0.01" inputmode="decimal"></label>
+</div>
+<h3>能直接核实的事项</h3>
+<label>预约与核销是否顺畅<select data-field="fulfilment"><option value="">待核查</option><option>顺畅</option><option>需处理</option><option>不适用</option></select></label>
+<label>顾客反馈及待处理事项<textarea data-field="feedback" placeholder="记录问题、发生时间和可核对的记录；没有取得信息可留空"></textarea></label>
+<label><input type="checkbox" data-field="checked">本周已核对核销与收款记录</label>
+<div class="action"><h3>下周优先做的一件事</h3>
+<label>具体动作<textarea data-field="action"></textarea></label>
+<label>负责人<input data-field="owner"></label>
+<label>截止日期<input type="date" data-field="deadline"></label>
+<label>验收材料 / 已知基线与建议目标<textarea data-field="acceptance" placeholder="未知基线写待测；建议目标需确认"></textarea></label>
+</div>
+<p class="progress" aria-live="polite"></p>
+<button type="button" data-export-store>查看本店汇总</button>
+</section>
+<section class="tools">
+<div class="buttons"><button class="primary" id="exportAll" type="button">查看全部汇总</button><button id="copy" type="button">复制当前汇总</button><button id="reset" type="button">清空当前周</button><button type="button" id="print">打印</button></div>
+<p id="copyState" role="status" aria-live="polite">查看汇总后可复制，也可在下框长按手动复制。</p>
+<label>汇总文本<textarea id="summary" readonly></textarea></label>
+</section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var period = document.getElementById('period');
+  var status = document.getElementById('saveState');
+  var summary = document.getElementById('summary');
+  var copyState = document.getElementById('copyState');
+  var cards = Array.from(document.querySelectorAll('.store-card'));
+  var prefix = 'business-self-check:v1:' + document.documentElement.dataset.reportId + ':';
+  var memory = Object.create(null);
+  var knownRaw = Object.create(null);
+  var active;
+  function thisWeek() {
+    var now = new Date();
+    var d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    var year = d.getUTCFullYear();
+    var week = Math.ceil((((d - new Date(Date.UTC(year, 0, 1))) / 86400000) + 1) / 7);
+    return year + '-W' + String(week).padStart(2, '0');
+  }
+  function fields(card) { return Array.from(card.querySelectorAll('[data-field]')); }
+  function value(el) { return el.type === 'checkbox' ? el.checked : el.value; }
+  function snapshot() {
+    var data = {};
+    cards.forEach(function (card) {
+      var record = {};
+      fields(card).forEach(function (el) { record[el.dataset.field] = value(el); });
+      data[card.dataset.store] = record;
+    });
+    return data;
+  }
+  function progress() {
+    cards.forEach(function (card) {
+      var all = fields(card).filter(function (el) { return el.type !== 'checkbox'; });
+      var count = all.filter(function (el) { return el.value !== ''; }).length;
+      card.querySelector('.progress').textContent = '已记录 ' + count + '/' + all.length + ' 项；留空不代表经营异常。';
+    });
+  }
+  function invalidateSummary() { summary.value = ''; copyState.textContent = '内容有变化，请重新查看汇总后复制。'; }
+  function invalidFields() {
+    var invalid = [];
+    cards.forEach(function (card) { fields(card).forEach(function (el) {
+      var bad = el.willValidate && !el.validity.valid;
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) invalid.push(el);
+    }); });
+    return invalid;
+  }
+  function save() {
+    if (!active) { status.textContent = '请先选择统计周；当前内容尚未保存。'; return; }
+    memory[active] = snapshot();
+    var invalid = invalidFields();
+    if (invalid.length) {
+      status.textContent = '有无效数字，本周改动尚未保存，请修正：' + invalid.map(function (el) { return label(el) + '（' + el.validationMessage + '）'; }).join('；');
+      return;
+    }
+    try {
+      if (localStorage.getItem(prefix + active) !== knownRaw[active]) {
+        status.textContent = '另一页面已更新本周记录，当前改动未保存；请先复制汇总，再刷新核对，避免覆盖。';
+        return;
+      }
+      var raw = JSON.stringify(memory[active]);
+      localStorage.setItem(prefix + active, raw);
+      knownRaw[active] = raw;
+      status.textContent = '当前周已保存到本机浏览器。';
+    } catch (err) {
+      status.textContent = '本机保存不可用；当前内容仅本次打开有效，请查看汇总并复制留档。';
+    }
+  }
+  function load() {
+    var data = memory[active] || {};
+    var message = '本周尚无记录；填写后自动保存。';
+    try {
+      var raw = localStorage.getItem(prefix + active);
+      if (!memory[active]) {
+        knownRaw[active] = raw;
+        if (raw) { data = JSON.parse(raw); message = '已恢复本周本机记录。'; }
+      } else {
+        message = raw === knownRaw[active] ? '已恢复本次打开中的本周记录。' : '另一页面已更新本周记录，当前改动未保存；请先复制汇总，再刷新核对，避免覆盖。';
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid record');
+    } catch (err) { data = memory[active] || {}; message = '无法读取本机记录；请勿依赖自动保存，填写后复制汇总留档。'; }
+    cards.forEach(function (card) {
+      var record = data[card.dataset.store] || {};
+      fields(card).forEach(function (el) {
+        var v = record[el.dataset.field];
+        if (el.type === 'checkbox') el.checked = v === true;
+        else el.value = typeof v === 'string' ? v : '';
+      });
+    });
+    status.textContent = message;
+    if (invalidFields().length) status.textContent = '本次草稿含无效数字，尚未保存；请修正后再留档。';
+    progress(); invalidateSummary();
+  }
+  function label(el) {
+    var parent = el.closest('label');
+    return parent ? Array.from(parent.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent.trim(); }).join(' ') : el.dataset.field;
+  }
+  function exportText(only) {
+    var invalid = invalidFields();
+    var lines = [document.title, '统计周：' + (active || '待填'), '用户填报，未核验'];
+    cards.filter(function (card) { return !only || card === only; }).forEach(function (card) {
+      lines.push('\n【' + card.querySelector('h2').textContent + '】');
+      fields(card).forEach(function (el) {
+        var v = value(el);
+        lines.push(label(el) + '：' + (invalid.includes(el) ? '【无效数字，待修正：' + v + '】' : (el.type === 'checkbox' ? (v ? '已勾选' : '未勾选') : (v === '' ? '待填' : v))));
+      });
+    });
+    summary.value = lines.join('\n');
+    copyState.textContent = invalid.length ? '汇总含无效数字标记；修正后再作为经营数据留档。' : '汇总已更新；可复制或在下框手动选择。';
+  }
+  cards.forEach(function (card) {
+    fields(card).forEach(function (el) {
+      ['input', 'change'].forEach(function (event) { el.addEventListener(event, function () { save(); progress(); invalidateSummary(); }); });
+    });
+    card.querySelector('[data-export-store]').addEventListener('click', function () { exportText(card); });
+  });
+  period.addEventListener('change', function () {
+    if (!period.value) { period.value = active; status.textContent = '统计周不能为空，已保留当前周。'; return; }
+    save(); active = period.value; load();
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key === prefix + active || event.key === null) status.textContent = '另一页面已修改本周记录；请先复制当前汇总，再刷新核对，避免覆盖。';
+  });
+  document.getElementById('exportAll').addEventListener('click', function () { exportText(); });
+  document.getElementById('copy').addEventListener('click', async function () {
+    if (!summary.value) exportText();
+    try { await navigator.clipboard.writeText(summary.value); copyState.textContent = '汇总已复制。'; }
+    catch (err) { summary.focus(); summary.select(); copyState.textContent = '自动复制不可用，请在汇总文本框长按或按 Ctrl+C 手动复制。'; }
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!confirm('只清空当前周的全部门店记录？其他周不受影响。')) return;
+    var failed = false;
+    try {
+      if (localStorage.getItem(prefix + active) !== knownRaw[active]) {
+        status.textContent = '另一页面已更新本周记录，未清空；请先复制当前汇总，再刷新核对。';
+        return;
+      }
+      localStorage.removeItem(prefix + active); knownRaw[active] = null;
+    } catch (err) { failed = true; }
+    delete memory[active];
+    cards.forEach(function (card) { fields(card).forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; }); });
+    progress(); invalidateSummary();
+    status.textContent = failed ? '页面已清空，但无法删除本机旧记录；刷新后可能恢复旧内容。' : '已清空当前周。';
+  });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  period.value = thisWeek(); active = period.value; load();
+})();
+</script>
+</body></html>

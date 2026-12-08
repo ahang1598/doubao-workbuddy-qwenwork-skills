@@ -18,7 +18,7 @@ import sys
 import warnings as w
 import xml_lint
 from pathlib import Path
-from scripts.gen_svg_charts import _bar_upgrade, _is_ratio, chart_help
+from scripts.gen_svg_charts import chart_help
 from scripts.svg_lib import svg_drawing as sd
 from scripts.svg_lib.atomize_svg_to_slide import native_bullets, native_table, page_frame
 from scripts.svg_lib.atomize_svg_to_slide._compose import compose_slide
@@ -167,27 +167,11 @@ def _drawn(kwargs):
     return frag, " ".join(str(c.message) for c in caught)
 
 
-def test_grouped_bar_upgrades_to_dumbbell_dot_plot_or_log_axis():  # trace 410AF0 p11: 未改性 / 改性后
-    _, msg = _drawn(
-        dict(
-            categories=["Mg/Ta", "Ta+Zr-Y", "Al(20℃)", "Al(60℃)"],
-            series=[["未改性", [57.3, 67.4, 73.59, 87.32]], ["改性后", [90.5, 88.6, 96.15, 94.38]]],
-        )
-    )
-    assert "drew 'dumbbell'" in msg
-    _, msg = _drawn(
-        dict(
-            categories=["GCN", "GIN", "GIN-VN", "Graphormer"],
-            series=[["Test ROC-AUC", [[{"value": v} for v in (0.7606, 0.8040, 0.8051, 0.8475)]]]],
-        )
-    )
-    assert "drew 'coef_plot'" in msg
-    frag, msg = _drawn(dict(categories=CATS, series=[{"name": "MIC", "values": [32, 2, 2, 0.25]}]))
-    assert "logarithmic" in msg and "对数轴" in frag
-    _, msg = _drawn(dict(categories=["A", "B", "C"], series=[{"name": "x", "values": [10, 25, 40]}]))
-    assert "drew" not in msg and "logarithmic" not in msg
-    _, msg = _drawn(dict(categories=["A", "B", "C"], series=[["前", [1, 2, 3]], ["后", [2, 3, 4]]], upgrade=False))
-    assert "drew" not in msg
+@pytest.mark.parametrize("extra", [{}, {"upgrade": False}, {"upgrade": True}])
+def test_grouped_bar_keeps_paired_series_and_target(extra):
+    frag, _ = _drawn(dict(categories=["A", "B", "C"], series=[["前", [1, 2, 3]], ["后", [2, 3, 4]]],
+                          reference_lines=[{"value": 3, "label": "TARGET"}], **extra))
+    assert "TARGET" in frag and "前" in frag and "后" in frag
 
 
 # --- detail review: structure only, no vocabulary --------------------------------------------------------
@@ -228,82 +212,6 @@ def test_review_flags_plain_subjects_sketches_and_icon_level_svg_at():
     flagged = {k for r in notes if r["kind"] == "plain_subject" for k in r["keys"]}
     assert {"sun", "cloud", "particle"} & flagged and any(r["kind"] == "mostly_plain" for r in notes)
     assert any("图标级 svg_at" in r["hint"] for r in notes)
-
-
-# --- upgrade rules: numeric categories, ratios, mixed endpoints; the opt-out is never advertised -------------
-
-
-def test_upgrade_warnings_teach_enrichment_not_opt_out():
-    _, msg = _drawn(
-        dict(
-            categories=["Mg/Ta", "Ta+Zr-Y", "Al(20℃)"],
-            series=[["未改性", [57.3, 67.4, 73.6]], ["改性后", [90.5, 88.6, 96.2]]],
-        )
-    )
-    assert "upgrade=False" not in msg and "after_lo" in msg and "p and n" in msg
-    _, msg = _drawn(
-        dict(categories=["GCN", "GIN", "GIN-VN", "Graphormer"], series=[["AUC", [0.76, 0.80, 0.805, 0.85]]])
-    )
-    assert "upgrade=False" not in msg and "lo/hi" in msg
-    _, msg = _drawn(dict(categories=CATS, series=[{"name": "MIC", "values": [32, 2, 2, 0.25]}]))
-    assert "upgrade=False" not in msg
-
-    assert "upgrade=False" not in chart_help() + chart_help("grouped_bar", full=True) + (chart_slide.__doc__ or "")
-
-
-@pytest.mark.parametrize(
-    "cats, x_title, log_x",
-    [
-        (["ε=0.5", "ε=1", "ε=4", "ε=16"], "ε", True),  # privacy–utility, spans 32x
-        (["303 K", "323 K", "343 K"], None, False),
-        (["10 epochs", "20 epochs", "40 epochs"], "epochs", False),
-        (["1", "2", "3", "4"], None, False),
-    ],
-)
-def test_numeric_categories_become_scatter_curves(cats, x_title, log_x):
-    series = [
-        {"name": "DP-SGD", "values": [60 + i for i in range(len(cats))]},
-        {"name": "Ours", "values": [62 + 2 * i for i in range(len(cats))]},
-    ]
-
-    slug, kw, _ = _bar_upgrade(dict(categories=cats, series=series, y_title="Accuracy (%)"))
-    assert slug == "scatter" and len(kw["points"]) == 2 and all(s["curve"] for s in kw["points"])
-    assert (kw["x_transform"] == "log10") is log_x
-    if x_title:
-        assert kw["x_title"] == x_title
-    frag, msg = _drawn(dict(categories=cats, series=series, y_title="Accuracy (%)"))
-    assert "drew 'scatter'" in msg and "categories are numeric" in msg and "<shape" in frag
-
-
-def test_index_names_and_explicit_axis_stay_categorical():
-    for cats in (["Group 1", "Group 2", "Group 3"], ["NCM523", "NCM622", "NCM811"], ["Cu(100)", "Cu(110)", "Cu(111)"]):
-        better = _bar_upgrade(dict(categories=cats, series=[{"name": "y", "values": [10, 25, 40]}]))
-        assert better is None or better[0] != "scatter"
-    assert (
-        _bar_upgrade(
-            dict(categories=["1", "2", "3"], series=[{"name": "y", "values": [10, 25, 40]}], y_min=0, y_max=50)
-        )
-        is None
-    )
-
-
-def test_ratio_series_becomes_dot_plot_against_one():
-    assert _is_ratio(["Fold change"]) and _is_ratio(["BAF (L/kg)"]) and _is_ratio(["HR"]) and _is_ratio(["富集倍数"])
-    assert not _is_ratio(["ORR (%)"]) and not _is_ratio(["Order parameter"]) and not _is_ratio(["Horizon"])
-    assert not _is_ratio(["倍率性能"]) and not _is_ratio(["Accuracy"])
-    slug, kw, reason = _bar_upgrade(
-        dict(categories=["Cd", "Pb", "Zn", "Cu"], series=[{"name": "TMF", "values": [1.8, 0.6, 1.1, 2.4]}])
-    )
-    assert slug == "coef_plot" and kw["reference"] == 1 and "ratios" in reason
-    frag, msg = _drawn(
-        dict(categories=["Cd", "Pb", "Zn", "Cu"], series=[{"name": "TMF", "values": [1.8, 0.6, 1.1, 2.4]}])
-    )
-    assert "drew 'coef_plot'" in msg and "<shape" in frag
-    # Numeric x + ratio: the curve gets the line at 1.
-    _, kw, _ = _bar_upgrade(
-        dict(categories=["1 d", "7 d", "28 d"], series=[{"name": "BCF", "values": [0.8, 1.6, 2.2]}])
-    )
-    assert any(r["value"] == 1 for r in kw["reference_lines"])
 
 
 def test_mixed_endpoints_warn():
@@ -546,7 +454,7 @@ def test_forest_mixed_measures_and_auto_log_axis():
     rows = [_f("OS HR", 0.5, n=10), _f("ORR OR", 8, n=10), _f("AE RR", 0.7, n=10)]
     frag, msgs = _advice("forest", rows=rows)
     assert any("混用效应量 HR/OR/RR" in m for m in msgs)
-    assert any("log_x=True" in m for m in msgs) and "<shape" in frag
+    assert "<shape" in frag
     _, msgs = _advice("forest", rows=rows, log_x=False)
     assert not any("对数轴" in m for m in msgs)
     _, msgs = _advice("forest", rows=[_f("a", 0.6, n=1), _f("b", 0.9, n=1), _f("c", 1.2, n=1)], x_title="HR (OS)")

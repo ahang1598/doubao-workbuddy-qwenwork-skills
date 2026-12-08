@@ -153,8 +153,9 @@ function renderReportAccess(snapshot) {
     setText('generation-title', '未采集到内容，无法生成报告');
     setText('generation-copy', '本次采集失败，未采集到可检测的音视频内容。');
   } else if (progress && !qualityReady) {
-    setText('generation-title', progress.title);
-    setText('generation-copy', progress.message);
+    const reviewing = progress.state === 'review_inflight';
+    setText('generation-title', reviewing ? '正在检测剩余内容' : progress.title);
+    setText('generation-copy', reviewing ? '完成后可在此查看报告。' : progress.message);
   } else if (snapshot.finishing?.phase === 'draining') {
     setText('generation-title', snapshot.task.status_text || '采集已结束，当前检测中');
     if (snapshot.task?.kind === 'video' || (Number.isFinite(snapshot.finishing.remaining_seconds) && snapshot.finishing.mode !== 'drain' && snapshot.finishing.mode !== 'immediate')) {
@@ -276,6 +277,7 @@ function renderRecords() {
   const root = byId('records');
   const cards = [];
   const filtering = selectedRule() !== 'all';
+  byId('risk-overview').hidden = byId('risk-filters').hidden = capturedRecords.size === 0;
   const summary = byId('record-summary');
   summary.hidden = false;
   const warningCount = records.filter((record) => record.machine_result === 'warning').length;
@@ -423,6 +425,7 @@ function mergeRecords(records, fullSnapshot = false) {
 
 function monitorStatus(task) {
   if (task?.media_frozen && task.kind !== 'video' && Number(task.status) !== 5) return '监控已结束';
+  if (task?.status_text === '判定批次处理中') return '质检中';
   return task?.status_text;
 }
 
@@ -456,14 +459,14 @@ function render(snapshot, sequence = ++requestSequence) {
   const terminal = [3, 4].includes(Number(task.status));
   const isVideo = snapshot.task?.kind === 'video';
   setText('page-title', isVideo ? '本地视频质检工作台' : '直播实时质检工作台');
-  setText('page-context', failedWithoutMedia(snapshot) ? '本次采集失败，未采集到可检测内容'
+  byId('page-context').textContent = failedWithoutMedia(snapshot) ? '本次采集失败，未采集到可检测内容'
     : ['review_paused', 'review_stalled'].includes(snapshot.processing_progress?.state)
     ? '剩余内容判定暂无进展，请回到原对话继续检测。'
     : snapshot.finishing?.phase === 'draining'
     ? '正在完成当前检测，完成后生成质检报告和复盘。'
     : terminal
     ? '本场采集已结束'
-    : '持续监测直播内容，实时展示质检结果');
+    : '';
   document.title = isVideo ? '本地视频质检工作台' : '直播实时质检工作台';
   if (isVideo) setText('page-context', `视频预处理 ${Math.round((snapshot.task.processed_ms || 0) / 1000)} / ${Math.round((snapshot.task.source_duration_ms || 0) / 1000)} 秒；识别与判定进度见下方`);
   setText('task-name', task.name);
@@ -476,7 +479,8 @@ function render(snapshot, sequence = ++requestSequence) {
   renderEndActions(snapshot);
   const records = snapshot.records || [];
   latestCoverage = snapshot.coverage || null;
-  setText('stream-status', `采集：${task.capture_status_text || ({pending:'待开始',running:'进行中',stopped:'已停止',ended:'已结束',failed:'失败'})[snapshot.pipeline?.capture?.status] || '状态未知'}`);
+  const capture = task.capture_status_text || ({pending:'待开始',running:'进行中',stopped:'已停止',ended:'已结束',failed:'失败'})[snapshot.pipeline?.capture?.status] || '状态未知';
+  setText('stream-status', capture === '已收到媒体，采集中；质检进度以判定结果为准' ? '采集中' : `采集：${capture}`);
   setText('refreshed-at', new Date(snapshot.refreshed_at).toLocaleTimeString('zh-CN', { hour12: false }));
   lastSuccessfulRefresh = Date.now();
   updateMonitorState();

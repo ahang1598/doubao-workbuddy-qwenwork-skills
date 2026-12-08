@@ -57,12 +57,13 @@ GTRENDS = "https://trends.google.com/trends/explore"
 
 TT_PERIODS = {"7", "30", "180"}
 GG_DATE_PRESETS = {"Last 7 days", "Last 30 days", "Today", "Yesterday", "Any time"}
-# DSA 法定库法域：欧盟 27 国 + 英国 + 瑞士（TT CCL / Apple Ad Repository 覆盖范围，以页面实际可选为准）
+# TT CCL 法域：欧盟 27 国 + 英国 + 瑞士（以页面实际可选为准）
 DSA_EEA_CH_UK = {
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
     "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
     "GB", "CH",
 }
+APPLE_ADREPO_MARKETS = DSA_EEA_CH_UK - {"GB", "CH"}  # Apple 仅欧盟，不能复用 TT 范围
 
 SOURCES = [
     "gg-transparency", "tt-topads", "tt-ccl", "apple-adrepo",
@@ -125,7 +126,7 @@ def tt_ccl_url(market, advertiser=None):
 
 
 def apple_adrepo_url(market=None):
-    if market and market != "ALL" and market not in DSA_EEA_CH_UK:
+    if market and market != "ALL" and market not in APPLE_ADREPO_MARKETS:
         raise ValueError(f"Apple Ad Repository 仅覆盖欧盟，{market} 无法使用；非欧盟改用 appstore-search 巡查")
     note = ("P2付费(ASA欧盟法定库)：SPA 页内选 App/开发者 + 欧盟国家 + 时间范围；版位=搜索结果/Search Tab/Today；"
             "素材即其自定义产品页CPP/截图/预览视频；无出价/花费，免登录")
@@ -183,29 +184,40 @@ def gtrends_web_url(keywords, market):
     return GTRENDS + "?" + urllib.parse.urlencode(pairs), note
 
 
-def build_plan(markets, domains, apps, keywords):
+def _period_label(surface, period, preset_date):
+    if surface == "tt-topads":
+        return period + "d"
+    if surface == "gg-transparency":
+        return preset_date
+    if surface == "gtrends-web":
+        return "7d"
+    return "-"  # URL 未指定时间窗；需页内筛选或记录采集时点
+
+
+def build_plan(markets, domains, apps, keywords, period="30", preset_date="Last 30 days"):
     """生成 P1/P2 开放情报侦察计划：域名走 GG 透明度；App 名走 TT/ASA/官方商店；
     关键词走 TopAds/商店/搜索词源。公司背景/融资/技术栈走官网/SEC 与全网公开搜索，不在本脚本。"""
     rows = []
 
     def add(surface, market, query, url, note):
         rows.append({"surface": surface, "market": market, "query": query,
-                     "period": "7d/30d", "url": url, "note": note})
+                     "period": _period_label(surface, period, preset_date), "url": url, "note": note})
 
     for market in markets:
         for d in domains:
-            add("gg-transparency", market, d, *gg_transparency_url(market, domain=d))
+            add("gg-transparency", market, d, *gg_transparency_url(market, domain=d, preset_date=preset_date))
         for app in apps:
             in_dsa = market in DSA_EEA_CH_UK
-            add("tt-topads", market, app, *tt_topads_url(market, keyword=app))
+            add("tt-topads", market, app, *tt_topads_url(market, period=period, keyword=app))
             if in_dsa:
                 add("tt-ccl", market, app, *tt_ccl_url(market, advertiser=app))
+            if market in APPLE_ADREPO_MARKETS:
                 add("apple-adrepo", market, app, *apple_adrepo_url(market))
             add("appstore-search", market, app, *appstore_search_url(market, app))
             add("itunes-search", market, app, *itunes_search_url(app, market))
             add("gplay-search", market, app, *gplay_search_url(app, market))
         for kw in keywords:
-            add("tt-topads", market, kw, *tt_topads_url(market, keyword=kw))
+            add("tt-topads", market, kw, *tt_topads_url(market, period=period, keyword=kw))
             add("appstore-search", market, kw, *appstore_search_url(market, kw))
             add("gplay-search", market, kw, *gplay_search_url(kw, market))
             add("gg-suggest", market, kw, *gg_suggest_url(market, kw))
@@ -231,7 +243,7 @@ def parse_args(argv=None):
     p.add_argument("--keyword", action="append", default=[], help="关键词/App 搜索词，可重复")
     p.add_argument("--domain", action="append", default=[], help="同类型产品根域名，可重复")
     p.add_argument("--app", action="append", default=[], help="同类型产品 App/公司/广告主名，可重复")
-    p.add_argument("--advertiser", help="tt-ccl 广告主名（adv_name）")
+    p.add_argument("--advertiser", help="gg-transparency / tt-ccl 广告主名")
     p.add_argument("--period", default="30", choices=sorted(TT_PERIODS), help="tt-topads 周期（天）")
     p.add_argument("--preset-date", default="Last 30 days", choices=sorted(GG_DATE_PRESETS))
     p.add_argument("--format", choices=["pretty", "tsv", "json"], default="pretty")
@@ -312,17 +324,20 @@ def main(argv=None):
     if args.plan:
         tokens = [t.strip() for t in args.markets.split(",") if t.strip()] or ["ALL"]
         markets = normalize_markets(tokens)
-        rows = build_plan(markets, args.domain, args.app, args.keyword)
+        rows = build_plan(markets, args.domain, args.app, args.keyword, args.period, args.preset_date)
     else:
         if not args.source:
             raise ValueError("单入口模式需要 --source，或改用 --plan 批量生成")
-        market = normalize_markets([args.market])[0]
+        markets = normalize_markets([args.market])
+        if len(markets) != 1:
+            raise ValueError("单入口 --market 需对应一个国家；区域预设请用 --plan --markets")
+        market = markets[0]
         kw = args.keyword[0] if args.keyword else None
         app = args.app[0] if args.app else kw
         domain = args.domain[0] if args.domain else None
         s = args.source
         if s == "gg-transparency":
-            url, note = gg_transparency_url(market, domain=domain, text=app, preset_date=args.preset_date)
+            url, note = gg_transparency_url(market, domain=domain, text=args.advertiser or app, preset_date=args.preset_date)
         elif s == "tt-topads":
             url, note = tt_topads_url(market, period=args.period, keyword=kw)
         elif s == "tt-ccl":
@@ -340,9 +355,10 @@ def main(argv=None):
         elif s == "gg-suggest":
             url, note = gg_suggest_url(market, kw)
         else:  # gtrends-web
-            url, note = gtrends_web_url(args.keyword or [kw], market)
-        rows = [{"surface": s, "market": market, "query": kw or app or domain or "-",
-                 "period": "7d/30d", "url": url, "note": note}]
+            url, note = gtrends_web_url(args.keyword, market)
+        rows = [{"surface": s, "market": market,
+                 "query": args.advertiser or app or domain or "-" if s in {"gg-transparency", "tt-ccl"} else kw or app or domain or "-",
+                 "period": _period_label(s, args.period, args.preset_date), "url": url, "note": note}]
 
     text = render(rows, args.format)
     if args.out:

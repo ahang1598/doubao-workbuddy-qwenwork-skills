@@ -17,7 +17,7 @@ from ._marks import (area_stack, axis_arrow_title, badge, big_number, bubbles, c
                      gap_fill, hstack100, leader_label, legend, missing_band, num_dot, polyline, size_legend, span_bracket,
                      stacked_bar, vbracket, venn3, vstack100, waterfall, band, dashed_box, quadrants, trend,
                      cagr_arrow, total_diff, level_diff, relate)
-from ._extra import bullet, bump, dot_range, fan, funnel, pareto, profit_pool, slope, small_multiples, treemap
+from ._extra import bullet, bump, dot_range, fan, funnel, pareto, profit_pool, slope
 from ._combo import panel_heads, period_notes, period_x, shared_time
 from ._expand import expand, expand_panels, plain_bars, small_rows
 from ._kpi import check_mix, check_stock, ratio, fmt_delta, fmt_value, gap_vs_baseline, merge_metrics, remaining_risk, metric_rows, on_page, status, vs_target, yoy
@@ -26,8 +26,8 @@ from ._page import Exhibit
 from ._glossary import glossary_page
 from ._native import NativeChart
 from ._palette import brand_palette, roles
-from ._ibcs import chart_head, ibcs_bars, ibcs_bridge, ibcs_columns, pace, scale_marker, scen_bar, scen_legend, wbr_trend
-from ._more import donut, lines, marimekko, sankey, timeline, tornado
+from ._ibcs import chart_head, ibcs_bars, ibcs_bridge, ibcs_columns, scale_marker, scen_bar, scen_legend
+from ._more import donut, lines, marimekko, sankey, timeline
 from ._place import callout, place_label
 from ._composite import layered_area, pie_of_pie, ridge_point, speech_note
 from ._table import Bar, Box, Diverge, Dumbbell, Harvey, Heat, Label, Level, Note, Range, Rank, Scen, Spark, Status, Text, Variance, row_table, score_options, top_n
@@ -42,14 +42,14 @@ __all__ = ["image_size", "image_inset",
     "bubbles", "columns", "stacked_bar", "waterfall", "polyline", "area_stack", "gap_fill", "hstack100", "vstack100",
     "dot_waffle", "venn3", "missing_band", "badge", "num_dot", "dim_arrow", "span_bracket", "vbracket", "big_number", "leader_label",
     "diamond", "legend", "size_legend", "axis_arrow_title", "callout", "place_label", "fmt", "tw", "wrap",
-    "lines", "donut", "marimekko", "timeline", "sankey", "tornado",
-    "frame", "Sections", "set_logo", "set_palette", "set_profile", "is_research", "is_speech", "deck_palette", "logo_xml", "republish_xml", "points", "kpis", "kpi_cards", "exec_summary", "review_summary", "swot_matrix", "contents", "publish_contents_and_navs", "dashboard", "text_table", "brace", "takeaway", "linked_panel", "score_options", "top_n", "roles", "slope", "bullet", "pareto", "small_multiples", "fan", "treemap",
+    "lines", "donut", "marimekko", "timeline", "sankey",
+    "frame", "Sections", "set_logo", "set_palette", "set_profile", "is_research", "is_speech", "deck_palette", "logo_xml", "republish_xml", "points", "kpis", "kpi_cards", "exec_summary", "review_summary", "swot_matrix", "contents", "publish_contents_and_navs", "dashboard", "text_table", "brace", "takeaway", "linked_panel", "score_options", "top_n", "roles", "slope", "bullet", "pareto", "fan",
     "profit_pool", "bump", "dot_range", "funnel",
     "band", "dashed_box", "quadrants", "trend", "cagr_arrow", "total_diff", "level_diff", "relate",
     "pie_of_pie", "layered_area", "speech_note", "ridge_point",
     "vs_target", "yoy", "status", "fmt_delta", "fmt_value", "metric_rows", "merge_metrics", "on_page", "check_mix", "check_stock", "ratio",
     "gap_vs_baseline", "remaining_risk",
-    "Scen", "Spark", "Variance", "brand_palette", "scen_bar", "scen_legend", "ibcs_columns", "ibcs_bars", "ibcs_bridge", "wbr_trend", "pace",
+    "Scen", "Spark", "Variance", "brand_palette", "scen_bar", "scen_legend", "ibcs_columns", "ibcs_bars", "ibcs_bridge",
     "scale_marker", "chart_head",
     "exhibit_help",
     "glossary_page", "key_takeaways", "icon_grid", "person_grid", "stat_stack", "section_head", "kv_rows", "note_box", "dot_bullets", "numbered_steps",

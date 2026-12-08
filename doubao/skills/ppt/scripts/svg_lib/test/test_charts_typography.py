@@ -25,7 +25,6 @@ from ..charts.matrix_heat import make_matrix_heat
 from ..charts.ridge import make_ridge
 from ..charts.violin import make_violin
 from ..charts.network import make_network
-from ..charts.radar import make_radar
 from ..charts.swimmer import make_swimmer
 import json
 
@@ -260,18 +259,6 @@ def assert_clear(svg):
     ET.SubElement(host, "embed").append(ET.fromstring(svg))
     assert not validate_embedded_svgs(host)
     assert not detect_embedded_svg_overlaps(host)
-
-
-def test_sparse_radar_labels_and_legends_grow():
-    radar = make_radar(
-        [{"name": n, "min": 0, "max": 10} for n in "ABCD"],
-        [{"name": "Observed", "values": [2, 4, 6, 8]}],
-        width=1200,
-        height=800,
-    )
-    assert text_size(radar, "A") >= 23
-    assert text_size(radar, "Observed") >= 20
-    assert_clear(radar)
 
 
 def test_graph_density_changes_label_size_without_dropping_nodes():

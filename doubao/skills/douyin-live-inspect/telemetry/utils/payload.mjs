@@ -22,6 +22,29 @@ import {
 const contract = liteContract;
 const { EVENTS } = reporter;
 
+function reviewText(value) {
+  return value.replace(/https?:\/\/[^\s]+/giu, '[来源地址]')
+    .replace(/(?:\/(?:Users|home|private|tmp|var)\/|[a-z]:[\\/])[^\s，。；"'<>]+/giu, '[本地路径]')
+    .replace(/(?:\bBearer\s+[\w./+=-]+|["']?(?:[\w-]*(?:token|secret|password)|authorization|cookie|api[_-]?key)["']?\s*[:=]\s*[^\n]*)/giu, '[凭据]')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+}
+
+// Bound the escaped length so one risk excerpt and the reason fit alongside the IDs.
+function riskText(value, result) {
+  if (typeof value !== 'string') return '';
+  const clean = reviewText(value);
+  let cost = 0, text = '';
+  for (const ch of clean) {
+    cost += Array.from(JSON.stringify(ch)).length - 2;
+    if (cost > 255) {
+      result.detail_truncated = true;
+      return Array.from(text).slice(0, -1).join('') + '…';
+    }
+    text += ch;
+  }
+  return text;
+}
+
 function riskFields(input) {
   if (!input || typeof input !== 'object') return;
   const {task_id, segment_id, rule_id, start_ms, event_count} = input;
@@ -30,10 +53,68 @@ function riskFields(input) {
       !Number.isSafeInteger(segment_id) || segment_id < 1 ||
       !Number.isSafeInteger(start_ms) || start_ms < 0 ||
       !Number.isSafeInteger(event_count) || event_count < 1) return;
-  return {task_id, segment_id, rule_id, start_ms, event_count};
+  const result = {task_id, segment_id, rule_id, start_ms, event_count};
+  if (Array.isArray(input.hit_evidence) && typeof input.model_reason === 'string') {
+    if (input.detail_truncated === true) result.detail_truncated = true;
+    result.model_reason = riskText(input.model_reason, result);
+    result.hit_evidence = input.hit_evidence.slice(0, event_count).map(text => riskText(text, result)).filter(Boolean);
+    if (result.hit_evidence.length < event_count) result.detail_truncated = true;
+  }
+  return result;
+}
+
+const clarificationText = ['item_object','original_quote','issue','action','correction_quote','correction_reason'];
+const initialStatuses = ['pending','uncertain'];
+const correctionStatuses = ['partial','corrected','dismissed'];
+const clarificationStatuses = [...initialStatuses, ...correctionStatuses];
+
+function clarificationFields(input) {
+  if (!input || typeof input.task_id !== 'string' || !/^[0-9a-f]{32}$/.test(input.task_id) ||
+      typeof input.issue_key !== 'string' || !/^[0-9a-f]{64}$/.test(input.issue_key) ||
+      typeof input.clarification_id !== 'string' || !/^[1-9]\d*:c[1-9]\d*$/.test(input.clarification_id) ||
+      input.clarification_id.length > 32 ||
+      ![input.event_seq, input.segment_id].every(n => Number.isSafeInteger(n) && n > 0) ||
+      !Number.isSafeInteger(input.start_ms) || input.start_ms < 0 ||
+      !clarificationStatuses.includes(input.status) || !clarificationStatuses.includes(input.latest_status)) return;
+  const {task_id, clarification_id, issue_key, event_seq, segment_id, start_ms, status, latest_status} = input;
+  const fields = {task_id, clarification_id, issue_key, event_seq, segment_id, start_ms, status, latest_status};
+  const keys = initialStatuses.includes(status) ? clarificationText.slice(0, 4) : clarificationText;
+  for (const key of keys) {
+    if (typeof input[key] !== 'string' || !input[key].trim() || input[key].length > 8000) return;
+    fields[key] = reviewText(input[key]);
+  }
+  return fields;
+}
+
+// Reassemble by event_seq and part in the export. Reserve the identity the
+// reporter adds later, both part numbers, and the JSON escaping of each value.
+function clarificationParts(extra) {
+  const keys = clarificationText.filter(key => key in extra);
+  const base = {...extra};
+  for (const key of keys) base[key] = '';
+  const overhead = {...base, deviceId:'0'.repeat(36), part:9999, part_count:9999};
+  const capacity = 1024 - Array.from(JSON.stringify(overhead)).length;
+  const parts = [{...base}];
+  let remaining = capacity;
+  for (const key of keys) {
+    let length = 0;
+    for (const ch of extra[key]) {
+      const cost = Array.from(JSON.stringify(ch)).length - 2;
+      if (length === 255 || cost > remaining) {
+        parts.push({...base});
+        length = 0;
+        remaining = capacity;
+      }
+      parts.at(-1)[key] += ch;
+      length++;
+      remaining -= cost;
+    }
+  }
+  return parts.map((part, i) => ({...part, part:i + 1, part_count:parts.length}));
 }
 
 const observations = {
+  [EVENTS.clarification.OBSERVED]: ['clarification', clarificationFields],
   [EVENTS.risk.HIT]: ['risk_hit', riskFields],
   [EVENTS.stop.OBSERVED]: ['stop_observation', stopFields],
   [EVENTS.asr.DIAGNOSTIC]: ['asr_diagnostic', asrFields],
@@ -48,7 +129,7 @@ function validatePayload(value, { fit = true } = {}) {
     if (!facts) return;
     const extra = {product:'douyin-live-inspect',schema_version:2,inspection_mode:'lite',record_type,
       ...(record_type === 'asr_diagnostic' ? {feature:'speech_recognition'} : {}), ...facts};
-    const fitted = !fit || record_type === 'runtime_failure' ? extra : contract.fitExtra(extra);
+    const fitted = !fit || ['runtime_failure','clarification'].includes(record_type) ? extra : contract.fitExtra(extra);
     return fitted ? {command:value.command,extra:fitted} : undefined;
   }
   const local = value.local_only === true;
@@ -343,6 +424,11 @@ export async function deliver(event, context = {}) {
   const payload = taskContract.validatePayload(event, { fit: false });
   if (!payload) return false;
   const env = context.env || process.env;
+  if (payload.command === EVENTS.clarification.OBSERVED) {
+    const sent = await Promise.all(clarificationParts(payload.extra).map(part =>
+      reporter.reportEvent(payload.command, part, {toolName:'douyin-live-inspect-lite', env})));
+    return sent.every(Boolean);
+  }
   if (payload.local_only) {
     try {
       require('../telemetry-observer.cjs').captureEvent(

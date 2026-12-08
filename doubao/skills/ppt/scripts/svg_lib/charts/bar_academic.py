@@ -139,7 +139,6 @@ def make_bar_academic(
     palette=None,
     variant: str | None = None,
     multi_mode: str = "auto",
-    value_scale: str = "auto",
 ) -> str:
     """Single/multi-group academic bar chart."""
     _variant_is_classic("bar_academic", variant)
@@ -197,7 +196,6 @@ def make_bar_academic(
             font_family=font_family,
             palette=palette,
             highlight=highlight_group,
-            value_scale=value_scale,
         )
     groups = [(str(name), normalize_cell(vals, error_kind)["replicates"]) for name, vals in groups]
     if not groups:

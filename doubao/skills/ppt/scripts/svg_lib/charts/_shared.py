@@ -452,6 +452,7 @@ ZH_CHROME = {
     "CONVERSION": "转化率",
     "OVERALL CONVERSION": "整体转化率",
     "BIGGEST DROP-OFF": "最大流失",
+    "Biggest drop": "最大流失",
     "STRONGEST STEP": "最佳环节",
     "{n} dropped": "流失 {n}",
     "ONE SQUARE = 1%": "每格 = 1%",

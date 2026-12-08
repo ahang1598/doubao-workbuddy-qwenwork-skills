@@ -2,7 +2,7 @@
 name: word
 description: Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。
 metadata:
-  version: v59
+  version: v61
   requires:
     bins: ["python"]
 ---
@@ -86,9 +86,9 @@ metadata:
 环境判定与模式定义：
 - **本地云端判定**：用户可以在对话发起时自由切换执行环境，关注**最新**请求中 `<system-reminder>`（忽略更早的） 中关于 `Main project directory` 内容：若为 `/home/user/Doubao/...` 判为云电脑，`/Users/...`、`C:\...` 等判为本地电脑。若为本地电脑，可通过路径写法或者 `Computer OS` 的内容进一步判断执行电脑为 "Windows" 或者 "MacOS"。
     - 特别的，如果判定发现用户使用`Windows`，`Windows` 上 `Python` `PowerShell` 的使用方式与 `Mac`, `Linux`存在显著差异，所以如果涉及到任何新建或修改的逻辑，都必须读取[`windows-compat.md`](references/workflows/windows-compat.md)
-- **模式定义**：如用户要求修改提供的 DOCX 时，关注 `<system-reminder>` `</system-reminder>`包含的内容：
+- **模式定义**：如用户要求修改提供的 DOCX 时，关注当前轮次中 `<system-reminder>` `</system-reminder>`包含的内容：
     - 出现 "User-added attachments" 或者 "User-uploaded attachments" 相关内容，代表以附件形式传入文件，此时为`附件模式`；
-    - 若用户使用`本地电脑`，且 `path` 为本地路径 + `token` 不为空 + `type` == "word" 时，则此时为 `Canvas模式`；文件状态由 `canvas-doc.md` 处理。
+    - 若用户使用`本地电脑`，且文档的 `path` 为本地路径、`token` 不为空、`type` 为 `word` 时，属于 `Canvas模式`。先按 `canvas-doc.md` 判断文件状态：只有本轮次新增文档信息明确 `file_status=open`，且上述字段均对应当前目标，才能调用 Canvas CLI。本轮没有 `<system-reminder>` 或其中没有目标文档信息时，禁止用历史轮次的文档信息或打开状态调用 Canvas CLI。
     - 若用户使用`本地电脑`，且 `path` 为本地路径 + `type` == "lark_doc"，则此时为 `代码模式`
 
 路由说明：
@@ -125,35 +125,12 @@ metadata:
 ## 二、读取 Word
 
 - 当前 Canvas 文档按 [`canvas-doc.md`](references/workflows/canvas-doc.md) 读取。该流程转到已保存的文件或取回的 DOCX 时，使用下面的文件读取方法。
-
-- Word 读取的默认入口是 `scripts/read.py`。执行参数为`scripts/read.py <文件路径> -d <0-9> -o <输出文本路径>`。处理 `.docx`、`SOURCE_DOCX` 或 `TARGET_DOCX` 时，必须先用本脚本读取任务需要的维度，再判断是否需要补充读取。
 - 对于 `.doc` 文件，使用 `scripts/doc2docx.py <文件路径> -o <输出文本路径>` 先转换为 `.docx` 后读取。
-- 不得因为脚本参数较多、输出较长、只想快速看正文或认为临时写脚本更简单，就自写简化 Word 读取器替代 `scripts/read.py`。临时脚本容易漏掉页眉页脚、字段、文本框、图片关系、样式继承、分节设置和表格合并，不构成完整附件读取。
-- 如果 `scripts/read.py` 运行失败或参数不清楚，按命令路径、依赖、参数和脚本自身说明修复或扩展现有脚本；不得把一次失败当作改用自写读取器的理由。
-- `python-docx`、`lxml` 或其他代码只能作为补充：用于 `scripts/read.py` 已覆盖基础维度后补充读取某个缺口、统计某类对象，或为脚本缺失能力做临时精确读取。补充结论必须回写到 `attachment_purpose.md` 或任务记录中，并说明它补充的是哪个 `scripts/read.py` 维度之外的信息。
-
-`scripts/read.py` 必须指定单个读取维度和 UTF-8 输出文件；结果输出到stdout的同时，写入 `-o` 指定的文件，供后续可能的二次读取。脚本按结构维度读取，输出过长时，使用各维度的记录块标识和定位字段筛选，例如 `SECTION`、`P`、`T`、`OBJECT`、`PART`、`section`、`part`、`loc` 及对象索引；紧凑文本中的底层 `record_type` 通常被省略，`source_path` 和 `location` 通常显示为 `part` 和 `loc`。
-
-> ⚠️ `scripts/read.py` 只读取 `.docx`，可按 workflow 用于输入附件、`SOURCE_DOCX`、`TARGET_DOCX`；`.doc` 必须先按上述规则转换。PDF、图片等其他类型的附件不能使用本脚本读取，应按对应格式的流程处理。
-
-### 常用读取维度
-
-`-d` 每次只能指定一个维度，取值范围为 `0`–`9`。维度 `0` 输出便于直接阅读的 Markdown；维度 `1`–`9` 输出带说明头的自定义结构化文本。记录会按维度使用块标识、部件路径、OOXML 路径或对象索引定位，但不是每种记录都同时具有这些字段。下表只列出常规读取需要的维度；按任务涉及的对象选择，不要求无差别运行全部维度。不同维度回答的问题不同，不能只读取正文后就声称已经读取了格式、对象或排版。
-
-| 维度 | 读取内容 | 主要用途与边界 |
-| --- | --- | --- |
-| `0` | 按正文顺序输出段落和表格文本。 | 用于快速理解正文主题、章节和表格中的文字。 |
-| `1` | 输出分节记录，包括分节索引、纸张大小、方向、页边距、分栏、首页不同、页眉页脚引用及页码设置。 | 用于读取分节结构和页面设置。 |
-| `2` | 逐段输出正文和表格单元格内的段落记录，包括文本、段落/表格/行/单元格索引、OOXML 路径、分节索引、样式 ID、对齐、缩进、段前段后与行距、同页控制、段前分页、边框、底纹、制表位及直接编号绑定。 | 用于定位具体段落、分析标题层级和段落格式。该维度主要反映段落自身的属性与样式引用；判断最终生效格式时还需结合维度 `4` 的样式定义，样式继承的编号还需结合维度 `8`。可对产物进行Grep搜索，快速定位到需要关注的位置。 |
-| `3` | 逐 Run 输出文字片段及其所在段落、表格单元格、分节索引和 OOXML 路径，并记录 Run 样式、字体、字号、粗体、斜体、下划线、颜色、字符间距、语言，以及超链接、书签、字段代码、批注锚点和图片锚点。 | 用于读取同一段落内的局部格式差异，定位链接、域、批注和图片所在位置。可对产物进行Grep搜索，快速定位到需要关注的位置。 |
-| `4` | 输出 `styles.xml` 中的段落、字符和表格样式，以及样式名、`basedOn`、后继样式、关联样式、优先级等关系；同时附带字体表和主题 XML。 | 用于追踪样式继承、主题字体和模板样式来源。 |
-| `5` | 逐表输出表格位置、分节索引、样式、宽度声明、网格列、边框、底纹、单元格边距，以及每行高度、重复表头、禁止跨页设置和每个物理单元格的文字、宽度、`gridSpan`、`hMerge`、`vMerge`、边框、底纹与垂直对齐。 | 用于理解表格结构、合并关系和版式约束。不要只按 `rows[x].cells[y]` 推断逻辑列；复杂合并表格应依据物理单元格、网格列和合并标记共同还原。 |
-| `6` | 输出 `word/media/`、`word/embeddings/`、`word/charts/`、`word/diagrams/`、`word/activeX/` 和 `altChunk` 等包内对象的部件路径、类型、大小、SHA-256、引用关系，以及正文 Run 中的绘图锚点；指定 `--asset-dir` 时按包内路径导出对象，指定 `--include-media-base64` 时在结果中附加 Base64。 | 用于盘点和提取媒体、图表及嵌入对象，并根据本维度的 `ANCHOR` 记录或维度 `3` 定位正文位置。 |
-| `7` | 逐个输出页眉、页脚部件中的文字、段落、表格、图片锚点和字段。 | 用于读取页眉页脚的实际内容；维度 `1` 只提供分节中的引用关系，不能替代本维度。 |
-| `8` | 输出图片项目符号、抽象编号、层级定义、编号实例，以及正文段落的直接或样式继承编号绑定。 | 用于分析标题、列表和条款的编号定义与绑定。 |
-| `9` | 输出字段、超链接、书签、内容控件、公式、批注锚点、修订节点、绘图等特殊节点，批注、脚注、尾注等特殊部件，以及文档属性和 VBA 宏清单。 | 用于读取普通段落和 Run 记录无法完整表达的特殊内容。 |
-
-- **`维度`说明**：只需理解正文内容时先读维度 `0`；涉及模板、编辑、格式复刻时，按任务对象选取维度 `1`–`9`：分节与页面设置用 `1`，段落、Run 和样式用 `2`–`4`，表格用 `5`，图片、图表或嵌入对象用 `6`，页眉页脚用 `7`，自动编号用 `8`，字段、批注、脚注尾注、修订或其他特殊结构用 `9`。不得用单一维度代替任务所需的其他证据。
+- 处理 `.docx`、`SOURCE_DOCX` 或 `TARGET_DOCX` 时，按任务需要使用 `python-docx` 或 `lxml`（配合 `zipfile`）直接提取所需信息；大文档可将提取结果落盘到临时目录再按需检索，避免一次性向标准输出打印大段原始 XML。
+- 按需覆盖易漏结构：
+  - 需要保持正文与表格原始顺序时遍历 `w:body` 子节点；读取含合并单元格的表格时按底层 `_tc` 去重，避免重复读取同一逻辑单元格。
+  - 涉及模板填写、表单或格式沿用时，按需一并检查分节与页码设置（如 `sectPr`、`w:pgNumType`）、页眉页脚、文本框（`w:txbxContent`）、内容控件（`w:sdt`）及标题样式绑定的自动编号（`numPr`）。
+  - 需要复用原文档内嵌图片或媒体对象时，按正文引用关系从 `word/media/` 提取。
 
 ## 三、新建 Word
 
@@ -188,7 +165,7 @@ metadata:
 
 重新回忆用户的要求，提供的资料，结合之前形成的`outline.md`使用合适的代码方式（如 `python-docx`）创建 Word。
 
-必须一次性完成任务，完成任务后**禁止回读修改**
+必须一次性完成任务，文档落盘后立即进入 Step 4，**禁止编写检查/统计/预览脚本回读修改**
 在生成word时，需要注意：
     - 若前面判断存在模板，则从模板复制一份文档作为编辑基础，否则则从零新建。
         - 对于有模板的情况注意不得修改其样式、编号、表格形式、固定内容等重要信息。
@@ -198,7 +175,7 @@ metadata:
     - 默认用户给出的参考资料都是正确的，有明显冲突或者错误的地方给与提示
     - 使用其他工具（如联网搜索）获取的第三方信息时，按任务需要的时点选用资料，**禁止**编造信息
     - 默认不生成目录，除非用户有明确要求
-    - 如果用户有字数要求，撰写生成文档时就应该考虑，**禁止**在生成之后进行校验重写。
+    - 如果用户有字数或页数要求，撰写生成文档时就应该估算考虑，**禁止**在生成之后进行校验重写。
     - 注意编号的使用，尽量使用自动编号，注意严禁出现自动编号与生成的文本重复
     - 注意分节标题，不要因为模型规划将内容分成多块写入出现如"XXX续"这种情况
     - 注意全文表现形式的统一性：
@@ -208,7 +185,7 @@ metadata:
 
 ### Step 4 · 交付产物
 
-先执行 `scripts/catalogue.py --file TARGET_DOCX` ，然后无视执行结果**直接交付生成的 Word 内容，禁止做任何校验/修改操作，如`回读原文` `soffice`  `verifier-hub` `artifact-preview` `docx2pdf` `libreoffice`等都绝对禁止使用**，即便用户有字数要求、页数要求等特殊要求，也可忽略检查直接交付。
+**直接交付生成的 Word 内容，禁止做任何校验/修改操作，如自写 `check`/`preview` 回读脚本、`回读原文`、`win32com`/`pywin32`（调用 `Word.Application`/`WPS` COM 接口）、`render.py`、`soffice`、`verifier-hub`、`artifact-preview`、`docx2pdf`、`libreoffice` 等都绝对禁止使用**，即便用户有字数要求、页数要求等特殊要求，也可忽略检查直接交付。
 
 
 ## 四、参考文档地图
@@ -223,7 +200,7 @@ metadata:
 | 文档 | 何时读 |
 |---|---|
 | `writing-taxonomy.md` | 文档写作通用规则，任何写作任务都必须读取 |
-| `academics.md` / `career-coaching.md` / `family-history.md` / `government-and-party-documents.md` / `investigative-writing.md` / `learning-and-training.md` / `legal-business-document.md` / `professional-domain-documents.md` / `strategy-and-analysis.md` / `workplace-formal-documents.md` | 常见写作场景写作规则，读取前必须优先读取`writing-taxonomy.md` |
+| `academics.md` / `career-coaching.md` / `family-history.md` / `government-and-party-documents.md` / `investigative-writing.md` / `learning-and-training.md`/ `contract-document.md`  / `legal-document.md` / `professional-domain-documents.md` / `strategy-and-analysis.md` / `workplace-formal-documents.md` | 常见写作场景写作规则，读取前必须优先读取`writing-taxonomy.md` |
 | `general.md` | 兜底写作规则，未命中上述具体写作场景时读取，读取前必须优先读取`writing-taxonomy.md`|
 
 ### [`workflows`](references/workflows)
@@ -235,7 +212,7 @@ metadata:
 | `canvas-doc-ooxml.md` | 读取 `canvas-doc.md` 之后，判定需要通过 OOXML 取回、编辑并提交的方式完成文档修改 |
 | `canvas-doc-recovery.md` | 读取 `canvas-doc.md` 之后，Canvas 操作出现失败、警告或写入状态不明时，分类处理异常并决定是否继续 |
 | `canvas-doc-close.md` | 读取 `canvas-doc.md` 之后，Canvas 操作出现文件状态关闭时的操作逻辑 |
-|`citations.md`| 脚注、尾注和文献交叉引用的统一操作 |
+|`citations.md`| 仅在用户明确要求使用 Word 原生脚注/尾注时读取 |
 |`windows-compat.md`| 用户运行平台为 Windows 时必须读取 |
 | `image-to-word.md` | 将一张或多张图片中的内容转换为 Word |
 
@@ -249,14 +226,12 @@ metadata:
 | `canvas-doc-toc.md` | 计划涉及自动目录时，读取规划与独立执行规则 |
 
 ### [`scripts`](scripts)
-> 非必要无需读取执行脚本，直接使用即可
+> 直接按参数调用执行脚本，**禁止读取 `scripts/` 下脚本的源码**
 
 | 文档 | 说明 |
 |---|---|
-| `docx_citations.py` | `citations.md`需要用到的执行脚本 |
+| `docx_citations.py` | 仅在用户明确要求使用 Word 原生脚注/尾注时，配合 `citations.md` 使用的执行脚本 |
 | `doc2docx.py` | 将旧版 `.doc` 转换为供后续读取或编辑的 `.docx` |
-| `read.py` | 执行 word 读取需要使用的脚本 |
-| `catalogue.py` | 更新目录 TOC 域的脚本 |
 | `render.py` | 渲染文档的脚本 |
 
 ===== 全文完 =====

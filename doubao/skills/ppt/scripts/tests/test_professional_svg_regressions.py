@@ -90,17 +90,6 @@ def test_large_bubble_labels_avoid_the_full_circle_extent():
     assert len([n for n in root.iter() if n.get("data-role") == "observation"]) == 4
 
 
-def test_automatic_gantt_secondary_type_is_readable_at_600px():
-    kwargs = copy.deepcopy(EXAMPLES["gantt"])
-    root = checked(charts.make_gantt(**kwargs))
-    svg = next(n for n in root.iter() if n.tag.endswith("svg"))
-    width = float(svg.get("viewBox").split()[2])
-    labels = {"1", "Critical path", "Non-critical", "原型完成", "正式发布", "CP"}
-    for node in root.iter():
-        if node.text in labels:
-            assert float(node.get("font-size")) * 600 / width >= 11.95
-
-
 def test_contour_interpolates_the_requested_between_row_slice():
     grid = [[float(x + y) for x in range(20)] for y in range(20)]
     root = checked(
@@ -184,27 +173,3 @@ def test_quadrant_reference_splits_are_not_claimed_as_sample_medians():
     root = checked(charts.make_quadrant_2x2(items, x_range=[0, 10], y_range=[0, 10], x_median=5, y_median=5))
     assert "MEDIAN" not in " ".join(root.itertext())
     assert [n.get("data-value") for n in root.iter() if n.get("data-role") == "reference-split"] == ["5", "5"]
-
-
-def test_explicit_regional_gantt_keeps_all_labels_in_a_490px_column():
-    tasks = [("整理台账与排班", 0, 2, 0), ("试点执行（共享值班诊断席）", 2, 6, 1), ("对照复盘与经营会复议", 6, 8, 0)]
-    root = checked(
-        charts.make_gantt(
-            tasks,
-            weeks=8,
-            critical_index=1,
-            milestones=[(2, "启动就绪"), (8, "复盘决策点")],
-            width=1000,
-            height=500,
-            show_legend=False,
-        )
-    )
-    text = " ".join(root.itertext())
-    assert all(name in text for name, *_ in tasks)
-    assert "启动就绪" in text and "复盘决策点" in text and "1" in list(root.itertext())
-    # Zero is a real supplied stream ID, not a missing optional value.
-    stream_zero = [n for n in root.iter() if n.text == "0" and n.get("font-weight") is None]
-    assert len(stream_zero) >= 2
-    for n in root.iter():
-        if n.text in ("启动就绪", "复盘决策点", "CP"):
-            assert float(n.get("font-size")) * 490 / 1000 >= 10.5

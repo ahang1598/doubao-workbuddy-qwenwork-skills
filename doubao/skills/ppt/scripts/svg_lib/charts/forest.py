@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from .._common import (
     _dist_font_sizes,
     _estimate_label_width_px,
@@ -121,8 +123,14 @@ _FOREST_MULTI_WHITELIST = {
 }
 
 
-def _auto_log(rows, midline_value):
+def _auto_log(rows, midline_value, x_title):
     """Ratio scale: every value positive, null at 1, and the reported values span more than 10×."""
+    ratio_measure = re.search(
+        r"\b(?:a?(?:HR|OR|RR|IRR)|(?i:(?:hazard|odds|risk|rate) ratio))\b|风险比|比值比|优势比|率比",
+        str(x_title),
+    )
+    if not ratio_measure:
+        return False
     try:
         values = [
             float(r[k])
@@ -206,7 +214,7 @@ def make_forest(
         # No subgroup structure: "亚组" would mislabel a list of studies/exposures.
         left_header = "项目"
     if log_x is None:
-        log_x = _auto_log(rows, midline_value)
+        log_x = value_domain is None and _auto_log(rows, midline_value, x_title)
     from ._categorical_table import insert_heterogeneity
 
     rows = insert_heterogeneity(rows, heterogeneity)

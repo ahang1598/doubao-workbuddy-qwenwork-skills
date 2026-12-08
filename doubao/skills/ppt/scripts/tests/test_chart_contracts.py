@@ -16,7 +16,6 @@ import gen_svg_charts as charts
 from svg_lib._common import _fmt_axis, _is_dark_palette, _resolve_palette, _rgb_tuple, _rgba_with_alpha
 from svg_lib.charts import _academic_rigor as rigor
 from svg_lib.charts.bar_academic import _ci95
-from svg_lib.charts.gantt import draw_gantt
 from svg_lib.charts.pyramid import draw_pyramid
 from svg_lib.charts.sankey import _normalize_chord
 from svg_lib.charts.scatter_fit import _linreg
@@ -46,46 +45,6 @@ def test_sankey_flow_loss_references_and_chord_weights():
     assert ET.fromstring(svg).tag.endswith("svg")
     nodes, flows = _normalize_chord({"nodes": ["A", "B"], "flows": [("A", "B", 2), ("A", "B", 2)]})
     assert nodes == ["A", "B"] and flows == [("A", "B", 4)]
-
-
-def test_gantt_numeric_calendar_progress_and_units():
-    import re
-
-    svg = charts.make_gantt([("Preparation", 0.25, 1.5), ("Review", 2.25, 3.5)], weeks=5, critical_index=0)
-    text = " ".join(ET.fromstring(svg).itertext())
-    assert "2025" not in text and "Jan" not in text and "%" not in text and "slack" not in text
-    assert "Preparation" in text and "Review" in text
-    assert "Critical path" in text
-    assert "Critical path" not in charts.make_gantt([("A", 0, 1)], critical_index=0, show_legend=False)
-    with pytest.raises(ValueError, match="progress for every task"):
-        charts.make_gantt([("A", 0, 1)], variant="progress_split")
-    with pytest.raises(ValueError, match="precede"):
-        charts.make_gantt([("A", 2, 1)])
-    svg = draw_gantt({"tasks": [{"name": "A", "start": 0, "end": 4, "progress": 25}]}, variant="progress_split")
-    assert "25%" in svg
-    unknown = [{"name": "A", "start": "2026-01-01", "end": "2026-01-05"}]
-    svg = charts.make_gantt(unknown, today="2026-01-03")
-    text = " ".join(ET.fromstring(svg).itertext())
-    assert "0/1 tasks reported" in text and "0/1 statuses reported" in text
-    assert "0%" not in text
-    svg = charts.make_gantt([{**unknown[0], "progress": 25.5, "status": "on-track"}], today="2026-01-03")
-    assert "25.5%" in svg
-    for value in (-1, 101, float("nan")):
-        with pytest.raises(ValueError, match="progress"):
-            charts.make_gantt([{**unknown[0], "progress": value}])
-    for progress in (0, 0.5, 25.5, 100):
-        task = {"name": "A", "start": "2026-01-01", "end": "2026-01-05", "progress": progress}
-        svg = charts.make_gantt([task], variant="progress_split", today="2026-01-03")
-        reported = [e.get("data-progress") for e in ET.fromstring(svg).iter() if e.get("data-role") == "task-progress"]
-        assert reported == [f"{progress:g}"]
-        assert f"{progress:g}%" in svg
-        for variant in ("default_flat", "progress_split"):
-            with pytest.raises(ValueError, match="domain"):
-                charts.make_gantt([task], variant=variant, project_start="2026-01-02", project_end="2026-01-04")
-    svg = charts.make_gantt([("A", 1, 3)], weeks=10, variant="default_flat")
-    assert "10" in list(ET.fromstring(svg).itertext())
-    svg = charts.make_gantt([("Myoglobin", 1, 24, "early"), ("cTnI", 3, 240, "specific")], time_unit="h")
-    assert re.search(r">\d+ h</text>", svg)
 
 
 def test_palettes_percent_grids_and_spectrum_baselines():
@@ -345,7 +304,7 @@ def test_chart_slide_background_and_explicit_bars():
     card = re.compile(
         r'<shape type="rect" topLeftX="[-\d.]+" topLeftY="[-\d.]+" width="([\d.]+)" height="([\d.]+)"><fill><fillColor'
     )
-    for slug in ("coef_plot", "dumbbell", "forest", "boxplot", "gantt", "grouped_bar"):
+    for slug in ("coef_plot", "dumbbell", "forest", "boxplot", "grouped_bar"):
         frag, _ = _caught(lambda: charts.chart_slide(slug, 0, 0, 600, 400, **EXAMPLES[slug]))
         assert not any(float(w) * float(h) > 0.5 * 600 * 400 for w, h in card.findall(frag)), slug
     frag, _ = _caught(
@@ -357,8 +316,8 @@ def test_chart_slide_background_and_explicit_bars():
     )
     frag, msgs = _caught(lambda: charts.chart_slide("grouped_bar", 0, 0, 600, 400, multi_mode="bars", **kwargs))
     assert not any("drew 'dumbbell'" in m for m in msgs)
-    _, msgs = _caught(lambda: charts.chart_slide("grouped_bar", 0, 0, 600, 400, **kwargs))
-    assert any("drew 'dumbbell'" in m for m in msgs)
+    default, _ = _caught(lambda: charts.chart_slide("grouped_bar", 0, 0, 600, 400, **kwargs))
+    assert default == frag
 
 
 def test_frontier_and_size_key_inside_plot():

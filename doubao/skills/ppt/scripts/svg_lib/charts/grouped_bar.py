@@ -1,6 +1,4 @@
-"""Adaptive nonnegative category/series comparison. The original grouped schema
-selects Cartesian bar, matrix, distribution or interval views; explicit Cartesian
-"""
+"""Grouped category comparisons with Cartesian bars and optional statistical views."""
 
 from __future__ import annotations
 
@@ -77,6 +75,7 @@ def make_grouped_bar(
     right_y_title: str | None = None,
     value_domain=None,
     x_title: str | None = None,
+    x_unit: str = "",
     y_title: str | None = None,
     title: str | None = None,
     subtitle: str | None = None,
@@ -96,47 +95,37 @@ def make_grouped_bar(
     variant: str | None = None,
     multi_mode: str = "auto",
     show_values: bool | None = None,
-    value_scale: str = "auto",
     ci_level=None,
     reference_lines=None,
 ) -> str:
     """Adaptive grouped comparison from one unchanged category/series schema.
 
     ``multi_mode='auto'``（默认；single/off/None 也使用相同的数据选型）：
-      - 非负汇总值：最多 24 格、12 类、4 系列用直角坐标分组柱图（共享数值轴，
-        数值标在柱端）；更密集用 matrix_heat 的 circle_full 圆点矩阵，颜色与
-        圆面积都表示原值。行列可交换以适配画布，类别/系列及数据对应关系不变。
-        数字放在圆点下方；默认标各类别最高值及零值，show_values=True 显示全部，
-        False 关闭数值。未给 value_domain 时色阶按实际范围拟合；显式范围原样保留。
+      - 汇总值按原顺序绘制等宽分组柱。默认期间从左向右，数值轴线性且包含零。
+        排名可显式选 orientation='horizontal'。热图只在 multi_mode='heatmap' 时使用。
       - 每格都有 >=5 个真实观测：按类别分组或分面，箱线图 + 原始样本点；每格
         >=20 个观测且 >=5 个不同值时用雨云图。阈值只控制显示，不保证统计充分。
       - 少量重复观测、均值及 SD/SEM/CI、混合/缺失样本或跨类别比较：分组
         区间图；保留原区间口径、实际样本、数值与已请求的 P 值。
-      - stack='stacked'/'percent' 且各格只有完整汇总值时：Marimekko 图，
-        列宽表示类别总量，区块面积表示组分数量，列内标注组分占比。
-        其他显式堆叠、横向、断轴、双轴设置按原几何语义绘制。
+      - stack='stacked' 保留绝对量，'percent' 使用百分比。需要列宽也表示总量时，
+        显式选择 multi_mode='marimekko' 并提供可加的非负分项。
 
     显式选型：``bars / heatmap / intervals / boxplot / raincloud / marimekko``（环形已移除）。
     不满足数据条件或会丢失误差/样本/比较的选择会报错，提示改用适合的模式。
     ``with_facet_by_series`` 保留原先按系列拆图的显式用法。
 
-    负观测、负汇总值、负区间或负轴域会报错，提示改用支持正负数轴的
-    原生柱状图/折线图；不能取绝对值、截零或平移来规避。正样本计算出的
-    误差下界若为负且需要画出，也会触发此提示。
+    经营汇总值可正可负，柱共用零基线。热图、分布图和自适应区间图仅接收非负数据。
 
     汇总值用 ``{'value': 24.0}``；真实重复用 ``[22,24,26]``；已有均值与
     SD 用 ``{'mean':24,'sd':2,'n':3}``（error_kind='SD'）。SEM/CI95 同理；
     ``lo/hi`` 为已提供的绝对区间边界。单项数组不能估计 SEM。
-    ``value_scale``：``'auto'``（默认）在单纯柱图（无堆叠/断轴/双轴）且全部数值
-    > 0、最大/最小 > 30 倍时改用对数数值轴（轴标题注明“对数轴”），避免小值柱
-    看不见；``'log'`` 强制对数轴，``'linear'`` 强制线性轴。
     ``ci_level=95``：``lo/hi`` 为置信区间时注明水平，图例显示“95% CI”，否则为“区间”。
     ``show_values=False`` 隐藏数值标签；True 要求显式数值，自动选型遇到
     样本数据会使用区间图；竖向柱数值标在柱顶，``orientation='horizontal'``
     标在柱端右侧。单系列柱图不画图例（系列名已在数值轴标题）。数值相差
     < 15% 时 chart_slide 会提示改用 dumbbell / 点图，柱基线始终从 0 开始。
     ``reference_lines=[{"value": 1, "label": "无富集 (=1)"}]`` 在数值轴上画带标签的虚线
-    参照线（竖向/横向柱、对数轴、区间图均可）；分布/热图视图会报错提示改用 intervals。
+    参照线（竖向/横向柱、区间图均可）；分布/热图视图会报错提示改用 intervals。
     ``show_points`` 控制原始观测叠加，不编造观测。
     配色沿用 palette；每个视图保留类别、系列、单位、来源和注释。
 
@@ -159,18 +148,21 @@ def make_grouped_bar(
         必须和 ``auto_test`` 一起传。
     """
     _variant_is_classic("grouped_bar", variant)
-    from ._grouped_adaptive import coerce_series, render_adaptive, validate_nonnegative
+    from ._grouped_adaptive import coerce_series, render_adaptive
+    from ._categorical import normalize_records
 
+    if x_unit:
+        from ._chart_layout import axis_caption
+
+        x_title = axis_caption(x_title, x_unit)
     series = coerce_series(list(series))
     options = locals().copy()
     categories = list(categories)
     options.pop("coerce_series", None)
     options.pop("render_adaptive", None)
-    options.pop("validate_nonnegative", None)
+    options.pop("normalize_records", None)
 
-    cats, names, records = validate_nonnegative(
-        categories, series, line_series=line_series, value_domain=value_domain, error_kind=error_kind
-    )
+    cats, names, records = normalize_records(categories, series, error_kind)
     adaptive = render_adaptive(cats, names, records, options)
     if adaptive is not None:
         return adaptive
@@ -191,7 +183,7 @@ def make_grouped_bar(
         or any(isinstance(s, dict) or any(isinstance(v, dict) or v is None for v in s[1]) for s in series)
     )
     if extended:
-        if multi_mode not in ("auto", "single", "off", None):
+        if multi_mode not in ("auto", "single", "off", "bars", None):
             raise ValueError("extended categorical options require single mode")
         return make_categorical(
             categories,
@@ -222,7 +214,6 @@ def make_grouped_bar(
             font_family=font_family,
             palette=palette,
             highlight=highlight_series,
-            value_scale=value_scale,
             ci_level=ci_level,
             reference_lines=reference_lines,
         )

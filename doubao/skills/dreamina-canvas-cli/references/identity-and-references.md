@@ -78,16 +78,16 @@ selector 沿用现有裸 Node ID / Resource ID 契约，它们不是本次生成
 
 注册了 `resource upload` 的制品会在 `schema` 中暴露它；本地文件上传是受限的运行时能力，并非每个
 这类制品都装配。未装配时以服务端准入为准。本地图片、视频与音频都直传后登记为项目资源；
-图片 `--source-url` 仍由服务端抓取转存。结果始终包含 `resourceId + mediaType`，不按 `--import-kind`
+图片 `--source-url` 仍由服务端抓取转存。本地 3D 模型可上传自包含的 GLB、glTF、FBX 或 OBJ 文件，使用 `--type model3d` 或由扩展名判型；服务端从原件取得格式和大小，生成真实封面并执行审核。上传前可用 `resource upload --dry-run --file <path>` 只检查本地文件，不访问网络或登记资源。GLB/glTF/FBX 上限 300 MiB，OBJ 上限 100 MiB。结果始终包含 `resourceId + mediaType`，不按 `--import-kind`
 区分，也不下发服务端存储句柄。可用 `res:<resourceId>` 引用该素材，也可按 ID 查询或下载。用 `--resource-id` 导入已登记资源时，必须同时声明 `--import-kind`，
 取值与登记意图同一套词汇：
 `local_upload` 表示本地上传素材，`external_generated` 表示外部平台生成产物。
 两种取值也都可不绑定 Resource 单独声明。`--resource-id` 接受其中任一种 import kind；该值只作为
 创建意图消费，不进草稿。坐标与 import kind 独立。
 
-`resourceId` 同时是 `node create image|video|audio --resource-id` 的入参：创建时声明「这些已登记
+`resourceId` 同时是 `node create image|video|audio|model3d --resource-id` 的入参：创建时声明「这些已登记
 资源属于本节点」，让节点落地即带产物。用于把本地上传或外部平台已生成的产物导入画布，同时带上
-原平台的 prompt 与模型参数以便继续改、再生成。多个 resourceId 视为同一批次内的候选，顺序即候选
+原平台的 prompt 与模型参数以便继续改、再生成。3D 仅支持导入一个资源，且须用 `local_upload`，不能同时声明生成配置。其他媒体的多个 resourceId 视为同一批次内的候选，顺序即候选
 顺序，首个为主选；仅 create 支持，仅媒体节点支持资源声明。`text` / `element` / `timeline` 也可声明
 同一组 `--import-kind` 取值，但不得传 `--resource-id`。
 
@@ -297,7 +297,7 @@ Generation 是完整替换，不是字段级 patch。需要保留原 prompt 或�
 | 音色配音，不指定模型 | `--mode tts --voice-id <voiceId>` | 从该入口的音色目录选择；不传 `--model`、`--scenario`、`--duration` 或 `--ref` |
 | 无场景的指定模型配音 | `--mode tts --model <model> --voice-id <voiceId>` | 模型目录未声明场景时不传 `--scenario`；音色取自该模型目录 |
 | 指定模型朗读 | `--mode tts --model <model> --scenario text-reading` | 必须从 `voice ls --model <model>` 选择音色，传 `--voice-id`；不接受参考素材 |
-| 全能配音 | `--mode tts --model <model> --scenario omni-dubbing` | 可从同模型目录选择一个音色并传入 `--voice-id`，并按当前规格使用图片、音频或主体参考 |
+| 全能配音 | `--mode tts --model <model> --scenario omni-dubbing` | 可从同模型目录选择一个音色并传入 `--voice-id`，并按当前规格使用视频、图片、音频或主体（Element）参考 |
 | 音乐生成 | `--mode music --model <model> --duration <seconds>` | 从 `model ls --type audio` 选择具有 `music` mode 的模型和允许的正数时长；不传音色、场景或引用 |
 
 场景以 `model ls --type audio` 返回的模型能力为准：模型有场景时必须显式选择；没有场景时不要传 `--scenario`。例如目录中的 `legacy_tts` 可直接指定模型、文本和对应音色。未知模型、错误场景或混用音色时修正输入，不自动更换模型或音色。`--dry-run` 不联网验证模型能力，执行前仍需查询目录。
@@ -315,16 +315,55 @@ dreamina-canvas node create audio \
 ```
 
 参考身份和正文占位符遵循本文件的[Prompt 引用](#prompt-引用)。音色作为音频参考，与普通音频共用
-当前模型、场景的 `references.max` 和 audio 类型上限，也须遵守 `references.mutuallyExclusiveTypes`。
-图片／音频互斥时，图片与音色也不能同时使用。以实时规格为准，不固定数量上限，不自动丢弃参考素材。
+当前模型、场景的 `references.max` 和 audio 类型上限，也须遵守 `references.types`、
+`references.mutuallyExclusiveTypes` 与 `references.mutuallyExclusiveTypeGroups`（例如部分模型允许视频与音频／音色组合，
+但禁止图片与视频或图片与音频／音色同时使用）。以实时规格为准，不固定数量上限，不自动丢弃参考素材。
 
 诊断明确指出素材约束冲突时，按[引用拒绝的诊断边界](#引用拒绝的诊断边界)定位冲突，调整参考或取消音色选择，
 再提交完整生成配置。执行结果不确定时，先按[恢复与幂等](recovery-and-idempotency.md)查询原操作，不能换新 submit ID 重提。
 上述示例只保存节点；需要生成时按[积分确认](credits-and-hitl.md)取得批准并运行，保存成功不代表音频已生成。
+按实时报价结果向用户确认积分：含视频参考时通常按参考视频时长报价；无视频参考时按服务端预扣上限报价，
+最终按实际生成音频时长结算。
 
 编辑前用 `node show` 读取当前 `generation`，保留所需的模型、场景、音色、正文及引用顺序，再完整重建生成配置。
 单个未在正文引用的目录音色读回为 `voiceId` 和 `voiceName`，核对是否与选定条目一致；复用时传 `--voice-id`。缺少 ID 时不能凭名称推断，应重新查询同模型目录。响应明确阻止写回时（例如 Web 多音色或正文引用音色），
 保留原草稿并在 Web 编辑，不用替换或清空生成配置绕过限制；只修改标题、标签时保留原生成配置。
+
+## 3D 模型生成
+
+3D 模型节点用 `node create|edit model3d`。先在同一环境查询 `model ls --type model3d`：它返回
+canonical model、所选模型提供的模式（`text_to_3d`、`image_to_3d`、`add_texture`）、`--quality`、`--texture`、
+`--output-format`、`--smoothness` 的可选值，以及引用张数与视角槽（`references.types[].slots`）。
+只使用所选模型返回的模式、设置项与槽位。3D 固定单输出，没有 `--count`、`--ratio`、`--resolution`、
+`--duration`、`--voice-id` 或 `--scenario`。
+
+| 模式 | 引用 |
+| --- | --- |
+| `text_to_3d` | 只接受画布文本节点：`--ref node:<textNodeId>` 或正文 `{{node:<textNodeId>}}` |
+| `image_to_3d` | 参考图张数与视角槽以所选模型为准；文本节点另计 |
+| `add_texture` | 一个 3D 模型（3D 节点或 3D 资源）加模型要求的参考图 |
+
+- 引用只接受 `node:<nodeId>` 与 `res:<resourceId>`，`uri:` 与 `vid:` 在本地拒绝；正文占位符与 `--ref`
+  合并去重；服务端鉴别真实节点类型，并按图片张数校验模型规格，文本节点另计。
+- 视角槽只用于 `image_to_3d`。`--view <node:<id>|res:<id>>=<槽位>` 把一张参考图放进指定槽位；未指定的参考图
+  从第一个槽位起按槽位顺序填入空槽。模型未声明或重复使用的槽位由服务端拒绝。
+- `--mode` 没有默认值，给了任一生成参数就必须显式给；生成配置是完整替换，编辑时提交完整的目标配置。
+  只改标题/标签、`--clear-tags` 或单独 `--clear-generation` 无需 mode。
+- 四个设置项是普通字符串；不支持的值会回退为规格默认，模型未声明的设置项会被丢弃，两者都在
+  `generationDiff` 说明。`node show` 读回 `quality`、`texture`、`outputFormat`、`smoothness` 与各引用的 `view`。
+- `text_to_3d` 带资源引用、`image_to_3d` 或 `add_texture` 没有引用、在 `image_to_3d` 以外使用 `--view`、
+  给了生成参数却没给 mode，都在本地以 `error.code=2`、退出码 2 拒绝，`diagnostics[].detail` 说明具体原因。
+- `--run` 沿用报价、批准、运行流程，按[积分确认](credits-and-hitl.md)处理。
+- `resource get` 对 3D 资源返回 `format` 与 `sizeBytes`；`resource download` 可下载 512 MiB 以内的 3D 文件。
+  3D 资源只能作为 `add_texture` 的引用。
+- 导入本地 3D 模型：先执行 `resource upload --project-id <projectId> --file ./chair.glb --type model3d`，再执行 `node create model3d --project-id <projectId> --title "椅子" --resource-id <resourceId> --import-kind local_upload`。只导入一个资源，不与生成参数合用。
+
+```bash
+dreamina-canvas node create model3d \
+  --project-id <projectId> --title "<标题>" --mode image_to_3d \
+  --ref node:<frontImageNodeId> --ref node:<sideImageNodeId> \
+  --view node:<sideImageNodeId>=<slot> --output-format <format>
+```
 
 ## 需要保存的状态
 

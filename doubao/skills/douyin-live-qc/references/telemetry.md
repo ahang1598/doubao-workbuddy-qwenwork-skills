@@ -34,3 +34,11 @@ python3 scripts/qc_telemetry.py mark transcript success --flow "$flow" --task "$
 失败原因按步骤选 transcription_error、delivery_error、review_error 或 create_error，不能确认时用 unknown。仅提交妙记尚须等逐字稿；重查已有文档或交付回执后，按实际结果续办。等待用户不设置超时失败。没有回执时不补写成功。
 
 本机观察器开启时，按相同操作即可看到阶段转化和异常原因。
+
+## 本机观察
+
+启动仓库的埋点观察台，使用同一本机用户和配置目录正常运行搜索或开播探测，在「QC 抽查」筛选下查看每次命令的业务结果。直接运行包内脚本也可观察。设置 `BYTEDLIVE_TELEMETRY_DISABLED=1` 可关闭观察。
+
+搜索提示 search_gateway_502 表示两次遇到网关错误，请切换到工作 App 的直播搜索或使用目标直播间链接。
+
+探测提示 input_file_missing 时，检查列表路径或直接传入房间号重试。

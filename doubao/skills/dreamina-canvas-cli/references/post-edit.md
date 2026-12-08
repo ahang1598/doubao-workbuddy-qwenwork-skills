@@ -42,3 +42,14 @@
 使用 `node video-edit` 生成编辑后的视频；使用 `node edit video` 修改节点的生成参数，默认只保存。
 
 使用 `node video-edit --node-id <nodeId> --prompt "把光线改为黄昏" --wait` 编辑一个已有视频。本地源视频先上传到画布，可在指令中使用 `{{node:ID}}` 或 `{{res:ID}}` 指定参考素材用途。成功后返回新节点。
+
+## 视频翻译
+
+将单个已就绪的源视频节点（最长 6 分钟）翻译成 1..20 种唯一目标语种，每种语种产出独立视频节点与资源，并附带可选字幕文件：
+
+1. 只读检查源视频资格及当前地区可选目标语种（不扣费）：
+   `dreamina-canvas node translate video inspect --node-id <sourceVideoNodeID> --format json`
+2. 使用实时检查返回的语种代码提交翻译（可重复传入 `--target-language`）：
+   `dreamina-canvas node translate video --node-id <sourceVideoNodeID> --target-language en --target-language ja --wait --format json`
+3. 整批所选语种共用一次总额积分批准；每种语种持有独立 `submitId`、输出 `nodeId` 与 `resourceIds`。出现部分失败或中断时，按各语种原 `submitId` 执行 `operation status|wait` 只读恢复；仅对已证实终态失败的语种重新发起新的 `node translate video` 请求。
+4. 通过 `resource get --resource-id <resourceId>` 查看可选 `subtitle`（`format`、`fileName`），并使用 `dreamina-canvas resource download <resourceId> --attachment subtitle -o <path>` 下载字幕文件。

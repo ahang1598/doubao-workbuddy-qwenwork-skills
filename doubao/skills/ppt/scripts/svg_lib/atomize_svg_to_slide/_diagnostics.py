@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 from ._bounds import svg_bounds
 
@@ -29,8 +30,9 @@ def _native_font_policy(item, observed):
     return result
 
 
-def record_atom(report, metadata, source, defs, fragment, viewport, *, font_policy=None):
-    outputs = list(ET.fromstring("<data>" + fragment + "</data>"))
+def record_atom(report, metadata, source, defs, fragment, viewport, *, font_policy=None, outputs=None):
+    if outputs is None:
+        outputs = list(ET.fromstring("<data>" + fragment + "</data>"))
     native = sum(e.tag.split("}")[-1] != "embed" for e in outputs)
     svg_count = len(outputs) - native
     decision = "mixed" if native and svg_count else "svg" if svg_count else "native" if native else "omitted"
@@ -42,7 +44,9 @@ def record_atom(report, metadata, source, defs, fragment, viewport, *, font_poli
             "native": "native_geometry",
             "omitted": "no_visible_output_or_drop_policy",
         }[decision]
-    element = ET.fromstring(source)
+    element = metadata.get("element")
+    if element is None:
+        element = ET.fromstring(source)
     features = sorted(
         {
             k
@@ -99,13 +103,7 @@ def record_atom(report, metadata, source, defs, fragment, viewport, *, font_poli
     details = []
     output_start = report["output_count"]
     for i, item in enumerate(outputs):
-        tag = item.tag.split("}")[-1]
-        if tag == "line":
-            x1, y1, x2, y2 = (float(item.get(k)) for k in ("startX", "startY", "endX", "endY"))
-            box = [min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)]
-        else:
-            box = [float(item.get(k, "0")) for k in ("topLeftX", "topLeftY", "width", "height")]
-        output = {"index": output_start + i, "type": item.get("type", tag), "selection_bounds": box}
+        output = output_detail(item, output_start + i)
         observed_font = _native_font_policy(item, font_policy)
         if observed_font is not None:
             output["font_policy"] = observed_font
@@ -127,6 +125,63 @@ def record_atom(report, metadata, source, defs, fragment, viewport, *, font_poli
         }
     )
     report["output_count"] += len(outputs)
+
+
+def output_detail(item, index):
+    tag = item.tag.split("}")[-1]
+    if tag == "line":
+        x1, y1, x2, y2 = (float(item.get(k)) for k in ("startX", "startY", "endX", "endY"))
+        box = [min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)]
+    else:
+        box = [float(item.get(k, "0")) for k in ("topLeftX", "topLeftY", "width", "height")]
+    return {"index": index, "type": item.get("type", tag), "selection_bounds": box}
+
+
+def remap_outputs(report, outputs, mapping):
+    """Each source keeps its mapping; multiple sources may share one merged output."""
+    shared = Counter(mapping)
+    for atom in report["objects"]:
+        details = {}
+        for old in atom["outputs"]:
+            index = mapping[old["index"]]
+            detail = output_detail(outputs[index], index)
+            if shared[index] > 1:
+                detail["shared"] = True
+            if "font_policy" in old and detail["type"] != "embed":
+                detail["font_policy"] = old["font_policy"]
+            details[index] = detail
+        atom["outputs"] = list(details.values())
+        atom["native_count"] = sum(d["type"] != "embed" for d in details.values())
+        atom["svg_count"] = sum(d["type"] == "embed" for d in details.values())
+    report["output_count"] = len(outputs)
+
+
+def record_outputs(report, outputs, mapping, graphics, after_merge, svg_indices):
+    """Finalize source mappings and counts from the actual compaction/budget result."""
+    from . import _compound
+
+    before = report["output_count"]
+    if len(outputs) != before:
+        remap_outputs(report, outputs, mapping)
+    for atom in report["objects"]:
+        if atom["outputs"] and all(detail["index"] in svg_indices for detail in atom["outputs"]):
+            atom.update(decision="svg", reason="output_budget", reason_category="fidelity_preservation")
+    report["budget"] = {
+        "before": before,
+        "after_merge": after_merge,
+        "after": len(outputs),
+        "limit": _compound.OUTPUT_BUDGET,
+        "threshold": _compound.GRAPHICS_THRESHOLD,
+        "svg_fallback": bool(svg_indices),
+        "svg_components": len(svg_indices),
+        "whole_svg": bool(svg_indices) and len(outputs) == 1,
+    }
+    report["graphics"] = {
+        "before": graphics,
+        "after": _compound.graphic_count(outputs),
+        "threshold": _compound.GRAPHICS_THRESHOLD,
+        "attempted": before > _compound.GRAPHICS_THRESHOLD,
+    }
 
 
 def inspect_svg(svg_path, *, object_ids=None):

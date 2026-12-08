@@ -133,11 +133,17 @@ class Axes:
         too_long = any("\n" not in l and tw(l, size) + 6 > step for l in labels)
         if vertical is None:  # long Chinese labels in narrow bands read better stacked vertically than wrapped/abbrev.
             vertical = too_long and not years and all(has_cjk(l) for l in labels) and step < size * 4.2
+        max_y = self.sy(self.ymin) + gap
         if vertical:
             for cx, lab in zip(centers, labels):
                 chars = [ch for ch in lab if ch.strip()]
                 self.s.lines(cx, self.sy(self.ymin) + gap, chars, size=size, anchor="middle",
                              fill=fill or self.s.C["text"], lh=1.12)
+                if chars:
+                    max_y = max(max_y, self.sy(self.ymin) + gap + (len(chars) - 1) * size * 1.12)
+            self.below = max_y + 8
+            for fn in getattr(self, "_after_xlabels", ()):
+                fn()
             return
         if not width and not years and too_long:
             width = max(step - 6, size * 3)
@@ -153,6 +159,11 @@ class Axes:
             rows = [r for part in lab.split("\n") for r in (wrap(part, size, width) if width else [part])]
             self.s.lines(cx, self.sy(self.ymin) + gap, rows, size=size, anchor="middle", fill=fill or self.s.C["text"],
                          lh=1.2)
+            if rows:
+                max_y = max(max_y, self.sy(self.ymin) + gap + (len(rows) - 1) * size * 1.2)
+        self.below = max_y + 8
+        for fn in getattr(self, "_after_xlabels", ()):
+            fn()
 
 
 class NAxes(Axes):

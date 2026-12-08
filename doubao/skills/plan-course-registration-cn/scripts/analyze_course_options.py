@@ -56,24 +56,31 @@ def course_ids(values: Any, field: str) -> list[str]:
     return [x.strip() for x in values if x.strip()]
 
 
+def integer(value: Any, field: str, minimum: int, maximum: int) -> int:
+    result = number(value, field, minimum, maximum)
+    if not result.is_integer():
+        fail(f"{field} 必须是整数")
+    return int(result)
+
+
 def expand_weeks(meeting: dict[str, Any]) -> set[int]:
     weeks = meeting.get("weeks")
     if isinstance(weeks, list):
-        result = {int(w) for w in weeks}
-        if any(w < 1 or w > 30 for w in result):
-            fail("meetings.weeks 周次必须在 1-30 之间")
+        result = {integer(w, "meetings.weeks", 1, 30) for w in weeks}
         return result
+    if weeks is not None and not isinstance(weeks, str):
+        fail("meetings.weeks 必须是整数数组、all、odd 或 even")
     if weeks in {"all", "odd", "even"}:
         start, end, parity = 1, 30, weeks
     elif weeks is None:
-        start = int(meeting.get("week_start", 1))
-        end = int(meeting.get("week_end", 30))
+        start = integer(meeting.get("week_start", 1), "week_start", 1, 30)
+        end = integer(meeting.get("week_end", 30), "week_end", 1, 30)
         parity = meeting.get("parity", "all")
     else:
         fail("meetings.weeks 必须是数组、all、odd 或 even")
     if start < 1 or end > 30 or start > end:
         fail("week_start/week_end 必须满足 1 <= start <= end <= 30")
-    if parity not in {"all", "odd", "even"}:
+    if not isinstance(parity, str) or parity not in {"all", "odd", "even"}:
         fail("parity 必须是 all、odd 或 even")
     return {
         w for w in range(start, end + 1)
@@ -84,9 +91,9 @@ def expand_weeks(meeting: dict[str, Any]) -> set[int]:
 def normalize_meeting(meeting: Any, field: str) -> dict[str, Any]:
     if not isinstance(meeting, dict):
         fail(f"{field} 必须是对象")
-    day = int(number(meeting.get("day"), f"{field}.day", 1, 7))
-    start = int(number(meeting.get("start_period"), f"{field}.start_period", 1, 30))
-    end = int(number(meeting.get("end_period"), f"{field}.end_period", 1, 30))
+    day = integer(meeting.get("day"), f"{field}.day", 1, 7)
+    start = integer(meeting.get("start_period"), f"{field}.start_period", 1, 30)
+    end = integer(meeting.get("end_period"), f"{field}.end_period", 1, 30)
     if start > end:
         fail(f"{field} 开始节次不得晚于结束节次")
     return {"day": day, "start": start, "end": end, "weeks": expand_weeks(meeting)}
@@ -138,9 +145,41 @@ def iso_date(value: Any, field: str) -> date:
     if not isinstance(value, str) or not value.strip():
         fail(f"{field} 必须是 YYYY-MM-DD 日期")
     try:
-        return datetime.strptime(value, "%Y-%m-%d").date()
+        parsed = datetime.strptime(value, "%Y-%m-%d").date()
+        if parsed.isoformat() != value:
+            raise ValueError()
+        return parsed
     except ValueError:
         fail(f"{field} 必须是合法 YYYY-MM-DD 日期")
+
+
+def normalize_assessments(raw: dict[str, Any], field: str) -> list[dict[str, Any]]:
+    events = raw.get("assessments", [])
+    if not isinstance(events, list):
+        fail(f"{field}.assessments 必须是数组")
+    events = list(events)
+    if "final_assessment" in raw:
+        events.append(raw["final_assessment"])
+    result = []
+    for index, event in enumerate(events):
+        prefix = f"{field}.assessments[{index}]"
+        if not isinstance(event, dict):
+            fail(f"{prefix} 必须是对象")
+        day = iso_date(event.get("date"), f"{prefix}.date")
+        times = []
+        for key in ("start", "end"):
+            value = event.get(key)
+            try:
+                parsed = datetime.strptime(value, "%H:%M")
+                if parsed.strftime("%H:%M") != value:
+                    raise ValueError()
+            except (TypeError, ValueError):
+                fail(f"{prefix}.{key} 必须是合法 HH:MM")
+            times.append(parsed.hour * 60 + parsed.minute)
+        if times[0] >= times[1]:
+            fail(f"{prefix} 开始时间必须早于结束时间；跨日活动拆为逐日事件")
+        result.append({"date": day.isoformat(), "start": times[0], "end": times[1]})
+    return result
 
 
 def validate_sources(raw: Any, field: str) -> list[dict[str, Any]]:
@@ -223,6 +262,7 @@ def validate_and_normalize(data: Any) -> tuple[dict[str, Any], list[dict[str, An
             "credits": credits,
             "status": status,
             "_meetings": meetings,
+            "_assessments": normalize_assessments(raw, cid),
             "_all_of": course_ids(prerequisites.get("all_of"), f"{cid}.prerequisites.all_of"),
             "_any_groups": [course_ids(g, f"{cid}.prerequisites.any_of_groups") for g in any_groups],
             "_corequisites": course_ids(prerequisites.get("corequisites"), f"{cid}.prerequisites.corequisites"),
@@ -242,6 +282,8 @@ def analyze(data: Any) -> dict[str, Any]:
     conflicts: list[dict[str, Any]] = []
     for i, left in enumerate(courses):
         for right in courses[i + 1:]:
+            if "dropped" in {left["status"], right["status"]}:
+                continue
             hits = []
             for lm in left["_meetings"]:
                 for rm in right["_meetings"]:
@@ -253,6 +295,17 @@ def analyze(data: Any) -> dict[str, Any]:
                         })
             if hits:
                 conflicts.append({"courses": [left["option_id"], right["option_id"]], "overlaps": hits})
+
+    assessment_conflicts = []
+    for i, left in enumerate(courses):
+        for right in courses[i + 1:]:
+            if "dropped" in {left["status"], right["status"]}:
+                continue
+            for a in left["_assessments"]:
+                for b in right["_assessments"]:
+                    if a["date"] == b["date"] and max(a["start"], b["start"]) < min(a["end"], b["end"]):
+                        assessment_conflicts.append({"courses": [left["option_id"], right["option_id"]], "date": a["date"], "overlap_minutes": [max(a["start"], b["start"]), min(a["end"], b["end"])]})
+    fixed_options = {c["option_id"] for c in courses if c["status"] in {"locked", "enrolled"} or (c["course_id"] in enrolled and c["status"] != "dropped")}
 
     weights = dict(DEFAULT_WEIGHTS)
     supplied_weights = profile.get("weights", {})
@@ -272,6 +325,15 @@ def analyze(data: Any) -> dict[str, Any]:
         cid = course["course_id"]
         blockers: list[str] = []
         warnings: list[str] = []
+        for kind, pairs in (("课堂", conflicts), ("考核", assessment_conflicts)):
+            for pair in pairs:
+                others = set(pair["courses"]) - {course["option_id"]}
+                if course["option_id"] in pair["courses"] and others & fixed_options:
+                    blockers.append(f"{kind}与已选/锁定班冲突: " + ", ".join(sorted(others & fixed_options)))
+        if course["status"] == "dropped":
+            warnings.append("已退选，仅保留记录，不参与增选排序或冲突检查")
+        if "final_assessment" not in course and "assessments" not in course:
+            warnings.append("未录入考核日期，考核冲突未完整检查")
         missing_all = [x for x in course["_all_of"] if x not in completed]
         if missing_all:
             blockers.append("缺少全部先修: " + ", ".join(missing_all))
@@ -290,6 +352,10 @@ def analyze(data: Any) -> dict[str, Any]:
             dynamic_claims.add("capacity")
         if "addable" in course:
             dynamic_claims.add("addable")
+        if course["_meetings"] or course["_assessments"]:
+            dynamic_claims.add("schedule")
+        if course.get("instructor"):
+            dynamic_claims.add("instructor")
         for claim in sorted(dynamic_claims):
             supporting = [s for s in course["_sources"] if claim in s["_supports"]]
             if not any(s["verification_status"] == "verified" and s["freshness"] == "current" for s in supporting):
@@ -316,11 +382,15 @@ def analyze(data: Any) -> dict[str, Any]:
         if isinstance(grading, dict) and "friendliness" in grading:
             raw_grade = number(grading["friendliness"], f"{cid}.grading.friendliness", 1, 5)
             confidence = evidence_confidence(grading)
-            if confidence > 0:
+            sample = grading.get("sample_size")
+            adequate = (grading.get("evidence_level") in {"official", "university_aggregate", "aggregated"}
+                        and isinstance(sample, (int, float)) and not isinstance(sample, bool) and sample >= 10
+                        and bool(grading.get("term")) and bool(grading.get("instructor") or course.get("instructor")))
+            if confidence > 0 and adequate:
                 components["grading"] = round(3 + (raw_grade - 3) * confidence, 3)
                 grading_note = f"confidence={confidence:.3f}"
             else:
-                warnings.append("给分证据未知，未计入总分")
+                warnings.append("给分证据不足（需汇总分布、样本量、学期和教师），未计入总分")
         else:
             warnings.append("缺少给分证据，未计入总分")
         if "schedule_fit" in course:
@@ -347,7 +417,9 @@ def analyze(data: Any) -> dict[str, Any]:
             "section_id": course["section_id"],
             "option_id": course["option_id"],
             "name": course["name"],
+            "status": course["status"],
             "eligible": not blockers,
+            "eligibility_scope": "machine_checks_only",
             "blockers": blockers,
             "warnings": warnings,
             "score": score,
@@ -358,7 +430,7 @@ def analyze(data: Any) -> dict[str, Any]:
 
     order = [
         item["option_id"] for item in sorted(
-            (x for x in results if x["eligible"]),
+            (x for x in results if x["eligible"] and x["status"] in {"considering", "waitlist"} and x["option_id"] not in fixed_options),
             key=lambda x: (x["score"] is not None, x["score"] if x["score"] is not None else -1, x["score_coverage"]),
             reverse=True,
         )
@@ -371,6 +443,12 @@ def analyze(data: Any) -> dict[str, Any]:
         },
         "course_results": results,
         "schedule_conflicts": conflicts,
+        "assessment_conflicts": assessment_conflicts,
+        "check_scope": {
+            "automated": ["周次节次重叠", "已录入具体日期考核事件间重叠", "显式先修共修互斥", "来源字段与动态状态标记"],
+            "manual_required": ["模块认定与学分取得", "组合总负荷与后续资格", "审批原文及来源真实性", "校历调课与周课对具体日期事件", "跨校区转场/班车链"],
+            "assessments_not_recorded": [c["option_id"] for c in courses if c["status"] != "dropped" and "final_assessment" not in c and "assessments" not in c],
+        },
         "recommended_order_among_eligible": order,
         "data_gaps": gaps,
         "notice": "结果仅用于第一遍结构化校验；培养方案、开课、容量、截止日期与审批以目标学期官方信息为准。",
@@ -389,10 +467,14 @@ def main() -> int:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
     payload = json.dumps({"ok": True, **result}, ensure_ascii=False, indent=2)
-    if args.output:
-        args.output.write_text(payload + "\n", encoding="utf-8")
-    else:
-        print(payload)
+    try:
+        if args.output:
+            args.output.write_text(payload + "\n", encoding="utf-8")
+        else:
+            print(payload)
+    except OSError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 2
     return 0
 
 

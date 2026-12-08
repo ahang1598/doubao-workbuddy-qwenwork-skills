@@ -15,6 +15,7 @@ const OBSERVATIONS = new Set([
   EVENTS.startup.ATTEMPT,
   EVENTS.stop.OBSERVED,
   EVENTS.risk.HIT,
+  EVENTS.clarification.OBSERVED,
 ]);
 const disabled = (env = process.env) =>
   ['1', 'true'].includes(

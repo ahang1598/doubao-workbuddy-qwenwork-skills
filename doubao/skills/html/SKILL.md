@@ -1,6 +1,6 @@
 ---
 name: html
-version: 1.0.80
+version: 1.0.82
 description: 专门设计、生成和修改可直接在浏览器中打开的 HTML 页面或已发布的 doubao-html 链接。交付物以独立 .html 文件为主，可包含内联或本地 CSS、JavaScript，支持页面布局、视觉样式、交互效果、响应式适配、组件设计和内容展示。适用于静态网页、单页展示、活动页、原型页、HTML 模板及页面片段。不处理前后端工程、应用框架、服务端接口、数据库、用户系统、构建部署或运营数据。
 ---
 
@@ -19,7 +19,7 @@ description: 专门设计、生成和修改可直接在浏览器中打开的 HTM
     > 1. SystemPrompt 中的 `Computer OS` 字段：值为 `Windows` 或 `Mac` 判为本地电脑；值为其他判为云电脑。
     > 2. SystemPrompt 未包含 `Computer OS` 字段时：`<system-reminder>` 包裹的内容中出现 `Runtime: local_pc` 判为本地电脑，出现 `Runtime: cloud_vm` 判为云电脑。
     - 图片、音视频等**由元素 `src` 或 CSS `url()` 加载**的素材，先下载到 `assets/`；生图搜图返回的 URL 会过期，不能直接写进 html：
-      - 每张图跑一次 `lark-cli drive +html-image-upload --file assets/hero.png`，取返回里 `data.url` 写进 `<img src>`。这个链接不会过期；而搜图、生图得到的 URL 会过期，不能直接放到 html 中。**严禁使用 `FileBatchUpload` 工具**，必须使用 `lark-cli drive`，否则图片也会过期。
+      - 每个素材跑一次 `lark-cli drive +html-image-upload --file assets/hero.png`（同样支持 `.mp4` / `.mp3` 等音视频，超过 20 MiB 自动分片上传），取返回里 `data.url` 写进 `<img src>` / `<video src>` / `<audio src>`。该命令上传至平台内部托管存储（非外部公网图床，受服务端安全与权限规则管控且链接不会过期）；而搜图、生图得到的 URL 会过期，不能直接放到 html 中。**禁止将图片、音视频转成 Base64 内嵌进 HTML，严禁使用 `FileBatchUpload` 工具**，必须使用 `lark-cli drive`。
       - 仅当用户明确要求只要本地 HTML 文件且处于本地电脑环境时，才可直接使用相对路径（如 `<img src="assets/hero.png">`，不写绝对路径）。
     - **数据文件（JSON / CSV / TXT）不适用**：`file://` 页面不能依赖 `fetch` 或 `XMLHttpRequest` 读取本地数据文件。固定数据内联进 JS；用户要求更新时，按数据源选择可访问的 URL 或文件选择入口。
     - **图片路径只能写在 `src` 属性或 CSS `url()` 里**：推荐 `<img src="assets/img1.jpg">`。发布链路只静态扫描这两个位置——写在 JS 代码里的任何形式（含 `const imgs = ['assets/a.jpg']` 这样的常量数组）、以及 `data-src` / `srcset` / `poster` 等其它属性，发布后都会裂图。
@@ -50,6 +50,12 @@ description: 专门设计、生成和修改可直接在浏览器中打开的 HTM
 **JS 库统一走 jsDelivr**：`https://fastly.jsdelivr.net/npm/<包名>@<版本>/…`。故障时的备用镜像是 **cdnjs**（`https://cdnjs.cloudflare.com/ajax/libs/<lib>/<ver>/…`，Cloudflare 官方运营，同版本文件字节一致）。**禁止** bootcdn、staticfile、polyfill.io（均有供应链投毒历史），unpkg 不作首选。
 
 **字体走自托管镜像** `https://miaoda.feishu.cn/fonts/css2?family=…`：查询语法与 Google Fonts 的 `css2` 端点完全一致，返回的 `@font-face` 也指向自托管 CDN，两跳都不经过 Google。**不直连** `fonts.googleapis.com` **/** `fonts.gstatic.com`（部分地区不可达）。多字族就重复写多个 `family=`，例如 `<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">`。每个 `font-family` 都要带完整的系统字体 fallback 栈，字体加载失败时页面仍然成立。
+
+## 自检脚本
+
+| 工具 | 何时用 |
+| --- | --- |
+| [`shot.py`](scripts/shot.py) | 仅用于排查修复语法报错、控制台报错或页面白屏崩坏等 critical 级错误（用法见 `python3 <SKILL_DIR>/scripts/shot.py --help`）；**无 critical 错误即直接交付，禁止为调整留白、对齐、字号或视觉细节反复截图打磨** |
 
 
 ---

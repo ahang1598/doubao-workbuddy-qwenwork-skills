@@ -45,6 +45,12 @@
  "ref_info":{"step_id":"step_trigger"}}
 ```
 
+查找后更新时，先确认用户要求的记录范围。
+
+- **首条或唯一一条**：`$.find.firstfieldsRecord` 只引用第一条匹配记录。更新节点写 `"ref_info":{"step_id":"find"}` 时也只取第一条。要求唯一匹配时，先检查 `$.find.recordNum == 1`。
+- **全部命中记录**：`$.find.fieldRecords` 是本次查找返回的记录集合。用它作为 `Loop.data` 的数据源，把更新节点放在循环体内，令其 `ref_info.step_id` 指向循环步骤。每次更新当前记录，可设 `max_set_record_num: 1`。需要对同一批记录统一赋值时，也可用等价的 `filter_info` 直接批量更新。见[查找后更新全部命中记录](workflow-examples.md#查找后更新全部命中记录)。
+- 用 `+workflow-get` 核对更新节点的目标范围，并检查 `max_loop_times` 或批量写入的 `max_set_record_num` 能覆盖预计命中量。
+
 输出：[节点输出](workflow-outputs.md#setrecordaction更新记录)。
 
 ## 查找记录（FindRecordAction）
@@ -91,6 +97,8 @@
 | `content` | 普通正文时必填 | 有序 text/ref 数组 |
 | `attachments` | 否 | 附件引用数组，见 [附件](workflow-message-email.md#附件) |
 | `btn_list` | 是 | 按钮列表，不需要时为空数组 |
+
+新建消息节点通常同时填写 `data.title`（卡片标题）和正文。用户明确要求标题留空时可省略，否则按通知用途补简短标题。注意顶层 `title` 用于命名节点，卡片标题写在 `data.title`。
 
 `ButtonConfig`：`text`（string 按钮文字）；`btn_action`（string：`addRecord` / `setRecord` / `openLink`）；`link`（ValueInfo[]，用于 `openLink`）；`table_name`（string，`addRecord` 必填，先查询真实表名）；`record_values`（RecordFieldValue[]，用于 `addRecord` / `setRecord`；`openLink` 不传此参数）。
 

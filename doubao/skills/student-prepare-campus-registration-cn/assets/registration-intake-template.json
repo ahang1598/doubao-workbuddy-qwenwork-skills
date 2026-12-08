@@ -9,7 +9,9 @@
   },
   "runtime": {
     "network_tool_status": "not_used",
-    "limitations": ["示例模板未进行联网核验"]
+    "limitations": [
+      "示例模板未进行联网核验"
+    ]
   },
   "sources": [
     {
@@ -26,10 +28,18 @@
       "scope": "示例大学2026级、目标校区、目标培养层次",
       "scope_context": {
         "admission_year": 2026,
-        "schools": ["示例大学"],
-        "campuses": ["目标校区"],
-        "program_levels": ["本科"],
-        "student_categories": ["普通新生"]
+        "schools": [
+          "示例大学"
+        ],
+        "campuses": [
+          "目标校区"
+        ],
+        "program_levels": [
+          "本科"
+        ],
+        "student_categories": [
+          "普通新生"
+        ]
       }
     }
   ],
@@ -45,13 +55,23 @@
       "deadline": null,
       "location": "学校迎新系统",
       "materials": [],
-      "actions": ["由学生本人登录官方系统核对信息"],
-      "prerequisites": ["取得学校发放的账号激活说明"],
+      "actions": [
+        "由学生本人登录官方系统核对信息"
+      ],
+      "prerequisites": [
+        "取得学校发放的账号激活说明"
+      ],
       "completion_evidence": "系统显示信息确认完成",
       "fallback": "通过通知指定的学校官方渠道咨询",
-      "source_ids": ["S1"],
+      "source_ids": [
+        "S1"
+      ],
       "notes": "截止时间未在来源中明确时保持为空",
-      "risk_level": "medium"
+      "risk_level": "medium",
+      "depends_on": [],
+      "progress": "pending",
+      "time_text": "",
+      "planned_time": ""
     }
   ],
   "assumptions": [],

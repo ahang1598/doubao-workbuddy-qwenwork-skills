@@ -40,6 +40,7 @@ class PendingEvents:
     def __init__(self,store,connection):
         self.store=store;self.connection=connection;self.actions=set();self.baselines={}
         self.risk_hits=[]
+        self.clarifications=[]
 
     def register(self,kind,before=None,after=None):
         if not enabled():return
@@ -82,7 +83,7 @@ class PendingEvents:
             self.actions.add('completion')
 
     def prepare(self):
-        if not enabled() or not (self.actions or self.risk_hits):return []
+        if not enabled() or not (self.actions or self.risk_hits or self.clarifications):return []
         c=self.connection;c.execute('SAVEPOINT optional_telemetry')
         try:
             task=self.store._task(c);r=task.get('_telemetry');b=self.baselines;a=self.actions
@@ -108,7 +109,12 @@ class PendingEvents:
                 if key in a:
                     detail=task.get('finishing',{}).get('diagnostic',{}) if key=='stop-drain' else b[key]
                     emitted.append({'command':'runtime.failure','extra':{**detail,'task_id':task.get('task_id')}})
-            segments=self.store._segments(c) if a & {'completion','funnel'} else []
+            has_clarifications = self.clarifications and task.get('kind','live') == 'live'
+            segments=self.store._segments(c) if has_clarifications or a & {'completion','funnel'} else []
+            if has_clarifications:
+                from runtime.clarifications import telemetry_updates
+                emitted.extend({'command':bridge.CLARIFICATION.OBSERVED,'extra':item}
+                               for item in telemetry_updates(self.store.task_id,c,segments,self.clarifications))
             reviewed=sum(s.get('review_status')=='done' and bool(s.get('review_result')) for s in segments)
             status=None
             if 'funnel' in a:

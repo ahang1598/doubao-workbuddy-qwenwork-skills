@@ -1,94 +1,101 @@
 ---
 name: content-repurposing
-description: 把视频、播客或长文等支柱内容拆解为多平台原生短内容，按各平台语体重写并安排一周发布顺序。
+description: 把视频、播客或长文拆解为多平台原生内容，按目标选材、重写与排期；也可只筛选高光或判断是否值得拆分。
 ---
 
 # Content Repurposing
 
-One strong pillar piece contains a week of distribution, and most creators throw that away by publishing once and moving on. Repurposing is not copying and pasting: it is extracting the strongest signal from a long-form asset and recasting it in the native language of each platform. The costly mistake this skill prevents is the opposite failure - spraying weak, resized fragments across every channel, which burns audience trust faster than posting nothing.
+Repurposing extracts the strongest signal from a source and recasts it for the audience and channel. A useful derivative stands alone, stays faithful to its source, and gives the audience a reason to read or watch. Do not fill a calendar with thin repetitions.
 
 ## Operating procedure
 
-Run the steps in order. The source audit must come before any derivative is written, because a derivative built on a weak moment fails no matter how well it is formatted.
+Match the scope to the request. For a quick “is this worth splitting?” question, answer directly from the stated information and explain the deciding condition briefly; do not require a source audit or a full calendar. For highlight selection, provide the requested moments, source anchors, selection reasons and relevant exclusions, then stop. For a distribution plan, audit the available source before drafting and follow the steps below.
 
 ### Step 1: gather inputs
 
-Collect these before writing anything. If a value is inferred rather than stated, label it a guess.
+Use what the user has already supplied:
 
-1. The source asset: a link, transcript, or draft. Required - never repurpose from a summary of the source.
-2. The platforms the creator actively maintains. Default set: their primary short-form video platform, X or LinkedIn (whichever matches the audience), and email if a list exists. Do not generate pieces for channels the creator has abandoned.
-3. The primary goal: reach, email capture, or sales. Default to reach.
-4. Any recurring formats the audience already recognizes (a named series, a carousel style), so derivatives slot into them.
+1. The source asset: an accessible link, transcript or draft. Source excerpts are usable within their stated coverage; do not claim to have read or heard omitted material. If only a description or summary is available, you can advise on strategy, but request the relevant source before writing source-specific quotes or copy.
+2. The platforms and formats the creator actively maintains, including any restrictions within a platform. Do not assume every format on an active platform is in scope. If channels are unknown, ask before committing a platform-specific plan; tentative options may be labeled as such.
+3. The primary goal: reach, search discovery, email capture, sales, or serving existing readers. Default to reach only when no goal is given. Different channels may serve different goals.
+4. Recurring formats, audience, timeframe and production constraints, where given. Preserve recognizable series names and styles.
 
-### Step 2: audit the source for the three nucleus moments
+Ask only for missing information that materially blocks the requested work. Label consequential assumptions near the affected recommendation; do not turn guesses into facts in the finished copy.
 
-Identify the three strongest moments in the source: the sharpest insight, the most relatable story beat, and the most actionable tip. Timestamp or quote each one exactly. Apply the standalone test: if a moment would not work as its own asset with zero surrounding context, it is not strong enough to repurpose. These three moments become the nucleus of every derivative; nothing in the map should derive from a moment outside them.
+### Step 2: audit the source for strong moments
+
+Look for the sharpest insight, a relatable story beat, and an actionable tip. These are useful selection lenses, not three required slots or an exclusive source limit. Use as many distinct source moments as the request and material justify; do not discard other strong topics merely because three have been selected.
+
+Timestamp or quote each selected moment accurately; for text, use a section or paragraph anchor. Apply the standalone test: does this contain enough context, payoff or useful action for its intended audience without the full source? Select for the user's goal as well as immediate attention. A focused explanation can be valuable for search even without a dramatic hook. Explain exclusions when requested, without asserting that an unselected moment has no value for every audience or format.
+
+Keep source claims separate from editorial interpretation. Quotes must be verbatim; paraphrases must retain their meaning, numbers and limits. An excerpt with only start timestamps does not establish exact out-points or unseen footage. Give estimated edit boundaries as estimates to check against the media, or give the available start point and quoted end phrase.
 
 ### Step 3: build the derivation map
 
-The working ratio: one long-form pillar yields at least 10 atomic pieces; 12-15 is normal for a 20+ minute video or an hour-long podcast episode. The standard stack, mapped to nucleus moments:
+Choose pieces by distinct audience value, available source depth and feasible production effort. A rich pillar may support 10 or more pieces, but there is no minimum count, duration threshold or mandatory format stack. A short single-tip asset may need only a native rewrite on another maintained channel. If the requested volume exceeds the source, deliver the useful supported pieces and briefly explain what additional material is needed. Do not fill requested slots with repeated restatements or paragraphs about missing information.
 
-- 3 short-form video clips, 60-90 seconds each - one per nucleus moment, the sharpest insight first.
-- 1 quote card or carousel pulling 2-3 lines verbatim from the source.
-- 1 X post leading with the contrarian or surprising claim, plus 1 thread if the actionable tip has 4+ steps.
-- 1 LinkedIn post framing the insight as a professional lesson.
-- 1 newsletter section that adds one layer of context not in the original.
-- 1 SEO-focused blog section if the source was audio or video (text derived from AV is net-new search surface).
-- 2-3 further atomics as the source allows: a poll built from the contrarian claim, a "behind the take" story post, a stitched reply or duet prompt.
+Possible formats include short clips, quote cards, carousels, single posts, threads, professional lessons, newsletter sections and searchable articles or answers. Select only those that serve the goal and supported channels. A video or podcast can become text directly; publishing the original or making clips first is not a prerequisite. New channels or production-heavy formats are optional proposals, outside the committed plan unless requested or accepted.
 
-Each entry in the map records: piece number, source moment (timestamp or quote), platform, format, the angle in one line, and publish day.
+Each map entry records: piece ID, source anchor, platform / format, one-line angle and publish day. Distinguish the original asset from its derivatives and platform adaptations so counts and workload are clear. For search-led work, map topics to candidate search questions or phrases; do not claim a question exists or a ranking is attainable without checking. Match the title's promise to what the draft answers: a brief personal case must not promise a repair method or full guide it cannot supply.
 
 ### Step 4: rewrite each derivative in the platform register
 
-Each platform has a default register, and a resized asset in the wrong register underperforms a rewritten one every time. X rewards brevity and edge. LinkedIn rewards vulnerability and structured lessons. Instagram rewards visual metaphor and personal story. TikTok rewards immediacy and voice. A raw transcript clip posted on LinkedIn loses to a properly framed lesson pulled from the same clip. Add one new sentence of context to every derivative that was not in the original - this is the cheapest way to make each piece feel made-for-platform rather than syndicated.
+Adapt the opening, structure, emphasis and call to action to the audience and format. For example, a short video needs an immediate premise; a visual note can use a scene plus a compact checklist; a professional post can emphasize a lesson; a searchable answer should address the question early and explain the evidence. Treat these as starting points, not platform laws. Shared source quotes, facts and series names can repeat; avoid pasting an entire generic post across channels.
 
-### Step 5: sequence over five to seven days
+Native rewriting does not require a new fact in every piece. Add context only when supported by the source, supplied by the user, or verified; otherwise add a clearly editorial framing or question. Never invent the creator's experiences, dialogue, test conditions, audience feedback, results, motives or causal explanations. If a factual detail is missing, omit it, ask a targeted question, or keep a clearly marked fill-in outside ready-to-publish copy. Future polls and comments are future inputs: draft invitations now, and make follow-ups conditional on real responses.
 
-Publish the original first, then stagger. Short-form clips perform best in the first 48 hours after the original. Quote cards and carousels work on day three or four as reinforcement. The newsletter and blog sections publish last and live longest as evergreen traffic drivers pointing back to the pillar.
+Do not upgrade personal experience or a disputed source assertion into universal advice, efficacy claims or guarantees. Where health, safety or other consequential advice appears in the source, retain supported narrative value without amplifying risky instructions; verify a needed general recommendation with suitable sources when tools allow, or narrow/omit the recommendation and flag the specific point for review. Keep a short editor note separate from publishable copy when needed. Likewise, do not assert guaranteed reach, ranking, algorithm penalties or platform mechanisms without evidence.
+
+### Step 5: sequence for the goal and timeframe
+
+Use the user's requested horizon; five to seven days is a useful default for a week plan, not a requirement for every asset. If the original is already published, start from that state rather than scheduling another launch.
+
+- Reach-led plans can open with the strongest standalone hook, then vary stories, practical material and deeper follow-ups. An early clip burst can be considered when source, channel and capacity fit; 48 hours is not a universal distribution window or an algorithm guarantee.
+- Search-led plans should publish useful searchable text early, with accurate titles, clear answers and related source material. Supporting posts can then link to that asset. Do not postpone the user's main deliverable to satisfy a default clip-first sequence.
+- For existing readers or conversion, schedule the relevant depth and next action where they serve the audience. A newsletter or long article need not come last.
+
+Check the plan against the drafted text: day references, “earlier this week” language, release order and dependent links must agree. Use Day 1 etc. when no start date is supplied; if proposing real dates, verify weekdays. Link only to material already available; for later assets, schedule a link update after publication. Optional observations such as search-source visits or saves should match the goal, without promising results.
 
 ### Step 6: deliver the labeled map
 
-Every output carries its target platform, format, source moment, and publish day. An unlabeled pile of copy is not a repurposing map.
+For a full plan, deliver a compact source selection, the labeled map, then the complete supported copy keyed to piece IDs. Written pieces need usable titles and text; clips need source boundaries (with uncertainty stated), the intended hook and publishing copy. Add shot or carousel detail when the selected format needs it, without inventing footage. Separate production notes and unresolved factual checks from publishable text; keep only caveats readers need to understand the piece in the copy itself.
+
+Keep planning rationale brief. Do not expose step-by-step Skill compliance narration, repeated input tables or self-scored checklists by default. A selection-only or advice-only request gets that smaller deliverable; it does not trigger a full map, ten pieces or a request for every input.
 
 ## Worked derivation map
 
-Pillar: 22-minute YouTube video, "Why freelancers underprice - and how to fix it in one client cycle."
+Illustration: a 24-minute video about preparing a first craft-market stall. The creator maintains short video, visual notes and a newsletter, wants new visitors, and has capacity for six adaptations over a week. Source anchors below are illustrative, not a production quota.
 
-Nucleus moments: (A) 04:10 - "Your rate is a filter, not a price; the wrong clients leave when you raise it, and that's the feature." (B) 11:35 - story of losing a $9k project by quoting hourly instead of per-project. (C) 17:50 - the three-step reprice script for the next client call.
+- A, 03:10: “I packed more stock than I could display.” A concrete overpacking lesson.
+- B, 11:20: the price-sign story: visitors could not tell what each bundle cost.
+- C, 18:40: the creator's three-item setup checklist.
+- Other strong passages, if present, remain eligible.
 
 | # | Source | Platform / format | Angle | Day |
 |---|--------|-------------------|-------|-----|
-| 1 | A | TikTok clip, 75s | "Your rate is a filter" insight, cold open on the line | Day 1 |
-| 2 | B | Reels clip, 90s | The $9k loss story, hook on the number | Day 2 |
-| 3 | C | Shorts clip, 60s | The 3-step reprice script, listicle pacing | Day 2 |
-| 4 | A | X post | Contrarian claim: "Raising rates loses clients. Good." | Day 1 |
-| 5 | C | X thread, 6 posts | The reprice script expanded, one step per post | Day 3 |
-| 6 | B | LinkedIn post | Professional lesson: what quoting hourly signals to buyers | Day 3 |
-| 7 | A | Quote card | 2 lines verbatim from moment A | Day 4 |
-| 8 | C | Carousel, 6 slides | Script as swipeable steps | Day 4 |
-| 9 | B+C | Newsletter section | Story plus script, adds context: the pricing psychology source the video skipped | Day 5 |
-| 10 | All | Blog post section | SEO target "how to raise freelance rates", links to video | Day 6 |
-| 11 | A | Poll (X or LinkedIn) | "Have you ever raised rates and lost a client - and been glad?" | Day 5 |
-| 12 | B | Instagram story sequence | Behind the story: what the $9k loss actually felt like | Day 6 |
+| 1 | A | Short video | One overpacking mistake and the lesson | Day 1 |
+| 2 | B | Visual note | Price-sign story, with a readable layout | Day 2 |
+| 3 | C | Carousel | The three-item setup checklist | Day 3 |
+| 4 | B | Short video | Same story, visual demonstration and different opening | Day 4 |
+| 5 | A+C | Newsletter section | Packing lesson plus checklist for current readers | Day 5 |
+| 6 | C | Visual note | Saveable preparation recap | Day 7 |
 
-## Deliverable
-
-Produce a repurposing map containing: the three nucleus moments with timestamps or quotes, 10+ derivative entries each labeled with platform, format, source moment, one-line angle, and publish day, plus the fully drafted copy for each written derivative and the clip boundaries for each video derivative.
+The final delivery would include the copy and source-supported production notes for each entry. A search-first request could instead open with a searchable guide and use the posts to support it; a smaller source could yield fewer pieces.
 
 ## Do NOT
 
-- Do not post the same text verbatim on multiple platforms - audiences overlap, and verbatim reposts read as automation.
-- Do not repurpose weak moments to fill a calendar; every derivative traces to a nucleus moment or it gets cut, because one weak clip trains the algorithm and the audience to skip the next one.
-- Do not resize when you should rewrite - a format change without a register change is the most common repurposing failure.
-- Do not generate pieces for channels the creator does not maintain; an orphaned post on a dead channel is negative signal.
-- Do not dump all derivatives on day one; the stagger is what makes one pillar feel like a week of presence.
+- Do not repurpose weak or repetitive moments just to meet a count.
+- Do not confuse a format change with a meaningful rewrite for its audience.
+- Do not generate committed work for abandoned or unspecified channels, or silently add a new production format.
+- Do not fabricate missing facts to make copy feel original or a follow-up feel complete.
+- Do not treat a suggested calendar as proof of future engagement or search performance.
 
 ## Quality bar
 
-- Every derivative traces to one of the three nucleus moments, and each nucleus moment passed the standalone test.
-- The map contains at least 10 pieces for a full-length pillar, each labeled with platform, format, source, angle, and day.
-- No two derivatives share the same text; each carries at least one sentence of context not in the original.
-- Reading any single derivative, a native user of that platform would not guess it came from somewhere else.
-- The sequence follows the 48-hour clip window and the 5-7 day stagger.
+- Every derivative has a traceable source and an identifiable standalone value.
+- The scope, quantity, formats and sequence match the user's goal and available material.
+- Quotes and facts remain faithful; new interpretation is distinguishable from reported experience.
+- The map and drafts correspond, and dates, references and links are usable at the planned release time.
+- The copy reads naturally for the intended audience, with production detail proportionate to the request.
 
-If the job is the same asset rewritten natively per channel, hand off to cross-platform-reformatter; if it is exporting and captioning the clips themselves, hand off to social-video-formatter; if the clips need openers, pair with video-hook-writer.
+For the same asset rewritten per channel, focus on native adaptation. Actual clip export/captioning or additional hook development can use suitable available tools or specialist skills when requested; they are not prerequisites for this workflow.

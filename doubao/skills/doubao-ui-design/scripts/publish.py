@@ -34,6 +34,7 @@ check 0 次，**发布照样成功**——跳过零成本，诚实执行多花�
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import shutil
@@ -215,6 +216,14 @@ def inline_cover(proposal: Path, cover_url: str | None,
         xml = re.sub(r"(</title>)", r"\1\n" + img, xml, count=1, flags=re.I)
     else:
         xml = img + "\n" + xml
+    # 临时 proposal 的 CWD 会改变；本地资源仍须相对原 proposal 定位。
+    def preserve_resource_path(match):
+        resource = Path(html.unescape(match.group(2)))
+        if not resource.is_absolute() and (proposal.parent / resource).is_file():
+            absolute = html.escape(str((proposal.parent / resource).resolve()), quote=True)
+            return match.group(1) + "@" + absolute + match.group(3)
+        return match.group(0)
+    xml = re.sub(r"(path=['\"])@([^'\"]+)(['\"])", preserve_resource_path, xml)
     tmp = Path(tempfile.mkdtemp(prefix="lark-inline-cover-")) / proposal.name
     tmp.write_text(xml, encoding="utf-8")
     print(f"封面随 +create 写入：{name} {w}×{h} → {cover_url}")

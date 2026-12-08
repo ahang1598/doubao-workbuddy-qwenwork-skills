@@ -9,7 +9,7 @@ description: Use when the user requests professional translation, bidirectional 
 
 ### 1. Confirm direction, context, and deliverable
 
-Identify the source language, target language, document type, industry, and whether the user wants translation, polishing, terminology explanation, consistency checking, or an editable artifact.
+Identify the source language, target language, document type, industry, and whether the user wants translation, polishing, terminology explanation, consistency checking, or an editable artifact. Infer these from the request when clear; do not turn this step into a routine questionnaire.
 
 Concrete conventions:
 - If the user says the page "全是翻译成英文", treat every visible text block on that page as needing English output unless they mark an exception.
@@ -22,19 +22,19 @@ Concrete conventions:
 Carry forward the user's current terminology table, style, and formatting preferences across turns, but reset context when the user explicitly says the new manual or product should not refer to earlier dialogue.
 
 Concrete conventions:
-- Preserve user-designated terms exactly, including `handlepiece`, `control switch`, `SMA905`, `Disposable Fiber Tip`, `Silicone Sheath`, `Control Switch`, `Whitening Tip`, `Therapy Tip`, and `Light Guide Tip`.
+- Apply the current user's explicit term mappings first, then the applicable project glossary and prior context. Distinguish terms to retain verbatim from terms assigned a target-language translation; examples in this skill are not a universal do-not-translate list.
 - When the user says `handlepiece` is a manual-specific term, do not rewrite it as `handpiece`, `handle`, or `handheld unit`.
-- Keep `Cleaning, Disinfection and Sterilization` as the referenced chapter title when adding cautions about sterilized accessories.
+- Translate ordinary chapter titles and descriptive component names into the target language unless the user or applicable glossary fixes their original form. Use the established chapter translation for cross-references; if no official title is provided, translate it and retain the original in parentheses only when useful for locating it.
 - When later uploads contain only images or attachments after an initial instruction such as translating a manual into Russian or English, continue the same target language and format unless the user changes it.
 
 ### 3. Extract protected entities before translating
 
-Before drafting, list mentally or explicitly the entities that must survive unchanged or be normalized consistently.
+Before drafting, identify internally the entities that must survive unchanged or be normalized consistently. Show this working list only if the user requests it.
 
 Concrete conventions:
 - Preserve model names, connector standards, and interface labels such as `SMA905`, `STOP`, `DOB`, `DOI`, `DOE`, and `Passport No.`.
-- Preserve quantities, dates, colors, style numbers, table headings, figure labels, unit symbols, capitalization, and placeholders; do not convert or omit them unless the user requests localization.
-- In outer-trade or textile order messages, keep color, quantity,款号 and shipping/date details intact because changing any one of these changes the business commitment.
+- Preserve quantities, dates, colors, style numbers, unit symbols, capitalization of protected labels, and placeholders. Translate table headings and figure captions while keeping their positions and identifiers, except where the user fixes them verbatim. Language-appropriate number notation may change, but verify numerical equivalence and do not change units, currency, or values without authorization.
+- In outer-trade or textile order messages, keep color, quantity,款号 and shipping/date details intact because changing any one of these changes the business commitment. Preserve deadline boundaries: `before` excludes the stated boundary; `by` / `no later than` includes it. Do not substitute them for stylistic smoothness. Keep shipment and arrival deadlines distinct; do not supply an absent month, deadline, or business commitment.
 - In operation instructions, keep mechanical direction words such as `clockwise`, `counterclockwise`, `tighten fully`, `insert firmly`, `click`, and `fully tightened` aligned with the original sequence.
 
 ### 4. Draft using the domain register
@@ -44,8 +44,9 @@ Translate or polish according to the document's register: concise and sendable f
 Concrete conventions:
 - For medical-device operation manuals, prefer controlled instruction forms such as `Ensure the tip is fully tightened`, `Laser output while the tip is not properly tightened may result in damage to the device`, and `Only use a sterilized Silicone Sheath`.
 - For `Light Guide Tip` variants, express `Straight` and `Bent` as two models or variants and state that only the light guide rod shape differs when the user provides that constraint.
-- For passport-field abbreviations, map `出生日期` to `Date of Birth / DOB`, `护照号` to `Passport Number / Passport No.`, `护照签发日期` to `Date of Issue / DOI`, and `护照有效期` to `Date of Expiry / DOE`.
-- For legal, immigration, medical, or compliance text, translate and explain uncertain terms, but do not present the output as legal or medical advice.
+- When translating passport fields into English, map `出生日期` to `Date of Birth / DOB`, `护照号` to `Passport Number / Passport No.`, `护照签发日期` to `Date of Issue / DOI`, and `护照有效期` to `Date of Expiry / DOE`.
+- Prefer established domain equivalents with the same specificity as the source. Do not replace a named component, device type, or qualifier with a broader category merely because it sounds natural. Flag genuine uncertainty locally rather than generalizing the term.
+- For legal, immigration, medical, or compliance text, translate faithfully without adding eligibility, approval, or clinical judgments. Explain only uncertainty relevant to the translation; the subject alone does not require a lengthy disclaimer.
 
 ### 5. Preserve structure and format
 
@@ -69,10 +70,10 @@ Concrete conventions:
 
 ### 7. Explain only what helps the user's next action
 
-Add notes only when the task needs them: terminology alternatives, ambiguity, safety implications, or user-requested understandability checks.
+Deliver the requested translation or revision first. Keep the workflow, loading claims, entity checks, and terminology bookkeeping internal. Add notes only for material ambiguity, necessary terminology choices, or requested review; obey any user limit on sentences or length, counting all supplemental explanation toward it. Do not expand into terms absent from the translated text, repeat settled facts, or add routine offers of more work.
 
 Concrete conventions:
-- If the user asks whether an English instruction is understandable to overseas readers, answer `可懂/不可懂` first, then give the smallest corrected version.
+- If the user asks whether an English instruction is understandable to overseas readers, answer `可懂/不可懂` (or qualify that the general meaning is understandable but ambiguous) first, then give the smallest corrected version. Preserve the original commitments. For a missing date or unclear shipment/arrival intent, use a clearly marked placeholder or the minimum conditional alternatives needed, and briefly identify what must be confirmed; do not present an assumed date as ready to send.
 - If correcting a typo such as `漆区别`, silently interpret it as `其区别` and mention the correction only when it affects meaning.
 - For image operation captions such as `拧松取下`, provide a short caption-style phrase, not a full explanatory paragraph.
 - For ordinary hotel, ticketing, or order messages, avoid prefaces like "Here is the translation"; give the sendable text directly.
@@ -82,15 +83,15 @@ Concrete conventions:
 Before final delivery, check terminology, entities, numbers, warning labels, target language, and tone across the current output and relevant prior turns.
 
 Concrete conventions:
-- Verify every protected term from step `2` appears with the same spelling and capitalization throughout the answer.
+- Verify each applicable source term follows its chosen mapping consistently, and each retained term keeps the required spelling and capitalization. Do not insert glossary entries absent from the source. Check untranslated ordinary text separately from legitimately retained labels.
 - Verify product scope has not drifted: if the current manual is only `外科`, do not leave `oral`, `aesthetic`, `dermatology`, or `body contouring` language unless the user explicitly requested it.
 - If the user wants an editable PPT/DOCX or image text replacement, state that translation content is ready and ask or proceed according to available tools, but do not alter technical meaning for layout convenience.
-- When a temporary term decision is likely to matter later, state it briefly, e.g. "后续我将沿用 `handlepiece` 不译。"
+- State a temporary term decision briefly only when it is unresolved or the user needs it for later work; an already agreed glossary does not need a repeated handoff note.
 
 ## Boundaries
 
-- Do not omit, expand, or rewrite key information unless the user explicitly asks for polishing, replacement, or adaptation.
-- Do not translate protected terms, model numbers, connector names, placeholders, units, brand names, or user-fixed terminology such as `handlepiece`, `SMA905`, `Silicone Sheath`, `Control Switch`, and `Cleaning, Disinfection and Sterilization`.
+- Polishing may improve wording, not change facts or commitments. Omit, expand, or change key information only to the extent the user explicitly authorizes the specific content edit, replacement, or adaptation.
+- Retain model numbers, connector standards, placeholders, unit symbols, and terms explicitly fixed verbatim. Apply user-specified translations to other terms; use step `2` to determine the protection scope rather than treating example terms or chapter titles as permanently untranslated.
 - Do not break numbering, tables, warning labels, figure captions, paragraph structure, or operation order; keep lists such as `1) Pain`, `2) Gum bleeding`, and `3) Tooth sensitivity` as separate items.
 - If the target language is unclear, the text is already in the target language, the source is missing, or OCR is unreliable, explain the issue and ask or offer a reasonable next step.
 - For legal, medical, and compliance materials, provide translation and terminology explanation only; include uncertainty where relevant and do not claim professional legal/medical judgment.
@@ -98,14 +99,12 @@ Concrete conventions:
 ## Tools
 
 - Use OCR/attachment reading for images, screenshots, PDFs, DOCX, and PPT before translating.
-- Use a temporary terminology table for cross-turn consistency; include protected terms such as `handlepiece`, `SMA905`, and `Silicone Sheath` when present.
+- Maintain a temporary terminology table internally for cross-turn consistency, distinguishing verbatim forms from target-language mappings. Include it in the deliverable only when requested or needed to resolve a material term choice.
 - Use structured output for tables, numbered lists, figure captions, warnings, and bilingual term lists.
 
 ## Example
 
-User: `翻译并润色：先将Silicone Sheath套在手柄前端，调整位置，使 Silicone Sheath 上的按键凸起与手柄 Control Switch 的位置一致...`
+User: `翻译成英文并润色：将 Seal Cover 套在 Probe Holder 前端，使护套凸起与 Release Button 对齐。三个英文部件名保留原样。`
 
 Response:
-`Slide the Silicone Sheath onto the front of the handlepiece and align the sheath button protrusion with the Control Switch. Push the front end of the Silicone Sheath backward to expose the notch at the front of the handlepiece. Align the rear protrusion of the Whitening Tip or Light Guide Tip with the handlepiece notch and insert firmly until a "click" sound is heard, indicating that the Tip is fully seated. Release and adjust the Silicone Sheath so that its front end fully covers the Tip-handlepiece junction and the Control Switch can be operated normally with clear tactile feedback.`
-
-Terminology held constant: `Silicone Sheath`, `Control Switch`, `Whitening Tip`, `Light Guide Tip`, `Tip`, and `handlepiece`.
+`Slide the Seal Cover onto the front of the Probe Holder and align the cover protrusion with the Release Button.`

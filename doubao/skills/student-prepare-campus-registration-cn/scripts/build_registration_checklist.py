@@ -515,6 +515,16 @@ def validate_payload(data: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             item["location"] = location.strip()
         for key in ("materials", "actions", "prerequisites", "source_ids"):
             item[key] = require_string_list(item, key, where)
+        item.setdefault("depends_on", [])
+        item["depends_on"] = require_string_list(item, "depends_on", where)
+        item.setdefault("progress", "pending")
+        if item["progress"] not in {"pending", "completed"}:
+            raise InputError(f"{where}.progress 必须是 pending 或 completed")
+        for key in ("time_text", "planned_time"):
+            item.setdefault(key, "")
+            if not isinstance(item[key], str):
+                raise InputError(f"{where}.{key} 必须是字符串")
+            item[key] = item[key].strip()
         for key in ("completion_evidence", "fallback", "notes"):
             if not isinstance(item.get(key), str):
                 raise InputError(f"{where}.{key} 必须是字符串")
@@ -528,14 +538,26 @@ def validate_payload(data: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             if not any(source_matches_context(source_map[source_id], context) for source_id in item["source_ids"]):
                 raise InputError(f"{where} 标为 confirmed 但没有适用范围匹配的官方来源")
         if item["requirement"] == "required" and item["evidence_status"] != "not_applicable":
-            if not item["actions"] or not item["completion_evidence"] or not item["fallback"]:
-                raise InputError(f"{where} 为必做事项，必须填写 actions、completion_evidence 和 fallback")
+            if not item["actions"]:
+                raise InputError(f"{where} 为必做事项，必须填写 actions")
         if item["requirement"] == "conditional" and item["applies_to"] in {"待确认", "未知"}:
             if item["evidence_status"] != "to_verify":
                 warnings.append(f"{item_id} 的适用条件未明确，状态应保持待确认")
         if item["deadline"] and item["evidence_status"] not in {"confirmed", "user_provided"}:
             warnings.append(f"{item_id} 的日期尚未得到足够证据确认")
         normalized_items.append(item)
+
+    item_map = {item["id"]: item for item in normalized_items}
+    for item in normalized_items:
+        for dependency in item["depends_on"]:
+            if dependency not in item_map or dependency == item["id"]:
+                raise InputError(f"{item['id']} 引用了未知或自身依赖：{dependency}")
+            predecessor = item_map[dependency]
+            if predecessor["evidence_status"] == "not_applicable":
+                raise InputError(f"{item['id']} 不能依赖不适用事项：{dependency}")
+            if STAGES[predecessor["stage"]][0] > STAGES[item["stage"]][0]:
+                raise InputError(f"{item['id']} 的前置处于更晚阶段：{dependency}")
+    ordered_items(normalized_items, context["timezone"])
 
     unknown_context = [
         key
@@ -590,135 +612,113 @@ def clean_inline(value: Any, *, table: bool = False) -> str:
     return text
 
 
+def ordered_items(items: list[dict[str, Any]], timezone_name: str) -> list[dict[str, Any]]:
+    """Stable topological order; time priority never overrides a dependency."""
+    remaining = list(items)
+    emitted: set[str] = set()
+    result: list[dict[str, Any]] = []
+    while remaining:
+        ready = [item for item in remaining if set(item.get("depends_on", [])) <= emitted]
+        if not ready:
+            raise InputError("事项依赖成环，无法生成执行顺序")
+        # min is stable: preserve input order for equal stage/deadline keys.
+        selected = min(ready, key=lambda item: item_sort_key(item, timezone_name)[:2])
+        remaining.remove(selected)
+        result.append(selected)
+        emitted.add(selected["id"])
+    return result
+
+
 def render_markdown(payload: dict[str, Any], source_hash: str, warnings: list[str]) -> str:
     context = payload["context"]
-    runtime = payload["runtime"]
-    items = sorted(payload["items"], key=lambda item: item_sort_key(item, context["timezone"]))
-    counts = Counter(item["evidence_status"] for item in items)
-    confirmed_count = counts.get("confirmed", 0)
-    pending_count = counts.get("to_verify", 0) + counts.get("user_provided", 0)
-    first_action = clean_inline(next((item["actions"][0] for item in items if item["actions"]), "补充官方报到资料"))
-
-    gaps: list[str] = []
-    for key, label in (("campus", "校区"), ("program_level", "培养层次"), ("student_category", "学生类别")):
-        if context[key] in {"待确认", "未知"}:
-            gaps.append(f"{label}待确认")
-    gaps.extend(f"{item['title']}：证据状态为{STATUS_LABELS[item['evidence_status']]}" for item in items if item["evidence_status"] in {"to_verify", "user_provided"})
-    gaps.extend(payload["conflicts"])
-    gaps.extend(warnings)
-
-    lines = [
-        "# 新生报到执行清单",
-        "",
-        "## 适用范围与结论",
-        "",
-        f"- 学校：{clean_inline(context['school'])}",
-        f"- 校区：{clean_inline(context['campus'])}",
-        f"- 入学年份：{context['admission_year']}",
-        f"- 培养层次：{clean_inline(context['program_level'])}",
-        f"- 学生类别：{clean_inline(context['student_category'])}",
-        f"- 输入指纹：`sha256:{source_hash}`",
-        "",
-        f"基于当前来源，已整理 {len(items)} 项报到事项，其中已确认 {confirmed_count} 项、仍需核验 {pending_count} 项；最先需要完成的是“{first_action}”。",
-        "",
-        "## 关键缺口",
-        "",
-    ]
-    if gaps:
-        lines.extend(f"- {clean_inline(gap)}" for gap in gaps)
-    else:
-        lines.append("- 当前结构化输入未发现关键缺口；仍应在执行前复核官方通知是否更新。")
-
+    items = ordered_items(payload["items"], context["timezone"])
+    active = [item for item in items if item["evidence_status"] != "not_applicable" and item["progress"] != "completed"]
+    inactive = [item for item in items if item not in active]
+    gaps = [f"{label}待确认" for key, label in (("campus", "校区"), ("program_level", "培养层次"), ("student_category", "学生类别")) if context[key] in {"待确认", "未知"}]
+    gaps += payload["conflicts"] + warnings + [item["title"] for item in items if item["evidence_status"] == "to_verify"]
+    first = next((item["actions"][0] for item in active if item["actions"]), "当前无新增待办")
+    lines = ["# 新生报到执行清单", "", "## 适用范围与结论", "",
+             f"{clean_inline(context['school'])} · {clean_inline(context['campus'])} · {context['admission_year']}级 · {clean_inline(context['program_level'])} · {clean_inline(context['student_category'])}。",
+             f"下一动作：{clean_inline(first)}。", "", "## 分阶段执行清单", ""]
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for item in items:
+    for item in active:
         grouped[item["stage"]].append(item)
-    lines.extend(["", "## 分阶段执行清单", ""])
-    for stage in sorted(grouped, key=lambda value: STAGES[value][0]):
+    for stage, stage_items in grouped.items():
         lines.extend([f"### {STAGES[stage][1]}", ""])
-        for item in grouped[stage]:
-            status_label = STATUS_LABELS[item["evidence_status"]]
-            req_label = REQUIREMENT_LABELS[item["requirement"]]
-            checkbox = "x" if item["evidence_status"] == "not_applicable" else " "
-            deadline = item["deadline"] or "待确认/未规定"
-            location = item["location"] or "待确认/线上"
-            lines.extend(
-                [
-                    f"<!-- item:{item['id']} -->",
-                    f"- [{checkbox}] **[{status_label}] {clean_inline(item['title'])}**",
-                    f"  - 要求类型：{req_label}",
-                    f"  - 适用对象：{clean_inline(item['applies_to'])}",
-                    f"  - 截止时间：{deadline}",
-                    f"  - 地点/入口：{clean_inline(location)}",
-                    f"  - 材料：{bullet_lines(item['materials'])}",
-                    f"  - 前置条件：{bullet_lines(item['prerequisites'])}",
-                    f"  - 下一动作：{bullet_lines(item['actions'])}",
-                    f"  - 完成证据：{clean_inline(item['completion_evidence'] or '待确认')}",
-                    f"  - 失败备选：{clean_inline(item['fallback'] or '联系通知指定的官方部门')}",
-                    f"  - 风险等级：{item['risk_level']}",
-                    f"  - 来源：{', '.join(item['source_ids']) if item['source_ids'] else '待确认'}",
-                    f"  - 说明：{clean_inline(item['notes'] or '无')}",
-                    "",
-                ]
-            )
-
-    material_rows: dict[str, set[str]] = defaultdict(set)
+        for item in stage_items:
+            lines.extend([f"<!-- item:{item['id']} -->", f"- [ ] **[{STATUS_LABELS[item['evidence_status']]}] {clean_inline(item['title'])}**（{REQUIREMENT_LABELS[item['requirement']]}）"])
+            if item["requirement"] == "conditional":
+                lines.append(f"  - 适用条件：{clean_inline(item['applies_to'])}")
+            if item["time_text"]:
+                lines.append(f"  - 通知时间：{clean_inline(item['time_text'])}")
+            if item["deadline"]:
+                lines.append(f"  - 此动作截止：{clean_inline(item['deadline'])}")
+            if item["planned_time"]:
+                lines.append(f"  - 建议安排：{clean_inline(item['planned_time'])}")
+            if item["location"]:
+                lines.append(f"  - 地点/入口：{clean_inline(item['location'])}")
+            if item["prerequisites"]:
+                lines.append(f"  - 前置：{bullet_lines(item['prerequisites'])}")
+            lines.append(f"  - 动作：{bullet_lines(item['actions'])}")
+            if item["materials"]:
+                lines.append(f"  - 材料：{bullet_lines(item['materials'])}")
+            if item["completion_evidence"]:
+                lines.append(f"  - 完成标志：{clean_inline(item['completion_evidence'])}")
+            if item["fallback"]:
+                lines.append(f"  - 异常处理：{clean_inline(item['fallback'])}")
+            if item["notes"]:
+                lines.append(f"  - 提醒：{clean_inline(item['notes'])}")
+            lines.extend([f"  - 来源：{', '.join(item['source_ids']) or '待确认'}", ""])
+    if not active:
+        lines.append("- 当前记录无新增待办。")
+    if inactive:
+        lines.extend(["", "## 已办与无需办理", ""])
+        for item in inactive:
+            progress = "无需办理" if item["evidence_status"] == "not_applicable" else "已办"
+            lines.extend([f"<!-- item:{item['id']} -->", f"- **[{STATUS_LABELS[item['evidence_status']]}] {clean_inline(item['title'])}**（{progress}）",
+                          f"  - 来源：{', '.join(item['source_ids']) or '待确认'}",
+                          *([f"  - 依据/凭据：{clean_inline(item['completion_evidence'])}"] if item["completion_evidence"] else [])])
+            if item["actions"] and item["actions"] != ["无"]:
+                lines.append(f"  - 动作记录：{bullet_lines(item['actions'])}")
+            if item["notes"]:
+                lines.append(f"  - 说明：{clean_inline(item['notes'])}")
+            lines.append("")
+    material_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in items:
-        if item["evidence_status"] == "not_applicable":
-            continue
-        for material in item["materials"]:
-            material_rows[material].add(item["id"])
-    lines.extend(["## 材料总表", "", "| 材料 | 用途事项 | 份数 | 状态 | 来源 |", "| --- | --- | --- | --- | --- |"])
-    if material_rows:
-        for material in sorted(material_rows):
-            related = [item for item in items if item["id"] in material_rows[material]]
-            statuses = "/".join(sorted({STATUS_LABELS[item["evidence_status"]] for item in related}))
-            sources = sorted({source_id for item in related for source_id in item["source_ids"]})
-            lines.append(f"| {clean_inline(material, table=True)} | {', '.join(sorted(material_rows[material]))} | 待确认/按原文 | {statuses} | {', '.join(sources) or '待确认'} |")
-    else:
-        lines.append("| 暂无已录入材料 | — | — | 待确认 | — |")
-
-    lines.extend(["", "## 冲突与待确认项", ""])
-    conflict_lines = payload["conflicts"] + [item["title"] for item in items if item["evidence_status"] in {"to_verify", "user_provided"}]
-    if conflict_lines:
-        lines.extend(f"- {clean_inline(value)}" for value in conflict_lines)
-    else:
-        lines.append("- 当前未记录来源冲突；执行前仍需检查是否发布补充通知。")
-
+        if item["evidence_status"] != "not_applicable":
+            for material in item["materials"]:
+                if item not in material_rows[material]:
+                    material_rows[material].append(item)
+    lines.extend(["", "## 材料总表", "", "| 材料（形态和数量保留原文） | 中文用途 | 使用状态 | 来源 |", "| --- | --- | --- | --- |"])
+    for material, related in material_rows.items():
+        titles = "；".join(clean_inline(item["title"], table=True) for item in related)
+        sources = sorted({sid for item in related for sid in item["source_ids"]})
+        usage = "当前事项需用" if any(item["progress"] != "completed" for item in related) else "已办记录，非新增待带"
+        lines.append(f"| {clean_inline(material, table=True)} | {titles} | {usage} | {', '.join(sources) or '待确认'} |")
+    if not material_rows:
+        lines.append("| 当前未录入材料 | — | — | — |")
+    unused = [item for item in inactive if item["evidence_status"] == "not_applicable" and item["materials"]]
+    if unused:
+        lines.extend(["", "### 无需提交的物品", ""])
+        for item in unused:
+            lines.append(f"- {bullet_lines(item['materials'])}：{clean_inline(item['title'])}；来源：{', '.join(item['source_ids']) or '待确认'}")
+    if gaps:
+        lines.extend(["", "## 冲突与待确认项", ""])
+        lines.extend(f"- {clean_inline(gap)}" for gap in dict.fromkeys(gaps))
     lines.extend(["", "## 来源台账", ""])
-    if payload["sources"]:
-        for source in payload["sources"]:
-            official = "官方" if source["official"] else "非官方/待核验"
-            public_contact = source.get("public_contact")
-            contact_text = f"；公开联系：{clean_inline(public_contact)}" if public_contact else ""
-            access_method = ACCESS_METHOD_LABELS[source["access_method"]]
-            authorization = AUTHORIZATION_STATUS_LABELS[source["authorization_status"]]
-            retrieved_at = source["retrieved_at"] or "未联网获取"
-            lines.append(f"- **{source['id']}｜{clean_inline(source['title'])}**：{clean_inline(source['publisher'])}，{source['issued_at']}，{official}；适用范围：{clean_inline(source['scope'])}；定位：{clean_inline(source['locator'])}；获取：{access_method}；授权：{authorization}；获取时间：{retrieved_at}{contact_text}")
-    else:
-        lines.append("- 暂无来源；当前清单只能作为通用准备框架。")
-
-    lines.extend(["", "## Tool 与数据授权状态", ""])
-    lines.append(f"- 联网 Tool：{NETWORK_TOOL_STATUS_LABELS[runtime['network_tool_status']]}")
-    if runtime["limitations"]:
-        lines.extend(f"- 限制：{clean_inline(value)}" for value in runtime["limitations"])
-    else:
-        lines.append("- 限制：未记录额外限制。")
     for source in payload["sources"]:
-        lines.append(
-            f"- 来源 {source['id']}：{ACCESS_METHOD_LABELS[source['access_method']]}，"
-            f"{AUTHORIZATION_STATUS_LABELS[source['authorization_status']]}，"
-            f"{source['retrieved_at'] or '未联网获取'}"
-        )
-
-    lines.extend(["", "## 隐私与使用限制", ""])
-    lines.extend(
-        [
-            "- 本清单不保存账号、密码、验证码、证件号码、银行卡号或其他非必要个人信息。",
-            "- 动态安排以适用年度、校区和学生类别的学校官方通知为准。",
-            "- 本清单用于信息整理和行动提示，不代替学校审核，也不保证报到、资助、户口迁移或其他申请结果。",
-            "",
-        ]
-    )
+        contact = f"；公开联系：{clean_inline(source['public_contact'])}" if source.get("public_contact") else ""
+        access = ACCESS_METHOD_LABELS[source["access_method"]]
+        if source["access_method"] == "public_web":
+            access += f"，{AUTHORIZATION_STATUS_LABELS[source['authorization_status']]}，{source['retrieved_at'] or '未获取'}"
+        kind = "正式通知" if source["official"] else "用户记录/非官方"
+        lines.append(f"- **{source['id']}｜{clean_inline(source['title'])}**：{clean_inline(source['publisher'])}，{source['issued_at']}，{kind}；范围：{clean_inline(source['scope'])}；定位：{clean_inline(source['locator'])}；获取：{access}{contact}")
+    if not payload["sources"]:
+        lines.append("- 暂无正式来源，只能作为待核验框架。")
+    lines.append(f"\n本次联网：{NETWORK_TOOL_STATUS_LABELS[payload['runtime']['network_tool_status']]}。")
+    for limitation in payload["runtime"]["limitations"]:
+        lines.append(f"- {clean_inline(limitation)}")
+    lines.append("")
     return "\n".join(lines)
 
 

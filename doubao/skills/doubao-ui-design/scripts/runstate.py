@@ -37,6 +37,28 @@ SCRIPTS = ROOT / "scripts"
 UI = f"python3 {SCRIPTS / 'ui.py'}"
 
 
+def launch_browser(playwright, **options):
+    """沿用 Chromium；默认浏览器不可用时尝试宿主已安装的浏览器。"""
+    executable = os.environ.get("UI_BROWSER_EXECUTABLE")
+    channel = os.environ.get("UI_BROWSER_CHANNEL")
+    if executable:
+        return playwright.chromium.launch(executable_path=executable, **options)
+    if channel:
+        return playwright.chromium.launch(channel=channel, **options)
+    try:
+        return playwright.chromium.launch(**options)
+    except Exception as original_error:
+        for installed_channel in ("chrome", "msedge"):
+            try:
+                return playwright.chromium.launch(channel=installed_channel, **options)
+            except Exception:
+                continue
+        raise RuntimeError(
+            "无法启动 Chromium 或已安装的 Chrome/Edge；请安装 Playwright Chromium，"
+            "或通过 UI_BROWSER_EXECUTABLE / UI_BROWSER_CHANNEL 指定可用浏览器。"
+        ) from original_error
+
+
 def sha256_file(p: Path) -> str:
     h = hashlib.sha256()
     with open(p, "rb") as f:

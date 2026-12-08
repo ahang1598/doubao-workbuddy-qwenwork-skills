@@ -59,7 +59,10 @@ metadata:
 
 ### 查询进行中的会议或关联录音的内容
 `vc +meeting-events` 是**会中**的实时数据源：实时转写发言、共享文档、聊天、入离会等都在事件流里，内容随会议进行动态增长，每次查到的是当下最新快照。纪要(Note)、妙记(Minutes)则是会议**结束后**才生成的产物，会中尚未生成是常态——不要因为纪要/妙记还没生成而放弃获取会中发言内容。
+
 **注意**：如果会议在进行中，或用户当前处于会议侧边栏，直接用 `lark-cli vc +meeting-events` 获取会中内容，不要使用其他方式；会议有关联录音时同样用该命令获取录音内容。
+
+用户当前处于会议尾窗（Lark meeting exit window）且已有 `meeting_id` 时，直接用 `vc +meeting-events` 读取事件。
 
 ```bash
 # 当前用户所在会议
@@ -71,6 +74,7 @@ lark-cli vc +meeting-events --meeting-id <meeting_id> --page-all --format pretty
 
 已有 `meeting_id` 时直接查询事件，不重复发现会议。
 
+- `--format pretty` 参数必传，使用时间线格式读取会议或关联录音的事件。
 - `--page-all` 参数必传，一次性获取所有事件，避免分页查询。
 - `--page-all` 和 `--page-token` 可同时传
 - `--page-token <returned_page_token>`

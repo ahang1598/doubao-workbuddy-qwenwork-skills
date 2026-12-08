@@ -74,8 +74,9 @@ python3 scripts/validate_brief.py path/to/assignment-brief.json
 }
 ```
 
+能力、偏好、可用时间和硬限制分别记录，保留原话的范围；软偏好放入 `preferences`，只有明确不可协商的条件才放 `constraints`。
 只使用用户明确提供的成员信息。没有资料时使用 `M01` 等代号，不猜测真实姓名、性格或能力。
 
 ## Assign 最小成员契约
 
-`assign` 输入的 `team` 至少包含 1 名成员；每名成员必须提供非空 `member_id`、`availability`、`strengths`、`preferences` 和 `constraints` 字段。未知信息必须显式写成 `unknown`，不得用空对象、空字符串或缺失字段代替。`current_load` 可使用 `unknown`，但必须保留该字段。
+`assign` 输入的 `team` 至少包含 1 名成员；每名成员必须提供非空 `member_id`、`availability`、`strengths`、`preferences` 和 `constraints` 字段。未知信息在字符串字段写 `"unknown"`，在数组字段写 `["unknown"]`，不得用空对象、空字符串或缺失字段代替。`current_load` 可使用 `unknown`，但必须保留该字段。

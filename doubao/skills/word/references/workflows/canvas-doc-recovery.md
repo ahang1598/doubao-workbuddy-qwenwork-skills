@@ -4,6 +4,8 @@
 
 权限被拒绝、用户取消或 `token` 无效时，停止对这份 Canvas 的操作，告诉用户原因。
 
+遇到超时时（如 `+local-fetch`、`+ooxml-fetch`），先检查本轮是否提供新的 `<system-reminder>`、其中是否包含当前目标的文档信息，以及 `file_status` 是否为 `open`。未满足时，停止 Canvas CLI，直接转[关闭文件流程](canvas-doc-close.md)，禁止沿用历史信息重试；满足时，再根据错误原因决定是否重试，避免盲目重试。
+
 ## 读取失败
 
 读不到内容时，按错误信息选择缩小范围、等客户端加载，或用 `+ooxml-fetch` 取回 DOCX 来读，不把这些方法依次跑一遍。

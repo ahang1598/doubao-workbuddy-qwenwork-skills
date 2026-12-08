@@ -4,7 +4,7 @@ keyword: ooxml
 
 # 取回和提交整份 DOCX
 
-`--doc` 用客户端给的 Canvas `token`。怎么改文件见[整份 DOCX 编辑](../../workflows/canvas-doc-ooxml.md)。
+先满足 [Canvas 文件状态](../../workflows/canvas-doc.md#文件状态)的 CLI 前置条件，本轮目标明确 `open` 才能取回或提交；关闭或本轮状态不明时不使用 CLI。`--doc` 用本轮客户端给的目标 Canvas `token`。怎么改文件见[整份 DOCX 编辑](../../workflows/canvas-doc-ooxml.md)。
 
 ## 取回文件
 

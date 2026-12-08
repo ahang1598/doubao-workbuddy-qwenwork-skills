@@ -58,11 +58,11 @@ Some message-listing shortcuts support `--concise` for compact Markdown output. 
 
 > **Citation preservation:** `+chat-messages-list --concise` emits plain Markdown and bypasses the normal JSON envelope, so citation-enabled runs do not expose the `citations` field. When citation sources must be preserved, omit `--concise` and use the default JSON output.
 
-### Opt-in resource auto-download (`--download-resources`)
+### Message Resources & Download
 
-`+chat-messages-list`, `+messages-mget`, and `+threads-messages-list` accept `--download-resources` to save eligible attachments into `./lark-im-resources/` and add a `resources` array to each message. It is off by default; stickers are not downloadable. A failed attachment is reported on that resource without aborting the message pull. Use [`+messages-resources-download`](references/lark-im-messages-resources-download.md) for one attachment. See [`references/lark-im-message-enrichment.md`](references/lark-im-message-enrichment.md) for the output contract.
-
-**Folder resources** are containers, not files — a folder `file_key` cannot be downloaded directly. Expand it first with `lark-cli im files folder --recursive --file-key <folder_key> --srctype message --srcid <message_id>`, then download the files inside with [`+messages-resources-download`](references/lark-im-messages-resources-download.md).
+- **Manual download (one attachment or custom path):** **MUST** read [resource download](references/lark-im-messages-resources-download.md) first and pass the matched `--message-id`, `--file-key`, and `--type`.
+- **Opt-in auto-download (`--download-resources`):** `+chat-messages-list`, `+messages-mget`, and `+threads-messages-list` accept this flag (off by default) to save eligible attachments to `./lark-im-resources/` and attach a `resources` array. Prefer `+messages-mget --download-resources` for selected known messages. Check each entry's `error`/`local_path`; a failed attachment does not abort the pull. See [message enrichment](references/lark-im-message-enrichment.md) for the output contract.
+- **Exceptions:** Stickers are not downloadable. Folder resources are containers: expand with `lark-cli im files folder --recursive --file-key <folder_key> --srctype message --srcid <message_id>` first, then download individual files with `+messages-resources-download`.
 
 ### Card Messages (Interactive)
 

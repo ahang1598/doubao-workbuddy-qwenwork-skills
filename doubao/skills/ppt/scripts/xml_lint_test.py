@@ -1198,7 +1198,7 @@ class XmlTextOverlapLintGeometryTest(unittest.TestCase):
         self.assertEqual(result["summary"]["error_count"], 1)
         self.assertEqual(
             [issue["code"] for issue in result["slides"][0]["issues"]],
-            ["sxsd_unsupported_tag"],
+            ["sxsd_unexpected_child"],
         )
         self.assertEqual(
             result["slides"][0]["issues"][0]["path"],
@@ -1425,18 +1425,17 @@ class XmlTextOverlapLintGeometryTest(unittest.TestCase):
                     <dim1><chartField name="季度">Q1,Q2,Q3,Q4</chartField></dim1>
                     <dim2><chartField name="利差" valueType="number">16,14,12,10</chartField></dim2>
                   </chartData>
-                  <chartTooltip format="{value}bp"/>
                 </chart>
               </data>
             </slide>
             """
         )
 
-        self.assertEqual(result["summary"]["error_count"], 3)
+        self.assertEqual(result["summary"]["error_count"], 2)
         codes = {issue["code"] for issue in result["issues"]}
         self.assertEqual(codes, {"chart_invalid_format_code"})
         tags = sorted(issue["tag"] for issue in result["issues"])
-        self.assertEqual(tags, ["chartLabel", "chartLabels", "chartTooltip"])
+        self.assertEqual(tags, ["chartLabel", "chartLabels"])
         for issue in result["issues"]:
             self.assertEqual(issue["target"]["chart_id"], "chart_bp")
             self.assertEqual(issue["target"]["chart_xml_path"], "slide[1]/data/chart[1]")
@@ -1463,7 +1462,6 @@ class XmlTextOverlapLintGeometryTest(unittest.TestCase):
                     <dim1><chartField name="季度">Q1,Q2,Q3,Q4</chartField></dim1>
                     <dim2><chartField name="利差" valueType="number">16,14,12,10</chartField></dim2>
                   </chartData>
-                  <chartTooltip format="0.00%"/>
                 </chart>
               </data>
             </slide>
@@ -6718,6 +6716,132 @@ class SxsdSyntaxTestCase(unittest.TestCase):
         self.assertNotIn(code, [issue.get("code") for issue in issues])
 
 
+class SyntaxRollbackRegressionTest(SxsdSyntaxTestCase):
+    NS = 'xmlns="https://www.larkoffice.com/sml/2.0"'
+
+    def deck(self, data: str) -> str:
+        return f'<presentation {self.NS} width="960" height="540"><slide><data>{data}</data></slide></presentation>'
+
+    def chart(
+        self,
+        *,
+        plot_attributes: str = 'type="line"',
+        plot_children: str = "",
+        axes: str = "",
+        root_children: str = "",
+    ) -> str:
+        return self.deck(
+            '<chart topLeftX="80" topLeftY="80" width="300" height="160">'
+            f"{root_children}"
+            f"<chartPlotArea><chartPlot {plot_attributes}>{plot_children}</chartPlot>{axes}</chartPlotArea>"
+            '<chartData><dim1><chartField name="category" valueType="string">A</chartField></dim1>'
+            '<dim2><chartField name="value" valueType="number">1</chartField></dim2></chartData>'
+            "</chart>"
+        )
+
+    def assert_sxsd_clean(self, xml: str) -> None:
+        issues = [issue for issue in self.validate(xml) if str(issue.get("code", "")).startswith("sxsd_")]
+        self.assertEqual(issues, [])
+
+    def test_rejects_unreliable_list_font(self) -> None:
+        xml = self.deck(
+            '<shape type="text" topLeftX="80" topLeftY="80" width="300" height="80">'
+            '<content fontSize="20" bulletFontFamily="Wingdings"><p>项目</p></content></shape>'
+        )
+        self.assert_issue(self.validate(xml), "sxsd_unsupported_attr", attr="bulletFontFamily")
+
+    def test_border_width_requires_positive_value_but_keeps_decimals(self) -> None:
+        shape = (
+            '<shape type="rect" topLeftX="80" topLeftY="80" width="100" height="80">'
+            '<border color="rgb(0,0,0)" width="{width}"/></shape>'
+        )
+        self.assert_issue(self.validate(self.deck(shape.format(width="0"))), "sxsd_value_out_of_range", attr="width")
+        self.assert_sxsd_clean(self.deck(shape.format(width="1.25")))
+
+    def test_rejects_server_unsupported_chart_syntax(self) -> None:
+        cases = (
+            (self.chart(plot_attributes='type="scatter"'), "sxsd_invalid_enum", "type"),
+            (self.chart(plot_children='<chartPoints shape="triangleUp"/>'), "sxsd_invalid_enum", "shape"),
+            (self.chart(plot_children='<chartLabels position="inside-middle"/>'), "sxsd_invalid_enum", "position"),
+            (
+                self.chart(root_children='<chartLegend position="center"/>'),
+                "sxsd_invalid_enum",
+                "position",
+            ),
+            (
+                self.chart(root_children='<chartLegend><chartPosition left="center"/></chartLegend>'),
+                "sxsd_unsupported_tag",
+                None,
+            ),
+            (
+                self.chart(axes='<chartAxes><chartAxis type="x" valueType="ordinal"/></chartAxes>'),
+                "sxsd_unsupported_attr",
+                "valueType",
+            ),
+        )
+        for xml, code, attr in cases:
+            with self.subTest(code=code, attr=attr):
+                self.assert_issue(self.validate(xml), code, attr=attr)
+
+    def test_rejects_chart_values_that_only_survived_as_a_bitmap(self) -> None:
+        cases = (
+            (
+                self.chart(axes='<chartAxes><chartAxis type="x"><chartLabel angle="30"/></chartAxis></chartAxes>'),
+                "sxsd_invalid_enum",
+                "angle",
+            ),
+            (
+                self.chart(axes='<chartAxes><chartAxis type="y" min="0.5"/></chartAxes>'),
+                "sxsd_invalid_scalar",
+                "min",
+            ),
+            (self.chart(plot_children='<chartPoints size="1.5"/>'), "sxsd_invalid_scalar", "size"),
+            (self.chart(plot_children='<chartLines width="1.5"/>'), "sxsd_invalid_scalar", "width"),
+            (
+                self.chart(
+                    plot_children='<chartSeriesList><chartSeries index="1">'
+                    '<chartLine invalidType="break"/></chartSeries></chartSeriesList>'
+                ),
+                "sxsd_unsupported_attr",
+                "invalidType",
+            ),
+        )
+        for xml, code, attr in cases:
+            with self.subTest(code=code, attr=attr):
+                self.assert_issue(self.validate(xml), code, attr=attr)
+
+    def test_keeps_verified_chart_values(self) -> None:
+        self.assert_sxsd_clean(
+            self.chart(
+                plot_children=(
+                    '<chartPoints size="2"/>'
+                    '<chartLines width="2" invalidType="break" color="transparent"/>'
+                    '<chartBars borderWidth="1.25" color="rgba(37,99,235,1)"/>'
+                    '<chartSeriesList><chartSeries index="1"><chartLine width="2"/>'
+                    "</chartSeries></chartSeriesList>"
+                ),
+                axes=(
+                    '<chartAxes><chartAxis type="x" position="bottom">'
+                    '<chartLabel angle="45"/></chartAxis><chartAxis type="y" min="-1" max="10"/>'
+                    "</chartAxes>"
+                ),
+            )
+        )
+
+    def test_chart_colors_remain_narrower_than_shape_colors(self) -> None:
+        self.assert_sxsd_clean(
+            self.deck(
+                '<shape type="rect" topLeftX="80" topLeftY="80" width="100" height="80">'
+                '<fill><fillColor color="#369"/></fill></shape>'
+            )
+        )
+        self.assert_issue(
+            self.validate(self.chart(plot_children='<chartLines color="#336699"/>')),
+            "sxsd_pattern_mismatch",
+            attr="color",
+        )
+
+
 class SxsdSyntaxAttributeTest(SxsdSyntaxTestCase):
     def test_xsd_pattern_translation_only_expands_whitespace_classes(self) -> None:
         self.assertEqual(
@@ -7950,11 +8074,9 @@ class TransitionTest(TransitionTestCase):
 
         self.assert_issue(issues, "sxsd_unexpected_child")
 
-    def test_timeline_is_not_supported(self) -> None:
-        """本期只做页面切换，不含元素动画的 timeline。"""
-        issues = self.validate(self.slide_with("<animation><timeline/></animation>"))
-
-        self.assert_issue(issues, "sxsd_unsupported_tag")
+    def test_empty_timeline_is_legal(self) -> None:
+        """空 timeline 是 Rewrite 清空当前页元素动画的显式写法。"""
+        self.assert_clean(self.slide_with("<animation><timeline/></animation>"))
 
     def test_unknown_animation_child_is_rejected(self) -> None:
         issues = self.validate(self.slide_with("<animation><unknown/></animation>"))
@@ -8039,12 +8161,224 @@ class TransitionTest(TransitionTestCase):
                 self.assert_issue(issues, "sxsd_value_out_of_range", attr="durationMs")
 
 
+class ElementAnimationTest(TransitionTestCase):
+    ANIMATED_SHAPE = (
+        '<shape refId="title" type="text" topLeftX="80" topLeftY="80" width="700" height="60" '
+        'rotation="0"><content fontSize="20"><p>标题</p></content></shape>'
+    )
+
+    def animation_slide(self, timeline: str, extra_data: str = "") -> str:
+        return self.deck(f"<data>{self.ANIMATED_SHAPE}{extra_data}</data><animation>{timeline}</animation>")
+
+    def test_effect_references_a_data_element(self) -> None:
+        self.assert_clean(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="entrance-fade-in" '
+                'timing="on-click" durationMs="500"/></timeline>'
+            )
+        )
+
+    def test_effect_id_is_optional_but_unique_when_present(self) -> None:
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect id="a1" targetRef="title" type="entrance-fade-in"/>'
+                '<effect id="a1" targetRef="title" type="exit-fade-out" timing="after-previous"/>'
+                "</timeline>"
+            )
+        )
+
+        self.assert_issue(issues, "element_animation_duplicate_effect_id", attr="id")
+
+    def test_effect_id_uses_xs_token_normalization_for_uniqueness(self) -> None:
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect id="a1" targetRef="title" type="entrance-fade-in"/>'
+                '<effect id=" a1 " targetRef="title" type="exit-fade-out" timing="after-previous"/>'
+                "</timeline>"
+            )
+        )
+
+        self.assert_issue(issues, "element_animation_duplicate_effect_id", attr="id")
+
+    def test_target_ref_must_resolve_within_its_slide(self) -> None:
+        issues = self.validate(
+            self.animation_slide('<timeline><effect targetRef="missing" type="entrance-fade-in"/></timeline>')
+        )
+
+        self.assert_issue(issues, "element_animation_unknown_target_ref", attr="targetRef")
+
+    def test_ref_id_is_unique_within_its_slide(self) -> None:
+        extra_data = (
+            '<shape refId="title" type="rect" topLeftX="100" topLeftY="180" width="100" height="60"/>'
+        )
+        issues = self.validate(
+            self.animation_slide('<timeline><effect targetRef="title" type="entrance-fade-in"/></timeline>', extra_data)
+        )
+
+        self.assert_issue(issues, "element_animation_duplicate_ref_id", attr="refId")
+
+    def test_ref_id_uses_xs_token_normalization_for_uniqueness(self) -> None:
+        extra_data = (
+            '<shape refId=" title " type="rect" topLeftX="100" topLeftY="180" width="100" height="60"/>'
+        )
+        issues = self.validate(
+            self.animation_slide('<timeline><effect targetRef="title" type="entrance-fade-in"/></timeline>', extra_data)
+        )
+
+        self.assert_issue(issues, "element_animation_duplicate_ref_id", attr="refId")
+
+    def test_ref_id_is_unique_across_group_members(self) -> None:
+        extra_data = (
+            '<group refId="container"><shape refId="title" '
+            'type="rect" topLeftX="100" topLeftY="180" width="100" height="60"/>'
+            "</group>"
+        )
+        issues = self.validate(
+            self.animation_slide('<timeline><effect targetRef="title" type="entrance-fade-in"/></timeline>', extra_data)
+        )
+
+        self.assert_issue(issues, "element_animation_duplicate_ref_id", attr="refId")
+
+    def test_group_cannot_contain_another_group(self) -> None:
+        extra_data = (
+            '<group refId="container"><group refId="inner"><shape refId="child" '
+            'type="rect" topLeftX="100" topLeftY="180" width="100" height="60"/>'
+            "</group></group>"
+        )
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="entrance-fade-in"/></timeline>', extra_data
+            )
+        )
+
+        self.assert_issue(issues, "sxsd_unexpected_child")
+
+    def test_target_ref_cannot_resolve_to_group_member(self) -> None:
+        extra_data = (
+            '<group refId="container"><shape refId="child" '
+            'type="rect" topLeftX="100" topLeftY="180" width="100" height="60"/>'
+            "</group>"
+        )
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect targetRef="child" type="entrance-fade-in"/></timeline>',
+                extra_data,
+            )
+        )
+
+        self.assert_issue(issues, "element_animation_unknown_target_ref", attr="targetRef")
+
+    def test_whitespace_only_references_are_rejected(self) -> None:
+        for attr in ("refId", "targetRef"):
+            with self.subTest(attr=attr):
+                if attr == "refId":
+                    xml = self.animation_slide('<timeline><effect targetRef="title" type="entrance-fade-in"/></timeline>')
+                    xml = xml.replace('refId="title"', 'refId="  "')
+                else:
+                    xml = self.animation_slide('<timeline><effect targetRef="  " type="entrance-fade-in"/></timeline>')
+                issues = self.validate(xml)
+
+                self.assert_issue(issues, "element_animation_blank_reference", attr=attr)
+
+    def test_sequential_effects_on_one_target_are_clean(self) -> None:
+        self.assert_clean(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="entrance-fade-in" timing="on-click"/>'
+                '<effect targetRef="title" type="emphasis-pulse" timing="after-previous"/></timeline>'
+            )
+        )
+
+    def test_concurrent_effects_on_one_target_warn(self) -> None:
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="entrance-fade-in" timing="on-click"/>'
+                '<effect targetRef="title" type="emphasis-pulse" timing="same-time-as-previous"/></timeline>'
+            )
+        )
+
+        issue = self.assert_issue(issues, "element_animation_conflicting_target", attr="targetRef")
+        self.assertEqual(issue["level"], "warning")
+
+    def test_first_effect_without_click_timing_warns(self) -> None:
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="entrance-fade-in" timing="after-previous"/></timeline>'
+            )
+        )
+
+        issue = self.assert_issue(issues, "element_animation_first_timing", attr="timing")
+        self.assertEqual(issue["level"], "warning")
+
+    def test_effect_specific_parameter_mismatch_warns(self) -> None:
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="exit-fade-out" direction="from-left"/></timeline>'
+            )
+        )
+
+        issue = self.assert_issue(issues, "element_animation_param_not_applicable", attr="direction")
+        self.assertEqual(issue["level"], "warning")
+
+    def test_effect_direction_must_match_its_type(self) -> None:
+        issues = self.validate(
+            self.animation_slide(
+                '<timeline><effect targetRef="title" type="entrance-fly-in" direction="to-left"/></timeline>'
+            )
+        )
+
+        issue = self.assert_issue(issues, "element_animation_param_value_not_applicable", attr="direction")
+        self.assertEqual(issue["level"], "warning")
+
+    def test_basic_zoom_directions_match_protocol(self) -> None:
+        accepted = {
+            "entrance-basic-zoom-in": (
+                "in",
+                "in-from-screen-center",
+                "in-slightly",
+                "out",
+                "out-from-screen-bottom",
+                "out-slightly",
+            ),
+            "exit-basic-zoom-out": (
+                "out",
+                "out-to-screen-center",
+                "out-slightly",
+                "in",
+                "in-to-screen-bottom",
+                "in-slightly",
+            ),
+        }
+        for effect_type, directions in accepted.items():
+            for direction in directions:
+                with self.subTest(effect_type=effect_type, direction=direction):
+                    self.assert_clean(
+                        self.animation_slide(
+                            f'<timeline><effect targetRef="title" type="{effect_type}" '
+                            f'direction="{direction}"/></timeline>'
+                        )
+                    )
+
+        rejected = {
+            "entrance-basic-zoom-in": "in-to-screen-bottom",
+            "exit-basic-zoom-out": "out-from-screen-bottom",
+        }
+        for effect_type, direction in rejected.items():
+            with self.subTest(effect_type=effect_type, direction=direction):
+                issues = self.validate(
+                    self.animation_slide(
+                        f'<timeline><effect targetRef="title" type="{effect_type}" '
+                        f'direction="{direction}"/></timeline>'
+                    )
+                )
+                self.assert_issue(issues, "element_animation_param_value_not_applicable", attr="direction")
+
+
 class TransitionSemanticsTest(TransitionTestCase):
     """type 与效果参数的匹配关系——schema 表达不了，是本次唯一的新检查代码。
 
     direction 在 schema 里是 12 个取值的并集，每种切换只认其中一个子集，所以
-    <transition type="split" direction="horizontal"/> 能过 schema 却是错的。服务端遇到它，
-    改写路径整单拒绝（整页改动一起丢）、新建路径丢掉切换，所以必须在这里拦住。
+    <transition type="split" direction="horizontal"/> 能过 schema 却是错的。服务端可能
+    丢弃或归一化错误参数并继续应用页面其它修改，所以必须在这里拦住。
 
     表驱动的检查最容易漏行，因此 TRANSITION_PARAM_RULES 的每一行都要有「参数不适用」、
     「取值越界」和「缺省值合法」三类用例——最后一类防的是把合法写法误杀，比漏报难查。

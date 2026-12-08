@@ -87,6 +87,9 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+.dashboard .page-context:empty {
+  display: none;
+}
 .dashboard .page-context {
   margin: 4px 0 0;
   color: var(--text-muted);
@@ -774,9 +777,8 @@
   }
 }
 .dashboard .audit-empty {
-  padding: 44px 20px;
+  padding: 12px 16px;
   color: var(--text-muted);
-  text-align: center;
   background: var(--surface-soft);
   border: 1px dashed var(--border-strong);
   border-radius: 12px;

@@ -159,7 +159,7 @@ font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system
 - 表行：14px 正文，行高 40-48px，底部边框 `#F2F3F5`。
 - 悬停行：背景 `#F7F8FA`。
 - 排名列：TOP1-3 用渐变徽章，4+ 用灰色圆形数字。
-- 胜/平/败标签：绿/灰/红圆角 pill。
+- 比较标签：按本技能指标规则，仅可确定的高低使用语义色；未知或区间重叠用中性并注明无法确定高低，商品数不按经营胜败着色。
 - 数字列右对齐。
 
 ### 5. 横向条形图
@@ -243,9 +243,9 @@ font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system
 1. **单文件自包含**：所有 CSS 内联在 `<style>` 中，不引用外部 CSS 文件。
 2. **无外部字体依赖**：使用系统字体栈，不加载 Google Fonts 等外部字体。
 3. **图片处理**：
-   - 商家真实门店图：使用 `https://` 公网可访问 URL（确保接收方也能加载）。
+   - 真实门店/商品图：仅有可用来源时内嵌为data URI；离线单文件不使用公网URL作为加载依赖。
    - 图标/装饰元素：优先使用 CSS 绘制、emoji 或内联 SVG，不依赖外部图片 CDN。
-   - 如必须用外部图片，确保 URL 为公网可访问且长期有效。
+   - 无可内嵌真实图时用文字、CSS或内联SVG占位并注明；不得用虚构图冒充实物。
 4. **无 JS 依赖**：报告为纯静态 HTML+CSS，不依赖 JavaScript 渲染核心内容。如有交互（如 tab 切换），用 CSS `:target` 或 `<details>` 实现，不依赖 JS 库。
 5. **文件命名**：使用中文有意义的文件名，如 `{商家名}-经营分析报告.html`，便于接收方识别。
 6. **打印友好**：可选添加 `@media print` 样式，确保打印时背景色、卡片阴影正常显示（`-webkit-print-color-adjust: exact; print-color-adjust: exact;`）。

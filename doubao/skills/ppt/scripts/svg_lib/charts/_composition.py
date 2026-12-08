@@ -33,6 +33,12 @@ def scale_from(values, *, domain=None, transform="linear", zero=False):
         lo, hi = (finite(v, "domain") for v in domain)
         if lo >= hi:
             raise ValueError("domain must have two strictly increasing finite bounds")
+        if zero and not lo <= 0 <= hi:
+            raise ValueError(
+                "linear bars require a zero baseline: include 0 in value_domain. "
+                "For a close comparison on this local range, use coef_plot with rows, "
+                "value_min/value_max, reference=None and value_format matching the source precision."
+            )
         if lo > min(values) or hi < max(values):
             raise ValueError("explicit domain must contain every observation and interval")
     else:

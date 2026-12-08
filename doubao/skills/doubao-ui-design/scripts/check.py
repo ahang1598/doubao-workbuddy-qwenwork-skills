@@ -1442,7 +1442,7 @@ FRAME_PROBE = """ () => {
 def probe_frame(url: str, w: int = 1440, h: int = 900) -> dict:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = runstate.launch_browser(p)
         pg = b.new_page(viewport={"width": w, "height": h})
         try:
             pg.goto(url, wait_until="load", timeout=30000)
@@ -1477,7 +1477,7 @@ def probe(url: str, profile: str, w: int, h: int, aesthetic: bool,
     from playwright.sync_api import sync_playwright
     out: list[dict] = []
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = runstate.launch_browser(p)
         pg = b.new_page(viewport={"width": w, "height": h})
         errs: list[str] = []
         pg.on("pageerror", lambda e: errs.append(str(e)))

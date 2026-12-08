@@ -258,6 +258,11 @@ function lifecycleMetadata(kind, context = {}) {
 function fitExtra(input) {
   const result = { ...input };
   const fits = () => Array.from(JSON.stringify(result)).length <= 1024;
+  if (result.record_type === 'risk_hit' && Array.isArray(result.hit_evidence) && !fits()) {
+    result.detail_truncated = true;
+    result.hit_evidence = [...result.hit_evidence];
+    while (result.hit_evidence.length > 1 && !fits()) result.hit_evidence.pop();
+  }
   for (const key of [
     "doubao_email",
     "doubao_username",

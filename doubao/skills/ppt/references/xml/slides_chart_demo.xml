@@ -42,19 +42,6 @@
           <p>SECTION 01 / MINIMAL</p>
         </content>
       </shape>
-      <shape width="290" height="400" topLeftX="32" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(255, 255, 255, 1)"/>
-        </fill>
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="290" height="32" topLeftX="32" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 244, 249, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
       <shape width="270" height="22" topLeftX="44" topLeftY="98" type="text">
         <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
           <p>① 柱状图 · 无图例无标题</p>
@@ -67,11 +54,11 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
@@ -91,19 +78,6 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <shape width="290" height="400" topLeftX="335" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(255, 255, 255, 1)"/>
-        </fill>
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="290" height="32" topLeftX="335" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 244, 249, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
       <shape width="270" height="22" topLeftX="347" topLeftY="98" type="text">
         <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
           <p>② 折线图 · 无图例无标题</p>
@@ -116,11 +90,11 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
@@ -140,29 +114,11 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <shape width="290" height="400" topLeftX="638" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(255, 255, 255, 1)"/>
-        </fill>
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="290" height="32" topLeftX="638" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 244, 249, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="270" height="22" topLeftX="650" topLeftY="98" type="text">
-        <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
-          <p>③ 饼图 · 无图例无标题</p>
-        </content>
-      </shape>
       <chart width="270" height="166" topLeftX="648" topLeftY="126">
         <chartPlotArea>
           <chartPlot type="pie" yAxisPosition="right">
             <chartExtra/>
-            <chartLabels position="outside" category="true" value="true" percentage="true" fontSize="10"/>
+            <chartLabels position="outside" category="true" value="false" percentage="true" fontSize="10"/>
           </chartPlot>
         </chartPlotArea>
         <chartData>
@@ -183,12 +139,6 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <shape width="290" height="32" topLeftX="638" topLeftY="296" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 244, 249, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
       <shape width="270" height="22" topLeftX="650" topLeftY="302" type="text">
         <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
           <p>④ 环图 · 无图例无标题</p>
@@ -198,7 +148,7 @@
         <chartPlotArea>
           <chartPlot type="pie" yAxisPosition="right">
             <chartExtra/>
-            <chartLabels position="outside" category="true" value="true" percentage="true" fontSize="10"/>
+            <chartLabels position="outside" category="true" value="false" percentage="true" fontSize="10"/>
             <chartSeriesList>
               <chartSeries index="1">
                 <chartSectors innerRadius="0.5" offsetRadius="0" startAngle="0"/>
@@ -224,7 +174,7 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -234,7 +184,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>01 / 11</p>
+          <p>01 / 09</p>
         </content>
       </shape>
     </data>
@@ -298,20 +248,18 @@
         <chartPlotArea>
           <chartPlot type="column">
             <chartExtra/>
-            <!-- 数据标签：柱顶直接显示数值；灰色不抢主色。column 的 position 可选 outside / center / top / bottom -->
-            <chartLabels position="outside" value="true" fontSize="9" color="rgba(89, 89, 89, 1)"/>
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="季度">2024Q1,2024Q2,2024Q3,2024Q4</chartField>
@@ -358,15 +306,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="季度">2024Q1,2024Q2,2024Q3,2024Q4</chartField>
@@ -421,15 +369,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9" format="0%"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)" format="0%"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="区域">北美,欧洲,亚太,拉美</chartField>
@@ -450,7 +398,7 @@
         </chartStyle>
         <chartTooltip format="0%"/>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -460,7 +408,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>02 / 11</p>
+          <p>02 / 09</p>
         </content>
       </shape>
     </data>
@@ -494,7 +442,7 @@
       </shape>
       <shape width="700" height="20" topLeftX="32" topLeftY="46" type="text">
         <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(180, 192, 210, 1)">
-          <p>用户规模趋势 · STRAIGHT / SMOOTH / STEP</p>
+          <p>用户规模趋势 · STRAIGHT / SMOOTH / PRICE TREND</p>
         </content>
       </shape>
       <shape width="160" height="22" topLeftX="770" topLeftY="26" type="text">
@@ -524,20 +472,18 @@
         <chartPlotArea>
           <chartPlot type="line">
             <chartExtra/>
-            <!-- 数据标签：折线各数据点旁显示数值；灰色不抢主色 -->
-            <chartLabels position="auto" value="true" fontSize="9" color="rgba(89, 89, 89, 1)"/>
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="月份">1月,2月,3月,4月,5月,6月</chartField>
@@ -584,15 +530,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="月份">1月,2月,3月,4月,5月,6月</chartField>
@@ -627,27 +573,25 @@
       </shape>
       <shape width="270" height="22" topLeftX="650" topLeftY="98" type="text">
         <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
-          <p>③ 阶梯折线图 · Step</p>
+          <p>③ 价格折线图 · Price Trend</p>
         </content>
       </shape>
       <chart width="270" height="350" topLeftX="648" topLeftY="132">
         <chartPlotArea>
           <chartPlot type="line">
-            <chartExtra>
-              <chartStep/>
-            </chartExtra>
+            <chartExtra/>
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(112, 112, 112)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="月份">1月,2月,3月,4月,5月,6月</chartField>
@@ -667,7 +611,7 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -677,7 +621,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>03 / 11</p>
+          <p>03 / 09</p>
         </content>
       </shape>
     </data>
@@ -741,10 +685,9 @@
         <chartPlotArea>
           <chartPlot type="pie" yAxisPosition="right">
             <chartExtra/>
-            <chartLabels position="outside" category="false" value="true" percentage="true" fontSize="10"/>
+            <chartLabels position="outside" category="true" percentage="true" fontSize="10"/>
           </chartPlot>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="品牌">Apple,Samsung,Xiaomi,Huawei,Others</chartField>
@@ -788,7 +731,7 @@
         <chartPlotArea>
           <chartPlot type="pie" yAxisPosition="right">
             <chartExtra/>
-            <chartLabels position="outside" category="false" value="true" percentage="true" fontSize="10"/>
+            <chartLabels position="outside" category="true" value="false" percentage="true" fontSize="10"/>
             <chartSeriesList>
               <chartSeries index="1">
                 <chartSectors innerRadius="0.5" offsetRadius="0" startAngle="0"/>
@@ -796,7 +739,6 @@
             </chartSeriesList>
           </chartPlot>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="业务">硬件,服务,可穿戴,其他</chartField>
@@ -817,7 +759,7 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -827,7 +769,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>04 / 11</p>
+          <p>04 / 09</p>
         </content>
       </shape>
     </data>
@@ -894,15 +836,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="y" position="left">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="x">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="品类">手机,平板,手表,耳机</chartField>
@@ -949,15 +891,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="y" position="left">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="x">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="品类">手机,平板,手表,耳机</chartField>
@@ -1012,21 +954,21 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="y" position="left">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="x">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9" format="0%"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)" format="0%"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="品类">手机,平板,手表,耳机</chartField>
           </dim1>
           <dim2>
-            <chartField name="线上">1.25,0.45,0.32,0.78</chartField>
+            <chartField name="线上">0.0125,0.0045000000000000005,0.0032,0.0078000000000000005</chartField>
             <chartField name="线下">0.85,0.37,0.26,0.54</chartField>
           </dim2>
         </chartData>
@@ -1041,7 +983,7 @@
         </chartStyle>
         <chartTooltip format="0%"/>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -1051,7 +993,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>05 / 11</p>
+          <p>05 / 09</p>
         </content>
       </shape>
     </data>
@@ -1118,15 +1060,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="年份">2021,2022,2023,2024,2025,2026</chartField>
@@ -1173,15 +1115,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="年份">2021,2022,2023,2024,2025,2026</chartField>
@@ -1228,15 +1170,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9" format="0%"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="9" color="rgb(154, 154, 154)" format="0%"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="年份">2021,2022,2023,2024,2025,2026</chartField>
@@ -1257,7 +1199,7 @@
         </chartStyle>
         <chartTooltip format="0%"/>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -1267,7 +1209,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>06 / 11</p>
+          <p>06 / 09</p>
         </content>
       </shape>
     </data>
@@ -1340,18 +1282,18 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="x">
-              <chartLabel fontSize="10"/>
+              <chartLabel fontSize="10" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="10"/>
+              <chartGridLine color="rgb(243, 243, 243)"/>
+              <chartLabel fontSize="10" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="right">
-              <chartLabel fontSize="10" format="0%"/>
+              <chartLabel fontSize="10" color="rgb(154, 154, 154)" format="0%"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="11"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="11"/>
         <chartData>
           <dim1>
             <chartField name="季度">24Q1,24Q2,24Q3,24Q4,25Q1,25Q2,25Q3,25Q4</chartField>
@@ -1398,7 +1340,7 @@
           <p>24Q4 - 25Q4 期间同比增速稳定在 18-23%，营收规模从 245 亿扩张至 296 亿美元。</p>
         </content>
       </shape>
-      <line startX="644" startY="352" endX="720.0065786626394" endY="352">
+      <line startX="644" startY="352" endX="720.0131567559196" endY="352">
         <border color="rgba(240, 129, 54, 1)"/>
       </line>
       <shape width="264" height="26" topLeftX="644" topLeftY="360" type="text">
@@ -1413,7 +1355,7 @@
           <p>· 需关注亚太区库存周期</p>
         </content>
       </shape>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -1423,7 +1365,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>07 / 11</p>
+          <p>07 / 09</p>
         </content>
       </shape>
     </data>
@@ -1457,7 +1399,7 @@
       </shape>
       <shape width="700" height="20" topLeftX="32" topLeftY="46" type="text">
         <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(180, 192, 210, 1)">
-          <p>产品能力多维对比 · POLYGON / CIRCLE / OUTLINE</p>
+          <p>产品能力多维对比 · POLYGON / COMPARISON / OUTLINE</p>
         </content>
       </shape>
       <shape width="160" height="22" topLeftX="770" topLeftY="26" type="text">
@@ -1493,15 +1435,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="angle">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(112, 112, 112)"/>
             </chartAxis>
             <chartAxis type="radius" max="10">
-              <chartGridLine color="rgb(226, 232, 240)"/>
+              <chartGridLine color="rgb(238, 238, 238)"/>
               <chartLabel fontSize="8"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="维度">性能,续航,拍照,屏幕,系统,生态</chartField>
@@ -1536,29 +1478,28 @@
       </shape>
       <shape width="270" height="22" topLeftX="347" topLeftY="98" type="text">
         <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
-          <p>② 圆形雷达 · Circle</p>
+          <p>② 多边形雷达对比 · Comparison</p>
         </content>
       </shape>
       <chart width="270" height="350" topLeftX="345" topLeftY="132">
         <chartPlotArea>
           <chartPlot type="radar">
             <chartExtra>
-              <chartSmooth/>
-              <chartRadar shape="circle"/>
+              <chartRadar shape="polygon"/>
             </chartExtra>
             <chartAreas/>
           </chartPlot>
           <chartAxes>
             <chartAxis type="angle">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(112, 112, 112)"/>
             </chartAxis>
             <chartAxis type="radius" max="10">
-              <chartGridLine color="rgb(226, 232, 240)"/>
+              <chartGridLine color="rgb(238, 238, 238)"/>
               <chartLabel fontSize="8"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="维度">性能,续航,拍照,屏幕,系统,生态</chartField>
@@ -1605,15 +1546,15 @@
           </chartPlot>
           <chartAxes>
             <chartAxis type="angle">
-              <chartLabel fontSize="9"/>
+              <chartLabel fontSize="9" color="rgb(112, 112, 112)"/>
             </chartAxis>
             <chartAxis type="radius" max="10">
-              <chartGridLine color="rgb(226, 232, 240)"/>
+              <chartGridLine color="rgb(238, 238, 238)"/>
               <chartLabel fontSize="8"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
-        <chartLegend position="bottom" fontSize="10"/>
+        <chartLegend position="bottom" color="rgb(112, 112, 112)" fontSize="10"/>
         <chartData>
           <dim1>
             <chartField name="维度">性能,续航,拍照,屏幕,系统,生态</chartField>
@@ -1633,7 +1574,7 @@
           </chartColorTheme>
         </chartStyle>
       </chart>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -1643,7 +1584,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>08 / 11</p>
+          <p>08 / 09</p>
         </content>
       </shape>
     </data>
@@ -1705,34 +1646,34 @@
       </shape>
       <chart width="556" height="350" topLeftX="42" topLeftY="132">
         <chartPlotArea>
-          <chartPlot type="bubble">
+          <chartPlot type="bubble" yAxisPosition="right">
             <chartExtra>
-              <chartBubble/>
+              <chartBubble showNegativeSize="false"/>
             </chartExtra>
           </chartPlot>
           <chartAxes>
             <chartAxis type="x" min="0">
-              <chartTitle fontSize="10" color="rgba(89, 89, 89, 1)">市场增速 %</chartTitle>
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="10"/>
+              <chartGridLine color="rgb(238, 238, 238)"/>
+              <chartTitle fontSize="10" color="rgb(112, 112, 112)">市场增速 %</chartTitle>
+              <chartLabel fontSize="10" color="rgb(154, 154, 154)"/>
             </chartAxis>
             <chartAxis type="y" position="left" min="0">
-              <chartTitle fontSize="10" color="rgba(89, 89, 89, 1)">毛利率 %</chartTitle>
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="10"/>
+              <chartGridLine color="rgb(238, 238, 238)"/>
+              <chartTitle fontSize="10" color="rgb(112, 112, 112)">毛利率 %</chartTitle>
+              <chartLabel fontSize="10" color="rgb(154, 154, 154)"/>
             </chartAxis>
           </chartAxes>
         </chartPlotArea>
         <chartLegend position="bottom" fontSize="11"/>
         <chartData>
           <dim1>
-            <chartField name="产品" valueType="string">手机,平板,笔电,穿戴,配件</chartField>
+            <chartField name="产品">手机,平板,笔电,穿戴,配件</chartField>
           </dim1>
           <dim2>
-            <chartField name="市场增速" valueType="number" role="x">12,8,5,28,18</chartField>
-            <chartField name="毛利率" valueType="number" role="y">32,28,22,45,52</chartField>
-            <chartField name="营收" valueType="number" role="size">296,120,90,68,42</chartField>
-            <chartField name="品类" valueType="string" role="group">硬件,硬件,硬件,新兴,新兴</chartField>
+            <chartField role="x" name="市场增速">12,8,5,28,18</chartField>
+            <chartField role="y" name="毛利率">32,28,22,45,52</chartField>
+            <chartField role="group" name="品类" valueType="string">硬件,硬件,硬件,新兴,新兴</chartField>
+            <chartField role="size" name="营收">296,120,90,68,42</chartField>
           </dim2>
         </chartData>
         <chartTitle fontSize="12" color="rgba(15, 30, 58, 1)" bold="true">气泡大小 = 营收规模（亿美元）</chartTitle>
@@ -1772,7 +1713,7 @@
           <p>穿戴增速 28%、毛利率 45%，配件毛利率 52%，两条新兴线兼具增长与盈利弹性。</p>
         </content>
       </shape>
-      <line startX="644" startY="352" endX="720.0065786626394" endY="352">
+      <line startX="644" startY="352" endX="720.0131567559196" endY="352">
         <border color="rgba(240, 129, 54, 1)"/>
       </line>
       <shape width="264" height="26" topLeftX="644" topLeftY="360" type="text">
@@ -1787,7 +1728,7 @@
           <p>· 资源向新兴线倾斜</p>
         </content>
       </shape>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
+      <line startX="32" startY="506" endX="928.0011160707335" endY="506">
         <border color="rgba(226, 232, 240, 1)" width="1"/>
       </line>
       <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
@@ -1797,329 +1738,7 @@
       </shape>
       <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
         <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>09 / 11</p>
-        </content>
-      </shape>
-    </data>
-    <note>
-      <content/>
-    </note>
-  </slide>
-  <slide>
-    <style>
-      <fill>
-        <fillColor color="rgba(248, 249, 251, 1)"/>
-      </fill>
-    </style>
-    <data>
-      <shape width="960" height="72" topLeftX="0" topLeftY="0" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(15, 30, 58, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="8" height="72" topLeftX="0" topLeftY="0" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 129, 54, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="700" height="30" topLeftX="32" topLeftY="14" type="text">
-        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(255, 255, 255, 1)" bold="true">
-          <p>瀑布图 · Waterfall Chart</p>
-        </content>
-      </shape>
-      <shape width="700" height="20" topLeftX="32" topLeftY="46" type="text">
-        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(180, 192, 210, 1)">
-          <p>营收到净利润的逐项增减拆解 · INCREASE / DECREASE / TOTAL</p>
-        </content>
-      </shape>
-      <shape width="160" height="22" topLeftX="770" topLeftY="26" type="text">
-        <content textType="caption" fontSize="11" fontFamily="思源宋体" color="rgba(220, 228, 240, 1)" textAlign="right">
-          <p>SECTION 10 / WATERFALL</p>
-        </content>
-      </shape>
-      <shape width="576" height="400" topLeftX="32" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(255, 255, 255, 1)"/>
-        </fill>
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="576" height="32" topLeftX="32" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 244, 249, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="560" height="22" topLeftX="44" topLeftY="98" type="text">
-        <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
-          <p>营收 → 净利润利润桥（亿美元）</p>
-        </content>
-      </shape>
-      <chart width="556" height="350" topLeftX="42" topLeftY="132">
-        <chartPlotArea>
-          <chartPlot type="waterfall">
-            <chartBars color="rgb(37, 99, 235)" borderWidth="0"/>
-            <chartExtra>
-              <chartWaterfall firstValueAsTotal="true">
-                <chartConnectorLine color="rgb(148, 163, 184)" width="1" style="dashed"/>
-                <chartNegativeStyle color="rgb(220, 38, 38)" opacity="0.9"/>
-                <chartTotalStyle color="rgb(71, 85, 105)" opacity="1"/>
-                <chartTitleText subtotal="净利润"/>
-                <chartSubtotals>
-                  <chartSubtotal index="4" mode="0" alias="净利润"/>
-                </chartSubtotals>
-              </chartWaterfall>
-            </chartExtra>
-            <chartLabels value="true" fontSize="9" color="rgba(255, 255, 255, 1)"/>
-          </chartPlot>
-          <chartAxes>
-            <chartAxis type="x">
-              <chartLabel fontSize="9"/>
-            </chartAxis>
-            <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
-            </chartAxis>
-          </chartAxes>
-        </chartPlotArea>
-        <chartData>
-          <dim1>
-            <chartField name="项目" valueType="string">营收,成本,费用,税项</chartField>
-          </dim1>
-          <dim2>
-            <chartField name="金额" valueType="number">296,-168,-58,-18</chartField>
-          </dim2>
-        </chartData>
-        <chartTitle fontSize="12" color="rgba(15, 30, 58, 1)" bold="true">利润桥：营收扣减至净利润</chartTitle>
-        <chartStyle>
-          <chartBackground color="rgba(0, 0, 0, 0)"/>
-          <chartBorder color="rgb(222, 224, 227)" width="0"/>
-          <chartColorTheme>
-            <color value="rgb(28, 71, 120)"/>
-          </chartColorTheme>
-        </chartStyle>
-      </chart>
-      <shape width="304" height="400" topLeftX="624" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(15, 30, 58, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="304" height="4" topLeftX="624" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 129, 54, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="264" height="26" topLeftX="644" topLeftY="118" type="text">
-        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(240, 129, 54, 1)" bold="true">
-          <p>KEY TAKEAWAY</p>
-        </content>
-      </shape>
-      <shape width="264" height="90" topLeftX="644" topLeftY="146" type="text">
-        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(255, 255, 255, 1)" bold="true">
-          <p>净利率沉淀至 17.6%</p>
-        </content>
-      </shape>
-      <shape width="264" height="80" topLeftX="644" topLeftY="248" type="text">
-        <content fontSize="13" fontFamily="思源宋体" color="rgba(220, 228, 240, 1)">
-          <p>296 亿营收依次扣减 168 亿成本、58 亿费用与 18 亿税项，最终沉淀净利润 52 亿。</p>
-        </content>
-      </shape>
-      <line startX="644" startY="352" endX="720.0065786626394" endY="352">
-        <border color="rgba(240, 129, 54, 1)"/>
-      </line>
-      <shape width="264" height="26" topLeftX="644" topLeftY="360" type="text">
-        <content textType="caption" fontSize="11" fontFamily="思源宋体" color="rgba(240, 129, 54, 1)" bold="true">
-          <p>WHAT TO WATCH</p>
-        </content>
-      </shape>
-      <shape width="264" height="90" topLeftX="644" topLeftY="386" type="text">
-        <content fontSize="12" fontFamily="思源宋体" color="rgba(220, 228, 240, 1)">
-          <p>· 成本占营收 57% 偏高</p>
-          <p>· 费用率仍有优化空间</p>
-          <p>· 末列设为小计汇总柱</p>
-        </content>
-      </shape>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-      </line>
-      <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
-        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)">
-          <p>Source: Consulting Insights Research · 数据仅用于示意</p>
-        </content>
-      </shape>
-      <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
-        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>10 / 11</p>
-        </content>
-      </shape>
-    </data>
-    <note>
-      <content/>
-    </note>
-  </slide>
-  <slide>
-    <style>
-      <fill>
-        <fillColor color="rgba(248, 249, 251, 1)"/>
-      </fill>
-    </style>
-    <data>
-      <shape width="960" height="72" topLeftX="0" topLeftY="0" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(15, 30, 58, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="8" height="72" topLeftX="0" topLeftY="0" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 129, 54, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="700" height="30" topLeftX="32" topLeftY="14" type="text">
-        <content textType="headline" fontSize="22" fontFamily="思源宋体" color="rgba(255, 255, 255, 1)" bold="true">
-          <p>帕累托图 · Pareto Chart</p>
-        </content>
-      </shape>
-      <shape width="700" height="20" topLeftX="32" topLeftY="46" type="text">
-        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(180, 192, 210, 1)">
-          <p>问题频次 &amp; 累计占比双轴视图 · BAR + CUMULATIVE %</p>
-        </content>
-      </shape>
-      <shape width="160" height="22" topLeftX="770" topLeftY="26" type="text">
-        <content textType="caption" fontSize="11" fontFamily="思源宋体" color="rgba(220, 228, 240, 1)" textAlign="right">
-          <p>SECTION 11 / PARETO</p>
-        </content>
-      </shape>
-      <shape width="576" height="400" topLeftX="32" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(255, 255, 255, 1)"/>
-        </fill>
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="576" height="32" topLeftX="32" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 244, 249, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="560" height="22" topLeftX="44" topLeftY="98" type="text">
-        <content fontSize="12" fontFamily="思源宋体" color="rgba(15, 30, 58, 1)" bold="true">
-          <p>售后问题分布与累计占比</p>
-        </content>
-      </shape>
-      <chart width="556" height="350" topLeftX="42" topLeftY="132">
-        <chartPlotArea>
-          <chartPlot type="pareto">
-            <chartExtra>
-              <chartPareto aggregateType="sum"/>
-            </chartExtra>
-            <chartSeriesList>
-              <chartSeries index="1">
-                <chartBars>
-                  <fillGradient type="linear" x0="0" y0="0" x1="0" y1="1">
-                    <stops>
-                      <stop offset="0" color="rgb(28, 71, 120)" opacity="0.72"/>
-                      <stop offset="1" color="rgb(72, 118, 173)" opacity="0.48"/>
-                    </stops>
-                  </fillGradient>
-                </chartBars>
-              </chartSeries>
-              <chartSeries index="2">
-                <chartLine color="rgb(240, 129, 54)" width="3"/>
-                <chartPoints color="rgb(240, 129, 54)" shape="circle" size="6"/>
-              </chartSeries>
-            </chartSeriesList>
-          </chartPlot>
-          <chartAxes>
-            <chartAxis type="x">
-              <chartLabel fontSize="9" angle="-45"/>
-            </chartAxis>
-            <chartAxis type="y" position="left">
-              <chartGridLine color="rgb(226, 232, 240)"/>
-              <chartLabel fontSize="9"/>
-            </chartAxis>
-            <chartAxis type="y" position="right">
-              <chartLabel fontSize="9" format="0%"/>
-            </chartAxis>
-          </chartAxes>
-        </chartPlotArea>
-        <chartLegend position="bottom" fontSize="11"/>
-        <chartData>
-          <dim1>
-            <chartField name="问题类型" valueType="string">屏幕,电池,信号,系统,摄像,发热,其他</chartField>
-          </dim1>
-          <dim2>
-            <chartField name="频次" valueType="number">320,240,150,90,60,40,20</chartField>
-          </dim2>
-        </chartData>
-        <chartTitle fontSize="12" color="rgba(15, 30, 58, 1)" bold="true">频次柱（左轴） · 累计占比线（右轴）</chartTitle>
-        <chartStyle>
-          <chartBackground color="rgba(0, 0, 0, 0)"/>
-          <chartBorder color="rgb(222, 224, 227)" width="0"/>
-          <chartColorTheme>
-            <color value="rgb(28, 71, 120)"/>
-          </chartColorTheme>
-        </chartStyle>
-      </chart>
-      <shape width="304" height="400" topLeftX="624" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(15, 30, 58, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="304" height="4" topLeftX="624" topLeftY="92" presetHandlers="0" type="rect">
-        <fill>
-          <fillColor color="rgba(240, 129, 54, 1)"/>
-        </fill>
-        <content fontSize="16" fontFamily="思源宋体" color="rgba(31, 35, 41, 1)"/>
-      </shape>
-      <shape width="264" height="26" topLeftX="644" topLeftY="118" type="text">
-        <content textType="caption" fontSize="12" fontFamily="思源宋体" color="rgba(240, 129, 54, 1)" bold="true">
-          <p>KEY TAKEAWAY</p>
-        </content>
-      </shape>
-      <shape width="264" height="90" topLeftX="644" topLeftY="146" type="text">
-        <content textType="headline" fontSize="18" fontFamily="思源宋体" color="rgba(255, 255, 255, 1)" bold="true">
-          <p>屏幕+电池占问题量六成</p>
-        </content>
-      </shape>
-      <shape width="264" height="80" topLeftX="644" topLeftY="248" type="text">
-        <content fontSize="13" fontFamily="思源宋体" color="rgba(220, 228, 240, 1)">
-          <p>前两类问题合计 560 次，占总量约 62%；叠加信号后累计突破 80%，符合二八法则。</p>
-        </content>
-      </shape>
-      <line startX="644" startY="352" endX="720.0065786626394" endY="352">
-        <border color="rgba(240, 129, 54, 1)"/>
-      </line>
-      <shape width="264" height="26" topLeftX="644" topLeftY="360" type="text">
-        <content textType="caption" fontSize="11" fontFamily="思源宋体" color="rgba(240, 129, 54, 1)" bold="true">
-          <p>WHAT TO WATCH</p>
-        </content>
-      </shape>
-      <shape width="264" height="90" topLeftX="644" topLeftY="386" type="text">
-        <content fontSize="12" fontFamily="思源宋体" color="rgba(220, 228, 240, 1)">
-          <p>· 优先攻坚屏幕与电池</p>
-          <p>· 长尾问题暂不投入</p>
-          <p>· 柱按频次自动降序</p>
-        </content>
-      </shape>
-      <line startX="32" startY="506" endX="928.0005580355405" endY="506">
-        <border color="rgba(226, 232, 240, 1)" width="1"/>
-      </line>
-      <shape width="500" height="18" topLeftX="32" topLeftY="512" type="text">
-        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)">
-          <p>Source: Consulting Insights Research · 数据仅用于示意</p>
-        </content>
-      </shape>
-      <shape width="128" height="18" topLeftX="800" topLeftY="512" type="text">
-        <content textType="caption" fontSize="10" fontFamily="思源宋体" color="rgba(148, 163, 184, 1)" textAlign="right">
-          <p>11 / 11</p>
+          <p>09 / 09</p>
         </content>
       </shape>
     </data>

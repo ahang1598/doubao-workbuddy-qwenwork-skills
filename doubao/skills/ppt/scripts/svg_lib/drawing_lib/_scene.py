@@ -1697,7 +1697,7 @@ class Drawing(SvgwriteAliases):
         returns="str（SML 片段，交给 publish_slide）",
         semantics=(
             "x/y/width 为页面上的落点和宽度（px），高度按画布比例；返回值直接传 publish_slide(page_xml, fragment, presentation=deck_id)。",
-            "path 省略时写到临时文件；需要保留 SVG 时传 path。",
+            "path 省略时写到临时文件；需要保留 SVG 时传 path。超限图形会自动合并路径或收敛为 <embed>（源内容完整保留、无缺失无重复），直接传给 publish_slide，无需查源码、拆解 embed 或重试。",
             "summary=True 按需计算并打印完整文字版排版摘要（页面尺寸下的位置、连线长度、线宽、字号）。",
         ),
         example="r = publish_slide(page_xml, d.to_slide(x=40, y=96, width=880), presentation=deck_id)",

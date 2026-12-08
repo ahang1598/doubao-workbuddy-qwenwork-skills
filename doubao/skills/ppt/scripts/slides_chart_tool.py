@@ -16,7 +16,18 @@ REFERENCES_DIR = SKILL_ROOT / "references"
 DEFAULT_DEMO_PATH = REFERENCES_DIR / "xml" / "slides_chart_demo.xml"
 DEFAULT_LIMIT = 8
 
-# 11 slides in slides_chart_demo.xml. Each slide is one chart-type showcase.
+# A rule may apply to several examples. In particular, minimal includes a line chart.
+CHART_COMPATIBILITY_RULES = (
+    ({"line", "minimal", "combo"}, "阶梯折线改用普通折线。普通折线仍可用平滑、虚线和点线。"),
+    ({"area", "combo"}, "平滑或阶梯面积图改用普通面积图，组合图中的面积系列也适用。"),
+    ({"area", "combo"}, "面积图的虚线、点线等自定义轮廓改用默认实线。"),
+    ({"radar"}, "雷达图同时使用圆形网格和平滑轮廓时，改用多边形网格和直线轮廓。"),
+    ({"line", "minimal", "area", "combo"}, "同一组合图中的面积和折线拆成两张独立图表。柱形加折线仍可组合。"),
+    ({"radar"}, "雷达图的虚线、点线等自定义轮廓改用默认实线。"),
+    ({"line", "minimal"}, "原生迷你图（sparkline）用独立的普通折线图展示趋势。"),
+)
+
+# 9 slides in slides_chart_demo.xml. Each slide is one chart-type showcase.
 # The `chineseName · englishName` string appears as a sub-headline inside the
 # slide body, and is used to associate a slide block with a chart id.
 CHART_TYPES: list[dict[str, Any]] = [
@@ -79,7 +90,7 @@ CHART_TYPES: list[dict[str, Any]] = [
         "id": "line",
         "chineseName": "折线图",
         "englishName": "Line Chart",
-        "description": "直线折线 · 平滑折线 · 阶梯折线",
+        "description": "直线折线 · 平滑折线 · 价格趋势",
         "aliases": [
             "line",
             "line chart",
@@ -95,6 +106,11 @@ CHART_TYPES: list[dict[str, Any]] = [
             "趋势线",
             "平滑折线",
             "阶梯折线",
+            # A sparkline request uses a standalone line chart.
+            "sparkline",
+            "迷你图",
+            "原生迷你图",
+            "迷你图表",
         ],
     },
     {
@@ -213,7 +229,7 @@ CHART_TYPES: list[dict[str, Any]] = [
         "id": "radar",
         "chineseName": "雷达图",
         "englishName": "Radar Chart",
-        "description": "多边形雷达 · 圆形雷达 · 无填充雷达",
+        "description": "多边形雷达 · 多边形雷达对比 · 无填充雷达",
         "aliases": [
             "radar",
             "radar chart",
@@ -255,58 +271,6 @@ CHART_TYPES: list[dict[str, Any]] = [
             "二维气泡",
             "x y 气泡",
             "x/y/气泡",
-        ],
-    },
-    {
-        "id": "waterfall",
-        "chineseName": "瀑布图",
-        "englishName": "Waterfall Chart",
-        "description": "增量 / 减量 / 总计三色语义配色",
-        "aliases": [
-            "waterfall",
-            "waterfall chart",
-            "bridge chart",
-            "cascade chart",
-            "variance chart",
-            "increase decrease",
-            "瀑布",
-            "瀑布图",
-            "桥图",
-            "阶梯图",
-            "增减图",
-            "增减变化",
-            "差异分析",
-            "变动分析",
-            "累计影响",
-            "财务桥",
-        ],
-    },
-    {
-        "id": "pareto",
-        "chineseName": "帕累托图",
-        "englishName": "Pareto Chart",
-        "description": "柱状 + 累计百分比双轴",
-        "aliases": [
-            "pareto",
-            "pareto chart",
-            "pareto analysis",
-            "80/20",
-            "80-20",
-            "8020",
-            "abc",
-            "abc analysis",
-            "sorted bar cumulative line",
-            "cumulative percentage",
-            "帕累托",
-            "帕累托图",
-            "帕累托分析",
-            "二八法则",
-            "80/20法则",
-            "80-20法则",
-            "ABC分析",
-            "重点因素分析",
-            "累计百分比",
-            "累计占比",
         ],
     },
 ]
@@ -411,7 +375,7 @@ def resolve_type(query: str) -> dict[str, Any]:
             candidates.add(normalize_token(alias))
         if normalized in candidates:
             return entry
-    # fallback: chineseName substring (allows "帕累托" to match "帕累托图")
+    # fallback: chineseName substring (allows "柱状" to match "柱状图")
     for entry in CHART_TYPES:
         if entry["chineseName"] in query or query in entry["chineseName"]:
             return entry
@@ -476,7 +440,19 @@ def extract_chart_demos(entries: list[dict[str, Any]], path: str | Path = DEFAUL
 
 
 def render_xml(demos: list[dict[str, Any]]) -> str:
-    return "\n".join(demo["xml"] for demo in demos)
+    xml = "\n".join(demo["xml"] for demo in demos)
+    chart_ids = {demo["id"] for demo in demos}
+    rules = [text for chart_types, text in CHART_COMPATIBILITY_RULES if chart_types & chart_ids]
+    if not rules:
+        return xml
+    guidance = "\n".join(f"- {rule}" for rule in rules)
+    return (
+        "<!-- 原生图表兼容说明\n"
+        "新建图表按下列规则选型。编辑已有图表时，只约束本次新增或修改的配置，保留其余配置。\n"
+        f"{guidance}\n"
+        "用户点名受限配置时，简短说明限制和替代方式，保留原数据、单位和语义。\n"
+        f"-->\n{xml}"
+    )
 
 
 def get_chart_entries(queries: list[str], limit: int = DEFAULT_LIMIT) -> list[dict[str, Any]]:

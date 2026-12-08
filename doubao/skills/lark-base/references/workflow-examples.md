@@ -10,6 +10,7 @@
 | 新增触发、消息 | [新增记录触发 + 发送消息](#新增记录触发--发送消息) |
 | 条件分支、修改记录 | [条件分支（IfElseBranch）](#条件分支ifelsebranch) |
 | 查找、唯一性判断、跨表更新 | [跨表唯一定位与更新](#跨表唯一定位与更新) |
+| 查找并更新全部匹配记录 | [查找后更新全部命中记录](#查找后更新全部命中记录) |
 | 多路分支、延时 | [多路分支（SwitchBranch）](#多路分支switchbranch) |
 | 定时、查找、循环内分支、消息、AI 文本 | [组合场景](#组合场景定时查找循环分支消息) |
 | 按钮、HTTP、新增记录 | [按钮触发 + 调用外部接口 + 写入同步日志](#按钮触发--调用外部接口--写入同步日志) |
@@ -91,6 +92,29 @@
 - `f.filter_info` 引用源表业务键；`u.ref_info` 必须引用查到的目标记录，不得写成源表触发步骤。`should_proceed_when_no_results: true` 只为让零结果也进入数量判断；两个分支各自结束，异常分支不修改目标表。
 - 唯一、无匹配、重复编号三种分支的定义必须完整；仅在用户明确要求 E2E 实测并授权真实副作用时准备样例并触发。分开报告定义保存与实际执行。
 - 此例只实现日期回写。若还要求累计字段或状态联动，按真实累计值和业务状态配置计算／动作，覆盖部分完成和全部完成；不得因日期更新成功就声称其他联动已实现。
+
+## 查找后更新全部命中记录
+
+以下模板按触发记录的文本字段匹配目标表，并为每条命中记录更新同一个文本字段。运行前替换占位符，`fldSourceKey` 取触发表匹配字段的真实 ID。
+
+```json
+{
+  "client_token":"<唯一 token>","title":"更新全部匹配记录","status":"disabled",
+  "steps":[
+    {"id":"t","type":"AddRecordTrigger","title":"新增触发记录","next":"find","data":{"table_name":"<触发表>","watched_field_name":"<触发表匹配字段>"}},
+    {"id":"find","type":"FindRecordAction","title":"查找匹配记录","next":"each","data":{"table_name":"<目标表>","field_names":["<目标表匹配字段>"],"should_proceed_when_no_results":false,
+      "filter_info":{"conjunction":"and","conditions":[
+        {"field_name":"<目标表匹配字段>","operator":"is","value":[{"value_type":"ref","value":"$.t.fldSourceKey"}]}
+      ]}}},
+    {"id":"each","type":"Loop","title":"遍历匹配记录","next":null,"children":{"links":[{"kind":"loop_start","to":"update"}]},
+      "data":{"loop_mode":"end","max_loop_times":100,"data":[{"value_type":"ref","value":"$.find.fieldRecords"}]}},
+    {"id":"update","type":"SetRecordAction","title":"更新当前记录","next":null,"data":{"table_name":"<目标表>","max_set_record_num":1,
+      "ref_info":{"step_id":"each"},"field_values":[{"field_name":"<目标表待更新文本字段>","value":[{"value_type":"text","value":"<文本新值>"}]}]}}
+  ]
+}
+```
+
+这里的 `max_set_record_num: 1` 作用于每次循环。流程总更新范围由查找结果和循环上限决定，按预计命中量调整 `max_loop_times`。
 
 ## 多路分支（SwitchBranch）
 

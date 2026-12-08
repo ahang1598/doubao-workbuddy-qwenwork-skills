@@ -19,7 +19,6 @@ for _m, _a in [
     ("nested_donut", "draw_nested_donut"),
     ("percent_grid", "draw_percent_grid"),
     ("pyramid", "draw_pyramid"),
-    ("gantt", "draw_gantt"),
     ("matrix_heat", "draw_matrix_heat"),
     ("quadrant", "draw_quadrant"),
     ("calheat", "draw_calheat"),
@@ -141,11 +140,11 @@ def _rename_kwargs(params, kwargs):
                 continue
             value = kwargs[key]
             is_log = value is True or (isinstance(value, str) and value.lower().startswith("log"))
-            target = next((t for t in (f"log_{axis}", "value_scale") if t in params), None)
-            if target is None:
+            target = f"log_{axis}"
+            if target not in params:
                 continue
             kwargs.pop(key)
-            kwargs.setdefault(target, ("log" if is_log else "linear") if target == "value_scale" else bool(is_log))
+            kwargs.setdefault(target, bool(is_log))
             applied.append((key, target))
     return applied
 

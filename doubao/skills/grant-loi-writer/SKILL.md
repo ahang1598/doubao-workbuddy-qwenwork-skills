@@ -5,100 +5,92 @@ description: 为非营利组织撰写资助意向书（LOI），对齐资助方�
 
 # Grant LOI Writer
 
-A letter of inquiry has one job: earn the invitation to submit a full proposal. It is not a compressed proposal, and the most common failure is treating it as one - cramming in the logic model, the evaluation plan, and the budget until the letter runs three pages and the program officer stops reading. This skill produces a one-page LOI that a program officer can champion internally in ninety seconds. It sits second in the grants pipeline: it takes a pursue-tier prospect from grant-prospect-researcher and, on invitation, hands off to grant-proposal-writer.
-
-Work the example organization throughout: Bright Futures Tutoring, a youth-education nonprofit with a $420,000 annual budget, 3 staff, serving 250 students, asking the Hearthstone Foundation for $75,000.
+A letter of inquiry has one job: earn an invitation to submit a full proposal. Produce a concise, normally one-page letter that a program officer can champion internally. Keep the local need, credible approach, funder fit, and specific ask; leave the full proposal for later.
 
 ## Operating procedure
 
-### Step 1: Confirm the prospect is qualified
+### Step 1: Confirm the brief and available fit evidence
 
-Do not write an LOI for a funder that has not passed fit-scoring in grant-prospect-researcher (score 11+ of 15). Writing to unqualified funders is how three-person teams burn their application capacity. Pull from the prospect table: the funder's median grant, its stated priorities, two or three named similar grantees, and any submission requirements (word limits, portal, required attachments).
+Identify the applicant organization or program, the recipient funder, the amount, duration, and what the grant would buy. Keep those roles consistent in the letterhead, salutation, ask, and signature; do not infer a legal entity name from a program name.
 
-### Step 2: Harvest funder language for mirroring
+Use the user's materials and the funder's actual submission requirements. If a prospect table is available, use its priorities, grant range, median, and relevant grantees as context. A missing fit score, median, or prior research skill is not a prerequisite for drafting. If supplied evidence shows a concrete eligibility mismatch, explain it briefly rather than disguising it through wording. Do not change the user's ask to meet an assumed median-grant ratio.
 
-The mirroring rule: describe your work in the funder's vocabulary, not yours. Pull 5-10 exact phrases from the funder's guidelines, mission statement, and recent grant announcements. If Hearthstone says "academic opportunity gap" and "out-of-school time," the LOI says those words - not "tutoring services" as internal shorthand. Mirroring is translation, not distortion; if you must misdescribe the program to match the language, the funder is a bad fit and belongs back in grant-prospect-researcher.
+Draft with the information available. Ask a focused question only when a material unknown or contradiction prevents an accurate core request, such as an unspecified amount or duration. Otherwise omit optional unknowns instead of creating substantive blanks for budgets, staffing, funding mix, grantees, or readiness claims. When a core request is blocked, ask that focused question without requiring a provisional letter. If the user wants a provisional letter before clarification, label it as a draft and identify the unresolved details outside the letter; do not call it send-ready.
+
+### Step 2: Use funder language without inventing fit
+
+When guidelines are supplied or verified, select the few phrases that naturally describe this program. Mirroring is translation, not distortion: neither change the program to match the funder nor copy a fixed quota of phrases. Name a similar grantee only when both its relationship to the funder and the relevant resemblance are supported.
+
+When only a funder's broad direction is known, explain the connection in plain language at that level. Do not present paraphrases as official quotations, invent additional priorities, or leave a template paragraph waiting for guidelines. If no priority is known, connect the proposed investment to the applicant's stated purpose without claiming that the funder shares it.
 
 ### Step 3: Draft in the need→approach→fit→ask structure
 
-One page, roughly 400-500 words, four moves in this order - need before approach, because a funder who does not accept the problem will not care about the solution:
+Follow explicit user and funder requirements first, including required content, order, word cap, and format. Otherwise use four short moves, usually in this order, without printing the move labels in a formal letter:
 
-1. Need (2-4 sentences): the local problem with one or two local numbers. Not national statistics - the funder can google those; local data proves you know your community.
-2. Approach (4-6 sentences): what the organization does about it, with scale numbers (students served, sessions, staff) and one headline outcome. One outcome number, chosen for strength; the full outcomes table waits for the proposal.
-3. Fit (2-3 sentences): why this funder specifically - name the matching priority and, where true, note the resemblance to grantees they already fund. This paragraph is where the mirroring earns its keep.
-4. Ask (2-3 sentences): the specific-ask rule - amount + duration + what it buys, in one sentence. "Bright Futures requests $75,000 over one year to expand from 250 to 325 students by adding a fourth tutor and a second program site." A vague "we seek your support" forces the program officer to guess, and program officers do not champion guesses.
+1. **Need:** the local problem, using one or two relevant local figures when available. Without a local statistic, use the supported qualitative need rather than inventing a number or source.
+2. **Approach:** what the organization does, its relevant scale, and a strong supported result. Include annual budget, staffing, or funding context only if known and useful; do not force them into every letter.
+3. **Fit:** the specific, supported connection to this funder. A short sentence may suffice; omit an unsupported comparison rather than inserting a placeholder.
+4. **Ask:** amount + duration + what it buys in a clear sentence. State proposed expansion as a plan or target, not an achieved result or guaranteed outcome.
 
-Close with a one-sentence offer to provide a full proposal and a direct contact.
+Close with an offer to provide a full proposal and available contact details. Use a committee salutation if no individual is known. Essential date, signature, and contact placeholders may remain in a draft, with a short completion note outside the letter; omit unnecessary address fields.
+
+Keep facts faithful to their sources throughout: preserve units, populations, time periods, denominators, and the difference between visits and distinct people, staffing and revenue, and past results and future targets. Do not infer a count from an ambiguous percentage, causal impact from an observed outcome, or future performance from a past rate. Omit an ambiguous nonessential figure and briefly flag it outside the letter; clarify it if it is essential. Do not invent operating arrangements, partnerships, client characteristics, capacity, funding commitments, local trends, or source document names. Attribute a named source only when supplied or verified. Label any requested estimate as an estimate with its basis; never promote it to a confirmed fact.
 
 ### Step 4: Apply the exclusion list
 
-What NOT to include at LOI stage: the full budget or budget narrative; the logic model; the evaluation plan beyond one sentence; the organization's founding history; more than one story or anecdote; attachments the funder did not request; and hedging language ("we hope," "we would be honored"). Every one of these belongs in the full proposal or nowhere. If it does not help the program officer say yes to an invitation, cut it.
+Unless expressly required, leave out the full budget or budget narrative, logic model, detailed evaluation plan, lengthy founding history, multiple anecdotes, and unrequested attachments. A brief origin detail or one outcome-tracking sentence is useful when relevant and supported. Do not invent reporting commitments. Prefer direct language over vague requests such as "support for our work"; ordinary courteous language is fine.
 
-### Step 5: Verify and send
+### Step 5: Verify the letter and prepare delivery
 
-Check length (one page at 11-point or the funder's stated word cap, whichever is shorter), check every number against the source used elsewhere in the pack (same 250 students, same $420,000 budget the impact report and board pack use), and confirm the ask is 50-150 percent of the funder's median grant per the prospect table. Log the send date; if no response in the funder's stated window plus two weeks, one polite follow-up email.
+Check the draft against the supplied facts and requirements, including applicant/recipient roles and the complete ask. Remove substantive template instructions and unsupported claims. These checks are internal, not an automatic user-facing checklist.
+
+Respect both page and word limits. A word cap is a ceiling, not a target: do not pad sparse inputs to 400–500 words. Follow the funder's counting convention; if none is specified, conservatively count all visible letter text, including heading, salutation, and signature, and leave room for final contact details. If reporting a count, state its scope and use a consistent counting method.
+
+For a paginated file, use readable type (normally 11-point) and ordinary margins, then inspect the rendered letter if tools permit. Cut repetition before shrinking type. Claim a verified page count only after checking the actual rendering; otherwise describe the text as drafted for one page. In text-only environments, provide copyable text without requiring a particular document tool or another skill.
 
 ## Inputs to collect
 
-The target funder and its prospect-table row (median grant, priorities, similar grantees), the ask amount and duration, what the money specifically buys, current scale numbers, one headline outcome with its source, local need data with source, and the funder's format requirements. Label guessed numbers as guesses and replace them before sending - an LOI with a wrong number poisons the relationship before it starts.
+Use the target funder, applicant/program identity, amount and duration, intended use, available local need and results, and any supplied submission requirements. Official guidelines, prospect data, sources, budget, and contact details improve a draft when available; collect only the missing information that materially affects this request. Do not turn optional research into a universal intake form.
 
-## Worked artifact: Bright Futures LOI skeleton
+## Worked artifact: optional LOI skeleton
 
-```
-[FILL: date]
-[FILL: program officer name and title]
-[FILL: foundation name and address]
+Use this to organize the draft, not as a fill-in form to deliver. Remove unsupported optional sentences and all drafting instructions from the finished body.
 
-Dear [FILL: name],
+```text
+[Date, if required]
+[Funder]
 
-NEED - In [FILL: county], [FILL: local stat, e.g. "only 38 percent of
-third-graders read at grade level, and fewer than half of low-income
-families can afford private tutoring"]. [FILL: 1 sentence on the local
-consequence, in the funder's vocabulary.]
+Dear Grants Committee,
 
-APPROACH - Bright Futures Tutoring closes that gap with [FILL: program
-in one clause, mirrored language]. This year our 3-person team serves
-250 students through [FILL: delivery model, e.g. "twice-weekly
-small-group tutoring in two school sites"]. [FILL: headline outcome,
-e.g. "Last year, 72 percent of our students gained at least one grade
-level in reading."] Our annual budget is $420,000, [FILL: funding mix
-in one clause].
+[Supported local need.]
 
-FIT - [Funder name]'s commitment to [FILL: exact phrase from their
-guidelines] aligns directly with this work. Like [FILL: named current
-grantee], we [FILL: the specific resemblance].
+[Applicant's approach, relevant scale, and supported result.]
 
-ASK - Bright Futures requests $75,000 over one year to expand from 250
-to 325 students by [FILL: what it buys, e.g. "adding a fourth tutor and
-opening a second program site"]. We would welcome the opportunity to
-submit a full proposal and can provide any additional information.
+[Connection to a known funder priority, if available.]
+
+[Applicant] requests [amount] over [duration] to [specific use].
+We would welcome the opportunity to submit a full proposal.
 
 Sincerely,
-[FILL: ED name, title, phone, email]
+[Signatory and available contact details]
 ```
 
-Good/bad ask contrast - Bad: "We respectfully request your consideration of support for our tutoring programs." Good: "Bright Futures requests $75,000 over one year to expand from 250 to 325 students by adding a fourth tutor and a second program site." The good version gives amount, duration, and what it buys; the bad version gives the program officer nothing to champion.
+A specific ask gives the amount, period, and funded activity. "We seek support for our program" leaves all three unclear.
 
 ## Deliverable
 
-A send-ready one-page LOI in the funder's required format, every number consistent with the organization's canonical figures, the ask stated as amount + duration + what it buys, plus a send-and-follow-up log entry.
+Provide the requested LOI in the funder's format. For a simple drafting request, return the letter and only necessary short completion notes. Preserve editable text; provide a document file when requested or useful and feasible. Do not bundle internal checklists, unused templates, or a full proposal into the letter.
 
-## Do NOT
-
-- Do not exceed one page; the program officer reads dozens of these and length signals an organization that cannot prioritize.
-- Do not compress the full proposal into the LOI - no logic model, no evaluation plan, no line-item budget. Those live in grant-proposal-writer.
-- Do not write in internal jargon when the funder's guidelines hand you their vocabulary.
-- Do not make a vague ask; "support for our work" is the single most common LOI killer.
-- Do not send an LOI to a funder that failed fit-scoring because the deadline is soon.
+A send-and-follow-up log is optional when the user requests submission support. Record an actual send date only after a confirmed send; if the response window is known, a follow-up can be planned for that window plus two weeks. Drafting does not authorize sending or follow-up messages.
 
 ## Quality bar
 
-- One page, four moves in order, funder word cap respected.
-- At least three mirrored phrases traceable to the funder's own materials.
-- The need paragraph cites local data with a source.
-- The ask sentence contains amount, duration, and what it buys.
-- All numbers match the canonical set used by grant-proposal-writer, impact-report-builder, and nonprofit-board-pack.
+- Concise, coherent letter within the stated page and word requirements.
+- Supported local need, relevant program evidence, and honest funder fit.
+- Clear amount + duration + funded use, with consistent roles and figures.
+- No substantive blanks, invented sources, unsupported facts, or accidental promises.
+- User receives a usable letter rather than the internal drafting process.
 
 ## Escalation
 
-On invitation to submit, go to grant-proposal-writer with the LOI's numbers as the fixed baseline. On decline, log the reason if given and return the funder to grant-prospect-researcher's watch tier. If the funder requires a fiscal sponsor or has legal submission conditions, consult a nonprofit attorney; this skill is not legal advice.
+If invited, use the LOI's confirmed figures as the baseline for a full proposal, reconciling any subsequent updates. If declined, record a supplied reason when the user requests tracking. Prospect research and proposal-writing skills can help when available, but are not required to use this skill. Flag a material fiscal-sponsor or legal eligibility question for appropriate specialist review; do not invent a compliance conclusion.

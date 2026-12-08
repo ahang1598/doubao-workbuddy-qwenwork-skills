@@ -20,25 +20,23 @@ exhibit_help('方案名')：数据条件、图表配方与标注；exhibit_help(
 
 ROUTES = [
     ("实体构造/作用路径+证据（image组合）", "mixed_columns_page"),
-    ("多对象 × 多指标（排名、份额、两期、缺失）", "rank_table / scorecard"),
+    ("多对象 × 多指标（排名、份额、多维评分）", "scorecard / shared_rows"),
     ("两期/两状态变化（逐项）", "dumbbell_table / slope"),
     ("现状→目标 / 前后两态对照，中间写变化", "before_after"),
     ("排名谁升谁降（两期 / 多期）", "slope / bump"),
     ("只有本期值+目标（无序列）", "target_columns"),
     ("实际+目标+差/中/好区间；同行区间/中位数", "bullet / dot_range"),
-    ("多面板同组对象，突出当期", "focus_panels"),
-    ("同单位独立趋势/预测/情景", "trend_lines / fan"),
-    ("多对象的趋势形状（同轴）；对同一基准谁超谁差", "small_multiples / baseline_panels"),
+    ("同单位独立趋势/预测/情景", "trend_lines / fan / layered_area"),
+    ("多对象的趋势形状（并排小图）", "panel_trends"),
     ("可加分项总量/构成（面积用area_stack）", "stacked_columns"),
     ("年度柱实际vs预测 + 增速/CAGR", "forecast_columns"),
     ("变化由哪些因素贡献（从 0 起 / 只看变化）", "bridge / variance_bridge"),
     ("经营指标达成（红黄绿 / 迷你走势 / 差异条）", "kpi_scorecard / kpi_spark_table / variance_table"),
     ("实际 vs 预算/去年：逐月/区域/归因桥（IBCS）", "ibcs_columns / ibcs_bars / ibcs_bridge"),
-    ("全年进度（累计 vs 预算）；周/月走势", "pace / wbr_trend"),
     ("对象 × 月份达成热力", "heat_matrix"),
     ("两指标关系 + 规模（象限/阈值）", "bubble_map"),
     ("集中度：少数几项占多数（二八）", "pareto / share_bars"),
-    ("份额面积/规模×结构", "treemap / marimekko"),
+    ("规模×内部结构", "marimekko"),
     ("构成的一块或几块再拆开", "pie_of_pie"),
     ("山脊形态与峰值时点", "ridgeline"),
     ("利润池（宽=收入、高=利润率）", "profit_pool"),
@@ -53,7 +51,6 @@ ROUTES = [
     ("多对象两期倍数（量级差异大）", "multiples_grid"),
     ("选项/路径/竞品多维对比", "scorecard"),
     ("风险；章节导航", "risk_register/risk_matrix/chapter_nav"),
-    ("哪些假设会推翻结论", "sensitivity"),
     ("附录", "appendix"),
 ]
 
@@ -68,23 +65,6 @@ LAYOUT_ROUTES = [
 ]
 
 RECIPES = {}
-
-RECIPES["rank_table"] = ("""## rank_table — 排名 / 份额 / 两期对比表（exa12 型）
-适用：≥6 个对象，1–3 个数值列；需要排序、前 N 合计、合计行、口径不同的"其他"行。
-版面：行标签右对齐 + Bar 列（灰底槽）+ 占比 Text 列 + 可选第二期 Bar 列 + 增速列；brackets 标前 N 合计；total 深色合计行。
-主标注：前 N 合计括号（程序算）；颜色按一个分类维度（如利率档）或只给主角 accent，其余 main。
-要点：数值大小差异悬殊时用 cumulative=True 让条依次排开（阶梯），条短时数值自动放到条前；"其他/未细分"行设 _style='muted'；
-有决策主体时加一行"我方"（无实数写"我方（假设）"），Bar(color=) 给它 accent。
-对象 >8 个：top_n(rows, "v", 6, keep=…) 留前 6 + 我方，其余并成一行 muted"其他（k 家）"，返回前 N 占比供括号标注。""",
-"""rows = [dict(label=n, v=v) for n, v in [("南非", 26.4), ("埃及", 18.0), ("尼日利亚", 8.7), ("摩洛哥", 6.9),
-        ("肯尼亚", 5.9), ("阿尔及利亚", 4.0), ("加纳", 3.1), ("突尼斯", 2.9), ("安哥拉", 2.5), ("科特迪瓦", 2.0)]]
-rows, top = top_n(rows, "v", 6)
-tot = sum(r["v"] for r in rows)
-ex = Exhibit(w=880, h=330)
-row_table(ex, ex.body, rows, [Label("label", align="end"), Bar("v", cumulative=True, fmt=lambda v: f"{v:.1f}"),
-          Text(lambda r: f"{r['v'] / tot:.0%}", header="占比")],
-          total=dict(label="合计", v=tot), brackets=[(0, 5, f"{top:.0%}", 2)])
-""")
 
 RECIPES["dumbbell_table"] = ("""## dumbbell_table — 现状→目标 / 两组对照（exa7 / exa10 型）
 适用：同一组对象在两个状态或两个群体上的同口径值；差距本身就是论点。
@@ -106,36 +86,11 @@ row_table(ex, body, rows, [Label("label", align="end"),
           brackets=[(0, k - 1, f"{k} 项平均 +{avg:.0f}", 2)])
 """)
 
-RECIPES["focus_panels"] = ("""## focus_panels — 多面板突出当期（exa11 型）
-适用：同一组对象在 2–4 个时期/情景下的区间或数值，要看"谁在哪个时期拉开差距"。
-版面：分组头（level=0, valign='middle'）+ 每期一个 Dumbbell/Range 面板（sep=True 分隔，header_bold=True）；
-每行代表 (对象, 时期)，面板用列级 focus 只给本期上色，其余期淡灰作对照。
-主标注：最分化的一行旁 badge 写区间宽度是首期的倍数（程序算）；本期颜色由浅到深递进（light→second→main）。
-要点：所有面板同尺度（domain 相同）；刻度放底部（ticks_pos='bottom'）。""",
-"""rows = []
-for seg, qs in [("整车", [(0, 20), (-15, 8), (12, 53)]), ("一级供应商", [(18, 21), (4, 8), (20, 34)]), ("材料", [(-1, 9), (-8, 3), (33, 82)])]:
-    for p, (q1, q3) in enumerate(qs):
-        rows.append(dict(seg=seg, p=p, q1=q1, q3=q3))
-ex = Exhibit(w=880, h=340)
-cols = [Label("seg", level=0, align="end", valign="middle", width=80)]
-for k, (name, col) in enumerate([("2012–19", ex.C["light"]), ("2019–22", ex.C["second"]), ("2022–25", ex.C["main"])]):
-    d = Dumbbell([("q1", "Q1", col, "ring"), ("q3", "Q3", col, "dot")], header=name, domain=(-20, 100), connector="line",
-                 ticks=[0, 50, 100], ticks_pos="bottom", r=4.6, focus=(lambda kk: lambda r: r["p"] == kk)(k))
-    d.header_bold, d.sep = True, k > 0
-    cols.append(d)
-t = row_table(ex, ex.body, rows, cols, rules=False, gap=24)
-i = max(range(len(rows)), key=lambda j: rows[j]["q3"] - rows[j]["q1"])   # 最分化的 (对象, 时期)
-r0 = next(j for j, r in enumerate(rows) if r["seg"] == rows[i]["seg"] and r["p"] == 0)
-w, w0 = rows[i]["q3"] - rows[i]["q1"], rows[r0]["q3"] - rows[r0]["q1"]
-c, cy = cols[rows[i]["p"] + 1], t["top"] + (i + 0.5) * t["row_h"]
-badge(ex, c._sx(rows[i]["q3"]) + 20, cy, f"{w / w0:.0f}×", fill=ex.C["accent"], size=10.5)   # 四分位差是首期的倍数
-""")
-
 RECIPES["trend_lines"] = ("""## trend_lines — 趋势线（含预测与区间）
 适用：连续时间序列（≥5 个时点），1–4 条线；预测段需与实际区分。
 版面：lines() 主图（右侧直接标线名+末值，不用图例）；图区右侧可留给 key_takeaways 栏或另一个图区（donut / share_bars）。
 主标注：forecast_from 阴影区 + 虚线；lo/hi 给预测区间；band 标特殊时期、ax.ref_y 标目标/均值线；callout（leader 引线）指向拐点/新高并写出程序算的增速。
-要点：年份轴自动按整数显示；focus 只突出主角线，其余灰；线多于 4 条就改用 row_table 或小多图。""",
+要点：年份轴自动按整数显示；focus 只突出主角线，其余灰；线多于 4 条就改用 row_table 或 panel_trends。""",
 """X = list(range(2019, 2029))
 ex = Exhibit(w=580, h=330)
 ax = lines(ex, ex.body, X, [{"name": "移动", "y": [68, 86, 93, 92, 92, 102, 113, 118, 122, 126],
@@ -180,12 +135,12 @@ band(r["ax"], 1, 2, "疫情扰动", axis="x")    # 特殊时期：虚线框 + �
 
 RECIPES["bridge"] = ("""## bridge — 增量桥 / 瀑布
 适用：起点到终点的变化可加和地拆成若干因素（平台、地区、价量）。
-版面：Axes.fit + waterfall；常作窄图区放在趋势或年度柱旁边。纵轴从 0 起（截断会夸大增量）；增量相对总量太小时把桥画成"只看变化"——起点柱写数值、各举措柱从 0 起表示增量。
-主标注：各因素数值 + 占增量比重（waterfall(..., share=True) 自动算）；增项统一 accent、减项统一 neg（只给部分步骤第 4 项颜色会被忽略）；要突出最大贡献因素就给该步第 4 项颜色并传 focus='因素名'。
-要点：终点必须等于起点+各项之和（程序校验）。""",
-"""ex = Exhibit(w=300, h=330)
+版面：Axes.fit(label_rows=3) + waterfall；常作窄图区放在趋势或年度柱旁边。纵轴从 0 起（截断会夸大增量）；增量相对总量太小时把桥画成"只看变化"——起点柱写数值、各举措柱从 0 起表示增量。
+主标注：柱顶标各因素数值，waterfall(..., share=True) 在 X 轴类目名下方用底部一排椭圆标注占净变化比重；增项统一 accent、减项统一 neg（只给部分步骤第 4 项颜色会被忽略）；要突出最大贡献因素就给该步第 4 项颜色并传 focus='因素名'。
+要点：终点必须等于起点+各项之和（程序校验）；开启 share=True 时 Axes.fit 传 label_rows=3 为底部占比椭圆预留空间。""",
+"""ex = Exhibit(w=360, h=330)
 steps = [("total", "2024", 184.8), ("delta", "移动", 10.9), ("delta", "PC", 4.7), ("delta", "主机", 1.2), ("total", "2025", 201.6)]
-ax = Axes.fit(ex, ex.body, 210, ticks=[0, 70, 140, 210])
+ax = Axes.fit(ex, ex.body, 210, ticks=[0, 70, 140, 210], label_rows=3)
 ax.grid()
 bands = ax.bands(len(steps), pad=0.45)
 cents = [b[0] + b[1] / 2 for b in bands]
@@ -196,7 +151,7 @@ ax.xlabels(cents, [s[1] for s in steps])
 RECIPES["bubble_map"] = ("""## bubble_map — 两指标关系 + 规模（游戏 P9/P10、exa9 型）
 适用：每个对象有两个连续指标（+可选规模），论点是"谁在哪个象限/谁偏离群体"。
 版面：NAxes.fit 主图（band_rows 给缺失对象留灰带）+ bubbles；需要侧栏时图区收窄，右侧用 key_takeaways 写要点（或大数字），或在图区内再放一个 row_table 排名。
-主标注：ref_x/ref_y 阈值线或 quadrants(ax, x, y, labels=…) 四象限；相关性论点用 trend(ax, xs, ys) 回归线；dim_arrow+badge 标两点差距倍数；callout（leader 引线）1–2 条解释异常点；size_legend(..., ax=ax) 把气泡面积图例放在图上方标题行（不放图内）。
+主标注：ref_x/ref_y 阈值线或 quadrants(ax, x, y, labels=…) 四象限；相关性论点用 trend(ax, xs, ys) 回归线；dim_arrow+badge 标两点差距倍数；callout（leader 引线）1–2 条解释异常点；size_legend(ex, ax=ax) 在图上方标题行写"圆圈大小代表数字大小"（不画圆圈图例，不放图内）。
 气泡多（≥6 个）且扎堆：NAxes.fit(..., key_w=110) 给图右侧留颜色图例位，bubbles 自动给扎堆的气泡各一种颜色、名称列在右侧（不再逐个贴标签挤在一起）。
 要点：缺 y 的对象进 missing_band，不画在 0；口径不同的点在标签加上标并写脚注；标签全部自动放置。""",
 """P = [("腾讯", 32, 33, 774), ("世纪华通", 61, 95, 222), ("三七", 34, 8, 54), ("吉比特", 15, 86, 9)]
@@ -208,7 +163,7 @@ with ex.panel(ex.body):
     xy = bubbles(ax, [dict(x=a, y=b, size=s, label=n, color=ex.C["accent"] if n == "世纪华通" else ex.C["main"]) for n, a, b, s in P])
     callout(ex, xy[3][:2], "增速 86% 但基数仅 9 亿", width=110, target_r=xy[3][2])
     missing_band(ex, ax, [{"x": 10, "label": "网易（增速未披露）", "marker": "hollow"}], label="未披露")
-    size_legend(ex, 0, 0, [700, 100], ex.bubble_to_r, label_lines=["气泡=收入，亿元"], ax=ax)   # 标题行，不占图内
+    size_legend(ex, ax=ax)   # 标题行写"圆圈大小代表数字大小"
 """)
 
 RECIPES["share_bars"] = ("""## share_bars — 构成 / 集中度（单一整体 ≤4 部分优先用整页版式 icon_grid）
@@ -314,30 +269,8 @@ for i, (n, a, b) in enumerate(D):
     ax.xlabels([mid], [n])
 """)
 
-RECIPES["sensitivity"] = ("""## sensitivity — 敏感性龙卷风（选项测算页的配套）
-适用：已在假设表里算出选项的结果（NPV、IRR、回本年数、三年利润）后，回答"哪几个假设会推翻结论"。
-版面：左侧 XML 写假设表（基准值与上下限）或结论要点，右侧 tornado 图区；也可上方测算结果条 + 下方龙卷风。
-主标注：门槛线（threshold=）+ 最危险驱动条下 span_bracket 写下行幅度与剩余安全边际（tornado 返回 sx）；XML 要点点名。
-要点：每个结果都由同一个函数从假设表算出（改一个假设重算一次），不手填；上下限写在条旁括号里。""",
-"""def npv(price=1.0, util=0.75, capex=40):
-    return round(-capex + sum((120 * util * price - 55) * 0.62 / 1.08 ** t for t in range(1, 6)), 1)
-base = npv()
-rows = [("电芯价格", "−15%", npv(price=0.85), "+10%", npv(price=1.1)),
-        ("产能利用率", "60%", npv(util=0.6), "85%", npv(util=0.85)),
-        ("单 GWh 投资", "+25%", npv(capex=50), "−15%", npv(capex=34))]
-ex = Exhibit(w=600, h=300)
-sx = tornado(ex, ex.body, base, rows, base_label="基准 NPV", value_fmt=lambda v: f"{v:.0f}", threshold=0, threshold_label="NPV=0")
-worst = min(rows, key=lambda r: min(r[2], r[4]))                     # 最接近门槛的驱动（程序找）
-k = sorted(rows, key=lambda r: -abs(r[4] - r[2])).index(worst)       # tornado 按幅度降序排行
-x0, y0, x1, y1 = ex.body
-cy = y0 + 30 + (k + 0.5) * min((y1 - y0 - 50) / len(rows), 80)       # 与 tornado 同一行高
-lo = min(worst[2], worst[4])
-span_bracket(ex, sx(lo), sx(base), cy + 24, f"NPV −{base - lo:.0f}，仅余 {lo:.0f}", up=False,
-             color=ex.C["accent"])                                   # 最危险驱动的下行幅度与剩余安全边际
-""")
 
-
-LAYOUT = {'scorecard': ('图区占满宽度，高度按行数（每行约 50）；上方 XML 写结论标题与评分口径，下方 XML 写推荐理由 1–2 句。', 40, 130), 'risk_matrix': ('图区 w≈600 左侧；右侧 XML 写各象限应对要点（≤4 条）。', 40, 118), 'risk_register': ('图区占满宽度（h≈300–340），表下一行图例；不另加右栏。', 40, 118), 'rank_table': ("图区 w≈880 h≈330，放在 x=40 y≈118；标题与'指标，单位'副标题在上方 XML，脚注/来源在底部 XML。", 40, 118), 'dumbbell_table': ('图区占满宽度（w≈880 h≈330, x=40 y≈118）；图例可画在图区顶部，也可写成 XML。', 40, 118), 'focus_panels': ('图区占满宽度并略高（h≈340）；面板标题由列 header 画在图区内。', 40, 112), 'trend_lines': ('图区 w≈580 放左侧（x=40 y≈118）；右侧 key_takeaways 写 2–3 条要点（或 KPI 大数字）。', 40, 118), 'stacked_columns': ('图区占满宽度；图区内左右两块分别是总量与构成。', 40, 118), 'forecast_columns': ('图区 w≈560 左侧；右侧可放 bridge 图区（另一个 Exhibit，x≈640）或 key_takeaways。', 40, 118), 'bridge': ('窄图区（w≈300）常放在主图右侧 x≈640；也可单独成页加宽。', 640, 118), 'bubble_map': ('图区 w≈600 左侧；右侧 x≈680 起用 XML 写衬线大数字（如 97%）与一句解释，或再放一个 row_table 图区。', 40, 118), 'share_bars': ('一条 100% 横条只占约 1/3 高度：左栏要么堆 2–3 条（不同年份 / 不同对象的构成，上下对比），要么上面横条、下面再放一张支撑图（如各段的增速柱 / 趋势线），用满 f.top–f.bottom，不留下半页空白。', 40, 118), 'marimekko': ('图区占满宽度（h≈330）。', 40, 118), 'flows': ('图区 w≈600 左侧；右侧 key_takeaways 写 2–3 条要点。', 40, 118), 'roadmap': ('图区占满宽度（h≈220–280），上方标题写分阶段目标；不另做三栏小字。', 40, 130), 'distribution_table': ('图区占满宽度，高度按行数（每行约 40）。', 40, 130), 'multiples_grid': ('图区占满宽度；每格徽章画在图区内。', 40, 118), 'appendix': ('左右两栏 text_table：左为关键口径与测算假设两个表，右为主要来源分组表；不画图区。', 40, 110), 'slope': ('图区 w≈560 左侧 + 右侧 key_takeaways，或占满宽度。', 40, 118), 'bullet': ('图区占满宽度或左侧 60% + 右侧 key_takeaways。', 40, 118), 'pareto': ('图区 w≈560 左侧 + 右侧 key_takeaways。', 40, 118), 'small_multiples': ('图区占满宽度。', 40, 118), 'baseline_panels': ('图区占满宽度（或左侧 + 右栏 key_takeaways）；frame 副标题写指标与基准口径。', 40, 118), 'fan': ('图区 w≈560 左侧 + 右侧 key_takeaways 写情景假设。', 40, 118), 'treemap': ('图区 w≈560 左侧 + 右侧 key_takeaways。', 40, 118), 'chart_takeaway': ('图区左 2/3，右侧竖大括号指向拆解栏；结论只写在页标题。', 40, 118), 'table_panel': ('表左、虚线结论栏右。', 40, 118), 'expand_row': ('图区占满宽度，frame 不传副标题（面板标题画在图区内）。', 40, 100), 'expand_bar': ('图区占满宽度，frame 不传副标题。', 40, 100), 'expand_segment': ('图区占满宽度，frame 不传副标题。', 40, 100), 'period_notes': ('图区占满宽度，上方 64px 放时段说明。', 40, 182), 'panel_pair': ('两栏，每栏顶部一句结论。', 40, 190), 'panel_trends': ('三栏，每栏顶部一句结论。', 40, 190), 'shared_time': ('图区占满宽度，左侧 120px 放两行面板标签。', 40, 118), 'shared_rows': ('图区占满宽度。', 40, 118), 'sensitivity': ('图区 w≈600 放右侧（x≈320 y≈118）；左侧 XML 写假设表或 2–3 条结论。', 320, 118)}
+LAYOUT = {'scorecard': ('图区占满宽度，高度按行数（每行约 50）；上方 XML 写结论标题与评分口径，下方 XML 写推荐理由 1–2 句。', 40, 130), 'risk_matrix': ('图区 w≈600 左侧；右侧 XML 写各象限应对要点（≤4 条）。', 40, 118), 'risk_register': ('图区占满宽度（h≈300–340），表下一行图例；不另加右栏。', 40, 118), 'dumbbell_table': ('图区占满宽度（w≈880 h≈330, x=40 y≈118）；图例可画在图区顶部，也可写成 XML。', 40, 118), 'trend_lines': ('图区 w≈580 放左侧（x=40 y≈118）；右侧 key_takeaways 写 2–3 条要点（或 KPI 大数字）。', 40, 118), 'stacked_columns': ('图区占满宽度；图区内左右两块分别是总量与构成。', 40, 118), 'forecast_columns': ('图区 w≈560 左侧；右侧可放 bridge 图区（另一个 Exhibit，x≈640）或 key_takeaways。', 40, 118), 'bridge': ('窄图区（w≈360）常放在主图右侧 x≈580；也可单独成页加宽。', 580, 118), 'bubble_map': ('图区 w≈600 左侧；右侧 x≈680 起用 XML 写衬线大数字（如 97%）与一句解释，或再放一个 row_table 图区。', 40, 118), 'share_bars': ('一条 100% 横条只占约 1/3 高度：左栏要么堆 2–3 条（不同年份 / 不同对象的构成，上下对比），要么上面横条、下面再放一张支撑图（如各段的增速柱 / 趋势线），用满 f.top–f.bottom，不留下半页空白。', 40, 118), 'marimekko': ('图区占满宽度（h≈330）。', 40, 118), 'flows': ('图区 w≈600 左侧；右侧 key_takeaways 写 2–3 条要点。', 40, 118), 'roadmap': ('图区占满宽度（h≈220–280），上方标题写分阶段目标；不另做三栏小字。', 40, 130), 'distribution_table': ('图区占满宽度，高度按行数（每行约 40）。', 40, 130), 'multiples_grid': ('图区占满宽度；每格徽章画在图区内。', 40, 118), 'appendix': ('左右两栏 text_table：左为关键口径与测算假设两个表，右为主要来源分组表；不画图区。', 40, 110), 'slope': ('图区 w≈560 左侧 + 右侧 key_takeaways，或占满宽度。', 40, 118), 'bullet': ('图区占满宽度或左侧 60% + 右侧 key_takeaways。', 40, 118), 'pareto': ('图区 w≈560 左侧 + 右侧 key_takeaways。', 40, 118), 'fan': ('图区 w≈560 左侧 + 右侧 key_takeaways 写情景假设。', 40, 118), 'chart_takeaway': ('图区左 2/3，右侧竖大括号指向拆解栏；结论只写在页标题。', 40, 118), 'table_panel': ('表左、虚线结论栏右。', 40, 118), 'expand_row': ('图区占满宽度，frame 不传副标题（面板标题画在图区内）。', 40, 100), 'expand_bar': ('图区占满宽度，frame 不传副标题。', 40, 100), 'expand_segment': ('图区占满宽度，frame 不传副标题。', 40, 100), 'period_notes': ('图区占满宽度，上方 64px 放时段说明。', 40, 182), 'panel_pair': ('两栏，每栏顶部一句结论。', 40, 190), 'panel_trends': ('三栏，每栏顶部一句结论。', 40, 190), 'shared_time': ('图区占满宽度，柱线同框双轴共用时间横轴。', 40, 118), 'shared_rows': ('图区占满宽度。', 40, 118)}
 
 
 RECIPES["scorecard"] = ("""## scorecard — 评分矩阵 / 选项对比（替代文字页）
@@ -472,36 +405,6 @@ side = key_takeaways(f, [("东部三区占 75%", "华东、华南、华北合计
 # f.publish(ex=ex, side=side, deck=..., page=6, cwd=CWD)
 """)
 
-RECIPES["small_multiples"] = ("""## small_multiples — 小多图（同轴看很多条趋势的形状）
-适用：4–12 个对象（公司/品类/地区）各自 4–10 期的序列，一张折线图会缠成一团时。每格同一 y 轴（shared=True），标题右侧自动写末值与较上一有效期的变化（base='prev'，默认）；base='first' 改为首期→末期的跨期涨跌，非同比。
-x：分类/季度字符串按等距排布，首末显示原标签；数值 x 保留真实数值距离。每行 y 与 x 等长，缺值用 None（至少 4 个有效值）。
-版面：图区占满宽度；highlight 高亮论点对象（含我方，如有）。
-主标注：每格同一参照线（起点/均值虚线，主角 accent）+ 空格写一句读图说明；离群对象由程序找。""",
-"""P = [("中升", [100, 108, 112, 104, 96, 94]), ("永达", [60, 66, 70, 64, 58, 56]), ("美东", [20, 25, 28, 27, 26, 29]),
-     ("广汇", [160, 150, 140, 128, 120, 116]), ("和谐", [30, 33, 34, 31, 29, 28])]
-X = ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2"]
-best = max(P, key=lambda p: p[1][-1] / p[1][0])[0]                       # 唯一高于起点的对象（程序找）
-ex = Exhibit(w=760, h=330)
-boxes = small_multiples(ex, ex.body, P, X, highlight=lambda t: t == best, shared=False, base="first")  # 论点是 2024Q1 以来
-for (n, ys), (bx0, by0, bx1, by1) in zip(P, boxes):                    # 每格同一参照：2024Q1 起点水平虚线
-    ay0, ay1, lo = by0 + 24, by1 - 18, min(0, min(ys))                  # 与 small_multiples 同一纵轴（shared=False 各格独立尺度）
-    y = ay1 - (ys[0] - lo) / (max(ys) - lo) * (ay1 - ay0)
-    ex.line(bx0, y, bx1, y, stroke=ex.C["accent"] if n == best else ex.C["context"], width=0.8, dash="3,3", tag="ref")
-a, b, c, d = boxes[-1]                                                  # 空出的第 6 格写读图说明
-ex.lines(c + 26, b + 40, [f"虚线 = 2024Q1 起点", f"{len(P)} 家中仅{best}高于起点"], size=11, fill=ex.C["ink"])
-""")
-
-RECIPES["baseline_panels"] = ("""## baseline_panels — 同口径小多图 + 一条横穿各格的基准线 + 每格一个大数字（麦肯锡复刻页型）
-适用：2–4 个对象（地区 / 分部 / 产品线）对同一基准（疫情前 = 100、目标、行业均值、去年同期）比较；论点是"谁超过、谁还差多少"。
-版面：图区占满宽度（或右侧留 key_takeaways）；每格标题 = 对象名，下面一个大数字 = 该格对基准的读数（程序算），一根基准虚线贯穿所有格（同一尺度）。
-主标注：ref=(基准值, "标签") 自动统一尺度并画线；kpi=[每格文字] 或 'last' / 'change'。标题里的几个数 = 这几个大数字。""",
-"""X = ["22-11", "22-12", "23-03", "23-06"]
-P = [("内地", [26, 40, 95, 107]), ("港澳台", [8, 13, 40, 59]), ("国际", [4, 5, 18, 42])]
-gap = [f"{ys[-1] / 100 - 1:+.0%}".replace("-", "−") for _, ys in P]       # 对基准的读数（程序算）
-ex = Exhibit(w=880, h=330)
-small_multiples(ex, ex.body, P, X, kind="column", ref=(100, "2019 同月 = 100"), kpi=gap)
-""")
-
 RECIPES["fan"] = ("""## fan — 情景预测（扇形区间）
 适用：实绩 + 基准预测（虚线）+ 乐观/悲观区间（浅色扇面），三个终值直接标在右端。替代"只画一条预测线"。
 版面：图区 w≈560 左侧，右侧 key_takeaways 写三种情景的假设（各一句）与触发信号。
@@ -515,20 +418,6 @@ ax = fan(ex, ex.body, X, A, S, 2025, ytitle="营收，亿元")
 g = (S["base"][-1] / A[4]) ** (1 / (X[-1] - 2025)) - 1                       # 基准情景 CAGR（程序算）
 callout(ex, (ax.sx(2027), ax.sy(S["base"][6])), f"基准 CAGR {g:+.0%}；悲观仅 {S['low'][-1] - A[4]:+d} 亿", width=170, prefer=("NW", "N", "W"))
 ax.ref_y(A[4], f"2025 实绩 {A[4]}")
-""")
-
-RECIPES["treemap"] = ("""## treemap — 树图（份额面积 / 层级构成）
-适用：6–15 个组成部分的份额，论点是"谁大、谁小、前几块合计多少"；比 100% 条更容易同时看清几十个小项。
-版面：图区 w≈560 左侧 + 右侧 key_takeaways，或占满宽度；focus 只给论点块上主色，其余淡化。
-主标注：右侧留 ~64 宽，vbracket 框住论点块写合计份额（treemap 返回各块框，程序算）。""",
-"""T = [("包装水", 620), ("碳酸", 420), ("无糖茶", 310), ("功能饮料", 260), ("果汁", 180), ("即饮咖啡", 120), ("其他", 90)]
-F = ("无糖茶", "功能饮料")
-ex = Exhibit(w=560, h=330)
-x0, y0, x1, y1 = ex.body
-R = treemap(ex, (x0, y0, x1 - 64, y1), T, value_fmt=lambda v: f"{v:.0f}亿", focus=lambda n: n in F)
-sh = sum(v for n, v in T if n in F) / sum(v for _, v in T)                  # 论点块合计份额（程序算）
-ya, yb = min(R[n][1] for n in F), max(R[n][3] for n in F)
-vbracket(ex, x1 - 60, ya + 2, yb - 2, f"{sh:.0%}", color=ex.C["accent"])
 """)
 
 RECIPES["profit_pool"] = ("""## profit_pool — 利润池（宽 = 收入占比，高 = 利润率，面积 = 利润）
@@ -684,7 +573,7 @@ RECIPES["panel_trends"] = ("""## panel_trends — 三个小图并排，各带一
 适用：3 个对象的趋势形状不同，标题是"分化"；每个面板一句结论说明它的走势。
 版面：panel_heads 三栏；主角面板 accent，下滑的用 neg，其余 main；每个小图在末点标最新值或累计变化。
 主标注：每个小图 band 标出面板结论所说的时段并写变化（与结论文字同一个计算）。
-要点：三句面板结论连起来 = 页标题；y 轴可各自独立，单位写进图表标题；超过 3 个对象用 small_multiples。""",
+要点：三句面板结论连起来 = 页标题；y 轴可各自独立，单位写进图表标题；对象较多时改用 heat_matrix 或 kpi_spark_table。""",
 """f = frame("三个细分市场走势分化：只有即时零售在加速", None, page=6)
 X = list(range(2019, 2026))
 data = [[2.1, 3.0, 3.9, 4.6, 5.6, 6.8, 8.7], [0.9, 1.1, 1.4, 1.8, 2.3, 2.7, 3.0], [3.1, 3.0, 3.05, 2.95, 2.88, 2.82, 2.78]]
@@ -705,21 +594,20 @@ for (x, y, w, h), ys, n, c, role in zip(boxes, data, k, chg, ["accent", "main", 
 # f.publish(heads, frags=frags, deck=..., page=6, cwd=CWD)
 """)
 
-RECIPES["shared_time"] = ("""## shared_time — 两个指标共用一条时间轴（上柱下线），同一时段色带贯穿两图
-适用：一个指标的变化解释另一个（扩张提速 → 利润率下滑；价格战 → 份额变化），读者要看到"同一时期"。
-版面：页标题左上即总论点；frame 副标题写两个指标"收入（亿元）与毛利率（%）"；图区左侧留 left≈120 放两行面板标签（XML）。
-要点：band=(i, j, "时期名") 只标论证的那段；下方第一条线是主角（每点标值），第二条是对照（灰，末端标名）。""",
+RECIPES["shared_time"] = ("""## shared_time — 柱 + 线同框双轴组合（共用一条时间横轴）
+适用：一个指标的变化解释另一个（扩张提速 → 利润率下滑；价格战 → 份额变化），在同一图框内叠加左轴柱状图与右轴折线图。
+版面：页标题左上即总论点；frame 副标题写两个指标"收入（亿元）与毛利率（%）"；顶部自动输出柱与线的图例，左轴为柱刻度、右轴为线刻度。
+要点：band=(i, j, "时期名") 用虚线框标出论证的那段时期；第一条线是主角（每点标值），第二条是对照（灰）。""",
 """f = frame("收入五年翻倍，但扩张提速后毛利率连续下滑，已跌破同行", "营业收入（亿元）与毛利率（%）", page=7)
 ex = Exhibit(w=f.right - f.left, h=f.bottom - f.top)
 g = shared_time(ex, ["2020", "2021", "2022", "2023", "2024", "2025"], ("收入", [24, 28, 33, 38, 44, 49]),
-                [("我方", [24, 23, 21.5, 20, 19, 18]), ("同行均值", [21, 21, 20.5, 20.5, 20, 20])],
-                band=(2, 5, "扩张提速期"), left=96, bottom_fmt=lambda v: f"{v:g}%")
-# 面板标签（XML，左栏与各面板等高）：g["top"] / g["bottom"] 是画布单位，×ex.scale + f.top 换成页面 y
+                [("我方毛利率", [24, 23, 21.5, 20, 19, 18]), ("同行均值", [21, 21, 20.5, 20.5, 20, 20])],
+                band=(2, 5, "扩张提速期"), bottom_fmt=lambda v: f"{v:g}%")
 """)
 
 RECIPES["shared_rows"] = ("""## shared_rows — 同一组对象横向比较两三个指标（一行读到底）
 适用："规模领先 ≠ 盈利领先"、"增速快的份额低"——同一组对象在两个指标上排序不同。
-版面：row_table 一列对象名 + 2–3 个 Bar 列；列标题写"① 指标：一句结论"；"我方"整行 accent，负值用 neg 且从零线向左。
+版面：row_table 一列对象名 + 2–3 个 Bar 列（无灰色底槽，干净对比）；列标题写"① 指标：一句结论"；"我方"整行 accent，负值用 neg 且从零线向左。
 主标注：龙头值竖虚线 + 我方行 tag"比龙头低 Xpp"（Bar._sx 定位，程序算）；表头名次也由程序算。
 要点：按页标题的主指标排序；Bar(domain=(负, 正)) 自动画零线；不要拆成两张独立条形图。""",
 """ex = Exhibit(w=880, h=340)
@@ -802,7 +690,7 @@ RECIPES["ridgeline"] = ("""## ridgeline — 山脊图：多条序列各占一行
 数据必须是 research 里真实的分月/分季序列；没有就不用山脊图（不编"示意指数"/高斯曲线），改用 columns + note= 标出旺季节点。
 版面：每条序列一行基线（名称在左），各行按同一最大值缩放、相邻行交叠 overlap（默认 0.55）；只保留 x 轴。
 主标注：speech_note 指向最特殊的峰（"2025 出现双峰：618 + 双 11"），或 callout 写峰值月份。
-要点：比绝对大小改用 lines / columns；序列 >6 条改小多图。""",
+要点：比绝对大小改用 lines / columns；序列 >6 条改 heat_matrix。""",
 """import math
 M = list(range(1, 13))
 bump_ = lambda c, w, h, b=4: [b + h * math.exp(-((m - c) / w) ** 2) for m in M]
@@ -815,26 +703,27 @@ speech_note(ex, ridge_point(ex, 3, 10.5, max(s25[9:])), "双 11 形成第二峰"
 """)
 LAYOUT["ridgeline"] = ("图区左 600 + 右侧 key_takeaways 写峰值变化原因；或占满宽度。", 40, 118)
 
-RECIPES["layered_area"] = ("""## layered_area — 同单位独立 overlapping（非堆积）
-各层从0叠盖；趋势默认trend_lines，构成用area_stack/stacked_columns。下例为 area_stack：互斥分项累加，勿再传总量一层；拒绝缺值/负数，不填0。
-unit=/line_unit= 字符串或METRICS，明确 ytitle 单位必须与元数据一致；冲突ValueError、未知兼容。价格/比率分panel或基期正规化，不自动双轴/缩放；CFO分解用 bridge。""",
+RECIPES["layered_area"] = ("""## layered_area — 同单位独立 overlapping（非堆积；两个点以上才使用）
+适用：同单位多序列从 0 叠盖对比（按量级由大到小由后往前画），或 area_stack 互斥分项累加。**必须两个点以上（≥3 个时点）才可以使用，只有两个点不可以用**（仅两期改用 columns / slope / dumbbell_table）。
+趋势默认 trend_lines，构成用 area_stack / stacked_columns。互斥分项累加勿再传总量一层；拒绝缺值/负数，不填 0。
+unit=/line_unit= 字符串或 METRICS，明确 ytitle 单位必须与元数据一致；冲突 ValueError、未知兼容。价格/比率分 panel 或基期正规化，不自动双轴/缩放；CFO 分解用 bridge。""",
 """from math import isfinite
-periods = [2024, 2025]
-series = [("I&A", [60, 80], "#153A56"), ("Systems", [30, 40], "#4A8BAD"), ("Service", [10, 20], "#9ABFD0")]
+periods = [2022, 2023, 2024, 2025]   # 必须两个点以上（≥3 个时点），只有两个点不可用
+series = [("营业收入", [120, 145, 168, 196], "#9ABFD0"),
+          ("毛利", [52, 64, 76, 92], "#4A8BAD"),
+          ("营业利润", [18, 24, 31, 39], "#153A56")]
 unit, units = "$M", ["$M", "$M", "$M"]
+if len(periods) <= 2:
+    raise ValueError("layered_area：必须两个点以上（≥3 个时点）才可使用")
 if len(units) != len(series) or set(units) != {unit}:
-    raise ValueError("stacked：单位冲突")
+    raise ValueError("layered_area：单位冲突")
 if any(len(values) != len(periods) or any(value is None or not isfinite(value) or value < 0 for value in values) for _, values, _ in series):
-    raise ValueError("stacked：缺值/负数")
-totals = [sum(values) for values in zip(*(item[1] for item in series))]
-if not all(map(isfinite, totals)): raise ValueError("stacked：总量非有限")
+    raise ValueError("layered_area：缺值/负数")
 ex = Exhibit(w=880, h=330)
-ax = NAxes.fit(ex, ex.body, (min(periods), max(periods)), (0, (max(totals) or 1) * 1.06), xticks=periods)
-ax.frame(ytitle=unit)
-tops = area_stack(ax, periods, series)
-legend(ex, ax.x + 40, 10, [(name, color, "square") for name, _, color in series])
+ax = layered_area(ex, ex.body, periods, series, ytitle=unit, unit=unit)
+speech_note(ex, (ax.sx(2024), ax.sy(168)), "营业收入 3 年 +63%", width=130)
 """)
-LAYOUT["layered_area"] = ("同单位独立层从0叠盖；趋势默认trend_lines。", 40, 118)
+LAYOUT["layered_area"] = ("同单位独立层从0叠盖（≥3 个时点才使用，仅两个点禁用）；趋势默认trend_lines。", 40, 118)
 
 
 
@@ -865,14 +754,14 @@ LAYOUT["kpi_scorecard"] = ("图区占满宽度；标题写达成全貌（几项�
 RECIPES["variance_bridge"] = ("""## variance_bridge — 差异桥（上期/预算 → 本期，只看变化）
 适用：利润、毛利率、净息差、费用率等"为什么和目标/去年不一样"：各因素逐项加减，正负分色。
 版面：Axes 的纵轴下限取在起点、终点下方一点（如 150），首尾柱从这条底线起——各项增减只有总量的几个百分点时，从 0 起画的桥看不见变化；纵轴旁写清单位，底线不是 0 时首尾柱标数值。
-主标注：share=True 自动写各项占净变化比重；负向因素自动用 neg；最大贡献项在页标题里点名。
-要点：终点必须等于起点+各项之和（程序校验）；增减为绝对值单位（BP、亿元），不混百分比。""",
+主标注：柱顶标数值，share=True 在 X 轴类目名下方用底部一排椭圆标注各项占同向变化比重；负向因素自动用 neg；最大贡献项在页标题里点名。
+要点：终点必须等于起点+各项之和（程序校验）；增减为绝对值单位（BP、亿元），不混百分比；开启 share=True 时底部预留空间放占比椭圆。""",
 """steps = [("total", "2025年", 157), ("delta", "存款成本", 3), ("delta", "市场化负债", 2), ("delta", "贷款收益率", -3),
          ("delta", "债券收益率", -1), ("delta", "资产结构", 5), ("total", "2026Q3", 163)]
 ex = Exhibit(w=880, h=330)
 x0, y0, x1, y1 = ex.body
 lo = 150                                               # 底线取在首尾值下方，变化才看得见
-ax = Axes(ex, x0 + 40, y0 + 20, x1 - x0 - 50, y1 - y0 - 60, 166, lo, [150, 155, 160, 165])
+ax = Axes(ex, x0 + 40, y0 + 20, x1 - x0 - 50, y1 - y0 - 78, 166, lo, [150, 155, 160, 165])
 ax.grid()
 bands = ax.bands(len(steps), pad=0.45)
 cents = [b[0] + b[1] / 2 for b in bands]
@@ -885,11 +774,11 @@ LAYOUT["variance_bridge"] = ("图区占满宽度，或左 600 + 右侧 key_takea
 
 # ===== business review (IBCS)
 
-RECIPES["ibcs_columns"] = ("""## ibcs_columns — 实际 vs 预算/去年 的月度柱 + 差异（IBCS 标准时间序列图）
+RECIPES["ibcs_columns"] = ("""## ibcs_columns — 实际 vs 预算/去年 的月度柱 + 百分比差异（IBCS 标准时间序列图）
 适用：一个指标逐月/逐季的 AC 对 PL（或 PY），含未来期 FC；论点是"哪几个月没完成、全年预计差多少"。
-版面：ibcs_columns 占满图区：下方主图（AC 实心、FC 斜线、PL 空心框/PY 灰条错位在后）+ 上方 ΔPL 差异柱 + ΔPL% 针图，三层共用 x 位置。
-主标注：差异柱/针本身（红绿只给差异，程序算）；focus= 当前月浅底 + 加粗；全年合计差异写进 XML 标题或 badge。
-要点：成本类指标传 favorable="down"（超支 = 红）；差异层各有自己的比例，不画网格和刻度；≥2 期；variance 要有对应参照数据。""",
+版面：ibcs_columns 占满图区：下方主图（AC 实心、FC 斜线、PL 空心框/PY 灰条错位在后）+ 上方 ΔPL%（或 ΔPY%）百分比针图（只展示百分比差异），两层共用 x 位置。
+主标注：百分比差异针本身（红绿只给差异，程序算）；focus= 当前月浅底 + 加粗；全年合计差异写进 XML 标题或 badge。
+要点：成本类指标传 favorable="down"（超支 = 红）；上方差异层只展示百分比，不画网格和刻度；≥2 期；variance 要有对应参照数据。""",
 """P = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
 AC = [82, 78, 91, 95, 88, 102, 108, 99, 112, None, None, None]        # 净收入，百万元
 FC = [None] * 9 + [115, 118, 130]                                    # 10–12 月最新预测
@@ -899,10 +788,10 @@ r = ibcs_columns(ex, ex.body, P, AC, PL=PL, FC=FC, variance="PL", focus="9月")
 gap = sum(d for d in r["deltas"] if d is not None)                     # 全年预计 vs 预算（程序算）→ 写进标题
 """)
 
-RECIPES["ibcs_bars"] = ("""## ibcs_bars — 区域/产品/渠道 达成与差异（IBCS 结构图）
+RECIPES["ibcs_bars"] = ("""## ibcs_bars — 区域/产品/渠道 达成与百分比差异（IBCS 结构图）
 适用：4–12 个结构对象的 AC 对 PL（或 PY）；论点是"谁拖后腿、谁超额"。
-版面：标题块 chart_head 左上 → 每行一个对象：AC 实心条 + PL 空心框（PY 灰条）错位在后，右侧同行对齐 ΔPL 差异条 + ΔPL% 针；total=True 合计行在细线下。
-主标注：差异条/针（红绿只给差异）；focus= 只突出论点对象，其余淡化；按 AC 降序（sort=True）。
+版面：标题块 chart_head 左上 → 每行一个对象：AC 实心条 + PL 空心框（PY 灰条）错位在后，右侧同行对齐 ΔPL%（或 ΔPY%）百分比差异针（只展示百分比差异）；total=True 合计行在细线下。
+主标注：百分比差异针（红绿只给差异）；focus= 只突出论点对象，其余淡化；按 AC 降序（sort=True）。
 要点：结构纵向（行）、时间横向（列）；同一页两张同指标图共用比例；也可直接用 row_table 的 Scen / Variance 列自组表。""",
 """R = ["华东", "华南", "华北", "西南", "华中", "西北", "东北"]
 AC = [412, 298, 265, 188, 152, 76, 58]                               # 净收入，百万元
@@ -928,25 +817,11 @@ row_table(ex, ex.body, rows, [Label("label", weight=700), Text(lambda r: fmt(r["
           Variance("ac", "py", favorable=fav), Variance("ac", "py", pct=True, favorable=fav)])
 """)
 
-RECIPES["wbr_trend"] = ("""## wbr_trend — 周/月指标走势（Amazon WBR 6+12 图）
-适用：周会/月会的核心指标：近 6 周看短期拐点，近 12 个月看季节与趋势，同时对去年和目标。
-版面：左窄（近 6 周）右宽（近 12 个月）两栏共用一个纵轴；AC 粗线带点、PY 细灰线、目标虚线；末点写值 + 同比。
-主标注：末值与同比（红绿按 favorable）、目标线标签（程序算）；ex.related 自动设好（共用比例即关系）。
-要点：多个指标 = 多个 wbr_trend 图区上下排（每个 h≈200–260），或 small_multiples；周标签用 W35 / 9-01 这类短写法。""",
-"""W = ["W35", "W36", "W37", "W38", "W39", "W40"]
-M = ["11月", "12月", "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月"]
-ex = Exhibit(w=880, h=320)
-wbr_trend(ex, ex.body, W, [18.2, 18.9, 19.4, 18.7, 20.1, 21.3], [16.8, 17.1, 17.5, 17.9, 18.0, 18.4],
-          M, [15.2, 17.8, 14.9, 14.1, 15.6, 16.2, 16.9, 17.4, 17.8, 18.3, 19.0, 20.4],
-          [13.9, 16.0, 13.8, 13.0, 14.2, 14.8, 15.3, 15.9, 16.2, 16.8, 17.3, 18.1],
-          target=20, value_fmt=lambda v: f"{v:.1f}", name="GMV（亿元）")
-""")
-
 RECIPES["ibcs_bridge"] = ("""## ibcs_bridge — 预算（或去年）→ 实际 差异归因桥
 适用：解释"实际比预算多/少多少、各因素各贡献多少"（销量、价格、结构、费用、汇率、一次性）。
 版面：一行 ibcs_bridge：起点预算 = 空心框（start_scen="PY" 时浅灰），终点实际 = 实心，中间因素有利 good / 不利 bad；
 图区占满宽度，或 w≈560 放左 + 右侧 key_takeaways 逐项写原因与动作。
-主标注：各因素数值；因素同向时自动写占净差异比重；focus= 标题点名的主因描框；纵轴截断时自动写"纵轴自 x 起"。
+主标注：柱顶标各因素数值；因素同向时自动在 X 轴类目名下方用椭圆标占净差异比重；focus= 标题点名的主因描框；纵轴截断时自动写"纵轴自 x 起"。
 要点：起点 + 各项 = 终点（程序校验，拆不出的列"其他"）；成本 / 费用桥 favorable="down"（增加 = 不利红）；
 因素按影响大小或业务逻辑排序，≤7 项。""",
 """steps = [("销量", 38), ("价格", -14), ("结构", 6), ("汇率", -5), ("一次性", -3)]   # 百万元，来自 plan.py
@@ -959,23 +834,8 @@ LAYOUT.update({
     "ibcs_columns": ("图区占满宽度（h≈320–360）；页标题写全年预计差异，副标题写 实体·指标·期间（AC vs PL）。", 40, 118),
     "ibcs_bars": ("图区占满宽度或左侧 60% + 右侧 key_takeaways；标题块 chart_head 画在图区左上。", 40, 118),
     "variance_table": ("图区占满宽度，高度按行数（每行约 40–50）；下方 XML 写 2–3 条差异原因。", 40, 130),
-    "wbr_trend": ("图区占满宽度；一页 1–2 个指标（上下两个 Exhibit，各 h≈220）。", 40, 118),
     "ibcs_bridge": ("图区占满宽度，或 w≈560 放左 + 右侧 key_takeaways 逐项解释因素。", 40, 118),
 })
-
-RECIPES["pace"] = ("""## pace — 全年进度：累计实际 vs 累计预算 + 余下每期需完成多少
-适用：年中/季度复盘回答"按现在的节奏全年能不能完成"；比月度柱更直接看出领先/落后与追赶压力。
-版面：上 70% 累计线（预算灰、去年浅灰、实际主色），实际末点到全年目标画虚线"所需节奏"；下 30% 每期累计差（好坏色）。
-主标注：callout 自动写"X月累计领先/落后 N，余下每期需 M（此前均 K）"——数值由程序算；页标题照抄这句结论。
-要点：AC/PL/PY 均为单期流量，累计/YTD 先差分；全年总额不能作最后一期增量。AC 未来期省略/None；前期仅合计用 base=；target= 全年目标，可不同于 PL 合计。
-只有全年指引、无真实分期预算：不编造 PL/预算差异，改用实际 vs 全年目标 + 所需余量组合；不用 lines 手画挤在一起的累计线。""",
-"""M = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
-AC = [8.2, 7.8, 9.1, 9.5, 8.8, 10.2, 10.8, 9.9, 11.2]                  # 亿元，来自 data_common.py
-PL = [8, 8.2, 8.8, 9.2, 9.5, 9.8, 10, 10.4, 10.8, 11.2, 11.6, 12.4]
-ex = Exhibit(w=880, h=340)
-r = pace(ex, ex.body, M, AC, PL, unit="亿")                             # r["gap"] / r["need"] → 标题
-# 只有上半年合计 + 下半年逐月时：pace(ex, box, ["7月", …, "12月"], AC_H2, PL_H2, base=("1–6月", 15820, 15600))
-""")
 
 RECIPES["kpi_spark_table"] = ("""## kpi_spark_table — 指标走势表（每行：指标 + 迷你走势 + 本期 + 同比 + 一句原因）
 适用：一页看 4–8 个指标的水平和走势（年报"五年摘要"、月报指标墙）；替代"6 张 KPI 卡 + 6 条迷你线"的仪表盘。
@@ -1010,8 +870,7 @@ t = row_table(ex, ex.body, rows, cols, gap=6, focus=lambda r: r["ytd"] < 95)
 bad = [r["label"] for r in rows if r["ytd"] < 95]                        # 问题行（程序找）→ 括号写原因
 vbracket(ex, t["cols"][-1][1] + 6, t["y"][bad[0]] - t["row_h"] / 2 + 4, t["y"][bad[-1]] + t["row_h"] / 2 - 4, "渠道调整")
 """)
-LAYOUT.update({"pace": ("图区占满宽度，或 w≈600 放左 + 右侧 key_takeaways 写追赶措施。", 40, 118),
-               "kpi_spark_table": ("图区占满宽度；标题写最重要的一两项变化。", 40, 118),
+LAYOUT.update({"kpi_spark_table": ("图区占满宽度；标题写最重要的一两项变化。", 40, 118),
                "heat_matrix": ("图区占满宽度，或 w≈620 + 右侧 key_takeaways 解释问题行。", 40, 118)})
 
 RECIPES["action_plan"] = ("""## action_plan — 措施闭环表（每条措施补回多少，累加对上缺口）
@@ -1040,7 +899,7 @@ ex.body / ex.cols(n) / ex.split(frac) 分配图内区域；坐标使用画布单
 输出：ex.save(path) 写 SVG；ex.tostring() 返回 SVG；ex.to_slide(x,y,width) 返回原生元素片段。
 生成流程：exhibit_help('standalone')；SVG 转原生、合入调用方已有 XML：exhibit_help('atomize')。
 
-常用图表：columns / lines / row_table / waterfall / bubbles / pareto / funnel / sankey / treemap。
+常用图表：columns / lines / row_table / waterfall / bubbles / pareto / funnel / sankey / marimekko。
 标注：cagr_arrow / total_diff / level_diff / callout / speech_note / badge / num_dot / band / span_bracket。
 columns 的 cagr/yoy/diff/target/delta/note，lines 的 delta/forecast_from/note 可随数据直接画标注。
 表列：Label / Text / Note / Bar / Dumbbell / Range / Box / Heat / Harvey / Scen / Variance / Spark / Status。
@@ -1352,33 +1211,27 @@ ANNOTATIONS = {
     "slope": ["主角 → focus=", "排名而非数值 → rank=True"],
     "bullet": ["仅有实绩+目标 → exhibit_help('target_columns')", "可信区间带 → bands=(差, 中, 好)，严格递增", "目标时点/区间来源 → target_label= / ranges_label="],
     "pareto": ["二八分界 → cut=0.8", "只看前 N → top_n="],
-    "small_multiples": ["主角面板 → highlight=", "统一尺度 → shared=True", "关键年 → focus_x=",
-                        "共同基准（疫情前=100 / 目标 / 行业均值）→ ref=(值, '标签')：一条线横穿所有格、自动同尺度",
-                        "每格一个大数字（对基准差、末值、变化）→ kpi=[每格文字] 或 'last' / 'change'",
-                        "表头变化默认对上一期（同比/环比，与副标题口径一致）；要首期以来的累计变化 → base='first'"],
     "fan": ["预测起点 → forecast_from=", "基准线 → ax.ref_y(v, '标签')"],
-    "treemap": ["主角块 → focus="],
     "funnel": ["最大流失环节 → focus=（自动标转化率）"],
     "dot_range": ["我方/主角点 → focus=", "基准线 → ref= + ref_label=", "点的含义 → mark_label="],
-    "waterfall": ["占净变化比重 → share=True", "逐项着色 → steps 第 4 项写颜色"],
+    "waterfall": ["底部一排椭圆标注占净变化比重 → share=True", "逐项着色 → steps 第 4 项写颜色"],
     "ibcs_bridge": ["主因 → focus='项名'", "费用桥 → favorable='down'"],
-    "ibcs_columns": ["对预算/去年 → variance='PL'/'PY'", "预测期 → FC=", "费用类 → favorable='down'", "重点期 → focus="],
-    "ibcs_bars": ["对预算/去年 → variance=", "重点行 → focus=", "合计 → total=True"],
-    "wbr_trend": ["目标线 → target=(v, '目标')"],
+    "ibcs_columns": ["对预算/去年百分比差异 → variance='PL'/'PY'", "预测期 → FC=", "费用类 → favorable='down'", "重点期 → focus="],
+    "ibcs_bars": ["对预算/去年百分比差异 → variance=", "重点行 → focus=", "合计 → total=True"],
     "bump": ["主角 → focus=", "只看前 N → top="],
-    "tornado": ["决策阈值 → threshold= + threshold_label="],
     "timeline": ["关键事件 → focus=", "阶段 → phases="],
     "donut": ["主角扇区 → focus=", "中心大数 → center= + center_sub="],
     "pie_of_pie": ["被展开的一块 → explode='名称'（自动 accent）", "拆多块 → parts={块名: 子项}（未拆的块斜线填充）",
                    "两饼标题 → title_main= / title_sub="],
-    "layered_area": ["默认同单位目标线：line=，unit=/line_unit=",
+    "layered_area": ["仅限两个点以上（≥3 个时点）使用，只有两个点不可用",
+                     "默认同单位目标线：line=，unit=/line_unit=",
                      "互斥构成：area_stack；轴取逐期和，勿另叠总量",
                      "山脊：ridge=True；堆积标注取tops累加边界"],
     "speech_note": ["说话框：任何图都能用 speech_note(ex, (x, y), '这个数说明什么')；columns/lines 直接传 note=；每图 ≤2 个、≤30 字"],
     "Dumbbell": ["两期差写在连线上 → delta=True", "数值 → labels='values'"],
     "Range": ["参考线（0 / 1 / 中位数）→ ref="],
     "Bar": ["主角行 → focus=", "依次累加 → cumulative=True"],
-    "shared_time": ["贯穿两图的时期 → band=(i, j, '时期名')"],
+    "shared_time": ["同框柱线双轴组合，标出论证时期 → band=(i, j, '时期名')"],
 }
 
 

@@ -46,10 +46,12 @@ lark-cli drive +add-comment \
   --content '[{"type":"text","text":"请补充更细的开发步骤"}]'
 
 # 组合文本、@用户、链接元素
+# 可选：加 --check-and-grant-view-to 检查被 @ 人的阅读权限，并在缺失时授权；详见下方参数说明
 lark-cli drive +add-comment \
   --doc "https://example.larksuite.com/docx/<DOC_ID>" \
   --block-id "<BLOCK_ID>" \
-  --content '[{"type":"text","text":"请 "},{"type":"mention_user","text":"ou_xxx"},{"type":"text","text":" 处理，参考 "},{"type":"link","text":"https://example.com"}]'
+  --content '[{"type":"text","text":"请 "},{"type":"mention_user","text":"ou_xxx"},{"type":"text","text":" 处理，参考 "},{"type":"link","text":"https://example.com"}]' \
+  --check-and-grant-view-to "ou_xxx"
 
 # 给电子表格单元格添加评论（--block-id 格式为 <sheetId>!<cell>）
 lark-cli drive +add-comment \
@@ -58,10 +60,12 @@ lark-cli drive +add-comment \
   --content '[{"type":"text","text":"请检查此单元格数据"}]'
 
 # wiki 链接指向的 sheet 也支持
+# 可选：加 --check-and-grant-view-to 检查被 @ 人的阅读权限，并在缺失时授权；详见下方参数说明
 lark-cli drive +add-comment \
   --doc "https://example.larksuite.com/wiki/<WIKI_TOKEN>" \
   --block-id "<SHEET_ID>!A1" \
-  --content '[{"type":"text","text":"请 "},{"type":"mention_user","text":"ou_xxx"},{"type":"text","text":" 确认"}]'
+  --content '[{"type":"text","text":"请 "},{"type":"mention_user","text":"ou_xxx"},{"type":"text","text":" 确认"}]' \
+  --check-and-grant-view-to "ou_xxx"
 
 # 给幻灯片元素添加评论（--block-id 格式为 <slide-block-type>!<xml-id>）
 lark-cli drive +add-comment \
@@ -113,10 +117,12 @@ lark-cli drive +add-comment \
   --content '[{"type":"text","text":"slide block comment"}]'
 
 # 裸 token + 已知 block_id 的局部评论
+# 可选：加 --check-and-grant-view-to 检查被 @ 人的阅读权限，并在缺失时授权；详见下方参数说明
 lark-cli drive +add-comment \
   --doc "<DOCX_TOKEN>" --type docx \
   --block-id "<BLOCK_ID>" \
-  --content '[{"type":"text","text":"请 "},{"type":"mention_user","text":"ou_xxx"},{"type":"text","text":" 处理，参考 "},{"type":"link","text":"https://example.com"}]'
+  --content '[{"type":"text","text":"请 "},{"type":"mention_user","text":"ou_xxx"},{"type":"text","text":" 处理，参考 "},{"type":"link","text":"https://example.com"}]' \
+  --check-and-grant-view-to "ou_xxx"
 
 # 如果需要更底层的原生 API，也可以直接调用 V2 协议
 lark-cli schema drive.file.comments.create_v2
@@ -152,6 +158,7 @@ lark-cli drive +add-comment \
 | `--doc` | 是 | 文档 URL / token、file / sheet / slides / base / bitable URL，或可解析到 `doc`/`docx`/`file`/`sheet`/`slides`/`base(bitable)` 的 wiki URL |
 | `--type` | 裸 token 时必填 | 文档类型：`doc`、`docx`、`file`、`sheet`、`slides`、`bitable`、`base`；评论 Base 文档推荐传 `bitable`，`base` 仅作为兼容别名兜底。URL 输入时自动识别，无需传 |
 | `--content` | 是 | `reply_elements` JSON 数组字符串。示例：`'[{"type":"text","text":"文本"},{"type":"mention_user","text":"ou_xxx"},{"type":"link","text":"https://example.com"}]'` |
+| `--check-and-grant-view-to` | 否 | 逗号分隔的 open_id；仅处理本条实际 @ 的人，先检查阅读权限，仅无权限时补 `view`。选择规则和案例见[mention_user 说明](lark-drive-comment-content.md#mention_user-与阅读权限) |
 | `--full-comment` | 否 | 显式指定创建全文评论；未传 `--block-id` 时也会默认走全文评论（仅适用于 doc/docx、白名单 Drive file，以及解析为这些类型的 wiki；不适用于 sheet、slides、Base / bitable） |
 | `--block-id` | 局部评论时必填 | 目标块 ID，可通过 `docs +fetch --detail with-ids` 获取；sheet 用 `<sheetId>!<cell>`，slides 用 `<slide-block-type>!<xml-id>`，Base 用 `<table-id>!<record-id>!<view-id>` |
 

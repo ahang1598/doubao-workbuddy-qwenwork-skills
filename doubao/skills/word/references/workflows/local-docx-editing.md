@@ -6,7 +6,7 @@
 
 ### 命中信号
 
-当前目标的 `<system-reminder>` 中同时出现 `<information>` 声明该路径 + `<type>lark_doc</type>` + `<file_path>` 为本地 `.docx` 绝对路径时命中，缺一即不适用（不适用时走 `docx-editing.md`）。当前目标若以 `<type>word</type>`、`<path>`、`<token>`、`<file_status>` 标识并要求通过 token 使用 CLI，则属于 Canvas 场景，转 `canvas-doc.md`。
+当前目标的 `<system-reminder>` 中同时出现 `<information>` 声明该路径 + `<type>lark_doc</type>` + `<file_path>` 为本地 `.docx` 绝对路径时命中，缺一即不适用（不适用时走 `docx-editing.md`）。当前轮次若以 `<type>word</type>`、`<path>`、`<token>`、`<file_status>` 标识并要求通过 token 使用 CLI，则属于 Canvas 场景，转 `canvas-doc.md`。
 
 ### 执行顺序
 核心顺序：理解现状和用户需求 → 定位并规划修改  → 执行编辑操作 → 交付。
@@ -28,8 +28,7 @@
 - **回写目标与只读 baseline**：将 `<file_path>` 作为 `TARGET_DOCX` 原地写回（不复制副本、不换路径），并在任务临时目录保存只读 `SOURCE_DOCX`。`SOURCE_DOCX` 仅供读取原稿内容，不参与写路径——即便写不满意需要回退，也应在 `TARGET_DOCX` 上继续增量编辑，而不是把 baseline（或任何备份）覆盖回目标"整份重来"，那样会打断宿主状态并反复触发授权弹窗。
     - 特别的，如果用户提供的原始文件为".doc"，进入此流程前需要遵循顶层逻辑将其处理为".docx"，此时的`TARGET_DOCX`指的是此".docx"文件。
 - **生成 `SOURCE_DOCX` 走 Python 二进制复制**：如 `python -c "import shutil; shutil.copy(src, dst)"` 或读 bytes 后 `open('wb').write` 落盘，避免入口就触发一次授权弹窗。此处只是二进制复制、不解析 OOXML，与下文"DOCX 本体必须通过 `python-docx`/`lxml` 操作"并不冲突。
-- **读取原稿内容**：制定修改计划前，认真读取 `SOURCE_DOCX`，使用`read.py`获取正文、表格、图片、页眉页脚、批注、脚注尾注、修订或版式信息。
-- **引用与注释**：原稿含脚注、尾注或文献交叉引用，或本次计划会变更这些结构时，读取 `citations.md`，获取已有引用与注释内容。
+- **读取原稿内容**：制定修改计划前，认真读取 `SOURCE_DOCX`，使用 `python-docx` / `lxml` 按需获取正文、表格、图片、页眉页脚、批注、脚注尾注、修订或版式信息。
 
 **再确定编辑类型和是否包含写作任务**：
 
@@ -93,8 +92,6 @@
 
 ### 第 3 步 · 执行编辑操作
 
-脚注、尾注或文献交叉引用变更沿用 `citations.md` 中的专项流程，使用其事务工具，对已锁定的 `TARGET_DOCX` 使用 `--in-place` 原子写回；禁止 marker、普通上标或页尾段落模拟。
-
 按第 2 步中生成的 `edit_plan`，逐一执行操作。
 
 - **始终编辑同一个目标文档**：所有写入直接落到 `TARGET_DOCX`（即 `<file_path>` 本身）；不得中途切到副本路径或再复制一份新文件。
@@ -114,14 +111,13 @@
 
 ### 第 4 步 · 交付
 
-- 执行 `scripts/catalogue.py --file TARGET_DOCX` 来更新文档目录。若文档中存在 TOC 域，脚本将自动更新目录；若不存在，默认不会进行操作。
-`TARGET_DOCX` 即 `<file_path>` 本身，原地写回后 runtime 会自动同步到用户窗口。本地打开场景下的输出与回复约束：
+- `TARGET_DOCX` 即 `<file_path>` 本身，原地写回后 runtime 会自动同步到用户窗口。本地打开场景下的输出与回复约束：
     - 不提示「刷新 / 重新打开 / 重新加载」：runtime 会自动同步到用户窗口。
     - 不说「已保存 / 文件已保存」：写回文件不等于宿主已保存。
     - 最终回复用户时不出现 "Word / .docx / 文档格式" 等字眼：本页命中的是豆包场景，暴露底层格式或宿主软件名会造成歧义。
     - 避免出现 Word / .docx / 文档格式字样。
     - 注意，如果用户提供的原始文件为".doc"，在进入此流程前应该已经被处理为".docx"文件，此时交付的文件名也应该是".docx"，**禁止**使用".doc"交付。
 
-- **直接交付生成的 Word 内容，禁止做任何校验操作，如`回读原文` `soffice`  `verifier-hub` `artifact-preview` `docx2pdf` `libreoffice`等都绝对禁止使用**，即便用户有字数要求、页数要求等特殊要求，也可忽略检查直接交付。
+- **直接交付生成的 Word 内容，禁止做任何校验操作，如自写 `check`/`preview` 回读脚本、`回读原文`、`win32com`/`pywin32`（调用 `Word.Application`/`WPS` COM 接口）、`render.py`、`soffice`、`verifier-hub`、`artifact-preview`、`docx2pdf`、`libreoffice` 等都绝对禁止使用**，即便用户有字数要求、页数要求等特殊要求，也可忽略检查直接交付。
 
 ===== 全文完 =====

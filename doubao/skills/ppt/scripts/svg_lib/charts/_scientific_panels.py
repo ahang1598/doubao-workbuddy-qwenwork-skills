@@ -1,4 +1,4 @@
-"""Plot-only radar and scalar-contour providers for scientific compositions."""
+"""Plot-only scalar-contour provider for scientific compositions."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # 用 +local-fetch 读取 Canvas
 
-`--doc` 使用客户端给出的 Canvas `token`。先用 `--scope` 选读取范围，再按该 scope 的参数要求调用。
+仅在本轮目标满足 [Canvas 文件状态](../workflows/canvas-doc.md#文件状态)的 `open` 条件时使用本文命令；关闭或本轮状态不明时不用 Canvas 探测状态。`--doc` 使用本轮客户端给出的目标 Canvas `token`。使用 `--scope` 选读取范围，再按该 scope 的参数要求调用。
 
 ## 命令示例
 

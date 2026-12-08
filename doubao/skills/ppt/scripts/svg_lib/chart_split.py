@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import copy
-import tempfile
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 from ._common import _estimate_label_width_px
-from .atomize_svg_to_slide import atomize_svg_to_slide, compose_slide
+from .atomize_svg_to_slide import _budget, _compound, compose_slide
+from .atomize_svg_to_slide._atomizer import _convert_svg
 from .atomize_svg_to_slide._bounds import path_bounds
 from .atomize_svg_to_slide._config import _CFG
 from .atomize_svg_to_slide._geometry import Matrix, arc_to_cubics, fmt, parse_transform, path_segments
@@ -447,7 +446,14 @@ def _native_font(family):
 
 
 def split_chart_svg(
-    svg: str, *, x: float, y: float, width: float, height: float | None = None, merge_blocks: bool = True
+    svg: str,
+    *,
+    x: float,
+    y: float,
+    width: float,
+    height: float | None = None,
+    merge_blocks: bool = True,
+    allow_svg_fallback: bool = True,
 ) -> str:
     """Return an SML fragment placing ``svg`` at (x, y) with native text and recolorable blocks."""
     root = ET.fromstring(svg)
@@ -481,7 +487,7 @@ def split_chart_svg(
             atoms.append(_Atom([(el, matrix)], "embed", box))
 
     root_attrs = {k: v for k, v in root.attrib.items() if k not in ("width", "height", "data-chart-lib")}
-    fragments = []
+    fragments, layer_data = [], []
     saved = {k: _CFG[k] for k in ("svg_w", "svg_h", "slide_x0", "slide_y0", "slide_w", "slide_h")}
     try:
         _CFG.update(
@@ -513,14 +519,96 @@ def split_chart_svg(
                     f'<embed topLeftX="{x + (bx0 - vx) * scale:.2f}" topLeftY="{y + (by0 - vy) * scale:.2f}" '
                     f'width="{(bx1 - bx0) * scale:.2f}" height="{(by1 - by0) * scale:.2f}">{serialized}</embed>'
                 )
+                sub.set("x", fmt(bx0))
+                sub.set("y", fmt(by0))
+                sub.set("width", fmt(bx1 - bx0))
+                sub.set("height", fmt(by1 - by0))
+                layer_data.append((None, sub))
             else:
-                with tempfile.TemporaryDirectory() as tmp:
-                    path = Path(tmp) / "layer.svg"
-                    path.write_text(serialized, encoding="utf-8")
-                    fragments.append(atomize_svg_to_slide(path))
+                converted = _convert_svg(serialized)
+                fragments.append(f'<slide xmlns="{_SML}"><data>' + ''.join(g.xml for g in converted.groups) + '</data></slide>')
+                layer_data.append((converted, None))
+        xml = compose_slide(f'<slide xmlns="{_SML}"><data></data></slide>', *fragments)
+        prepared = _separate_stacked_text(xml)
+        outputs = ET.fromstring(xml).find(f"{{{_SML}}}data")
+        if allow_svg_fallback and _budget.needs_fit(len(flat), outputs):
+            xml = _budget_chart(
+                root, atoms, fragments, layer_data, prepared != xml, (vx, vy, vw, vh), max(len(flat), len(outputs))
+            )
+        else:
+            xml = prepared
     finally:
         _CFG.update(saved)
-    return _separate_stacked_text(compose_slide(f'<slide xmlns="{_SML}"><data></data></slide>', *fragments))
+    return xml
+
+
+def _shared_chart_effects(root):
+    attrs = dict(root.attrib)
+    attrs.update((key.strip(), value.strip().removesuffix("!important").strip())
+                 for item in root.get("style", "").split(";") if ":" in item
+                 for key, value in [item.split(":", 1)])
+    global_keys = ("filter", "mask", "clip-path", "mix-blend-mode", "isolation", "transform")
+    if _num(attrs.get("opacity", 1), 1) != 1 or any(attrs.get(k) not in (None, "none", "normal", "auto", "") for k in global_keys):
+        return True
+    return any(_local(node.tag) == "style" for node in root.iter())
+
+
+def _drawable_ids(root):
+    drawable_ids, pending = set(), [root]
+    while pending:
+        node = pending.pop()
+        if _local(node.tag) not in ("defs", "style", "title", "desc", "metadata"):
+            if node.get("id"):
+                drawable_ids.add(node.get("id"))
+            pending.extend(node)
+    return drawable_ids
+
+
+def _text_reordering_changes_paint(atoms, viewport):
+    # _layers moves native text to the top; only permit this when it cannot
+    # cover a later mark that was above the text in the source SVG.
+    seen_text = _compound._SpatialIndex(max(viewport[2], viewport[3], 64) / 64)
+    for atom in atoms:
+        if atom.kind == "native" and atom.key is None:
+            for box in atom.boxes:
+                seen_text.add(box, box)
+        elif any(seen_text.overlaps(box) for box in atom.boxes):
+            return True
+    return False
+
+
+def _whole_chart_required(root, atoms, text_shifted, viewport):
+    """Legacy layer extraction cannot safely distribute these whole-document effects."""
+    from .atomize_svg_to_slide._resources import references
+
+    return (text_shifted or _shared_chart_effects(root) or bool(references(root) & _drawable_ids(root))
+            or _text_reordering_changes_paint(atoms, viewport))
+
+
+def _budget_chart(root, atoms, fragments, layers, text_shifted, viewport, source_count=None):
+    vx, vy, vw, vh = viewport
+    root.set("x", fmt(vx))
+    root.set("y", fmt(vy))
+    root.set("width", fmt(vw))
+    root.set("height", fmt(vh))
+    whole = _budget.Chunk("", [], (_budget.SvgSource(root),), (), _budget.SvgScope("", list(viewport)), 0, svg=True)
+    if _whole_chart_required(root, atoms, text_shifted, viewport):
+        selected = [whole]
+    else:
+        chunks, offset = [], 0
+        for fragment, (converted, svg) in zip(fragments, layers):
+            if converted is not None:
+                chunks.extend(_budget.make_chunks(converted.groups, converted.sources, converted.definitions, converted.viewport, offset))
+                offset += sum(len(g.mapping) for g in converted.groups)
+            else:
+                chunks.append(_budget.Chunk(fragment, _compound.parse_outputs(fragment), (_budget.SvgSource(svg),), ((offset, 0),),
+                                            _budget.SvgScope("", list(viewport)), 0))
+                offset += 1
+        selected = _budget.fit(chunks, whole)
+    parts, nodes, _, _ = _budget.render(selected)
+    _budget.emit_notice(source_count if source_count is not None else len(atoms), nodes)
+    return compose_slide(f'<slide xmlns="{_SML}"><data></data></slide>',
+                         f'<slide xmlns="{_SML}"><data>' + ''.join(parts) + '</data></slide>')
 
 
 def _separate_stacked_text(xml):

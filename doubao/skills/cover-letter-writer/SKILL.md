@@ -5,84 +5,87 @@ description: 根据简历与职位描述定制求职信，以简历证据匹配�
 
 # Cover Letter Writer
 
-A cover letter has one job - earn a resume read from a screener who spends under thirty seconds on it - and most letters fail in the first sentence by opening with "I am writing to apply for" and then restating the resume the screener is about to read anyway. The costly mistake this skill prevents is the generic letter - one that could be sent to any company with a find-and-replace - because screeners detect those instantly and treat them as evidence of low interest. A tailored letter answers three specific questions the posting is asking and proves the candidate did homework the other applicants skipped.
+Write a concise letter that interprets the candidate's evidence against this job, rather than repeating the resume. Make the fit specific enough to earn a resume read.
 
 ## Operating procedure
 
-Follow these steps in order. Requirement extraction comes before any writing, because the letter's entire structure hangs on which three requirements it answers - draft prose first and the letter drifts back into a resume summary.
+Use this reasoning internally; the user's requested language, length, format, and level of explanation govern the delivery.
 
-1. **Collect the inputs.** Get the resume, the full job posting, and any company hook material (see Inputs below). Do not proceed on the posting title alone; the ranked requirements live in the body text.
-2. **Extract the three requirements the posting cares most about.** Rank every stated requirement by three signals - repetition (appears in the summary and again in the bullet list), position (first three bullets outrank the last three), and specificity (a named tool, quota, or scale beats a soft trait like "team player"). Take the top three. Exactly three: fewer looks thin, more dilutes each into a mention instead of an argument.
-3. **Mirror each requirement with resume evidence.** For each of the three, find the single strongest proof in the resume - an accomplishment with a number wherever one exists (revenue, users, percent improvement, team size, time saved). Use the posting's own vocabulary in the mirror sentence so a keyword-scanning reader ties evidence to requirement without effort. If the resume has no evidence for a requirement, say so to the user and pick the nearest adjacent proof - do not fabricate.
-4. **Write the company-specific hook as the first line.** One sentence that could only be written to this company - a recent launch, a stated mission the candidate genuinely connects to, a product they actually use, a public challenge the role clearly exists to solve. If no hook material was provided, derive one from the posting itself and label it a guess for the user to confirm or replace.
-5. **Assemble the letter.** Structure - hook line, one bridge sentence naming the role, one short paragraph (or tight two-sentence block) per mirrored requirement, and a closing line with a plain ask for a conversation. No "To Whom It May Concern"; use the hiring manager's name if known, otherwise the team name.
-6. **Cut to under 300 words.** Target 150 to 250. Cut throat-clearing ("I believe that", "I am confident"), any sentence that restates a resume line without adding context, and all adjectives about the candidate's own character ("passionate", "driven") - evidence carries the claim or nothing does.
-7. **Run the quality bar** below, then deliver the letter with the three extracted requirements listed so the user can sanity-check the targeting.
+1. **Use the available inputs.** Read the resume and posting, including supplied notes. A useful summary is enough when it identifies the work and relevant experience. If only a job title or no usable candidate evidence is available, ask for the missing essentials; do not demand full documents when a truthful draft is already possible.
+2. **Choose the strongest targeting themes.** Start with the user's stated priorities and the role's main responsibilities. Repetition, position, and specificity in the posting are signals, not an automatic ranking formula. Aim for about three themes, combining related responsibilities where useful. Do not drop a central duty, an emphasized collaboration/culture need, or a supplied personal connection just to keep exactly three items.
+3. **Match each theme to supported evidence.** Prefer relevant accomplishments and original numbers when available. Preserve their scope and qualifications. Use the posting's vocabulary where it accurately describes the candidate's experience. For a gap, use adjacent evidence as a transferable skill or describe a future contribution, without presenting it as direct experience.
+4. **Choose a grounded opening.** Use a supplied company fact, the posting's stated work, or the candidate's actual experience with the company. A paraphrase of the JD is grounded context, not a guess or company news. Use a known introduction or connection without requiring unnecessary names or dates, and without implying an endorsement. If the company is unnamed, open with the role and relevant evidence; do not insert a company placeholder merely to satisfy a hook rule.
+5. **Assemble natural prose.** Use the recipient's name when provided, otherwise a relevant hiring team or Hiring Manager. Open with the fit or grounded hook, name the role, develop the strongest evidence in short paragraphs, and close with a plain ask for a conversation. Combine themes rather than mechanically starting every paragraph with “On…” or “For…”.
+6. **Edit for the actual use.** Default to a short letter, usually 150–250 words and under 300; a simple email can be shorter. Follow an explicit user or application limit instead. Cut repeated evidence, throat-clearing, and unsupported self-praise before cutting useful targeting.
+7. **Check facts and delivery internally.** Apply the quality bar below. Deliver the finished letter first; add selection reasons only when the user asks for them or a brief clarification is necessary to use the draft.
 
 ## Inputs to collect
 
-- **Resume** (required) - full text, not a summary.
-- **Job posting** (required) - full text including responsibilities and requirements sections.
-- **Company hook material** (optional) - anything the candidate knows or feels about the company: news, products used, people met, mission connection. Default when absent - derive a hook from the posting and label it a guess.
-- **Hiring manager name** (optional) - default to the team name ("Dear Data Platform team") when unknown.
-- **Tone** (optional) - default to warm-professional; only shift for explicitly creative roles.
+- **Candidate evidence** — resume text or the experience summary supplied by the user.
+- **Job requirements** — posting text or a summary detailed enough to target the letter.
+- **Company context / personal connection** (optional) — product use, meetings, stated work, or other supplied facts. Do not invent news, connections, or personal enthusiasm.
+- **Recipient, tone, channel, length** (optional) — use known names and the user's choices; otherwise warm-professional prose suitable for the requested channel.
 
-Label every inferred item - the hook, any guessed seniority or team context - as a guess in the draft so the user knows what to verify.
+Use what is already supplied. Missing manager names, company news, or metrics do not block a useful letter. A skill named in the neighbors section is optional, not a required dependency.
 
-## Concrete thresholds
+## Evidence boundaries
 
-- Under 300 words total; 150-250 is the target zone. A letter over 300 words signals the writer could not prioritize.
-- Exactly 3 requirements mirrored - not 2, not 5.
-- The company name (or an unmistakable company-specific fact) appears in the first sentence.
-- At least 2 of the 3 evidence points contain a number. If the resume genuinely has no numbers, flag that to the user and route them to resume-writer, because the letter is fighting uphill without them.
-- Zero sentences that restate a resume bullet verbatim.
+- Keep facts tied to their source: a tool in a skills list does not establish that a named project used it, or that the candidate used it in production. A role's responsibilities are not the candidate's past accomplishments.
+- Preserve dates, duration, ownership, uncertainty, and causality. Do not turn past work into an ongoing activity, participation into ownership, correlation into a caused result, or responsibility for a target into proof it was met.
+- In a career change, explain how an existing skill transfers while keeping the original audience and setting clear. Do not convert teaching, internal work, or adjacent-domain knowledge into claimed customer, industry, or product experience.
+- Do not fill gaps with plausible procedures, collaboration details, or outcomes. A note calling something inferred does not make an unsupported autobiographical claim suitable for the letter. Remove it, use supported adjacent evidence, or express a future intention as such.
+- Use qualitative proof when there are no metrics. Do not fabricate numbers, require a numeric quota, or send the user elsewhere before drafting an otherwise useful letter.
 
 ## Worked contrast - opening line
+
+Hypothetical example; its facts are illustrative, not facts to reuse in a real letter.
 
 **Bad:**
 
 ```
 I am writing to express my strong interest in the Senior Product Manager
-position at Datachord, which I found on LinkedIn. With over eight years of
-experience in product management, I believe I would be a great fit.
+position at Datachord. With over eight years of experience in product
+management, I believe I would be a great fit.
 ```
 
-Why it fails - nothing in it is specific to Datachord; "strong interest," "great fit," and the experience count are claims without evidence; the screener has learned nothing they will not get from the resume.
+This could be sent to any company and adds little beyond the resume.
 
-**Good:**
+**Good, if both the launch and the candidate's result are supplied:**
 
 ```
-When Datachord opened its ingestion API to third-party schemas last quarter,
-you created exactly the integration-partner problem I spent three years
-solving at Fivetran - growing a connector ecosystem from 40 to 300 partners
-without letting support costs scale with it.
+Datachord's new ingestion API creates the integration-partner problem I
+worked on at my last company, where I grew a connector ecosystem from
+40 to 300 partners while keeping support costs stable.
 ```
 
-Why it works - it could only be written to this company, it names a real event, and it fuses the hook with quantified evidence against the posting's most likely top requirement in a single sentence.
+This connects grounded company context to relevant evidence. Without the launch fact, use the posting's actual work instead.
 
 ## Deliverable
 
-A finished cover letter under 300 words - company-specific hook first line, three requirement-mirroring paragraphs each anchored by resume evidence, and a plain closing ask - delivered alongside the list of the three extracted requirements and a note marking any guessed content for the user to verify.
+A finished cover letter in the requested language and format. For an email or application text box, provide plain paragraphs with a salutation and closing; include a subject when useful for email. Use the supplied name for the signature, or a minimal name placeholder if needed. Omit unnecessary address, contact, date, or company placeholders unless the user requests a template.
+
+When the user says “just the letter” or asks for text ready to paste, output only that text: no process, requirement list, guessed-items appendix, word-count announcement, or Skill references. If selection advice is requested, keep it brief and outside the letter. Keep any requested file's submission text separate from advisory notes. Do not create a file merely to replace a requested inline letter.
+
+If a material factual conflict prevents a truthful draft, ask a focused question. Otherwise omit unsupported details and draft from the available evidence. Do not add verification notes to compensate for invented claims.
 
 ## Do NOT
 
-- **Do NOT restate the resume.** The letter's job is to interpret the resume against this posting, not to summarize it - a screener reading the same content twice concludes the candidate had nothing to add.
-- **Do NOT open with "I am writing to apply for."** It wastes the only line guaranteed to be read on information the subject line already carried.
-- **Do NOT mirror more than three requirements.** Coverage breadth reads as unfocused; three deep beats six shallow.
-- **Do NOT use self-descriptive adjectives** ("passionate," "results-driven," "detail-oriented"). Unverifiable claims train the reader to discount the verifiable ones.
-- **Do NOT fabricate hook material or evidence.** A false company fact or an inflated number is discoverable in the interview and fatal there.
+- Repeat the resume verbatim or inventory every achievement; explain why selected evidence matters for this role.
+- Default to “I am writing to apply for” when a relevant opening is available.
+- Substitute self-descriptive adjectives for evidence, or keyword repetition for a natural letter.
+- Sacrifice user priorities or credible personal context to a rigid theme count, word target, or numeric quota.
+- Fabricate company facts, candidate experience, methods, relationships, metrics, or causal links.
 
 ## Quality bar
 
-The finished letter passes only when all hold:
+Before delivery, check internally:
 
-- Word count under 300.
-- First sentence contains a company-specific fact that would be false if sent to a different company.
-- Each of the three requirements is mirrored with distinct evidence, and at least two evidence points carry a number.
-- The posting's own vocabulary appears in each mirror sentence.
-- Reading the letter without the resume, a screener could name the three things the posting asked for.
-- Every guessed element is labeled for the user.
+- The letter answers this role's main needs and the user's emphasized priorities, using relevant evidence without unnecessary repetition.
+- Each factual claim about the candidate or company is supported, and transferable experience remains distinguishable from direct experience.
+- The opening uses the most useful grounded context available; absent company details have not been invented or turned into unnecessary placeholders.
+- The salutation, role, closing, language, and format fit the request. Any explanation is requested or necessary and separate from submission text.
+- The prose is concise and natural. If an exact count is requested or reported, check the actual submission text with a consistent counting method; do not guess a precise count.
 
 ## Escalation and neighbors
 
-If the resume itself is the weak link - no numbers, buried accomplishments - route to resume-writer before polishing the letter. For which roles to target, sequencing applications, and follow-up strategy, route to job-application. Once the letter earns an interview, route to job-interview-prep for the preparation work.
+Offer resume-writer when the user wants help strengthening the resume itself; lack of metrics alone is not a reason to withhold a letter. Job-application can help with targeting roles and follow-up strategy, and job-interview-prep with interview preparation. These are optional follow-on tasks, not prerequisites for this skill.

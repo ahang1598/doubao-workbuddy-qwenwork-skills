@@ -16,11 +16,13 @@
 
 成本口径**二选一，必须给且只能给一个**：
 
-    --cost R            单边成本，买入侧加 R、卖出侧扣 R，一次往返实际收 2R
+    --cost R            单边成本，买入侧加 R、卖出侧扣 R，买卖费率之和为 2R
     --round-trip-cost R 一次往返合计成本，内部按 R/2 分摊到两侧
 
     两者都取 [0, 1)，换算关系 `--round-trip-cost` = 2 × `--cost`。
-    题设给「双边合计」用前者，给「单边」用后者，结果等价。
+    题设给「双边合计」用 --round-trip-cost，给「单边」用 --cost。
+    往返费率对半分摊是对称假设，分别按买卖两侧成交金额收费；
+    这不是固定按初始本金扣除同额总成本的模型。
     ⚠ 把「双边合计」直接传给 `--cost` 会把成本收成两倍——这正是
     references/backtest-contract.md 点名的成本口径错误。
 
@@ -52,7 +54,10 @@ def _num(v, where, *, positive=False):
     """取一个有限实数。NaN/inf 一律拒绝——它们会一路算到净收益里不报错。"""
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         raise ValueError(f"{where} 必须是数字，收到 {type(v).__name__}")
-    v = float(v)
+    try:
+        v = float(v)
+    except OverflowError:
+        raise ValueError(f"{where} 超出支持的数值范围") from None
     if not math.isfinite(v):
         raise ValueError(f"{where} 必须是有限数值，收到 {v}")
     if positive and v <= 0:
@@ -79,10 +84,12 @@ def parse_events(data) -> list[Event]:
         for k in ("in_universe", "buyable"):
             if k in x and not isinstance(x[k], bool):
                 raise ValueError(f"{where} 的 {k} 必须是 true/false，收到 {x[k]!r}")
+        if not isinstance(x["name"], str):
+            raise ValueError(f"{where} 的 name 必须是字符串，收到 {type(x['name']).__name__}")
         out.append(Event(
-            name=str(x["name"]),
+            name=x["name"],
             in_universe=x["in_universe"],
-            # 买入价为 0 会让净收益除零；卖出价可以是 0（退市清零），但不能为负
+            # 买入价为 0 会让净收益除零；卖出价可以是给定的 0，但不能为负；0 本身不证明退市
             buy_open=_num(x["buy_open"], f"{where} 的 buy_open", positive=True),
             sell_close=_num(x["sell_close"], f"{where} 的 sell_close"),
             buyable=x.get("buyable", True)))
@@ -102,8 +109,13 @@ def evaluate(events: list[Event], one_way_cost: float) -> list[dict]:
             continue
         gross_buy = e.buy_open * (1 + one_way_cost)
         net_sell = e.sell_close * (1 - one_way_cost)
+        if not (math.isfinite(gross_buy) and math.isfinite(net_sell)):
+            raise ValueError(f"事件 {e.name!r} 的含费现金流超出支持的数值范围")
+        net_return = net_sell / gross_buy - 1
+        if not math.isfinite(net_return):
+            raise ValueError(f"事件 {e.name!r} 的净收益超出支持的数值范围")
         rows.append({"name": e.name, "included": True, "buy_cost": gross_buy,
-                     "sell_proceeds": net_sell, "net_return": net_sell / gross_buy - 1})
+                     "sell_proceeds": net_sell, "net_return": net_return})
     return rows
 
 
@@ -112,7 +124,7 @@ def main():
     p.add_argument("input", help="事件列表 JSON 文件")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--cost", type=float,
-                   help="单边成本，取 [0, 1)：买入侧加、卖出侧扣，一次往返实际收 2 倍")
+                   help="单边成本，取 [0, 1)：买入侧加、卖出侧扣，买卖费率之和为其 2 倍")
     g.add_argument("--round-trip-cost", type=float, dest="round_trip_cost",
                    help="一次往返合计成本，取 [0, 1)，内部按一半分摊到两侧。"
                         "题设写「双边合计」用这个")
@@ -135,9 +147,10 @@ def main():
         p.error(f"{a.input} 不是合法 JSON：第 {e.lineno} 行第 {e.colno} 列 {e.msg}")
     try:
         events = parse_events(data)
+        rows = evaluate(events, a.cost)
     except ValueError as e:
         p.error(str(e))
-    print(json.dumps(evaluate(events, a.cost), ensure_ascii=False, indent=2))
+    print(json.dumps(rows, ensure_ascii=False, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

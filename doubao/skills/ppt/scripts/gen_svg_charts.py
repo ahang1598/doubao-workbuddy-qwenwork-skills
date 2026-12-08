@@ -34,7 +34,6 @@ from svg_lib.charts.dumbbell import make_dumbbell
 from svg_lib.charts.event_timeline import make_event_timeline
 from svg_lib.charts.forest import make_forest
 from svg_lib.charts.funnel import make_funnel_classic
-from svg_lib.charts.gantt import make_gantt
 from svg_lib.charts.grouped_bar import make_grouped_bar
 from svg_lib.charts.histogram import make_histogram
 from svg_lib.charts.hr_diagram import make_hr_diagram
@@ -46,7 +45,6 @@ from svg_lib.charts.matrix_heat import make_matrix_heat
 from svg_lib.charts.network import make_network
 from svg_lib.charts.nyquist_bode import make_nyquist_bode
 from svg_lib.charts.pairs import make_pairs
-from svg_lib.charts.parallel_coords import make_parallel_coords
 from svg_lib.charts.percent_grid import make_percent_grid
 from svg_lib.charts.phase_diagram import make_phase_diagram
 from svg_lib.charts.phylogeny import make_phylogeny
@@ -54,7 +52,6 @@ from svg_lib.charts.potential_energy_surface import make_potential_energy_surfac
 from svg_lib.charts.pseudotime import make_pseudotime
 from svg_lib.charts.pyramid import make_population_pyramid
 from svg_lib.charts.quadrant import make_quadrant_2x2
-from svg_lib.charts.radar import make_radar
 from svg_lib.charts.raincloud import make_raincloud
 from svg_lib.charts.ridge import make_ridge
 from svg_lib.charts.roc_pr import make_roc_pr
@@ -67,7 +64,6 @@ from svg_lib.charts.swimmer import make_swimmer
 from svg_lib.charts.ternary import make_ternary
 from svg_lib.charts.time_latitude import make_time_latitude
 from svg_lib.charts.titration import make_titration
-from svg_lib.charts.umap_cluster import make_umap_cluster
 from svg_lib.charts.upset import make_upset
 from svg_lib.charts.vector_field import make_vector_field
 from svg_lib.charts.violin import make_violin
@@ -120,7 +116,6 @@ __all__ = [
     "make_event_timeline",
     "make_forest",
     "make_funnel_classic",
-    "make_gantt",
     "make_grouped_bar",
     "make_histogram",
     "make_hr_diagram",
@@ -132,7 +127,6 @@ __all__ = [
     "make_network",
     "make_nyquist_bode",
     "make_pairs",
-    "make_parallel_coords",
     "make_percent_grid",
     "make_phase_diagram",
     "make_phylogeny",
@@ -140,7 +134,6 @@ __all__ = [
     "make_potential_energy_surface",
     "make_pseudotime",
     "make_quadrant_2x2",
-    "make_radar",
     "make_raincloud",
     "make_ridge",
     "make_roc_pr",
@@ -154,7 +147,6 @@ __all__ = [
     "make_ternary",
     "make_time_latitude",
     "make_titration",
-    "make_umap_cluster",
     "make_upset",
     "make_vector_field",
     "make_violin",
@@ -207,13 +199,12 @@ _CHART_DESCRIPTIONS = {
         "亚组分析 / meta-analysis：点估计与已报告区间；置信水平须由来源提供，支持逐行混合水平；中线为参考值。",
     ],
     "funnel_classic": [
-        "经典梯形漏斗",
-        '分层筛选叙事——业务场景的"全体 → 精选组合"（投资标的、招聘、销售），数据量小（3-8 层）、每层需要一句解读时用本图。',
+        "转化漏斗图",
+        '层层转化与流失分析（同 exhibit 漏斗版式：居中 √ 压缩水平条 + 层间梯形连接带 + 右侧相邻转化率与"最大流失"高亮），适合 3–9 层漏斗。',
     ],
-    "gantt": ["甘特图", "项目管理/教育课程排期/产品迭代计划；关键路径主色高亮、里程碑菱形。"],
     "grouped_bar": [
         "自适应分组比较",
-        "同一类别×系列接口按数据自动生成直角坐标条形（少量汇总值；≤8 类或长标签横向）、数值热力、箱线/雨云、分组区间或 Marimekko。保留真实样本与统计信息。负值报错并提示使用原生图表。",
+        "汇总值用等宽柱在共同零基线上比较，可跨零，按原顺序横排类别。支持显式横条、堆叠、热图与 Marimekko；样本和区间保留统计信息。",
     ],
     "histogram": [
         "直方图",
@@ -246,10 +237,6 @@ _CHART_DESCRIPTIONS = {
         "电化学阻抗谱 (EIS) 两种常用视角：Nyquist = Z'-(-Z'') 复平面散点；Bode = 频率扫 |Z| 和相位（上下双面板）。",
     ],
     "pairs": ["散点矩阵", "Pairwise observations, correlations and diagonal distributions with shared group identity."],
-    "parallel_coords": [
-        "平行坐标",
-        "高维（4-8 维）样本可视化：每条折线串起一行样本在各轴上的值；按 group 分色 + 四分位带做背景。",
-    ],
     "percent_grid": [
         "百人网格",
         '调研/问卷（"76% 支持"）、"多少人选了 X" 叙事；10×10 网格 + breakdown 累计条 + POS/NEU/NEG 大数字 + 侧栏图例。',
@@ -275,7 +262,6 @@ _CHART_DESCRIPTIONS = {
         "2×2 象限图",
         "品牌定位、战略取舍、评估矩阵——两轴各是一个对立概念，落点即定位。非高亮点用轮廓风（淡填+深描边），高亮点用实心 accent。",
     ],
-    "radar": ["雷达图", "Multiple metrics with declared per-axis ranges and shared scales across facets."],
     "raincloud": ["云雨图", "半密度、真实观测、箱线在同一数轴上比较；支持方向、配对和条件分面。"],
     "ridge": ["山脊图", "每组真实观测或密度的纵向堆叠，用于比较分布；普通时间趋势使用 scatter 的曲线输入。"],
     "roc_pr": [
@@ -314,7 +300,6 @@ _CHART_DESCRIPTIONS = {
         "气候/大气 Hovmöller 图：X 轴时间、Y 轴纬度、颜色编码标量值（如 SST / 风速 / 异常）；可开 diverging 色或 contour overlay。",
     ],
     "titration": ["滴定曲线", "酸碱 / 氧化还原滴定：加入体积 vs pH / 电位的 S 型曲线 + 等当点竖线 + pKa 水平线。"],
-    "umap_cluster": ["UMAP/t-SNE 聚类", "单细胞/高维嵌入的 2D 聚类散点：每簇一色 + 簇心 label + 右侧 legend。"],
     "upset": ["集合交集图", "集合规模、独占或包含式交集计数，与相同排序的柱形和连点矩阵。"],
     "vector_field": [
         "向量场",
@@ -440,7 +425,7 @@ _IN_FN_MODE_HINTS = {
         (
             "bars",
             None,
-            "auto default for few nonnegative summary values: Cartesian bars (horizontal for <=8 categories or long labels), values at bar ends",
+            "default for summary values: vertical columns in input order, shared linear axis including zero; horizontal on request",
         ),
         (
             "heatmap",
@@ -574,7 +559,7 @@ _CHART_SELECTION = (
     (
         "类别概览（学术 / 策略）",
         "grouped_bar",
-        "只有其他专业图都不贴切时才用 grouped_bar（直角坐标条形，数值标在条端）：两组配对值用 dumbbell，估计值与区间用 forest / coef_plot，随时间/剂量变化用曲线。中心均值及SD/SEM/CI仅在输入确为相应观测时显式启用。",
+        "比较离散期间或类别的实际规模用 grouped_bar；比较成对变化可选 dumbbell，分析估计值与区间可选 forest / coef_plot，分析连续时间或剂量趋势可选曲线。中心均值及SD/SEM/CI仅在输入确为相应观测时显式启用。",
     ),
     (
         "两状态 / 前后对比（条形对比）",
@@ -587,14 +572,14 @@ _CHART_SELECTION = (
         "有 x-y 数值的曲线（电压-容量、能垒-反应坐标、浓度-时间）用 scatter 的 curve 或对应专业入口，不要用 drawing 手画坐标曲线。",
     ),
     (
-        "类别名其实是数值（ε=1、303 K、10 epochs）",
+        "连续自变量与响应（ε、温度、训练轮次）",
         "scatter",
-        "每个系列一条 curve，x 取该数值；跨 >20 倍用 x_transform='log10'，比值/倍数类加 y=1 参考线。",
+        "明确分析连续关系时使用真实 x；只有分析需要比较倍数时才选对数轴，参考线取自已定义的基准。",
     ),
     (
         "自适应分组比较 / 普通趋势",
         "grouped_bar / scatter",
-        "grouped_bar 也用于单系列少量数值（自动画直角坐标条形），前后两值用 dumbbell。grouped_bar 按非负汇总值、样本、区间或已声明组成选择视图；负值按报错转用原生图表。趋势 curve 使用实际 x/y，无拟合任务时 fit=None，无区间时 show_ci=False。",
+        "grouped_bar 用于按期间或类别比较同口径的有符号汇总值。明确比较成对变化时可选 dumbbell。趋势 curve 使用实际 x/y，无拟合任务时 fit=None，无区间时 show_ci=False。",
     ),
     (
         "样本分布",
@@ -614,7 +599,7 @@ _CHART_SELECTION = (
     ),
     (
         "多维关系 / 矩阵",
-        "scatter / bubble / matrix_heat / dot_matrix / parallel_coords",
+        "scatter / bubble / matrix_heat / dot_matrix",
         "同一组对象在同一组指标上的已报告值即可（如多种材料的容量/倍率/循环）；不为加维度编评分，相关不等于因果。",
     ),
     (
@@ -631,7 +616,7 @@ _DATA_REQUIREMENTS = {
 _P_HINT = " p 填数字 0.003；原文是阈值就传字符串 '<.05' / '<0.001' / 'n.s.'（不要把 P<.05 写成 0.05）。"
 _DATA_REQUIREMENTS.update(
     {
-        "grouped_bar": "类别与系列同口径、数值非负。auto 根据数据选择直角坐标条形/热力/区间/箱线/雨云；声明组成关系后用 Marimekko。汇总值不能还原分布；区间/样本/已请求的比较不能因换图丢失。负观测、负汇总值、负区间或负轴域报错，按提示改用原生图表。完整条件与显式模式见下方说明。",
+        "grouped_bar": "汇总值按输入顺序画柱，共用零基线和线性轴，支持正负值。横条、热图和 Marimekko 需显式指定。重复观测及区间按证据选择区间或分布图。完整条件与显式模式见下方说明。",
         "dumbbell": "每行两个明确命名、同口径的观测；连接不自动意味着配对检验或因果。来源报告了区间就逐行填 before_lo/before_hi、after_lo/after_hi（画在端点上的 CI 须线），delta_ci=(lo, hi) 填变化量区间。"
         + _P_HINT,
         "coef_plot": "每个点为已报告的估计值，有 CI 时给 lo/hi（不自造区间）；series=[{name, points:[{x,y,lo,hi}]}] 画事件研究（x 为相对时期，base_x 标基期，event_label 标政策时点），rows=[{label, estimate, lo, hi, group}] 画多研究对比（≥2 个 group 自动分色+图例）；IRF/局部投影：x=期数、band=True，多变量 panels=True；调节效应：x=调节变量、每臂一条 series、band=True，interaction={'b','se'/'ci','p'} 标交互项；比值类 HR/OR 用 forest。",
@@ -647,7 +632,6 @@ _DATA_REQUIREMENTS.update(
         "km_survival": "需要事件时间与删失状态或已估计的生存阶梯；不能从各组总人数/事件率补造曲线。",
         "percent_grid": "每格代表明确相同比例，输入须匹配格数；多选题不能拼成互斥的整体占比。",
         "candle": "每期必须有实际 open/high/low/close；两个端点或均值不能还原 OHLC。",
-        "gantt": "任务 tuple 第4项是 stream 工作流标签，不是关键路径标记（0/1也是标签）；关键路径单独用 critical_index。数值时间轴用 time_unit='h' 标单位。",
         "calheat": "需要日历对应的真实逐日数值；年度总量不能拆造逐日热度。",
         "upset": "需要真实集合成员或交集计数；单集合汇总量不足以推断交集。",
         "ternary": "每个样本是三个同口径、合计固定总量的非负组成。",
@@ -808,7 +792,7 @@ def chart_help(name=None, full=False):
         "make_<slug>(**kwargs) 一次返回完整 SVG；CLI: --type <slug> --data-file <kwargs.json>。",
         "自动生成的轴名/图例/注释随传入文字的语言：任一参数含中文即输出中文（HR、CI、SD、P 等缩写保留），可用 lang='zh'/'en' 指定；你传入的文字原样保留。",
         "放进幻灯片用 chart_slide(slug, x=, y=, width=, height=, **kwargs)：按目标框尺寸出图，返回半可编辑片段"
-        "（文字原生可改字号/内容，同色柱块/扇区为可整体换色的原生形状，其余留在局部 SVG）；用 compose_slide(page_xml, fragment) 合页。",
+        "（通常文字原生可改字号/内容，同色柱块/扇区为可整体换色的原生形状，其余及数量兜底部分留在 SVG）；用 compose_slide(page_xml, fragment) 合页。",
         "按页面显示尺寸安排标签、单位、注释和图例，保留关键内容。",
         "关系库支持的结构用可编辑输出；自定义机制/流程/实验设计用 drawing 库画后 to_slide。",
         "",
@@ -885,8 +869,8 @@ _BY_QUESTION = (
     (
         "通用",
         "多指标综合画像（方法、材料、方案对比）",
-        "radar / matrix_heat / parallel_coords",
-        "每个对象在同一组指标上的已报告值，标明各轴范围。",
+        "matrix_heat / dot_matrix",
+        "每个对象在同一组指标上的已报告值，标明各列范围。",
     ),
     (
         "通用",
@@ -956,12 +940,6 @@ _BY_QUESTION = (
         "实际 x/y 填入，工况点画 reference_lines；文献报告范围时用 lo/hi，不要取中值。",
     ),
     (
-        "医学 / 通用",
-        "阶段 / 检测窗口 / 时程区间（如标志物 2–6 h 升高）",
-        "gantt",
-        "每项 (名称, 起, 止, 分组) 画区间条，time_unit='h' 标单位；variant='dot_range' 标起止值。",
-    ),
-    (
         "机器学习 / CS",
         "参数量/算力–精度权衡",
         "scatter / bubble(frontier=True)",
@@ -971,14 +949,14 @@ _BY_QUESTION = (
         "通用",
         "少量类别的单一数值概览",
         "grouped_bar",
-        "只有“类别 + 一个数”且上面没有更贴切的问题时才用 grouped_bar（直角坐标条形）。",
+        "比较一期内各类别的数值或各期间的总量，用 grouped_bar 保留共同零基线。",
     ),
 )
 
 _SELECTION_GUIDE = (
     "本总览需完整阅读（不要用 head/tail 截断），末尾「全部入口」列出了所有图种。"
     "先写下这页要回答的研究问题，再参考下表或全部入口选图。文献已报告的汇总值（HR+CI、ORR、时间点数值、峰位、能垒…）"
-    "足以画大多数专业图，标注来源即可，不必有逐样本原始数据；只有确实没有更贴切的问题时才用类别柱状。"
+    "足以画大多数专业图，标注来源即可，不必有逐样本原始数据。"
     "数值不能编造：缺的量就不画，不为换图补造区间或分布。"
 )
 
@@ -1107,8 +1085,8 @@ def _render_fitting(make, params, kwargs, width, height):
     ) from last
 
 
-def _warn_wide_bar_range(slug, svg, kwargs):
-    """Linear bars spanning > 30x make the small values invisible; point the caller at a log axis."""
+def _warn_wide_bar_range(slug, svg):
+    """Suggest exact labels for small bars on a wide linear axis."""
     import re
     import warnings
 
@@ -1119,15 +1097,10 @@ def _warn_wide_bar_range(slug, svg, kwargs):
     if not values or min(values) <= 0 or max(values) / min(values) <= 30:
         return
     if domain and float(domain.group(1)) > 0:
-        return  # already a log axis
-    hint = (
-        ""
-        if kwargs.get("axis_break") is not None or kwargs.get("stack") not in (None, "none")
-        else "pass value_scale='log' (axis title gets “对数轴”), or "
-    )
+        return  # explicit non-zero domain
     warnings.warn(
-        f"chart_slide({slug!r}): bar values span {max(values) / min(values):.0f}x on a linear axis — the "
-        f"smallest bars are nearly invisible; {hint}use coef_plot / a dot plot on a log axis",
+        f"chart_slide({slug!r}): bar values span {max(values) / min(values):.0f}x on a linear axis; "
+        "use value labels or a companion table for the small values",
         stacklevel=3,
     )
 
@@ -1191,7 +1164,7 @@ def _warn_narrow_bar_range(slug, svg, kwargs):
         re.search(r'data-role="categorical-chart"[^>]*data-domain="\(([^,]+),', svg)
         and float(re.search(r'data-domain="\(([^,]+),', svg).group(1)) > 0
     ):
-        return  # explicit non-zero/log axis already chosen by the caller
+        return  # explicit non-zero domain already chosen by the caller
     bounded = max(values) <= 1 or (max(values) <= 100 and min(values) > 50)
     what = "a bounded metric (0–1 / %)" if bounded else "values"
     warnings.warn(
@@ -1281,22 +1254,6 @@ def _hue_name(color):
     return color
 
 
-def _warn_marker_colors(slug, svg):
-    """Gantt today/milestone marks use the palette accent: say which colour, so a caption does not guess."""
-    import re
-    import warnings
-
-    if slug != "gantt":
-        return
-    m = re.search(r'data-role="today-marker" data-color="([^"]+)"', svg)
-    if m:
-        warnings.warn(
-            f"chart_slide('gantt'): 今天线 = {_hue_name(m.group(1))}虚线 ({m.group(1)})，里程碑菱形同色；"
-            "图注/讲稿按这个颜色写",
-            stacklevel=3,
-        )
-
-
 def _warn_category_quantity(slug, kwargs):
     """scatter/line_band with category x like "293 K / 77 K / 4.2 K": a physical quantity belongs on a numeric axis."""
     import warnings
@@ -1350,43 +1307,6 @@ def _effect_measures(texts):
 
 def _has_any(rows, keys):
     return any(isinstance(r, dict) and any(r.get(k) is not None for k in keys) for r in rows)
-
-
-def _forest_axis_advice(kwargs):
-    """Auto log axis for forest estimates spanning >10x on a default linear axis; returns (kwargs, warning or None)."""
-    explicit = (
-        "log_x",
-        "logx",
-        "xscale",
-        "x_scale",
-        "value_domain",
-        "value_min",
-        "value_max",
-        "xlim",
-        "x_min",
-        "x_max",
-    )
-    rows = [r for r in kwargs.get("rows") or [] if isinstance(r, dict) and not r.get("is_subgroup_header")]
-    if any(kwargs.get(k) is not None for k in explicit) or not rows:
-        return kwargs, None
-    mid = next(
-        (kwargs[k] for k in ("midline_value", "reference", "ref_line", "null_value") if kwargs.get(k) is not None), 1
-    )
-    try:
-        if float(mid) <= 0:
-            return kwargs, None
-        values = [float(r[k]) for r in rows for k in ("estimate", "ci_lo", "ci_hi") if r.get(k) is not None]
-        estimates = [float(r["estimate"]) for r in rows if r.get("estimate") is not None]
-    except (TypeError, ValueError):
-        return kwargs, None
-    # Same rule as make_forest(log_x=None): ratios whose estimates or CI limits span > 10x read on a log axis.
-    if len(estimates) < 2 or min(values) <= 0 or max(values) / min(values) <= 10:
-        return kwargs, None
-    span = max(values) / min(values)
-    return dict(kwargs, log_x=True), (
-        f"chart_slide('forest'): 估计值/CI 跨 {span:.0f}×，已自动改用对数轴 log_x=True；"
-        "要线性轴请显式传 log_x=False 或 value_domain"
-    )
 
 
 def _paper_mark_advice(slug, kwargs, svg):
@@ -1466,25 +1386,6 @@ def _render_png(svg, path, width):
     raise RuntimeError("no SVG renderer found (rsvg-convert / cairosvg / qlmanage)")
 
 
-_PAIR_WORDS = (
-    ("前", "后"),
-    ("改性前", "改性后"),
-    ("未改性", "改性后"),
-    ("未改性", "改性"),
-    ("对照", "处理"),
-    ("对照组", "实验组"),
-    ("基线", "随访"),
-    ("治疗前", "治疗后"),
-    ("before", "after"),
-    ("pre", "post"),
-    ("baseline", "follow"),
-    ("control", "treated"),
-    ("control", "treatment"),
-    ("wt", "mutant"),
-    ("野生型", "突变"),
-)
-
-
 def _summary_values(cells):
     """Plain summary values of grouped_bar cells, or None if any cell carries replicates/intervals."""
     out = []
@@ -1540,24 +1441,6 @@ def _numeric_categories(cats):
     return xs, prefix, suffix
 
 
-_RATIO_RE = None
-
-
-def _is_ratio(texts):
-    """Axis/series text names a ratio or fold change (1 = no change), by whole-word tokens only."""
-    import re
-
-    global _RATIO_RE
-    if _RATIO_RE is None:
-        _RATIO_RE = (
-            re.compile(r"(?<![A-Za-z])(?:BAF|TMF|BCF|OR|HR|RR|IRR|aOR|aHR)(?![A-Za-z])"),
-            re.compile(r"(?<![A-Za-z])(?:fold|ratio|ratios)(?![A-Za-z])", re.I),
-            re.compile(r"比值|比率|倍数|(?<!加)倍(?!率)"),
-        )
-    text = " ".join(str(t) for t in texts if t)
-    return any(rx.search(text) for rx in _RATIO_RE)
-
-
 _ENDPOINTS = (
     ("survival", r"(?<![A-Za-z])(?:OS|PFS|DFS|EFS|RFS|TTP)(?![A-Za-z])|生存|无进展|无病"),
     ("response", r"(?<![A-Za-z])(?:ORR|DCR|CR|PR|pCR|MRD)(?![A-Za-z])|缓解|应答|有效率|客观反应"),
@@ -1590,163 +1473,11 @@ def _mixed_endpoints(cats):
     )
 
 
-def _accepts(slug, name):
-    import inspect
-
-    try:
-        return name in inspect.signature(globals()["make_" + slug]).parameters
-    except (KeyError, TypeError, ValueError):
-        return False
-
-
-_ENRICH = {
-    "dumbbell": "add before_lo/before_hi/after_lo/after_hi, p and n per row when the source reports them "
-    "(never invent them)",
-    "coef_plot": "add lo/hi per row when the source reports a CI or range (not a midpoint), n/p if reported, and "
-    "benchmark= per row for a target value or historical control",
-    "scatter": "add lo/hi to curve points (or y_err) when the source reports them, and "
-    "reference_lines=[{'value': …, 'label': …, 'axis': 'y'}] for a baseline or target",
-    "grouped_bar": "add {'value': v, 'lo': a, 'hi': b} cells when the source reports intervals",
-}
-
-
-def _bar_upgrade(kwargs):
-    """A better academic chart for grouped_bar data that is really a curve / paired / ranked comparison, else None."""
-    if any(
-        kwargs.get(k) not in (None, "none", "auto", False)
-        for k in ("stack", "line_series", "axis_break", "pairwise_p", "auto_test")
-    ) or kwargs.get("multi_mode") not in (None, "auto"):
-        return None
-    try:
-        from svg_lib.charts._grouped_adaptive import coerce_series
-
-        series = coerce_series(list(kwargs.get("series") or []))
-    except Exception:
-        return None
-    cats = [str(c) for c in kwargs.get("categories") or []]
-    named = [
-        (str(s["name"] if isinstance(s, dict) else s[0]), _summary_values(s["values"] if isinstance(s, dict) else s[1]))
-        for s in series
-    ]
-    if not cats or any(v is None or len(v) != len(cats) for _, v in named):
-        return None
-    common = {
-        k: kwargs[k]
-        for k in ("title", "subtitle", "note", "source", "palette", "font_family", "width", "height")
-        if k in kwargs
-    }
-    axis = kwargs.get("y_title") or kwargs.get("y_unit") or ""
-    explicit_axis = any(
-        kwargs.get(k) is not None for k in ("value_domain", "y_min", "y_max", "ylim", "x_min", "x_max", "xlim")
-    )
-    scale = kwargs.get("value_scale")
-    numeric = _numeric_categories(cats)
-    if numeric is not None and not explicit_axis and (scale != "log" or all(v > 0 for _, vs in named for v in vs)):
-        xs, prefix, suffix = numeric
-        log_x = min(xs) > 0 and max(xs) / min(xs) > 20
-        order = sorted(range(len(xs)), key=xs.__getitem__)
-        curves = []
-        for name, values in named:
-            pts = [{"x": xs[i], "y": values[i]} for i in order]
-            curves.append({"name": name, "points": pts, "curve": [dict(p) for p in pts]})
-        unit_like = suffix and len(suffix) <= 5
-        x_title = kwargs.get("x_title") or prefix or (None if unit_like else suffix) or None
-        new = dict(
-            common,
-            points=curves,
-            x_title=x_title,
-            y_title=kwargs.get("y_title"),
-            y_unit=kwargs.get("y_unit") or "",
-            x_transform="log10" if log_x else "linear",
-            y_transform="log10" if scale == "log" else "linear",
-            fit=None,
-            show_ci=False,
-        )
-        if unit_like and not kwargs.get("x_unit"):
-            new["x_unit"] = suffix
-        refs = [dict(r, axis=r.get("axis", "y")) for r in kwargs.get("reference_lines") or [] if isinstance(r, dict)]
-        if _is_ratio([kwargs.get("y_title"), kwargs.get("y_unit")] + [n for n, _ in named]) and not any(
-            r.get("value") == 1 for r in refs
-        ):
-            refs.append({"value": 1, "label": "1", "axis": "y"})
-        if refs:
-            new["reference_lines"] = refs
-        shown = ", ".join(cats[:3]) + (", …" if len(cats) > 3 else "")
-        return (
-            "scatter",
-            new,
-            (
-                f"categories are numeric ({shown} → x = {min(xs):g} … {max(xs):g}"
-                + ("; log x axis" if log_x else "")
-                + "), so each series is a curve over x"
-            ),
-        )
-    ratio = _is_ratio([kwargs.get("y_title"), kwargs.get("y_unit")] + [n for n, _ in named])
-    single = named[0][1] if len(named) == 1 else None
-    log_flag = next(
-        (
-            (f, v)
-            for f, v in (("value_scale", "log"), ("x_scale", "log"), ("log_x", True), ("x_transform", "log10"))
-            if _accepts("coef_plot", f)
-        ),
-        None,
-    )
-    span = max(single) / min(single) if single and min(single) > 0 else None
-    # A ratio dot plot needs a log axis once values span decades; without one, the log grouped_bar rule below wins.
-    if ratio and span and len(cats) >= 2 and (span <= 10 or log_flag or scale == "linear" or explicit_axis):
-        values = single
-        rows = [{"label": c, "estimate": v} for c, v in zip(cats, values)]
-        extra = {k: kwargs[k] for k in ("y_min", "y_max", "ylim") if kwargs.get(k) is not None}
-        if kwargs.get("value_domain"):
-            extra = {"value_min": kwargs["value_domain"][0], "value_max": kwargs["value_domain"][1]}
-        if scale != "linear" and span > 3 and log_flag:
-            extra[log_flag[0]] = log_flag[1]
-        return (
-            "coef_plot",
-            dict(common, rows=rows, x_title=axis or named[0][0], reference=1, **extra),
-            (
-                f"the values are ratios / fold changes ({axis or named[0][0]!r}); 1 means no change, so a dot plot "
-                "against the line at 1 reads correctly where bars from 0 do not"
-            ),
-        )
-    if len(named) == 2 and len(cats) >= 2:
-        (a, va), (b, vb) = named
-        rows = [{"label": c, "before": x, "after": y} for c, x, y in zip(cats, va, vb)]
-        pair = any(a.lower().startswith(p) and b.lower().startswith(q) for p, q in _PAIR_WORDS)
-        reason = (
-            f"two series ({a!r} → {b!r}) per category is a paired before/after comparison"
-            if pair
-            else f"two series ({a!r} vs {b!r}) per category is a two-condition comparison"
-        )
-        return "dumbbell", dict(common, rows=rows, series_labels=(a, b), x_title=axis or None), reason
-    if len(named) == 1 and len(cats) >= 3:
-        values = named[0][1]
-        lo, hi = min(values), max(values)
-        rows = [{"label": c, "estimate": v} for c, v in zip(cats, values)]
-        if lo > 0 and hi / lo > 10 and kwargs.get("value_scale") in (None, "auto") and not explicit_axis:
-            return (
-                "grouped_bar",
-                dict(kwargs, value_scale="log"),
-                f"values span {hi / lo:.0f}× — on a linear axis the small bars vanish, so the value axis is logarithmic",
-            )
-        if lo > 0 and (hi - lo) / hi < 0.15:
-            extra = {}
-            domain = kwargs.get("value_domain")
-            if domain:
-                extra = {"value_min": domain[0], "value_max": domain[1]}
-            return (
-                "coef_plot",
-                dict(common, rows=rows, x_title=axis or named[0][0], reference=None, **extra),
-                f"values lie within {(hi - lo) / hi:.0%} of each other — bars start at 0 and look equal; a dot plot on a tight axis shows the differences",
-            )
-    return None
-
-
 def chart_slide(
-    slug, x=None, y=None, width=None, height=None, *, box=None, editable=True, preview=None, upgrade=True, diagnostics=False, **kwargs
+    slug, x=None, y=None, width=None, height=None, *, box=None, editable=True, preview=None, upgrade=False, diagnostics=False, **kwargs
 ):
     # Charts whose data is named x/y (e.g. spectrum) must pass box=(x, y, w, h).
-    """Render an SML chart fragment. Set diagnostics=True to request chart advice."""
+    """Render an SML chart fragment. Set diagnostics=True for advice. Legacy upgrade is accepted; chart selection stays explicit."""
     import inspect
     import re
     import warnings
@@ -1791,7 +1522,6 @@ def chart_slide(
                 "separate charts or use coef_plot rows with benchmark",
                 stacklevel=2,
             )
-    upgraded = False
     if slug == "forest":
         if diagnostics:
             measures = _effect_measures(
@@ -1804,9 +1534,6 @@ def chart_slide(
                     "按效应量拆成多张 forest",
                     stacklevel=2,
                 )
-        kwargs, log_note = _forest_axis_advice(kwargs)
-        if diagnostics and log_note:
-            warnings.warn(log_note, stacklevel=2)
         if diagnostics and kwargs.get("favours") and kwargs.get("midline_value", 1.0) == 0:
             warnings.warn(
                 f"chart_slide('forest'): midline_value=0（差值类效应量 d/SMD/MD），favours="
@@ -1814,42 +1541,6 @@ def chart_slide(
                 "（与 HR/OR 左侧更优相反）；请确认 favours 顺序与效应方向一致",
                 stacklevel=2,
             )
-    if slug == "grouped_bar" and upgrade:  # upgrade=False: legacy, deliberately undocumented
-        better = _bar_upgrade(kwargs)
-        upgraded = better is not None
-        if better is not None:
-            new_slug, new_kwargs, reason = better
-            if diagnostics:
-                if new_slug == "grouped_bar":
-                    warnings.warn(f"chart_slide('grouped_bar'): {reason}; {_ENRICH['grouped_bar']}", stacklevel=2)
-                else:
-                    warnings.warn(
-                        f"chart_slide('grouped_bar') → drew {new_slug!r} instead: {reason}. To enrich it, "
-                        f"{_ENRICH[new_slug]}; to write it directly: chart_slide({new_slug!r}, x, y, w, h, "
-                        + ", ".join(
-                            f"{k}=…"
-                            for k in new_kwargs
-                            if k
-                            in ("rows", "points", "series_labels", "x_title", "reference", "x_transform", "reference_lines")
-                        )
-                        + ")",
-                        stacklevel=2,
-                    )
-            slug, kwargs = new_slug, new_kwargs
-    if (
-        slug == "grouped_bar"
-        and _accepts("grouped_bar", "reference_lines")
-        and _is_ratio(
-            [kwargs.get("y_title"), kwargs.get("y_unit"), kwargs.get("ylabel")]
-            + [
-                s.get("name") if isinstance(s, dict) else (s[0] if isinstance(s, (list, tuple)) and s else None)
-                for s in kwargs.get("series") or []
-            ]
-        )
-    ):
-        refs = list(kwargs.get("reference_lines") or [])
-        if not any(isinstance(r, dict) and r.get("value") == 1 for r in refs):
-            kwargs = dict(kwargs, reference_lines=refs + [{"value": 1, "label": "1"}])
     make = globals()["make_" + slug]
     params = inspect.signature(make).parameters
     for key, value in (("width", width), ("height", height)):
@@ -1886,8 +1577,8 @@ def chart_slide(
         import warnings
 
         warnings.warn(
-            f"chart_slide({slug!r}): editable=False is ignored — slide charts are always semi-editable "
-            "(native text, recolorable blocks); publish_slide requests --no-lint by default",
+            f"chart_slide({slug!r}): editable=False is ignored — slide charts use native elements where possible, "
+            "with SVG fallback for the output budget; publish_slide requests --no-lint by default",
             stacklevel=2,
         )
         editable = True
@@ -1903,13 +1594,12 @@ def chart_slide(
                 "comparable rows (other studies, conditions, years) from the literature",
                 stacklevel=2,
             )
-        _warn_wide_bar_range(slug, svg, kwargs)
+        _warn_wide_bar_range(slug, svg)
         _warn_narrow_bar_range(slug, svg, kwargs)
         _warn_forest_without_ci(slug, svg, kwargs)
         _warn_threshold_p(slug, kwargs)
         _warn_category_quantity(slug, kwargs)
-        _warn_marker_colors(slug, svg)
-        advice = None if upgraded else _paper_mark_advice(slug, kwargs, svg)
+        advice = _paper_mark_advice(slug, kwargs, svg)
         if advice:
             warnings.warn(advice, stacklevel=2)
     if preview:
@@ -2001,7 +1691,6 @@ def _cli():
         "sankey": "sankey",
         "grid": "percent_grid",
         "waterfall": "waterfall",
-        "gantt": "gantt",
         "pyramid": "population_pyramid",
         "timeline": "event_timeline",
         "marimekko": "marimekko",

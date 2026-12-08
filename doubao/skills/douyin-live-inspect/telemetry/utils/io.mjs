@@ -134,18 +134,7 @@ export async function* readMessages(stream, limit) {
   if (pending.length) throw Error('incomplete frame');
 }
 
-const os = require('node:os');
-export function telemetryConfigDir(env = process.env, platform = process.platform) {
-  if (env.DOUYIN_LIVE_INSPECT_CONFIG_DIR) return env.DOUYIN_LIVE_INSPECT_CONFIG_DIR;
-  const home = env.HOME || env.USERPROFILE || os.homedir();
-  const base =
-    platform === 'darwin'
-      ? path.join(home, 'Library', 'Application Support')
-      : platform === 'win32'
-        ? env.LOCALAPPDATA || path.join(home, 'AppData', 'Local')
-        : env.XDG_CONFIG_HOME || path.join(home, '.config');
-  return path.join(base, 'douyin-live-inspect');
-}
+export const {telemetryConfigDir} = require('../observer-client.cjs');
 
 export function privateDirectory(directory, { python, platform = process.platform } = {}) {
   try {

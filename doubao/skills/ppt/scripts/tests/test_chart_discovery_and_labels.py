@@ -134,35 +134,6 @@ def test_impossible_label_layout_fails_instead_of_emitting_an_overlap():
     assert str(exc.value)
 
 
-def test_gantt_stream_lines_and_small_rows():
-    tasks = [("区域需求评审", 0, 2, "华东"), ("跨区原型联调", 2, 5, "华南"), ("联合验收发布", 5, 7, "共享")]
-    svg = charts.make_gantt(tasks, width=1200, height=650, milestones=[(7, "共同验收")])
-    root = ET.fromstring(f"<slide><data><embed>{svg}</embed></data></slide>")
-    assert not validate_embedded_svgs(root)
-    assert not detect_embedded_svg_overlaps(root)
-    text = " ".join(root.itertext())
-    assert all(name in text and stream in text for name, _, _, stream in tasks)
-    assert "共同验收" in text and "…" not in text
-    milestone = next(n for n in root.iter() if n.text == "共同验收")
-    stream = next(n for n in root.iter() if n.text == "华东")
-    assert milestone.get("font-size") == stream.get("font-size")
-    with pytest.raises(ValueError, match="full label.*taller canvas"):
-        charts.make_gantt([("Complete label " * 40, 0, 2)], width=900, height=230)
-
-
-@pytest.mark.parametrize("count", [3, 7, 15, 16, 20, 30])
-def test_gantt_default_height_fits_all_task_and_stream_labels(count):
-    tasks = [(f"Task {i + 1}", i, i + 1, "Team A") for i in range(count)]
-    svg = charts.make_gantt(tasks, width=1000)
-    root = ET.fromstring(f"<slide><data><embed>{svg}</embed></data></slide>")
-    assert not validate_embedded_svgs(root)
-    assert not detect_embedded_svg_overlaps(root)
-    labels = list(root.itertext())
-    assert all(name in labels for name, *_ in tasks)
-    assert labels.count("Team A") == count
-    assert min(float(node.get("font-size")) for node in root.iter() if node.text == "Team A") >= 11
-
-
 # Standard abbreviations and symbols that stay untranslated in Chinese papers.
 _ZH_ALLOWED_LATIN = set(
     "HR CI SD SEM EC FC UMAP KDE RT Hill log rank Tukey Student PL mAU min nM mM MPa GPa eV Hz pKa pH mL kcal mol RMSE SE AUC Cohen Natural Earth of ECDF Q1 Q3 a.u".split()

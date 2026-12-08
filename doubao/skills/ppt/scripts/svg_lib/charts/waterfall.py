@@ -58,14 +58,7 @@ def draw_waterfall(
     subtitle: str | None = None,
 ) -> str:
     steps = data.get("steps") or []
-    if not steps or len(steps) < 2:
-        raise ValueError("draw_waterfall: data['steps'] needs at least 2 entries")
-
-    for st in steps:
-        if len(st) < 3:
-            raise ValueError(f"draw_waterfall: each step must be (label, value, kind); got {st!r}")
-        if st[2] not in ("total", "pos", "neg"):
-            raise ValueError(f"draw_waterfall: kind must be total/pos/neg; got {st[2]!r}")
+    _validate_steps(steps)
 
     pal = resolve_palette(palette)
 
@@ -135,10 +128,33 @@ def _step_net(value):
     """规整化 step 的 value: 支持 scalar 或 list[(sub_label, sub_val)]。返回 (net, segments)。"""
     if isinstance(value, (list, tuple)) and value and isinstance(value[0], (list, tuple)):
         segments = [(str(s[0]), float(s[1])) for s in value]
-        net = sum(v for _, v in segments)
-        return net, segments
+        net = math.fsum(v for _, v in segments)
+        if any(v < 0 for _, v in segments) and any(v > 0 for _, v in segments):
+            raise ValueError("waterfall: split mixed-sign components into separate contributions")
+        return net, [(name, abs(v)) for name, v in segments]
     net = float(value)
     return net, [("", abs(net))]
+
+
+def _validate_steps(steps):
+    if not steps or len(steps) < 2:
+        raise ValueError("waterfall: need at least 2 steps")
+    running = 0.0
+    for i, (label, raw_value, kind) in enumerate(steps):
+        value, _ = _step_net(raw_value)
+        if not math.isfinite(value):
+            raise ValueError(f"waterfall: {label!r} must have a finite value")
+        if kind == "total":
+            if i and not math.isclose(value, running, rel_tol=1e-12, abs_tol=1e-9):
+                raise ValueError(f"waterfall: {label!r} total {value:g} does not match running total {running:g}")
+            running = value
+        elif kind == "pos" and value >= 0:
+            running += value
+        elif kind == "neg":
+            # The documented neg form accepts either a signed delta or its magnitude.
+            running -= abs(value)
+        else:
+            raise ValueError(f"waterfall: invalid kind or sign for {label!r}: {value:g} ({kind!r})")
 
 
 def _compute_layout(steps):
@@ -910,7 +926,7 @@ def make_waterfall(
     - 连接虚线淡灰（_INK2）
 
     steps: [(name, value, kind), ...]
-      - kind='total'：value 是绝对值（例如起点/终点）
+      - kind='total'：value 是绝对值；小计和终点应与累计值一致（浮点容差 rel=1e-12, abs=1e-9）
       - kind='pos':  value 是增量（>=0），柱从当前 running 向上
       - kind='neg':  value 是增量（<0 或 >0 都可，函数按负数处理），柱从当前 running 向下
 
@@ -942,8 +958,7 @@ def make_waterfall(
             height=height,
         )
 
-    if not steps or len(steps) < 2:
-        raise ValueError("waterfall: need at least 2 steps (start + end)")
+    _validate_steps(steps)
 
     from ._shared import _rgba_with_alpha  # regex form (not _common's); shadows the module import here
 

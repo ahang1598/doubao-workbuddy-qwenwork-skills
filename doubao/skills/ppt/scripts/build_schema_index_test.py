@@ -77,6 +77,32 @@ class BuildSchemaIndexTest(unittest.TestCase):
         self.assertEqual(indexed_attributes, attributes)
         self.assertIn("完整可用属性", transition)
 
+    def test_element_animation_index_matches_schema_effects(self) -> None:
+        effect = self.content.split("## `<effect>`", 1)[1].split("\n## `<", 1)[0]
+        for value in ("entrance-fade-in", "emphasis-pulse", "exit-fade-out", "targetRef", "timing"):
+            self.assertIn(value, effect)
+        root = ET.parse(build_schema_index.DEFAULT_SCHEMA).getroot()
+        ns = {"xs": build_schema_index.XS_NS}
+        schema_effects = {
+            node.get("value") for node in root.findall(
+                ".//xs:simpleType[@name='ElementAnimationEffectNameType']//xs:enumeration", ns
+            )
+        }
+        type_row = next(line for line in effect.splitlines() if line.startswith("| `type` |"))
+        indexed_effects = {
+            value.strip() for value in type_row.split("枚举：", 1)[1].strip().rstrip("|").split(r"\|")
+        }
+        self.assertEqual(indexed_effects, schema_effects)
+        self.assertNotIn("other", indexed_effects)
+        self.assertIn("完整可用属性", effect)
+
+    def test_reference_attribute_group_is_expanded(self) -> None:
+        for name in ("shape", "group", "chart", "undefined"):
+            with self.subTest(element=name):
+                element = next(item for item in self.index.elements if item.name == name)
+                attributes = {attr.name for attr in self.index.attributes(element.complex_type)}
+                self.assertIn("refId", attributes)
+
     def test_parent_elements_are_resolved(self) -> None:
         # `出现场景` gives the XSD lexical scope; `父元素` must give the real
         # parent tags that can contain the element (reverse content model).

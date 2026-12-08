@@ -76,6 +76,8 @@ WebFetch https://open.feishu.cn/document/server-docs/.../<api>.md
 
 **CRITICAL — 调用前必须检查文档中的原始请求路径：** 仅当该路径以 `/open-apis/` 开头时，才继续 Step 5；否则停止，不调用 `lark-cli api`，并告知用户当前 CLI 不支持该接口。CLI 会自动补上 `/open-apis` 前缀，因此不能用补全后的路径或 `--dry-run` 结果判断接口是否受支持。
 
+**CRITICAL — 员工查询必须使用新接口：** 禁止调用 `GET /open-apis/contact/v3/users/:user_id`、`GET /open-apis/contact/v3/users/batch` 或 `GET /open-apis/search/v1/user`，即使索引或旧文档仍在推荐。前两个必须改用 [Directory 批量查询员工](https://open.feishu.cn/document/directory-v1/employee/mget.md)，第三个必须改用 [Directory 搜索员工](https://open.feishu.cn/document/directory-v1/employee/search.md)。调用前必须读取对应官方文档，员工调用保留 `user_auth_type=user`，禁止回退到上述旧接口。
+
 ### Step 5：通过 CLI 调用 API
 
 使用 `lark-cli api` 裸调：

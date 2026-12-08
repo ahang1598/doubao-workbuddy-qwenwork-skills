@@ -48,12 +48,16 @@
 - `profile`: 学校语境、目标、限制、已修/已选、期望学分、可投入时间、评分权重。
 - `courses[]`: 课程定位、属性、学分、时间、先修/共修/互斥、难度、给分、工作量、用途、容量和来源。
 - `meetings[]`: `day` 取 1-7；`start_period`/`end_period` 为节次；`weeks` 可为整数数组、`all`、`odd`、`even`，或用 `week_start`、`week_end`、`parity`。
+- `final_assessment`: 单个考试/展示/实操，含 `date`（YYYY-MM-DD）、`start`/`end`（HH:MM），可附 `type`/`campus`；多个具体日期事件用 `assessments[]` 同结构，集中实践可拆成逐日事件。`assessments: []` 表示材料明确无此类事件；省略则表示未录入，不能当作无考试。脚本只比较这些事件之间，不自动展开周课到日期或计算跨校区转场。
+- 脚本 `check_scope` 明示覆盖范围，`eligible` 不是正式资格证明；与已选/锁定班的重叠会阻断候选，两个备选之间的冲突不使两门各自都失去资格，但不能组成同一方案。`proposed_courses` 只放实际拟同选的课程号，不把全部备选塞入以满足共修。
 - `prerequisites`: `all_of` 为全部必须完成；`any_of_groups` 的每个子数组满足其一；`corequisites` 为需同修或已修。
-- `grading`: `friendliness` 为 1-5 的描述性指标，不等同承诺高分；必须带 `evidence_level`、`sample_size`、`term`，能提供时加 `instructor_match` 与 `source_age_semesters`。
+- `grading`: `friendliness` 为 1-5 的描述性指标，不等同承诺高分；纳入评分须有汇总分布的 `evidence_level`、`sample_size`、`term`，并在 `grading.instructor` 或课程 `instructor` 标明教师；能提供时加 `instructor_match` 与 `source_age_semesters`。样本小于10不纳入给分评分，仍遵守小样本隐私规则。
 - `sources[]`: 每条来源必须包含 `publisher`、`source`、`published_or_updated`
   （合法 `YYYY-MM-DD`）、`verification_status`（`verified`、`unverified` 或 `conflict`）、
   `freshness`（`current`、`stale` 或 `unknown`）及 `supports`。`supports` 只能授权该来源能力
   范围内的结论；例如课程目录可支持课程存在和学分，不能单独支持实时容量或教师给分风格。
+
+结构化字段不能替代原材料：考核、模块账、审批状态、班车链、提交/入账/资格核验节点必须保留具体值及来源；模板没字段的可另记在分析/成品，不能省掉，也不能声称自增字段已被脚本读取。摘要须保留原表例外。来源核验状态应描述核对方式；用户提供的官方导出可据其时点分析，不声称模型访问过登录页。
 
 ## 4. 证据分级
 

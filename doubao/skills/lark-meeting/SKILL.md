@@ -76,6 +76,7 @@ Calendar 日程 ──meeting_note────────────► Doc（
 
 按任务目标选择一个主场景，只执行所需章节。已有 `chat_id` 且只需消息读写时直接使用 [lark-im](../lark-im/SKILL.md)；明确要日程绑定群时使用 [lark-calendar](../lark-calendar/SKILL.md)。
 
+- **会议尾窗（Lark meeting exit window）**：用户可能提前离会，也可能在会议结束后发起请求。未指定其他会议时，使用上下文中的 `meeting_id`；查询会议内容时，先读取 [lark-meeting-realtime](../lark-meeting-realtime/SKILL.md) 并查询会中事件，不因已有会议 ID 或用户要求总结而先查会后产物。事件不可用或内容不足时，再查询会后产物。仅查询链接、参会人等信息时沿用原流程。
 - [查询会议及其产物](scenes/query-meeting-and-artifacts.md)：按主题、时间、参会人或 `meeting_id` / `meeting_no` / `event_id` 定位历史会议；查询参会人、录像和会议关联的智能纪要或妙记；基于会议记录总结或复盘；查询会后群聊，或已有 `meeting_id`、未说明会议状态时只读查询当前绑定。
 - [查询当前用户录音列表](references/lark-recording-list.md)：没有会议标识、需要列出自己的录音或按时间筛选录音时，使用 `recording +list`；通过录音关联的产物标识继续读取妙记或纪要。
 - [查询妙记及其产物](scenes/query-minutes-and-artifacts.md)：已有妙记 URL / `minute_token`，或按标题、所有者、参与者搜索妙记；读取总结、待办、章节、关键词、逐字稿，下载原始音视频，或查询关联智能纪要。

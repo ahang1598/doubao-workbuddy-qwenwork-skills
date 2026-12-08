@@ -258,7 +258,7 @@ def attach(store, conn, batch, result, snapshot):
         'event_template': {
             'evidence_ids': ['从本段 evidence_contract 复制实际ID'],
             'counterpart_evidence_ids': ['counterpart 或 claim_specific 的 contradiction 分支，复制与主张不同的实际对照证据ID'],
-            'description': '主张及对照图片的实际内容；纯语音事件可省略此字段',
+            'description': '描述主张及对照图片的实际内容，涉及可辨认的画面文案时逐字引用；纯语音事件可省略此字段',
         },
         'event_requirements': (
             'hit 必须有 events，每个事件使用 evidence_ids 数组（不是 evidence_id），逐字复制本段 evidence_contract 中的 ID，不按相邻段或编号规律推算；非hit的events为空。speech=hit 引用本段字幕 ID，image=hit 引用本段图片 ID 且图片已列入 images_viewed；两渠道均命中须分别有对应证据。evidence_gate=counterpart 的规则还须填写 counterpart_evidence_ids；它必须是本段真实且与 evidence_ids 不重叠的对照材料，对照图片同样须实际查看、列入 images_viewed 并描述实际内容。'

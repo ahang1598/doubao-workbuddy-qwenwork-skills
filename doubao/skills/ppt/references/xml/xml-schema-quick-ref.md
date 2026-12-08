@@ -63,7 +63,7 @@
 | 属性 | 说明 |
 |------|------|
 | `fontFamily` | 字体 |
-| `fontSize` | 字号 |
+| `fontSize` | 字号，单位 px；实际大小计入落页缩放 |
 | `fontColor` | 字体颜色 |
 
 `textStyles` 的 schema 默认值如下：
@@ -107,13 +107,15 @@
 | 属性 | 必需 | 说明 |
 |------|------|------|
 | `id` | 否 | 幻灯片标识 |
+| `advanceOnClick` | 否 | 点击画布后是否换片，默认 `true` |
+| `advanceAfterMs` | 否 | 自动换片等待时长，单位毫秒，范围 `0`–`4294967295`；省略表示不启用 |
 
 **子元素**
 
 - `<style>?` - 页面样式，目前可放 `<fill>`
 - `<data>?` - 页面元素容器，可放 `shape`、`line`、`polyline`、`img`、`icon`、`table`、`chart`（`<undefined>` 仅在服务端导出时出现、代表不支持的类型，不要手写，写入会报 3350001）
 - `<note>?` - 演讲者备注，内部可放 `<content>`
-- `<animation>?` - 页面动画配置，目前只放一个可选的 `<transition>`，详见「animation 页面切换」
+- `<animation>?` - 页面动画配置，可依次放 `<transition>`（页面切换）和 `<timeline>`（元素动画），详见「animation 页面切换」
 
 **注意事项**
 
@@ -132,9 +134,9 @@
 | `textType` | `title` / `headline` / `sub-headline` / `body` / `caption` |
 | `verticalAlign` | 垂直对齐：`top` / `middle` / `bottom`（默认 `top`） |
 | `textAlign` | 文本对齐：`left` / `center` / `right` / `justify` / `dist`（`shape type="text"` 默认 `left`，其它形状默认 `center`） |
-| `lineSpacing` | 行间距，默认 `multiple:1.5` |
+| `lineSpacing` | 行间距；服务端省略时默认 `multiple:1.5`，本包多行正文必须显式设置 `multiple:2` |
 | `letterSpacing` | 字间距，单位 px，作用于 `content`/`p` 层级，默认 `0`（正值拉开、负值收紧） |
-| `fontSize` | 字号 |
+| `fontSize` | 字号，单位 px；实际大小计入落页缩放 |
 | `fontFamily` | 字体，常用「思源黑体」「思源宋体」（最终以选定设计系统为准） |
 | `color` | 字体颜色（注意用 `color`，不是 `fontColor`；`fontColor` 只用于 `<theme><textStyles>`） |
 | `bold` / `italic` / `underline` / `strikethrough` | 内容级样式 |
@@ -153,12 +155,12 @@
 
 **注意事项**
 
-- 字号必须显式设置 `<content>` 的 `fontSize` 属性，不要依赖 `textType` 的默认字号兜底，这些兜底值明显偏大。本文档示例中的 `fontSize` 仅用于演示"必须显式声明"，不是推荐值，实际字号以选定设计系统为准。
+- 字号必须显式设置 `<content>` 的 `fontSize` 属性，不要依赖 `textType` 的默认字号兜底，这些兜底值明显偏大。本文档示例中的 `fontSize` 仅用于演示"必须显式声明"，不是推荐值，实际字号按主 SKILL 的正文下限与选定设计系统设置，不能照抄示例或组件中的小字默认值。
 - 文字颜色必须用 `<content>` 的 `color` 属性而不是 `fontColor` 属性（`fontColor` 仅用于 `<theme><textStyles>` 主题样式）。
-- 文字行间距必须设置 `<content>` 的 `lineSpacing="multiple:xx"` 或 `lineSpacing="fixed:xx"` 而不是 `lineSpacing="xx"`。
+- 多行正文显式设置 `<content lineSpacing="multiple:2">`，同时按行数增加文本框高度；不要依赖服务端或段落中的旧默认。协议也支持 `lineSpacing="fixed:xx"`，不支持 `lineSpacing="xx"`；固定行高仅在用户指定或保真编辑确有需要时使用。
 - 字间距 `letterSpacing` 单位是 px：实用区间约 **`-0.5 ~ 2`**：标题想拉开质感设 `1~2`，正文一般 `0` 或轻微负值（如 `-0.5`）收紧即可；数值过大会把文字撑出容器、过小会导致字符重叠。
 - **短标签、单行指标、标题，要避免按文本框宽度自动折行，先把 `width` 留够（中英文、数字、符号不等宽，多留三四个字余量），再配 `wrap="false"`。**
-- 段落级精细排版分两处：`<content>` 级有 `paddingTop/Right/Bottom/Left`、`beforeLineSpacing`/`afterLineSpacing` 段前后间距、`backgroundColor` 文本底色、`anchorCenter`（`grep -n -A40 '^## \`<content>\`' references/xml/slides_xml_schema_index.md`，含默认值）；`<p>` 级有 `marginLeft`/`marginRight`、`indent` 首行缩进、`level` 层级（`grep -n -A40 '^## \`<p>\`' references/xml/slides_xml_schema_index.md`）。
+- 段落级精细排版分两处：`<content>` 级有 `paddingTop/Right/Bottom/Left`、`beforeLineSpacing`/`afterLineSpacing` 段前后间距、`backgroundColor` 文本底色、`anchorCenter`（`grep -n -A40 '^## \`<content>\`' references/xml/slides_xml_schema_index.md`，含默认值）；`<p>` 级有 `marginLeft`/`marginRight`、`indent` 首行偏移（负值表示悬挂缩进）、`level` 层级（`grep -n -A40 '^## \`<p>\`' references/xml/slides_xml_schema_index.md`）。
 
 ### p 段落与内联标签
 
@@ -206,6 +208,37 @@
 **注意事项**
 
 - 同一 `<data>` 内元素按文档先后顺序绘制，**后写的在上层**（想让文字压在形状上，就把文字写在形状之后）。
+- `<group>` 是纯结构组合，不提供坐标、尺寸、变换或样式；组内叶子仍使用页面绝对坐标。空组不合法，单成员组合法。
+- `<group>` 不能嵌套；组内成员只能是合法页面叶子元素，不能放另一个 `<group>`、`<data>`、`<style>`、`<note>` 或 `<animation>`。
+- `refId` 在当前 slide 内必须唯一，但动画 `targetRef` 只能引用 `<data>` 的直接子元素，不能引用 group 成员。
+
+### group
+
+`<group>` 只表达元素的结构归属，不引入局部坐标系。它只能直接出现在 `<data>` 中，不能嵌套。
+
+**属性**
+
+| 属性 | 必需 | 说明 |
+|------|------|------|
+| `id` | 否 | 组的持久标识 |
+| `refId` | 否 | 当前 slide 内的逻辑引用键；同页唯一。只有 `<data>` 的直接子 group 可以被元素动画引用 |
+
+**子元素**
+
+`<shape>`、`<line>`、`<polyline>`、`<img>`、`<table>`、`<icon>`、`<embed>`、`<chart>` 或 `<undefined>`，至少一个。
+
+**示例**
+
+```xml
+<data>
+  <group refId="hero-group">
+    <shape type="rect" topLeftX="80" topLeftY="80" width="320" height="180"/>
+    <shape type="text" topLeftX="100" topLeftY="120" width="280" height="60">
+      <content textType="title" fontSize="28"><p>组合内容</p></content>
+    </shape>
+  </group>
+</data>
+```
 
 ### shape
 
@@ -243,7 +276,7 @@
 - **圆角**用 `presetHandlers` 设置，值是圆角半径，**单位 px，不是比例**。
 - 半径超过 `min(width, height) / 2` 会自动夹紧到该值，所以胶囊形设成 `height/2` 即可，也可以直接用 `type="slides-full-round-rect"`（全圆角，不需要 `presetHandlers`）。
 - `rect` 和 `round-rect` 写了 `presetHandlers` 后行为完全一致，区别只在不写时的默认值：`rect` 是 `0`（直角），`round-rect` 是 `16`。
-- `<border>` 的 `width` 只能取正整数，不支持小数。
+- `<border>` 的 `width` 支持正整数和正小数，不允许 `0`。需要隐藏边框时省略 `<border>`，或使用透明颜色。
 - 估算文本框宽度时需要注意大部分字体里的中文、英文、数字不等宽。
 - ShapeType 共 **191 种**（箭头 / 标注 / 流程图符号 / 数学符号等）；`type="custom"` + `path` 可画任意 SVG 路径形状；文本 `vert` 支持竖排 / 旋转共 6 种方向。均 `grep -n 'ShapeType\|type="custom"\|vert' references/xml/slides_xml_schema_index.md`。
 
@@ -330,13 +363,29 @@ Chevron（横向阶段中的一个步骤）：
 **子元素**
 
 - `<border>` 是必需子元素。
-- `<startArrow>` / `<endArrow>` 可选，`type` 取 `none` / `arrow` / `empty-triangle` / `solid-triangle` / `empty-diamond` / `solid-diamond` / `empty-circle` / `solid-circle`，**默认 `none`，必须显式写 `type` 才有箭头**（空标签 `<endArrow/>` 画不出箭头）；`widthScale` / `heightScale` 可选，只有 `sm` / `med` / `lg` 三档，`type="none"` 时无效。
+- `<startArrow>` / `<endArrow>` 可选，`type` 取 `none` / `arrow` / `empty-triangle` / `solid-triangle` / `empty-diamond` / `solid-diamond` / `empty-circle` / `solid-circle`，**默认 `none`，必须显式写 `type` 才有箭头**（空标签 `<endArrow/>` 画不出箭头）；`widthScale` / `heightScale` 在协议中为可选属性，只有 `sm` / `med` / `lg` 三档，`type="none"` 时无效；生成时须遵守下述显式设置规则。
+
+**端点尺寸规则（`line` / `polyline` 通用）**
+
+- 当 `<line>` 或 `<polyline>` 使用非 `none` 的端点标记时，**每个 `<startArrow>` / `<endArrow>` 都必须显式指定 `widthScale` 和 `heightScale`**，不得依赖默认尺寸。普通箭头、三角形、菱形和圆形端点均适用；`type="none"` 无需设置。
+- 尺寸根据线长、线宽和用途选择：短而细的连接线优先使用 `sm` / `sm`，其他场景按可读性选择 `sm`、`med` 或 `lg`，不要统一缩小所有端点。双端标记应为两个头部留出足够空间，避免交叉；空间不足时调整线长或布局。
+- 本规则仅约束 `<line>` / `<polyline>` 的端点标记，不适用于 `<shape>` 箭头或手写 SVG。
 
 **示例**
 
 ```xml
 <line startX="120" startY="120" endX="420" endY="120">
   <border color="rgb(43, 47, 54)" width="2"/>
+</line>
+```
+
+双端箭头示例（两端分别显式设置尺寸）：
+
+```xml
+<line startX="120" startY="120" endX="120" endY="180">
+  <border color="rgb(43, 47, 54)" width="2"/>
+  <startArrow type="arrow" widthScale="sm" heightScale="sm"/>
+  <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
 </line>
 ```
 
@@ -353,7 +402,7 @@ Chevron（横向阶段中的一个步骤）：
 **子元素**
 
 - `<border>` 是必需子元素。
-- `<startArrow>` / `<endArrow>` 可选，参考 `line`。
+- `<startArrow>` / `<endArrow>` 可选；非 `none` 端点必须显式指定 `widthScale` / `heightScale`，尺寸选择与双端间距要求同 `line`。
 
 **注意事项**
 
@@ -365,7 +414,7 @@ Chevron（横向阶段中的一个步骤）：
 ```xml
 <polyline type="bent-connector3" topLeftX="120" topLeftY="120" width="200" height="120">
   <border color="rgb(43, 47, 54)" width="2"/>
-  <endArrow type="arrow"/>
+  <endArrow type="arrow" widthScale="med" heightScale="med"/>
 </polyline>
 ```
 
@@ -457,45 +506,45 @@ Chevron（横向阶段中的一个步骤）：
 
 | `fontSize` | 内容行数 | 紧凑 `height` | 适中 `height` | 宽松 `height` |
 |------|------|------|------|------|
-| 10 | 单行 | 16 | 20 | 24 |
-| 12 | 单行 | 20 | 24 | 28 |
-| 10 | 双行 | 32 | 36 | 42 |
-| 12 | 双行 | 36 | 42 | 48 |
+| 14 | 单行 | 24 | 28 | 32 |
+| 16 | 单行 | 28 | 32 | 36 |
+| 14 | 双行，2 倍行距 | 50 | 56 | 64 |
+| 16 | 双行，2 倍行距 | 56 | 64 | 72 |
 
 **示例**
 
 ```xml
-<table topLeftX="80" topLeftY="140" width="520" height="52">
+<table topLeftX="80" topLeftY="140" width="720" height="104">
   <colgroup>
     <col width="160"/>
     <col width="120"/>
     <col />
   </colgroup>
-  <tr height="28">
+  <tr height="40">
     <td>
       <fill><fillColor color="rgba(30,60,114,1)"/></fill>
-      <content textType="body" fontSize="12" bold="true" color="rgba(255,255,255,1)" textAlign="center"><p>项目</p></content>
+      <content textType="body" fontSize="16" bold="true" color="rgba(255,255,255,1)" textAlign="center"><p>项目</p></content>
     </td>
     <td>
       <fill><fillColor color="rgba(30,60,114,1)"/></fill>
-      <content textType="body" fontSize="12" bold="true" color="rgba(255,255,255,1)" textAlign="right"><p>营收</p></content>
+      <content textType="body" fontSize="16" bold="true" color="rgba(255,255,255,1)" textAlign="right"><p>营收</p></content>
     </td>
     <td>
       <fill><fillColor color="rgba(30,60,114,1)"/></fill>
-      <content textType="body" fontSize="12" bold="true" color="rgba(255,255,255,1)" textAlign="left"><p>备注说明</p></content>
+      <content textType="body" fontSize="16" bold="true" color="rgba(255,255,255,1)" textAlign="left"><p>备注说明</p></content>
     </td>
   </tr>
   <tr>
-    <td><content textType="body" fontSize="10" textAlign="center"><p>线上业务</p></content></td>
-    <td><content textType="body" fontSize="10" textAlign="right"><p>195</p></content></td>
-    <td><content textType="body" fontSize="10" textAlign="left"><p>同比增长 8%，主要来自新客</p></content></td>
+    <td><content textType="body" fontSize="14" lineSpacing="multiple:2" textAlign="center"><p>线上业务</p></content></td>
+    <td><content textType="body" fontSize="14" lineSpacing="multiple:2" textAlign="right"><p>195</p></content></td>
+    <td><content textType="body" fontSize="14" lineSpacing="multiple:2" textAlign="left"><p>同比增长 8%，主要来自新客</p></content></td>
   </tr>
 </table>
 ```
 
 ### chart
 
-支持的原生 `<chart>` 类型包括：`column`（柱状图）、`bar`（条形图）、`line`（折线图）、`area`（面积图）、`pie`（饼图 / 环形图）、`radar`（雷达图）、`combo`（组合图）、`bubble`（气泡图）、`waterfall`（瀑布图）和 `pareto`（帕累托图）。
+支持的原生 `<chart>` 类型包括：`column`（柱状图）、`bar`（条形图）、`line`（折线图）、`area`（面积图）、`pie`（饼图 / 环形图）、`radar`（雷达图）、`combo`（组合图）和 `bubble`（气泡图）。
 
 图表语法必须先调用 `scripts/slides_chart_tool.py get <id-or-keyword>` 获取对应类型的 XML 片段，再照抄工具输出中的语法。
 
@@ -515,7 +564,7 @@ Chevron（横向阶段中的一个步骤）：
 - `<chartLabels>` 的 `position` 按图表类型选：折线 / 散点用 `auto`（别用 `right`，会压线或出框）；柱状用 `top` 或 `inside`；饼 / 环用 `outside`。
 - 如果某些 chart 语法未生效，可能是图表美化机制覆盖了相关设置。
 - **标注图表上某个关键数据点 / 节点**（如折线的阶段性低点、反弹点），不要用 `<shape type="text">` 浮在绘图区上——文字盒会压到图表区，必触发 `bbox_overlap`。正确做法：优先在图表外的右侧 / 下方文字区用文字描述该节点，或给该系列开 `<chartLabels>` 只显示数值；确需就地标注时给 `<chart>` 预留上 / 下方专用标注带（缩小 chart 高度腾出空间），标注文字放在 chart 边界之外。
-- `<chartColorTheme>` 只接受纯色 `<color value="rgb(...)"/>` / `rgba(...)`，**不支持渐变**（`linear-gradient` 等只对 `<shape>` 的 `<fill>` 有效）。想要渐变视觉的柱 / 面，用 `<shape>`+`<fill linear-gradient>` 自绘，或接受纯色。
+- 图表上下文中的颜色只接受 `rgb(...)`、`rgba(...)` 或 `transparent`，不接受 HEX、`white`、`black`。`<chartColorTheme>` 也只接受这些纯色，**不支持渐变**（`linear-gradient` 等只对 `<shape>` 的 `<fill>` 有效）。想要渐变视觉的柱 / 面，用 `<shape>`+`<fill linear-gradient>` 自绘，或接受纯色。
 - 需要继续下钻图表元素、属性和约束时 grep `slides_xml_schema_index.md`（如 `grep -A40 '^## \`<chart>\`' references/xml/slides_xml_schema_index.md`）；原生图表完整片段仍以 `scripts/slides_chart_tool.py get <id-or-keyword>` 为准。
 
 
@@ -542,7 +591,7 @@ Chevron（横向阶段中的一个步骤）：
   scale = min(available_width / vw, available_height / vh)
   embed_width, embed_height = vw * scale, vh * scale
   ```
-  按缩放比例设置源字号：目标 14pt、缩放 0.8 时 SVG 里至少写 18；需要更大字号时调整画布或可用区域，只给 viewBox 加空白再缩回同一区域不会改善可读性。
+  按缩放比例设置源字号：目标 14px、缩放 0.8 时 SVG 里至少写 17.5（整数字号取 18）；需要更大字号时调整画布或可用区域，只给 viewBox 加空白再缩回同一区域不会改善可读性。
 - **颜色写 `#RRGGBB`，半透明用 `fill-opacity` / `stroke-opacity` / `stop-opacity`**，不写 `rgb()` / `rgba()`：PowerPoint 会丢掉 SVG 内 `rgba()` 的透明度，浅色块变深色块。生成器（`make_*`、`make_relation`）的输出已自动转换；手写 SVG 自己按此写，或交付前用 `from scripts.svg_lib._color_compat import office_safe_svg` 转一次。本条只针对 `<svg>` 内部；slide XML 的 `fillColor` / `color` 仍按协议用 `rgba()`。
 - **底缘不越过 y=476**：960×540 画布页脚线在 y=486，`topLeftY + height ≤ 476`。
 - 图注放在图下方居中；数值标签保留有效精度与单位。
@@ -619,8 +668,8 @@ Chevron（横向阶段中的一个步骤）：
 
 **注意事项**
 
-- 颜色用 `rgb` / `rgba` 格式。
-- **渐变色必须使用 `rgba()` 格式并带百分比停靠点**，例如 `linear-gradient(135deg,rgba(30,60,114,1) 0%,rgba(59,130,246,1) 100%)`。使用 `rgb()` 或省略停靠点会导致服务端将其回退为白色。此规则对页面背景和 shape fill 均适用。
+- 颜色支持 `rgb()` / `rgba()`、`#RGB` / `#RRGGBB`、`white`、`black`、`transparent`；`rgb()` 可省略 alpha。
+- 渐变色需要带百分比停靠点，例如 `linear-gradient(135deg,rgba(30,60,114,1) 0%,rgba(59,130,246,1) 100%)`。线性、径向、矩形和形状渐变均支持上述颜色格式。
 
 **示例**
 
@@ -667,7 +716,7 @@ Chevron（横向阶段中的一个步骤）：
 
 ## animation 页面切换
 
-`<animation>` 是 `<slide>` 的最后一个子元素（`style` → `data` → `note` → `animation`），内部最多放一个 `<transition>`。
+`<animation>` 是 `<slide>` 的最后一个子元素（`style` → `data` → `note` → `animation`）。内部先放可选的 `<transition>`，再放可选的 `<timeline>`；两者可以独立存在。
 
 ```xml
 <animation>
@@ -707,7 +756,107 @@ Chevron（横向阶段中的一个步骤）：
 
 - 不写 `<animation>`（或写一个空的 `<animation/>`）表示不覆盖页面切换，沿用继承结果，**不等于关闭切换**。
 - `type="none"` 才是显式关闭切换；它不接受 `durationMs`，也不接受任何效果参数。
-- 参数写错时两条路径的表现不同：**改写**（`+update-slide` / `+replace-slide`）**整单拒绝**，服务端报 `reject rewrite: invalid transition`，整页改动一起丢；**新建**则跳过这个切换、只留静态页面。按上表填写该类型实际支持的参数；`--no-lint` 不会改变接口对非法切换参数的处理。
+- 参数写错时，服务端可能丢弃不适用的参数、按该效果默认值归一化，并继续应用页面的其它修改。必须按上表填写该类型实际支持的参数；本地 lint 保持严格，避免请求成功但切换效果与输入不一致。
+- `slides-flip` 在线 Slides 可用，但导出 PPTX 时切换效果会丢失；需要交付 PPTX 时不要使用。
+- `morph`、`page-curl-double`、`page-curl-single` 和 `peel-off` 导出 PPTX 时依赖 Office 扩展；不支持这些扩展的客户端会降级为 fade，且降级效果不保证保留原时长。
+
+### 元素动画 timeline
+
+**使用建议**
+
+已根据用户要求或当前 style 确定使用元素动画后，按已有内容选择效果。用户指定效果和顺序时优先遵循，未指定时参考下表。
+
+| 内容 | 推荐效果与 `type` | 怎么选 |
+|---|---|---|
+| 正文、答案 | Appear 直接出现（`entrance-appear`）、Fade 淡入（`entrance-fade-in`）、Wipe 擦入（`entrance-wipe-in`） | 优先直接出现或淡入，需要按方向逐步显示时可用擦入。 |
+| 图片、人物插画 | Fade 淡入、Zoom 缩放（`entrance-zoom-in`）、Fly In 飞入（`entrance-fly-in`）、Float In 浮入（`entrance-float-in`） | 一般用淡入，突出主体可缩放，表现来向可飞入或浮入。 |
+| 关键数字、重点内容 | Zoom 缩放、Pulse 脉冲（`emphasis-pulse`）、Teeter 轻微摇摆（`emphasis-teeter`） | 出现时可缩放，讲到已显示的内容时可强调一次。用于少量重点。 |
+| 需要旋转的图形 | Spin 旋转（`emphasis-spin`）、Grow & Turn 放大并旋转（`entrance-grow-turn`） | 用户要求或旋转有助于解释内容时使用。 |
+| 需要消失的临时内容 | Fade Out 淡出（`exit-fade-out`）、Fly Out 飞出（`exit-fly-out`） | 如讲完后收起临时提示，后面还要看的条件和证据继续保留。 |
+
+- 播放顺序跟随原有讲解顺序，每次点击对应一个完整意思。需要思考或讨论时用 `on-click`，配套图文用 `same-time-as-previous` 同步出现，同一步中连续演示的内容可用 `after-previous` 衔接。
+- 同页尽量使用相近的时长和少量效果，避免长时间等待、反复旋转、弹跳或剧烈飞入。
+- 两个元素同时出现，可以分别设置同步播放。两个元素作为整体翻转时，先放进同一个顶层 `<group refId="pair">`，再给组加一条效果，例如 `<effect targetRef="pair" type="entrance-swivel-in" timing="on-click"/>`。XML 未提供自定义转轴坐标。
+- 需要分别控制显示时机的步骤或标注，应各自成为 `<data>` 的直接元素或顶层组。组内成员随组一起播放。
+
+Motion Path 和 Color Pulse 当前不在支持的效果枚举中。完整效果与参数见 [`<effect>`](slides_xml_schema_index.md#effect)，按需检索具体定义。
+
+**XML 写法**
+
+元素动画通过“元素 `refId` + 页面 `<timeline>` 中的 `<effect targetRef="..."/>`”关联。`id` 是服务端持久身份，`refId` / `targetRef` 只用于当前 slide 的关系解析；创建新页时不必预先知道任何真实 RecordId。
+
+**动画只作用于 `targetRef` 指向的元素及其内部内容。** 视觉上叠放的独立元素不会自动关联：给背景形状绑定动画，不会带动其上的独立文本、图片或标注。需要同时播放时，分别绑定效果并用 `same-time-as-previous` 同步，或对包含它们的顶层 `<group>` 绑定动画。shape 的 `<content>` 随该 shape 播放，无需另行绑定。
+
+```xml
+<data>
+  <shape refId="title" type="text" topLeftX="80" topLeftY="72" width="760" height="80">
+    <content fontSize="36"><p>季度报告</p></content>
+  </shape>
+  <shape refId="hero" type="round-rect" topLeftX="80" topLeftY="180" width="360" height="220"/>
+</data>
+<animation>
+  <timeline>
+    <effect targetRef="title" type="entrance-fade-in" timing="on-click" durationMs="500"/>
+    <effect targetRef="hero" type="entrance-fly-in" timing="after-previous" durationMs="600" direction="from-bottom"/>
+  </timeline>
+</animation>
+```
+
+**元素与 effect 属性**
+
+| 位置 | 属性 | 必需 | 说明 |
+|------|------|------|------|
+| `<data>` 的直接子元素 | `refId` | 否 | 当前 slide 内的非空逻辑引用键；被动画引用时必须填写。当前页元素树内唯一；可写在 `shape`、`line`、`polyline`、`img`、`table`、`icon`、`embed`、`chart`、`group` 或导出用的 `undefined` 上。 |
+| `<effect>` | `targetRef` | 是 | 目标元素的 `refId`；必须指向同一页 `<data>` 内的直接元素。 |
+| `<effect>` | `type` | 是 | canonical kebab-case 动画效果。完整枚举见 schema index 的 [`<effect>`](slides_xml_schema_index.md#effect)；不要写内部 camelCase 枚举名。 |
+| `<effect>` | `id` | 否 | 已有 AnimationBlock 的持久 ID；Create 可省略，Get XML / Rewrite 应保留。 |
+| `<effect>` | `timing` | 否 | `on-click`（默认）/ `same-time-as-previous` / `after-previous`。 |
+| `<effect>` | `durationMs` | 否 | 整数毫秒，范围 `0`–`600000`，默认 `1000`。 |
+| `<effect>` | `delayMs` | 否 | 整数毫秒，范围 `0`–`60000`，默认 `0`。 |
+| `<effect>` | `repeatCount` | 否 | `1`–`1000`，省略表示 `1`。 |
+
+**时间线与并发组**
+
+| `timing` | 语义 |
+|------|------|
+| `on-click` | 等待下一次点击；开始新的点击步骤和并发组。 |
+| `same-time-as-previous` | 与前一个 effect 同时开始；加入前一个并发组。 |
+| `after-previous` | 前一个并发组完成后自动开始；开始新的顺序并发组。 |
+
+- effect 的 XML 顺序就是播放顺序；`durationMs`、`delayMs`、`repeatCount` 不改变所属并发组。
+- 新生成 timeline 的第一项应使用 `on-click`。首项使用其它 timing 虽可被兼容读取，但会得到 lint 诊断。
+- 同一并发组内同一个 `targetRef` 只能有一个效果；重复时数据会保留，但播放阶段只使用最后一个 effect 的配置。想让同一元素连续播放多个效果，后一个写 `timing="after-previous"`。
+- Rewrite 时：省略 `<timeline>` 保留已有元素动画；显式 `<timeline/>` 清空本页元素动画；非空 timeline 在所有 effect 校验通过后原子替换。
+- 显式空 timeline 清空动画后，清空前回读到的旧 `effect.id` 已失效；重新创建动画时必须省略这些旧 ID，由服务端分配新 ID。
+
+**效果专属参数**
+
+| 效果 | 参数 | 合法值 |
+|------|------|------|
+| `entrance-wheel-in` / `exit-wheel-out` | `spoke` | `1` / `2` / `3` / `4` / `8` |
+| `emphasis-grow-shrink` | `scaleX` / `scaleY` | 显式整数百分比 `0%`–`9999%`；`100%` 表示原始大小 |
+| `emphasis-spin` | `rotate` | 整数 `-9999`–`9999` 度 |
+| `entrance-split` | `axis` + `mode` | `horizontal` / `vertical`；`in` / `out` |
+| `entrance-box` | `mode` | `in` / `out` |
+| `entrance-random-bars` | `axis` | `horizontal` / `vertical` |
+
+`direction` 必须与 `type` 配套使用；下面没有列出的效果不接受 `direction`。
+
+| 效果 | `direction` 合法值 |
+|------|------|
+| `entrance-fly-in` | `from-bottom` / `from-top` / `from-left` / `from-right` 及四个 `from-*-*` 对角方向 |
+| `entrance-float-in` | `from-bottom` / `from-top` |
+| `entrance-stretch-in` | `across` 或四个正方向 |
+| `entrance-wipe-in` / `entrance-peek-in` | 四个正方向 |
+| `entrance-strips` | 四个 `from-*-*` 对角方向 |
+| `exit-fly-out` | 四个 `to-*` 正方向及四个 `to-*-*` 对角方向 |
+| `exit-float-out` | `to-bottom` / `to-top` |
+| `entrance-basic-swivel-in` / `exit-basic-swivel-out` / `entrance-blinds-in` / `exit-blinds-out` | `horizontal` / `vertical` |
+| `entrance-zoom-in` / `exit-zoom-out` | `object-center` / `slide-center` |
+| `entrance-basic-zoom-in` | `in` / `in-from-screen-center` / `in-slightly` / `out` / `out-from-screen-bottom` / `out-slightly` |
+| `exit-basic-zoom-out` | `out` / `out-to-screen-center` / `out-slightly` / `in` / `in-to-screen-bottom` / `in-slightly` |
+
+`entrance-appear` / `exit-disappear` 的实际播放时长会归一为 `1ms`；`entrance-appear` 的实际 delay 至少为 `50ms`。这些是播放器兼容规则，不要靠它们表达普通的时间线节奏。
 
 ## 完整示例
 
@@ -775,8 +924,8 @@ Chevron（横向阶段中的一个步骤）：
           <p>经营回顾与计划（示例）</p>
         </content>
       </shape>
-      <shape type="text" topLeftX="80" topLeftY="200" width="520" height="180">
-        <content textType="body" fontSize="16">
+      <shape type="text" topLeftX="80" topLeftY="180" width="520" height="320">
+        <content textType="body" fontSize="16" lineSpacing="multiple:2" verticalAlign="top" autoFit="no-auto-fit">
           <p>数据与计划</p>
           <ul>
             <!-- citation: [1] -->

@@ -72,6 +72,8 @@ def main() -> int:
             raise ValueError("JSON 根节点必须是对象")
 
         budget = number(data.get("total_budget"), "total_budget")
+        reserved_funds = number(data.get("reserved_funds", 0), "reserved_funds")
+        available_budget = budget - reserved_funds
         currency = data.get("currency", "CNY")
         if not isinstance(currency, str) or not 3 <= len(currency.strip()) <= 8:
             raise ValueError("currency 必须是 3–8 个字符")
@@ -135,6 +137,8 @@ def main() -> int:
             "ok": True,
             "currency": currency,
             "budget": budget,
+            "reserved_funds": reserved_funds,
+            "available_budget": round(available_budget, 2),
             "items": normalized_items,
             "known_totals_by_tier": {key: round(value, 2) for key, value in totals.items()},
             "known_committed_subtotal": round(known_committed, 2),
@@ -147,6 +151,15 @@ def main() -> int:
             ),
             "remaining_after_committed": (
                 None if committed_total is None else round(budget - committed_total, 2)
+            ),
+            "remaining_after_committed_and_reserve": (
+                None if committed_total is None else round(available_budget - committed_total, 2)
+            ),
+            "committed_and_reserve_over_budget": (
+                None if committed_total is None else committed_total + reserved_funds > budget
+            ),
+            "with_optional_and_reserve_over_budget": (
+                None if with_optional_total is None else with_optional_total + reserved_funds > budget
             ),
             "missing_price_items_by_tier": missing_by_tier,
             "complete": not any(missing_by_tier.values()),

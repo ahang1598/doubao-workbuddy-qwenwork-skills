@@ -231,16 +231,6 @@ def _time_latitude(seed=27):
     return {"times": times, "latitudes": latitudes, "matrix": matrix}
 
 
-def _umap(seed=28):
-    rng = _rng(seed)
-    centers = (("C0", -3.0, 0.0), ("C1", 2.1, 3.0), ("C2", 3.1, -2.0))
-    return [
-        {"x": _r(rng.gauss(cx, 0.65), 3), "y": _r(rng.gauss(cy, 0.65), 3), "cluster": name}
-        for name, cx, cy in centers
-        for _ in range(60)
-    ]
-
-
 def _volcano(seed=29, n=120):
     """Significance grows with |log2FC| so the corners hold labelled hits."""
     rng = _rng(seed)
@@ -282,11 +272,6 @@ def _contour():
         [_r(math.cos(math.pi / 6 + j * math.pi / 9) * math.cos((i - 12) * 5 * math.pi / 48), 3) for j in range(25)]
         for i in range(25)
     ]
-
-
-def _parallel_samples(seed=32):
-    rng = _rng(seed)
-    return [{"group": "AB"[i % 2], "values": [_r(rng.gauss(0.9, 1.1), 3) for _ in range(5)]} for i in range(60)]
 
 
 def _fit_points(seed=33):
@@ -437,20 +422,6 @@ EXAMPLES: dict[str, dict] = {
         "stage_labels": ["曝光", "点击", "注册", "试用", "付费", "续费"],
         "stage_descriptions": ["首页展示", "点击落地页", "完成注册", "7 天内试用", "首单付费", "次月续费"],
     },
-    "gantt": {
-        "tasks": [
-            ["设计评审", 0, 2, 0],
-            ["原型开发", 2, 7, 1],
-            ["内部测试", 7, 10, 1],
-            ["用户研究", 4, 8, 0],
-            ["正式开发", 10, 16, 1],
-            ["压力测试", 16, 18, 1],
-            ["发布准备", 18, 20, 0],
-        ],
-        "weeks": 20,
-        "critical_index": 1,
-        "milestones": [[10, "原型完成"], [20, "正式发布"]],
-    },
     "grouped_bar": {
         "categories": ["T0", "T1", "T2"],
         "series": [["Control", [[1, 2, 3], [2, 3, 4], [3, 4, 5]]], ["Treated", [[2, 3, 4], [4, 5, 6], [5, 6, 7]]]],
@@ -515,10 +486,6 @@ EXAMPLES: dict[str, dict] = {
     },
     "nyquist_bode": {"nyquist_points": [[i, _r(0.3 * i * (10 - i)), _r(100 / (i + 1), 8)] for i in range(11)]},
     "pairs": {"data": _pairs(), "variables": ["a", "b", "c"]},
-    "parallel_coords": {
-        "axes": [["m1", ""], ["m2", ""], ["m3", "ms"], ["m4", "$"], ["m5", ""]],
-        "samples": _parallel_samples(),
-    },
     "percent_grid": {"options": [["非常满意", 32], ["基本满意", 44], ["一般", 15], ["不太满意", 7], ["非常不满意", 2]]},
     "phase_diagram": {
         "regions": [
@@ -559,21 +526,6 @@ EXAMPLES: dict[str, dict] = {
         ],
         "x_title": "Market share",
         "y_title": "Growth rate",
-    },
-    "radar": {
-        "axes": [
-            {"name": "Speed", "min": 0, "max": 10},
-            {"name": "Accuracy", "min": 0, "max": 100},
-            {"name": "Recall", "min": 0, "max": 1},
-            {"name": "F1", "min": 0, "max": 1},
-            {"name": "Latency", "min": 0, "max": 500},
-            {"name": "Cost", "min": 0, "max": 1000},
-        ],
-        "series": [
-            {"name": "Model A", "values": [9.25, 94.86, 0.89, 0.08, 296.01, 423.75]},
-            {"name": "Model B", "values": [5.3, 13.03, 0.19, 0.44, 110.52, 455.03]},
-            {"name": "Model C", "values": [0.25, 8.58, 0.71, 0.42, 256.32, 734.21]},
-        ],
     },
     "raincloud": {"groups": _VIOLIN_GROUPS},
     "ridge": {
@@ -616,15 +568,6 @@ EXAMPLES: dict[str, dict] = {
         "volume": [0, 5, 10, 15, 20, 25, 30, 35, 40],
         "ph_or_response": [2, 2.5, 3, 3.7, 5, 9, 11, 11.5, 12],
         "equivalence_points": [23],
-    },
-    "umap_cluster": {
-        "points": _umap(),
-        "marker_data": {
-            "genes": ["GENE1", "GENE2", "GENE3"],
-            "clusters": ["C0", "C1", "C2"],
-            "mean_expr": [[0.5, 0.9, 0.5], [0.9, 0.5, 0.9], [0.5, 0.9, 0.5]],
-            "pct_expr": [[20, 45, 70], [45, 70, 20], [70, 20, 45]],
-        },
     },
     "upset": {
         "sets": {

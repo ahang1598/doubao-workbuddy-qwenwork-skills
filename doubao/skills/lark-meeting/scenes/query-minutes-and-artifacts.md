@@ -38,6 +38,7 @@ lark-cli minutes +detail --minute-tokens <minute_token> --summary --todo --chapt
 
 - 可选 `--summary`、`--todo`、`--chapter`、`--keyword`、`--transcript`。
 - 不传产物 flag 只返回基础信息和可能存在的顶层 `note_id`。
+- 所需产物正在生成中或没有有效内容时，携带 `meeting_id` 转交 [lark-meeting-realtime](../../lark-meeting-realtime/SKILL.md) 尝试查询会议内容；无关联 `meeting_id` 时如实说明。
 - 用户只要现成总结、待办或章节时，返回对应 AI 产物。
 - 用户要求提炼、重新总结、分析或复盘时，只读取 Transcript 并基于原始发言独立分析；禁止照搬 `--summary`。
 

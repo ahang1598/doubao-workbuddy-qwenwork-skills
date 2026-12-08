@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -37,6 +38,41 @@ def find_cycle(graph):
     return None
 
 
+def validate_presentation_timing(timing):
+    """Validate an explicit budget; free-text timing remains a manual check."""
+    if not isinstance(timing, dict):
+        return ["presentation_timing must be an object"]
+    errors = []
+
+    def seconds(value, path, *, positive=False):
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or value < 0 or (positive and value == 0)):
+            errors.append(f"{path} must be finite {'positive' if positive else 'non-negative'} seconds")
+            return None
+        return value
+
+    budget = seconds(timing.get("budget_seconds"), "presentation_timing.budget_seconds", positive=True)
+    buffer = seconds(timing.get("buffer_seconds"), "presentation_timing.buffer_seconds")
+    segments = timing.get("segments")
+    total = 0
+    if not isinstance(segments, list) or not segments:
+        errors.append("presentation_timing.segments must be a non-empty list")
+    else:
+        for index, segment in enumerate(segments, 1):
+            prefix = f"presentation_timing.segments[{index}]"
+            if not isinstance(segment, dict):
+                errors.append(f"{prefix} must be an object")
+                continue
+            if not isinstance(segment.get("label"), str) or not segment["label"].strip():
+                errors.append(f"{prefix}.label must be a non-empty string")
+            value = seconds(segment.get("seconds"), f"{prefix}.seconds", positive=True)
+            if value is not None:
+                total += value
+    if not errors and budget is not None and buffer is not None and total + buffer > budget + 1e-9:
+        errors.append(f"presentation timing exceeds budget: segments={total:g}s + buffer={buffer:g}s > budget={budget:g}s")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Validate TaskPlan IDs, dependencies, cycles, and rubric coverage."
@@ -56,6 +92,8 @@ def main() -> int:
 
     errors: list[str] = []
     warnings: list[str] = []
+    if "presentation_timing" in payload:
+        errors.extend(validate_presentation_timing(payload["presentation_timing"]))
     ids: list[str] = []
     for index, task in enumerate(tasks, start=1):
         if not isinstance(task, dict):
@@ -78,9 +116,9 @@ def main() -> int:
             errors.append(
                 f"{task_id or f'tasks[{index}]'}.acceptance_criteria must be a non-empty list"
             )
-        if not isinstance(task.get("rubric_links", []), list):
+        if not isinstance(task.get("rubric_links"), list):
             errors.append(f"{task_id or f'tasks[{index}]'}.rubric_links must be a list")
-        if not isinstance(task.get("depends_on", []), list):
+        if not isinstance(task.get("depends_on"), list):
             errors.append(f"{task_id or f'tasks[{index}]'}.depends_on must be a list")
 
     duplicates = sorted({task_id for task_id in ids if ids.count(task_id) > 1})

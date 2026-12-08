@@ -290,20 +290,22 @@ def _legend_items(ex, x, y, items, size, gap):
     return x
 
 
-def size_legend(ex, x, y, values, to_r, label_lines=(), fmt_v=lambda v: fmt(v), size=10.5, ax=None):
-    """Nested-circle area legend for bubble charts; to_r is the chart's value→radius function.
-    ax=<the bubble axes>: a compact one-line legend in the header row above the plot (left of any colour legend) —
-    "气泡=…：○ 1,200  ○ 200" with small circles — so nothing sits inside the plot. x / y are then ignored."""
+def size_legend(ex, x=0, y=0, values=(), to_r=None, label_lines=(), fmt_v=lambda v: fmt(v), size=10.5, ax=None,
+                text=None):
+    """Text-only bubble size note ("圆圈大小代表数字大小", no sample circles).
+    ax=<the bubble axes>: placed in the header row above the plot (left of any colour legend) so nothing sits inside the
+    plot; otherwise placed at (x, y). Extra positional args (values, to_r, label_lines, fmt_v) are accepted for
+    compatibility."""
     ex.size_legend_drawn = True
+    zh = _zh_ex(ex, *(label_lines or ()), getattr(ax, "_xtitle", "") if ax is not None else "",
+                getattr(ax, "_ytitle", "") if ax is not None else "")
+    note = text or ("圆圈大小代表数字大小" if zh else "Bubble size represents value")
+    need = tw(note, size)
     if ax is not None:
-        lab = " ".join(label_lines) if label_lines else ""
         left_end = ax.x + (tw(getattr(ax, "_ytitle", "") or "", size) + 24 if getattr(ax, "_ytitle", "") else 0)
         used = [e["box"] for e in ex.reg if e.get("tag") == "legend" and e["box"][1] < ax.y]
-        right_lim = min([b[0] for b in used] + [ax.x + ax.w]) - 16
-        rs = [min(to_r(v), 9.0) for v in sorted(values, reverse=True)]
-        need = (tw(lab, size) + 8 if lab else 0) + sum(2 * r + 6 + tw(fmt_v(v), size) + 12 for r, v in zip(rs, sorted(values, reverse=True)))
+        right_lim = min([b[0] for b in used] + [ax.x + ax.w]) - 8
         cx = max(left_end, right_lim - need)
-        cy = ax.y - 10 - size * 0.33
         base_y = ax.y - 10
         if right_lim - need < left_end:   # header row taken (y title + colour legend): a free plot corner instead
             from ._page import _ov
@@ -316,33 +318,14 @@ def size_legend(ex, x, y, values, to_r, label_lines=(), fmt_v=lambda v: fmt(v), 
                              (ax.x + ax.w - need - 4, ax.y + ax.h - 20), (ax.x + 6, ax.y + ax.h - 20)):
                 if x0_ >= ax.x and not any(_ov((x0_ - 2, y0_ - 2, x0_ + need + 2, y0_ + 18), b) for b in busy):
                     cx, base_y = x0_, y0_ + 13
-                    cy = base_y - size * 0.33
                     break
-        if lab:
-            ex.text(cx, base_y, lab, size=size, fill=ex.C["sub"])
-            cx += tw(lab, size) + 8
-        x_start = cx
-        for r, v in zip(rs, sorted(values, reverse=True)):
-            ex.circle(cx + r, cy, r, "none", stroke=ex.C["context"], width=0.8, register=False)
-            ex.text(cx + 2 * r + 4, base_y, fmt_v(v), size=size, fill=ex.C["sub"])
-            cx += 2 * r + 6 + tw(fmt_v(v), size) + 12
-        ex.occupy((x_start - (tw(lab, size) + 8 if lab else 0), base_y - 14, cx, base_y + 8), "mark", "legend")
-        return cx, base_y + 8
-    for i, ln in enumerate(label_lines):
-        ex.text(x, y + i * 13, ln, size=size)
-    lx = x + (max((tw(l, size) for l in label_lines), default=0) + 16 if label_lines else 0)
-    rmax = max(to_r(v) for v in values)
-    base = y - size * 0.8 + 2 * rmax + 2
-    cx, vx = lx + rmax, lx + 2 * rmax + 14
-    for v in sorted(values, reverse=True):
-        r = to_r(v)
-        ex.circle(cx, base - r, r, "none", stroke=ex.C["context"], width=0.8, register=False)
-        ty = base - 2 * r
-        ex.line(cx, ty, vx - 3, ty, stroke=ex.C["context"], width=0.6, tag="leader")
-        ex.text(vx, ty + 4, fmt_v(v), size=size, fill=ex.C["sub"])
-    right = vx + max(tw(fmt_v(v), size) for v in values)
-    ex.occupy((x, y - size, right, base), "mark", "legend")
-    return right, base
+        ex.text(cx, base_y, note, size=size, fill=ex.C["sub"])
+        ex.occupy((cx, base_y - size, cx + need, base_y + 4), "mark", "legend")
+        return cx + need, base_y + 4
+    base_y = max(y, size * 0.8 + 0.5)
+    ex.text(x, base_y, note, size=size, fill=ex.C["sub"])
+    ex.occupy((x, base_y - size, x + need, base_y + 4), "mark", "legend")
+    return x + need, base_y + 4
 
 
 def axis_arrow_title(ex, x, y_top, y_bot, lines, size=11):
@@ -1752,8 +1735,8 @@ def waterfall(ax, centers, bw, steps, colors=None, values=True, value_fmt=lambda
     colour neg — the same colour for every step of one direction. A 4th item colours a delta bar only when every delta
     step has one (e.g. one colour per initiative) or the step is named in focus= (label or labels); a partial mix of own
     colours is dropped. Totals must equal start + deltas (raises otherwise); two steps of exactly equal size and
-    opposite sign are reported by check() as a likely plug. Dashed connectors. share=True adds each delta's share of the
-    net change under its value ("占 42%"). Returns top y per step."""
+    opposite sign are reported by check() as a likely plug. Dashed connectors. share=True draws a bottom row of ovals
+    (ellipses) under the x-axis category labels showing each delta's share of the net change. Returns top y per step."""
     C = ax.s.C
     colors = colors or {"total": C["main"], "up": C["accent"], "down": C["neg"]}
     run, tops, prev = 0.0, [], None
@@ -1762,14 +1745,14 @@ def waterfall(ax, centers, bw, steps, colors=None, values=True, value_fmt=lambda
     _bridge_plug(ax.s, steps, value_fmt)
     net = sum(st[2] for st in steps if st[0] == "delta") or None
     ds = [st[2] for st in steps if st[0] == "delta"]
-    if share and ds and min(ds) < 0 < max(ds):   # mixed signs: "占 324% / −249%" of the net change reads as nonsense
+    if share and ds and min(ds) < 0 < max(ds):   # mixed signs: "324% / −249%" of the net change reads as nonsense
         share = "gross"
-    zh = any(ord(ch) > 0x2E80 for st in steps for ch in str(st[1]))   # follow the step labels
     from ._page import FACTS
     fact = {"kind": "bridge", "items": [(str(st[1]), float(st[2])) for st in steps if st[0] == "delta"]}
     FACTS.append(fact)
     ax.s.__dict__.setdefault("facts", []).append(fact)   # f.publish(ex=…) reads the exhibit's own facts
     _bridge_residual(ax.s, [(str(st[1]), st[2]) for st in steps if st[0] == "delta"], value_fmt)
+    share_dots = []
     for i, ((kind, lab, v, own), cx) in enumerate(zip(steps, centers)):
         if kind == "total":
             if i > 0 and abs(v - run) > 0.005 * max(abs(v), 1):
@@ -1796,14 +1779,39 @@ def waterfall(ax, centers, bw, steps, colors=None, values=True, value_fmt=lambda
             txt = value_fmt(v) if kind == "total" else _bridge_value(v, value_fmt)
             ax.s.text(cx, ax.sy(hi) - 5, txt, size=10.5, weight=700 if kind == "delta" else 400, anchor="middle",
                       fill=C["ink"])
-            if share and kind == "delta" and net:
-                same = [d for d in ds if (d >= 0) == (v >= 0)]
-                base = sum(same) if share == "gross" else net   # mixed: share among same-direction drivers
-                lab_ = (f"占增量 {v / base:.0%}" if v >= 0 else f"占减量 {v / base:.0%}") if share == "gross" else f"占 {v / net:.0%}"
-                ax.s.text(cx, ax.sy(hi) - 19, (lab_ if zh else f"{v / base:.0%}"), size=10,
-                          fill=C["sub"], anchor="middle")
-    if share and net:
+        if share and kind == "delta" and net:
+            same = [d for d in ds if (d >= 0) == (v >= 0)]
+            base = sum(same) if share == "gross" else net   # mixed: share among same-direction drivers
+            if base:
+                pct_val = abs(v / base) if share == "gross" else (v / net)
+                pct_txt = (f"+{pct_val:.0%}" if v >= 0 else f"−{pct_val:.0%}") if share == "gross" else f"{pct_val:.0%}"
+                share_dots.append((cx, pct_txt, color))
+    if share_dots:
+        from ._page import lint_w
         ax.s.notes += 1
+        step_x = min((abs(centers[j + 1] - centers[j]) for j in range(len(centers) - 1)), default=60)
+        sz = 9.0 if step_x < 38 else 9.5
+        need_w = max(max(tw(t, sz, True), lint_w(t, sz, True)) for _, t, _ in share_dots) + 14.0
+        rx_oval = min(max(need_w / 2, 16.0), max(step_x / 2 - 2.0, 12.0))
+        ry_oval = min(round((sz + 9.0) / 2, 1), rx_oval - 3.5)
+        state = {"drawn": False}
+
+        def _draw_shares(dots=share_dots, rx=rx_oval, ry=ry_oval, size=sz):
+            if state["drawn"]:
+                return
+            state["drawn"] = True
+            ex_ = ax.s
+            cy = min(ax.below + ry + 1, ex_.h - ry - 1.5)
+            for cx_, txt_, col_ in dots:
+                ex_.add(f'<ellipse cx="{cx_:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#FFFFFF" '
+                        f'stroke="{col_}" stroke-width="1.1"/>')
+                ex_._add("mark", (cx_ - rx, cy - ry, cx_ + rx, cy + ry), "oval")
+                ex_.text(cx_, cy + size * 0.36, txt_, size=size, weight=700, fill=col_, anchor="middle",
+                         register=False)
+            ax.below = cy + ry + 4
+
+        ax._after_xlabels = list(getattr(ax, "_after_xlabels", ())) + [_draw_shares]
+        ax.s.queue.append(dict(priority=-1, panel=ax.s._panel, fn=_draw_shares))
     return tops
 
 

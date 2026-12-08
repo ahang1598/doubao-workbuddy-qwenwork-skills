@@ -24,13 +24,9 @@ from build_registration_checklist import (
 
 REQUIRED_HEADINGS = [
     "## 适用范围与结论",
-    "## 关键缺口",
     "## 分阶段执行清单",
     "## 材料总表",
-    "## 冲突与待确认项",
     "## 来源台账",
-    "## Tool 与数据授权状态",
-    "## 隐私与使用限制",
 ]
 
 
@@ -96,8 +92,6 @@ def main() -> int:
     unapproved_emails = detect_unapproved_output_emails(text, allowed_public_emails(data))
     if unapproved_emails:
         issues.append("清单含未获准的邮箱地址：" + ", ".join(unapproved_emails))
-    if "密码" not in text or "验证码" not in text:
-        warnings.append("隐私限制未显式覆盖密码和验证码")
     warnings.extend(input_warnings)
 
     if args.strict:

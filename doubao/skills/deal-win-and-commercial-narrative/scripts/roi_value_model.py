@@ -174,7 +174,7 @@ def run_gates(payload: dict, artifact_receipts: Any = None) -> dict:
 def calculate_scenario(name: str, data: Any) -> dict:
     unknowns: List[dict] = []
     if not isinstance(data, dict):
-        return {"scenario": name, "status": "unknown", "unknowns": [{"field": name, "reason": "scenario_missing"}]}
+        return {"scenario": name, "status": "unknown", "net_outcome": "unknown", "unknowns": [{"field": name, "reason": "scenario_missing"}]}
     drivers = data.get("benefit_drivers")
     costs = data.get("costs")
     if not isinstance(drivers, list) or not drivers:
@@ -219,6 +219,7 @@ def calculate_scenario(name: str, data: Any) -> dict:
             }
         )
 
+    net_outcome = "unknown"
     if unknowns:
         net_value = None
         roi = None
@@ -226,6 +227,7 @@ def calculate_scenario(name: str, data: Any) -> dict:
     else:
         net = total_benefit - total_cost
         net_value = number(net)
+        net_outcome = "loss" if net < 0 else "surplus" if net > 0 else "break_even"
         roi = None if total_cost == 0 else float(net / total_cost)
         status = "ok" if total_cost > 0 else "not_computable"
         if total_cost == 0:
@@ -240,6 +242,7 @@ def calculate_scenario(name: str, data: Any) -> dict:
         "total_benefit": None if unknowns else number(total_benefit),
         "total_cost": None if unknowns else number(total_cost),
         "net_value": net_value,
+        "net_outcome": net_outcome,
         "roi": roi,
         "unknowns": unknowns,
     }
@@ -307,7 +310,8 @@ def calculate(payload: dict, out_dir: Optional[Path] = None) -> Tuple[dict, dict
         "core_results": {
             name: {
                 "status": result["status"],
-                "net_value": result["net_value"],
+                "net_value": result.get("net_value"),
+                "net_outcome": result["net_outcome"],
                 "roi": result["roi"],
             }
             for name, result in results.items()
@@ -391,6 +395,21 @@ def finalize(payload: dict) -> dict:
     checks["claim_ids"] = {
         "extra": sorted(candidate_claim_ids - approved_claim_ids),
         "passed": candidate_claim_ids <= approved_claim_ids,
+    }
+    # A reused ID cannot carry changed text, evidence scope, type or metadata.
+    approved_rows = [row for row in approved.get("claims") or [] if isinstance(row, dict)]
+    candidate_rows = [row for row in candidate.get("claims") or [] if isinstance(row, dict)]
+    approved_by_id = {row.get("claim_id"): row for row in approved_rows}
+    candidate_by_id = {row.get("claim_id"): row for row in candidate_rows}
+    changed_ids = sorted(
+        claim_id for claim_id, row in candidate_by_id.items()
+        if claim_id in approved_by_id and canonical(row) != canonical(approved_by_id[claim_id])
+    )
+    unique_ids = (len(approved_by_id) == len(approved_rows)
+                  and len(candidate_by_id) == len(candidate_rows))
+    checks["claim_content"] = {
+        "changed": changed_ids, "unique_ids": unique_ids,
+        "passed": not changed_ids and unique_ids,
     }
     accepted = (
         approved_claim_gate["passed"]

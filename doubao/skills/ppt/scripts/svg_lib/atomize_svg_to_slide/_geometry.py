@@ -268,25 +268,31 @@ def scale_local_path(value: str, factor: float) -> str:
     return " ".join(result)
 
 
+def orientation_matrix(element):
+    """Restore the native orientation hints around the SVG element's own anchor."""
+    kind = element.tag.split("}")[-1]
+    if kind == "rect":
+        cx = number(element.get("x", "0")) + number(element.get("width", "0")) / 2
+        cy = number(element.get("y", "0")) + number(element.get("height", "0")) / 2
+    elif kind == "text":
+        cx, cy = number(element.get("x", "0")), number(element.get("y", "0"))
+    else:
+        cx, cy = number(element.get("cx", "0")), number(element.get("cy", "0"))
+    orientation = rotate(number(element.get("data-atom-angle", "0")))
+    if element.get("data-atom-flip-y") == "true":
+        orientation = orientation.then(Matrix(d=-1))
+    return translate(cx, cy).then(orientation).then(translate(-cx, -cy))
+
+
 def transform_element(element: ET.Element, matrix: Matrix) -> ET.Element:
     result = copy.deepcopy(element)
     name = result.tag.split("}")[-1]
     own = result.get("transform", "")
     # Compose orientation already introduced by marker expansion.
     if matrix != Matrix() and ("data-atom-angle" in result.attrib or "data-atom-flip-y" in result.attrib):
-        if name == "rect":
-            cx = number(result.get("x", "0")) + number(result.get("width", "0")) / 2
-            cy = number(result.get("y", "0")) + number(result.get("height", "0")) / 2
-        elif name == "text":
-            cx = number(result.get("x", "0"))
-            cy = number(result.get("y", "0"))
-        else:
-            cx = number(result.get("cx", "0"))
-            cy = number(result.get("cy", "0"))
-        orientation = rotate(number(result.attrib.pop("data-atom-angle", "0")))
-        if result.attrib.pop("data-atom-flip-y", "false") == "true":
-            orientation = orientation.then(Matrix(d=-1))
-        matrix = matrix.then(translate(cx, cy)).then(orientation).then(translate(-cx, -cy))
+        matrix = matrix.then(orientation_matrix(result))
+        result.attrib.pop("data-atom-angle", None)
+        result.attrib.pop("data-atom-flip-y", None)
     if own:
         matrix = matrix.then(parse_transform(own))
     if not matrix.similarity:

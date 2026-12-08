@@ -192,10 +192,10 @@ def _arc_extrema(current, values):
 
 
 def path_bounds(d):
-    """Geometric x/y/min/max bounds, shared by drawing, paints and conversion."""
+    """Geometric bounds from path text or already parsed absolute commands."""
     points = []
     current = start = (0, 0)
-    for op, values in path_segments(d):
+    for op, values in path_segments(d) if isinstance(d, str) else d:
         if op == "M":
             current = start = tuple(values)
             continue

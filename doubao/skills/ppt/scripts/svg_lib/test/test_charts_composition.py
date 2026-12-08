@@ -1,4 +1,4 @@
-"""Composite / heterogeneous panels, radar & chord, and clinical panels."""
+"""Composite / heterogeneous panels, chord, and clinical panels."""
 
 import json
 import math
@@ -25,7 +25,6 @@ from ..charts._categorical import sample_summary
 from ..charts._composition_panels import _connections, _prepare
 from ..charts.pairs import correlation
 from ..charts.volcano import classify_volcano
-from ..charts.radar import make_radar
 from ..charts.sankey import draw_sankey, make_sankey
 from ..charts.swimmer import make_swimmer, render_swimmer_plot, swimmer_height, swimmer_state
 
@@ -596,7 +595,7 @@ class PanelsTests(unittest.TestCase):
 
 
 # ====================================================================================================
-# Embedding contracts for radar and chord charts.
+# Embedding contracts for chord charts.
 # ====================================================================================================
 
 
@@ -606,22 +605,7 @@ def validate(svg):
     return validate_embedded_svgs(root)
 
 
-class RadarAndChordTests(unittest.TestCase):
-    def test_radar_ranges_facets_and_missing_profiles(self):
-        axes = [
-            {"name": "A", "min": 0, "max": 100},
-            {"name": "B", "min": -5, "max": 5},
-            {"name": "C", "min": 1e12, "max": 1e12 + 4},
-        ]
-        svg = make_radar(axes, [{"name": "S", "facet": f, "values": [50, 0, 1e12 + 2]} for f in ["I", "II"]])
-        radii = [float(e.get("data-radius")) for e in elements(svg, "radar-point")]
-        self.assertEqual(len(set(radii)), 1)
-        self.assertFalse(validate(svg))
-        svg = make_radar([{"name": n, "min": 0, "max": 4} for n in ["a", "b", "c", "d"]], [{"values": [1, None, 2, 3]}])
-        for e in elements(svg, "radar-profile"):
-            self.assertEqual(e.get("fill"), "none")
-            self.assertNotIn("Z", e.get("d"))
-
+class ChordTests(unittest.TestCase):
     def test_chord_tracks_and_dispatch(self):
         svg = draw_sankey(
             {

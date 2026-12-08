@@ -1072,9 +1072,8 @@ TRANSITION_BOOLEANS = ("true", "false")
 # only uses one subset of it -- push takes 4 edges, wipe takes 8, gallery takes 2, and split's
 # direction is in/out (horizontal/vertical is its orientation). XSD cannot express "the allowed
 # values change with type", so it happily accepts <transition type="split" direction="horizontal"/>
-# and the server rejects it later: the rewrite path ("reject rewrite: invalid transition") throws
-# away the whole page edit, and the create path drops the transition and keeps a static page.
-# This table is what catches that before the model submits.
+# and the server may silently discard or normalize the invalid parameter while applying the rest of
+# the page edit. This table catches that before submission so success cannot hide a changed effect.
 #
 # references/xml/xml-schema-quick-ref.md's "animation 页面切换" table must stay row-for-row equal to
 # this one (xml_lint_test.py parses it and asserts), otherwise quick-ref teaches the model markup
@@ -1202,7 +1201,7 @@ def transition_param_issues(element: ET.Element, path: str) -> list[dict[str, An
                     "hint": (
                         f'<transition type="{effect}"> allows {param}: {", ".join(allowed)}. The schema enum '
                         f"for {param} is the union across all transition types, so this value only applies to "
-                        "other types; the server rejects the whole page edit rather than fix it up."
+                        "other types; the server may discard or normalize this value, so fix it before submission."
                     ),
                 }
             )
@@ -1229,9 +1228,9 @@ def validate_transition_semantics(root: ET.Element) -> list[dict[str, Any]]:
     """Flag <transition> nodes whose parameters do not match their type.
 
     The schema layer checks structure and single-attribute enums; it cannot check that a parameter
-    applies to the declared type, nor that its value falls inside that type's subset. Either mistake
-    makes the rewrite path reject the entire page edit ("reject rewrite: invalid transition") and the
-    create path drop the transition, so they are errors here -- same level as sxsd_invalid_enum.
+    applies to the declared type, nor that its value falls inside that type's subset. The server may
+    discard or normalize either mistake while applying the rest of the page, so they remain errors
+    here -- same level as sxsd_invalid_enum -- to preserve the requested effect.
 
     Two codes:
     - transition_param_not_applicable -- the type does not take this parameter at all
@@ -1260,6 +1259,275 @@ def validate_transition_semantics(root: ET.Element) -> list[dict[str, Any]]:
                 if xml_local_name(transition.tag) != "transition":
                     continue
                 issues.extend(transition_param_issues(transition, path))
+    return issues
+
+
+ELEMENT_ANIMATION_SPECIAL_PARAMS = frozenset({"direction", "spoke", "scaleX", "scaleY", "rotate", "axis", "mode"})
+ELEMENT_ANIMATION_PARAM_TYPES = {
+    "entrance-wheel-in": frozenset({"spoke"}),
+    "exit-wheel-out": frozenset({"spoke"}),
+    "emphasis-grow-shrink": frozenset({"scaleX", "scaleY"}),
+    "emphasis-spin": frozenset({"rotate"}),
+    "entrance-split": frozenset({"axis", "mode"}),
+    "entrance-box": frozenset({"mode"}),
+    "entrance-random-bars": frozenset({"axis"}),
+    "entrance-fly-in": frozenset({"direction"}),
+    "entrance-float-in": frozenset({"direction"}),
+    "entrance-stretch-in": frozenset({"direction"}),
+    "entrance-wipe-in": frozenset({"direction"}),
+    "entrance-peek-in": frozenset({"direction"}),
+    "entrance-strips": frozenset({"direction"}),
+    "exit-fly-out": frozenset({"direction"}),
+    "exit-float-out": frozenset({"direction"}),
+    "entrance-basic-swivel-in": frozenset({"direction"}),
+    "exit-basic-swivel-out": frozenset({"direction"}),
+    "entrance-blinds-in": frozenset({"direction"}),
+    "exit-blinds-out": frozenset({"direction"}),
+    "entrance-zoom-in": frozenset({"direction"}),
+    "exit-zoom-out": frozenset({"direction"}),
+    "entrance-basic-zoom-in": frozenset({"direction"}),
+    "exit-basic-zoom-out": frozenset({"direction"}),
+}
+ELEMENT_ANIMATION_DIRECTION_VALUES = {
+    "entrance-fly-in": frozenset(
+        {
+            "from-bottom",
+            "from-top",
+            "from-left",
+            "from-right",
+            "from-bottom-left",
+            "from-bottom-right",
+            "from-top-left",
+            "from-top-right",
+        }
+    ),
+    "entrance-float-in": frozenset({"from-bottom", "from-top"}),
+    "entrance-stretch-in": frozenset({"across", "from-bottom", "from-top", "from-left", "from-right"}),
+    "entrance-wipe-in": frozenset({"from-bottom", "from-top", "from-left", "from-right"}),
+    "entrance-peek-in": frozenset({"from-bottom", "from-top", "from-left", "from-right"}),
+    "entrance-strips": frozenset({"from-bottom-left", "from-bottom-right", "from-top-left", "from-top-right"}),
+    "exit-fly-out": frozenset(
+        {
+            "to-bottom",
+            "to-top",
+            "to-left",
+            "to-right",
+            "to-bottom-left",
+            "to-bottom-right",
+            "to-top-left",
+            "to-top-right",
+        }
+    ),
+    "exit-float-out": frozenset({"to-bottom", "to-top"}),
+    "entrance-basic-swivel-in": frozenset({"horizontal", "vertical"}),
+    "exit-basic-swivel-out": frozenset({"horizontal", "vertical"}),
+    "entrance-blinds-in": frozenset({"horizontal", "vertical"}),
+    "exit-blinds-out": frozenset({"horizontal", "vertical"}),
+    "entrance-zoom-in": frozenset({"object-center", "slide-center"}),
+    "exit-zoom-out": frozenset({"object-center", "slide-center"}),
+    "entrance-basic-zoom-in": frozenset(
+        {"in", "in-from-screen-center", "in-slightly", "out", "out-from-screen-bottom", "out-slightly"}
+    ),
+    "exit-basic-zoom-out": frozenset(
+        {"out", "out-to-screen-center", "out-slightly", "in", "in-to-screen-bottom", "in-slightly"}
+    ),
+}
+
+
+def validate_element_animation_semantics(root: ET.Element) -> list[dict[str, Any]]:
+    """Validate page-local element-animation references and runtime-only diagnostics."""
+    root_name = xml_local_name(root.tag)
+    if root_name == "slide":
+        numbered_slides = [(1, root)]
+    elif root_name == "presentation":
+        numbered_slides = list(enumerate((child for child in root if xml_local_name(child.tag) == "slide"), start=1))
+    else:
+        return []
+
+    def normalize_ref(raw: str) -> str:
+        return " ".join(raw.split())
+
+    issues: list[dict[str, Any]] = []
+    for slide_number, slide_root in numbered_slides:
+        ref_ids: dict[str, str] = {}
+        target_ref_ids: set[str] = set()
+        for data in slide_root:
+            if xml_local_name(data.tag) != "data":
+                continue
+
+            def collect_ref_ids(element: ET.Element, path: str, targetable: bool) -> None:
+                tag = xml_local_name(element.tag)
+                raw_ref_id = element.attrib.get("refId")
+                if raw_ref_id is not None:
+                    ref_id = normalize_ref(raw_ref_id)
+                    if not ref_id:
+                        issues.append(
+                            {
+                                "level": "error",
+                                "code": "element_animation_blank_reference",
+                                "tag": tag,
+                                "attr": "refId",
+                                "path": path,
+                                "message": f"refId on <{tag}> must contain a non-whitespace reference value",
+                                "hint": "Use a non-empty refId, or omit it when this element is not referenced.",
+                            }
+                        )
+                    elif ref_id in ref_ids:
+                        issues.append(
+                            {
+                                "level": "error",
+                                "code": "element_animation_duplicate_ref_id",
+                                "tag": tag,
+                                "attr": "refId",
+                                "path": path,
+                                "message": f'refId "{ref_id}" is already used by another data element on slide {slide_number}',
+                                "hint": "Give every referenced data element a distinct refId within this slide.",
+                            }
+                        )
+                    else:
+                        ref_ids[ref_id] = path
+                        if targetable:
+                            target_ref_ids.add(ref_id)
+
+                if tag != "group":
+                    return
+                child_counts: dict[str, int] = {}
+                for child in element:
+                    child_tag = xml_local_name(child.tag)
+                    child_counts[child_tag] = child_counts.get(child_tag, 0) + 1
+                    collect_ref_ids(
+                        child,
+                        f"{path}/{child_tag}[{child_counts[child_tag]}]",
+                        False,
+                    )
+
+            local_counts: dict[str, int] = {}
+            for element in data:
+                tag = xml_local_name(element.tag)
+                local_counts[tag] = local_counts.get(tag, 0) + 1
+                collect_ref_ids(
+                    element,
+                    f"slide[{slide_number}]/data/{tag}[{local_counts[tag]}]",
+                    True,
+                )
+
+        for animation in slide_root:
+            if xml_local_name(animation.tag) != "animation":
+                continue
+            for timeline in animation:
+                if xml_local_name(timeline.tag) != "timeline":
+                    continue
+                effect_ids: set[str] = set()
+                targets_in_group: set[str] = set()
+                for index, effect in enumerate(timeline, start=1):
+                    if xml_local_name(effect.tag) != "effect":
+                        continue
+                    path = f"slide[{slide_number}]/animation/timeline/effect[{index}]"
+                    raw_effect_id = effect.attrib.get("id")
+                    effect_id = normalize_ref(raw_effect_id) if raw_effect_id is not None else None
+                    if effect_id:
+                        if effect_id in effect_ids:
+                            issues.append(
+                                {
+                                    "level": "error",
+                                    "code": "element_animation_duplicate_effect_id",
+                                    "tag": "effect",
+                                    "attr": "id",
+                                    "path": path,
+                                    "message": f'effect id "{effect_id}" is duplicated on slide {slide_number}',
+                                    "hint": "Keep every effect id unique within this slide, or omit id when creating new effects.",
+                                }
+                            )
+                        effect_ids.add(effect_id)
+
+                    raw_target_ref = effect.attrib.get("targetRef")
+                    target_ref = normalize_ref(raw_target_ref) if raw_target_ref is not None else None
+                    if raw_target_ref is not None and not target_ref:
+                        issues.append(
+                            {
+                                "level": "error",
+                                "code": "element_animation_blank_reference",
+                                "tag": "effect",
+                                "attr": "targetRef",
+                                "path": path,
+                                "message": "targetRef on <effect> must contain a non-whitespace reference value",
+                                "hint": "Point targetRef at a non-empty refId on a direct child of <data>.",
+                            }
+                        )
+                    if target_ref and target_ref not in target_ref_ids:
+                        issues.append(
+                            {
+                                "level": "error",
+                                "code": "element_animation_unknown_target_ref",
+                                "tag": "effect",
+                                "attr": "targetRef",
+                                "path": path,
+                                "message": f'targetRef "{target_ref}" does not match a data-element refId on slide {slide_number}',
+                                "hint": "Add the matching refId to a direct child of <data>, or point targetRef at an existing refId.",
+                            }
+                        )
+
+                    timing = effect.attrib.get("timing", "on-click")
+                    if index == 1 and timing != "on-click":
+                        issues.append(
+                            {
+                                "level": "warning",
+                                "code": "element_animation_first_timing",
+                                "tag": "effect",
+                                "attr": "timing",
+                                "path": path,
+                                "message": f'first effect uses timing="{timing}" instead of the recommended on-click',
+                                "hint": 'Use timing="on-click" for the first generated effect unless compatibility requires otherwise.',
+                            }
+                        )
+                    if timing != "same-time-as-previous":
+                        targets_in_group = set()
+                    if target_ref and target_ref in targets_in_group:
+                        issues.append(
+                            {
+                                "level": "warning",
+                                "code": "element_animation_conflicting_target",
+                                "tag": "effect",
+                                "attr": "targetRef",
+                                "path": path,
+                                "message": f'targetRef "{target_ref}" has multiple effects in one concurrent group',
+                                "hint": 'Use timing="after-previous" for sequential effects on one target; playback otherwise keeps the last configuration.',
+                            }
+                        )
+                    if target_ref:
+                        targets_in_group.add(target_ref)
+
+                    effect_type = effect.attrib.get("type")
+                    if effect_type is None:
+                        continue
+                    accepted_params = ELEMENT_ANIMATION_PARAM_TYPES.get(effect_type, frozenset())
+                    for param in ELEMENT_ANIMATION_SPECIAL_PARAMS & effect.attrib.keys():
+                        if param not in accepted_params:
+                            issues.append(
+                                {
+                                    "level": "warning",
+                                    "code": "element_animation_param_not_applicable",
+                                    "tag": "effect",
+                                    "attr": param,
+                                    "path": path,
+                                    "message": f'{param} does not apply to effect type "{effect_type}"',
+                                    "hint": "Remove it; the runtime falls back to the effect default for unsupported optional parameters.",
+                                }
+                            )
+                    direction = effect.attrib.get("direction")
+                    allowed_directions = ELEMENT_ANIMATION_DIRECTION_VALUES.get(effect_type)
+                    if direction and allowed_directions and direction not in allowed_directions:
+                        issues.append(
+                            {
+                                "level": "warning",
+                                "code": "element_animation_param_value_not_applicable",
+                                "tag": "effect",
+                                "attr": "direction",
+                                "path": path,
+                                "message": f'direction "{direction}" does not apply to effect type "{effect_type}"',
+                                "hint": "Use one of: " + ", ".join(sorted(allowed_directions)),
+                            }
+                        )
     return issues
 
 
@@ -5114,6 +5382,38 @@ RULE_METADATA: dict[str, dict[str, Any]] = {
         "name": "transition_parameter_value_within_type_subset",
         "comparison": "out_of_subset_value_count == 0",
     },
+    "element_animation_duplicate_ref_id": {
+        "name": "element_animation_ref_ids_are_unique_within_slide",
+        "comparison": "duplicate_count == 0",
+    },
+    "element_animation_duplicate_effect_id": {
+        "name": "element_animation_effect_ids_are_unique_within_slide",
+        "comparison": "duplicate_count == 0",
+    },
+    "element_animation_unknown_target_ref": {
+        "name": "element_animation_targets_resolve_to_data_elements",
+        "comparison": "unknown_target_count == 0",
+    },
+    "element_animation_blank_reference": {
+        "name": "element_animation_references_are_non_empty_tokens",
+        "comparison": "blank_reference_count == 0",
+    },
+    "element_animation_conflicting_target": {
+        "name": "concurrent_element_animation_targets_are_unique",
+        "comparison": "conflict_count == 0",
+    },
+    "element_animation_first_timing": {
+        "name": "first_element_animation_waits_for_click",
+        "comparison": "first_timing == on-click",
+    },
+    "element_animation_param_not_applicable": {
+        "name": "element_animation_parameter_applies_to_its_type",
+        "comparison": "inapplicable_parameter_count == 0",
+    },
+    "element_animation_param_value_not_applicable": {
+        "name": "element_animation_parameter_value_within_type_subset",
+        "comparison": "out_of_subset_value_count == 0",
+    },
 }
 
 
@@ -5380,6 +5680,7 @@ def lint_xml(xml: str, source_path: str | None = None) -> dict[str, Any]:
     iconpark_issues = validate_iconpark_icon_types(root)
     chart_dimension_issues = validate_chart_value_semantics(root)
     transition_issues = validate_transition_semantics(root)
+    element_animation_issues = validate_element_animation_semantics(root)
     top_level_issues = [
         normalize_issue(issue, None, {})
         for issue in [
@@ -5388,6 +5689,7 @@ def lint_xml(xml: str, source_path: str | None = None) -> dict[str, Any]:
             *iconpark_issues,
             *chart_dimension_issues,
             *transition_issues,
+            *element_animation_issues,
         ]
     ]
     if any(issue["level"] == "error" for issue in top_level_issues):

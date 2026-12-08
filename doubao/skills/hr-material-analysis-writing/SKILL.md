@@ -5,99 +5,81 @@ description: Use when the user asks to process HR-related materials by drafting,
 
 # HR Material Analysis and Writing
 
-Use this skill for HR and organization-management deliverables where the answer must stay grounded in supplied materials: official documents, performance plans, union election texts, payroll/attendance comparisons, staffing lists, candidate/resume materials, HR policies, and iterative formal rewrites.
+Use this skill for HR and organization-management deliverables grounded in supplied materials: official documents, performance plans, union election texts, payroll/attendance comparisons, staffing lists, candidate/resume materials, HR policies, and iterative formal rewrites.
 
 ## 1. Identify the task and delivery type
 
-Classify the request before drafting: 公文/议案/工作方案, 汇报材料/方案重写, 履历或简历精简, 名单统计, 薪酬或考勤比对, 绩效指标/PBC, 组织风险分析, or 约束汇总.
+Classify the request: 公文/议案/工作方案, 汇报材料/方案重写, 履历或简历精简, 名单统计, 薪酬或考勤比对, 绩效指标/PBC, 组织风险分析, or 约束汇总. Use only the relevant steps below; a short rewrite does not need a visible analysis workflow.
 
 Concrete conventions:
 - For 工会增补选举材料, preserve the document role: `议案` asks representatives to审议/确认, `选举办法` defines voting rules, and `前置上工会委员会审议的工作方案` sets the internal committee process before the大会.
-- For绩效管理材料, map content into the user-provided policy frame rather than inventing a new one: examples include `分类设标`, `分级考评`, `双向绑定`, `3+1考核体系`, `岗位认领+个人承诺+差异化设定`.
-- For table/calculation tasks, identify the unit that changes the result: `姓名` for payroll matching, `部门/学历/方向` for校招名单统计, `岗位/人数/职级` for组织架构, and horizontal date headers plus `OT1/OT2` for考勤区间统计.
+- For 绩效管理材料, use the user-provided policy frame and terminology. Do not import a different framework or a previous case's weights, headcounts, dates, or procedures.
+- For table/calculation tasks, identify the matching and aggregation units: e.g. staff identifier or confirmed unique姓名 for payroll, 部门/学历/方向 for recruitment lists, 岗位/人数/职级 for organization charts, horizontal date headers and category labels for attendance.
 
 ## 2. Recover materials and previous constraints
 
-Collect the original text, attachments, quoted prior drafts, user corrections, formatting preferences, prohibited phrases, and known unresolved blanks before producing a final artifact.
+Collect original text, attachments, prior drafts, user corrections, formatting preferences, prohibited phrases, and unresolved blanks. Latest explicit user decisions govern the rewrite; retain earlier constraints that have not been superseded.
 
 Concrete conventions:
-- Treat explicit user deletions as locked constraints: `不要五位一体`, `不要服务对象`, `800万元不提了`, `99%数据不加回`, and `第四部分洁净实验室缺改造效果：不加回` must not reappear in later drafts.
-- For工会材料, carry forward fixed facts and dates separately: `原有代表31名`, `3名代表离职`, `实有代表28名`, `增补代表3名`, `增补工会委员会委员1名`, `8月4日`启动代表增补, `8月11日`启动委员增补, `8月底`大会暂定.
-- For facts under dispute, trace the source before rewriting: `收入800余万元` was challenged as unsupported, so delete or mark it待确认 instead of smoothing it into the text.
+- Treat explicit deletions as locked constraints. Do not restore a deleted claim through a synonym, substitute statistic, or an earlier draft.
+- Separate each date's event and status: material截止日, 拟送审日, 已批准日, 下发日, and 试行起止日. A planned submission is not approval, and distribution does not start a trial unless the user says so. Do not add `经研究决定` or a `自下发之日起` clause without support.
+- Record which policy terms are fixed and which details may be made clearer. Making a draft executable permits clearer steps and calculation paths, not new entitlements, sanctions, authority, scope, or linkage to other personnel decisions. Put consequential proposals outside the operative text and label them as proposals only when they are useful.
 
 ## 3. Extract facts, constraints, and calculation口径
 
-Build a source ledger with four labels: 原文事实, 用户新增事实, 合理推断, 待用户确认. Do not merge these labels in the final text unless the user explicitly confirms.
+Internally distinguish 原文事实, 用户新增事实, 合理推断, and 待确认. Keep source locations for disputed or consequential claims; a short, self-contained task need not produce a separate ledger. Do not present inference as confirmed fact.
 
 Concrete conventions:
-- For工会选举, record procedure thresholds exactly: meetings require attendance reaching `应到会代表三分之二以上`; a candidate is elected only if赞成票 `超过应到会代表半数`; `监票人1名` and `计票人1名` are elected/pushed by the meeting and `候选人不得担任监票人、计票人`.
-- For代表结构, keep percentage constraints numeric: `中层以上管理人员代表占比不超过20%`, `一线职工代表占比不低于60%`, `女职工代表占比不低于30%`, and note whether增补后仍满足.
-- For岗位分类考评, preserve supplied weights because changing them changes scoring: 机关综合科室 `40/30/15/15`, 基层监管分局 `40/30/15/15`, 行政执法业务科室 `50/25/15/10`, 政务服务窗口 `50/30/10/10`.
-- For工资实发数对账, normalize both sides before comparing: clean `姓名`备注/空格/日期, handle异体字/别名, compare金额 only after both columns are `round2` to分, then classify as金额差异、人员缺失、姓名差异、尾差.
+- For 工会选举, extract attendance/election thresholds, differential candidate requirements, 监票/计票 eligibility, publicity period, term, quotas and representative composition from the applicable supplied materials. Preserve `以上`, `超过`, `不低于`, and `不超过` exactly; do not substitute a remembered example's numbers. Flag an uncertain procedural basis for verification.
+- For performance arrangements, record each group's scoring items and weights, then the department/individual contribution formula. Keep independent records, scored dimensions, and referral to an existing accountability procedure distinct. If checks are explicitly outside scoring, do not feed them back as a scoring reference or deduction; preserve any separately retained scored dimension. Do not extend a stated restriction on one linkage to promotion or other unmentioned decisions.
+- For payroll, preserve raw names and amounts, then apply the supplied cleaning, alias and precision rules. Merge name variants only with evidence of identity; check duplicate keys before matching. Follow the specified rounding method on each side before subtracting; do not silently substitute bankers' rounding or round only the total.
+- Retain a missing-record marker separately from a real zero. Use zero for missing-side reconciliation only when the口径 permits, without asserting that the person was actually paid zero. State the difference direction and reconcile individual differences with both totals.
 
 ## 4. Cross-check and gate uncertain content
 
-Before drafting or calculating, reconcile conflicts across materials. If a critical field is missing, ask a targeted question or list the assumption; do not silently finalize.
+Reconcile conflicts before drafting or calculating. Ask a targeted question only if missing information blocks a reliable deliverable; otherwise complete supported parts and identify the specific unresolved field.
 
 Concrete conventions:
-- If a方案 uses weekday labels, verify date consistency instead of copying: evidence included `2026年8月12日（星期三）` and `2026年8月11日（星期二）`; check that calendar labels match the date before output.
-- For project/fact materials, do not upgrade status beyond the source: `8.11日开标了` is not `招投标完成`; `计划年内运抵现场安装调试` differs from `已运抵呼和浩特`; use the latest confirmed wording only.
-- For payroll and attendance, rerun total checks after cleaning: totals by `姓名` match count, unmatched names, and `round2` amount differences must reconcile with the reported exceptions.
-- For考勤公式, confirm horizontal headers are real Excel dates before using date filters;区间统计 should combine date-range conditions with班次 conditions through `SUMPRODUCT`, and output `OT1`/`OT2` separately.
+- Check a date's weekday when using it. Keep the reporting cutoff distinct from the later meeting date; do not invent intervening progress.
+- Preserve status, modality, scope, and negation: planned completion is not completion, an approved budget is not money received, and no commitment to expansion is not a decision prohibiting expansion. Do not strengthen tentative plans into definite arrangements. Use later confirmed records for the fields they actually update.
+- For payroll, distinguish observed amount differences from causes and payment entitlement. Use neutral wording such as `清单A比清单B高/低` and `某方无记录`; do not infer `多计/少发/误付` or a truncation cause from a sign or a small amount alone. State what requires verification. Any correction/payment suggestion must be conditional on that verification and the applicable process.
+- For attendance, confirm real date headers, category row, hour ranges and interval input cells. Match range shapes; include both interval endpoints when requested and keep categories separate. If a reader shows a workbook as empty or header-only, check the actual worksheet data range before concluding that data is absent.
 
 ## 5. Structure the deliverable
 
-Choose a structure that matches the document type, then fill only with supported content.
+Choose the structure for the requested document, then fill it with supported content.
 
 Concrete conventions:
-- 公文/议案 usually follows `依据—背景—事项/程序—恳请事项—落款日期`;工会方案 adds `增补名额`, `代表条件`, `候选人产生`, `选举方式`, `时间安排`, `工作要求`.
-- 绩效汇报 should use a total-sub structure; for the supplied performance plan, write around `分类设标：优化岗位指标权重配置`, `分级考评：细化干部层级考评标准`, and `双向绑定：深化团队个人绩效联动`, and add `政治素质考核` only where the user requested `3+1考核体系`.
-- 统计表 should use dimensions from the material, not generic labels:校招名单按 `部门/学历/方向` 聚合;组织架构按 `岗位/人数/职级` 抽取;企业调研名单按领导原文和用户补充的 `三档标准` 写建议列.
-- 简历/专家履历精简 keeps only material tied to the target: for硅乳液访谈, retain `公司/职位/产品/下游应用/研发协作`, and remove弱相关的业绩、团队、回款.
+- 公文/议案 can follow `依据—背景—事项/程序—恳请事项—落款日期`; a 工会方案 may need quotas, eligibility, candidate generation, voting, timetable and responsibilities when relevant. Do not fabricate legal bases, signatories or a drafting date to fill a template.
+- For performance instructions, connect scope and timing, group weights, task/indicator confirmation, score calculation, separately handled matters, and feedback. Add only steps needed to explain the agreed mechanism. Use the supplied policy headings when requested, without forcing every task into them.
+- For statistics, use the material's dimensions: recruitment by 部门/学历/方向, organization charts by 岗位/人数/职级, or a supplied prioritization standard for a recommendation column.
+- For resume/expert summaries, retain experience relevant to the target: employer, role, products, applications and collaboration where useful. Remove unrelated activities and achievements without inventing expertise or outcomes.
 
 ## 6. Generate text, tables, or formulas
 
-Draft in a formal but usable style. When calculating, expose the matching and precision rules so the user can audit the result.
+Draft in a formal but usable style. Deliver the requested finished text first. Keep extraction, validation and loading commentary internal unless asked; show only the口径 or uncertainty needed to use the result.
 
 Concrete conventions:
-- In official HR/organization texts, avoid parallel wording defects the user flagged: do not write paired clichés like `开创...新模式，探索...新路径` if they sound redundant; fix punctuation where one sentence incorrectly joins `2024年10月获管委会批复` and `落实经费410万元` with only a semicolon.
-- For工会委员补选, use `无记名投票` and `差额选举`; when `应选1名`, `正式候选人2名` satisfies the supplied differential setup, while `初步人选3名` remains a candidate-generation fact.
-- For工资对账 outputs, include at least these columns when exceptions exist: `姓名`, `左侧金额`, `右侧金额`, `差额`, `异常类型`; amount comparison uses `round2` on both sides before `差额`.
-- For考勤区间公式, make cell ranges replaceable and state old-version Excel compatibility if using `SUMPRODUCT`; do not assume dynamic array functions are available.
+- Honor length, paragraph count and requested format. A short summary normally needs only the summary; a requested one-paragraph revision explanation should be one paragraph and describe the actual final text. Do not append a generic workflow, deletion report or self-assessment.
+- Avoid repetitive official clichés, incomplete predicates and faulty punctuation. Reorganizing prose must not change the agreed mechanism or factual meaning.
+- For payroll exceptions, include `姓名/匹配标识`, both amounts, signed difference, and exception type, plus a concise口径. Separate nonzero differences from identity/format issues with zero difference; do not count them as additional money discrepancies. A static snapshot is acceptable unless an updateable workbook is requested; do not claim formulas or recomputation that were not implemented.
+- For attendance formulas, give directly copyable formulas with the actual ranges, first output cell, and fill-down direction. Lock header/interval references and let the employee row change. Use a compatible function such as `SUMPRODUCT` or `SUMIFS` according to layout and target Excel version; explain ordinary entry and synchronized range extension briefly. Do not require macros, dynamic arrays or another Skill when ordinary formulas suffice.
 
 ## 7. Final QC and handoff
 
-Before delivery, check factual totals, chronological order, role names, percentages, document titles, and user-stated禁忌. Include risks and待确认项 when they affect legality, counting, or official wording.
-
-Concrete conventions:
-- 工会材料 QC must verify `31-3=28`,增补后代表数 `28+3=31`, `公示5个工作日`, `任期与第二届工会会员代表大会届期一致`, and whether `消防技术事业部1名/认证（双碳）事业部1名/计量检测事业部1名` all have names filled.
-- 绩效指标 QC must ensure the four岗位权重 groups each sum to `100%`; if adding `政治素质考核` to a `3+1考核体系`, state whether it is independent or included in existing weights.
-- 文稿 QC must check title hierarchy,称谓,间隔号, date format, and grammar; if the user says a sentence is半句话, complete the predicate rather than only deleting the unsupported number.
-- For legal/procedural HR text, state that the draft is based on supplied materials and common procedure; when法规适用不确定, ask the user to verify with the union, HR legal counsel, or主管部门.
+Check only the aspects relevant to this task, internally, before delivery:
+- Reconcile counts, amounts, quotas and percentages. For elections, check headcount changes and supplied composition requirements; for performance, check group weights and contribution layers separately without changing their bases.
+- Read body, tables, formula and revision explanation together for contradictions. Check dates by event and decision status, and any score/record/accountability boundary. Remove unsupported boilerplate rather than letting it override a fixed term.
+- Check titles, roles, date format, grammar and still-active user deletions. Complete a broken sentence rather than merely removing an unsupported figure.
+- For actual files, open/read the saved content and inspect affected ranges or layout with available tools. When a table spans pages, check table readability, page breaks and repeat headers where supported. Do not claim rendering or recalculation from file existence alone; state a material verification limit briefly outside the formal text.
 
 ## 8. Iterate without losing constraints
 
-When the user corrects the draft, first identify which constraint changed, then update the artifact and preserve all still-active constraints.
-
-Concrete conventions:
-- If the user says `重新说`, `内容全换`, or `小标题换一下`, change structure and wording, but keep fixed facts like `12315投诉处置质效`, `两品一械`, `2026年5月提拔9名干部`, or already-confirmed names unless the user also deletes them.
-- If the user challenges accuracy (`你写的，不知道在哪个材料里看到的`), stop polishing and re-open the source ledger: unsupported figures such as `800余万元` move to待确认/删除, not to a rephrased factual claim.
-- If the user supplies newer status wording, prefer it over the previous draft: `探测器和望远镜主体均已研制完成，测试合格交付` plus `望远镜主体已运到呼和浩特` supersedes earlier generic `计划年内运抵现场安装调试`.
+Identify what changed, update the artifact, and preserve all still-active constraints. `重新说`, `内容全换`, or `小标题换一下` changes wording or structure, not fixed facts. When accuracy is challenged, recheck the source and delete or mark unsupported claims rather than polishing them into apparent facts. Apply newer status wording only to the relevant fields; retain confirmed details and previous deletions elsewhere.
 
 ## Boundaries
 
-- Do not invent facts, headcounts, quotas, dates, legal bases, performance achievements, names, salaries, or attendance records.
-- Keep personal information minimal: use `姓名` only when matching payroll/list data requires it; avoid exposing unrelated salary,履历,身份证,家庭 or contact details.
-- Official HR, union, personnel, and制度 drafts are not legal opinions; flag uncertain法规 or程序 items for verification.
-- For data tasks, always state cleaning口径, matching key, precision rule, and exception categories.
-- If materials are missing, structures are unclear, or口径 conflicts, ask for the missing file/field or list assumptions instead of producing a false final.
-
-## Example
-
-User asks: “根据两个议案拟一个前置上工会委员会审议的工作方案，8月底开大会，时间暂定。”
-
-Response approach:
-1. Extract fixed facts:增补代表 `3名`,增补委员 `1名`,代表名额分配到 `消防技术事业部/认证（双碳）事业部/计量检测事业部`, `8月4日` and `8月11日` as two启动节点.
-2. Build the方案 as committee pre-review material, not a大会表决议案.
-3. Preserve procedure thresholds: `三分之二以上` attendance, `超过应到会代表半数` elected, `5个工作日`公示.
-4. Mark blanks such as missing代表姓名 or正式候选人名单 as待填，不编造.
+- Do not invent facts, headcounts, quotas, dates, legal bases, performance achievements, names, salaries, attendance records, approvals or policy decisions.
+- Keep personal information minimal. Include names when needed for matching or the requested deliverable; omit unrelated salary, identity, family or contact information.
+- Official HR, union, personnel and制度 drafts are not legal opinions. Flag a specific uncertain法规 or程序 for verification with the responsible HR/union/主管部门, without adding a legal disclaimer to every ordinary rewrite.
+- For data tasks, make the operative cleaning/matching/precision口径 and exceptions auditable. If inputs or tools are unavailable, say what remains unverified and still provide the supported result; do not invent completed checks or attachments.

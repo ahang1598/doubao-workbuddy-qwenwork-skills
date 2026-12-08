@@ -289,7 +289,7 @@ def axis_caption(title, unit="", chart_title=None):
     # Already stated: "(h)" in the title, or a multi-glyph unit word ("ROC-AUC") — not 分 inside 得分.
     # "(%，越高越好)" / "(%, higher is better)" already states the unit inside a qualified bracket.
     stated = re.search(r"[(（\[]\s*" + re.escape(unit) + r"\s*[)）\]，,;；、]", title) if unit else None
-    if not unit or stated or (len(unit) > 2 and unit in title):
+    if not unit or stated or (unit in ("%", "％") and title.endswith(("%", "％"))) or (len(unit) > 2 and unit in title):
         return title
     if title:
         return f"{title} ({unit})"
@@ -388,20 +388,26 @@ def number_label(value, *, compact=False):
     return str(value)
 
 
-def uniform_value_labels(values, *, cap=2):
-    """Value-label texts sharing one decimal count (the series' max, capped at ``cap``): 6 / 5.5 → "6.0" / "5.5"."""
+def uniform_value_labels(values, *, cap=None):
+    """Share decimal places; normally use at most two, unless a smaller gap matters."""
     values = [None if v is None else finite(v, "number") for v in values]
 
     def places(v):
         text = precise_number(v)
         if "e" in text:
-            return cap
+            return 2 if cap is None else cap
         return len(text.split(".", 1)[1]) if "." in text else 0
 
     present = [v for v in values if v is not None]
     if not present or any(abs(v) >= 1e7 for v in present):
         return [None if v is None else precise_number(v) for v in values]
-    decimals = min(cap, max(places(v) for v in present))
+    decimals = max(places(v) for v in present)
+    if cap is None:
+        distinct = sorted(set(present))
+        if any(b - a < 0.01 for a, b in zip(distinct, distinct[1:])):
+            return [None if v is None else precise_number(v, decimals=decimals) for v in values]
+        cap = 2
+    decimals = min(cap, decimals)
     out = []
     for v in values:
         if v is None:

@@ -5,14 +5,13 @@ from __future__ import annotations
 import math
 from xml.sax.saxutils import quoteattr
 
-from .._common import _estimate_label_width_px, _ink_on_bg, _pick_series_colors, _punchy_title_ink, _resolve_palette
+from .._common import _ink_on_bg, _pick_series_colors, _punchy_title_ink, _resolve_palette
 from ._academic_rigor import BBox
 from ._categorical import (
     _pairwise,
     draw_reference_line,
     interval_kind_label,
     interval_note_text,
-    normalize_records,
     normalize_reference_lines,
 )
 from ._chart_layout import ChartLayout, finite, p_label, precise_number, readable_annotation_color, wrap_lines
@@ -39,7 +38,7 @@ def _negative(value, location):
     number = finite(value, location)
     if number < 0:
         raise ValueError(
-            f"grouped_bar 不支持负值 (negative value)：{location} = {number:g}。"
+            f"此视图不支持负值 (negative value)：{location} = {number:g}。"
             "请改用支持正负数轴的原生柱状图或原生折线图，保留原值、区间和零线；"
             "不要取绝对值、截为零或平移数据。"
         )
@@ -95,37 +94,17 @@ def coerce_series(series):
     return out
 
 
-def validate_nonnegative(categories, series, *, line_series=None, value_domain=None, error_kind="SEM"):
-    """Check observations before reducing them; do not hide a negative in a mean."""
-    for raw in series:
-        name, cells = (raw["name"], raw["values"]) if isinstance(raw, dict) else raw
-        for ci, cell in enumerate(cells):
-            where = f"series={name!r}, category={categories[ci] if ci < len(categories) else ci!r}"
-            if cell is None:
-                continue
-            if isinstance(cell, dict):
-                for key in ("value", "mean", "lo", "hi"):
-                    if key in cell:
-                        _negative(cell[key], where + ", " + key)
-                samples = cell.get("replicates", [])
-            else:
-                if not isinstance(cell, (tuple, list)):
-                    raise TypeError(
-                        f"each grouped_bar cell must be a summary dictionary, replicate list, or None：{_SERIES_EXAMPLE}"
-                    )
-                samples = cell
-            for i, value in enumerate(samples):
-                _negative(value, where + f", observation[{i}]")
-    for line in line_series or []:
-        for i, value in enumerate(line["values"]):
-            if value is not None:
-                _negative(value, f"line={line['name']!r}, value[{i}]")
-    if value_domain is not None:
-        if len(value_domain) != 2:
-            raise ValueError("value_domain must contain exactly two bounds")
-        for i, value in enumerate(value_domain):
-            _negative(value, f"value_domain[{i}]")
-    return normalize_records(categories, series, error_kind)
+def validate_nonnegative(records, value_domain):
+    """Distribution and area encodings require nonnegative data throughout."""
+    for r in records:
+        where = f"{r['category']}/{r['name']}"
+        for key in ("value", "lo", "hi"):
+            if key in r:
+                _negative(r[key], where + ", " + key)
+        for v in r["replicates"]:
+            _negative(v, where + ", observation")
+    for bound in value_domain or ():
+        _negative(bound, "value_domain")
 
 
 def _svg_attrs(**values):
@@ -510,35 +489,21 @@ def _intervals_at(categories, names, records, comparisons, options, pal, colors,
     return layout.svg("Grouped observations, point estimates and supplied or computed intervals"), layout
 
 
-def summary_orientation(categories, width):
-    """Cartesian bar orientation for few-value summaries."""
-    slot = max(1.0, (float(width) - 160) / max(1, len(categories)))
-    longest = max(_estimate_label_width_px(str(c), 16) for c in categories)
-    return "horizontal" if len(categories) <= 8 or longest > slot * 0.9 else "vertical"
-
-
-def _bars(categories, names, records, options, pal):
+def _bars(categories, names, options, pal):
     from ._categorical import make_categorical
 
-    lookup = {(r["category"], r["name"]): r for r in records}
-    series = [
-        (name, [None if (c, name) not in lookup else {"value": lookup[(c, name)]["value"]} for c in categories])
-        for name in names
-    ]
-    orientation = summary_orientation(categories, options["width"])
-    horizontal = orientation == "horizontal"
     return make_categorical(
         categories,
-        series,
-        orientation=orientation,
+        options["series"],
+        orientation=options["orientation"],
         summary_values=True,
         # One series needs no legend: the value heading already names it.
         single=len(names) == 1 and options["highlight_series"] is None,
         value_domain=options["value_domain"],
         y_unit=options["y_unit"],
         y_title=options["y_title"],
-        x_title=None if horizontal else options["x_title"],
-        note=_joined(options["x_title"], options["note"]) if horizontal else options["note"],
+        x_title=options["x_title"],
+        note=options["note"],
         title=options["title"],
         subtitle=options["subtitle"],
         figure_label=options["figure_label"],
@@ -550,7 +515,6 @@ def _bars(categories, names, records, options, pal):
         font_family=options["font_family"],
         palette=pal,
         highlight=options["highlight_series"],
-        value_scale=options.get("value_scale", "auto"),
         reference_lines=options.get("reference_lines"),
     )
 
@@ -807,32 +771,16 @@ def render_adaptive(categories, names, records, options):
     samples = any(len(r["replicates"]) > 1 for r in records)
     complete = len(records) == len(categories) * len(names)
     minimum = min(len(r["replicates"]) for r in records)
-    has_tests = options["pairwise_p"] is not None or options["auto_test"] is not None or options["pairs"] is not None
     geometry = (
         options["orientation"] != "vertical" or options["axis_break"] is not None or options["line_series"] is not None
     )
     stacked = options["stack"] not in {None, "none"}
-    if (
-        auto
-        and options["stack"] in {"percent", "stacked"}
-        and not geometry
-        and complete
-        and not intervals
-        and not samples
-        and not has_tests
-    ):
-        mode = "marimekko"
-    elif geometry or stacked or mode == "with_facet_by_series":
-        if not auto and mode not in {"marimekko", "with_facet_by_series"}:
-            raise ValueError(
-                "explicit horizontal, stacked, broken-axis or dual-axis geometry cannot be combined with this adaptive mode"
-            )
-        if mode != "marimekko":
-            for r in records:
-                for key in ("lo", "hi"):
-                    if key in r:
-                        _negative(r[key], f"{r['category']}/{r['name']}, {key}")
+    if mode != "marimekko" and (geometry or stacked or mode == "with_facet_by_series"):
+        if auto or mode in {"bars", "with_facet_by_series"}:
+            if mode == "with_facet_by_series":
+                validate_nonnegative(records, options["value_domain"])
             return None
+        raise ValueError("explicit Cartesian geometry cannot be combined with this adaptive mode")
     comparisons = _pairwise(
         records,
         categories,
@@ -843,26 +791,19 @@ def render_adaptive(categories, names, records, options):
         single=False,
     )
     cross_tests = any(records[a]["category"] != records[b]["category"] for a, b, _ in comparisons)
-    if auto and mode != "marimekko":
+    if auto:
         if complete and minimum >= 5 and not cross_tests and options["show_values"] is not True:
             mode = (
                 "raincloud"
                 if options["show_points"] and minimum >= 20 and all(len(set(r["replicates"])) >= 5 for r in records)
                 else "boxplot"
             )
-        elif (
-            intervals
-            or samples
-            or comparisons
-            or (options["value_domain"] is not None and options["value_domain"][0] != 0)
-        ):
+        elif intervals or samples or comparisons:
             mode = "intervals"
-        elif len(categories) * len(names) > 24 or len(categories) > 12 or len(names) > 4:
-            mode = "intervals" if options["highlight_series"] else "heatmap"
         else:
-            # Few nonnegative summary values: Cartesian bars on a shared value
-            # axis (academic convention).
             mode = "bars"
+    if mode != "bars":
+        validate_nonnegative(records, options["value_domain"])
     if mode in {"bars", "heatmap", "marimekko"} and (intervals or samples or comparisons):
         raise ValueError(f"{mode} would omit observation/interval/comparison evidence; use auto or intervals")
     if mode == "marimekko" and (options["stack"] not in {"stacked", "percent"} or not complete):
@@ -871,7 +812,7 @@ def render_adaptive(categories, names, records, options):
         raise ValueError("Marimekko cannot override explicit horizontal, broken-axis or dual-axis geometry")
     if mode == "marimekko" and options["value_domain"] is not None and tuple(options["value_domain"]) != (0, 100):
         raise ValueError("Marimekko's within-category share axis uses value_domain=(0,100)")
-    if options.get("reference_lines") and auto and mode in {"heatmap", "boxplot", "raincloud"}:
+    if options.get("reference_lines") and auto and mode in {"boxplot", "raincloud"}:
         mode = "intervals"
     if options.get("reference_lines") and mode not in {"bars", "intervals"}:
         raise ValueError(
@@ -895,10 +836,6 @@ def render_adaptive(categories, names, records, options):
             )
         svg = _distribution(categories, names, records, comparisons, mode, options, pal)
     elif mode == "intervals":
-        for r in records:
-            for key in ("lo", "hi"):
-                if key in r:
-                    _negative(r[key], f"{r['category']}/{r['name']}, {key}")
         svg = _intervals(categories, names, records, comparisons, options, pal, colors)
     elif mode == "heatmap":
         if options["highlight_series"]:
@@ -907,5 +844,5 @@ def render_adaptive(categories, names, records, options):
     elif mode == "marimekko":
         svg = _marimekko(categories, names, records, options, pal, colors)
     else:
-        svg = _bars(categories, names, records, options, pal)
+        svg = _bars(categories, names, options, pal)
     return _mark(svg, mode, records)

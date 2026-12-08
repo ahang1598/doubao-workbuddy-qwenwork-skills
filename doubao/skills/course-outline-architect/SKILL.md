@@ -5,121 +5,120 @@ description: 从学员预期转变结果倒推付费在线课程结构，按里�
 
 # Course Outline Architect
 
-Most paid courses are built forward from everything the creator knows, and the result is a 12-hour brain dump that students abandon by module two. Industry completion rates run a brutal 10 to 15 percent, and a course nobody finishes produces no results, no testimonials, and no word of mouth - which quietly kills every future launch. This skill designs the course backward from one transformation, so every module is a milestone and every lesson is one action, and it enforces the scope cuts that make finishing possible.
-
-Install this skill first in the Course Creator Launch System pack. The transformation statement it produces is the raw material for course-sales-page and launch-email-sequence, and the completion targets it sets are what community-engagement-playbook exists to hit.
-
-Work the example throughout: Dana, a productivity consultant with an 8,000-subscriber email list, building "Notion OS for Consultants" at $297.
+Design a paid course backward from a concrete student transformation. Each module is a milestone the student reaches; each lesson produces one useful action or result. Keep the shortest complete path to that outcome, including the practice and feedback needed to get there.
 
 ## Operating procedure
 
-Follow the steps in order. The transformation comes first because every later decision - module count, lesson scope, what to cut - is judged against it. Deciding modules before the transformation is how brain dumps happen.
+Use the following sequence to design the outline. Keep this reasoning internal unless the creator asks for it; deliver the course structure itself.
 
 ### Step 1: Collect the inputs
 
-Gather these from the creator. If a number or claim is a guess, label it a guess and move on.
+Use what the creator already supplied: topic and teaching experience, the specific student's current difficulty, desired after state, required final deliverables, price, format, deadline, available learning time, and proposed content.
 
-1. The topic and the creator's proof they can teach it (client results, own results).
-2. The specific student. One person, not a demographic. Dana's: a solo consultant juggling six tools who loses hours weekly to admin.
-3. The before state: what the student's week looks like now, in their words.
-4. The after state: what is concretely different when the course has worked.
-5. Price point and format (video, text, cohort). Default: self-paced video.
-6. Everything the creator wants to include - the full brain dump list. You need it in order to cut it.
+Proceed with a reasonable draft when these are sufficient. Ask only when a missing input would materially change the path; otherwise label a necessary assumption briefly. Do not invent a named student, quotations, past results, or a larger brain-dump list to fill a template. Keep suggested additions distinct from the creator's requirements.
 
 ### Step 2: Write the transformation statement
 
-One sentence: "By the end, a [specific student] goes from [before] to [after]." Concrete and checkable - a stranger could verify whether a given student got there.
+One sentence: "By the end, a [specific student] goes from [before] to [observable after]." Preserve the creator's required deliverables, quantities, and deadline throughout the outline. An alternative artifact or a later schedule is a proposal, not a silent substitute.
 
-Dana's: "By the end, a solo consultant goes from juggling six tools and rebuilding client docs from scratch - losing about 5 hours a week to admin - to running the whole practice from one Notion operating system and onboarding a new client in under a day."
-
-This sentence travels: course-sales-page uses it as the above-the-fold promise, and launch-email-sequence seeds it through the pre-launch runway.
+Separate what the student can demonstrate from outcomes that also depend on other people or natural processes. Retain the creator's external goal as a goal, identify its dependencies briefly, and design the actions and feedback that support it. Do not turn a desired sale, response, or performance improvement into a guarantee. Do not add invented biography or extra success criteria to the transformation.
 
 ### Step 3: List the milestones, one module each
 
-Ask: what are the distinct states the student passes through between before and after? Each state a student could stand on and say "I have this now" is a milestone. One module per milestone - never per topic, never per week of the creator's calendar. Target 4 to 8 modules. Under 4 usually means the transformation is too thin for the price; over 8 means milestones are actually topics in disguise.
+Ask what distinct states the student passes through between before and after. A module should end with something the student can show or do, with a clear check of success. Include the core content, practice, and stage result needed to reach it.
 
-### Step 4: Break modules into lessons - one action each
+For a full self-paced course, 4–8 modules is a useful starting point. A focused mini-course may need fewer; a cohort can align milestones to weeks when the learning sequence supports that. Choose the structure for the actual scope, not to fill a quota. Preserve prerequisites and feedback loops; shorten repeated explanations before cutting essential practice or diagnosis.
 
-Each lesson teaches exactly one action the student performs before the next lesson. If a lesson description contains "and," split it. Video lessons run 5 to 12 minutes, with 8 minutes as the sweet spot; past 12 minutes, watch-through collapses. 3 to 7 lessons per module.
+### Step 4: Break modules into lessons — one action each
+
+Give each lesson one assessable action or result, its essential teaching content, and an estimated duration. Split unrelated outcomes; the word "and" alone is not a reason to split a coherent procedure. For self-paced video, prefer short lessons, usually 5–12 minutes, and split long explanations at a useful action boundary. Live teaching can use longer practice and feedback blocks.
+
+For practical or troubleshooting lessons, retain enough detail to guide the action: starting conditions or a baseline, observable success signals, and what to check or try if the result is off. Keep relevant variables fixed while testing an adjustment. Do not map one symptom to a unique cause when several are plausible. Treat parameters as context-dependent starting points unless evidence supports a fixed rule. If an important technical detail is uncertain, mark that specific item for creator validation rather than inventing a threshold or omitting the decision point. This is an outline, not a full technical manual.
 
 ### Step 5: Front-load the quick win
 
-Design against the 10 to 15 percent industry completion average; this pack's shared design target is 35 percent or better completion. The single highest-leverage move: the student gets a visible, usable win within the first 20 minutes of module 1 - not setup, not theory, a thing that works. Momentum in module 1 predicts completion better than anything you do later. community-engagement-playbook builds its first testimonial-harvest moment on this same quick win.
+Aim for a visible, usable result early in module 1, preferably within the first 20 minutes of the student's elapsed work. Count necessary viewing, setup, practice, and waiting; video runtime alone does not prove the student has finished the action. Name prerequisites if the estimate relies on prepared materials.
+
+When the final result requires a long process or external response, choose a meaningful intermediate result the student can actually complete and check now. A blank setup or a promised future change is not a completed win. Do not promise that a fixed recipe, exercise, or timeframe will necessarily work for every student.
 
 ### Step 6: Cut to the 80 percent version
 
-The 80 percent version ships. Hold every module and lesson against the transformation statement: if cutting it does not break the path from before to after, cut it. Cuts go to one of three places - a bonus vault (feeds the value stack in course-sales-page), version 2, or the trash. A $297 self-paced course should land at 3 to 6 hours of total video; more length is not more value, it is more places to quit.
+Test each proposed item against the transformation: if removing it leaves a complete and workable path, move it out of the core. Keep essential baselines, safety conditions, diagnostic checks, and feedback even when they are less marketable than extra topics.
+
+List genuine cuts with a short reason and destination: optional reference/bonus, later version, or omit. A bonus is an optional destination, not a new obligation to produce more lessons. If the supplied scope is already lean, say so briefly instead of inventing content to cut.
+
+Estimate total teaching time from the actual lessons, not the price. As a rough planning example, a substantial self-paced course might use 3–6 hours of video; this is not a minimum, a pricing standard, or a live-course cap. Separate video, student practice, elapsed waiting, and live contact time where they affect the plan. For cohorts, identify weekly assignments and teacher feedback; size individualized feedback to stated capacity, or mark class size and turnaround as proposals pending capacity. Do not invent completion-rate benchmarks or use unverified percentages as evidence.
 
 ### Step 7: Hand off
 
-- Each lesson's detailed plan (hook, teaching beats, exercise): lesson-plan-builder.
-- Knowledge checks and module quizzes: quiz-generator.
-- Sequencing objectives across a multi-course line or learning path: curriculum-mapper.
-- Outline done: go to course-sales-page to sell it.
+Deliver the requested outline directly. If further work is wanted, it can feed detailed lesson plans, assessments, or a sales page. Companion skills such as lesson-plan-builder, quiz-generator, curriculum-mapper, and course-sales-page are optional when available; this skill works without them. A transformation with external dependencies needs appropriately qualified wording before reuse as a sales promise.
 
 ## Worked artifact: Dana's outline
 
-Notion OS for Consultants - $297, self-paced video. 6 modules, 28 lessons, average 8 minutes, about 3.7 hours total.
+Illustrative planning example only: Dana is a productivity consultant designing "Notion OS for Consultants," a $297 self-paced video course. The scope below estimates 6 modules, 28 lessons averaging 8 minutes: 224 minutes, about 3.7 hours of video, with practice budgeted separately.
 
 ```
-TRANSFORMATION: solo consultant goes from six scattered tools and ~5 lost
-hours/week to one Notion OS, onboarding a new client in under a day.
+TRANSFORMATION: A solo consultant goes from scattered client tools to one
+working practice workspace, demonstrated by onboarding a test client.
 
-M1  FOUNDATION - install the OS            (5 lessons)
-    Quick win, lesson 2: working practice dashboard in 20 minutes.
-M2  CLIENT PIPELINE - leads to signed      (5 lessons)
-    Milestone: every lead and proposal tracked in one view.
-M3  CLIENT DELIVERY HUB - projects run     (6 lessons)
-    Milestone: active client work runs from one board.
-M4  CLIENT PORTAL - share with clients     (4 lessons)
-    Milestone: a client-facing portal live for one real client.
-M5  KNOWLEDGE VAULT - SOPs and templates   (4 lessons)
-    Milestone: reusable docs; nothing rebuilt from scratch.
-M6  OPERATING RHYTHM - the weekly review   (4 lessons)
-    Milestone: a 30-minute weekly review that runs the practice.
+M1 FOUNDATION — a working practice dashboard       (5 lessons)
+   Quick win: use the supplied sample data to produce a usable client view.
+   Budget 6 minutes viewing + 10 minutes guided editing = 16 minutes.
+M2 CLIENT PIPELINE — leads and proposals tracked   (5 lessons)
+M3 DELIVERY HUB — an active project running        (6 lessons)
+M4 CLIENT PORTAL — a shareable client view         (4 lessons)
+M5 KNOWLEDGE VAULT — reusable docs stored          (4 lessons)
+M6 OPERATING RHYTHM — a weekly review completed    (4 lessons)
 
-CUT LIST (80% version ships):
-  - "Notion API automations" module  -> bonus vault (value-stack item)
-  - "Team & subcontractor features"  -> version 2
-  - "Tool history / why Notion" talk -> trash
+CUT LIST:
+  API automations -> optional later reference; core workflow works manually.
+  Team features -> later version; outside this solo-student outcome.
+  Tool history -> omit; does not help the student run the workspace.
 ```
 
 ## Template: outline skeleton
 
+Adapt the level of detail to the request; do not fill unused sections.
+
 ```
-TRANSFORMATION: By the end, a [FILL: specific student] goes from
-[FILL: before state] to [FILL: after state].
+TRANSFORMATION: [specific student, before, observable after, timeframe if given]
+OUTCOME DEPENDENCIES: [only where relevant]
 
-MODULES (one per milestone, 4-8):
-M[#] [FILL: milestone the student can claim] ([FILL] lessons)
-    Lesson [#]: [FILL: one action] ([FILL] min)
-    ...
+M[#] [milestone / stage result]
+    Core content: [what enables the milestone]
+    Lesson: [one assessable action/result] — [estimated teaching time]
+    Practice/check: [what the student produces and how it is checked]
+    [For key practical decisions: baseline, signals, next step if off]
+    [For cohorts: assignment and feasible teacher feedback]
 
-QUICK WIN: [FILL: visible win inside first 20 minutes of M1]
-CUT LIST:  [FILL: item] -> bonus vault / v2 / trash
-TOTAL RUNTIME: [FILL] hrs (target 3-6 for a ~$297 course)
+QUICK WIN: [usable result, location, elapsed estimate and prerequisites]
+CUTS: [actual item, reason, destination; or scope already lean]
+TIME: [lesson-derived teaching total; practice/waiting/contact time as relevant]
 ```
 
 ## Deliverable
 
-A complete course outline: the transformation statement, 4 to 8 milestone-named modules with one-action lessons and runtimes, the module-1 quick win called out, a cut list with each item's destination, and total runtime - ready to hand to lesson-plan-builder per lesson and to course-sales-page for the promise and program section.
+A complete, proportionate course outline in the creator's language: one transformation, milestone modules, actionable lessons with estimated teaching times, practice and checkable stage results, an early quick win, relevant cuts, and total time. A simple request can use one compact table plus a few notes. Do not add a process transcript, long input restatement, public quality checklist, or sales workflow by default.
+
+If a file is requested or useful, maintain one authoritative outline and derive the response summary from it. Before delivery, reconcile the required artifacts, counts, deadlines, lesson totals, quick-win position, and any schedules across the outline and summary. Check that all items are scheduled and that tools, materials, practice, and feedback fit the stated plan. Fix discrepancies rather than adding a disclaimer. Do this internally; disclose only material assumptions or unresolved constraints.
 
 ## Do NOT
 
-- Do not organize modules by topic or by the creator's table of contents. Topics are what the creator knows; milestones are what the student achieves. Topic-organized courses are the ones that hit 10 percent completion.
-- Do not let any lesson carry two actions. "Set up the database and connect it to your dashboard" is two lessons.
-- Do not open module 1 with philosophy, tooling history, or a 20-minute setup slog. The first win beats the full picture.
-- Do not ship the 100 percent version. Every month spent producing the last 20 percent is a month of zero revenue and zero student results, and most of that 20 percent belongs in the bonus vault anyway.
-- Do not exceed 12 minutes of video per lesson to "cover it properly." Split it.
+- Organize the core by everything the creator knows instead of student milestones.
+- Drop or rename a required final product into a different assignment.
+- Strip the judgment criteria out of a practical lesson just to keep its title short.
+- Inflate modules, bonuses, biographies, or lesson hours to meet a template.
+- Confuse watching a demonstration with completing the action in real time.
+- Invent statistics, evidence, or guarantees for educational or sales claims.
 
 ## Quality bar
 
-- The transformation statement is one sentence, specific, and checkable by a stranger.
-- Every module maps to exactly one milestone; every lesson to exactly one action; no lesson over 12 minutes.
-- The quick win lands inside the first 20 minutes of module 1.
-- The cut list is non-empty. A first outline with nothing to cut was not honest in Step 1.
-- Module count 4-8, total runtime 3-6 hours, and the outline names where each cut item went.
+- The transformation is specific, observable, faithful to the request, and qualified where outcomes depend on external factors.
+- Each module has a milestone and practice; each lesson has one assessable action or result.
+- Practical lessons preserve the conditions and judgment needed to act, at outline depth.
+- The early win and the full path are feasible within clearly distinguished time budgets.
+- Cuts preserve the necessary path, and all delivered versions agree.
 
 ## Escalation and routing
 
-Single-lesson depth goes to lesson-plan-builder; multi-course sequencing to curriculum-mapper; assessments to quiz-generator. Once the outline is locked, course-sales-page turns the transformation into the sales promise. If the course makes claims about financial, medical, or legal outcomes, have the claims reviewed by a qualified professional before selling against them.
+Offer lesson-plan detail, assessments, multi-course sequencing, or sales copy only when relevant. For financial, medical, or legal outcome claims, distinguish learning goals from promises and recommend qualified review of claims before selling against them.

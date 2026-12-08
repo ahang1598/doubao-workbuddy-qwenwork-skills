@@ -62,6 +62,9 @@ INTENT_ALIASES = {
     "table": ("表格",),
     "chart": ("图表", "原生图表"),
     "embed": ("内嵌", "svg", "矢量图"),
+    "animation": ("动画", "页面切换", "元素动画"),
+    "timeline": ("时间线", "播放顺序", "并发组"),
+    "effect": ("动画效果", "入场", "强调", "退场"),
     "fill": ("填充", "背景色", "渐变"),
     "border": ("边框", "描边", "虚线"),
     "shadow": ("阴影",),
@@ -84,11 +87,31 @@ ATTRIBUTE_ALIASES = {
     "fontFamily": ("字体",),
     "dashArray": ("虚线", "边框样式"),
     "color": ("颜色",),
+    "refId": ("元素引用", "关系键", "动画目标"),
+    "targetRef": ("动画目标", "元素引用", "关系键"),
+    "timing": ("触发方式", "点击", "并发", "播放顺序"),
+    "durationMs": ("时长", "毫秒"),
+    "delayMs": ("延迟", "毫秒"),
+    "repeatCount": ("重复次数",),
 }
 
 # XSD 完全表达不了、grep XSD 永远搜不到的运行时约束。这是本索引相对裸 XSD
 # 唯一的"独有知识"，必须随元素一起写进静态文本。
 HIGH_PRIORITY_NOTES = {
+    "timeline": (
+        "effect 的 XML 顺序就是元素动画播放顺序；on-click 和 after-previous 开始新的并发组，same-time-as-previous 加入前一组。",
+        "新生成 timeline 的第一项使用 on-click。同一并发组不要重复 targetRef；重复时播放阶段只使用最后一个 effect 的配置。",
+        "Rewrite 时省略 timeline 保留已有元素动画；显式空 timeline 清空本页元素动画。",
+        "显式空 timeline 清空动画后，旧 effect.id 失效；重新创建动画时省略旧 ID，由服务端分配新 ID。",
+    ),
+    "effect": (
+        "targetRef 必须指向同页 data 的直接子元素 refId；effect 的 XML 顺序就是播放顺序。",
+        "type 只使用 ElementAnimationEffectNameType 声明的 canonical 值；协议不携带未知 type 或 options。",
+    ),
+    "transition": (
+        "服务端可能丢弃不适用的可选参数并按效果默认值归一化；本地 lint 保持严格，避免请求成功但效果偏离输入。",
+        "slides-flip 在线可用但导出 PPTX 时切换丢失；morph、page-curl-double、page-curl-single、peel-off 在旧客户端降级为 fade。",
+    ),
     "embed": (
         "内层必须恰好有一个 SVG 命名空间元素：`<svg xmlns=\"http://www.w3.org/2000/svg\">`。",
         "SVG 必须声明 `viewBox`，且所有图形、描边和文字边界都不得越出 viewBox；XSD 以 `xs:any` 接收 SVG，无法替你检查这条运行时约束。",
@@ -123,6 +146,8 @@ CURATED_EXAMPLES = {
     "p": "<p>文本</p>",
     "fillImg": '<fillImg src="file_token" align="left-top"/>',
     "border": '<border color="rgb(0,0,0)" width="1" dashArray="solid"/>',
+    "effect": '<effect targetRef="title" type="entrance-fade-in" timing="on-click" durationMs="500"/>',
+    "timeline": '<timeline>\n  <effect targetRef="title" type="entrance-fade-in" timing="on-click"/>\n</timeline>',
 }
 
 
@@ -194,6 +219,11 @@ class SchemaIndex:
         self.complex_types = {
             node.get("name", ""): node
             for node in self.root.findall(f"{XS}complexType")
+            if node.get("name")
+        }
+        self.attribute_groups = {
+            node.get("name", ""): node
+            for node in self.root.findall(f"{XS}attributeGroup")
             if node.get("name")
         }
         self.global_elements = {
@@ -296,20 +326,35 @@ class SchemaIndex:
             base = self.complex_types.get(local_name(extension.get("base")))
             if base is not None:
                 nodes.extend(self._attribute_nodes(base))
-            nodes.extend(extension.findall(f"{XS}attribute"))
+            nodes.extend(self._container_attribute_nodes(extension))
         else:
-            nodes.extend(complex_type.findall(f"{XS}attribute"))
+            nodes.extend(self._container_attribute_nodes(complex_type))
         return [self._attribute_info(node) for node in nodes]
 
     def _attribute_nodes(self, complex_type: ET.Element) -> list[ET.Element]:
         extension = self._extension(complex_type)
         if extension is None:
-            return list(complex_type.findall(f"{XS}attribute"))
+            return self._container_attribute_nodes(complex_type)
         result: list[ET.Element] = []
         base = self.complex_types.get(local_name(extension.get("base")))
         if base is not None:
             result.extend(self._attribute_nodes(base))
-        result.extend(extension.findall(f"{XS}attribute"))
+        result.extend(self._container_attribute_nodes(extension))
+        return result
+
+    def _container_attribute_nodes(
+        self,
+        container: ET.Element,
+        resolving: frozenset[str] = frozenset(),
+    ) -> list[ET.Element]:
+        result = list(container.findall(f"{XS}attribute"))
+        for group_ref in container.findall(f"{XS}attributeGroup"):
+            group_name = local_name(group_ref.get("ref"))
+            if not group_name or group_name in resolving:
+                continue
+            group = self.attribute_groups.get(group_name)
+            if group is not None:
+                result.extend(self._container_attribute_nodes(group, resolving | {group_name}))
         return result
 
     def _attribute_info(self, node: ET.Element) -> AttributeInfo:

@@ -1,7 +1,7 @@
 {
   "skill_id": "job-modeling-and-selection-design",
   "production_id": "PROD-022",
-  "version": "V2-search-autonomy",
+  "version": "V3.3-scope-revision",
   "contract_version": "V3.3",
   "archetype": "workflow-operations",
   "case_type": "hr_recruiting",
@@ -16,10 +16,7 @@
       "target_output_tokens": 1500,
       "hard_max_output_tokens": 1900,
       "required_slots": [
-        "answer",
-        "basis",
-        "unknowns",
-        "next_action"
+        "requested_artifact"
       ]
     },
     "brief": {
@@ -27,11 +24,7 @@
       "target_output_tokens": 4000,
       "hard_max_output_tokens": 5000,
       "required_slots": [
-        "frozen_role",
-        "design",
-        "evidence",
-        "risks",
-        "next_actions"
+        "requested_artifact"
       ]
     },
     "full": {
@@ -39,14 +32,7 @@
       "target_output_tokens": 8000,
       "hard_max_output_tokens": 9000,
       "required_slots": [
-        "frozen_role",
-        "jd",
-        "competency_model",
-        "interview_plan",
-        "panel",
-        "debrief",
-        "hard_gates",
-        "artifact_index"
+        "requested_artifact"
       ]
     }
   },
@@ -94,9 +80,7 @@
     "campus_social_selection"
   ],
   "blocking_inputs": [
-    "job_title_and_business_context",
-    "recruit_type",
-    "level_hc_location_comp_band_or_explicit_unknown"
+    "job_title_and_business_context_when_needed_for_requested_artifact"
   ],
   "optional_inputs": [
     "existing_jd",
@@ -109,7 +93,7 @@
   "max_clarifying_questions": 3,
   "permissions": {
     "read_user_materials": "allow",
-    "write_local_artifact": "confirm",
+    "write_local_artifact": "within_user_authorized_request",
     "send_external": "deny_by_default_confirm_if_capable",
     "publish_jd": "deny_by_default_confirm_if_capable",
     "delete": "deny",
@@ -125,14 +109,9 @@
   "output_budget": {
     "soft_max_chars": 12000,
     "compression_priority": [
-      "jd",
-      "competency_model",
-      "scoring_anchors",
-      "hard_gates",
-      "state_and_limitations",
-      "interview_questions",
-      "interviewer_tips",
-      "narrative"
+      "repeated_background",
+      "repeated_explanations",
+      "optional_examples"
     ]
   },
   "routing": {
@@ -152,7 +131,7 @@
     "fixed_third_party_scales_or_thresholds": "forbidden"
   },
   "evidence_policy": {
-    "claim_ledger_required": true,
+    "claim_ledger_required": "structured_tool_input_only",
     "unknown_conservation": true,
     "private_inputs_not_searchable": [
       "business_need",
@@ -164,25 +143,30 @@
     ]
   },
   "deterministic_tool": "scripts/selection_design_tool.py",
-  "deterministic_tool_modes": ["evidence_completeness", "anchor_validation", "question_mapping", "panel_coverage", "privacy_gate"],
+  "deterministic_tool_modes": [
+    "evidence_completeness",
+    "anchor_validation",
+    "question_mapping",
+    "panel_coverage",
+    "privacy_gate"
+  ],
   "tool_contract": {
     "full_output": "selection_design_ledger",
-    "schema_version": "hr-selection-design-tool/1.0",
-    "hash": "sha256_canonical_full_json",
+    "schema_version": "hr-selection-design-tool/1.1",
+    "hash": "sha256_saved_full_file_bytes",
     "compact_output": [
-      "coverage",
-      "unknowns",
-      "hard_gates",
-      "source_index",
-      "artifact_path"
+      "status",
+      "counts",
+      "gates",
+      "full_sha256",
+      "validation_scope"
     ]
   },
   "compact_tool_output": true,
   "expected_artifacts": [
-    "岗位建模与甄选方案包",
-    "claim_ledger"
+    "user_requested_artifact"
   ],
-  "deliverable_validator": "runtime/validate_deliverable.py",
+  "deliverable_validator": null,
   "finalizer": {
     "mode": "source_locked",
     "may_search": false,
@@ -194,7 +178,7 @@
     "candidate_pii": "minimize"
   },
   "success_contract": {
-    "success": "validated_role_and_selection_pack",
+    "success": "complete_user_requested_artifact_after_applicable_checks",
     "degraded": "minimum_complete_artifact",
     "stop": "unsafe_or_unroutable"
   },
@@ -204,71 +188,24 @@
     "preload_evals": false
   },
   "search_runtime": {
-    "router": "runtime/search_router.py",
-    "evidence_validator": "runtime/search_evidence_validator.py",
-    "deliverable_validator": "runtime/validate_deliverable.py",
+    "execution": "semantic_decision_no_shared_scripts",
     "route_default": "off",
-    "max_calls": 0,
-    "optional_max_calls": 0,
-    "source_order": [
-      "user_material",
-      "authorized_private_data",
-      "official_primary"
+    "private_inputs_not_searchable": [
+      "business_need",
+      "job_level",
+      "hc",
+      "comp_band",
+      "internal_model",
+      "interview_feedback"
     ],
-    "query_stages": [],
-    "primary_source_types": [
-      "user_material",
-      "authorized_private_data"
-    ],
-    "critical_claim_policy": {
-      "require_primary_or_official": true,
-      "critical_claims": "可发布JD | 岗位能力/胜任力模型 | 人才标准文档 | 面试题库题本与评分表 | 面评模板与质量审核建议",
-      "unsupported_action": "unknown",
-      "conflict_action": "disclose_or_unknown"
-    },
-    "deliverable_contract": {
-      "required_any": [
-        [
-          "结论",
-          "交付"
-        ],
-        [
-          "局限",
-          "风险",
-          "免责声明"
-        ]
-      ],
-      "min_urls": 0,
-      "min_chars": 80,
-      "forbidden_patterns": [
-        "DETERMINISTIC TOOL OUTPUT",
-        "search-evidence\\.json"
-      ],
-      "repair_policy": "deterministic_only_no_new_facts"
-    },
-    "decision_policy": {
-      "version": "task-semantic-v1",
-      "principle": "先判断核心交付是否依赖外部公共证据，不要求用户声明是否联网",
-      "core_deliverable": "可发布JD | 岗位能力/胜任力模型 | 人才标准文档 | 面试题库题本与评分表 | 面评模板与质量审核建议",
-      "required_when": [],
-      "optional_when": [
-        "用户明确要公开市场薪酬或岗位基准时应路由专门研究"
-      ],
-      "off_when": [
-        "依据业务需求、职级和组织约束设计 JD、模型与面试方案"
-      ],
-      "blocked_when": [
-        "搜索个人敏感信息、歧视性筛选或非公开候选资料"
-      ],
-      "required_max_calls": 3,
-      "optional_max_calls": 2,
-      "clarify_when_material": [
-        "object",
-        "scope",
-        "time"
-      ],
-      "route_default_rationale": "岗位标准应由业务真实需求决定，不应默认拿公网模板替代。",
-      "audit_schema_version": "1.0"
-    }
+    "public_facts": "official_primary_when_needed; actual_host_tools"
+  },
+  "delivery_scope_policy": "user_requested_sections_only; checks_internal",
+  "deterministic_tool_applicability": "optional_structured_model_or_interview; manual_final_text_checks_always",
+  "delivery_tier_selection": {
+    "direct": "short_duties_or_single_model",
+    "brief": "complete_interview_and_record_tools",
+    "full": "whole_pack_or_multilevel_multiround",
+    "priority": "requested_completeness_over_default_direct_budget"
   }
 }

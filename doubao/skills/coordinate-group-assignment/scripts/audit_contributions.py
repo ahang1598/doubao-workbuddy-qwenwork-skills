@@ -93,6 +93,8 @@ def audit_merge_result(payload, claim_ids=None, *, deep=False):
                 errors.append(f"{prefix}.source_claim_ids must be a string list")
             elif not refs and block.get("content"):
                 warnings.append(f"{block_id or prefix} has content but no source_claim_ids")
+                if status == "final_ready":
+                    errors.append(f"{block_id or prefix} final_ready content requires source_claim_ids")
             elif deep and claim_ids is not None:
                 missing = [ref for ref in refs if ref not in claim_ids]
                 if missing:
@@ -153,11 +155,14 @@ def main() -> int:
 
     contributions = payload.get("contributions")
     is_merge_result = (
-        "artifact_id" in payload
-        or "content_blocks" in payload
+        "content_blocks" in payload
+        or "evidence_map" in payload
         or (
-            "status" in payload
-            and len(MERGE_MARKERS.intersection(payload)) >= 2
+            not contributions
+            and ("artifact_id" in payload or (
+                "status" in payload
+                and len(MERGE_MARKERS.intersection(payload)) >= 2
+            ))
         )
     )
     if (not isinstance(contributions, list) or not contributions) and is_merge_result:
@@ -217,14 +222,21 @@ def main() -> int:
             evidence_id = item["evidence_id"]
             if evidence_id in evidence_index:
                 errors.append(f"duplicate evidence_id: {evidence_id} (members {evidence_index[evidence_id]} and {member_id})")
-            evidence_index[evidence_id] = member_id
+            source_member_id = item.get("source_member_id")
+            for field in ("source_member_id", "source", "locator"):
+                if not isinstance(item.get(field), str) or not item[field].strip():
+                    errors.append(f"{evidence_id}.{field} must be a non-empty string")
+            # Evidence can be carried in another member's packet. Keep its
+            # declared original owner rather than silently relabelling it.
+            evidence_index[evidence_id] = source_member_id if isinstance(source_member_id, str) and source_member_id.strip() else member_id
             if item.get("verification") not in VALID_EVIDENCE:
                 errors.append(f"{evidence_id} has invalid verification status")
             if item.get("verification") in {"unresolved", "conflict"}:
                 warnings.append(f"{evidence_id} requires human review")
                 unresolved_evidence.append(evidence_id)
         for claim in claims:
-            if not isinstance(claim, dict) or not isinstance(claim.get("claim_id"), str):
+            if (not isinstance(claim, dict) or not isinstance(claim.get("claim_id"), str)
+                    or not claim["claim_id"].strip()):
                 errors.append(f"contributions[{index}] has an invalid claim item")
                 continue
             claim_id = claim["claim_id"]
@@ -237,9 +249,11 @@ def main() -> int:
             elif claim_type == "unclassified":
                 unclassified_claims.append(claim_id)
             claim_records.append((claim_id, member_id, claim))
+            if claim.get("classification_source") not in {"supplied", "inferred"}:
+                errors.append(f"{claim_id}.classification_source must be supplied or inferred")
             if not isinstance(claim.get("statement"), str) or not claim["statement"].strip():
                 errors.append(f"{claim_id}.statement must be a non-empty string")
-            refs = claim.get("evidence_ids", [])
+            refs = claim.get("evidence_ids")
             if not isinstance(refs, list):
                 errors.append(f"{claim_id}.evidence_ids must be a list")
             elif not all(isinstance(ref, str) and ref.strip() for ref in refs):

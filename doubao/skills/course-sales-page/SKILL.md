@@ -1,120 +1,75 @@
 ---
 name: course-sales-page
-description: 撰写付费在线课程的长篇销售页，按承诺-证明-方案-价格结构组织，含价值锚定、行动保证与异议FAQ。
+description: 撰写或改写付费在线课程销售页及其局部文案，以学员收获串联痛点、真实证明、课程方案、价格、保障与异议FAQ。
 ---
 
 # Course Sales Page
 
-A course sales page fails one way above all others: it sells the course instead of the transformation - modules, hours of video, and features, when the buyer only cares what their life looks like after. This skill produces the long-form page in the section order that converts cold-to-warm readers, anchors the price with a value stack, and answers objections before the buyer bounces to "maybe later" - which for course launches means never.
+Sell the transformation: what the learner can understand, make, or do after the course. Modules and video hours explain the vehicle, not the destination. Build a persuasive page from the facts available today; persuasive wording must not create new facts or commercial commitments.
 
-This skill runs after course-outline-architect, which supplies the transformation statement and the cut-list bonuses, and alongside launch-email-sequence, which drives the traffic and must quote this page's promise, stack, and guarantee word-for-word. Testimonials arrive over time from community-engagement-playbook; the page ships with what proof exists today and gets stronger every cohort.
+## Scope and inputs
 
-Worked example throughout: Dana, a productivity consultant with an 8,000-subscriber list, selling "Notion OS for Consultants" at $297.
+Follow the user's requested language, format, length, and scope. For a price block, headline, or chapter rewrite, deliver only that part; do not run the full-page procedure or add process commentary. Keep one line per item when requested. For chapter rewrites, name an observable action at the original level of learning rather than repeat the topic or add new expertise. For a complete page, use the flow below as a default, adapting it to the user's brief.
 
-## Operating procedure
+Read the supplied notes and attachments before drafting. Identify internally the audience, learning outcome, modules, proof, included items and service limits, prices, payment terms, refund policy, enrollment dates, and actual objections. Existing course outlines or launch emails are useful inputs when available, not required dependencies. Derive a modest learning goal from the brief if it is clear; ask a focused question only when a missing fact prevents useful work.
 
-### Step 1: Collect the inputs
+Use these boundaries throughout the page, including headlines, FAQ, buttons, and closing lines:
 
-1. The transformation statement from course-outline-architect. If it does not exist, stop and build the outline first - a sales page for an undefined transformation is decoration.
-2. The module list with milestone names, and the cut-list items destined for the bonus vault.
-3. All available proof: student results, client results, the creator's own numbers, screenshots. Label anything unverified as unverified and do not use it.
-4. Price, and any payment plan.
-5. The top 5 to 7 objections. If unknown, mine replies from the pre-launch runway emails (launch-email-sequence collects these) or ask 5 audience members directly.
+- Separate supplied facts, calculations, and suggested additions. Do not invent instructor credentials, student backgrounds or quotations, course duration, support, bonuses, access periods, scarcity, future prices, or refund terms. A final chat note asking the owner to confirm does not make an unsupported claim in the page acceptable.
+- If facts are sparse, write a compact draft around known facts. Omit optional unsupported claims. Mark an essential missing term once where it belongs, such as `[refund terms to confirm]`, without repeating missing-item questions in the FAQ; proposed curriculum or services must be clearly labeled as proposals rather than sold as included. Merge repetitive sections instead of stretching a few facts into a long page. Keep any owner-only confirmation note separate and short. Do not add a checklist or placeholders to a simple rewrite that does not need them.
+- Treat learning outcomes as course goals, not guaranteed income, health, development, or universal performance. Retain conditions and uncertainty from the source. A course calendar describes lessons, not a requirement for every learner or child to progress at the same rate. For health-related courses, do not invent feeding, treatment, or other clinical instructions to fill a sales page; use reviewed supplied material and describe the caregiver's learning rather than promise a bodily result. Avoid fear-based causal claims that the notes do not support.
 
-### Step 2: Write above the fold
+## Full-page procedure
 
-The formula: outcome + timeframe + differentiator, then one subhead of specificity, then the primary call to action. The headline states the after, never the mechanism.
+### 1. Write above the fold
 
-Good/bad pair for Dana:
+Lead with the learner's useful after-state, then a specific subhead and primary CTA. Include a timeframe or differentiator only when supported. A known price may appear here; explaining value later does not require hiding it from the buyer.
 
-```
-BAD:  "Notion OS for Consultants - 6 modules and 28 video lessons
-       on building your consulting workspace in Notion"
-       (sells the course: features, format, effort)
-
-GOOD: "Run your entire consulting practice from one Notion system -
-       and onboard your next client in under a day"
-       Subhead: "The exact operating system Dana built running a
-       productivity consultancy - installed in 6 milestones, about
-       4 hours of lessons, working from module one."
-       (sells the after; the course is just the vehicle)
-```
-
-### Step 3: Write the body in this order - PAS, proof, program, price, guarantee, FAQ
-
-The order is the argument. Do not rearrange it.
-
-1. **Problem.** The before state in the reader's own words: six tools, docs rebuilt from scratch, roughly 5 hours a week lost to admin.
-2. **Agitate.** The cost of staying: 5 hours a week is over 250 billable hours a year; at Dana's students' typical $150/hour, about $37,500 of unbilled time - plus the client who churned because onboarding felt chaotic. Use real math from the reader's world, never manufactured doom.
-3. **Solve.** Introduce the transformation statement from course-outline-architect, near verbatim. Name the mechanism once, then return to outcomes.
-4. **Proof.** Results before credentials: student and client outcomes with names and specifics, then Dana's own numbers, then credentials last. Only verified claims.
-5. **Program.** The modules as milestones - "by the end of Module 2, every lead and proposal lives in one view" - never as a table of contents. One line per module, outcome-phrased.
-6. **Price** with the value stack (Step 4).
-7. **Guarantee** (Step 5).
-8. **FAQ** (Step 6), then a final call to action restating the promise and the deadline.
-
-### Step 4: Present the price with a value stack
-
-Never let the price appear before value has been stacked. List each component with an honest standalone value, total it, then present the price against the total. Dana's stack - shared verbatim with launch-email-sequence:
+For example, for a consultant workspace course:
 
 ```
-The full Notion OS for Consultants curriculum (6 modules)   $997
-12 client-ready Notion templates, yours to rebrand          $297
-Bonus: Notion API automations mini-course                   $197
-Private student community + weekly office hours (1 year)    $197
-                                             Total value  $1,688
-                                             Your price     $297
+Feature-led: Six modules on building a consulting workspace.
+Outcome-led: Keep leads, proposals, and client work in one workspace.
 ```
 
-Value-stack rules: every line must be defensible (the templates sell separately at $297 - that is a real number, not an invention); total value between 3x and 7x price - under 3x the anchor is weak, over about 7x it reads as fake; 3 to 6 lines, because stacks of ten junk bonuses signal desperation.
+Do not turn a modest lesson into mastery, complete independence, guaranteed speed, or an external result without evidence.
 
-### Step 5: Design the guarantee - 30 days, action-based
+### 2. Build the argument: problem, cost, solution, proof, program
 
-The default: a 30-day action-based guarantee. Dana's: "Complete Modules 1 and 2 and build your dashboard. If it hasn't saved you real time within 30 days, email your workspace link for a full refund." Action-based beats no-questions-asked for courses because it filters refund-seeking browsers, pushes buyers into the material (which drives the completion rate this pack designs for - 35 percent or better, against the 10 to 15 percent industry average), and is stronger copy: the creator is betting on the student doing the work. State it plainly; a guarantee buried in small print removes no risk.
+1. **Problem.** Describe recognizable before-states in the audience's language.
+2. **Cost of staying.** Show relevant friction or missed opportunities without manufactured doom. Use numerical loss or savings only with supported inputs and a clear basis; label an illustrative scenario as hypothetical. Do not imply a course will necessarily recover its price. Skip a numerical calculation when the necessary inputs are absent.
+3. **Solution.** State the learning transformation and name the mechanism once, then return to what the learner will do.
+4. **Proof.** Use verified student/client outcomes first, then the creator's own results and relevant credentials. Preserve timeframe, spend, revenue versus profit, sample and completion conditions. State necessary limits naturally and briefly in the copy, without narrating the source audit. Paraphrase accurately; use quotation marks only for supplied verbatim testimony. Do not infer an individual's background, reasons for success, or future results. If no verified proof exists, omit testimonials and present the known learning approach or a real sample as such, not as evidence of proven effectiveness.
+5. **Program.** Turn the actual modules into milestones: one concrete learner outcome per module. Do not add included lessons or services. Where the curriculum is unknown, label a proposed outline and keep it distinct from the confirmed offer.
 
-### Step 6: Map the FAQ to objections
+The default long-page flow is PAS → proof → program → price → confirmed terms → FAQ → close. Use clear headings and CTA opportunities after the fold, program, and close when they help the reader. User structure and shorter requests take priority.
 
-Each FAQ entry is a named objection wearing a question mask. Cover at minimum: time ("I'm too busy" - cite the 5-12 minute lessons and the 20-minute module-1 quick win), fit ("Will this work for MY niche"), skill ("I'm not technical"), timing ("Can I buy later" - answer honestly with the deadline and what lapses), price ("Why $297"), and access/logistics. 6 to 9 entries; answer each in under 100 words, restating a benefit.
+### 3. Present price and value honestly
 
-### Step 7: Assemble from the skeleton
+List the included components and explain their practical value before or alongside the price. Use monetary value stacking only where the owner supplies actual separate prices or a defensible documented basis. Call a sum of separate prices a sum of separate prices, not an established former bundle price.
 
-```
-[FILL: HEADLINE - outcome + timeframe + differentiator]
-[FILL: subhead - one line of specificity]        [CTA button]
+Keep the actual number of items and actual amounts. There is no required price multiple or minimum number of stack lines. If standalone prices are unavailable, show the confirmed inclusions and course price without invented valuations or a fictional total. Distinguish a bundle item from a free bonus; do not add resources to make an anchor look stronger.
 
-PROBLEM   [FILL: before state, reader's words, 2-3 paragraphs]
-AGITATE   [FILL: cost of staying, real math]
-SOLVE     [FILL: transformation statement + mechanism, once]
-PROOF     [FILL: results w/ names -> creator numbers -> credentials]
-PROGRAM   M1-M[N]: [FILL: one outcome line per module]  [CTA]
-PRICE     [FILL: value stack, 3-6 lines, total 3-7x price]
-          [FILL: price + payment plan if any]
-GUARANTEE [FILL: 30-day action-based, plainly worded]
-FAQ       [FILL: 6-9 objection-mapped entries]
-CLOSE     [FILL: restate promise + deadline]  [CTA]
-```
+Check sums, savings, installments, and discount wording against the same purchase basis. Do not divide the full bundle price by lesson count and imply the other benefits are free, or use unsupported comparisons to coffee, takeaway, wages, or avoided business losses. A single live Q&A is not ongoing support; a community is not a promise of continuous answers or updates.
 
-## Deliverable
+### 4. State the actual guarantee or refund policy
 
-A complete long-form sales page: above-the-fold promise block, PAS opening, proof section using only verified claims, milestone-phrased program section, value-stacked price presentation, a plainly worded 30-day action-based guarantee, and a 6-to-9-entry objection-mapped FAQ - with the promise, stack, and guarantee phrased identically to what launch-email-sequence will quote.
+Use only confirmed terms. Preserve eligibility, time window, required actions, exclusions, contact method, and refund amount without strengthening or concealing conditions. Do not replace an existing policy with a standard template or describe conditional refunds as unconditional or risk-free.
 
-## Do NOT
+If no refund policy is supplied, do not promise one. For a complete draft that needs a terms section, mark the policy as awaiting owner confirmation and use confirmed delivery/support terms where useful. Offer an action-based guarantee design only if asked, label it as a proposal, and keep it outside publishable copy until approved.
 
-- Do not lead with modules, lesson counts, or hours of video. Features are the vehicle; the reader buys the destination.
-- Do not show the price before the value stack. An unanchored $297 is expensive; against a defensible $1,688 it is obvious.
-- Do not inflate stack values past roughly 7x price or pad with junk bonuses - readers smell it and the whole page loses credibility.
-- Do not use unverified or composite testimonials, ever. Thin real proof beats thick fake proof, and community-engagement-playbook will supply more each cohort.
-- Do not bury the guarantee or hedge it with dense conditions. One action condition, 30 days, full refund.
-- Do not write FAQ entries for questions nobody asked while skipping the price and time objections everyone has.
+### 5. Answer real objections and close
 
-## Quality bar
+For a full page, select the relevant objections: time, fit, skill, price, timing, and access/logistics. Use known audience questions first and choose a few brief answers that help a buying decision. Do not use a fixed entry count, repeat whole sections, or invent questions to explain drafting decisions. FAQ must honor the same source limits as the body.
 
-- The headline passes the "after, not vehicle" test: it would still make sense if the course were delivered by carrier pigeon.
-- Sections appear in PAS → proof → program → price → guarantee → FAQ order with a CTA at minimum after the fold, after the program, and at the close.
-- Every proof claim is verifiable; every stack line defensible; stack total 3-7x price.
-- The guarantee names one action, one window (30 days), one outcome.
-- Promise, stack, and guarantee wording matches launch-email-sequence exactly.
+Close with the supported promise, a clear next action, and a real deadline if supplied. Do not invent scarcity, extensions, price increases, or what happens after closing. Preserve relative dates if no reference date is known. Before converting to an absolute date, establish the reference date and timezone and check the calendar. Flag ambiguous, contradictory, or already-past deadlines briefly for the owner; do not silently move them to a future date. Keep dates and terms consistent wherever repeated. Missing enrollment links should be recognizable draft placeholders, not presented as working checkout.
 
-## Escalation and routing
+## Delivery and final check
 
-Traffic and the open-cart sequence: launch-email-sequence. A webinar-driven pitch instead of a page-first launch: webinar-funnel-builder. Non-course landing pages: landing-page-copy. Collecting the testimonials this page needs: testimonial-capture-interview, prompted at the harvest moments community-engagement-playbook defines. Income-claim marketing has legal exposure in many jurisdictions - if results claims imply earnings, have counsel review; this is not legal advice.
+Deliver the requested copy in a form the user can use directly. For a full page, provide an editable, clearly headed page; use HTML or an image when requested or useful in the available environment, without making any tool or rendering service mandatory. Do not claim that a file was created, rendered, or tested unless it was. A short chat handoff need not repeat the whole page.
+
+Before delivery, internally check factual additions, price math, dates, schedule consistency, service limits, and refund wording. Check that the headline and milestones sell attainable learning outcomes and that missing proof has not become invented evidence. Do not expose the review process in the finished copy. When related launch emails are supplied, keep the promise, offer, and guarantee consistent with the confirmed page and flag existing contradictions rather than copying them forward.
+
+## Routing
+
+This skill covers course sales copy. For non-course landing pages, traffic planning, webinars, email sequences, or testimonial collection, handle only the requested scope and use a suitable capability if available. Do not require another skill or contact an audience to finish a self-contained page. Earnings claims must retain the source's limitations; a disclaimer does not justify an unsupported claim.

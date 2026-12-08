@@ -967,11 +967,6 @@ _SVG_LIB_VARIANTS = {
         ["dot_cross", "bubble_L", "label_box_quadrant_bg", "emoji_icon_cross", "ring_arrow"],
         "dot_cross",
     ),
-    "gantt": (
-        "gantt",
-        ["default_flat", "progress_split", "critical_path", "gradient_bars", "dot_range"],
-        "default_flat",
-    ),
     "candle": (
         "candle",
         ["candle_american_filled", "candle_japanese_hollow", "ohlc_american", "heikin_ashi", "line_close"],

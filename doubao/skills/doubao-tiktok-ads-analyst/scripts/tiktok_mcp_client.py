@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import sys
+from decimal import Decimal, InvalidOperation
 
 
 class TikTokMCPError(Exception):
@@ -76,12 +77,13 @@ class TikTokAdsMCPClient:
     def get_connection_status(self) -> dict:
         return {
             "endpoint": "platform-bound (mcp__tiktok_business__*)",
-            "configured": True,
-            "authorized": True,
+            "configured": None,
+            "authorized": None,
+            "connection_verified": False,
             "auth_mode": "platform_oauth",
             "advertiser_id_configured": bool(self.advertiser_id),
             "tools_count": len(PLATFORM_TOOLS),
-            "note": "平台关联模式，授权由平台统一管理，只读分析权限",
+            "note": "仅本地工具映射；脚本未探测平台，本次访问需由实际只读调用验证",
         }
 
     def list_tools(self) -> dict:
@@ -201,7 +203,7 @@ def format_status_output(status: dict) -> str:
         "🔌 【MCP连接状态 - 平台关联模式】",
         "━" * 50,
         f"端点地址:  {status.get('endpoint', 'N/A')}",
-        f"连接状态:  ✅ 平台关联已就绪",
+        "连接状态:  未验证（本地脚本不探测平台）",
         f"授权方式:  平台统一 OAuth",
         f"工具映射:  {status.get('tools_count', 0)} 个",
         f"广告主ID:  {'已设置' if status.get('advertiser_id_configured') else '未设置（调用时传入）'}",
@@ -221,38 +223,68 @@ def format_tools_output() -> str:
     return "\n".join(lines)
 
 
-def format_report_summary(data_list: list) -> str:
+def format_report_summary(data_list: list, currency: str = None,
+                          conversion_key: str = "conversions",
+                          value_key: str = None) -> str:
+    """格式化同一互斥切片，调用者须先确认币种、事件与粒度一致。
+
+    任一行缺字段时该字段合计未知；不以0补缺、不截断归因转化值。
+    currency仅作标签；购买任务显式指定conversion_key/value_key。
+    """
     if not data_list:
         return "无数据"
-    total_spend = 0.0
-    total_impressions = 0
-    total_clicks = 0
-    total_conversions = 0
+    keys = list(dict.fromkeys(["spend", "impressions", "clicks", conversion_key]
+                             + ([value_key] if value_key else [])))
+    totals = {key: Decimal(0) for key in keys}
+    missing = set()
     for item in data_list:
-        metrics = item.get("metrics", item) if isinstance(item, dict) else {}
-        total_spend += float(metrics.get("spend", 0) or 0)
-        total_impressions += int(metrics.get("impressions", 0) or 0)
-        total_clicks += int(metrics.get("clicks", 0) or 0)
-        total_conversions += int(metrics.get("conversions", 0) or 0)
-    ctr = (total_clicks / total_impressions * 100) if total_impressions > 0 else 0
-    cpc = (total_spend / total_clicks) if total_clicks > 0 else 0
-    cpa = (total_spend / total_conversions) if total_conversions > 0 else 0
-    cvr = (total_conversions / total_clicks * 100) if total_clicks > 0 else 0
-    return f"""
-📊 报表数据摘要
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-总花费:        ${total_spend:,.2f}
-总曝光:        {total_impressions:,}
-总点击:        {total_clicks:,}
-总转化:        {total_conversions:,}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-CTR:           {ctr:.2f}%
-CPC:           ${cpc:.2f}
-CPA:           ${cpa:.2f}
-CVR:           {cvr:.2f}%
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-数据条数:      {len(data_list)}
-"""
+        if not isinstance(item, dict):
+            raise ValueError("每行须为指标字典或含metrics的字典")
+        metrics = item.get("metrics", item)
+        if not isinstance(metrics, dict):
+            raise ValueError("metrics须为字典")
+        for key in keys:
+            raw = metrics.get(key)
+            if raw is None or raw == "":
+                missing.add(key)
+                continue
+            if isinstance(raw, bool):
+                raise ValueError(f"{key}须为非负有限数值")
+            try:
+                value = Decimal(str(raw))
+            except InvalidOperation as exc:
+                raise ValueError(f"{key}不是数值") from exc
+            if not value.is_finite() or value < 0:
+                raise ValueError(f"{key}须为非负有限数值")
+            totals[key] += value
+    for key in missing:
+        totals[key] = None
+
+    def number(value):
+        return "不可计算/缺失" if value is None else f"{value:,.2f}"
+
+    def ratio(top, bottom, scale=1):
+        n, d = totals[top], totals[bottom]
+        return None if n is None or d is None or d == 0 else n / d * scale
+
+    unit = currency or "币种未提供"
+    lines = ["📊 报表数据摘要", f"金额单位: {unit}",
+             "汇总范围: 调用者选定的同一互斥切片",
+             f"总花费: {number(totals['spend'])}",
+             f"总曝光: {number(totals['impressions'])}",
+             f"总点击: {number(totals['clicks'])}",
+             f"总转化（{conversion_key}）: {number(totals[conversion_key])}",
+             f"CTR (%): {number(ratio('clicks', 'impressions', 100))}",
+             f"CPC ({unit}): {number(ratio('spend', 'clicks'))}",
+             f"CPA ({unit}): {number(ratio('spend', conversion_key))}",
+             f"CVR (%): {number(ratio(conversion_key, 'clicks', 100))}"]
+    if value_key:
+        lines += [f"转化价值（{value_key}）: {number(totals[value_key])}",
+                  f"ROAS: {number(ratio(value_key, 'spend'))}"]
+    if missing:
+        lines.append("存在缺失字段（未按零填充）: " + ", ".join(sorted(missing)))
+    lines.append(f"数据条数: {len(data_list)}")
+    return "\n".join(lines)
 
 
 def main():
@@ -282,7 +314,7 @@ def main():
                         help="诊断类型: NO_SPENDING/LOW_SPENDING/HIGH_CPA/CREATIVE_FATIGUE")
     parser.add_argument("--query", default="", help="诊断查询文本")
     parser.add_argument("--output", help="输出文件路径（JSON格式）")
-    parser.add_argument("--summary", action="store_true", help="只输出摘要说明")
+    parser.add_argument("--summary", action="store_true", help="stdout仅摘要；--output仍保存完整调用JSON")
 
     args = parser.parse_args()
     client = TikTokAdsMCPClient(advertiser_id=args.advertiser_id)
@@ -304,6 +336,10 @@ def main():
         if args.output:
             with open(args.output, "w", encoding="utf-8") as f:
                 json.dump(call, f, ensure_ascii=False, indent=2)
+
+        elif not args.summary:
+            print("\n--- CALL JSON ---")
+            print(json.dumps(call, ensure_ascii=False, indent=2))
 
     elif args.action == "report":
         if not args.start_date or not args.end_date:
@@ -336,7 +372,7 @@ def main():
             with open(args.output, "w", encoding="utf-8") as f:
                 json.dump(call, f, ensure_ascii=False, indent=2)
             print(f"\n📄 指令已保存到: {args.output}")
-        else:
+        elif not args.summary:
             print("\n--- CALL JSON ---")
             print(json.dumps(call, ensure_ascii=False, indent=2))
 
@@ -358,6 +394,10 @@ def main():
         if args.output:
             with open(args.output, "w", encoding="utf-8") as f:
                 json.dump(call, f, ensure_ascii=False, indent=2)
+
+        elif not args.summary:
+            print("\n--- CALL JSON ---")
+            print(json.dumps(call, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

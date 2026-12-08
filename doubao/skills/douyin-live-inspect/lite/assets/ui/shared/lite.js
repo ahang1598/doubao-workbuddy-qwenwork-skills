@@ -200,8 +200,8 @@ window.LiteUI = {
     const update = this.domUpdate(panel), add = update.add;
     const view = panel._clarificationView ||= {status:'all', query:'', page:0};
     const labels = {pending:'待澄清', uncertain:'待核实', partial:'部分纠正', corrected:'已纠正', dismissed:'疑点已排除'};
-    add(panel, 'h2', '现场澄清与纠错');
-    add(panel, 'p', '帮助主播跟进说错或没讲清的内容，例如报错价格、漏讲领券条件。按同一商品和活动条件，对照原话与后续口播，记录是否已向观众说明清楚。', 'scope-note');
+    const heading = add(panel, 'div', '', 'clarification-heading');
+    add(heading, 'h2', '现场澄清与纠错');
     if (!data?.checked_segments) {
       add(panel, 'p', '暂无已检查的口播片段。', 'scope-note');
       update.finish();
@@ -213,13 +213,20 @@ window.LiteUI = {
       update.finish();
       return;
     }
-    add(panel, 'p', '待澄清：已定位需补充的说法；待核实：原话或依据不确定；部分纠正：只补充了部分信息；已纠正：后续口播已说清；疑点已排除：证据已澄清原先的疑问。', 'scope-note');
-    add(panel, 'p', Object.entries(labels).map(([key,label]) => `${label} ${data.counts?.[key] || 0}`).join(' · '));
-    add(panel, 'p', `已检查 ${data.checked_segments}/${data.total_segments} 段。${data.scope}`).className = 'scope-note';
-    if (data.unreviewed_pairs) add(panel,'p',`收尾补查待完成：${data.unreviewed_items} 项疑点仍有 ${data.unreviewed_pairs} 个字幕范围未核对。`).className='scope-note';
-    else if (data.recheck_complete) add(panel,'p','待澄清项的必要补查已完成；未找到纠正的事项仍保留原状态。').className='scope-note';
-    if (data.unavailable_segments) add(panel,'p',`${data.unavailable_segments} 段无可用字幕，无法确认这些时段是否发生纠正。`).className='scope-note';
+    const counts = Object.entries(labels).filter(([key]) => data.counts?.[key] > 0);
+    const single = data.items?.length === 1;
+    if (!single && counts.length) add(heading, 'span', counts.map(([key,label]) => `${label} ${data.counts[key]}`).join(' · '), 'clarification-counts');
+    const scope = add(heading, 'details', '', 'clarification-scope');
+    add(scope, 'summary', '判定口径与检查范围');
+    add(scope, 'p', '按同一商品和活动条件，对照原话与后续口播，确认主播是否补充了关键信息。');
+    add(scope, 'p', '待澄清表示已定位需补充的说法；待核实表示原话或依据不确定。部分纠正、已纠正分别表示后续只补充了部分信息或已经说清；疑点已排除表示证据已澄清原先的疑问。');
+    add(scope, 'p', `已检查 ${data.checked_segments}/${data.total_segments} 段。${data.scope || ''}`);
+    if (data.unreviewed_pairs) add(scope,'p',`收尾补查待完成：${data.unreviewed_items} 项疑点仍有 ${data.unreviewed_pairs} 个字幕范围未核对。`);
+    else if (data.recheck_complete) add(scope,'p','待澄清项的必要补查已完成；未找到纠正的事项仍保留原状态。');
+    if (data.unavailable_segments) add(scope,'p',`${data.unavailable_segments} 段无可用字幕，无法确认这些时段是否发生纠正。`);
     const controls = add(panel, 'div', ''); controls.className = 'room-controls';
+    controls.hidden = single;
+    if (single) { view.status = 'all'; view.query = ''; }
     const filter = add(controls, 'select', ''); filter.setAttribute('aria-label', '纠错状态');
     for (const [key,label] of [['all','全部状态'],...Object.entries(labels)]) { const option = add(filter,'option',label); option.value = key; }
     const query = add(controls,'input',''); query.type = 'search'; query.placeholder = '筛选商品或表述'; query.setAttribute('aria-label','筛选澄清记录');
@@ -238,10 +245,10 @@ window.LiteUI = {
       for (const q of rows.slice(page*10,page*10+10)) {
         const card = add(list, 'article', '', 'clarification-card', q.id || `${q.start_ms}:${q.object}:${q.issue}`);
         const meta = add(card, 'div', '', 'clarification-meta');
-        add(meta, 'span', time(q.start_ms));
+        add(meta, 'h3', q.object);
         const status = add(meta, 'span', labels[q.status] || '待核实', 'clarification-status');
         status.dataset.state = q.status;
-        add(card, 'h3', q.object);
+        add(meta, 'span', time(q.start_ms));
         const body = add(card, 'div', '', 'clarification-body');
         for (const [label, text] of [['需澄清内容', q.issue], ['建议', q.action]]) {
           if (!text) continue;
@@ -259,12 +266,12 @@ window.LiteUI = {
       }
       if (!rows.length) add(list, 'p', '本次检查范围内暂无匹配记录。');
       info.textContent = `${page+1}/${Math.max(1,Math.ceil(rows.length/10))} 页 · ${rows.length} 项`;
+      pager.hidden = rows.length <= 10;
       prev.disabled = page===0; next.disabled = (page+1)*10>=rows.length;
       listUpdate.finish();
     };
     filter.onchange = query.oninput = () => { view.status=filter.value; view.query=query.value; page=0; draw(); };
     prev.onclick = () => { page--; draw(); }; next.onclick = () => { page++; draw(); };
-    add(panel,'p',data.retention_notice).className = 'scope-note';
     // Select values only take effect after their options are attached.
     update.finish();
     filter.value = view.status; query.value = view.query;
@@ -338,13 +345,14 @@ window.LiteUI = {
     }
     const metrics = add(panel, "div", "", "room-metrics");
     const stopped = room.status === 'stopped';
+    const latestIsCurrent = room.current != null && room.current === room.latest?.count;
     for (const [label, value, unit] of [[stopped ? "最后采样" : "当前在线",stopped ? room.latest?.count : room.current,"人"],["采样峰值",room.peak,"人"],["已收评论",room.comment_count,"条"]]) {
       const metric = add(metrics,"div","","room-metric",label);
       add(metric,"span",label); add(metric,"strong",value ?? "未知"); add(metric,"small",value == null ? "" : unit);
-      if (label === "最后采样" && room.latest) add(metric, "span", time(room.latest.start_ms), "sample-time");
+      if (room.latest && (label === "最后采样" || (label === "当前在线" && latestIsCurrent))) add(metric, "span", time(room.latest.start_ms), "sample-time");
     }
-    add(panel,"p",labels[room.status] || "状态未知","room-note");
-    if (room.latest && !stopped) add(panel, "p", `最近人数记录：${room.latest.count} 人（${time(room.latest.start_ms)}）`, "room-note");
+    if (room.status !== 'connected') add(panel,"p",labels[room.status] || "状态未知","room-note");
+    if (room.latest && !stopped && !latestIsCurrent) add(panel, "p", `最近人数记录：${room.latest.count} 人（${time(room.latest.start_ms)}）`, "room-note");
     if (room.last_error && ["reconnecting", "stale", "unavailable"].includes(room.status)) {
       const failures = {dns_error:"域名解析失败", tls_error:"连接证书错误", network_timeout:"连接超时", protocol_error:"响应无法解析", connection_error:"连接中断", process_start_failed:"采集进程未启动"};
       add(panel, "p", `${failures[room.last_error.kind] || "评论采集异常"}${room.last_error.http_status ? `（HTTP ${room.last_error.http_status}）` : ""}；不影响字幕和画面审核。`, "room-note");
@@ -469,7 +477,10 @@ window.LiteUI = {
         show(describe(closest),event);
       };
       chart.onscroll=svg.onpointerleave=()=>{tooltip.hidden=true;};
-      add(box,"p",`展示 ${samples.length}/${allSamples.length} 个在线采样点；评论按本地接收分钟统计${stopped ? '。' : '，当前分钟持续累计。'}人数缺口不连线，未收到评论不代表无人发言。${room.comment_buckets ? '' : '此历史数据未提供评论趋势。'}`,"room-note");
+      if (!room.comment_buckets) add(box, "p", "此历史数据未提供评论趋势。", "room-note");
+      const scope = add(box, "details", "", "room-chart-scope");
+      add(scope, "summary", "统计口径");
+      add(scope,"p",`展示 ${samples.length}/${allSamples.length} 个在线采样点。评论按本地接收分钟统计${stopped ? '。' : '，当前分钟持续累计。'}人数缺口不连线，未收到评论不代表无人发言。`,"room-note");
     } else add(panel,"p",stopped ? "未记录到人数或评论趋势。" : "等待在线人数或评论记录。","room-note");
     update.finish();
   },

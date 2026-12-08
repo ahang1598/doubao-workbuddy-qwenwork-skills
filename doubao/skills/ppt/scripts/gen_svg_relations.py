@@ -548,7 +548,7 @@ def make_relation_atomized(
         f.write(svg_str)
         tmp_path = f.name
     try:
-        fragment = atomize_svg_to_slide(Path(tmp_path))
+        fragment = atomize_svg_to_slide(Path(tmp_path), allow_svg_fallback=not strict_no_embed)
     finally:
         os.unlink(tmp_path)
         _CFG.clear()

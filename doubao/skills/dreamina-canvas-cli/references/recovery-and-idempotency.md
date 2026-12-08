@@ -74,7 +74,10 @@ save、quote、confirm 或 run。`--timeout 0` 只查一次。媒体提交已受
 
 ## 本地 job state
 
-恢复保持原认证账号和画布。遇到 `error.code=40016` 时停止并显式恢复预期上下文，不悄悄切换；错误明确指出记录的原身份不可验证（`code=40003`）时，可按当前权限观察记录，但不能认领为当前身份继续批准或提交。组合 `--run` 已尝试提交的操作先用 `operation status/wait` 查询，不重新保存或提交。存储错误和警告按[认证与本地状态恢复](authentication.md)处理；成功结果中的 `localStorageWarning` 不改变远端成功。
+恢复保持原认证账号和画布。遇到 `error.code=40016` 时停止并显式恢复预期上下文，不悄悄切换；错误明确指出记录的原身份不可验证（`code=40003`）时，可按当前权限观察记录，但不能认领为当前身份继续批准或提交。如果 `operation status` 或 `operation wait` 返回 `error.reason=canvas_read_denied`，
+停止自动查询该任务，保留原 submit ID 和画布。请用户确认登录账号或取得查看权限后再查询。
+
+组合 `--run` 已尝试提交的操作先用 `operation status/wait` 查询，不重新保存或提交。存储错误和警告按[认证与本地状态恢复](authentication.md)处理；成功结果中的 `localStorageWarning` 不改变远端成功。
 
 使用 CLI 的恢复记录，不手工改写。宿主另记任务进度时，只保留恢复所需的 region、canvas、Node ID、update ID、submit ID、operation reference 和选中 Resource ID，并仅允许当前用户读取。
 

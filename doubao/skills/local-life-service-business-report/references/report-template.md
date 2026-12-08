@@ -1,6 +1,6 @@
 # 报告模板：数据平台风格
 
-> 视觉规范统一遵循 [design-system.md](design-system.md)。本文件提供经营分析报告的完整结构、写作原则和可直接套用的 HTML 模板。
+> 视觉规范统一遵循 [design-system.md](design-system.md)。本文件提供静态经营报告骨架，按用户要求与现有证据删减模块。计算及归因先遵循 [analysis-rules.md](analysis-rules.md)；可反复填写的自查页用 [../assets/weekly-self-check.html](../assets/weekly-self-check.html)。
 
 ## 目录
 - [写作原则](#写作原则)
@@ -12,10 +12,10 @@
 ---
 
 ## 写作原则
-1. **面向店老板本人**：用"您""您的店"，禁止"本报记者""BD""案例提供人"等内部视角。
+1. **面向实际读者**：按用户指定读者（店老板、店长或运营主管）称呼，禁止"本报记者""BD""案例提供人"等内部视角。
 2. **先结论后证据**：开头 AI 解读区直接点出核心结论（亮点或问题）。
 3. **数据说话**：每个判断有数据支撑，不写空话。
-4. **行动可执行**：每条建议有具体动作、截止日期、基线→目标KPI；无数据支撑的目标标注"建议值，需商家确认"。
+4. **行动可执行**：每条建议有动作、负责人/角色、截止和验收材料；基线未知写待测；无数据支撑的目标标注"建议值，需商家确认"。
 5. **不重复指标**：KPI 区和各模块卡片展示不同指标。
 6. **图片必须真实且已授权**：只用该商家自有或已授权的真实门店图，搜不到就用数据可视化代替，禁止通用网图。
 
@@ -374,7 +374,9 @@
     .section-title { font-size: 16px; }
     .two-col { grid-template-columns: 1fr; gap: 12px; }
     .table-wrap { overflow-x: auto; }
-    .data-table { min-width: 480px; }
+    .data-table { width: 100%; }
+    .action-header { flex-wrap: wrap; }
+    .action-title, .action-body, .action-kpi { overflow-wrap: anywhere; }
     .bar-label { width: 64px; font-size: 12px; }
     .ai-section { padding: 14px 16px; }
     .action-card { padding: 14px; }
@@ -386,8 +388,7 @@
   @media print {
     body { background: #fff; }
     .card, .header, .kpi-card { box-shadow: none; border: 1px solid #E5E6EB; }
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
@@ -451,7 +452,7 @@
     <!-- 亮点/问题卡片 -->
     <div class="insight-card {good/warn/danger}">
       <div class="insight-title">{标题，如：成交环比增长20%}</div>
-      <div class="insight-body">{描述，<b>关键数据</b>加粗，说明原因和影响。}</div>
+      <div class="insight-body">{描述，<b>关键数据</b>加粗，说明已知变化；原因未证实时写待核查假设及所需记录。}</div>
     </div>
     <div class="insight-card {good/warn/danger}">
       <div class="insight-title">{标题}</div>
@@ -459,6 +460,7 @@
     </div>
   </div>
 
+  <!-- 仅在渠道互斥/包含及金额口径已核实时使用占比；否则改为并列数值与变化，不填补其他来源。 -->
   <!-- ===== 模块2：流量分析（双列） ===== -->
   <div class="two-col">
     <div class="card">
@@ -545,7 +547,7 @@
         <span class="action-title">{行动标题}</span>
       </div>
       <div class="action-body">{具体动作描述，要可执行、可验证，不写空话。}</div>
-      <div class="action-kpi">验收指标：{指标名} <b>{基线}→{目标}</b>，建议周期：{时长}</div>
+      <div class="action-kpi">验收：{材料/指标}；负责人：{角色}；截止：{日期}；<b>{已知同口径基线或待测}→{建议目标，需确认}</b></div>
     </div>
     <div class="action-card">
       <div class="action-header">
@@ -553,7 +555,7 @@
         <span class="action-title">{行动标题}</span>
       </div>
       <div class="action-body">{具体动作描述}</div>
-      <div class="action-kpi">验收指标：{指标名} <b>{基线}→{目标}</b>，建议周期：{时长}</div>
+      <div class="action-kpi">验收：{材料/指标}；负责人：{角色}；截止：{日期}；<b>{已知同口径基线或待测}→{建议目标，需确认}</b></div>
     </div>
     <div class="action-card">
       <div class="action-header">
@@ -561,14 +563,14 @@
         <span class="action-title">{行动标题}</span>
       </div>
       <div class="action-body">{具体动作描述}</div>
-      <div class="action-kpi">验收指标：{指标名} <b>{基线}→{目标}</b>，建议周期：{时长}</div>
+      <div class="action-kpi">验收：{材料/指标}；负责人：{角色}；截止：{日期}；<b>{已知同口径基线或待测}→{建议目标，需确认}</b></div>
     </div>
   </div>
 
   <!-- ===== 页脚 ===== -->
   <div class="footer-divider"></div>
   <div class="footer">
-    数据来源：抖音生活服务经营数据 &nbsp;|&nbsp; 生成时间：{YYYY-MM-DD HH:MM}<br>
+    数据来源：{实际来源与核验状态；模拟数据须明确标注} &nbsp;|&nbsp; 生成时间：{YYYY-MM-DD HH:MM}<br>
     本报告仅供经营参考，具体决策请结合商家实际情况。行动建议中的目标值为建议值，需商家确认。
   </div>
 
@@ -585,22 +587,22 @@
 |------|-----------|------|
 | 页面头部 | 必选 | 商家名、报告类型标签、周期、基本信息 |
 | AI 解读 | 必选 | 3条以内核心结论，浅蓝渐变背景 |
-| KPI 指标 | 必选 | 4个核心指标，不同主题色顶边 |
+| KPI 指标 | 按需 | 仅展示已知且与任务相关的指标，不为凑4个补数据 |
 | 经营概览 | 必选 | 亮点/问题 insight 卡片 |
 | 流量分析 | 可选 | 关注重点包含流量时展示，双列条形图 |
 | 商品分析 | 可选 | 关注重点包含商品时展示，榜单表格 |
 | 门店健康度 | 可选 | 诊断模式、多门店时展示，进度条 |
-| 行动计划 | 必选 | P0/P1/P2 行动卡片，含验收KPI |
+| 行动计划 | 必选 | 按轻重选择行动数，含负责人、截止和验收 |
 | 页脚 | 必选 | 数据来源、生成时间、免责声明 |
 
 ---
 
 ## 注意事项
-1. 视觉规范统一遵循 [design-system.md](design-system.md)，颜色/字体/间距/组件不得擅自偏离。
+1. 视觉规范统一遵循 [design-system.md](design-system.md)，按任务精简组件，保持手机可读与单文件可分享。
 2. 两种模式通过 `report-tag` 类和主色调区分：案例模式用绿色系，诊断模式用橙色系。
-3. KPI 卡片的 4 个指标与下方各模块不重复。
-4. 所有金额单位为元，百分比保留一位小数；环比用 ↑↓ 和绿涨红跌标注。
-5. 行动项必须有截止日期和 KPI；无数据支撑的目标标注"建议值，需商家确认"。
+3. KPI 不凑数，下方避免重复解释。
+4. 金额单位按元/万元逐项注明，百分比通常保留一位小数；环比用 ↑↓ 和绿涨红跌标注。
+5. 行动项有负责人、截止和可核验材料；未知基线写待测；无数据支撑的目标标注"建议值，需商家确认"。
 6. 测试商品/测试数据需明确标注（灰色"测试"标签）。
 7. 图片：只用商家自有或已授权的真实门店图，搜不到就不放，用数据可视化代替。
 8. 保存文件名：`{商家名}-经营分析报告.html`。

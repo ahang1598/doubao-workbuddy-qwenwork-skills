@@ -97,6 +97,7 @@ class ChoiceRequirement:
 class SchemaModel:
     simple_types: dict[str, SimpleTypeRule]
     complex_types: dict[str, ET.Element]
+    attribute_groups: dict[str, ET.Element]
     element_candidates: dict[str, tuple[ElementRule, ...]]
     global_elements: dict[str, ElementRule]
 
@@ -188,6 +189,11 @@ def load_schema_model(schema_path: str) -> SchemaModel:
         for element in direct_children(root, "complexType")
         if element.attrib.get("name")
     }
+    attribute_groups = {
+        element.attrib["name"]: element
+        for element in direct_children(root, "attributeGroup")
+        if element.attrib.get("name")
+    }
     candidates: dict[str, list[ElementRule]] = {}
     for element in root.iter(f"{XS_NS}element"):
         rule = parse_element_rule(element)
@@ -201,6 +207,7 @@ def load_schema_model(schema_path: str) -> SchemaModel:
     return SchemaModel(
         simple_types=simple_types,
         complex_types=complex_types,
+        attribute_groups=attribute_groups,
         element_candidates={name: tuple(rules) for name, rules in candidates.items()},
         global_elements=global_elements,
     )
@@ -211,7 +218,7 @@ def attributes_for_complex_type(
     model: SchemaModel,
     resolving: set[str] | None = None,
 ) -> dict[str, AttributeRule]:
-    resolving = resolving or set()
+    resolving = set() if resolving is None else resolving
     attributes: dict[str, AttributeRule] = {}
 
     for content_name in ("simpleContent", "complexContent"):
@@ -226,9 +233,9 @@ def attributes_for_complex_type(
             resolving.add(base_name)
             attributes.update(attributes_for_complex_type(model.complex_types[base_name], model, resolving))
             resolving.remove(base_name)
-        attributes.update(direct_attribute_rules(extension))
+        attributes.update(attribute_rules_for_container(extension, model))
 
-    attributes.update(direct_attribute_rules(complex_type))
+    attributes.update(attribute_rules_for_container(complex_type, model))
     return attributes
 
 
@@ -247,6 +254,24 @@ def direct_attribute_rules(element: ET.Element) -> dict[str, AttributeRule]:
             type_name=type_name,
             required=attribute.attrib.get("use") == "required",
         )
+    return rules
+
+
+def attribute_rules_for_container(
+    element: ET.Element,
+    model: SchemaModel,
+    resolving: set[str] | None = None,
+) -> dict[str, AttributeRule]:
+    resolving = set() if resolving is None else resolving
+    rules = direct_attribute_rules(element)
+    for group_ref in direct_children(element, "attributeGroup"):
+        group_name = local_name(group_ref.attrib.get("ref", ""))
+        if not group_name or group_name in resolving:
+            continue
+        group = model.attribute_groups.get(group_name)
+        if group is None:
+            continue
+        rules.update(attribute_rules_for_container(group, model, resolving | {group_name}))
     return rules
 
 
@@ -480,6 +505,8 @@ def issue(
 def builtin_scalar_value(type_name: str, value: str) -> Decimal | str | bool:
     if type_name in {"string", "anyURI"}:
         return value
+    if type_name == "token":
+        return " ".join(value.split())
     if type_name == "boolean":
         if value not in {"true", "false", "1", "0"}:
             raise ValueError("expected boolean")
@@ -640,8 +667,9 @@ def value_error_for_type(
         base_error = value_error_for_type(base_name, value, model, resolving)
         if base_error is not None:
             return base_error
+        length_value = " ".join(value.split()) if rule.base == "token" else value
         for facet, bound in rule.length_bounds:
-            allowed = len(value) >= bound if facet == "minLength" else len(value) <= bound
+            allowed = len(length_value) >= bound if facet == "minLength" else len(length_value) <= bound
             if not allowed:
                 return "sxsd_value_out_of_range", f"{facet} {bound}"
         scalar = scalar_value_for_type(base_name, value, model)

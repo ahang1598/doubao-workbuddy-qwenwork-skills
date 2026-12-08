@@ -205,13 +205,13 @@ font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system
 |------|------|----------|
 | 桌面 | ≥ 768px | 多列网格、表格完整展示 |
 | 平板 | 576-767px | 4列→2列，表格可横向滚动 |
-| 手机 | < 576px | 2列→1列或2列，卡片内边距缩小，表格横向滚动 |
+| 手机 | < 576px | 2列→1列或2列，卡片内边距缩小，只读对照表可局部横滚，填报与行动改纵向卡片 |
 
 ### 移动端具体规则
 1. **页面容器**：`padding: 12px`，`max-width: 100%`。
 2. **卡片内边距**：`16px`（从 20px 缩小）。
 3. **KPI 网格**：保持 2 列，不降到 1 列（数字卡片 2 列更紧凑可读）。
-4. **表格**：外层包 `overflow-x: auto`，允许横向滑动；最小宽度设为内容所需宽度。
+4. **表格**：只读对照表可包 `overflow-x: auto`；可填写的门店/行动字段用纵向卡片及可换行文本框，不强制最小表宽。
 5. **字体**：页面大标题降到 20px，核心数据降到 20-24px，正文保持 14px。
 6. **AI 解读区**：padding 缩小到 14px，项目符号间距缩小。
 7. **时间轴**：保持垂直布局，节点卡片宽度自适应。
@@ -228,7 +228,8 @@ font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system
   .page-title { font-size: 20px; }
   .kpi-num { font-size: 22px; }
   .table-wrap { overflow-x: auto; }
-  .table-wrap table { min-width: 480px; }
+  .table-wrap table { width: 100%; }
+  .action-card { overflow-wrap: anywhere; }
 }
 @media (max-width: 380px) {
   .kpi-num { font-size: 20px; }
@@ -246,7 +247,7 @@ font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system
    - 商家真实门店图：使用 `https://` 公网可访问 URL（确保接收方也能加载）。
    - 图标/装饰元素：优先使用 CSS 绘制、emoji 或内联 SVG，不依赖外部图片 CDN。
    - 如必须用外部图片，确保 URL 为公网可访问且长期有效。
-4. **无 JS 依赖**：报告为纯静态 HTML+CSS，不依赖 JavaScript 渲染核心内容。如有交互（如 tab 切换），用 CSS `:target` 或 `<details>` 实现，不依赖 JS 库。
+4. **核心内容可读**：静态报告以HTML+CSS为主，不依赖JS渲染正文。反复填报页可使用内联原生JS实现本机保存、周期隔离及汇总，不依赖外部JS库；脚本不可用时保留可填写/打印正文。
 5. **文件命名**：使用中文有意义的文件名，如 `{商家名}-经营分析报告.html`，便于接收方识别。
 6. **打印友好**：可选添加 `@media print` 样式，确保打印时背景色、卡片阴影正常显示（`-webkit-print-color-adjust: exact; print-color-adjust: exact;`）。
 7. **编码**：`<meta charset="UTF-8">`，确保中文在任何设备上不乱码。

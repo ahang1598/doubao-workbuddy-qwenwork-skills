@@ -48,7 +48,6 @@ from .composite_matrix import MatrixPlot, _line_data, _tree
 from .network import render_network_plot
 from .pairs import _records, _series, correlation
 from .phylogeny import _tree_tracks, render_phylogeny_plot
-from .radar import prepare_radar, render_radar_panel
 from .swimmer import render_swimmer_plot, swimmer_height, swimmer_state
 from .volcano import _threshold_branches, classify_volcano
 from ._shared import tr
@@ -70,8 +69,6 @@ def _panel_density(panel):
         return max(len(panel["categories"]), len(panel["context"].ids))
     if kind == "forest":
         return len(panel["rows"])
-    if kind == "radar":
-        return len(data.get("axes", data.get("categories", []))) or len(panel.get("series", []))
     if kind == "contour":
         return len(data["points"]) if data.get("points") else max(len(panel["grid"]), len(panel["grid"][0]))
     if kind == "swimmer":
@@ -154,14 +151,13 @@ def _prepare(raw, canvas, index):
         "bar",
         "forest",
         "swimmer",
-        "radar",
         "contour",
         "violin",
         "boxplot",
         "raincloud",
     ):
         raise ValueError(
-            "panel kind must be xy, volcano, heatmap, network, phylogeny, pairs, bar, forest, swimmer, radar, contour, violin, boxplot or raincloud"
+            "panel kind must be xy, volcano, heatmap, network, phylogeny, pairs, bar, forest, swimmer, contour, violin, boxplot or raincloud"
         )
     data = panel["data"]
     if not isinstance(data, dict):
@@ -237,8 +233,6 @@ def _prepare(raw, canvas, index):
                         f"{item['name']}: n={stat['n']}; "
                         + (f"R²={stat['r2']:.3g}; P={stat['p']:.4g}" if stat["fit"] == "linear" else "LOESS")
                     )
-    elif kind == "radar":
-        panel.update(prepare_radar(data, canvas))
     elif kind == "contour":
         panel.update(prepare_contour(data, canvas))
     elif kind in ("violin", "boxplot", "raincloud"):
@@ -1049,8 +1043,6 @@ def _render(panel, canvas, body):
     data = panel["data"]
     if kind in ("xy", "volcano"):
         return _xy_panel(panel, canvas, body)
-    if kind == "radar":
-        return render_radar_panel(panel, canvas, body)
     if kind == "contour":
         return render_contour_panel(panel, canvas, body)
     if kind in ("violin", "boxplot", "raincloud"):
@@ -1212,8 +1204,8 @@ def make_panels(data, canvas, *, cols=None, **common):
         if any(k in raw for k in ("kind", "data", "x_group", "y_group")):
             raise ValueError("detail_of inherits kind/data; derived detail axes cannot join source axis groups")
         matches = [p for p in panels if p["id"] == str(raw["detail_of"])]
-        if not matches or matches[0]["kind"] not in ("xy", "radar", "contour"):
-            raise ValueError("detail_of must name an earlier XY, radar or contour panel")
+        if not matches or matches[0]["kind"] not in ("xy", "contour"):
+            raise ValueError("detail_of must name an earlier XY or contour panel")
         panel = deepcopy(matches[0])
         panel.update({k: deepcopy(v) for k, v in raw.items()})
         panel["id"] = str(raw.get("id", f"panel{i + 1}"))
@@ -1242,23 +1234,8 @@ def make_panels(data, canvas, *, cols=None, **common):
             for axis in ("x", "y"):
                 if axis in panel["axes"] and axis + "_range" not in panel:
                     panel["axes"][axis] = source["axes"][axis]
-    radar_panels = [p for p in panels if p["kind"] == "radar"]
-    if radar_panels:
-        radar_names = list(dict.fromkeys(s["name"] for p in radar_panels for s in p["series"]))
-        radar_context = SeriesContext(radar_names, pal=canvas.pal)
-        explicit = {}
-        for panel in radar_panels:
-            for item in panel["series"]:
-                if "color" in item:
-                    if item["name"] in explicit and explicit[item["name"]] != item["color"]:
-                        raise ValueError("one radar series must use the same color across panels")
-                    explicit[item["name"]] = item["color"]
-        radar_context.colors.update(explicit)
-        for panel in radar_panels:
-            panel["context"] = radar_context
-            panel["entries"] = _entries([s["name"] for s in panel["series"]], radar_context.colors)
     if any(p["kind"] in ("violin", "boxplot", "raincloud") for p in panels):
-        members = [p for p in panels if p["kind"] in ("xy", "radar", "violin", "boxplot", "raincloud")]
+        members = [p for p in panels if p["kind"] in ("xy", "violin", "boxplot", "raincloud")]
         names = list(dict.fromkeys(name for p in members for name in p["context"].ids))
         shared_colors = SeriesContext(names, pal=canvas.pal).colors
         explicit = {}
@@ -1372,7 +1349,7 @@ def make_panels(data, canvas, *, cols=None, **common):
         panel["title_h"] = title_h
     rows = max(pos[0] for pos in positions) + 1
     if any(
-        p["kind"] in ("radar", "contour", "violin", "boxplot", "raincloud") or p.get("detail_of") or p.get("inset")
+        p["kind"] in ("contour", "violin", "boxplot", "raincloud") or p.get("detail_of") or p.get("inset")
         for p in panels
     ):
         for row in range(rows):

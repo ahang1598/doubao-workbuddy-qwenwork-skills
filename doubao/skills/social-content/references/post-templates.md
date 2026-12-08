@@ -1,6 +1,6 @@
 # Post Format Templates
 
-Ready-to-use templates for different platforms and content types.
+Adaptable structures for different platforms and content types. Choose only what fits the request. Slots are optional: omit unknown story beats rather than inventing actions, quotes, results, emotions, or timelines. Use verified facts for hooks and promises. A short announcement may need only a direct opening and its essential details. Thread and carousel lengths below are examples, not fixed quotas.
 
 ## LinkedIn Post Templates
 
@@ -66,7 +66,7 @@ Step 2: [Action]
 Step 3: [Action]
 ↳ [Common mistake to avoid]
 
-[Result you can expect]
+[Supported result, or the goal to test without promising it]
 
 [CTA or question]
 ```
@@ -105,7 +105,7 @@ Final tweet: [Takeaway + engagement ask]
 ```
 Tweet 1: [Company/person] just [did thing].
 
-Here's why it's genius (and what you can learn):
+Here's what stands out (and what you can learn):
 
 Tweet 2-6: [Analysis points]
 
@@ -139,13 +139,13 @@ CTA (25-30 sec): [Follow, comment, share, link]
 
 ## Hook Formulas
 
-The first line determines whether anyone reads the rest.
+Use a relevant first line supported by the source. Boldness does not justify adding evidence or exaggerating results.
 
 ### Curiosity Hooks
 - "I was wrong about [common belief]."
 - "The real reason [outcome] happens isn't what you think."
 - "[Impressive result] — and it only took [surprisingly short time]."
-- "Nobody talks about [insider knowledge]."
+- "One overlooked detail in [specific situation]: [supported observation]."
 
 ### Story Hooks
 - "Last week, [unexpected thing] happened."
@@ -163,7 +163,7 @@ The first line determines whether anyone reads the rest.
 - "Unpopular opinion: [bold statement]"
 - "[Common advice] is wrong. Here's why:"
 - "I stopped [common practice] and [positive result]."
-- "Everyone says [X]. The truth is [Y]."
+- "I used to think [X]. In [provided experience], I found [Y]."
 
 ### Social Proof Hooks
 - "We [achieved result] in [timeframe]. Here's the full story:"

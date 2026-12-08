@@ -144,8 +144,8 @@ DECK_W/DECK_H 由上述回读赋值；后续独立 Bash 调用从同一实际 XM
 | 字段 | 用途 |
 |---|---|
 | `first_page_write` | **首页写入提示与可执行命令**：解析后保留的第一页仍然存在，第一张成稿用 `+update-slide` 覆盖它，第2页起再 `+add-slide`；回执带真实 `slide_id`，用发布器时显式传 `--slide-id` |
-| `empty_text_cleanup` | 导入副本中自动移除无文字、无可见样式的闲置文本框，返回数量及记录路径；原始 PPTX、有效文字、图片、版式占位槽和被引用的对象保留。这类空对象在截图中不可见，不靠“点击添加正文”关键词判断 |
-| `lark.deck.xml_presentation_id` | 后续所有 `+add-slide` / `+update-slide` / `+media-upload` / `+screenshot` 都用它 |
+| `empty_text_cleanup` | 导入副本中自动移除无文字、无可见样式的闲置文本框，返回数量及记录路径；原始 PPTX、有效文字、图片、版式占位槽和被引用的对象保留。|
+| `lark.deck.xml_presentation_id` | 后续所有 `+add-slide` / `+update-slide` / `+media-upload` 都用它 |
 | `lark.deck.url` | Step 3 开工通知 + Step 6 交付 |
 | `lark.deck.first_page_slide_id` | 首次发布传这个真实 `slide_id` 来更新保留的首页；发布器的自动空页识别仅作兜底，后续按登记 ID 更新 |
 | `lark.deck.first_page_state` | `"blank"` = 已清空成空白;`"template_remnant"` = 清空失败留了模板首页(非致命) |
@@ -305,12 +305,11 @@ L6 或其它含图表模板，先读 `template-index.json` 的原生图表索引
 
 #### MainAgent 困难页优化
 
-复杂组件/分面图的适配、文字容量、作品素材或已发现的视觉问题，由 MainAgent 在同一 deck 内诊断和修复。先确认来源与数据足够，再比较真实源页完整 XML/截图、本题 facts、当前页回读/截图及发布报告，定位具体差异。资料缺必要维度时合理换同源组件，不编数据；登录、目标 ID 或接口失败按原任务恢复，不重发或创建第二份 deck。
+复杂组件/分面图的适配、文字容量、作品素材或已发现的视觉问题，由 MainAgent 在同一 deck 内诊断和修复。先确认来源与数据足够，再比较真实源页完整 XML、本题 facts、当前页回读及发布报告，定位具体差异。资料缺必要维度时合理换同源组件，不编数据；登录、目标 ID 或接口失败按原任务恢复，不重发或创建第二份 deck。
 
 1. 从完整源组件和原文字槽开始修容量、对齐、遮挡、竖文或图表配置，保留已正确的装饰、字体角色和事实。作品图等比保留全貌；同指标小多图核对共同轴、单位、数值和新数据。
 2. 在本页版本文件中准备修订，经 `template_publish.py` 原地更新真实登记 ID。source/layout/chart/style 记录可沿用诊断，不要求每次先补严格声明；需要核对外部编辑基线时先回读 `cache.xml`，再用 `--local-cache`，用法见 `tools.md` 的“发布与恢复”节。
-3. 查看实际差异与受影响页截图，修真实遮挡、截断、缺图或错误数据。仅有服务默认字段/启发式误报时保留正确内容，留到全稿核对；平台限制反复出现时改用同源可读表达，记录仍未解决的具体问题。
-4. 同步更新 page-plan 的最终来源与适配理由，继续完成其余页；全部页制作完成后由 MainAgent 导出并向用户交付，不以局部优化记录代替成稿。
+3. 同步更新 page-plan 的最终来源与适配理由，继续完成其余页；全部页制作完成后由 MainAgent 导出并向用户交付，不以局部优化记录代替成稿。
 
 内容页多样性仍是文档选型提示，过渡页统一，不新增页型数量/重复次数硬拦。
 
@@ -411,7 +410,7 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_migration.py" compose 
 
 追加新页必须去掉 slide 根 id；源元素 id 可保留，单页内唯一。源 XML/图表数据是复用证据，不用“改掉 ID”来躲检查。首个典型适配内容页核对源图与目标截图后再扩展；其余首稿正常页不逐页截图；诊断留到全稿检查；怀疑未写入、缺图或实际内容错误时及时核对当前页。
 
-#### Step 5 · 连续发布完整稿
+#### 连续发布完整稿
 
 单页用 `template_publish.py`，多页已准备好时用 `template_authoring_plan.py` 的 ready 配方列真实文件路径统一 run，省掉逐页手拼命令与文件名。默认检查是诊断：源几何/样式、槽位/图表/迁移合同、密度和文字估算不作为发布许可；用户要求或确需精确排障时才加 `--strict`。
 
@@ -436,13 +435,7 @@ source/layout/chart/style 参数有现成材料可提供，以便复用和诊断
 ### Step 6 · 交付
 
 1. **确认残留页清扫结果**：仅 Step 1 启动了补删任务时检查它的回执/日志，并回读实际页序确认残留 ID 已消失。使用该任务的进程/会话句柄等待完成；不要按裸 PID 循环无期限等待，也不把进程消失等同于删净。仍有失败 ID 时只补删这些残留对象。
-2. **核对登记再导出 PPTX**：运行
-   ```bash
-   python3 "$LARK_SLIDES_SKILL_DIR/scripts/multiagent_sync.py" export \
-     --deck "<lark.deck.xml_presentation_id>" --cwd "<任务 CWD 绝对路径>" --who solo
-   ```
-   这里仅调用 `multiagent_sync.py export --who solo` 的单任务导出入口，文件名保留兼容；不调用角色判断或派单。登记/页序差异默认给出审阅提示，`--strict` 才阻断。`look` 中的图片页或 warning 不等于实际失败，也不触发额外校验；全部页面写入完成后导出并交付。真实页有修改时重新导出最新文件，不循环导出只为让提示列表为空。
-3. **交付**：MainAgent 用 `present_files` 同时交付在线链接与最新 PPTX，说明完成情况及已确认的限制。本轮交付后停止额外自发修改；用户后续要求修改时，按新一轮编辑回读原稿、原地修订，再导出并交付最新版本。
+2. **交付**：MainAgent 用 `present_files` 交付在线链接，不交付 PPTX 文件，说明完成情况及已确认的限制。本轮交付后停止额外自发修改；
 
 ## 不要做
 

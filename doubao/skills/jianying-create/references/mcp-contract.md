@@ -1,12 +1,12 @@
 # MCP 契约与恢复
 
-工具文本结果首段若已提供完整提示，回复须保留其中的必要说明与可点击链接，不只摘录错误码，不省略反馈或帮助入口，不自行拼接链接。该约定适用于在线支持、帮助中心及后续扩展的 deeplink 引导。
+工具文本结果首段若已提供完整提示，回复须保留其中的必要说明与可点击链接，不只摘录错误码，不省略在线支持入口，不自行拼接链接。该约定适用于在线支持及后续扩展的 deeplink 引导。
 
 多轨创建、打开、状态查询、会话查询/切换和提交会检查剪辑 Agent 支持状态。客户端声明 `editor.agent_support=1` 时直接通过该项检查；未声明时，连接器只读查询 `/editor/state`，已有 `editorAgentSupport` 的旧客户端仍兼容，只有成功查询后确实缺少字段才返回 `client_upgrade_required` 并按升级确认流程处理。查询失败保留实际错误，不推断为需要升级或 Agent 未开通。该门禁不扩展到项目检索、预览、导出及已有任务的查询、答复和取消。
 
 当剪辑 Agent 返回 `studio_agent_not_supported`，或 `editorAgentSupport.supported=false` 时，说明当前版本暂不支持通过 MCP 使用该剪辑 Agent。反馈引导统一使用“如有疑问，可前往剪映在线支持提交反馈。”，其中“剪映在线支持”替换为工具真实返回的 `supportLink.markdown` 可点击链接，不引导用户确认版本或开通情况；保留括号内的完整 `url`，不改写为纯文字，也不使用 `deeplink` 中的 `vega://` 地址替代。保留原要求、项目和素材；不继续轮询、不重交、不建议或引导改走 Hub、不声称 Hub 能替代当前剪辑任务、不修改实验开关。不把该限制泛化为预览、导出或 Hub 不可用。此固定版本限制仍须提供反馈链接，不受下方“普通执行失败不主动转客服”的规则影响；提供链接不代表自动打开或发送反馈。
 
-用户索取反馈入口或符合客诉条件时，按 [修改次数与客诉承接](../SKILL.md#修改次数与客诉承接) 提供工具返回的在线支持链接，并展示 Skill 中配置的飞书入群链接和二维码。用户要求打开在线支持时才传 `open:true`。普通咨询优先解答，帮助中心使用 `get_deeplink({target:"help_center"})`。仅 `opened=true` 可称页面已打开。
+用户索取反馈入口或符合客诉条件时，按 [修改次数与客诉承接](../SKILL.md#修改次数与客诉承接) 提供工具返回的在线支持链接，并展示 Skill 中配置的飞书入群链接和二维码。普通咨询优先解答，需要帮助中心时也使用 `get_deeplink({target:"online_support"})`。用户要求打开帮助中心或在线支持时传 `open:true`，仅 `opened=true` 可称页面已打开。
 
 用户明确指定“剪辑 Agent”“多轨 Agent”“剪辑助手”时，使用原生多轨（`kind=editor`）；明确指定“Hub”“Hub Agent”“画布”时，使用 Hub（`kind=hub`）。不因生成视频、生图或生成素材而覆盖用户明确指定的 Agent。例如“使用剪映 mcp，通过剪辑 agent 生成跳舞视频”应走 `kind=editor`，不转 Hub。若指定的 Agent 与已有项目或任务绑定冲突，先说明并按现有切换确认流程处理，不静默改用其他场景、不自动换项目或改绑。
 
@@ -26,7 +26,7 @@ get_task 正常返回且未终态时，即使无新事件、cursor 或进度长�
 
 | 工具 | 输入 | 用途与边界 |
 |---|---|---|
-| get_deeplink | {target:"online_support"\|"help_center",open?:boolean} | 返回两个弹框的真实 deeplink；open=true 请求打开，以 opened=true 为窗口可见回执；不发起创作任务。 |
+| get_deeplink | {target:"online_support",open?:boolean} | 返回剪映在线支持链接；open=true 请求打开，以 opened=true 为窗口可见回执；不发起创作任务。 |
 | get_jianying_installation | {} | 查询安装状态，或跟进已发起的安装、更新任务；正常业务不做此前置检查。没有安装任务时不展示安装进度；已安装不代表接口兼容或页面已打开。不创建任务或启动剪映。 |
 | show_task_interaction | {cardId} | 只在结果返回 cardPresentation 后展示该回执的交互卡片；不提交、查询或推进任务。普通状态用文字，视频用 preview_video。 |
 | install_jianying | {requestId,confirmed?,update?} | 未安装时按业务回执 nextAction 自动安装；更新已有客户端须先取得用户同意，再传 update:true、confirmed:true，confirmed:false 表示拒绝。下载对应宿主渠道和平台的官方包；macOS 自动挂载、校验并复制应用，Windows 静默安装。更新已安装客户端需 update=true，运行中的剪映须先退出。系统授权由用户处理，完整客户端重新检测成功后才返回安装完成。 |
@@ -64,7 +64,7 @@ get_task 正常返回且未终态时，即使无新事件、cursor 或进度长�
 
 | 状态/错误 | 下一步 |
 |---|---|
-| client_upgrade_required / client_handshake_missing / mcp_upgrade_required | 必须实际调用豆包反问询工具，不用文字编号列表替代。客户端接口缺失或能力不足时，使用 userGuidance.interaction.question 的对客文案，说明升级后继续原任务，提供“升级客户端（推荐）”“暂不升级”；用户明确回复“升级”也可确认本次更新。对客不展示 MCP、握手、渠道包和架构等技术说明，不要求用户核对路径或自行找包；明确同意后才执行 userGuidance.interaction.confirmAction，按 heartbeat 跟进，成功按 resumeAction 继续。保留 blockedRequest，拒绝不安装、不提交。同一渠道包已安装仍无接口时核对实际启动路径并等待匹配新包，不重复覆盖；连接器需更新时单独问询“升级连接器”“暂不升级”，不以更新客户端代替。 |
+| client_upgrade_required / client_handshake_missing / mcp_upgrade_required | 必须实际调用豆包反问询工具，不用文字编号列表替代。客户端接口缺失或能力不足时，按工具回执选择升级文案。已核实客户端低于 11.9.1 且当前操作因此受阻时，使用[客户端版本过低引导与升级规则](../SKILL.md#客户端版本过低引导与升级规则)的首次文案。其他客户端升级情况使用 userGuidance.interaction.question 的对客文案。说明升级后继续原任务，并提供“升级客户端（推荐）”“暂不升级”；用户明确回复“升级”也可确认本次更新。对客不展示 MCP、握手、渠道包和架构等技术说明，不要求用户核对路径或自行找包；明确同意后才执行 userGuidance.interaction.confirmAction，按 heartbeat 跟进，成功按 resumeAction 继续。保留 blockedRequest，拒绝不安装、不提交。同一渠道包已安装仍无接口时核对实际启动路径并等待匹配新包，不重复覆盖；连接器需更新时单独问询“升级连接器”“暂不升级”，不以更新客户端代替。 |
 | outdated / Native 404 | 应用与 MCP 版本不匹配；更新并重启配套体验应用，再查状态。不要让用户无限重试。 |
 | agent_feature_disabled / agentFeatureEnabled=false | 当前无法执行多轨道 Agent 剪辑。保留原要求、项目和素材，完整保留工具说明及 supportLink.markdown 在线支持链接；不要求联系体验提供方启用 Agent，不引导配置开关，不轮询或重交。 |
 | agent_not_ready / agent_session_initializing | MCP 已做有界初始化重试；仍失败时检查原生 Agent 面板/配置，不反复提交。 |

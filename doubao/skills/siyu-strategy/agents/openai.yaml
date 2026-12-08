@@ -1,6 +1,6 @@
 interface:
   display_name: "餐饮私域诊断与策略"
-  short_description: "通过六题开放诊断，生成餐饮私域经营策略网页报告"
+  short_description: "提供餐饮私域轻量建议、六题开放诊断与策略网页报告"
   icon_small: "./assets/icc-grow-icon.png"
   icon_large: "./assets/icc-grow-icon.png"
   brand_color: "#FF2141"

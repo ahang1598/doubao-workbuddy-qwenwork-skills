@@ -258,7 +258,7 @@ def main() -> int:
     rc = 0
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch()
+            b = runstate.launch_browser(p)
             pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             errs: list[str] = []
             pg.on("pageerror", lambda e: errs.append(str(e)))

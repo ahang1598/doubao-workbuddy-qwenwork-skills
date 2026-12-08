@@ -316,7 +316,7 @@ def seed(url: str, w: int, h: int, out_path: str) -> int:
     real, srv = resolve_target(url)
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch()
+            b = runstate.launch_browser(p)
             pg = b.new_page(viewport={"width": w, "height": h})
             for fn in (lambda: pg.goto(real, wait_until="load", timeout=30000),
                        lambda: pg.wait_for_timeout(800),
@@ -411,7 +411,7 @@ def main() -> int:
     fails: list[str] = []
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch()
+            b = runstate.launch_browser(p)
             pg = b.new_page(viewport={"width": a.width, "height": a.height})
             for fn in (lambda: pg.goto(url, wait_until="load", timeout=30000),
                        lambda: pg.wait_for_timeout(900),

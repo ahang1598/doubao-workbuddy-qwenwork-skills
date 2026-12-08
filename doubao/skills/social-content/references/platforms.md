@@ -1,15 +1,15 @@
 # Platform-Specific Strategy Guide
 
-Detailed strategies for each major social platform.
+Detailed starting points for each major social platform. Use only the relevant sections. Cadences, lengths, and timing ideas below are planning examples, not requirements or verified performance rules. Prefer the user's account data, audience, resources, and requested format. Do not add strategy notes to a simple post just because this reference contains them.
 
 ## LinkedIn
 
 **Best for:** B2B, thought leadership, professional networking, recruiting
 **Audience:** Professionals, decision-makers, job seekers
-**Posting frequency:** 3-5x per week
-**Best times:** Tuesday-Thursday, 7-8am, 12pm, 5-6pm
+**Example cadence (adjust to capacity):** 3-5x per week
+**Timing:** Test times when your audience is available; no universal best hour.
 
-**What works:**
+**Formats to consider:**
 - Personal stories with business lessons
 - Contrarian takes on industry topics
 - Behind-the-scenes of building a company
@@ -17,26 +17,23 @@ Detailed strategies for each major social platform.
 - Carousel posts (document format)
 - Polls that spark discussion
 
-**What doesn't:**
+**Tradeoffs to consider:**
 - Overly promotional content
 - Generic motivational quotes
-- Links in the main post (kills reach)
+- Link placement that makes the intended next action hard to find
 - Corporate speak without personality
 
 **Format tips:**
-- First line is everything (hook before "see more")
+- Make the first line clear and relevant before the collapsed portion
 - Use line breaks for readability
-- 1,200-1,500 characters performs well
-- Put links in comments, not post body
+- Use enough context for the insight; do not pad to a fixed character target
+- Place links where readers can use them; compare placements if reach is a concern
 - Tag people sparingly and genuinely
 
-**Algorithm tips:**
-- First hour engagement matters most
-- Comments > reactions > clicks
-- Dwell time (people reading) signals quality
-- No external links in post body
-- Document posts (carousels) get strong reach
-- Polls drive engagement but don't build authority
+**Testing ideas:**
+- Compare relevant formats and hooks using account results
+- Respond to relevant comments when available; do not claim a fixed algorithm window
+- Treat correlations as hypotheses, not guaranteed ranking mechanisms
 
 ---
 
@@ -44,10 +41,10 @@ Detailed strategies for each major social platform.
 
 **Best for:** Tech, media, real-time commentary, community building
 **Audience:** Tech-savvy, news-oriented, niche communities
-**Posting frequency:** 3-10x per day (including replies)
-**Best times:** Varies by audience; test and measure
+**Example cadence (adjust to capacity):** 3-10x per day (including replies)
+**Timing:** Varies by audience; test and measure
 
-**What works:**
+**Formats to consider:**
 - Hot takes and opinions
 - Threads that teach something
 - Behind-the-scenes moments
@@ -55,35 +52,33 @@ Detailed strategies for each major social platform.
 - Memes and humor (if on-brand)
 - Real-time commentary on events
 
-**What doesn't:**
+**Tradeoffs to consider:**
 - Pure self-promotion
 - Threads without a strong hook
 - Ignoring replies and mentions
 - Scheduling everything (no real-time presence)
 
 **Format tips:**
-- Tweets under 100 characters get more engagement
+- Keep each post focused and easy to scan; do not cut needed context to chase a length target
 - Threads: Hook in tweet 1, promise value, deliver
-- Quote tweets with added insight beat plain retweets
+- Add a useful perspective when quote-posting rather than repeating the original
 - Use visuals to stop the scroll
 
-**Algorithm tips:**
-- Replies and quote tweets build authority
-- Threads keep people on platform (rewarded)
-- Images and video get more reach
-- Engagement in first 30 min matters
-- Twitter Blue/Premium may boost reach
+**Testing ideas:**
+- Compare relevant formats and hooks using account results
+- Respond to relevant comments when available; do not claim a fixed algorithm window
+- Treat correlations as hypotheses, not guaranteed ranking mechanisms
 
 ---
 
 ## Instagram
 
 **Best for:** Visual brands, lifestyle, e-commerce, younger demographics
-**Audience:** 18-44, visual-first consumers
-**Posting frequency:** 1-2 feed posts per day, 3-10 Stories per day
-**Best times:** 11am-1pm, 7-9pm
+**Audience:** Visual-first consumers; validate fit with the actual account audience
+**Example cadence (adjust to capacity):** 1-2 feed posts per day, 3-10 Stories per day
+**Timing:** Use audience activity and past results to choose a test window.
 
-**What works:**
+**Formats to consider:**
 - High-quality visuals
 - Behind-the-scenes Stories
 - Reels (short-form video)
@@ -91,35 +86,33 @@ Detailed strategies for each major social platform.
 - User-generated content
 - Interactive Stories (polls, questions)
 
-**What doesn't:**
+**Tradeoffs to consider:**
 - Low-quality images
 - Too much text in images
 - Ignoring Stories and Reels
 - Only promotional content
 
 **Format tips:**
-- Reels get 2x reach of static posts
+- Use Reels for motion or demonstrations; use a static image or carousel when it communicates better
 - First frame of Reels must hook
-- Carousels: 10 slides with educational content
-- Use all Story features (polls, links, etc.)
+- Carousels: one idea per slide, using as many slides as the material needs
+- Use Story features (polls, links, etc.) when relevant to the goal
 
-**Algorithm tips:**
-- Reels heavily prioritized over static posts
-- Saves and shares > likes
-- Stories keep you top of feed
-- Consistency matters more than perfection
-- Use all features (polls, questions, etc.)
+**Testing ideas:**
+- Compare relevant formats and hooks using account results
+- Respond to relevant comments when available; do not claim a fixed algorithm window
+- Treat correlations as hypotheses, not guaranteed ranking mechanisms
 
 ---
 
 ## TikTok
 
 **Best for:** Brand awareness, younger audiences, viral potential
-**Audience:** 16-34, entertainment-focused
-**Posting frequency:** 1-4x per day
-**Best times:** 7-9am, 12-3pm, 7-11pm
+**Audience:** Entertainment-focused viewers; validate fit with the actual account audience
+**Example cadence (adjust to capacity):** 1-4x per day
+**Timing:** Use audience activity and past results to choose a test window.
 
-**What works:**
+**Formats to consider:**
 - Native, unpolished content
 - Trending sounds and formats
 - Educational content in entertaining wrapper
@@ -127,7 +120,7 @@ Detailed strategies for each major social platform.
 - Responding to comments with videos
 - Duets and stitches
 
-**What doesn't:**
+**Tradeoffs to consider:**
 - Overly produced content
 - Ignoring trends
 - Hard selling
@@ -138,26 +131,26 @@ Detailed strategies for each major social platform.
 - Keep it under 30 seconds to start
 - Vertical only (9:16)
 - Use trending sounds
-- Post consistently to train algorithm
+- Choose a sustainable cadence and evaluate the response
 
 ---
 
 ## Facebook
 
 **Best for:** Communities, local businesses, older demographics, groups
-**Audience:** 25-55+, community-oriented
-**Posting frequency:** 1-2x per day
-**Best times:** 1-4pm weekdays
+**Audience:** Community-oriented users; validate fit with the actual account audience
+**Example cadence (adjust to capacity):** 1-2x per day
+**Timing:** Use audience activity and past results to choose a test window.
 
-**What works:**
+**Formats to consider:**
 - Facebook Groups (community)
 - Native video
 - Live video
 - Local content and events
 - Discussion-prompting questions
 
-**What doesn't:**
-- Links to external sites (reach killer)
+**Tradeoffs to consider:**
+- Links without a clear reason for the reader to visit
 - Pure promotional content
 - Ignoring comments
 - Cross-posting from other platforms without adaptation

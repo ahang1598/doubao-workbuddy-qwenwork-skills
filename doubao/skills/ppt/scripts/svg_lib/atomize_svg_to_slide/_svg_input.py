@@ -128,11 +128,20 @@ def svg_name(tag: str) -> str:
     return tag
 
 
-def serialize_svg(element: ET.Element) -> str:
+def serialize_svg(element: ET.Element, *, for_display=False) -> str:
     """Use double quotes/self-closing geometry without SVG namespace prefixes."""
     element = copy.deepcopy(element)
     element.tail = None
     for node in element.iter():
+        node.attrib.pop("data-atom-independent", None)
+        if for_display and any(k in node.attrib for k in ("data-atom-angle", "data-atom-flip-y")):
+            from ._geometry import orientation_matrix
+
+            orientation = orientation_matrix(node).then(parse_transform(node.get("transform", "")))
+            if orientation != Matrix():
+                node.set("transform", orientation.svg())
+            node.attrib.pop("data-atom-angle", None)
+            node.attrib.pop("data-atom-flip-y", None)
         if node.tag.startswith("{" + SVG_NS + "}"):
             node.tag = node.tag.split("}", 1)[1]
     return ET.tostring(element, encoding="unicode", short_empty_elements=True).replace(" />", "/>")
@@ -257,6 +266,11 @@ def parse_svg(source: str) -> Tuple[ET.Element, str]:
     root = flatten_styles(root, source)
     from ._instances import expand_instances
 
+    # References require independent selection even after use/clip/marker expansion.
+    referenced = {key for node in root.iter() for key in _own_references(node)}
+    for node in root.iter():
+        if node.get("id") in referenced or _own_references(node):
+            node.set("data-atom-independent", "true")
     root = expand_instances(root)
     resources = ET.Element("defs")
 
@@ -315,12 +329,22 @@ def _inline_markers(tree, defs):
 
 
 def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterator[Tuple[str, str]]:
-    def emit(kind, tag, sources, reason):
-        if observer is not None:
-            observer({"source_ids": list(dict.fromkeys(sources)), "reason": reason, "kind": kind})
-        return kind, tag
+    # Keep labelled Drawing nodes intact during fallback. Geometry-only nodes
+    # remain free to merge into native compound paths.
+    drawing_groups = set()
+    if root.get("data-drawing-lib") == "1":
+        drawing_groups = {node for node in root if node.get("id") and node.find(".//{*}text") is not None}
 
-    def fallback(node, inherited, matrix, sources, reason):
+    def emit(kind, element, sources, reason, merge_blocked=True, budget_group=None):
+        from ._resources import references
+
+        if observer is not None:
+            observer({"source_ids": list(dict.fromkeys(sources)), "reason": reason, "kind": kind,
+                      "merge_blocked": merge_blocked, "element": element, "references": references(element),
+                      "budget_group": budget_group})
+        return kind, serialize_svg(element)
+
+    def fallback(node, inherited, matrix, sources, reason, budget_group=None):
         wrapper = ET.Element("g", {k: v for k, v in inherited.items() if k in _INHERITED})
         if matrix != Matrix():
             wrapper.set("transform", matrix.svg())
@@ -344,11 +368,15 @@ def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterat
                     parent.remove(child)
         wrapper.append(original)
         _inline_markers(wrapper, all_defs)
-        return emit("_embed", serialize_svg(wrapper), sources, reason)
+        return emit("_embed", wrapper, sources, reason, budget_group=budget_group)
 
-    def walk(node, inherited, matrix, sources=()):
+    def walk(node, inherited, matrix, sources=(), merge_blocked=False, budget_group=None):
         sources = sources + ((node.get("id"),) if node.get("id") else ())
         name = svg_name(node.tag)
+        if budget_group is None and name == "g" and (
+            node.get("data-atom-group") == "true" or node in drawing_groups
+        ):
+            budget_group = object()
         if name in _NON_RENDERING:
             return
         if name not in GEOMETRY | {"g", "svg"}:
@@ -356,8 +384,12 @@ def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterat
         try:
             element = _effective(node, inherited)
         except ValueError as error:
-            yield fallback(node, inherited, matrix, sources, "presentation: " + str(error))
+            yield fallback(node, inherited, matrix, sources, "presentation: " + str(error), budget_group)
             return
+        merge_blocked = merge_blocked or node.get("data-atom-independent") == "true" or any(
+            element.get(k) not in (None, "", "none", "normal", "auto")
+            for k in (*_EFFECTS, "marker-start", "marker-mid", "marker-end", "stroke-dasharray")
+        )
         if element.get("display") == "none":
             return
         if element.get("clip-path") not in (None, "none"):
@@ -365,7 +397,7 @@ def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterat
 
             clipped = expand_clip(element, all_defs)
             if clipped is not None:
-                yield from walk(clipped, {}, matrix, sources)
+                yield from walk(clipped, {}, matrix, sources, True, budget_group)
                 return
         if name == "svg" and node is not root:
             raise ValueError("Nested SVG viewports are not supported")
@@ -379,10 +411,10 @@ def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterat
                 ):
                     raise ValueError("Group compositing")
             except ValueError as error:
-                yield fallback(node, inherited, matrix, sources, "group: " + str(error))
+                yield fallback(node, inherited, matrix, sources, "group: " + str(error), budget_group)
                 return
             for child in node:
-                yield from walk(child, element.attrib, local, sources)
+                yield from walk(child, element.attrib, local, sources, merge_blocked, budget_group)
             return
         if element.get("visibility") in ("hidden", "collapse"):
             return
@@ -393,24 +425,24 @@ def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterat
         if "url(" in element.get("fill", ""):
             element.set("data-atom-viewport", root.get("viewBox", f"0 0 {_CFG['svg_w']} {_CFG['svg_h']}"))
         if any(element.get(k) not in (None, "none", "normal", "auto") for k in _EFFECTS - {"filter"}):
-            yield fallback(node, inherited, matrix, sources, "effect_compositing")
+            yield fallback(node, inherited, matrix, sources, "effect_compositing", budget_group)
             return
         from ._effects import needs_svg
 
         probe = copy.deepcopy(element)
         probe.attrib.pop("transform", None)
         if needs_svg(probe, all_defs):
-            yield fallback(node, inherited, matrix, sources, "fidelity_gate")
+            yield fallback(node, inherited, matrix, sources, "fidelity_gate", budget_group)
             return
         if name == "text" and element.get("stroke") not in (None, "none"):
-            yield fallback(node, inherited, matrix, sources, "text_stroke")
+            yield fallback(node, inherited, matrix, sources, "text_stroke", budget_group)
             return
         if element.get("dx") or element.get("dy"):
-            yield fallback(node, inherited, matrix, sources, "positioned_text")
+            yield fallback(node, inherited, matrix, sources, "positioned_text", budget_group)
             return
         pieces = split_text(element, _effective) if name == "text" else [element]
         if pieces is None:
-            yield fallback(node, inherited, matrix, sources, "complex_text_layout")
+            yield fallback(node, inherited, matrix, sources, "complex_text_layout", budget_group)
             return
         output = []
         try:
@@ -425,10 +457,10 @@ def iter_atoms(root: ET.Element, all_defs: str = "", *, observer=None) -> Iterat
                         if "url(" in atom.get("fill", "") + atom.get("stroke", ""):
                             raise ValueError("User-space paint under a transform")
                     transformed = transform_element(atom, matrix)
-                    output.append((svg_name(transformed.tag), serialize_svg(transformed)))
-            for kind, tag in output:
-                yield emit(kind, tag, sources, "native_candidate")
+                    output.append((svg_name(transformed.tag), transformed))
+            for kind, transformed in output:
+                yield emit(kind, transformed, sources, "native_candidate", merge_blocked, budget_group)
         except ValueError as error:
-            yield fallback(node, inherited, matrix, sources, "expansion: " + str(error))
+            yield fallback(node, inherited, matrix, sources, "expansion: " + str(error), budget_group)
 
     yield from walk(root, {}, Matrix())

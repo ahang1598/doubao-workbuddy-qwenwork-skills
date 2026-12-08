@@ -1,6 +1,6 @@
 ---
 name: formatted-report-writer
-description: 撰写格式规范的商业报告，包含执行摘要、背景、方法、结果、建议与附录，支持Markdown导出。
+description: 撰写和整理商业报告、决策报告及简短业务留档，按受众和任务选择结构，核对数据与证据边界，支持Markdown交付。
 ---
 
 # Formatted Report Writer
@@ -9,55 +9,61 @@ A business report has two audiences: the executive who reads only the summary, a
 
 ## Operating procedure
 
-### Step 1: Gather inputs - do not draft until these are settled
+### Step 1: Use the supplied purpose, audience and evidence
 
-Answer in one sentence each; if the requester cannot, propose an answer and label it a guess:
+Identify the decision or record the report supports, the primary reader and what they already know, the requested length and register, and the available source material. Default to plain language for internal operations. Let the evidence determine the conclusion rather than choosing what the reader must believe in advance.
 
-1. What decision or action does this report enable?
-2. Who is the primary reader, and what do they already know?
-3. What must the reader believe by the end?
-4. Register: formal (board, regulatory) or plain (internal ops)? Default: plain.
-5. Source material: the findings, data, and analysis to be structured.
-
-If these are unclear, the structure will be unclear - settle them first.
+Proceed when the material supports a useful report. Ask only about a missing input that would materially change the requested decision or prevent completion. Otherwise preserve unknowns and draft within the available scope. Do not guess substantive facts, category relationships, causes, sources, dates or authors to fill a template. A proposed action or assumption must remain visibly distinct from an established fact wherever it affects a conclusion. An already approved action does not establish the cause of the problem.
 
 ### Step 2: Build the skeleton
 
-Default structure for a business or consulting report:
+Follow the user's format and length first. Choose the smallest structure that carries the necessary evidence and conclusion:
 
-1. Title block - title, author, date, version.
-2. Executive summary - 150 to 250 words; stands alone; includes the recommendation. A reader who stops here must still know what to do.
+- **Short record for familiar readers:** a title if useful, the supplied facts, and the already decided action. A few sentences or short paragraphs can be a complete report. Do not reopen the decision or add an executive summary, background, recommendations or appendix merely to fill slots.
+- **Simple decision:** lead with the recommendation, show the decisive evidence or one comparison table, and give the relevant next action or condition. Merge findings and analysis when separating them would repeat the same information.
+- **Full business or consulting report:** use the following skeleton when the scope warrants it; omit or combine sections that add no distinct information.
+
+1. Title block - title and any supplied or necessary author, date and version information.
+2. Executive summary - stands alone and includes the recommendation and its material conditions. Size it to the report and requested length, not a fixed word quota. A reader who stops here must still know what to do.
 3. Background / context - shared facts and scope boundaries.
 4. Findings - the substance, organized by theme, never chronology.
 5. Analysis - what the findings mean and why it matters.
-6. Recommendations - numbered, prioritized, actionable: each names an action, an owner type, and what happens if ignored.
+6. Recommendations - prioritized and actionable; name an owner role and timing when useful. Distinguish proposed responsibilities or thresholds from agreed ones. Include consequences only when supported and decision-relevant.
 7. Appendix - supporting data, methodology, raw research.
 
-Each section opens with a one-sentence statement of what it covers, so fast-navigating readers can skip with confidence.
+Use informative headings and substantive opening sentences. Do not add repeated "this section explains" introductions.
 
-### Step 3: Write the executive summary last, place it first
+### Step 3: Establish the analysis, then write the summary
 
-Draft sections 3-6, then compress. The summary states the situation, the key findings (3-5 max), and the recommendation - no suspense, no "this report will explore."
+For a full report, draft the evidence and reasoning before compressing them into the opening summary. State the situation, decisive findings and recommendation without suspense or "this report will explore."
+
+Apply these checks where relevant to the decision, without turning them into extra report sections. Include only limitations or methods that change the current choice or how its evidence should be interpreted:
+
+- **Metrics:** match each numerator and denominator to the same population, unit and period. Removing a category requires its denominator too. If that denominator is unknown, report the remaining count or its share of the original total with the correct label, not a subgroup rate. Do not sum counts of unknown overlap or calculate a rate from them. Comparisons need matching definitions.
+- **Evidence strength:** separate observed differences, plausible explanations and demonstrated effects. Different people, periods or work mixes can confound a comparison. Stratified records can aid diagnosis but do not alone isolate an intervention's effect when everyone receives it. Keep proposed verification distinct from completed validation, and manual workarounds distinct from technical fixes. Do not scale risks or benefits linearly without an explicit assumption.
+- **Financial choices:** compare the same horizon, recurring flows, one-off costs and relevant break-even conditions. Cost shares describe composition; they do not by themselves prove why a loss occurred. Distinguish estimated time savings from realized cash savings, and a deferrable commitment from ongoing fees, effort or opportunity cost. A forecast range is not a probability distribution.
+- **Committed decisions:** when contracts or other obligations lock in costs, connect the recommendation to the stated downside scenarios over that commitment period. Separate the base budget, potential funding gap and authority to add funding. A later review or end-of-term exit does not cap losses already committed. If funding capacity or exit terms are unknown, make the recommendation conditional and name the material confirmation needed. Project future operating results only under stated assumptions, even when part of the cost is fixed.
+- **Implementation:** keep actions and any proposed verification within the stated money, staffing and time constraints. Use a small usable record template only when it helps execution; prioritize the observation unit, denominator and outcome over optional descriptive fields. Reduce the fields or scope if checking and recording do not fit the time available; a proposed timebox is not proof of feasibility. Label suggested decision thresholds as proposals and use the actual observation count and period at review, rather than treating an assumed future sample as guaranteed. Do not prescribe elaborate experiments for every report.
 
 ### Step 4: Apply the heading hierarchy
 
-Three levels maximum, used consistently: H1 for major sections (numbered in formal reports), H2 for subsections, H3 only when a subsection has meaningful internal structure. Never use heading levels for visual emphasis - bold a sentence or use a callout instead.
+Use at most three heading levels consistently. A Markdown report may use H1 for its title, H2 for major sections and H3 for meaningful subdivisions; a short report may use fewer levels. Number sections in formal reports when useful. Never use heading levels for visual emphasis - bold a sentence or use a callout instead.
 
 ### Step 5: Enforce skimmability
 
-- No paragraph longer than 6 lines in the findings and analysis sections.
-- Every section's topic sentence lands in the first or second line.
+- Keep paragraphs short enough to scan; do not rely on display-dependent line counts.
+- Put the finding or implication early in each section.
 - Numbered lists for sequences and ranked items; bullets for parallel non-sequential items.
-- Tables beat prose for any comparison of 3+ items across 2+ attributes.
-- Bold the key term or finding once per paragraph - not every important word.
+- Prefer a table for comparisons of several items across several attributes. Show each detailed comparison once; a summary may repeat the decisive result without copying the table.
+- Bold only the few findings that help navigation, not a quota in every paragraph.
 
-### Step 6: Set tone and purge passive voice
+### Step 6: Set tone and preserve necessary qualifications
 
-Default to plain register - clear sentences over impressive vocabulary; a report that requires a second read has failed. Passive voice is a red flag: "Revenue declined 18%" beats "An 18% decline in revenue was observed."
+Default to plain register - clear sentences over impressive vocabulary. Prefer direct active constructions: "Revenue declined 18%" beats "An 18% decline in revenue was observed." Keep qualifications that express real uncertainty. Do not turn a scenario into a fact, a possible consequence into a certainty, or an unverified contract clause into an obligation for a stronger tone.
 
 ### Step 7: Run the two-minute test
 
-Read only the executive summary, the section-opening sentences, and the bolded findings. If that pass does not convey the situation, the evidence, and the recommendation, restructure before polishing prose.
+Read only the opening conclusion or summary, informative headings and emphasized findings. Can the reader understand the situation, evidence, decision and material conditions? Check that the summary and recommendations preserve the same definitions, assumptions and limitations as the analysis. Fix contradictions before polishing. Keep this review internal unless the user requests it.
 
 ## Worked contrast: executive summary opening
 
@@ -66,25 +72,25 @@ Read only the executive summary, the section-opening sentences, and the bolded f
 Why it fails: no finding, no number, no recommendation; passive and self-referential; the executive learns nothing and must read on - which is exactly what they will not do.
 
 **Good:**
-"Customer churn rose from 3.1% to 5.4% monthly over the last two quarters, concentrated in accounts onboarded without a kickoff call - those accounts churn at 2.4x the rate of accounts with one. We recommend making kickoff calls mandatory for all new accounts above the starter tier, which we estimate would retain roughly $840K in annual recurring revenue at a cost of one additional CS hire."
-Why it works: situation, quantified finding, causal pattern, and a recommendation with cost and payoff - a reader who stops here can still act.
+"Customer churn rose from 3.1% to 5.4% monthly over the last two quarters. Accounts onboarded without a kickoff call churn at 2.4x the rate of accounts with one, though account mix may explain part of the difference. We recommend a limited kickoff-call pilot within existing CS capacity before committing to an additional hire."
+Why it works: situation, quantified observation, a material limitation and an actionable recommendation. The observed association is not presented as a proven causal effect.
 
 ## Deliverable
 
-Produce the full report in the seven-part skeleton: title block, standalone 150-250-word executive summary containing the recommendation, background, theme-organized findings, analysis, numbered prioritized recommendations, and appendix - with section-opening topic sentences and all skimmability rules applied.
+Produce the finished report at the requested length, using the structure selected in Step 2. For decision reports, lead with the recommendation and material conditions; for records, faithfully state the facts and agreed action. Deliver Markdown unless another format is requested. If creating a file, verify the saved content and provide its actual location; if file creation is unavailable, provide usable report text without claiming an export. Do not append skill-use commentary, word counts or a self-review checklist to the product.
 
 ## Do NOT
 
 - Do not organize findings chronologically ("first we looked at..."); readers need themes, not a diary of the work.
 - Do not write a teaser summary ("this report explores..."); the summary is the report for most readers.
 - Do not exceed three heading levels or use headings as emphasis; hierarchy collapses into noise.
-- Do not let recommendations float without priority or ownership; an unranked list of ten is a decision deferred.
-- Do not pad with passive constructions and hedges; they hide who did what and blur the finding.
+- Do not let multiple recommendations float without priority or useful responsibility; a short record of an already decided action needs no extra action plan.
+- Do not pad with passive constructions or repetitive cautions; retain uncertainty that affects the decision.
 
 ## Quality bar
 
-- The executive summary stands alone, fits 150-250 words, and contains the recommendation.
-- Findings are grouped by theme; every comparison of 3+ items sits in a table.
-- No paragraph in findings/analysis exceeds 6 lines; topic sentences lead every section.
-- Recommendations are numbered, prioritized, and actionable.
-- The report passes the two-minute skim test end to end.
+- The length and structure fit the user's purpose and reader familiarity.
+- The conclusion is visible, evidence-supported and consistent with the body; unknowns have not become invented facts.
+- Relevant calculations preserve units, populations and periods; committed recommendations account for material constraints and stated downside scenarios.
+- Findings are grouped by theme; comparisons and supporting material are easy to locate without needless repetition.
+- Recommendations are actionable and prioritized where needed, and the report passes the two-minute skim test.

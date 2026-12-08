@@ -305,6 +305,7 @@ def _perms(n):
 def layered_area(ex, box, x, series, line=None, ridge=False, overlap=0.55, xfmt=None, yfmt=lambda v: fmt(v),
                  ytitle=None, labels=True, smooth=True, unit=None, line_unit=None):
     """Overlapping (not stacked) areas, back → front light → dark, optional same-unit line on top.
+    Requires ≥3 time points (len(x) > 2); for 2 points only, use columns / slope / dumbbell_table instead.
 
     series: [(name, values, color?)] drawn in order (put the biggest first). line: (name, values, color?) drawn as a
     dark-cased line on the same axis. Names sit at the right end of each layer.
@@ -318,6 +319,11 @@ def layered_area(ex, box, x, series, line=None, ridge=False, overlap=0.55, xfmt=
     list of baselines (ridge)."""
     import re
     from ._axes import NAxes
+
+    x = list(x)
+    if len(x) <= 2:
+        raise ValueError(f"layered_area 需要两个点以上（≥3 个时点，收到 {len(x)} 个）——只有两个点不可以使用 layered_area，"
+                         "请改用 columns / slope / dumbbell_table")
 
     def declared_unit(value):
         if isinstance(value, dict):

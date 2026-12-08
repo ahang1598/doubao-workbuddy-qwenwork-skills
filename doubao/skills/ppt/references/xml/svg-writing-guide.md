@@ -50,7 +50,7 @@ r = publish_slide(page_xml, fragment, presentation=deck_id)  # 合页 + 写入�
 - `chart_slide` 按目标框尺寸出图（字号在框内 ≥10pt），保持 viewBox 比例居中放置；返回的片段里文字是原生文本框，同色柱/扇区/色块合并成一个原生形状（选中即可整体换色），线、点、渐变等留在局部 SVG。图表总是半可编辑，不提供整图 `<embed>` 选项。
 - **一页里图表 + 文字栏 + 示意图**：页标题、正文、要点栏写在 `page_xml`（原生文本），图表和示意图各自是片段、各占一个框，一起交给 `publish_slide(page_xml, chart_frag, d.to_slide(...))`。不要把 `make_*` 的 SVG 塞进 `Drawing`（`svg_at` 会直接报错），也不要用 `d.text_at` 写整栏正文。
 - 换色只改 `palette=`；改数据改 kwargs 重跑。用户改了原生数值文字不会移动图形，改数值请重跑。
-- **matplotlib 的参数名直接可用**：`xlabel` / `ylabel`、`xlim` / `ylim` / `y_min` / `y_max`、`xscale='log'`、`colors=[...]`、`annotate=True`、`reference=` 会自动映射到各图表自己的参数；数据格式也接受最自然的写法（裸数字、`{'name', 'values'}`）。拼错时报错会给出正确的参数名。
+- **matplotlib 的参数名直接可用**：`xlabel` / `ylabel`、`xlim` / `ylim` / `y_min` / `y_max`、`colors=[...]`、`annotate=True`、`reference=` 会自动映射到各图表自己的参数；数据格式也接受最自然的写法（裸数字、`{'name', 'values'}`）。拼错时报错会给出正确的参数名。
 
 | 要回答的问题 | 选择与数据条件 |
 |---|---|
@@ -58,7 +58,7 @@ r = publish_slide(page_xml, fragment, presentation=deck_id)  # 合页 + 写入�
 | 效应估计、回归系数、事件研究（可正可负） | `coef_plot`：各期/各研究的估计值 + CI，线性轴、零线与政策时点 |
 | 两种条件的差距 | `dumbbell`：每行两个已报告值，有区间/P/n 就加 `before_lo/hi`、`after_lo/hi`、`p`、`n`；单臂结果 vs 历史对照用 `coef_plot` 行的 `benchmark` |
 | 少量类别的单值概览 | `grouped_bar`（直角坐标条形，上面各行都不贴切时才用）：没有更贴切的问题时再用；数值相差一个数量级以上或有负值时改用 `coef_plot`、`dumbbell` 或线性条形 |
-| 指标随时间、剂量、ε、温度、压力变化 | `kinetics` / `dose_response` / `scatter` 曲线，按真实间隔（类别名是数值时就是曲线，不是柱）；基线、目标、工况用 `reference_lines`；已有有效区间才用 `line_band` |
+| 指标随时间、剂量、ε、温度、压力变化 | `kinetics` / `dose_response` / `scatter` 曲线，连续变量按真实间隔绘制；离散月份、年度快照的柱图保留原标签及顺序；基线、目标、工况用 `reference_lines`；已有有效区间才用 `line_band` |
 | 样本差异与分布 | 箱线/小提琴/云雨/山脊需要逐样本观测；配对比较保留个体 ID |
 | 变化由哪些可加项组成 | `waterfall`：起点、终点与可加和的有符号增减项 |
 | 数量如何流转 | `sankey`：来源—去向与守恒流量；只有一个来源分成 2–3 路时用 `grouped_bar(stack='percent')` 更直观；只有流程关系时画示意图 |
@@ -212,6 +212,7 @@ drawing 库之外手写的 SVG，用 `atomize_svg_to_slide` 转换（见第六�
 | 直线虚线 | 按真实长度展开为 custom 路径；曲线、圆形、圆角矩形的虚线保留为局部 SVG |
 | 滤镜、蒙版、复杂裁切、径向渐变 | 局部 SVG embed，可整体选中拖动，内部不可细改 |
 
+- 转换器自动控制输出对象数量：超限图形会自动合并路径或收敛为 `<embed>`，源图内容完整保留、无缺失也无重复；看到返回片段出现 `<embed>` 或对象数变少属正常现象，直接交给 `publish_slide`，**不要翻阅源码、拆解 embed、调参重试或手写 XML 拆解**。
 - 颜色写 `#RRGGBB`、半透明用 `*-opacity`，viewBox 零原点且与目标区域等比、字号按缩放比例放大——规则见 `xml-schema-quick-ref.md` 的 embed 一节。`text.y` 是基线；转换器把过小文字抬到 10pt，下限不能修复拥挤。
 - 残缺路径、缺失引用、非法颜色或数值会直接报错：**修正源数据，不要删除元素绕过**。
 - 图片走 Slides 图片层，不用 `<image>`。

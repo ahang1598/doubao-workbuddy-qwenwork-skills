@@ -167,7 +167,29 @@ def assert_parts_centered_native(test, makers, *, paired=False, first_outline=Tr
             test.assertIn("<shape", xml, name)
             if style == "flat":
                 test.assertNotIn("Gradient", svg, name)
-                test.assertNotIn("<embed", xml, name)
+                if "<embed" in xml:
+                    from ..atomize_svg_to_slide import _budget, _compound
+
+                    with TemporaryDirectory() as tmp:
+                        strict_path = Path(tmp) / "flat.svg"
+                        d.write(strict_path)
+                        height = width * d.height / d.width
+                        saved = {k: _CFG[k] for k in ("svg_w", "svg_h", "slide_x0", "slide_y0", "slide_w", "slide_h")}
+                        try:
+                            _CFG.update(
+                                svg_w=d.width, svg_h=d.height, slide_x0=0, slide_y0=0, slide_w=width, slide_h=height
+                            )
+                            strict_xml = atomize_svg_to_slide(strict_path, allow_svg_fallback=False)
+                        finally:
+                            _CFG.update(saved)
+                    strict_nodes = list(ET.fromstring(strict_xml).find("{*}data"))
+                    test.assertNotIn("<embed", strict_xml, name)
+                    test.assertGreater(len(strict_nodes), _compound.GRAPHICS_THRESHOLD, name)
+                    compacted_nodes = list(ET.fromstring(xml).find("{*}data"))
+                    test.assertLessEqual(len(compacted_nodes), _compound.OUTPUT_BUDGET, name)
+                    test.assertLessEqual(xml.count("<embed"), _budget.EMBED_BUDGET, name)
+                else:
+                    test.assertNotIn("<embed", xml, name)
             elif embeds is not None:
                 lo, hi = embeds(name)
                 test.assertTrue(lo <= xml.count("<embed") <= hi, (name, xml.count("<embed")))

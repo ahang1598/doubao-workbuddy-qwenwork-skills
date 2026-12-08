@@ -3,7 +3,7 @@
 Columns:
   Label     text label; level=0 group header (once per group), level=1 row label
   Text      computed text / number per row
-  Bar       horizontal bar with grey track; value inside / after / before; cumulative=True steps bars along (exa12)
+  Bar       horizontal bar (track=False default); value inside / after / before; cumulative=True steps bars along
   Dumbbell  2+ points per row on one scale (current→future, group A vs B, gross→net); connector bar|line|arrow
   Range     interval per row (lo, hi, optional point): gantt, CI / forest, min–max
   Heat      one coloured cell per row (heat-map column) with the value printed inside
@@ -99,7 +99,7 @@ class Bar(Col):
     Every row (focus or not) prints its value; values=False (or value_pos="none") turns all of them off."""
 
     def __init__(self, field, width=None, header="", domain=None, color=None, value_pos="auto", fmt=_dfmt,
-                 track=True, bar_h=0.62, ticks=None, tick_fmt=lambda v: fmt(v), size=10.5, cumulative=False, focus=None,
+                 track=False, bar_h=0.62, ticks=None, tick_fmt=lambda v: fmt(v), size=10.5, cumulative=False, focus=None,
                  values=True, vmax=None, vmin=None):
         if domain is None and vmax is not None:
             domain = (vmin or 0, vmax)
@@ -802,7 +802,7 @@ def _check_time_rows(rows, columns):
     names = "、".join(str(c.header or getattr(c, "_key", "") or type(c).__name__) for c in bars[:3])
     print(f"提醒（不阻塞）：row_table 的行是时间（{cats[0]}…{cats[-1]}），{names} 画成了横条——时间通常从左往右排，竖排容易读成有'最大值'的排名。"
           "一般改用 columns(ex, box, 年份, [(指标, 值, 色)], rows=[(第二指标, 值, fmt)])：年份做横轴，主指标画柱，同比 / 利润率 / 份额放轴下数据行；"
-          "多个指标的时间序列用 lines 或 small_multiples。如果是有意为之（如期数很多、横向放不下），忽略本提醒即可")
+          "多个指标的时间序列用 lines 或 panel_trends。如果是有意为之（如期数很多、横向放不下），忽略本提醒即可")
 
 
 def _check_total_row(ex, rows, columns, total):
@@ -1468,12 +1468,15 @@ def row_table(ex, box, rows, columns, total=None, brackets=(), focus=None, heade
                 bh_ = min(row_h * c.bar_h, 26)
                 if c.cumulative and v is not None:   # running total vs the full scale (e.g. the gap): bar + remainder
                     xe = c._sx(min(v, c._dom[1]))
-                    ex.rect(a, cy - bh_ / 2, b - a, bh_, C["track"], register=False)
+                    if c.track:
+                        ex.rect(a, cy - bh_ / 2, b - a, bh_, C["track"], register=False)
                     ex.rect(a, cy - bh_ / 2, max(xe - a, 1.5), bh_, C["deep"], register=False)
                     rest = c._dom[1] - v
                     lab = c.fmt(v) + (f"（差 {fmt(rest)}）" if rest > 0.005 * c._dom[1] else "")
                     if xe - a > tw(lab, 11, True) + 12:
                         ex.text(xe - 5, cy + 4, lab, size=11, weight=700, fill="#FFFFFF", anchor="end", register=False)
+                    elif b - xe > tw(lab, 11, True) + 8:
+                        ex.text(xe + 5, cy + 4, lab, size=11, weight=700, fill=C["ink"], register=False)
                     else:
                         ex.text(a + 4, cy - bh_ / 2 - 4, lab, size=11, weight=700, fill=C["ink"], register=False)
                 elif v is not None:

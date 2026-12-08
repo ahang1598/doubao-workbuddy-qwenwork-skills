@@ -914,8 +914,7 @@ class Exhibit:
                       "expand，同一时间轴用 shared_time，同一组对象用 shared_rows，或 brace + takeaway 把两图合成一句结论；"
                       "确实是独立并列就忽略" % len(self.panels))
             if getattr(self, "sized_bubbles", False) and not getattr(self, "size_legend_drawn", False):
-                raise ValueError("气泡大小不同却没有大小图例：size_legend(ex, x, y, [代表值…], ex.bubble_to_r, label_lines=['气泡=…，单位']) "
-                                 "写明面积代表什么；"
+                raise ValueError("气泡大小不同却没有大小说明：size_legend(ex, ax=ax)（写明'圆圈大小代表数字大小'）；"
                                  "没有第三个数值就不传 size=，画等大点")
             if getattr(self, "legend_needed", None) and not getattr(self, "legend_drawn", False):
                 raise ValueError(f"{self.legend_needed[0]}区分了多个系列/类别却没有图例：legend(ex, x, y, [(名称, 颜色, 'dot'), …])"

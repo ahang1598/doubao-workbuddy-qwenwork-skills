@@ -854,17 +854,15 @@ def make_composite(
       ``heatmap``: matrix/line/inset/trees/side tracks; see composite_matrix.
       ``panels``: {panels:[{id,kind,data,...}], connections?:[...]}. Kinds are
         xy/volcano/heatmap/network/phylogeny/pairs/bar/forest/swimmer,
-        radar/contour and violin/boxplot/raincloud. Axes are independent
+        contour and violin/boxplot/raincloud. Axes are independent
         unless panel x_group/y_group explicitly names a shared physical axis.
-        ``detail_of`` inherits an earlier xy/radar/contour panel without copying
+        ``detail_of`` inherits an earlier xy/contour panel without copying
         its data; optional x_range/y_range selects a true XY data-range zoom.
         ``span`` sets panel column span (details span the full row by default).
         XY data.inset accepts independent XY series and annotations, e.g.
         precomputed mortality curves. Contour z_group shares levels/color range.
         Compositions containing distributions reconcile matching XY/distribution
         group names across reordered series; explicit color conflicts reject.
-        Radar panels accept the same axes/series/grid inputs as make_radar;
-        common explicit axis bounds preserve comparison across panels.
 
     Width and height are minimum canvas dimensions; dense labels and additional
     panels can grow the canvas so no requested text is silently hidden.

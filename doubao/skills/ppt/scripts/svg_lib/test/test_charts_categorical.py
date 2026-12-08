@@ -84,7 +84,7 @@ def test_summaries_cartesian_and_matrix_routes():
     cats = [f"C{i}" for i in range(8)]
     series = [(f"S{s}", [{"value": 10 + s + i} for i in range(8)]) for s in range(4)]
     root = draw(cats, series, multi_mode="auto")
-    assert mode(root) == "heatmap"
+    assert mode(root) == "bars"
     assert len(role(root, "grouped-cell")) == 32
     content = " ".join(root.itertext())
     assert all(name in content for name in cats + [name for name, _ in series])
@@ -93,13 +93,13 @@ def test_summaries_cartesian_and_matrix_routes():
 @pytest.mark.parametrize(
     "labels,expected",
     [
-        (["城市成年人", "农村成年人", "老年人群(≥65岁)", "青少年"], "horizontal"),
-        (["低剂量", "中剂量", "高剂量"], "horizontal"),
+        (["城市成年人", "农村成年人", "老年人群(≥65岁)", "青少年"], "vertical"),
+        (["低剂量", "中剂量", "高剂量"], "vertical"),
         ([f"C{i}" for i in range(10)], "vertical"),
-        ([f"非常长的类别名称第{i}组" for i in range(10)], "horizontal"),
+        ([f"非常长的类别名称第{i}组" for i in range(10)], "vertical"),
     ],
 )
-def test_single_series_summary_picks_cartesian_orientation(labels, expected):
+def test_single_series_summary_preserves_default_orientation(labels, expected):
     series = [("患病率", [{"value": 5.0 + i} for i in range(len(labels))])]
     root = draw(labels, series, y_unit="%", width=1300, height=900)
     assert mode(root) == "bars"
@@ -213,8 +213,8 @@ def test_view_override_cannot_drop_intervals_or_samples(requested):
     assert str(exc.value)
 
 
-@pytest.mark.parametrize("requested", ["auto", "single", "heatmap", "intervals", "with_facet_by_series"])
-def test_every_route_rejects_negative_data_with_native_chart_guidance(requested):
+@pytest.mark.parametrize("requested", ["heatmap", "intervals", "with_facet_by_series"])
+def test_nonnegative_views_reject_negative_data_with_native_chart_guidance(requested):
     for cell in ({"value": -1}, [-1, 10, 20], {"mean": 4, "lo": -1, "hi": 6}):
         with pytest.raises(ValueError, match="negative value.*原生柱状图") as exc:
             make_grouped_bar(["C"], [("S", [cell])], multi_mode=requested)
@@ -227,9 +227,7 @@ def test_negative_line_and_axis_and_computed_interval_are_not_hidden():
         dict(value_domain=(-1, 20)),
         dict(line_series=[{"name": "L", "values": [-1]}], y_unit="%", right_y_unit="s"),
     ]:
-        with pytest.raises(ValueError, match="negative value.*原生") as exc:
-            make_grouped_bar(**kwargs, **extra)
-        assert str(exc.value)
+        assert role(make_grouped_bar(**kwargs, **extra), "bar")
     with pytest.raises(ValueError, match="negative value.*原生") as exc:
         make_grouped_bar(["C"], [("S", [[0, 0, 1]])], error_kind="SD")
     assert str(exc.value)
@@ -241,7 +239,7 @@ def test_zero_intervals_marimekko_and_declared_additivity():
     assert interval.get("data-low") == interval.get("data-high") == "0.0"
     assert len(role(root, "replicate")) == 2
     root = draw(
-        ["A", "B"], [("X", [{"value": 20}, {"value": 40}]), ("Y", [{"value": 30}, {"value": 60}])], stack="percent"
+        ["A", "B"], [("X", [{"value": 20}, {"value": 40}]), ("Y", [{"value": 30}, {"value": 60}])], stack="percent", multi_mode="marimekko"
     )
     assert mode(root) == "marimekko"
     tiles = role(root, "marimekko-cell")
@@ -292,7 +290,7 @@ def test_explicit_labels_points_and_units_are_preserved():
         assert label in text
 
 
-def test_cli_stays_stdlib_only_and_returns_actionable_negative_error(tmp_path):
+def test_cli_stays_stdlib_only_and_preserves_negative_value(tmp_path):
     payload = tmp_path / "data.json"
     args = dict(categories=["A", "B"], series=[("S", [{"value": 12}, {"value": 23}])])
     payload.write_text(json.dumps(args))
@@ -312,12 +310,12 @@ def test_cli_stays_stdlib_only_and_returns_actionable_negative_error(tmp_path):
     args["series"][0][1][0]["value"] = -2
     payload.write_text(json.dumps(args))
     result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True, timeout=30)
-    assert result.returncode != 0 and "原生柱状图" in result.stderr
-    assert "<svg" not in result.stdout
+    assert result.returncode == 0, result.stderr
+    assert role(ET.fromstring(result.stdout), "bar")[0].get("data-value") == "-2.0"
 
 
 # ====================================================================================================
-# Regressions from real Chinese academic slides: broken axes, interval chrome, log bars, forest headers.
+# Regressions from real Chinese academic slides: broken axes, interval chrome, linear bars, forest headers.
 # ====================================================================================================
 
 
@@ -455,23 +453,13 @@ RC = (
 )
 
 
-def test_wide_ranges_switch_to_log_axis_and_warn():
+def test_wide_ranges_keep_linear_axis_and_opt_in_advice():
     import gen_svg_charts as g
 
     cats, series = RC
     root = ET.fromstring(
-        make_grouped_bar(cats, series, orientation="horizontal", x_title="接触电阻 Rc（Ω·μm）", width=650, height=440)
-    )
-    assert "对数轴" in text(root)
-    bars = {float(b.get("data-value")): float(b.get("width")) for b in role(root, "bar")}
-    # On a log axis the 36 vs 3000 bars differ by far less than 83x and the smallest is clearly visible.
-    assert bars[36] > 20 and bars[3000] / bars[36] < 30
-    labels = [t[2] for t in _ticks(root, "x-tick")]
-    assert "100" in labels and "1000" in labels
-    cats, series = RC
-    root = ET.fromstring(
         make_grouped_bar(
-            cats, series, orientation="horizontal", value_scale="linear", x_title="接触电阻", width=650, height=440
+            cats, series, orientation="horizontal", x_title="接触电阻", width=650, height=440
         )
     )
     assert "对数轴" not in text(root)
@@ -486,8 +474,6 @@ def test_wide_ranges_switch_to_log_axis_and_warn():
         )
     )
     assert "对数轴" not in text(narrow)
-    with pytest.raises(ValueError):
-        make_grouped_bar(["A", "B"], [("S", [{"value": 0}, {"value": 5}])], orientation="horizontal", value_scale="log")
     cats, series = RC
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -500,16 +486,16 @@ def test_wide_ranges_switch_to_log_axis_and_warn():
             categories=cats,
             series=series,
             orientation="horizontal",
-            value_scale="linear",
+            diagnostics=True,
             x_title="接触电阻",
         )
-    assert any("value_scale='log'" in str(w.message) for w in caught)
+    assert any("value labels" in str(w.message) for w in caught)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         g.chart_slide(
             "grouped_bar", 0, 0, 520, 352, categories=cats, series=series, orientation="horizontal", x_title="接触电阻"
         )
-    assert not any("value_scale='log'" in str(w.message) for w in caught)
+    assert not any("bar values span" in str(w.message) for w in caught)
 
 
 def test_chinese_forest_without_subgroups_does_not_say_subgroup_and_separates_negative_bounds():
@@ -623,12 +609,8 @@ class CategoricalTests(unittest.TestCase):
                 make_bar_academic([("A", [value])], multi_mode="single")
         with self.assertRaises(ValueError):
             make_bar_academic([("A", [1, 2])], orientation="horizontal", variant="invented")
-        with self.assertRaisesRegex(ValueError, "negative value.*原生"):
-            make_grouped_bar(
-                ["A", "B", "C"], [("Series", [{"value": -3}, None, {"value": 0}])], orientation="horizontal"
-            )
         svg = make_grouped_bar(
-            ["A", "B", "C"], [("Series", [{"value": 3}, None, {"value": 0}])], orientation="horizontal"
+            ["A", "B", "C"], [("Series", [{"value": -3}, None, {"value": 0}])], orientation="horizontal"
         )
         bars = role(svg, "bar")
         self.assertEqual(len(bars), 2)

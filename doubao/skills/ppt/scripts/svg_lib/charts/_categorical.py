@@ -17,7 +17,7 @@ from ._chart_layout import (
 )
 from ._composition import attrs, footer, heading, numeric_axis, render_bar_plot, scale_from
 from ._xy import CategoryScale, _axis_format, _marker, _text, normalize_series, render_xy_plot
-from ._shared import has_cjk, tr
+from ._shared import tr
 
 
 def sample_summary(values, error_kind):
@@ -160,36 +160,6 @@ def normalize_records(categories, series, error_kind="SEM"):
     if not records:
         raise ValueError("at least one non-missing cell is required")
     return categories, names, records
-
-
-LOG_AUTO_RATIO = 30.0
-
-
-def resolve_value_scale(value_scale, records, *, axis_break=None, stack=None, line_series=None, value_domain=None):
-    """True when bars should use a log10 value axis."""
-    if value_scale not in ("auto", "linear", "log"):
-        raise ValueError("value_scale must be 'auto', 'linear' or 'log'")
-    if value_scale == "linear":
-        return False
-    values = [v for r in records for v in [r["value"], *([r["lo"], r["hi"]] if "lo" in r else []), *r["replicates"]]]
-    plain = stack in (None, "none") and axis_break is None and not line_series
-    if value_scale == "log":
-        if not plain:
-            raise ValueError("value_scale='log' cannot be combined with stacking, an axis break or a line overlay")
-        if any(v <= 0 for v in values) or (value_domain is not None and min(value_domain) <= 0):
-            raise ValueError("value_scale='log' requires every value, interval and domain bound to be > 0")
-        return True
-    if not plain or value_domain is not None or not values or min(values) <= 0:
-        return False
-    return max(values) / min(values) > LOG_AUTO_RATIO
-
-
-def log_axis_title(title):
-    marker = tr("log scale")
-    title = str(title or "")
-    if marker in title or "对数" in title or "log" in title.lower():
-        return title
-    return f"{title}（{marker}）" if title and has_cjk([title]) else (f"{title} ({marker})" if title else marker)
 
 
 class BrokenScale(SharedScale):
@@ -396,14 +366,12 @@ def _pairwise(records, categories, names, *, pairwise_p, auto_test, pairs, singl
     return result
 
 
-def normalize_reference_lines(reference_lines, log_axis=False):
+def normalize_reference_lines(reference_lines):
     """``[{"value": 1, "label": "无富集 (=1)"}]`` or ``(value, label)`` pairs on the value axis."""
     out = []
     for ref in reference_lines or []:
         ref = ref if isinstance(ref, dict) else {"value": ref[0], "label": ref[1] if len(ref) > 1 else ""}
         value = finite(ref.get("value"), "reference_lines value")
-        if log_axis and value <= 0:
-            raise ValueError("reference_lines on a log value axis must be > 0")
         out.append({"value": value, "label": str(ref.get("label") or ""), "color": ref.get("color")})
     return out
 
@@ -483,7 +451,6 @@ def make_categorical(
     palette=None,
     highlight=None,
     summary_values=False,
-    value_scale="auto",
     ci_level=None,
     reference_lines=None,
 ):
@@ -502,10 +469,10 @@ def make_categorical(
         raise TypeError("show_values must be True, False or None")
     # Vertical bars label above the bar top, horizontal bars just past the bar end.
     values_supported = (
-        stack in (None, "none") and axis_break is None and not line_series and all(r["value"] >= 0 for r in records)
+        stack in (None, "none") and axis_break is None and not line_series
     )
     if show_values is True and not values_supported:
-        raise ValueError("show_values requires non-negative unstacked bars without an axis break or line overlay")
+        raise ValueError("show_values requires unstacked bars without an axis break or line overlay")
     if summary_values and show_values is None:
         display_values = values_supported and len(records) <= 24
     else:
@@ -524,17 +491,10 @@ def make_categorical(
             *(r["replicates"] if show_points else []),
         ]
     ]
-    log_axis = resolve_value_scale(
-        value_scale, records, axis_break=axis_break, stack=stack, line_series=line_series, value_domain=value_domain
-    )
-    refs = normalize_reference_lines(reference_lines, log_axis)
+    refs = normalize_reference_lines(reference_lines)
     if value_domain is None:
         values += [r["value"] for r in refs]
-    if log_axis:
-        positive = [v for v in values if v > 0]
-        scale = scale_from(positive, domain=value_domain, transform="log10")
-    else:
-        scale = scale_from(values, domain=value_domain, zero=True)
+    scale = scale_from(values, domain=value_domain, zero=True)
     if axis_break is not None:
         scale = BrokenScale(scale, axis_break)
     layout = ChartLayout(width, height, palette or "archive_ink", font_family, n_items=max(len(categories), len(names)))
@@ -608,12 +568,6 @@ def make_categorical(
     labels = [wrap_lines(c, category_width if horizontal else max(20, slot * 0.9), fs, layout.font) for c in categories]
     label_height = max(len(lines) for lines in labels) * line_h
     has_n = single and any("n" in r for r in records)
-    if log_axis:
-        # The reader must be told the bar lengths are logarithmic.
-        if horizontal and x_title:
-            x_title = log_axis_title(x_title)
-        else:
-            y_title = log_axis_title(y_title or "")
     value_heading = heading(y_title, scale, "%" if stack == "percent" else y_unit, chart_title=title)
     heading_height = 0
     if value_heading:
@@ -655,10 +609,15 @@ def make_categorical(
     if horizontal:
         right -= bracket_space
         if value_texts:
-            right -= max(layout.measure(value, fs) for value in value_texts) + 14
+            label_margin = max(layout.measure(value, fs) for value in value_texts) + 14
+            if any(r["value"] < 0 for r in records):
+                left += label_margin
+            right -= label_margin
         bottom -= line_h + 20 + (axis_fs * 1.35 if x_title else 0)
         top += ref_fs * 1.35 + 6 if ref_labels else 0
     else:
+        if display_values and any(r["value"] < 0 for r in records):
+            bottom -= value_space
         top += bracket_space + value_space
         bottom -= label_height + 32 + (small_h + 7 if has_n else 0) + (axis_fs * 1.35 + 4 if x_title else 0)
     box = BBox(left, top, right, bottom)
@@ -693,7 +652,7 @@ def make_categorical(
                 if (category, name) in present:
                     continue
                 center = category_scale.map(category, start, end) + (index - (len(names) - 1) / 2) * thickness
-                floor = scale.domain[0] if log_axis else max(scale.domain[0], 0)
+                floor = max(scale.domain[0], 0)
                 base = scale.map(floor, box.x0, box.x1) if horizontal else scale.map(floor, box.y1, box.y0)
                 x, y = (base + 7, center + fs * 0.35) if horizontal else (center, base - 7)
                 layout.parts.append(
@@ -720,9 +679,12 @@ def make_categorical(
                 )
         else:
             for r, center, value in zip(records, centers, value_texts):
-                endpoint = max(r["value"], r.get("hi", r["value"]))
-                x = scale.map(endpoint, box.x0, box.x1) + 7
-                value_boxes.append((x, center - fs * 0.55, x + layout.measure(value, fs), center + fs * 0.55))
+                negative = r["value"] < 0
+                endpoint = r.get("lo" if negative else "hi", r["value"])
+                x = scale.map(endpoint, box.x0, box.x1) + (-7 if negative else 7)
+                w = layout.measure(value, fs)
+                left_edge = x - w if negative else x
+                value_boxes.append((left_edge, center - fs * 0.55, left_edge + w, center + fs * 0.55))
                 layout.parts.append(
                     _value_text(
                         _text(
@@ -732,7 +694,7 @@ def make_categorical(
                             layout.font,
                             layout.ink,
                             fs=fs,
-                            anchor="start",
+                            anchor="end" if negative else "start",
                             role="bar-value",
                         ),
                         r,
@@ -750,8 +712,9 @@ def make_categorical(
                 )
         else:
             for r, center, value in zip(records, centers, value_texts):
-                endpoint = max(r["value"], r.get("hi", r["value"]))
-                y = scale.map(endpoint, box.y1, box.y0) - 7 - fs * 0.26
+                negative = r["value"] < 0
+                endpoint = r.get("lo" if negative else "hi", r["value"])
+                y = scale.map(endpoint, box.y1, box.y0) + (7 + fs * 0.8 if negative else -7 - fs * 0.26)
                 w = layout.measure(value, fs)
                 value_boxes.append((center - w / 2, y - fs * 0.8, center + w / 2, y + fs * 0.25))
                 layout.parts.append(

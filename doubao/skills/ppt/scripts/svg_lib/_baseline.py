@@ -13,10 +13,9 @@ gen_svg_charts.py · 16 张 SVG 高级图表的生成器
   candle             K 线蜡烛图        参数：ohlc（[(open,high,low,close), ...] N 根）
   boxplot            箱线图            参数：groups（[(name, [values...])] N 组）
   sankey             桑基流            参数：left_nodes, right_nodes, flows（守恒自动校验）
-  funnel_classic     经典梯形漏斗      参数：stages, stage_labels, stage_descriptions（每层一句描述）
+  funnel_classic     转化漏斗图        参数：stages, stage_labels, stage_descriptions（可选副描述）
   percent_grid       百人网格          参数：options（[(label, count_out_of_100), ...] 2..8 类），可选 title/subtitle/kpis 语义分组
   waterfall          瀑布图            参数：steps（[(name, value, kind), ...] kind='total'/'pos'/'neg'）
-  gantt              甘特图            参数：tasks（[(name, start_week, end_week), ...]）, critical_index, milestones
   population_pyramid 人口金字塔        参数：categories, left_values, right_values，可选 title/kpis/median_index/peak_index/age_group_dividers
   event_timeline     事件时间轴        参数：years, events（[(index, side, title, sub, is_highlight), ...]）
   marimekko          马赛克图          参数：markets（[(name, width_share, [(sub, share), ...]), ...]）
@@ -33,7 +32,6 @@ gen_svg_charts.py · 16 张 SVG 高级图表的生成器
   python3 gen_svg_charts.py --type funnel_classic --stages '50,12,8,5,3,1' --labels '全市场,流动性,...' --descriptions '全球可交易品种;日均成交额...'
   python3 gen_svg_charts.py --type percent_grid --grid-file pg.json --footer 'ONE TICK = ONE RESPONDENT'
   python3 gen_svg_charts.py --type waterfall --waterfall-file wf.json
-  python3 gen_svg_charts.py --type gantt --gantt-file gt.json
   python3 gen_svg_charts.py --type population_pyramid --pyramid-file pp.json
   python3 gen_svg_charts.py --type event_timeline --timeline-file et.json
   python3 gen_svg_charts.py --type marimekko --marimekko-file mk.json
@@ -43,7 +41,7 @@ gen_svg_charts.py · 16 张 SVG 高级图表的生成器
 
 Python 调用：
                               make_funnel_classic, make_percent_grid,
-                              make_waterfall, make_gantt, make_population_pyramid,
+                              make_waterfall, make_population_pyramid,
                               make_event_timeline, make_marimekko,
                               make_matrix_heat, make_quadrant_2x2, make_violin)
   # 然后自己拼 <embed topLeftX=... topLeftY=... width=... height=...>{svg_str}</embed>

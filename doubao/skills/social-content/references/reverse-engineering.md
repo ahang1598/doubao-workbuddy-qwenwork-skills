@@ -1,12 +1,12 @@
 # Reverse Engineering Viral Content
 
-Instead of guessing what works, systematically analyze top-performing content in your niche and extract proven patterns.
+Use this framework when the user asks for competitor research or a content playbook, not for every post. Analyze available posts for patterns worth testing. Observed engagement is not proof of causation or a guarantee for another account. If no dataset is available, describe a research plan rather than claiming the analysis was performed.
 
 ## The 6-Step Framework
 
 ### 1. NICHE ID — Find Top Creators
 
-Identify 10-20 creators in your space who consistently get high engagement:
+Choose a relevant set of creators with visible results. Start small when access or time is limited; expand the sample when broader comparison is needed:
 
 **Selection criteria:**
 - Posting consistently (3+ times/week)
@@ -22,9 +22,9 @@ Identify 10-20 creators in your space who consistently get high engagement:
 
 ### 2. SCRAPE — Collect Posts at Scale
 
-Gather 500-1000+ posts from your identified creators for analysis:
+Gather accessible posts with comparable metrics from the selected creators. State the time window, sample limits, and missing fields; do not impose a fixed minimum dataset on a small research request:
 
-**Tools:**
+**Optional collection tools (verify availability and accessible fields for the task):**
 - **Apify** — LinkedIn scraper, Twitter scraper actors
 - **Phantom Buster** — Multi-platform automation
 - **Export tools** — Platform-specific export features
@@ -39,7 +39,7 @@ Gather 500-1000+ posts from your identified creators for analysis:
 - CTA used
 - Topic/theme
 
-### 3. ANALYZE — Extract What Actually Works
+### 3. ANALYZE — Identify Patterns to Test
 
 Sort and analyze the data to find patterns:
 
@@ -60,7 +60,7 @@ Sort and analyze the data to find patterns:
 **Questions to answer:**
 - What's the average length of top posts?
 - Which hook types appear most in top 10%?
-- What CTAs drive most comments?
+- Which CTAs are associated with more comments in this sample?
 - What topics get saved/shared most?
 
 ### 4. PLAYBOOK — Codify Patterns
@@ -70,16 +70,16 @@ Document repeatable patterns you can use:
 **Hook patterns to codify:**
 ```
 Pattern: "I [unexpected action] and [surprising result]"
-Example: "I stopped posting daily and my engagement doubled"
-Why it works: Curiosity gap + contrarian
+Example: "I changed [documented practice] and observed [source-backed result]"
+Why it may draw attention: Curiosity gap + contrarian
 
 Pattern: "[Specific number] [things] that [outcome]:"
-Example: "7 pricing mistakes that cost me $50K:"
-Why it works: Specificity + loss aversion
+Example: "[Supported count] onboarding mistakes I learned from:"
+Why it may draw attention: Specificity + loss aversion
 
 Pattern: "[Controversial take]"
-Example: "Cold outreach is dead."
-Why it works: Pattern interrupt + invites debate
+Example: "For [specified audience], [documented approach] fell short."
+Why it may draw attention: Pattern interrupt + invites debate
 ```
 
 **Format patterns:**
@@ -95,7 +95,7 @@ Why it works: Pattern interrupt + invites debate
 
 ### 5. LAYER VOICE — Apply Direct Response Principles
 
-Take proven patterns and make them yours with these voice principles:
+Take observed patterns and make them yours with these voice principles:
 
 **"Smart friend who figured something out"**
 - Write like you're texting advice to a friend
@@ -103,17 +103,10 @@ Take proven patterns and make them yours with these voice principles:
 - Use "I found that..." not "You should..."
 - Be helpful, not preachy
 
-**Specific > Vague**
-```
-❌ "I made good revenue"
-✅ "I made $47,329"
-
-❌ "It took a while"
-✅ "It took 47 days"
-
-❌ "A lot of people"
-✅ "2,847 people"
-```
+**Specific when supported**
+- Preserve the source's metric, unit, period, denominator, and uncertainty.
+- Use an exact number only when provided or transparently calculated from supplied facts. Do not add precision to make copy feel credible.
+- If the source only says "several weeks," keep that level of detail. Useful specificity can also come from the actual task, contrast, or lesson.
 
 **Short. Breathe. Land.**
 - One idea per sentence
@@ -124,31 +117,16 @@ Take proven patterns and make them yours with these voice principles:
 ```
 ❌ "I spent three years building my business the wrong way before I finally realized that the key to success was focusing on fewer things and doing them exceptionally well."
 
-✅ "I built wrong for 3 years.
+✅ "For 3 years, I built my business the wrong way.
 
-Then I figured it out.
-
-Focus on less.
-Do it exceptionally well.
-
-Everything changed."
+Then I saw the key:
+Focus on fewer things.
+Do them exceptionally well."
 ```
 
-**Write from emotion**
-- Start with how you felt, not what you did
-- Use emotional words: frustrated, excited, terrified, obsessed
-- Show vulnerability when authentic
-- Connect the feeling to the lesson
-
-```
-❌ "Here's what I learned about pricing"
-
-✅ "I was terrified to raise my prices.
-
-My hands were shaking when I sent the email.
-
-Here's what happened..."
-```
+**Write from authentic emotion**
+- Use emotions or personal details provided by the speaker; do not invent vulnerability, physical reactions, or dialogue for a real story.
+- Connect the observed experience to the lesson. Proposed questions or advice can be useful without being presented as events that happened.
 
 ### 6. CONVERT — Turn Attention into Action
 
@@ -161,7 +139,7 @@ Bridge from engagement to business results:
 - Profile visits → optimized profile with clear CTA
 
 **Direct conversions:**
-- Link in comments (not post body on LinkedIn)
+- Place a link where it best supports the requested action; compare placements using account data if needed
 - Contextual product mentions within valuable content
 - Case study posts that naturally showcase your work
 - "If you want help with this, DM me" (sparingly)
@@ -171,20 +149,20 @@ Bridge from engagement to business results:
 ## The Formula
 
 ```
-1. Find what's already working (don't guess)
+1. Inspect available examples and their context
 2. Extract the patterns (hooks, formats, CTAs)
-3. Layer your authentic voice on top
+3. Layer your authentic voice on top without changing the facts
 4. Test and iterate based on your own data
 ```
 
-## Reverse Engineering Checklist
+## Research Planning Checklist (scale to the available dataset)
 
-- [ ] Identified 10-20 top creators in niche
-- [ ] Collected 500+ posts for analysis
+- [ ] Selected relevant creators and documented sampling limits
+- [ ] Collected an accessible sample with comparable metrics
 - [ ] Ranked by engagement rate
-- [ ] Documented top 10 hook patterns
-- [ ] Documented top 5 format patterns
-- [ ] Documented top 5 CTA patterns
+- [ ] Documented useful hook patterns supported by the sample
+- [ ] Documented useful format patterns supported by the sample
+- [ ] Documented useful CTA patterns supported by the sample
 - [ ] Created voice guidelines (specificity, brevity, emotion)
 - [ ] Built template library from patterns
 - [ ] Set up tracking for your own content performance

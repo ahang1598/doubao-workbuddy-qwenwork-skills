@@ -639,7 +639,7 @@ def columns_page(
         bare = [i + 1 for i, c in enumerate(columns) if not c.get("chart")]
         if n >= 4 and not bare:
             raise ValueError("columns_page 4 栏都放图，每张图只剩约 100px 宽，标签必然互压：减到 2–3 栏，"
-                             "或把 4 个对象放进一张 row_table / small_multiples")
+                             "或把 4 个对象放进一张 row_table")
         if len(bare) == n:
             raise ValueError("columns_page 没有一栏有图（business-research 分栏页至少一栏要有小图）：给主栏加 "
                              "chart=(高度, \"图表标题，单位\") 并在返回的 slots[i] 里画同口径小图（≥4 个数据点：近 5 年或多个对象）；"
@@ -1201,7 +1201,7 @@ def mixed_columns_page(
                              "纯文字对比改用 row_table，说明文字放进右栏 key_takeaways")
         if count >= 4 and all(has):   # 4 chart columns leave 80–120 px plots: overlaps, tiny plots, endless rework
             raise ValueError("mixed_columns_page 4 栏都放图，每张图只剩约 100px 宽，标签必然互压：减到 2–3 栏图，"
-                             "其余对象放进一张 row_table / small_multiples，或只留一栏图、其他栏写 kv / text")
+                             "其余对象放进一张 row_table，或只留一栏图、其他栏写 kv / text")
     top = f.top if top is None else top
     bottom = f.bottom if bottom is None else bottom
     left = f.left if x is None else x

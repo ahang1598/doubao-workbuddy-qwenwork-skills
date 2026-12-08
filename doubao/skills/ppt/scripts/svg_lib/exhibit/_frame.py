@@ -1361,7 +1361,7 @@ def _precheck(f, body, frags, ex, cwd, deck, page):
         SIGNALS.append("表格截行")
     from ._axes import PLOTS as _PL
     squeezed = [h_ for h_ in _PL if h_ < MIN_PLOT_H]
-    tiny = [h_ for h_ in _PL if h_ < TINY_PLOT_H] if "small_multiples" not in _used() else []
+    tiny = [h_ for h_ in _PL if h_ < TINY_PLOT_H]
     _PL.clear()
     tiny_hold = bool(tiny) and not f.appendix and _first_hold(cwd, f"held-tinyplot-{deck}.json", page)
     if tiny_hold:   # a plot strip under ~60px shows no comparison: once, then the soft note below
@@ -1458,8 +1458,8 @@ def _precheck(f, body, frags, ex, cwd, deck, page):
         if len(same) >= 3 or (prev == kind and len(same) >= 2):
             out.append(f"同类图过多：第 {', '.join(k[1:].lstrip('0') for k in same)} 页已经是{kind}，这页又是{kind}——"
                        "整稿看起来全是同一种图。按这页要比较的关系换一种：结构 → marimekko / share_bars / pie_of_pie；"
-                       "两期 → dumbbell_table / slope；排名 → rank_table / bump；构成变化 → bridge / ibcs_bridge；"
-                       "多对象走势 → small_multiples；集中度 → pareto；对象 × 期间 → heat_matrix")
+                       "两期 → dumbbell_table / slope；排名 → bump / shared_rows；构成变化 → bridge / ibcs_bridge；"
+                       "多对象走势 → panel_trends；集中度 → pareto；对象 × 期间 → heat_matrix")
     if ex is not None and getattr(ex, "two_bar", 0) >= 2:
         out.append(f"两根柱面板 ×{ex.two_bar}：每个面板只有 2 根柱 / 2 期（两期 / 计划 vs 实际），只是一个差值——几项'实际 vs 目标'合成一张 bullet，"
                    "'去年 → 今年'合成一张 dumbbell_table / slope（每项一行，差值自动标），或改用更长的序列（近 6–8 个季度的 ibcs_columns）")
@@ -1677,7 +1677,7 @@ _GENERIC = {"frame", "Exhibit", "points", "panel_heads", "callout", "badge", "bi
 _KIND = {   # chart functions grouped by what the reader sees: same kind on many pages reads as "all bar charts"
     "columns": "柱图", "forecast_columns": "柱图", "ibcs_columns": "柱图", "stacked_columns": "柱图",
     "bars": "条形", "ibcs_bars": "条形", "share_bars": "条形",
-    "lines": "折线", "trend_lines": "折线", "wbr_trend": "折线", "shared_time": "折线", "pace": "折线",
+    "lines": "折线", "trend_lines": "折线", "shared_time": "折线",
 }
 
 
@@ -1719,12 +1719,12 @@ def _right_gap(body, frags, right):
 
 # equivalent components: a page built with any member of the planned one's group follows the plan
 _TABLE_FNS = {"row_table", "text_table", "table_block"}
-_TABLE_PLAN = {"row_table", "text_table", "table_block", "table_panel", "rank_table", "variance_table", "heat_matrix",
+_TABLE_PLAN = {"row_table", "text_table", "table_block", "table_panel", "variance_table", "heat_matrix",
                "dumbbell_table", "distribution_table", "kpi_spark_table"}
 _TIMELINE_PLAN = {"timeline", "roadmap", "action_plan", "period_notes"}
 
 
-_ANNOT_FREE = _TABLE_PLAN | _TIMELINE_PLAN | {"scorecard", "appendix", "text_table", "swot_matrix", "rank_table",
+_ANNOT_FREE = _TABLE_PLAN | _TIMELINE_PLAN | {"scorecard", "appendix", "text_table", "swot_matrix",
                                                "kpi_scorecard", "table_panel"}
 
 
@@ -3519,7 +3519,7 @@ def research_ties(ex, frags=(), title="", body=()):
     n_charts = sum(max(1, len(getattr(e, "panels", None) or [])) for e in own) if own else 0
     n_charts = max(n_charts, len([x for x in frags or () if re.search(r"<(?:shape|line|polyline)\b", str(x))]))
     if n_charts >= 2 and len(claims) < n_charts and title \
-            and not ({"small_multiples", "shared_time", "row_table", "focus_panels", "kpi_charts_page", "columns_page"}
+            and not ({"shared_time", "row_table", "kpi_charts_page", "columns_page"}
                      & (_used() | _lay_used())):   # columns_page: each small chart sits under its column title
         tail.append(f"多图页每张图要一句判断句小标题：本页 {n_charts} 张图只有 {len(claims)} 句——图上方写这张图证明了什么"
                     "（ex.panel(box, claim='海外收入五年翻倍…', unit='海外收入，亿元') / mixed_columns_page 的 chart 块 claim= / "

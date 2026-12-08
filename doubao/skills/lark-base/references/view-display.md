@@ -14,6 +14,7 @@
 | 可见字段 | +view-set-visible-fields | +view-get-visible-fields | data.visible_fields |
 | 卡片 | +view-set-card | +view-get-card | data.card |
 | 时间轴 | +view-set-timebar | +view-get-timebar | data.timebar |
+| 行高与列宽（仅表格） | +view-set-style | +view-get-style | data.style |
 
 筛选按筛选协议；其余 JSON 形状查对应命令的 `--help`。
 
@@ -24,6 +25,10 @@
 ## 按需读取
 
 响应缺少最终配置、后续操作依赖服务端现状、结果未知或用户明确要求核验时，按上表读取对应配置。只有用户要求验证筛选结果或后续决策依赖实际命中记录时，才用同一 Base、表和视图 ID 调 `+record-list --view-id`；参数覆盖和分页见 [Record 读取](record-read.md#使用视图配置)。
+
+## 表格行高与列宽
+
+行高档位从低到高 `short < medium < tall < extra_tall`；列宽按字段 ID 或名称给 48–1000 像素，未列出的列不变，如 `--json '{"row_height":"tall","field_widths":[{"field":"任务名称","width":320}]}'`。“调高一档”“调宽一点”先读 `+view-get-style` 再算目标值。
 
 ## 看板视图分组
 

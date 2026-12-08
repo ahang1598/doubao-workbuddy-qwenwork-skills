@@ -174,6 +174,19 @@ def svg_embed(source, defs="", viewport=None):
     )
 
 
+def svg_component(source, defs, viewport):
+    """Keep a large conversion in one SVG, using the existing bounds/resources path."""
+    root = ET.fromstring("<data>" + svg_embed("<g>" + source + "</g>", defs, viewport) + "</data>")
+    svg = root[0][0]
+    svg.set("preserveAspectRatio", "none")  # Match caller-owned X/Y scaling.
+    svg.set("data-lark-generated", "1")
+    for node in svg.iter():
+        # compose_slide expands these library authoring markers back into shapes.
+        node.attrib.pop("data-drawing-lib", None)
+        node.attrib.pop("data-chart-lib", None)
+    return _serialize_fragment(root)
+
+
 def _orient(fragment, element):
     angle = float(element.get("data-atom-angle", "0"))
     flip = element.get("data-atom-flip-y") == "true"

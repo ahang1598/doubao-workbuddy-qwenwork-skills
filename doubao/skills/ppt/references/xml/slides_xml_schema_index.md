@@ -29,10 +29,11 @@
 - 声明类型：`匿名 complexType`
 - 出现场景：SlideType
 - 父元素：`<slide>`
+- 中文检索词：动画, 页面切换, 元素动画
 
 ### 高优先级约束
 
-- 页面动画配置, 本期只包含可选的页面切换 transition 省略或空容器都表示"未提供切换配置", 即沿用继承结果, 不等于关闭切换
+- 页面动画配置。transition 描述页面之间的切换，timeline 描述当前页元素动画顺序。 两者互相独立，可分别省略，也可以同时提供；空 timeline 表示显式的空元素动画列表。
 
 ### 完整可用属性
 
@@ -40,7 +41,7 @@
 
 ### 子元素（内容模型）
 
-按顺序[`transition`（0..1）]
+按顺序[`transition`（0..1），`timeline`（0..1）]
 
 ### 最小可用 XML
 
@@ -89,7 +90,7 @@
 |---|---|---|---|---|
 | `fontFamily` | 否 | 默认 `思源黑体` | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 | `fontSize` | 否 | 默认 `16` | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 
 ### 子元素（内容模型）
 
@@ -116,9 +117,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
-| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `width` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
+| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot \| sys-dash-dot \| sys-dash-dot-dot |
 | `compound` | 否 | 默认 `single` | `CompoundType` | 字符串；枚举：single \| double \| thin-thick \| thick-thin \| three |
 | `lineCap` | 否 | 默认 `butt` | `LineCapType` | 字符串；枚举：butt \| square \| round |
 | `lineJoin` | 否 | 默认 `round` | `LineJoinType` | 字符串；枚举：round \| bevel \| miter |
@@ -150,9 +151,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
-| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `width` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
+| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot \| sys-dash-dot \| sys-dash-dot-dot |
 | `compound` | 否 | 默认 `single` | `CompoundType` | 字符串；枚举：single \| double \| thin-thick \| thick-thin \| three |
 | `lineCap` | 否 | 默认 `butt` | `LineCapType` | 字符串；枚举：butt \| square \| round |
 | `lineJoin` | 否 | 默认 `round` | `LineJoinType` | 字符串；枚举：round \| bevel \| miter |
@@ -184,9 +185,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
-| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `width` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
+| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot \| sys-dash-dot \| sys-dash-dot-dot |
 | `compound` | 否 | 默认 `single` | `CompoundType` | 字符串；枚举：single \| double \| thin-thick \| thick-thin \| three |
 | `lineCap` | 否 | 默认 `butt` | `LineCapType` | 字符串；枚举：butt \| square \| round |
 | `lineJoin` | 否 | 默认 `round` | `LineJoinType` | 字符串；枚举：round \| bevel \| miter |
@@ -218,9 +219,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
-| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `width` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
+| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot \| sys-dash-dot \| sys-dash-dot-dot |
 | `compound` | 否 | 默认 `single` | `CompoundType` | 字符串；枚举：single \| double \| thin-thick \| thick-thin \| three |
 | `lineCap` | 否 | 默认 `butt` | `LineCapType` | 字符串；枚举：butt \| square \| round |
 | `lineJoin` | 否 | 默认 `round` | `LineJoinType` | 字符串；枚举：round \| bevel \| miter |
@@ -252,9 +253,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
-| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `width` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
+| `dashArray` | 否 | 默认 `solid` | `DashArrayType` | 字符串；枚举：solid \| dash \| dot \| long-dash \| round-dot \| sys-dot \| sys-dash \| dash-dot \| long-dash-dot \| long-dash-dot-dot \| sys-dash-dot \| sys-dash-dot-dot |
 | `compound` | 否 | 默认 `single` | `CompoundType` | 字符串；枚举：single \| double \| thin-thick \| thick-thin \| three |
 | `lineCap` | 否 | 默认 `butt` | `LineCapType` | 字符串；枚举：butt \| square \| round |
 | `lineJoin` | 否 | 默认 `round` | `LineJoinType` | 字符串；枚举：round \| bevel \| miter |
@@ -312,7 +313,7 @@
 |---|---|---|---|---|
 | `fontFamily` | 否 | 默认 `思源黑体` | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 | `fontSize` | 否 | 默认 `12` | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `fontColor` | 否 | 默认 `rgba(128, 128, 128, 1)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `fontColor` | 否 | 默认 `rgba(128, 128, 128, 1)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 
 ### 子元素（内容模型）
 
@@ -328,12 +329,12 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：图表, 原生图表, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：图表, 原生图表, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
-- 图表元素, 用于展示数据可视化 属性: - id: 图表元素ID (可选) - topLeftX: 左上角X坐标 [-8640,10560] - topLeftY: 左上角Y坐标 [-4860,5940] - width: 图表宽度 - height: 图表高度 - rotation: 旋转角度 [0,360), 默认0 - flipX: 水平翻转, 默认false - flipY: 垂直翻转, 默认false - alpha: 透明度 [0,1], 默认1 - ooxml: 是否按 Office OOXML 导入图语义渲染整张图表 子元素: - chartTitle: 标题设置 (可选) - chartSubTitle: 副标题设置 (可选) - chartStyle: 图表样式 (可选) - chartPlotArea: 绘图区配置 (必需) - chartData: 数据容器 (必需) - chartLegend: 图例配置(可选) - chartTooltip: Tooltip 配置(可选) - reflection: 倒影效果 (可选) - shadow: 外阴影效果 (可选)
+- 图表元素, 用于展示数据可视化 属性: - id: 图表元素ID (可选) - topLeftX: 左上角X坐标 [-8640,10560] - topLeftY: 左上角Y坐标 [-4860,5940] - width: 图表宽度 - height: 图表高度 - rotation: 旋转角度 [0,360), 默认0 - flipX: 水平翻转, 默认false - flipY: 垂直翻转, 默认false - alpha: 透明度 [0,1], 默认1 子元素: - chartTitle: 标题设置 (可选) - chartStyle: 图表样式 (可选) - chartPlotArea: 绘图区配置 (必需) - chartData: 数据容器 (必需) - chartLegend: 图例配置(可选) - reflection: 倒影效果 (可选) - shadow: 外阴影效果 (可选)
 
 ### 完整可用属性
 
@@ -348,11 +349,11 @@
 | `flipX` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `flipY` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
-| `ooxml` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
-任意顺序各一次[`chartTitle`（0..1），`chartSubTitle`（0..1），`chartStyle`（0..1），`chartLegend`（0..1），`chartTooltip`（0..1），`chartPlotArea`，`chartData`，`reflection`（0..1），`shadow`（0..1）]
+任意顺序各一次[`chartTitle`（0..1），`chartStyle`（0..1），`chartLegend`（0..1），`chartPlotArea`，`chartData`，`reflection`（0..1），`shadow`（0..1）]
 
 ### 最小可用 XML
 
@@ -381,7 +382,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -408,7 +409,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -452,19 +453,19 @@
 
 ### 高优先级约束
 
-- 图表单个坐标轴配置 属性: - type: 坐标轴类型(必需) * 直角坐标系: x(横轴)、y(纵轴) * 极坐标系: angle(角度轴)、radius(半径轴) - position: 坐标轴位置(可选)(left|right), 仅对y轴有效 - max: 坐标轴最大值(不设置时自动计算) - min: 坐标轴最小值(不设置时自动计算) - orientation: minMax(正序)|maxMin(逆序)，与旧 reverse 语义不同 - crosses: autoZero(自动零点)|min(最小端)|max(最大端) - domainColor/domainWidth: 轴线颜色/非负宽度 - domainDash: 空白分隔的轴线虚线列表 子元素: - chartTitle: 坐标轴标题(可选) - chartLabel: 坐标轴刻度标签格式(可选) - chartAxisLine: 坐标轴线配置(可选), 未设置时不显示轴线 - chartGridLine: 网格线配置(可选), 未设置时不显示网格线 - chartMinorGridLine: 次网格线配置(可选)，支持 color/width/dash - chartDomainGradient: 轴线渐变(可选)
+- 图表单个坐标轴配置 属性: - type: 坐标轴类型(必需) * 直角坐标系: x(横轴)、y(纵轴) * 极坐标系: angle(角度轴)、radius(半径轴) - position: 坐标轴位置(可选)：left 为左侧，right 为右侧，bottom 为底部；省略时使用图表默认位置 - max: 坐标轴最大值(不设置时自动计算) - min: 坐标轴最小值(不设置时自动计算) - orientation: minMax(正序)|maxMin(逆序)，与旧 reverse 语义不同 - crosses: autoZero(自动零点)|min(最小端)|max(最大端) - domainColor/domainWidth: 轴线颜色/非负宽度 - domainDash: 空白分隔的轴线虚线列表 子元素: - chartTitle: 坐标轴标题(可选) - chartLabel: 坐标轴刻度标签格式(可选) - chartAxisLine: 坐标轴线配置(可选), 未设置时不显示轴线 - chartGridLine: 网格线配置(可选), 未设置时不显示网格线 - chartMinorGridLine: 次网格线配置(可选)，支持 color/width/dash - chartDomainGradient: 轴线渐变(可选)
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `type` | 是 | - | `ChartAxisKindType` | 图表坐标轴类型 可选值: x \| y \| angle \| radius；字符串；枚举：x \| y \| angle \| radius |
-| `position` | 否 | - | `ChartYAxisPositionType` | 图表Y轴位置枚举 可选值: left(左侧) \| right(右侧)；字符串；枚举：left \| right |
+| `position` | 否 | - | `ChartAxisPositionType` | 坐标轴位置：left 为左侧，right 为右侧，bottom 为底部；省略时使用图表默认位置。；字符串；枚举：left \| right \| bottom |
 | `max` | 否 | - | `integer` | 整数 |
 | `min` | 否 | - | `integer` | 整数 |
 | `orientation` | 否 | - | `匿名简单类型` | 字符串；枚举：minMax \| maxMin |
 | `crosses` | 否 | - | `匿名简单类型` | 字符串；枚举：autoZero \| min \| max |
-| `domainColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `domainColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `domainWidth` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `domainDash` | 否 | - | `ChartDashType` | 空白分隔的非负数列表（像素），如 "8 3 2 3"；空字符串表示实线。；空格分隔列表，单项类型：NonNegativeDouble（浮点数；限制：>= 0.0） |
 
@@ -517,7 +518,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -537,7 +538,7 @@
 
 ### 高优先级约束
 
-- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 - gradientMethod: 渐变算法/插值方式 子元素: - stops: 渐变色标列表
+- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 子元素: - stops: 渐变色标列表
 
 ### 完整可用属性
 
@@ -550,7 +551,6 @@
 | `y1` | 否 | - | `double` | 浮点数 |
 | `r0` | 否 | - | `double` | 浮点数 |
 | `r1` | 否 | - | `double` | 浮点数 |
-| `gradientMethod` | 否 | - | `string` | 字符串 |
 
 ### 子元素（内容模型）
 
@@ -578,9 +578,9 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `index` | 是 | - | `positiveInteger` | 正整数（> 0） |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `borderWidth` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `borderWidth` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `borderStyle` | 否 | - | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
 
 ### 子元素（内容模型）
@@ -598,22 +598,20 @@
 - 声明类型：`ChartGlobalBarsType`
 - 出现场景：ChartPlotType
 - 父元素：`<chartPlot>`, `<chartSeries>`
-- 中文检索词：颜色, 宽, 宽度
+- 中文检索词：颜色
 
 ### 高优先级约束
 
-- 图表全局柱子配置（第一层：所有系列的默认柱子样式） 适用于: 柱状图、条形图、组合图的柱状部分、帕累托图数值柱 属性: - color: 柱子填充颜色 - borderColor: 柱子边框颜色 - borderWidth: 柱子边框宽度(像素), 默认0 - borderStyle: 柱子边框样式(solid|dashed|dotted), 默认solid - backgroundColor: 柱子背景颜色 - width: 柱子宽度(像素), 未设置时自动计算 - overlap: OOXML 系列重叠率[-100,100] - gapWidth: OOXML 柱间距百分比[0,500]，不是像素
+- 图表全局柱子配置（第一层：所有系列的默认柱子样式） 适用于: 柱状图、条形图、组合图的柱状部分、帕累托图数值柱 属性: - color: 柱子填充颜色 - borderColor: 柱子边框颜色 - borderWidth: 柱子边框宽度(像素), 默认0 - borderStyle: 柱子边框样式(solid|dashed|dotted), 默认solid - overlap: OOXML 系列重叠率[-100,100] - gapWidth: OOXML 柱间距百分比[0,500]，不是像素
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `borderWidth` | 否 | 默认 `0` | `nonNegativeInteger` | 非负整数（>= 0） |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `borderWidth` | 否 | 默认 `0` | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `borderStyle` | 否 | 默认 `solid` | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
-| `backgroundColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
 | `overlap` | 否 | - | `匿名简单类型` | 浮点数；限制：>= -100，<= 100 |
 | `gapWidth` | 否 | - | `匿名简单类型` | 浮点数；限制：>= 0，<= 500 |
 
@@ -632,22 +630,20 @@
 - 声明类型：`ChartSeriesBarsType`
 - 出现场景：ChartSeriesType
 - 父元素：`<chartPlot>`, `<chartSeries>`
-- 中文检索词：颜色, 宽, 宽度
+- 中文检索词：颜色
 
 ### 高优先级约束
 
-- 图表系列柱子配置（第二层：单系列统一配置 + 单柱精确定制） 继承ChartGlobalBarsType的所有属性；普通柱状/条形/组合图系列不建议设置backgroundColor、width 适用于: 柱状图、条形图、组合图的柱状部分、帕累托图数值柱 属性: - color: 该系列所有柱子的填充颜色 - borderColor: 该系列所有柱子的边框颜色 - borderWidth: 该系列所有柱子的边框宽度 - borderStyle: 该系列所有柱子的边框样式 子元素: - fillGradient: 该系列所有柱子的填充渐变(可选) - strokeGradient: 该系列所有柱子的边框渐变(可选) - chartBar: 单个柱子配置(可选, 多个), 用于覆盖特定柱子的样式
+- 图表系列柱子配置（第二层：单系列统一配置 + 单柱精确定制） 继承ChartGlobalBarsType的所有属性 适用于: 柱状图、条形图、组合图的柱状部分、帕累托图数值柱 属性: - color: 该系列所有柱子的填充颜色 - borderColor: 该系列所有柱子的边框颜色 - borderWidth: 该系列所有柱子的边框宽度 - borderStyle: 该系列所有柱子的边框样式 子元素: - fillGradient: 该系列所有柱子的填充渐变(可选) - strokeGradient: 该系列所有柱子的边框渐变(可选) - chartBar: 单个柱子配置(可选, 多个), 用于覆盖特定柱子的样式
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `borderWidth` | 否 | 默认 `0` | `nonNegativeInteger` | 非负整数（>= 0） |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `borderWidth` | 否 | 默认 `0` | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `borderStyle` | 否 | 默认 `solid` | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
-| `backgroundColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `width` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
 | `overlap` | 否 | - | `匿名简单类型` | 浮点数；限制：>= -100，<= 100 |
 | `gapWidth` | 否 | - | `匿名简单类型` | 浮点数；限制：>= 0，<= 500 |
 
@@ -670,16 +666,15 @@
 
 ### 高优先级约束
 
-- 图表边框配置 属性: - color: 边框颜色，默认 rgb(222, 224, 227) - width: 边框宽度(像素), 默认 1；无边框可设置为0，或不设置chartBorder - style: 边框样式(solid|dashed|dotted), 默认 solid - radius: 圆角半径(像素), 默认 6 - dash: OOXML 原始虚线列表，空白分隔；设置时优先于 style 子元素: chartGradient 为边框渐变
+- 图表边框配置 属性: - color: 边框颜色，默认 rgb(222, 224, 227) - width: 边框宽度(像素), 默认 1；无边框可设置为0，或不设置chartBorder - style: 边框样式(solid|dashed|dotted), 默认 solid - dash: OOXML 原始虚线列表，空白分隔；设置时优先于 style 子元素: chartGradient 为边框渐变
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `width` | 否 | 默认 `1` | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `style` | 否 | 默认 `solid` | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
-| `radius` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
 | `dash` | 否 | - | `ChartDashType` | 空白分隔的非负数列表（像素），如 "8 3 2 3"；空字符串表示实线。；空格分隔列表，单项类型：NonNegativeDouble（浮点数；限制：>= 0.0） |
 
 ### 子元素（内容模型）
@@ -700,7 +695,7 @@
 
 ### 高优先级约束
 
-- 气泡图专用配置 属性: - aggregate: 是否聚合相同维度的数据 - showNegativeSize: 是否显示大小为负数的气泡, 默认false - opacityGradientStyle: 气泡透明度渐变方式(linear|radial) 子元素: - chartIdLabel: 气泡标识标签及字体样式(可选)
+- 气泡图专用配置 属性: - aggregate: 是否聚合相同维度的数据 - showNegativeSize: 是否显示大小为负数的气泡, 默认false 子元素: - chartIdLabel: 气泡标识标签及字体样式(可选)
 
 ### 完整可用属性
 
@@ -708,7 +703,6 @@
 |---|---|---|---|---|
 | `aggregate` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `showNegativeSize` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `opacityGradientStyle` | 否 | - | `ChartGradientKindType` | 图表渐变类型 可选值: linear(线性渐变) \| radial(径向渐变)；字符串；枚举：linear \| radial |
 
 ### 子元素（内容模型）
 
@@ -752,7 +746,7 @@
 
 ### 高优先级约束
 
-- 图表配色主题（定义系列颜色序列, 按系列索引循环应用） 属性: - themeId: 主题标识（可选），主要用于兼容线上图表导出，AI生成不使用主题标识 子元素: - color: 主题颜色项(建议至少1个), 每个color定义一个系列的颜色
+- 图表配色主题（定义系列颜色序列, 按系列索引循环应用） 属性: - themeId: 主题标识（可选）；color 子元素定义具体的系列颜色 子元素: - color: 主题颜色项(建议至少1个), 每个color定义一个系列的颜色
 
 ### 完整可用属性
 
@@ -785,7 +779,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `width` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `style` | 否 | - | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
 | `opacity` | 否 | - | `RatioType` | 浮点数；限制：>= 0，<= 1 |
@@ -832,7 +826,7 @@
 
 ### 高优先级约束
 
-- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 - gradientMethod: 渐变算法/插值方式 子元素: - stops: 渐变色标列表
+- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 子元素: - stops: 渐变色标列表
 
 ### 完整可用属性
 
@@ -845,7 +839,6 @@
 | `y1` | 否 | - | `double` | 浮点数 |
 | `r0` | 否 | - | `double` | 浮点数 |
 | `r1` | 否 | - | `double` | 浮点数 |
-| `gradientMethod` | 否 | - | `string` | 字符串 |
 
 ### 子元素（内容模型）
 
@@ -865,7 +858,7 @@
 
 ### 高优先级约束
 
-- 图表额外配置 - chartRadar: 雷达图特有配置(可选), 仅雷达图使用 - chartSmooth: 平滑折线开关(可选), 适用于折线/面积/雷达/组合图 - chartStep: 阶梯折线开关(可选), 适用于折线/面积/组合图 - chartStack: 堆叠设置(可选), 适用于面积/条形/柱状/组合图 - chartBubble: 气泡图专用配置(可选), 仅气泡图使用 - chartWaterfall: 瀑布图全局配置(可选), 仅瀑布图使用 - chartPareto: 帕累托图专用配置(可选), 仅帕累托图使用
+- 图表额外配置 - chartRadar: 雷达图特有配置(可选), 仅雷达图使用 - chartSmooth: 平滑折线开关(可选), 适用于折线/面积/雷达/组合图 - chartStack: 堆叠设置(可选), 适用于面积/条形/柱状/组合图 - chartBubble: 气泡图专用配置(可选), 仅气泡图使用 - chartWaterfall: 瀑布图全局配置(可选), 仅瀑布图使用 - chartPareto: 帕累托图专用配置(可选), 仅帕累托图使用
 
 ### 完整可用属性
 
@@ -873,7 +866,7 @@
 
 ### 子元素（内容模型）
 
-任意顺序各一次[`chartRadar`（0..1），`chartSmooth`（0..1），`chartStep`（0..1），`chartStack`（0..1），`chartBubble`（0..1），`chartWaterfall`（0..1），`chartPareto`（0..1）]
+任意顺序各一次[`chartRadar`（0..1），`chartSmooth`（0..1），`chartStack`（0..1），`chartBubble`（0..1），`chartWaterfall`（0..1），`chartPareto`（0..1）]
 
 ### 最小可用 XML
 
@@ -901,7 +894,7 @@
 
 ### 子元素（内容模型）
 
-无。
+按顺序[`chartParsedValues`（0..unbounded）]
 
 ### 最小可用 XML
 
@@ -917,7 +910,7 @@
 
 ### 高优先级约束
 
-- 图表数据字段定义 属性: - name: 字段名称(必需), 列标题或系列名称 - valueType: 数据值类型(string|number) 内容: CSV格式的数据值（逗号分隔） - 用逗号 ', ' 分割值, 禁止传入 array - 当 valueType="string" 时, 若字符串包含逗号需用双引号包裹, 如："a, b", c, d - 当 valueType="number" 时, 直接用逗号分割数字, 如：1, 2, 3.5
+- 图表数据字段定义 属性: - name: 字段名称(必需), 列标题或系列名称 - valueType: 数据值类型(string|number) 子元素: chartParsedValues 为解析后的数据项列表（可选）；CSV文本是输入数据，不要求同时提供该列表。 内容: CSV格式的数据值（逗号分隔） - 用逗号 ', ' 分割值, 禁止传入 array - 当 valueType="string" 时, 若字符串包含逗号需用双引号包裹, 如："a, b", c, d - 当 valueType="number" 时, 直接用逗号分割数字, 如：1, 2, 3.5
 
 ### 完整可用属性
 
@@ -928,7 +921,7 @@
 
 ### 子元素（内容模型）
 
-无。
+按顺序[`chartParsedValues`（0..unbounded）]
 
 ### 最小可用 XML
 
@@ -952,7 +945,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `size` | 否 | 默认 `12` | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -972,7 +965,7 @@
 
 ### 高优先级约束
 
-- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 - gradientMethod: 渐变算法/插值方式 子元素: - stops: 渐变色标列表
+- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 子元素: - stops: 渐变色标列表
 
 ### 完整可用属性
 
@@ -985,7 +978,6 @@
 | `y1` | 否 | - | `double` | 浮点数 |
 | `r0` | 否 | - | `double` | 浮点数 |
 | `r1` | 否 | - | `double` | 浮点数 |
-| `gradientMethod` | 否 | - | `string` | 字符串 |
 
 ### 子元素（内容模型）
 
@@ -1013,7 +1005,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `width` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `dash` | 否 | - | `ChartDashType` | 空白分隔的非负数列表（像素），如 "8 3 2 3"；空字符串表示实线。；空格分隔列表，单项类型：NonNegativeDouble（浮点数；限制：>= 0.0） |
 
 ### 子元素（内容模型）
@@ -1035,7 +1027,7 @@
 
 ### 高优先级约束
 
-- 图表字体样式基类（所有文本元素的基础配置） 属性: - fontSize: 字号大小 - bold: 是否加粗 - italic: 是否斜体, 默认false - underline: 是否下划线, 默认false - strikethrough: 是否删除线, 默认false - color: 文本颜色
+- 图表字体样式基类（所有文本元素的基础配置） 属性: - fontSize: 字号大小(px)，范围 [1,4000]，支持小数 - bold: 是否加粗 - italic: 是否斜体, 默认false - underline: 是否下划线, 默认false - strikethrough: 是否删除线, 默认false - color: 文本颜色
 
 ### 完整可用属性
 
@@ -1046,7 +1038,7 @@
 | `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -1074,7 +1066,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `enable` | 是 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -1106,8 +1098,8 @@
 | `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `angle` | 否 | - | `ChartAxisLabelAngleType` | 坐标轴标签旋转角度枚举 可选值: -90 \| -45 \| 0 \| 45 \| 90 (单位：度)；整数；枚举：-90 \| -45 \| 0 \| 45 \| 90 |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `angle` | 否 | - | `ChartAxisLabelAngleType` | 坐标轴标签旋转角度（单位：度），仅支持 -90、-45、0、45、90。；整数；枚举：-90 \| -45 \| 0 \| 45 \| 90 |
 | `format` | 否 | - | `string` | 字符串 |
 
 ### 子元素（内容模型）
@@ -1129,7 +1121,7 @@
 
 ### 高优先级约束
 
-- 图表数据标签配置 属性: - position: 标签位置(auto|top|bottom|left|right|center|inside|outside), 默认auto - series: 是否显示系列名称, 默认false, 条形图和柱状图下生效 - category: 是否显示分类名称, 默认false - value: 是否显示数值, 默认true - percentage: 是否显示百分比, 默认false - format: 数字格式代码，例如 0%、0.00%、0.00、#,##0.00、¥#,##0.00, 0万 - fontSize: 字号大小 - bold: 是否加粗 - italic: 是否斜体, 默认false - underline: 是否下划线, 默认false - strikethrough: 是否删除线, 默认false - color: 文本颜色 - separator: 标签要素之间的分隔符；换行使用 &#10;，保留首尾空白 - legendKey: 是否显示系列图例色块 - showGuidLine: 是否显示标签引导线（沿用快照字段拼写） 注意: category、value、percentage至少有一项为true
+- 图表数据标签配置 属性: - position: 标签位置(auto|top|bottom|left|right|center|inside|outside), 默认auto - series: 是否显示系列名称, 默认false, 条形图和柱状图下生效 - category: 是否显示分类名称, 默认false - value: 是否显示数值, 默认true - percentage: 是否显示百分比, 默认false - format: 数字格式代码，例如 0%、0.00%、0.00、#,##0.00、¥#,##0.00, 0万 - fontSize: 字号大小 - bold: 是否加粗 - italic: 是否斜体, 默认false - underline: 是否下划线, 默认false - strikethrough: 是否删除线, 默认false - color: 文本颜色 - separator: 标签要素之间的分隔符；换行使用 &#10;，保留首尾空白 - legendKey: 是否显示系列图例色块 - showGuidLine: 是否显示标签引导线 注意: category、value、percentage至少有一项为true
 
 ### 完整可用属性
 
@@ -1140,7 +1132,7 @@
 | `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `position` | 否 | - | `ChartDataLabelPositionType` | 数据标签位置 - pie: outside \| inside，默认值 outside - column/bar: outside(柱外部) \| center(柱内中间) \| top(柱内顶部) \| bottom(柱内底部)，默认值 outside - line/area/radar: 默认值 auto，且建议只设置 auto；字符串；枚举：auto \| top \| bottom \| left \| right \| center \| inside \| outside |
 | `series` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `category` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
@@ -1210,7 +1202,7 @@
 | `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `position` | 否 | 默认 `bottom` | `ChartLegendPositionType` | 图表图例位置枚举 可选值: top(顶部) \| bottom(底部) \| left(左侧) \| right(右侧)；字符串；枚举：top \| bottom \| left \| right |
 
 ### 子元素（内容模型）
@@ -1232,13 +1224,13 @@
 
 ### 高优先级约束
 
-- 图表系列线条配置（第二层：单系列统一配置） 继承ChartGlobalLineType的所有属性 子元素: - strokeGradient: 该系列线条渐变(可选)
+- 图表系列线条配置（第二层：单系列统一配置） 子元素: - strokeGradient: 该系列线条渐变(可选)
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `width` | 否 | 默认 `2` | `positiveInteger` | 正整数（> 0） |
 | `style` | 否 | 默认 `solid` | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
 
@@ -1261,15 +1253,16 @@
 
 ### 高优先级约束
 
-- 图表全局线条配置（第一层：所有系列的默认样式） 适用于: 折线图、面积图、组合图的折线部分、帕累托图累计百分比线 属性: - color: 线条颜色 - width: 线条宽度(像素), 默认2 - style: 线条样式(solid|dashed|dotted), 默认solid
+- 图表全局线条配置（第一层：所有系列的默认样式） 适用于: 折线图、面积图、组合图的折线部分、帕累托图累计百分比线 属性: - color: 线条颜色 - width: 线条宽度(像素), 默认2 - style: 线条样式(solid|dashed|dotted), 默认solid - invalidType: 缺失值处理(break|zero|link) - width 只允许正整数
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `width` | 否 | 默认 `2` | `positiveInteger` | 正整数（> 0） |
 | `style` | 否 | 默认 `solid` | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
+| `invalidType` | 否 | - | `ChartInvalidType` | 缺失值处理：break 断开，zero 按零值处理，link 连接缺失值两侧的有效点。；字符串；枚举：break \| zero \| link |
 
 ### 子元素（内容模型）
 
@@ -1297,7 +1290,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `width` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `dash` | 否 | - | `ChartDashType` | 空白分隔的非负数列表（像素），如 "8 3 2 3"；空字符串表示实线。；空格分隔列表，单项类型：NonNegativeDouble（浮点数；限制：>= 0.0） |
 
 ### 子元素（内容模型）
@@ -1325,9 +1318,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `opacity` | 否 | - | `RatioType` | 浮点数；限制：>= 0，<= 1 |
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `borderWidth` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `borderStyle` | 否 | - | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
 
@@ -1366,6 +1359,30 @@
 
 ```xml
 <chartPareto/>
+```
+
+## `<chartParsedValues>`
+
+- 声明类型：`string`
+- 出现场景：ChartDataFieldType
+- 父元素：`<chartField>`
+
+### 高优先级约束
+
+- XSD 未声明额外语义约束；仍须遵守下表中的类型、必填项和默认值。
+
+### 完整可用属性
+
+无属性。
+
+### 子元素（内容模型）
+
+无。
+
+### 最小可用 XML
+
+```xml
+<chartParsedValues>value</chartParsedValues>
 ```
 
 ## `<chartPlot>`
@@ -1436,7 +1453,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `index` | 是 | - | `positiveInteger` | 正整数（> 0） |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `shape` | 否 | - | `ChartPointShapeType` | 图表数据点形状枚举 可选值: circle(圆形) \| square(正方形) \| triangle(三角形) \| diamond(菱形) \| rect(矩形)；字符串；枚举：circle \| square \| triangle \| diamond \| rect |
 | `size` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
 
@@ -1465,7 +1482,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `shape` | 否 | 默认 `circle` | `ChartPointShapeType` | 图表数据点形状枚举 可选值: circle(圆形) \| square(正方形) \| triangle(三角形) \| diamond(菱形) \| rect(矩形)；字符串；枚举：circle \| square \| triangle \| diamond \| rect |
 | `size` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
 
@@ -1494,7 +1511,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `shape` | 否 | 默认 `circle` | `ChartPointShapeType` | 图表数据点形状枚举 可选值: circle(圆形) \| square(正方形) \| triangle(三角形) \| diamond(菱形) \| rect(矩形)；字符串；枚举：circle \| square \| triangle \| diamond \| rect |
 | `size` | 否 | - | `nonNegativeInteger` | 非负整数（>= 0） |
 
@@ -1516,13 +1533,13 @@
 
 ### 高优先级约束
 
-- 雷达图专用配置 属性: - shape: 雷达图外轮廓形状(polygon|circle), 默认polygon - area: 是否填充区域(类似面积图效果), 默认true
+- 雷达图专用配置 属性: - shape: 雷达图外轮廓形状(polygon), 默认polygon - area: 是否填充区域(类似面积图效果), 默认true
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `shape` | 否 | 默认 `polygon` | `ChartRadarShapeType` | 雷达图外轮廓形状枚举 可选值: polygon(多边形) \| circle(圆形)；字符串；枚举：polygon \| circle |
+| `shape` | 否 | 默认 `polygon` | `ChartRadarShapeType` | 雷达图外轮廓形状枚举 可选值: polygon(多边形)；字符串；枚举：polygon |
 | `area` | 否 | 默认 `true` | `boolean` | 布尔值：true / false / 1 / 0 |
 
 ### 子元素（内容模型）
@@ -1549,7 +1566,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `background` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `background` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -1578,8 +1595,8 @@
 |---|---|---|---|---|
 | `index` | 是 | - | `positiveInteger` | 正整数（> 0） |
 | `offsetRadius` | 否 | - | `RatioType` | 浮点数；限制：>= 0，<= 1 |
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -1605,7 +1622,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `innerRadius` | 否 | 默认 `0` | `RatioType` | 浮点数；限制：>= 0，<= 1 |
 | `offsetRadius` | 否 | 默认 `0` | `RatioType` | 浮点数；限制：>= 0，<= 1 |
 | `startAngle` | 否 | 默认 `0` | `RotationType` | 浮点数；限制：>= 0，< 360 |
@@ -1628,7 +1645,7 @@
 
 ### 高优先级约束
 
-- 图表单个系列完整配置（用于覆盖全局配置或定制特定系列） 属性: - index: 系列索引(从1开始, 必需), 指定作用于第几个系列 - comboType: 组合图中该系列的类型(column|line|area) - yAxisPosition: 该系列使用的Y轴位置(left|right) 子元素: - chartPoints: 数据点样式配置(可选) - chartLine: 线条样式配置(可选) - chartArea: 面积样式配置(可选) - chartBars: 柱子样式配置(可选) - chartSectors: 扇区样式配置(可选) - chartLabels: 数据标签配置(可选) - chartTooltip: 数据提示框配置(可选) - chartInvertIfNegative: 柱/条负值反色配置(可选) - chartWaterfall: 瀑布图单系列配置(可选), 仅瀑布图使用
+- 图表单个系列完整配置（用于覆盖全局配置或定制特定系列） 属性: - index: 系列索引(从1开始, 必需), 指定作用于第几个系列 - comboType: 组合图中该系列的类型(column|line|area) - yAxisPosition: 该系列使用的Y轴位置(left|right) 子元素: - chartPoints: 数据点样式配置(可选) - chartLine: 线条样式配置(可选) - chartArea: 面积样式配置(可选) - chartBars: 柱子样式配置(可选) - chartSectors: 扇区样式配置(可选) - chartLabels: 数据标签配置(可选) - chartInvertIfNegative: 柱/条负值反色配置(可选) - chartWaterfall: 瀑布图单系列配置(可选), 仅瀑布图使用
 
 ### 完整可用属性
 
@@ -1640,7 +1657,7 @@
 
 ### 子元素（内容模型）
 
-任意顺序各一次[`chartPoints`（0..1），`chartLine`（0..1），`chartArea`（0..1），`chartBars`（0..1），`chartSectors`（0..1），`chartLabels`（0..1），`chartTooltip`（0..1），`chartInvertIfNegative`（0..1），`chartWaterfall`（0..1）]
+任意顺序各一次[`chartPoints`（0..1），`chartLine`（0..1），`chartArea`（0..1），`chartBars`（0..1），`chartSectors`（0..1），`chartLabels`（0..1），`chartInvertIfNegative`（0..1），`chartWaterfall`（0..1）]
 
 ### 最小可用 XML
 
@@ -1704,12 +1721,13 @@
 
 ### 高优先级约束
 
-- 图表堆叠配置（将多个系列的值累加显示） 适用于: 面积图、条形图、柱状图、组合图 属性: - percentage: 是否启用百分比堆叠(显示占比而非绝对值), 默认false
+- 图表堆叠配置（将多个系列的值累加显示） 适用于: 面积图、条形图、柱状图、组合图 属性: - enabled: 是否启用堆叠；空标签保持既有启用语义，显式 false 可表示瀑布图关闭堆叠 - percentage: 是否启用百分比堆叠(显示占比而非绝对值), 默认false
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
+| `enabled` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `percentage` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 
 ### 子元素（内容模型）
@@ -1720,30 +1738,6 @@
 
 ```xml
 <chartStack/>
-```
-
-## `<chartStep>`
-
-- 声明类型：`ChartLineStepType`
-- 出现场景：ChartExtraType
-- 父元素：`<chartExtra>`
-
-### 高优先级约束
-
-- 图表阶梯折线配置（空标签即启用, 将折线转换为阶梯状） 适用于: 折线图、面积图、组合图 无属性 无子元素
-
-### 完整可用属性
-
-无属性。
-
-### 子元素（内容模型）
-
-无。
-
-### 最小可用 XML
-
-```xml
-<chartStep/>
 ```
 
 ## `<chartStyle>`
@@ -1770,40 +1764,6 @@
 <chartStyle/>
 ```
 
-## `<chartSubTitle>`
-
-- 声明类型：`ChartTitleType`
-- 出现场景：<chart>
-- 父元素：`<chart>`
-- 中文检索词：字号, 字体大小, 颜色, 字体
-
-### 高优先级约束
-
-- 图表标题配置 属性: - textAlign: 文本对齐方式(left|center|right), 默认left - fontFamily: 字体族名称，仅图表根级主标题/副标题支持；坐标轴标题不支持 - fontSize: 字号大小 - bold: 是否加粗 - italic: 是否斜体, 默认false - underline: 是否下划线, 默认false - strikethrough: 是否删除线, 默认false - color: 文本颜色 内容: 标题文本
-
-### 完整可用属性
-
-| 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
-|---|---|---|---|---|
-| `fontSize` | 否 | - | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `bold` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `textAlign` | 否 | 默认 `left` | `ChartTextAlignType` | 图表文本对齐方式枚举 可选值: left(左对齐) \| center(居中) \| right(右对齐)；字符串；枚举：left \| center \| right |
-| `fontFamily` | 否 | - | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
-
-### 子元素（内容模型）
-
-无。
-
-### 最小可用 XML
-
-```xml
-<chartSubTitle/>
-```
-
 ## `<chartSubtotal>`
 
 - 声明类型：`ChartWaterfallSubtotalType`
@@ -1812,15 +1772,14 @@
 
 ### 高优先级约束
 
-- 瀑布图小计节点 属性: - index: 小计节点索引, 从0开始 - mode: 小计计算模式(0|1) - alias: 小计别名
+- 瀑布图小计节点 属性: - index: 小计节点索引, 从0开始 - mode: 小计计算模式，仅支持1（将源数据中的现有值转成小计）
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `index` | 是 | - | `nonNegativeInteger` | 非负整数（>= 0） |
-| `mode` | 是 | - | `匿名简单类型` | 整数；枚举：0 \| 1 |
-| `alias` | 否 | - | `string` | 字符串 |
+| `mode` | 是 | - | `匿名简单类型` | 整数；枚举：1 |
 
 ### 子元素（内容模型）
 
@@ -1829,7 +1788,7 @@
 ### 最小可用 XML
 
 ```xml
-<chartSubtotal index="1" mode="0"/>
+<chartSubtotal index="1" mode="1"/>
 ```
 
 ## `<chartSubtotals>`
@@ -1876,9 +1835,9 @@
 | `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `overlay` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `background` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `background` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `textAlign` | 否 | 默认 `left` | `ChartTextAlignType` | 图表文本对齐方式枚举 可选值: left(左对齐) \| center(居中) \| right(右对齐)；字符串；枚举：left \| center \| right |
 | `fontFamily` | 否 | - | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 
@@ -1912,7 +1871,7 @@
 | `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `textAlign` | 否 | 默认 `left` | `ChartTextAlignType` | 图表文本对齐方式枚举 可选值: left(左对齐) \| center(居中) \| right(右对齐)；字符串；枚举：left \| center \| right |
 | `fontFamily` | 否 | - | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 
@@ -1924,96 +1883,6 @@
 
 ```xml
 <chartTitle/>
-```
-
-## `<chartTitleText>`
-
-- 声明类型：`ChartWaterfallTitleTextType`
-- 出现场景：ChartWaterfallSeriesConfigType; ChartWaterfallType
-- 父元素：`<chartWaterfall>`
-
-### 高优先级约束
-
-- 瀑布图标题文本 属性: - positive: 正值标题 - negative: 负值标题 - subtotal: 小计标题
-
-### 完整可用属性
-
-| 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
-|---|---|---|---|---|
-| `positive` | 否 | - | `string` | 字符串 |
-| `negative` | 否 | - | `string` | 字符串 |
-| `subtotal` | 否 | - | `string` | 字符串 |
-
-### 子元素（内容模型）
-
-无。
-
-### 最小可用 XML
-
-```xml
-<chartTitleText/>
-```
-
-## `<chartTooltip>`
-
-- 声明类型：`ChartTooltipType`
-- 出现场景：ChartSeriesType; <chart>
-- 父元素：`<chart>`, `<chartSeries>`
-
-### 高优先级约束
-
-- 图表 Tooltip 配置 属性: - format: 数字格式代码，例如 0%、0.00%、0.00、#,##0.00、¥#,##0.00, 0万
-
-### 完整可用属性
-
-| 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
-|---|---|---|---|---|
-| `format` | 否 | - | `string` | 字符串 |
-
-### 子元素（内容模型）
-
-无。
-
-### 最小可用 XML
-
-```xml
-<chartTooltip/>
-```
-
-## `<chartTotalLabels>`
-
-- 声明类型：`ChartWaterfallTotalLabelsType`
-- 出现场景：ChartWaterfallType
-- 父元素：`<chartWaterfall>`
-- 中文检索词：字号, 字体大小, 颜色
-
-### 高优先级约束
-
-- 瀑布图汇总标签配置 继承图表通用字体样式 属性: - template: 标签模板 - position: 标签位置(default|top|middle|bottom) - category: 是否显示类别名 - value: 是否显示数值
-
-### 完整可用属性
-
-| 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
-|---|---|---|---|---|
-| `fontSize` | 否 | - | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `bold` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `italic` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `underline` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `strikethrough` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `template` | 否 | - | `string` | 字符串 |
-| `position` | 否 | - | `匿名简单类型` | 字符串；枚举：default \| top \| middle \| bottom |
-| `category` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `value` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-
-### 子元素（内容模型）
-
-无。
-
-### 最小可用 XML
-
-```xml
-<chartTotalLabels/>
 ```
 
 ## `<chartTotalStyle>`
@@ -2031,9 +1900,9 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `opacity` | 否 | - | `RatioType` | 浮点数；限制：>= 0，<= 1 |
-| `borderColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `borderColor` | 否 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `borderWidth` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 | `borderStyle` | 否 | - | `ChartLineStyleType` | 图表线条样式枚举 可选值: solid(实线) \| dashed(虚线) \| dotted(点线)；字符串；枚举：solid \| dashed \| dotted |
 
@@ -2055,18 +1924,17 @@
 
 ### 高优先级约束
 
-- 瀑布图单系列配置 属性: - firstValueAsTotal: 是否将首值作为汇总值 - lastValueAsSubtotal: 是否将末值作为小计值 子元素: - chartNegativeStyle: 负值柱样式 - chartTotalStyle: 汇总柱样式 - chartTitleText: 正值、负值和小计标题文本 - chartSubtotals: 小计节点列表 正值柱样式复用同一 chartSeries 下的 chartBars
+- 瀑布图单系列配置 属性: - firstValueAsTotal: 是否将首值作为汇总值 子元素: - chartNegativeStyle: 负值柱样式 - chartTotalStyle: 汇总柱样式 - chartSubtotals: 小计节点列表 正值柱样式复用同一 chartSeries 下的 chartBars
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `firstValueAsTotal` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `lastValueAsSubtotal` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 
 ### 子元素（内容模型）
 
-任意顺序各一次[`chartNegativeStyle`（0..1），`chartTotalStyle`（0..1），`chartTitleText`（0..1），`chartSubtotals`（0..1）]
+任意顺序各一次[`chartNegativeStyle`（0..1），`chartTotalStyle`（0..1），`chartSubtotals`（0..1）]
 
 ### 最小可用 XML
 
@@ -2082,22 +1950,19 @@
 
 ### 高优先级约束
 
-- 瀑布图全局配置 属性: - firstValueAsTotal: 是否将首值作为汇总值 - lastValueAsSubtotal: 是否将末值作为小计值 - cornerRadius: 柱体圆角(default|small|large) - gradient: 是否启用渐变填充 - connectorLine: false 时隐藏柱体连接线 - totalLabels: false 时隐藏汇总标签 子元素: - chartConnectorLine: 柱体连接线样式 - chartTotalLabels: 汇总标签样式 - chartNegativeStyle: 负值柱样式 - chartTotalStyle: 汇总柱样式 - chartTitleText: 正值、负值和小计标题文本 - chartSubtotals: 小计节点列表 正值柱样式复用 chartPlot 下的 chartBars
+- 瀑布图全局配置 属性: - firstValueAsTotal: 是否将首值作为汇总值 - gradient: 是否启用渐变填充 - connectorLine: false 时隐藏柱体连接线 子元素: - chartConnectorLine: 柱体连接线样式 - chartNegativeStyle: 负值柱样式 - chartTotalStyle: 汇总柱样式 - chartSubtotals: 小计节点列表 正值柱样式复用 chartPlot 下的 chartBars
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `firstValueAsTotal` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `lastValueAsSubtotal` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
-| `cornerRadius` | 否 | - | `匿名简单类型` | 字符串；枚举：default \| small \| large |
 | `gradient` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `connectorLine` | 否 | - | `匿名简单类型` | 字符串；枚举：false |
-| `totalLabels` | 否 | - | `匿名简单类型` | 字符串；枚举：false |
 
 ### 子元素（内容模型）
 
-任意顺序各一次[`chartConnectorLine`（0..1），`chartTotalLabels`（0..1），`chartNegativeStyle`（0..1），`chartTotalStyle`（0..1），`chartTitleText`（0..1），`chartSubtotals`（0..1）]
+任意顺序各一次[`chartConnectorLine`（0..1），`chartNegativeStyle`（0..1），`chartTotalStyle`（0..1），`chartSubtotals`（0..1）]
 
 ### 最小可用 XML
 
@@ -2171,7 +2036,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `value` | 是 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `value` | 是 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 
 ### 子元素（内容模型）
 
@@ -2211,15 +2076,15 @@
 | `textAlign` | 否 | - | `TextAlignType` | 字符串；枚举：left \| center \| right \| justify \| dist |
 | `fontSize` | 否 | - | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
 | `fontFamily` | 否 | - | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `backgroundColor` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `backgroundColor` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 | `bold` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `italic` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `strikethrough` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `underline` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `list` | 否 | 默认 `none` | `ListType` | 字符串；枚举：bullet \| number \| none |
 | `listStyle` | 否 | - | `ListStyleType` | 联合类型：OrderedListStyle（有序列表样式 分为两类： 1. 复合样式（按层级循环不同格式）：如 number-lower-alpha-lower-roman 表示第1级用数字、第2级用小写字母、第3级用小写罗马，超过层级数后循环 2. 单一样式（所有层级使用同一格式，不循环）：以 PPTX 标准 scheme 命名，如 alpha-lc-paren-both 表示所有层级都用 (a)(b)(c) 格式；字符串；枚举：number-lower-alpha-lower-roman \| number-lower-alpha-lower-roman-paren \| hierarchical-number \| upper-alpha-lower-alpha-lower-roman \| upper-roman-upper-alpha-number \| zero-padded-lower-alpha-lower-roman \| circle-number \| lower-alpha-paren \| lower-alpha-dot \| chinese-formal \| alpha-lc-paren-both \| alpha-uc-paren-both \| alpha-lc-paren-r \| alpha-uc-paren-r \| alpha-lc-period \| alpha-uc-period \| arabic-paren-both \| arabic-paren-r \| arabic-period \| arabic-plain \| arabic-db-period \| arabic-db-plain \| arabic1-minus \| arabic2-minus \| roman-lc-paren-both \| roman-uc-paren-both \| roman-lc-paren-r \| roman-uc-paren-r \| roman-lc-period \| roman-uc-period \| circle-num-db-plain \| circle-num-wd-black-plain \| circle-num-wd-white-plain \| ea1-chs-period \| ea1-chs-plain \| ea1-cht-period \| ea1-cht-plain \| ea1-jpn-chs-db-period \| ea1-jpn-kor-plain \| ea1-jpn-kor-period \| hebrew2-minus \| thai-alpha-period \| thai-alpha-paren-r \| thai-alpha-paren-both \| thai-num-period \| thai-num-paren-r \| thai-num-paren-both \| hindi-alpha-period \| hindi-num-period \| hindi-num-paren-r \| hindi-alpha1-period） / UnorderedListStyle（无序列表样式 分为两类： 1. 复合样式（按层级循环不同图标）：如 circle-hollow-square 表示第1级实心圆、第2级空心圆、第3级实心方形，超过层级数后循环 2. 单一样式（所有层级使用同一图标，不循环）：以 pptx- 前缀命名，如 pptx-circle 表示所有层级都用 ● 实心圆；枚举：circle-hollow-square \| diamond-triangle-square \| hollow-square-all \| arrow-diamond-circle \| star-hollow-circle-square \| triangle-hollow-circle-square \| solid-square-all \| solid-diamond-all \| check-all \| pptx-circle \| pptx-square \| pptx-diamond \| pptx-square-empty \| pptx-check \| pptx-triangle \| pptx-bullet \| pptx-circle-empty \| pptx-diamond-empty \| pptx-arrow-right \| pptx-star \| pptx-square-shadow） |
-| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
 | `bulletSize` | 否 | - | `BulletSizeType` | 列表符号大小, 二选一: - 百分比字符串（相对于文本字号）, 取值范围 25%-400%, 如 "100%" - 绝对像素值, 取值范围 6-400, 如 "14"；联合类型：字符串；格式正则：(2[5-9]\|[3-9][0-9]\|[1-3][0-9]{2}\|400)% / 格式正则：[6-9]\|[1-9][0-9]\|[1-3][0-9]{2}\|400 |
 | `autoStartAt` | 否 | - | `AutoStartAtType` | 有序列表起始编号, 取值范围 [1, 32767]；正整数（> 0）；限制：>= 1，<= 32767 |
 | `bulletChar` | 否 | - | `BulletCharType` | 自定义列表符号, 如 "★", "→", "✓", "◆", 也支持 emoji；字符串；限制：最短长度 1，最长长度 8 |
@@ -2289,7 +2154,7 @@
 
 ### 子元素（内容模型）
 
-选择其一[`shape` | `line` | `polyline` | `img` | `table` | `icon` | `embed` | `chart` | `undefined`]（0..unbounded）
+选择其一[`shape` | `line` | `polyline` | `img` | `table` | `icon` | `embed` | `chart` | `undefined` | `group`]（0..unbounded）
 
 ### 最小可用 XML
 
@@ -2369,6 +2234,48 @@
 <dim2><chartField name="value"/></dim2>
 ```
 
+## `<effect>`
+
+- 声明类型：`ElementAnimationEffectType`
+- 出现场景：ElementAnimationTimelineType
+- 父元素：`<timeline>`
+- 中文检索词：动画效果, 入场, 强调, 退场, 动画目标, 元素引用, 关系键, 触发方式, 点击, 并发, 播放顺序, 时长, 毫秒, 延迟, 重复次数
+
+### 高优先级约束
+
+- targetRef 必须指向同页 data 的直接子元素 refId；effect 的 XML 顺序就是播放顺序。
+- type 只使用 ElementAnimationEffectNameType 声明的 canonical 值；协议不携带未知 type 或 options。
+- 单个元素动画实例。targetRef 指向当前 slide 内一个元素的 refId； type 是必填的受支持效果枚举；AI 生成只接受已知效果。 timing 省略时为 on-click；delayMs 省略时为 0；repeatCount 省略时为 1。 durationMs 省略时统一为 1000 毫秒 协议不携带原始未知 type 或 options，避免引入任意字符串效果类型。
+
+### 完整可用属性
+
+| 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
+|---|---|---|---|---|
+| `id` | 否 | - | `ElementAnimationIdType` | 元素动画实例的非空持久化标识；创建新动画时可以省略。；类型：token；限制：最短长度 1 |
+| `targetRef` | 是 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
+| `type` | 是 | - | `ElementAnimationEffectNameType` | 元素动画效果名称。公开 XML 使用带类别前缀的 kebab-case 值，；字符串；枚举：entrance-appear \| entrance-fade-in \| entrance-fly-in \| entrance-float-in \| entrance-expand \| entrance-swivel-in \| entrance-zoom-in \| entrance-grow-turn \| entrance-rise-up \| entrance-spinner-in \| entrance-basic-zoom-in \| entrance-stretch-in \| entrance-boomerang-in \| entrance-basic-swivel-in \| entrance-wipe-in \| entrance-wheel-in \| entrance-blinds-in \| entrance-split \| entrance-box \| entrance-peek-in \| entrance-strips \| entrance-random-bars \| entrance-dissolve-in \| entrance-whip \| emphasis-grow-shrink \| emphasis-spin \| emphasis-pulse \| emphasis-transparency \| emphasis-teeter \| emphasis-flash \| exit-disappear \| exit-fade-out \| exit-fly-out \| exit-float-out \| exit-contract \| exit-swivel-out \| exit-zoom-out \| exit-shrink-turn \| exit-sink-down \| exit-spinner-out \| exit-basic-zoom-out \| exit-stretch-out \| exit-boomerang-out \| exit-basic-swivel-out \| exit-wipe-out \| exit-wheel-out \| exit-blinds-out |
+| `timing` | 否 | 默认 `on-click` | `ElementAnimationTimingType` | 元素动画相对于时间线前一个动画的触发方式。 典型顺序：A 为 on-click，B 为 same-time-as-previous，C 为 after-previous，D 为 on-click。 点击后 A 与 B 并发播放；该并发组完成后 C 自动播放；D 等待下一次点击。 连续的 same-time-as-previous 加入同一并发组；after-previous 等待整个前组完成。；字符串；枚举：on-click \| same-time-as-previous \| after-previous |
+| `durationMs` | 否 | 默认 `1000` | `ElementAnimationTimeMsType` | 元素动画时长，单位毫秒；仅接受 0–600000 的整数，省略时为 1000。；非负整数（>= 0）；限制：<= 600000 |
+| `delayMs` | 否 | 默认 `0` | `ElementAnimationDelayMsType` | 元素动画延迟，单位毫秒；仅接受 0–60000 的整数，省略时为 0。；元素动画时长，单位毫秒；仅接受 0–600000 的整数，省略时为 1000。；非负整数（>= 0）；限制：<= 600000；限制：<= 60000 |
+| `repeatCount` | 否 | 默认 `1` | `ElementAnimationRepeatCountType` | 元素动画总播放次数，合法范围为 1–1000；省略时为 1。；正整数（> 0）；限制：<= 1000 |
+| `direction` | 否 | - | `ElementAnimationDirectionType` | 元素动画方向值全集。每种效果支持的合法子集见效果名称文档；direction 无协议默认值。；字符串；枚举：from-bottom \| from-top \| from-left \| from-right \| from-bottom-left \| from-bottom-right \| from-top-left \| from-top-right \| to-bottom \| to-top \| to-left \| to-right \| to-bottom-left \| to-bottom-right \| to-top-left \| to-top-right \| across \| horizontal \| vertical \| object-center \| slide-center \| in \| in-from-screen-center \| in-to-screen-bottom \| in-slightly \| out \| out-from-screen-bottom \| out-to-screen-center \| out-slightly |
+| `spoke` | 否 | - | `ElementAnimationSpokeType` | 轮子动画的辐条数，只允许 1、2、3、4 或 8。；正整数（> 0）；枚举：1 \| 2 \| 3 \| 4 \| 8 |
+| `scaleX` | 否 | - | `ElementAnimationScaleType` | 放大或缩小百分比，只接受显式整数百分比字符串，数值范围 0–9999。 100% 表示原始大小，150% 表示原始大小的 1.5 倍；支持 +150% 和前导零。 小数、裸数字、负号、NaN、INF、指数和空白均不合法。；字符串；格式正则：\+?0*[0-9]{1,4}% |
+| `scaleY` | 否 | - | `ElementAnimationScaleType` | 放大或缩小百分比，只接受显式整数百分比字符串，数值范围 0–9999。 100% 表示原始大小，150% 表示原始大小的 1.5 倍；支持 +150% 和前导零。 小数、裸数字、负号、NaN、INF、指数和空白均不合法。；字符串；格式正则：\+?0*[0-9]{1,4}% |
+| `rotate` | 否 | - | `ElementAnimationRotateType` | 强调旋转角度，单位度；仅接受 -9999–9999 的整数。；整数；限制：>= -9999，<= 9999 |
+| `axis` | 否 | - | `ElementAnimationAxisType` | 动画作用轴，horizontal 表示水平，vertical 表示垂直。；字符串；枚举：horizontal \| vertical |
+| `mode` | 否 | - | `ElementAnimationInOutType` | 遮罩由内向外或由外向内的模式，只允许 in 或 out。；字符串；枚举：in \| out |
+
+### 子元素（内容模型）
+
+无。
+
+### 最小可用 XML
+
+```xml
+<effect targetRef="title" type="entrance-fade-in" timing="on-click" durationMs="500"/>
+```
+
 ## `<em>`
 
 - 声明类型：`匿名 complexType`
@@ -2397,8 +2304,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：内嵌, svg, 矢量图, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：内嵌, svg, 矢量图, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -2420,6 +2327,7 @@
 | `flipX` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `flipY` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -2529,7 +2437,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 | `rotateWithShape` | 否 | 默认 `true` | `boolean` | 布尔值：true / false / 1 / 0 |
 
 ### 子元素（内容模型）
@@ -2550,7 +2458,7 @@
 
 ### 高优先级约束
 
-- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 - gradientMethod: 渐变算法/插值方式 子元素: - stops: 渐变色标列表
+- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 子元素: - stops: 渐变色标列表
 
 ### 完整可用属性
 
@@ -2563,7 +2471,6 @@
 | `y1` | 否 | - | `double` | 浮点数 |
 | `r0` | 否 | - | `double` | 浮点数 |
 | `r1` | 否 | - | `double` | 浮点数 |
-| `gradientMethod` | 否 | - | `string` | 字符串 |
 
 ### 子元素（内容模型）
 
@@ -2633,8 +2540,8 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `type` | 否 | 默认 `pct5` | `PatternType` | 字符串；枚举：pct5 \| pct10 \| pct20 \| pct25 \| pct30 \| pct40 \| pct50 \| pct60 \| pct70 \| pct75 \| pct80 \| pct90 \| lt-dn-diag \| lt-up-diag \| dk-dn-diag \| dk-up-diag \| wd-dn-diag \| wd-up-diag \| dn-diag \| up-diag \| lt-vert \| lt-horz \| nar-vert \| nar-horz \| dk-vert \| dk-horz \| horz \| vert \| dash-dn-diag \| dash-up-diag \| dash-horz \| dash-vert \| sm-confetti \| lg-confetti \| zig-zag \| wave \| diag-brick \| horz-brick \| weave \| plaid \| divot \| dot-grid \| dot-dmnd \| sm-grid \| lg-grid \| sm-check \| lg-check \| open-dmnd \| solid-dmnd \| cross \| diag-cross \| shingle \| trellis \| sphere |
-| `foregroundColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
-| `backgroundColor` | 否 | 默认 `rgb(255, 255, 255)` | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `foregroundColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
+| `backgroundColor` | 否 | 默认 `rgb(255, 255, 255)` | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
 
 ### 子元素（内容模型）
@@ -2671,6 +2578,34 @@
 <formula><latex>value</latex></formula>
 ```
 
+## `<group>`
+
+- 声明类型：`匿名 complexType`
+- 出现场景：全局
+- 父元素：`<data>`
+- 中文检索词：元素引用, 关系键, 动画目标
+
+### 高优先级约束
+
+- 纯结构组合，仅提供可选的 id/refId，不定义坐标、尺寸、变换或样式。 成员按 XML 顺序排列，只包含 data 的合法叶子；叶子仍使用页面绝对坐标，不支持嵌套 group。 至少包含一个成员；单成员 XML 合法，应用时直接处理唯一子项，不先建组再删除。 refId 在当前页内唯一；只有 data 直属 group 可作为动画 targetRef，group 成员不能作为动画目标。
+
+### 完整可用属性
+
+| 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
+|---|---|---|---|---|
+| `id` | 否 | - | `string` | 字符串 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
+
+### 子元素（内容模型）
+
+选择其一[`shape` | `line` | `polyline` | `img` | `table` | `icon` | `embed` | `chart` | `undefined`]（1..unbounded）
+
+### 最小可用 XML
+
+```xml
+<group><shape type="custom" topLeftX="0" topLeftY="0" width="100" height="100"/></group>
+```
+
 ## `<headline>`
 
 - 声明类型：`匿名 complexType`
@@ -2688,7 +2623,7 @@
 |---|---|---|---|---|
 | `fontFamily` | 否 | 默认 `思源黑体` | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 | `fontSize` | 否 | 默认 `38` | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 
 ### 子元素（内容模型）
 
@@ -2704,8 +2639,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：图标, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：图标, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -2725,6 +2660,7 @@
 | `flipX` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `flipY` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -2740,8 +2676,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：图片, 图像, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：图片, 图像, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -2766,6 +2702,7 @@
 | `saturation` | 否 | 默认 `0` | `integer` | 整数 |
 | `temperature` | 否 | 默认 `0` | `integer` | 整数 |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -2855,8 +2792,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：直线, 线条, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：直线, 线条, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -2873,6 +2810,7 @@
 | `endX` | 是 | - | `XType` | 浮点数；限制：>= -8640，<= 10560 |
 | `endY` | 是 | - | `YType` | 浮点数；限制：>= -4860，<= 5940 |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -2927,7 +2865,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `listStyle` | 否 | 默认 `number-lower-alpha-lower-roman` | `OrderedListStyle` | 有序列表样式 分为两类： 1. 复合样式（按层级循环不同格式）：如 number-lower-alpha-lower-roman 表示第1级用数字、第2级用小写字母、第3级用小写罗马，超过层级数后循环 2. 单一样式（所有层级使用同一格式，不循环）：以 PPTX 标准 scheme 命名，如 alpha-lc-paren-both 表示所有层级都用 (a)(b)(c) 格式；字符串；枚举：number-lower-alpha-lower-roman \| number-lower-alpha-lower-roman-paren \| hierarchical-number \| upper-alpha-lower-alpha-lower-roman \| upper-roman-upper-alpha-number \| zero-padded-lower-alpha-lower-roman \| circle-number \| lower-alpha-paren \| lower-alpha-dot \| chinese-formal \| alpha-lc-paren-both \| alpha-uc-paren-both \| alpha-lc-paren-r \| alpha-uc-paren-r \| alpha-lc-period \| alpha-uc-period \| arabic-paren-both \| arabic-paren-r \| arabic-period \| arabic-plain \| arabic-db-period \| arabic-db-plain \| arabic1-minus \| arabic2-minus \| roman-lc-paren-both \| roman-uc-paren-both \| roman-lc-paren-r \| roman-uc-paren-r \| roman-lc-period \| roman-uc-period \| circle-num-db-plain \| circle-num-wd-black-plain \| circle-num-wd-white-plain \| ea1-chs-period \| ea1-chs-plain \| ea1-cht-period \| ea1-cht-plain \| ea1-jpn-chs-db-period \| ea1-jpn-kor-plain \| ea1-jpn-kor-period \| hebrew2-minus \| thai-alpha-period \| thai-alpha-paren-r \| thai-alpha-paren-both \| thai-num-period \| thai-num-paren-r \| thai-num-paren-both \| hindi-alpha-period \| hindi-num-period \| hindi-num-paren-r \| hindi-alpha1-period |
-| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
 | `bulletSize` | 否 | - | `BulletSizeType` | 列表符号大小, 二选一: - 百分比字符串（相对于文本字号）, 取值范围 25%-400%, 如 "100%" - 绝对像素值, 取值范围 6-400, 如 "14"；联合类型：字符串；格式正则：(2[5-9]\|[3-9][0-9]\|[1-3][0-9]{2}\|400)% / 格式正则：[6-9]\|[1-9][0-9]\|[1-3][0-9]{2}\|400 |
 | `autoStartAt` | 否 | - | `AutoStartAtType` | 有序列表起始编号, 取值范围 [1, 32767]；正整数（> 0）；限制：>= 1，<= 32767 |
 
@@ -2956,7 +2894,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
 | `width` | 否 | 默认 `2` | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
 
 ### 子元素（内容模型）
@@ -2978,7 +2916,7 @@
 
 ### 高优先级约束
 
-- 段落容器, 支持富文本内容 可包含纯文本和内联格式元素(br/tab/strong/em/u/span/del/a/shadow/outline/formula/field) 内联元素嵌套：所有内联元素均可包含纯文本或其他内联元素，以实现复杂的格式组合 元素自嵌套：除a/formula元素外，其余内联元素支持自身嵌套，当shadow和outline自嵌套时，渲染效果遵循就近原则，以内层定义的样式为准 空格处理规则： - 文本内的连续空格会被合并为单个空格 - 文本开头和结尾的空格会被忽略 - 需要保留空格时（多个连续、首尾位置），请使用 字符 - 标签之间的空格和换行符会自动省略，换行请使用标签 制表符处理规则： - 需要使用制表符时，请使用 tab 元素 富文本元素说明： - br: 换行 - tab: 制表符 - strong: 加粗 - em: 斜体 - u: 下划线 - span: 文本样式 - del: 删除线 - a: 超链接 - shadow: 文本阴影 - outline: 文本轮廓 - formula: 科学公式（支持数学、物理等） - field: 动态文本字段，元素内容作为不支持动态字段时的降级文本 属性说明: - textAlign: 文本对齐方式 - lineSpacing: 行间距 - beforeLineSpacing/afterLineSpacing: 段落前/后的行间距 - letterSpacing: 字间距 - level: 段落级别, 取值范围 [1,10] - list: 列表类型(bullet/number) - listStyle: 列表样式 - bulletColor: 列表符号颜色（纯色）, 可选 - bulletSize: 列表符号大小, 可选, 百分比字符串（相对于文本字号, 取值范围 25%-400%）或绝对像素值（取值范围 6-400） - autoStartAt: 有序列表起始编号, 可选, 取值范围 [1, 32767]; 显式指定时从当前段落起重置计数器, 未指定时沿用同一 content 内的前序计数器 - bulletChar: 自定义列表符号字符, 可选 - marginLeft: 段落左侧缩进宽度 - marginRight: 段落右侧缩进宽度 - indent: 首行缩进宽度 - tabStopPos/defaultTabSize: 段落级 Tab 配置, 覆盖 content 同名配置
+- 段落容器, 支持富文本内容 可包含纯文本和内联格式元素(br/tab/strong/em/u/span/del/a/shadow/outline/formula/field) 内联元素嵌套：所有内联元素均可包含纯文本或其他内联元素，以实现复杂的格式组合 元素自嵌套：除a/formula元素外，其余内联元素支持自身嵌套，当shadow和outline自嵌套时，渲染效果遵循就近原则，以内层定义的样式为准 空格处理规则： - 文本内的连续空格会被合并为单个空格 - 文本开头和结尾的空格会被忽略 - 需要保留空格时（多个连续、首尾位置），请使用 字符 - 标签之间的空格和换行符会自动省略，换行请使用标签 制表符处理规则： - 需要使用制表符时，请使用 tab 元素 富文本元素说明： - br: 换行 - tab: 制表符 - strong: 加粗 - em: 斜体 - u: 下划线 - span: 文本样式 - del: 删除线 - a: 超链接 - shadow: 文本阴影 - outline: 文本轮廓 - formula: 科学公式（支持数学、物理等） - field: 动态文本字段，元素内容作为不支持动态字段时的降级文本 属性说明: - textAlign: 文本对齐方式 - lineSpacing: 行间距 - beforeLineSpacing/afterLineSpacing: 段落前/后的行间距 - letterSpacing: 字间距 - level: 段落级别, 取值范围 [1,10] - list: 列表类型(bullet/number) - listStyle: 列表样式 - bulletColor: 列表符号颜色（纯色）, 可选 - bulletSize: 列表符号大小, 可选, 百分比字符串（相对于文本字号, 取值范围 25%-400%）或绝对像素值（取值范围 6-400） - autoStartAt: 有序列表起始编号, 可选, 取值范围 [1, 32767]; 显式指定时从当前段落起重置计数器, 未指定时沿用同一 content 内的前序计数器 - bulletChar: 自定义列表符号字符, 可选 - marginLeft: 段落左侧缩进宽度 - marginRight: 段落右侧缩进宽度 - indent: 首行偏移（像素）；正值为首行缩进，0 为无首行偏移，负值为悬挂缩进 - tabStopPos/defaultTabSize: 段落级 Tab 配置, 覆盖 content 同名配置
 
 ### 完整可用属性
 
@@ -2992,13 +2930,13 @@
 | `level` | 否 | 默认 `1` | `LevelType` | 段落缩进层级, 取值范围 [1, 10]；整数；限制：>= 1，<= 10 |
 | `list` | 否 | 默认 `none` | `ListType` | 字符串；枚举：bullet \| number \| none |
 | `listStyle` | 否 | - | `ListStyleType` | 联合类型：OrderedListStyle（有序列表样式 分为两类： 1. 复合样式（按层级循环不同格式）：如 number-lower-alpha-lower-roman 表示第1级用数字、第2级用小写字母、第3级用小写罗马，超过层级数后循环 2. 单一样式（所有层级使用同一格式，不循环）：以 PPTX 标准 scheme 命名，如 alpha-lc-paren-both 表示所有层级都用 (a)(b)(c) 格式；字符串；枚举：number-lower-alpha-lower-roman \| number-lower-alpha-lower-roman-paren \| hierarchical-number \| upper-alpha-lower-alpha-lower-roman \| upper-roman-upper-alpha-number \| zero-padded-lower-alpha-lower-roman \| circle-number \| lower-alpha-paren \| lower-alpha-dot \| chinese-formal \| alpha-lc-paren-both \| alpha-uc-paren-both \| alpha-lc-paren-r \| alpha-uc-paren-r \| alpha-lc-period \| alpha-uc-period \| arabic-paren-both \| arabic-paren-r \| arabic-period \| arabic-plain \| arabic-db-period \| arabic-db-plain \| arabic1-minus \| arabic2-minus \| roman-lc-paren-both \| roman-uc-paren-both \| roman-lc-paren-r \| roman-uc-paren-r \| roman-lc-period \| roman-uc-period \| circle-num-db-plain \| circle-num-wd-black-plain \| circle-num-wd-white-plain \| ea1-chs-period \| ea1-chs-plain \| ea1-cht-period \| ea1-cht-plain \| ea1-jpn-chs-db-period \| ea1-jpn-kor-plain \| ea1-jpn-kor-period \| hebrew2-minus \| thai-alpha-period \| thai-alpha-paren-r \| thai-alpha-paren-both \| thai-num-period \| thai-num-paren-r \| thai-num-paren-both \| hindi-alpha-period \| hindi-num-period \| hindi-num-paren-r \| hindi-alpha1-period） / UnorderedListStyle（无序列表样式 分为两类： 1. 复合样式（按层级循环不同图标）：如 circle-hollow-square 表示第1级实心圆、第2级空心圆、第3级实心方形，超过层级数后循环 2. 单一样式（所有层级使用同一图标，不循环）：以 pptx- 前缀命名，如 pptx-circle 表示所有层级都用 ● 实心圆；枚举：circle-hollow-square \| diamond-triangle-square \| hollow-square-all \| arrow-diamond-circle \| star-hollow-circle-square \| triangle-hollow-circle-square \| solid-square-all \| solid-diamond-all \| check-all \| pptx-circle \| pptx-square \| pptx-diamond \| pptx-square-empty \| pptx-check \| pptx-triangle \| pptx-bullet \| pptx-circle-empty \| pptx-diamond-empty \| pptx-arrow-right \| pptx-star \| pptx-square-shadow） |
-| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
 | `bulletSize` | 否 | - | `BulletSizeType` | 列表符号大小, 二选一: - 百分比字符串（相对于文本字号）, 取值范围 25%-400%, 如 "100%" - 绝对像素值, 取值范围 6-400, 如 "14"；联合类型：字符串；格式正则：(2[5-9]\|[3-9][0-9]\|[1-3][0-9]{2}\|400)% / 格式正则：[6-9]\|[1-9][0-9]\|[1-3][0-9]{2}\|400 |
 | `autoStartAt` | 否 | - | `AutoStartAtType` | 有序列表起始编号, 取值范围 [1, 32767]；正整数（> 0）；限制：>= 1，<= 32767 |
 | `bulletChar` | 否 | - | `BulletCharType` | 自定义列表符号, 如 "★", "→", "✓", "◆", 也支持 emoji；字符串；限制：最短长度 1，最长长度 8 |
 | `marginLeft` | 否 | - | `double` | 浮点数 |
 | `marginRight` | 否 | - | `double` | 浮点数 |
-| `indent` | 否 | - | `NonNegativeDouble` | 浮点数；限制：>= 0.0 |
+| `indent` | 否 | - | `double` | 浮点数 |
 | `tabStopPos` | 否 | - | `TabStopPosType` | Tab 停止位列表, 用于 content@tabStopPos 或 p@tabStopPos, p 优先级更高。 格式为 位置+对齐方式, 逗号分隔, 如 "100r,200l,300ctr"; 对齐方式支持 l/ctr/r/dec。 位置单位 px, 有限正数, 支持小数, 范围 (0,4031]; 列表长度 1-32。 消费方按位置升序处理; 同一生效配置内位置不重复, 由 Node 层校验。 遇到 tab 元素时, 使用第一个大于当前行内坐标的停止位; 不存在则按 defaultTabSize 步进。；字符串；格式正则：(0\.\d*[1-9]\d*\|([1-9]\d{0,2}\|[1-3]\d{3}\|40[0-2]\d\|4030)(\.\d+)?\|4031(\.0+)?)(l\|ctr\|r\|dec)(,(0\.\d*[1-9]\d*\|([1-9]\d{0,2}\|[1-3]\d{3}\|40[0-2]\d\|4030)(\.\d+)?\|4031(\.0+)?)(l\|ctr\|r\|dec)){0,31} |
 | `defaultTabSize` | 否 | - | `TabSizeType` | Tab 默认间距, 单位 px, 有限正数, 支持小数, 取值范围 (0,4031]；十进制数；限制：> 0，<= 4031 |
 
@@ -3016,8 +2954,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：折线, 连接符, 折线连接符, 弯折连接符, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：折线, 连接符, 折线连接符, 弯折连接符, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -3039,6 +2977,7 @@
 | `flipX` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `flipY` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -3124,7 +3063,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `color` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 | `offset` | 否 | 默认 `15` | `Range0To200DotType` | 小数范围类型：[0,200]；浮点数；限制：>= 0，<= 200 |
 | `blur` | 否 | 默认 `35` | `PercentageType` | 浮点数；限制：>= 0，<= 100 |
 | `angle` | 否 | 默认 `45` | `RotationType` | 浮点数；限制：>= 0，< 360 |
@@ -3159,7 +3098,7 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `color` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 | `offset` | 否 | 默认 `15` | `Range0To200DotType` | 小数范围类型：[0,200]；浮点数；限制：>= 0，<= 200 |
 | `blur` | 否 | 默认 `35` | `PercentageType` | 浮点数；限制：>= 0，<= 100 |
 | `angle` | 否 | 默认 `45` | `RotationType` | 浮点数；限制：>= 0，< 360 |
@@ -3183,8 +3122,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：形状, 文本框, 矩形, 圆角矩形, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：形状, 文本框, 矩形, 圆角矩形, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 旋转, 角度, 透明度, 不透明度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -3207,6 +3146,7 @@
 | `flipY` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `vert` | 否 | 默认 `horz` | `TextVertical` | 字符串；枚举：horz \| vert \| vert270 \| word-art-vert-rtl \| word-art-vert \| ea-vert |
 | `alpha` | 否 | 默认 `1` | `AlphaType` | 浮点数；限制：>= 0，<= 1 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -3226,13 +3166,15 @@
 
 ### 高优先级约束
 
-- 单页幻灯片结构 子元素: - style: 页面样式(背景色等), style的fill默认颜色为白色rgba(255, 255, 255, 1) - data: 页面元素容器(shape/line/polyline/img/table/icon/embed/chart/undefined) - note: 演讲者备注 - animation: 页面动画配置, 本期只包含可选的页面切换 transition
+- 单页幻灯片结构 子元素: - style: 页面样式(背景色等), style的fill默认颜色为白色rgba(255, 255, 255, 1) - data: 页面元素容器(shape/line/polyline/img/table/icon/embed/chart/undefined/group) - note: 演讲者备注 - animation: 页面动画配置，可包含页面切换 transition 和元素动画 timeline 属性: - id: 幻灯片唯一标识符 - advanceOnClick: 是否允许点击画布后换片，遵循 xs:boolean 词法，省略时默认为 true - advanceAfterMs: 自动换片等待时长（毫秒），接受 0–4294967295 的整数；省略表示不启用自动换片
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `id` | 否 | - | `string` | 字符串 |
+| `advanceOnClick` | 否 | 默认 `true` | `boolean` | 布尔值：true / false / 1 / 0 |
+| `advanceAfterMs` | 否 | - | `SlideAdvanceAfterMsType` | 自动换片等待时长，单位毫秒。合法范围为 0–4294967295；0 是合法值；属性缺失表示不启用自动换片。；整数；限制：>= 0，<= 4294967295 |
 
 ### 子元素（内容模型）
 
@@ -3259,8 +3201,8 @@
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
-| `backgroundColor` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `color` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
+| `backgroundColor` | 否 | - | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 | `fontSize` | 否 | - | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
 | `fontFamily` | 否 | - | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 | `letterSpacing` | 否 | - | `LetterSpacingType` | 字符间距, 单位: px, 取值范围 [-1000, 1000]；浮点数；限制：>= -1000，<= 1000 |
@@ -3324,7 +3266,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `offset` | 是 | - | `RatioType` | 浮点数；限制：>= 0，<= 1 |
-| `color` | 是 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `color` | 是 | - | `ChartSolidColor` | 图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|transparent) |
 | `opacity` | 否 | - | `RatioType` | 浮点数；限制：>= 0，<= 1 |
 
 ### 子元素（内容模型）
@@ -3369,7 +3311,7 @@
 
 ### 高优先级约束
 
-- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 - gradientMethod: 渐变算法/插值方式 子元素: - stops: 渐变色标列表
+- 图表渐变配置 属性: - type: 渐变类型(linear|radial) - x0/y0/x1/y1: 线性渐变起止点坐标 - r0/r1: 径向渐变半径 子元素: - stops: 渐变色标列表
 
 ### 完整可用属性
 
@@ -3382,7 +3324,6 @@
 | `y1` | 否 | - | `double` | 浮点数 |
 | `r0` | 否 | - | `double` | 浮点数 |
 | `r1` | 否 | - | `double` | 浮点数 |
-| `gradientMethod` | 否 | - | `string` | 字符串 |
 
 ### 子元素（内容模型）
 
@@ -3459,7 +3400,7 @@
 |---|---|---|---|---|
 | `fontFamily` | 否 | 默认 `思源黑体` | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 | `fontSize` | 否 | 默认 `32` | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 
 ### 子元素（内容模型）
 
@@ -3499,8 +3440,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
-- 中文检索词：表格, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度
+- 父元素：`<data>`, `<group>`
+- 中文检索词：表格, 左上角 X, 横坐标, 位置, 左上角 Y, 纵坐标, 宽, 宽度, 高, 高度, 元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -3517,6 +3458,7 @@
 | `flipY` | 否 | 默认 `false` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `width` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
 | `height` | 否 | - | `PositiveSize` | 浮点数；限制：> 0 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 
@@ -3605,6 +3547,37 @@
 <theme/>
 ```
 
+## `<timeline>`
+
+- 声明类型：`ElementAnimationTimelineType`
+- 出现场景：<animation>
+- 父元素：`<animation>`
+- 中文检索词：时间线, 播放顺序, 并发组
+
+### 高优先级约束
+
+- effect 的 XML 顺序就是元素动画播放顺序；on-click 和 after-previous 开始新的并发组，same-time-as-previous 加入前一组。
+- 新生成 timeline 的第一项使用 on-click。同一并发组不要重复 targetRef；重复时播放阶段只使用最后一个 effect 的配置。
+- Rewrite 时省略 timeline 保留已有元素动画；显式空 timeline 清空本页元素动画。
+- 显式空 timeline 清空动画后，旧 effect.id 失效；重新创建动画时省略旧 ID，由服务端分配新 ID。
+- 当前 slide 的元素动画时间线。effect 的 XML 顺序就是播放顺序。 timeline 可以为空；每个 effect 对应一个独立动画实例。
+
+### 完整可用属性
+
+无属性。
+
+### 子元素（内容模型）
+
+按顺序[`effect`（0..unbounded）]
+
+### 最小可用 XML
+
+```xml
+<timeline>
+  <effect targetRef="title" type="entrance-fade-in" timing="on-click"/>
+</timeline>
+```
+
 ## `<title>`
 
 - 声明类型：`匿名 complexType`
@@ -3622,7 +3595,7 @@
 |---|---|---|---|---|
 | `fontFamily` | 否 | 默认 `思源黑体` | `FontFamilyType` | 字体族名称, 支持任意字体。 常用中文字体： 思源宋体、寒蝉德黑体、标小智无界黑、寒蝉锦书宋、站酷小薇体、 寒蝉团圆体 圆体、寒蝉团圆体 黑体、荆南缘默体、寒蝉端黑宋、 资源圆体、钟齐流江毛草、寒蝉端黑体、站酷庆科黄油体、寒蝉云墨黑、 有字库龙藏体、寒蝉全圆体、思源黑体、钟齐志莽行书、抖音美好体、 马善政毛笔楷体、霞鹜 975 圆体、阿里妈妈刀隶体、阿里妈妈东方大楷、 精品点阵体、站酷文艺体、寒蝉正楷体、朱雀仿宋 常用拉丁字体： Francois One、Heebo、Lobster、Roboto Slab、Varela Round、 PT Serif、Signika、Vollkorn、Mulish、Rokkitt、Inconsolata、 PT Sans Caption、EB Garamond、Dancing Script、Rajdhani、Poppins、 Merriweather、PT Sans Narrow、Libre Baskerville、Slabo 27px、 Inter、Noto Serif、Yanone Kaffeesatz、Merriweather Sans、Lato、 Source Code Pro、Mukta、Teko、Hind Siliguri、Catamaran、Arvo、 Alegreya Sans、Titillium Web、Roboto Mono、Play、Indie Flower、 Ubuntu Condensed、Libre Franklin、Barlow、PT Sans、Acme、Cuprum、 Josefin Sans、DM Sans、Playfair Display、Rubik、Questrial、Anton、 Oswald、Cabin、Ubuntu、Abel、Exo 2、Bree Serif、Roboto Condensed、 Amatic SC、Abril Fatface、Comfortaa、IBM Plex Sans、Work Sans、 Kanit、Noto Sans、Alegreya、Shadows Into Light、Barlow Condensed、 Nunito Sans、Quicksand、Overpass、Bebas Neue、Raleway、Exo、 Archivo Narrow、Hind、Open Sans、Poiret One、Asap、Roboto、Nunito、 Bitter、Dosis、Oxygen、Prompt、Karla、Fjalla One、Fira Sans、 Crimson Text、Pacifico、Arimo、Maven Pro、Cairo、Montserrat、 Righteous、Lora、ZCOOL Addict Italic 其他语言字体： 源ノ角ゴシック、본고딕、Nanum Gothic 系统字体： Arial、Arial Black、Calibri、Comic Sans Ms、Sans Serif、Serif、 Times New Roman、Tahoma、Trebuchet MS、Verdana、Georgia、Garamond、 黑体、宋体、楷体、Hiragino Mincho；字符串 |
 | `fontSize` | 否 | 默认 `54` | `FontSizeType` | 字体大小, 浮点数, 范围 [1, 4000], 单位px 示例：10, 10.5, 12, 14, 16, 18, 20, 24, 28, 32 等；浮点数；限制：>= 1，<= 4000 |
-| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)） |
+| `fontColor` | 否 | 默认 `rgba(0, 0, 0, 0.25)` | `Color` | 颜色格式, 支持纯色和渐变色；联合类型：SolidColor（支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)） / GradientColor（渐变色格式支持以下类型： - 线性渐变： 语法：linear-gradient(角度, 颜色停靠点, 颜色停靠点, ...) 角度：[0,360)数字 + deg，如 90deg、180deg，表示渐变方向 颜色停靠点：定义渐变中每个颜色的位置（参见“颜色停靠点说明”） 示例：linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 射线渐变: 语法：radial-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在半径方向上的分布（参见“颜色停靠点说明”） 示例：radial-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 矩形渐变: 语法：rect-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：定义渐变中心的位置（参见“中心位置说明”） 颜色停靠点：定义颜色在矩形范围内的分布（参见“颜色停靠点说明”） 示例：rect-gradient(circle at 0% 0%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) - 形状渐变: 语法：shape-gradient(circle [at 中心位置], 颜色停靠点, 颜色停靠点, ...) 形状：circle，仅支持 circle 形状 中心位置：仅支持 50% 50%，若输入其他位置，将回退为 50% 50% 颜色停靠点：定义颜色分布（参见“颜色停靠点说明”） 示例：shape-gradient(circle at 50% 50%, rgb(255, 0, 0) 0%, rgb(0, 0, 255) 100%) -------------------------------------------------------- 中心位置说明: 所有非线性渐变（射线渐变、矩形渐变、形状渐变）均可指定渐变中心位置： - 格式：x% y%，为百分比格式 (0-100% 0-100%)，表示相对于容器宽高的比例位置 - 支持以下枚举值： 0% 0%：左上角 100% 0%：右上角 50% 50%：中心 0% 100%：左下角 100% 100%：右下角 - 若位置超出支持范围或格式错误，将会被回退为 50% 50% 颜色停靠点说明： - 格式：颜色 位置% - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 颜色停靠点（color stop）: - 定义：颜色在渐变路径上的位置，至少需要 2 个颜色停靠点 - 位置：整数百分比，取值范围 [0, 100]，后跟 % 符号；格式正则：linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\) 或 shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent)\s+\d{1,3}%)+\s*\)） |
 
 ### 子元素（内容模型）
 
@@ -3690,21 +3663,24 @@
 - 声明类型：`TransitionType`
 - 出现场景：<animation>
 - 父元素：`<animation>`
+- 中文检索词：时长, 毫秒
 
 ### 高优先级约束
 
-- 页面切换节点, 只能出现在 slide/animation 下 属性: - type: 必填, 20 种切换效果之一或 none; none 表示关闭, 禁止携带 durationMs 及任何效果参数 - durationMs: 切换时长毫秒, 缺省 1000 - style: fade / cut 的样式 - direction: 方向类效果的方向, 取值子集随 type 变化 - orientation: split 的方向轴 - morphMode: morph 的粒度 - invX / invY: 卷曲类效果的翻转, 缺省 false 每种 type 只接受自己的参数, 写了不适用的参数或不在该 type 子集内的取值, 改写路径(update-slide / replace-slide)整单拒绝并报错, 新建路径跳过该切换 只留静态页面, 因此由 xml_lint 在提交前拦截
+- 服务端可能丢弃不适用的可选参数并按效果默认值归一化；本地 lint 保持严格，避免请求成功但效果偏离输入。
+- slides-flip 在线可用但导出 PPTX 时切换丢失；morph、page-curl-double、page-curl-single、peel-off 在旧客户端降级为 fade。
+- 页面切换 (transition) 节点，位于 slide/animation 下。 XML 表达最终有效配置；导出时展开已有继承效果，显式关闭输出 type="none"，不保留继承关系。 当前完整继承链既无效果也无显式关闭时，导出省略 transition；容器内无其它配置时可省略 animation。 效果字段（style/direction/orientation/morphMode/invX/invY）按 type 生效； 结构错误、未知属性及必填 type 缺失或非法时，NodeServer 在本页写入前拒绝。 已声明的可选参数缺省或非法时取该效果默认值，不适用的可选参数忽略。 XSD 保持单属性类型、枚举和范围约束；运行时容错不扩大规范取值。 缺省参数的往返语义：省略的可选属性取该 type 的协议默认值；导出省略等于默认值的可选属性。 例如 <transition type="page-curl-single" durationMs="1000" invX="false" invY="false"/> 导出为 <transition type="page-curl-single"/>，再次解析仍为 1000 ms、false/false。 type、显式关闭、合法零时长及合法非默认参数保留；默认或不支持的可选值省略该属性。 不支持的效果类型省略 transition；来源缺失或有效值读取失败仍通过导出错误通道报错。 完整形式与精简形式均可输入；默认值是协议约定，往返保证语义等价。 Rewrite 未提供切换时不修改页面自身的切换设置；自身效果或关闭保持，缺省或继承状态随新版式的 layout/master 生效。 合法 type 的可选参数按默认值补齐后形成完整效果，不沿用旧效果参数；关闭须显式提供 none。 属性： - type: 必填，20 种页面切换效果或 none；none 表示关闭，规范输出只保留 type，运行时忽略已声明的可选参数 - durationMs: 切换时长，单位毫秒，默认 1000 - style: fade/cut 样式 - direction: 方向类/擦除/分割/百叶窗/棋盘/空间类效果方向 - orientation: split 的方向轴 - morphMode: morph 的粒度 - invX / invY: 卷曲类分别沿水平 / 垂直方向翻转，默认 false
 
 ### 完整可用属性
 
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
-| `type` | 是 | - | `TransitionEffectType` | 页面切换类型, 20 种效果加关闭状态 none type="none" 表示显式关闭切换, 不是"未配置"；字符串；枚举：none \| fade \| cut \| push \| cover \| pull \| slides-flip \| wipe \| split \| blinds \| checkerboard \| cube \| box \| rotate \| orbit \| gallery \| page-curl-double \| page-curl-single \| peel-off \| morph \| random |
+| `type` | 是 | - | `TransitionEffectType` | 页面切换类型：20 种效果及关闭状态 none。各效果名称与含义见枚举说明。；字符串；枚举：none \| fade \| cut \| push \| cover \| pull \| slides-flip \| wipe \| split \| blinds \| checkerboard \| cube \| box \| rotate \| orbit \| gallery \| page-curl-double \| page-curl-single \| peel-off \| morph \| random |
 | `durationMs` | 否 | - | `TransitionDurationType` | 整数；限制：>= 0，<= 86399999；默认 1000 毫秒 |
 | `style` | 否 | - | `TransitionStyleType` | 字符串；枚举：smoothly \| through-black；仅 fade / cut 使用 |
-| `direction` | 否 | - | `TransitionDirectionType` | 方向白名单, 是所有 type 取值的并集; 每种 type 只接受其中一个子集: - push / cover / pull / cube / box / rotate / orbit: from-bottom, from-top, from-left, from-right - wipe: 上述四向加 from-top-left, from-top-right, from-bottom-left, from-bottom-right - gallery: from-left, from-right - slides-flip / blinds / checkerboard: horizontal, vertical - split: in, out XSD 无法表达"取值随 type 变化", 子集由 xml_lint 的 validate_transition_semantics 逐 type 校验；字符串；枚举：from-bottom \| from-top \| from-left \| from-right \| from-top-left \| from-top-right \| from-bottom-left \| from-bottom-right \| horizontal \| vertical \| in \| out |
-| `orientation` | 否 | - | `TransitionOrientationType` | split 效果的方向轴, 默认 horizontal；字符串；枚举：horizontal \| vertical |
-| `morphMode` | 否 | - | `TransitionMorphModeType` | morph 效果的粒度模式, 默认 by-object；字符串；枚举：by-object \| by-word \| by-character |
+| `direction` | 否 | - | `TransitionDirectionType` | 页面切换方向。可用值随 type 而变化： - push/cover/pull/cube/box/rotate/orbit: from-bottom / from-top / from-left / from-right - wipe: 上述四向 + from-top-left / from-top-right / from-bottom-left / from-bottom-right - gallery: from-left / from-right - slides-flip/blinds/checkerboard: horizontal / vertical - split: in / out 各效果只接受上述对应方向；不接受其他效果的方向值。；字符串；枚举：from-bottom \| from-top \| from-left \| from-right \| from-top-left \| from-top-right \| from-bottom-left \| from-bottom-right \| horizontal \| vertical \| in \| out |
+| `orientation` | 否 | - | `TransitionOrientationType` | split 的分割轴：horizontal 为水平，vertical 为垂直；direction 决定向内收拢或向外展开。；字符串；枚举：horizontal \| vertical |
+| `morphMode` | 否 | - | `TransitionMorphModeType` | morph 的平滑切换粒度：按对象、单词或字符匹配。；字符串；枚举：by-object \| by-word \| by-character |
 | `invX` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 | `invY` | 否 | - | `boolean` | 布尔值：true / false / 1 / 0 |
 
@@ -3757,7 +3733,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `listStyle` | 否 | 默认 `circle-hollow-square` | `UnorderedListStyle` | 无序列表样式 分为两类： 1. 复合样式（按层级循环不同图标）：如 circle-hollow-square 表示第1级实心圆、第2级空心圆、第3级实心方形，超过层级数后循环 2. 单一样式（所有层级使用同一图标，不循环）：以 pptx- 前缀命名，如 pptx-circle 表示所有层级都用 ● 实心圆；字符串；枚举：circle-hollow-square \| diamond-triangle-square \| hollow-square-all \| arrow-diamond-circle \| star-hollow-circle-square \| triangle-hollow-circle-square \| solid-square-all \| solid-diamond-all \| check-all \| pptx-circle \| pptx-square \| pptx-diamond \| pptx-square-empty \| pptx-check \| pptx-triangle \| pptx-bullet \| pptx-circle-empty \| pptx-diamond-empty \| pptx-arrow-right \| pptx-star \| pptx-square-shadow |
-| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA 两种颜色格式： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)\|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?\|1(\.0+)?)\s*\)) |
+| `bulletColor` | 否 | - | `SolidColor` | 支持 RGB/RGBA、十六进制和固定颜色名： - RGB: rgb(r,g,b) - 说明：r,g,b 为 [0,255] 的整数 - 示例：rgb(255,0,0) - RGBA: rgba(r,g,b,a) - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数 - 示例：rgba(255,0,0,0.5) - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写 - 固定颜色名: white、black、transparent - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1 - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式；字符串；格式正则：(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?\|1(\.0+)?)\s*)?\)\|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?\|white\|black\|transparent) |
 | `bulletSize` | 否 | - | `BulletSizeType` | 列表符号大小, 二选一: - 百分比字符串（相对于文本字号）, 取值范围 25%-400%, 如 "100%" - 绝对像素值, 取值范围 6-400, 如 "14"；联合类型：字符串；格式正则：(2[5-9]\|[3-9][0-9]\|[1-3][0-9]{2}\|400)% / 格式正则：[6-9]\|[1-9][0-9]\|[1-3][0-9]{2}\|400 |
 | `bulletChar` | 否 | - | `BulletCharType` | 自定义列表符号, 如 "★", "→", "✓", "◆", 也支持 emoji；字符串；限制：最短长度 1，最长长度 8 |
 
@@ -3775,7 +3751,8 @@
 
 - 声明类型：`匿名 complexType`
 - 出现场景：全局
-- 父元素：`<data>`
+- 父元素：`<data>`, `<group>`
+- 中文检索词：元素引用, 关系键, 动画目标
 
 ### 高优先级约束
 
@@ -3787,6 +3764,7 @@
 |---|---|---|---|---|
 | `id` | 否 | - | `string` | 字符串 |
 | `type` | 否 | - | `string` | 字符串 |
+| `refId` | 否 | - | `ElementReferenceType` | 当前 slide 内的非空关系键，用于关联页面元素与动画。 只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。 协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。；类型：token；限制：最短长度 1 |
 
 ### 子元素（内容模型）
 

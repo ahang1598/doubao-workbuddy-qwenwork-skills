@@ -1,0 +1,4 @@
+interface:
+  display_name: "可视化能力使用手册"
+  short_description: "HTML、SVG、Canvas 2D 与 ECharts 用法，以及手机、PC 和基础风格规范"
+  default_prompt: "使用 $doubao-visualization 的接口说明和基础呈现规范，按我的要求生成或修改可视化内容。"

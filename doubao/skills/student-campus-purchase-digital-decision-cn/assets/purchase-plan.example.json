@@ -27,5 +27,6 @@
       "quantity": 1,
       "price_estimate": 2500
     }
-  ]
+  ],
+  "reserved_funds": 350
 }

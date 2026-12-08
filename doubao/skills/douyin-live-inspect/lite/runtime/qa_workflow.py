@@ -579,6 +579,8 @@ def submit_clarifications(store, conn, task, job, payload, result_hash):
             saved=segment.setdefault(key,[])
             saved.extend(value for value in values if value not in saved)
         store._write_segment(conn,sid,segment)
+        if conn.telemetry is not None:
+            conn.telemetry.clarifications.extend(observations)
     receipt={'kind':'clarification','job_id':job['id'],'result_hash':result_hash,'source_hash':job['source_hash'],'completed_at':time.time(),
              'attempts':job.get('attempts',0)+1,'source':job['source'],'submitted':copy.deepcopy(payload)}
     task.setdefault('qa_clarification_receipts',[]).append(receipt)

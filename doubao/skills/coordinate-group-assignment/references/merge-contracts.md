@@ -46,7 +46,9 @@
 `claim_type` 允许 `fact`、`interpretation`、`recommendation`、`assumption`、`question`；旧提交缺失时使用
 `unclassified` 并在合并时请求确认。`classification_source` 使用 `supplied` 或 `inferred`。
 
-`verification` 允许 `supplied`、`verified`、`unresolved`、`conflict`。`evidence_id` 在整个合并包内全局唯一。
+`verification` 允许 `supplied`、`verified`、`unresolved`、`conflict`。`supplied` 只表示该 source 的材料可见，
+不表示主张为真。若 source 是底层记录而实际只见成员转述，应标 `unresolved`；
+成员稿可作为单独来源，但 source/locator 必须写清是成员稿及其位置，不能冒充底层记录。`evidence_id` 在整个合并包内全局唯一。
 跨成员复用证据时保留 `source_member_id` 和原始定位；没有来源的事实或解释主张进入缺口登记表。
 
 保存 JSON 后运行：
@@ -97,6 +99,9 @@ python3 scripts/audit_contributions.py path/to/merge-result.json
 
 ## 来源、主张与状态约束
 
-每份提交必须保留非空 `member_id`、`task_id` 和 `draft_content` 原文；每条 claim 必须有非空 `claim_id`、`statement`、`claim_type`、`classification_source` 和 `evidence_ids`。`fact`、`interpretation` 和 `unclassified` 必须至少引用一条 evidence；`recommendation` 没有 evidence 时必须提供 `rationale` 或 `related_claim_ids`。每条 evidence 必须有 `evidence_id`、`source_member_id`、`source`、`locator` 和合法 `verification`。
+每份提交必须保留非空 `member_id`、`task_id` 和 `draft_content` 原文；每条 claim 必须有非空 `claim_id`、`statement`、`claim_type`、`classification_source`，且 `evidence_ids` 必须为数组。`fact`、`interpretation` 和 `unclassified` 必须至少引用一条 evidence；`recommendation` 没有 evidence 时必须提供 `rationale` 或 `related_claim_ids`。每条 evidence 必须有 `evidence_id`、`source_member_id`、`source`、`locator` 和合法 `verification`。
 
 `MergeResult` 根级 `status` 必须参与审计：当 status 为 `final_ready` 时，`unresolved_submissions`、`gap_register`、`conflict_register`、未分类 claim 或 unresolved/conflict evidence 任一非空，都必须返回错误；`draft`、`team_review` 可以保留这些登记项。
+
+`conflict_register` 保存当前未决项；已解决或确认不影响交付的旧项移入工件的 `change_log`，保留原ID、裁定依据及修改，不删除历史来绕过门禁。
+有正文但无 `source_claim_ids` 的内容块在 `final_ready` 时返回错误；其他状态保留警告。通用修订标识 `artifact_id` 不会把非空贡献集合自动变为合稿结果。

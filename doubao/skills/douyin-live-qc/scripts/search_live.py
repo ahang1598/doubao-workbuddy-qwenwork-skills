@@ -14,9 +14,8 @@ Requires: websocket-client, requests, a Chrome running with
 --remote-debugging-port=9222 and a logged-in Douyin session.
 """
 import argparse
-from qc_telemetry import observe
 import json
-import re
+from contextlib import closing
 import sys
 import time
 import urllib.parse
@@ -24,12 +23,20 @@ import urllib.parse
 import requests
 import websocket
 
+from qc_observer import observe
+
 CDP_BASE = "http://127.0.0.1:9222"
 
 # JS to extract live room cards from the search results page.
 # Tries multiple strategies because Douyin's DOM structure changes occasionally.
 EXTRACT_JS = r"""
 (function() {
+    const nav = globalThis.performance?.getEntriesByType?.('navigation')[0];
+    if (nav?.responseStatus === 502 ||
+        (!nav?.responseStatus && document.title?.trim() === '502 Bad Gateway' &&
+         document.querySelector('h1')?.textContent.trim() === '502 Bad Gateway')) {
+        return 'gateway_502';
+    }
     var results = [];
     var seen = {};
 
@@ -43,20 +50,26 @@ EXTRACT_JS = r"""
         var roomId = m[1];
         if (seen[roomId]) continue;
 
-        // Walk up to find a card-like container
+        // The cover link and the @account are siblings within one room card.
         var card = a;
-        for (var up = 0; up < 6; up++) {
-            if (!card.parentElement) break;
-            card = card.parentElement;
-            var text = card.innerText || '';
-            if (text.length > 20 && text.length < 500) break;
-        }
-
-        var cardText = (card.innerText || '').trim();
-        var lines = cardText.split('\n').map(function(s){return s.trim();}).filter(Boolean);
-
-        // Account name: usually near the top of the card, may contain "· 正在直播"
         var name = '';
+        for (var up = 0; up < 6 && card.parentElement; up++) {
+            var parent = card.parentElement;
+            var links = parent.querySelectorAll('a[href*="live.douyin.com/"]');
+            if (Array.from(links).some(link => {
+                const room = link.href.match(/live\.douyin\.com\/(\d+)/);
+                return room && room[1] !== roomId;
+            })) break;
+            card = parent;
+            var marker = Array.from(card.querySelectorAll('span')).find(
+                span => !span.childElementCount && span.textContent.trim() === '@' && span.nextElementSibling
+            );
+            if (marker) {
+                name = marker.nextElementSibling.innerText.trim();
+                if (name) break;
+            }
+        }
+        var lines = (card.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
         var title = '';
         var isVerified = false;
 
@@ -65,17 +78,10 @@ EXTRACT_JS = r"""
             isVerified = true;
         }
 
-        // Try to find name: usually a short line before "正在直播"
+        // Find the title after the live badge.
         for (var j = 0; j < lines.length; j++) {
             var line = lines[j];
             if (line.indexOf('正在直播') !== -1 || line.indexOf('直播中') !== -1) {
-                // Name is often on the same line before the dot, or the previous line
-                var parts = line.split(/[·•]/);
-                if (parts.length > 1 && parts[0].trim().length > 0) {
-                    name = parts[0].trim();
-                } else if (j > 0) {
-                    name = lines[j-1];
-                }
                 // Title is usually a few lines after
                 for (var k = j+1; k < lines.length && k < j+5; k++) {
                     if (lines[k].length > 4 && lines[k].indexOf('正在直播') === -1
@@ -90,10 +96,6 @@ EXTRACT_JS = r"""
             }
         }
 
-        // Fallback: use anchor text or first meaningful line
-        if (!name) {
-            name = (a.innerText || '').trim().split('\n')[0] || lines[0] || '';
-        }
         if (!title && lines.length > 1) {
             for (var t = 0; t < lines.length; t++) {
                 if (lines[t] !== name && lines[t].length > 4) {
@@ -113,7 +115,18 @@ EXTRACT_JS = r"""
         });
     }
 
-    return JSON.stringify(results);
+    if (results.length) return results;
+    // A missing card can also mean loading, login, or a changed layout.
+    const panels = document.querySelectorAll(
+        '#search-live-list, [data-e2e="search-live-list"], [data-e2e="search-live-container"]'
+    );
+    for (const panel of panels) {
+        if (!panel.getClientRects().length) continue;
+        if (panel.innerText.split('\n').some(line => /^(暂无搜索结果|未找到相关直播|暂无相关直播)$/.test(line.trim()))) {
+            return [];
+        }
+    }
+    return null;
 })()
 """
 
@@ -141,62 +154,70 @@ def cdp_send(ws, counter, method, params=None):
     while time.time() < deadline:
         resp = json.loads(ws.recv())
         if resp.get("id") == msg_id:
+            if (method == "Runtime.evaluate" and params and params.get("returnByValue") and
+                    resp.get("error", {}).get("message") in (
+                        "Execution context was destroyed.", "Cannot find default execution context")):
+                return {"result": {"result": {"value": None}}}
+            if "error" in resp or "exceptionDetails" in resp.get("result", {}):
+                raise RuntimeError(f"{method} failed")
             return resp
-    return {}
+    raise RuntimeError(f"{method} timed out")
+
+
+class SearchGatewayError(RuntimeError):
+    pass
 
 
 def search_live(keyword, scroll_rounds=4, wait_between=2):
     """Search Douyin live tab and return list of live room dicts."""
     ws_url = pick_tab()
-    ws = websocket.create_connection(ws_url, timeout=60)
     counter = {"id": 1}
+    search_url = f"https://www.douyin.com/search/{urllib.parse.quote(keyword, safe='')}?type=live"
+    with closing(websocket.create_connection(ws_url, timeout=60)) as ws:
+        cdp_send(ws, counter, "Page.enable")
+        cdp_send(ws, counter, "Runtime.enable")
+        cdp_send(ws, counter, "Runtime.evaluate", {"expression": "window.__qcPreviousDocument = true"})
+        nav = cdp_send(ws, counter, "Page.navigate", {"url": search_url})
+        if nav["result"].get("errorText"):
+            raise RuntimeError("search page navigation failed")
 
-    cdp_send(ws, counter, "Page.enable")
-    cdp_send(ws, counter, "Runtime.enable")
+        # Navigation can acknowledge before the previous document is replaced.
+        expression = (
+            f"!window.__qcPreviousDocument && location.origin + location.pathname === {json.dumps(search_url.split('?')[0])}"
+            f" && new URLSearchParams(location.search).get('type') === 'live' ? {EXTRACT_JS.strip()} : null"
+        )
+        all_results = {}
+        for i in range(max(1, scroll_rounds)):
+            if i:
+                cdp_send(ws, counter, "Runtime.evaluate", {
+                    "expression": "window.scrollBy(0, window.innerHeight * 1.5);"
+                })
+                time.sleep(wait_between)
 
-    search_url = f"https://www.douyin.com/search/{urllib.parse.quote(keyword)}?type=live"
-    print(f"[info] searching: {search_url}", file=sys.stderr)
-    cdp_send(ws, counter, "Page.navigate", {"url": search_url})
-
-    # Wait for results to load
-    print("[info] waiting for results to load...", file=sys.stderr)
-    time.sleep(5)
-
-    # Scroll to load more results (virtual list removes off-screen DOM,
-    # so we scroll incrementally and collect after each scroll)
-    all_results = {}
-    for i in range(scroll_rounds):
-        # Extract current visible results
-        result = cdp_send(ws, counter, "Runtime.evaluate",
-                          {"expression": EXTRACT_JS, "returnByValue": True})
-        raw = result.get("result", {}).get("result", {}).get("value", "[]")
-        try:
-            items = json.loads(raw)
-        except Exception:
-            items = []
-        for item in items:
-            all_results[item["room_id"]] = item
-
-        if i < scroll_rounds - 1:
-            # Scroll down
-            cdp_send(ws, counter, "Runtime.evaluate", {
-                "expression": "window.scrollBy(0, window.innerHeight * 1.5);"
-            })
-            time.sleep(wait_between)
-
-    # Final extraction after last scroll
-    result = cdp_send(ws, counter, "Runtime.evaluate",
-                      {"expression": EXTRACT_JS, "returnByValue": True})
-    raw = result.get("result", {}).get("result", {}).get("value", "[]")
-    try:
-        items = json.loads(raw)
-    except Exception:
-        items = []
-    for item in items:
-        all_results[item["room_id"]] = item
-
-    ws.close()
-    return list(all_results.values())
+            # Waiting for cards doesn't spend a scroll round. A single empty frame may be transient.
+            deadline = time.monotonic() + (15 if i else 20)
+            previous_empty = False
+            while True:
+                response = cdp_send(ws, counter, "Runtime.evaluate",
+                                    {"expression": expression, "returnByValue": True})
+                items = response["result"]["result"]["value"]
+                if items == "gateway_502":
+                    raise SearchGatewayError("HTTP 502，直播搜索网关暂不可用")
+                if isinstance(items, list):
+                    if items:
+                        break
+                    if previous_empty:
+                        return list(all_results.values())
+                elif items is not None:
+                    raise RuntimeError("unexpected search result format")
+                previous_empty = items == []
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise RuntimeError("search page did not show rooms or a confirmed empty result")
+                time.sleep(min(wait_between if previous_empty else 0.5, remaining))
+            for item in items:
+                all_results[item["room_id"]] = item
+        return list(all_results.values())
 
 
 def main():
@@ -207,10 +228,21 @@ def main():
                         help="number of scroll rounds to load more results (default 4)")
     args = parser.parse_args()
 
-    with observe("search", "search_error") as fact:
-        results = search_live(args.keyword, scroll_rounds=args.scroll)
-        if not results:
-            fact.update(outcome="empty", reason="no_matches")
+    try:
+        with observe("search") as fact:
+            for attempt in range(2):
+                try:
+                    results = search_live(args.keyword, scroll_rounds=args.scroll)
+                    break
+                except SearchGatewayError as exc:
+                    if attempt:
+                        fact["reason"] = "search_gateway_502"
+                        raise SearchGatewayError(f"{exc}；请从豆包工作内的直播搜索选择房间，或直接使用房间链接") from exc
+                    time.sleep(1)
+            if not results:
+                fact.update(outcome="empty", reason="no_matches")
+    except (RuntimeError, ValueError, KeyError, TypeError, OSError, websocket.WebSocketException) as exc:
+        sys.exit(f"[fatal] cannot read live search results: {exc}")
 
     if not results:
         print("[info] no live rooms found for this keyword", file=sys.stderr)
@@ -226,7 +258,7 @@ def main():
     print(f"\n找到 {len(results)} 个在播直播间：\n")
     for i, r in enumerate(results, 1):
         v = " [蓝V]" if r["verified"] else ""
-        print(f"  {i}. {r['name']}{v}")
+        print(f"  {i}. {r['name'] or '账号名待确认'}{v}")
         print(f"     room_id: {r['room_id']}")
         print(f"     标题: {r['title'] or '(未获取到)'}")
         print(f"     链接: {r['href']}")

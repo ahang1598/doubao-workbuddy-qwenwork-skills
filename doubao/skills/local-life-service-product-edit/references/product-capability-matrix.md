@@ -1,6 +1,6 @@
 # 商品字段能力矩阵（Product Capability Matrix）
 
-> **重要原则**：本文件提供字段能力的结构化参考矩阵，但**运行时必须以实际页面为准**。矩阵只能作为定位参考，不能覆盖页面事实。不同类目（美食、丽人、休闲娱乐、住宿等）的字段存在性、可编辑性差异很大，进入编辑页后必须先读取真实页面结构，生成字段能力快照，再建立修改计划。
+> **适用方式**：文字交付依据商家给定的字段说明、页面留存与决定核算，不为使用本参考而登录。实际代操作才读取当前页面控件、建立基线并写后回读。矩阵中的常见类目、控件和数值仅为定位参考，不能替代实际证据；审核、可售、撤回与旧券权益按入口 SKILL.md 的事实边界处理。
 
 ## 矩阵字段定义
 
@@ -44,7 +44,8 @@ capability: editable
 control_type: text_input
 validation:
   max_length: 页面实际限制（通常 30-60 字）
-  forbidden_words: ["最", "第一", "顶级", "全网最低", "国家级"]
+  review_phrases: ["第一", "顶级", "全网最低", "国家级"]
+  review_method: 按上下文识别绝对化宣传或不实承诺，不机械匹配单字
 operations:
   - set
 readback: 重新读取输入框值
@@ -125,7 +126,7 @@ validation:
   precision: 整数或两位小数（以页面为准）
   min: 类目下限
   max: 类目上限
-  price_relation: 售卖价不得高于原价
+  price_relation: 按材料或当前页面已确认的关系校验，不预设跨类目规则
 operations:
   - set
 readback: 重新读取输入框值
@@ -202,7 +203,8 @@ section: 商品内容
 capability: editable
 control_type: textarea 或 rich_text
 validation:
-  forbidden_words: ["最", "第一", "顶级", "全网最低", "国家级"]
+  review_phrases: ["第一", "顶级", "全网最低", "国家级"]
+  review_method: 按上下文识别绝对化宣传或不实承诺，不机械匹配单字
 operations:
   - set
   - append
@@ -220,7 +222,8 @@ section: 商品内容
 capability: editable 或 absent
 control_type: rich_text
 validation:
-  forbidden_words: ["最", "第一", "顶级", "全网最低", "国家级"]
+  review_phrases: ["第一", "顶级", "全网最低", "国家级"]
+  review_method: 按上下文识别绝对化宣传或不实承诺，不机械匹配单字
 operations:
   - set
   - append
@@ -238,7 +241,8 @@ capability: editable 或 absent
 control_type: text_input 或 tag_selector
 validation:
   max_count: 页面实际限制
-  forbidden_words: ["最", "第一", "顶级", "全网最低", "国家级"]
+  review_phrases: ["第一", "顶级", "全网最低", "国家级"]
+  review_method: 按上下文识别绝对化宣传或不实承诺，不机械匹配单字
 operations:
   - set
   - append
@@ -312,7 +316,8 @@ validation: {}
 operations:
   - set
 readback: 重新读取已选项
-dependencies: []
+dependencies:
+  - 提前预约量、项目时长、取消规则、退款规则（按材料或当前页面核对切换是否重置/隐藏）
 ```
 
 #### 16. 退款规则
@@ -329,7 +334,7 @@ readback: 读取页面展示值
 dependencies: []
 ```
 
-> 处理方式：多数类目仅展示不可编辑，告知商家不可修改。
+> 处理方式：先核对控件；已确认为只读时不直接改，实际可编辑时按已知限制与授权处理，不依据“多数类目”拒绝。
 
 ---
 
@@ -414,7 +419,7 @@ dependencies: []
 
 ## 使用说明
 
-1. 本矩阵为**参考定位工具**，运行时必须以实际页面控件为准。
+1. 本矩阵为**参考定位工具**；文字任务使用材料所载控件说明，实际代操作以当前页面控件为准。
 2. 进入编辑页后，先对商家诉求涉及的字段逐一判定实际能力状态，生成字段能力快照。
 3. 如实际页面与矩阵不一致，以实际页面为准，并记录差异。
 4. 类目变更后，字段能力矩阵可能完全变化，必须重新读取页面。

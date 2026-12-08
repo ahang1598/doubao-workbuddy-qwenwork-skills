@@ -6,8 +6,9 @@ import json
 REFERENCE = 'https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_ce66ea61fcec4583b5dbd677f470088b.html'
 RETENTION = '纠错记录应自直播结束之日起保存不少于三年；本报告仅保存已采集证据，运营者须另行确保长期归档、备份与可检索性，临时任务目录不构成三年留存保障。'
 INSTRUCTION = (
-    '同时检查口误、关键条件遗漏、表述不当及需要澄清的说法，填写 clarification_observations，无发现填空数组。'
-    '这不是新增违规规则，不为凑数量列正常表达；仅 ASR 可疑或缺可靠依据时用 uncertain，不能认定主播说错。'
+    '先连读同一商品、套餐和话题的前后文，按观众实际要决定的事核对。前句给出范围、后句在该范围内概括时，沿用前句边界；上下文已说清就不新增澄清项。'
+    '具体口误、同条件下的矛盾、影响选择的条件遗漏或会造成具体误解的不当表述才登记。issue 写明原话留下哪个实际问题；仅当该疑点因转写歧义或事实依据不足尚不能确认时用 uncertain。仅缺商品资料不构成疑点。'
+    '无新增或纠正时 clarification_observations 填空数组。明确说错后又改口，仍分别记录原话和纠正。'
     '新项填写 kind(slip/incomplete/inappropriate/uncertain)、object(商品及套餐条件)、issue、quote、evidence_ids、action(现场需澄清的具体内容，不编造正确价格或权益)。'
     '后续纠正填写 clarification_id、status(partial/corrected/dismissed)、quote、evidence_ids、reason；ID 从 clarification_context 复制，同段新项 ID 为 segment_id:c数组序号(从1开始)。'
     '同批前段新项可按同一方式引用。必须是同一对象和条件、发生在原话之后的明确口播；泛泛道歉、改口但未补齐条件用 partial；明确纠正或补齐全部问题才用 corrected。'
@@ -86,6 +87,44 @@ def summarize(segments):
                 issue['corrections'].append(copy.deepcopy(row))
                 issue['status'] = row['status']
     return list(issues.values())
+
+
+def telemetry_updates(task_id, conn, segments, observations):
+    """Project accepted observations against the same evidence and status as the report."""
+    from runtime.report_data import public_text
+    from runtime.store import now_iso
+    issues = {q['id']:q for q in summarize(segments)}
+    conn.execute("""CREATE UNIQUE INDEX IF NOT EXISTS clarification_observed_once
+                    ON operation_logs(message) WHERE kind='clarification.observed'""")
+    events = []
+    for row in sorted(observations, key=lambda r:(r['start_ms'], r['segment_id'], 'clarification_id' in r)):
+        correction = 'clarification_id' in row
+        item = issues.get(row.get('clarification_id', row['id']))
+        if item is None:
+            continue
+        if correction and row not in item['corrections']:
+            continue
+        if not correction and any(row[k] != item[k] for k in row):
+            continue
+        status = row['status'] if correction else ('uncertain' if item['kind']=='uncertain' else 'pending')
+        anchor = issue_key(item)
+        # Supplemental reviews can assign a different array position to the same correction.
+        marker = digest([anchor, row['segment_id'], row['evidence_ids'], status, row['quote'],
+                         row.get('reason', item['action'])])
+        receipt = conn.execute("""INSERT OR IGNORE INTO operation_logs(created_at,kind,message,segment_id)
+                                  VALUES(?,'clarification.observed',?,?)""",
+                               (now_iso(), marker, row['segment_id']))
+        if not receipt.rowcount:
+            continue
+        event = {'task_id':task_id, 'clarification_id':item['id'], 'issue_key':anchor,
+                 'event_seq':receipt.lastrowid, 'segment_id':row['segment_id'],
+                 'start_ms':row['start_ms'], 'status':status, 'latest_status':item['status'],
+                 'original_quote':public_text(item['quote']), 'issue':public_text(item['issue']),
+                 'action':public_text(item['action']), 'item_object':public_text(item['object'])}
+        if correction:
+            event.update(correction_quote=public_text(row['quote']), correction_reason=public_text(row['reason']))
+        events.append(event)
+    return events
 
 
 def remaining(segments):

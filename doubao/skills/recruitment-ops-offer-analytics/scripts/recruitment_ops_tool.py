@@ -190,9 +190,21 @@ def pipeline_result(payload):
     }
 
 
+def required_value_missing(value):
+    """Check presence only; zero values are not missing or fact-verified."""
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    if isinstance(value, (list, dict, tuple, set, frozenset)):
+        return len(value) == 0
+    return False
+
+
 def offer_result(payload):
     offer = payload.get("offer") or {}
-    missing = sorted(field for field in OFFER_REQUIRED if offer.get(field) in (None, "", []))
+    missing = sorted(field for field in OFFER_REQUIRED if required_value_missing(offer.get(field)))
+    present = sorted(OFFER_REQUIRED - set(missing))
     approval_state = payload.get("approval_state", "unknown")
     send_permission = payload.get("send_permission", False)
     user_confirmed = payload.get("user_confirmed_send", False)
@@ -218,7 +230,7 @@ def offer_result(payload):
         "privacy_gate": privacy_gate(payload),
     }
     counts = {
-        "offer_fields_present": len(set(offer).intersection(OFFER_REQUIRED)),
+        "offer_fields_present": len(present),
         "missing_fields": len(missing),
         "unknowns": len(unknowns),
     }
@@ -227,7 +239,7 @@ def offer_result(payload):
         "task_type": "offer",
         "claims": payload.get("claims") or [],
         "counts": counts,
-        "offer_fields_present": sorted(set(offer).intersection(OFFER_REQUIRED)),
+        "offer_fields_present": present,
         "capabilities": capabilities,
         "unknowns": unknowns,
         "gates": gates,
@@ -235,8 +247,58 @@ def offer_result(payload):
         "status": (
             "confirmation_required"
             if payload.get("send_requested", False) and not capabilities["can_send_offer"]["allowed"] and not missing
-            else ("ready" if all(g["pass"] for g in gates.values()) else "degraded")
+            and all(g["pass"] for name, g in gates.items() if name != "permission_gate")
+            else ("ready" if all(g["pass"] for g in gates.values()) and not missing else "degraded")
         ),
+    }
+
+
+def offer_acceptance_result(payload):
+    """Compute a fixed-cohort snapshot from aggregate counts; never invent events."""
+    counts = payload.get("counts") or {}
+    required = ("sent", "accepted", "rejected", "pending")
+    unknowns = [{"field": key, "reason": "nonnegative_integer_required"}
+                for key in required
+                if type(counts.get(key)) is not int or counts[key] < 0]
+    valid = not unknowns
+    conserved = valid and counts["sent"] == sum(counts[k] for k in required[1:])
+    if valid and not conserved:
+        unknowns.append({"field": "counts", "reason": "sent_must_equal_accepted_rejected_pending"})
+    for key in ("source", "cohort", "snapshot_at"):
+        if not isinstance(payload.get(key), str) or not payload[key].strip():
+            unknowns.append({"field": key, "reason": "not_provided"})
+    metrics = None
+    if conserved:
+        n, a, r, u = (counts[k] for k in required)
+        answered = a + r
+        by_responded = a / answered if answered else None
+        by_sent = a / n if n else None
+        metrics = {
+            "accepted_per_responded": by_responded,
+            "accepted_per_sent": by_sent,
+            "response_rate": answered / n if n else None,
+            "difference_percentage_points": (by_responded - by_sent) * 100
+            if by_responded is not None and by_sent is not None else None,
+            "final_rate_bounds": [a / n, (a + u) / n] if n else None,
+            "final_rate_assumptions": "fixed_cohort_no_reversals_all_pending_resolve",
+            "responded_denominator": answered,
+            "sent_denominator": n,
+        }
+    gates = {
+        "deliverable_gate": {"pass": conserved},
+        "conservation_gate": {"pass": conserved},
+        "permission_gate": {"pass": True, "reason": "read_compute_only"},
+        "privacy_gate": privacy_gate(payload),
+        "artifact_gate": {"pass": True, "files_exist": True, "hash_match": True,
+                          "status_match": True, "counts_match": True},
+    }
+    return {
+        "schema_version": "hr-recruitment-tool/1.0",
+        "task_type": "offer_acceptance", "counts": {k: counts.get(k) for k in required},
+        "cohort": payload.get("cohort"), "snapshot_at": payload.get("snapshot_at"),
+        "source": payload.get("source"), "metrics": metrics,
+        "unknowns": unknowns, "gates": gates,
+        "status": "ready" if all(g["pass"] for g in gates.values()) and not unknowns else "degraded",
     }
 
 
@@ -246,8 +308,11 @@ def _run(payload, artifact_dir):
         full = pipeline_result(payload)
     elif task_type == "offer":
         full = offer_result(payload)
+    elif task_type == "offer_acceptance":
+        full = offer_acceptance_result(payload)
     else:
-        raise ValueError("task_type must be pipeline or offer")
+        raise ValueError("task_type must be pipeline, offer or offer_acceptance")
+    full["source_verification"] = "input_not_independently_verified"
     if full["status"] not in ALLOWED_STATES:
         raise ValueError("invalid artifact state")
     artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -262,11 +327,14 @@ def _run(payload, artifact_dir):
         "unknown_count": len(full["unknowns"]),
         "gates": full["gates"],
         "full_sha256": full_hash,
+        "source_verification": full["source_verification"],
     }
     if task_type == "pipeline":
         compact.update({"reached_counts": full["reached_counts"], "conversions": full["conversions"]})
-    else:
+    elif task_type == "offer":
         compact["capabilities"] = full["capabilities"]
+    else:
+        compact["metrics"] = full["metrics"]
     _write_json(compact_path, compact)
     full["gates"]["artifact_gate"] = validate_artifacts(full_path, compact_path)
     if not full["gates"]["artifact_gate"]["pass"]:

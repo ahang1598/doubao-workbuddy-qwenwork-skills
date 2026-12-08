@@ -1,101 +1,92 @@
 ---
 name: grant-proposal-writer
-description: 撰写完整的资助申请书，涵盖需求陈述、项目设计、目标与指标、评估计划、团队介绍与预算。
+description: 撰写或修订私人基金会资助申请书及其单独章节，涵盖需求陈述、项目设计、目标与指标、容量匹配的评估计划、团队与预算。
 ---
 
 # Grant Proposal Writer
 
-The full proposal is where invited organizations lose grants they should win: national statistics standing in for local need, outcomes that are really activities, an evaluation plan the organization cannot execute, and a budget that does not match the narrative. Program officers read for exactly these four failures. This skill builds the proposal in dependency order so each section is forced to agree with the others. It is third in the grants pipeline: it starts from the LOI that grant-loi-writer got invited, and its numbers must match that LOI exactly - a proposal that contradicts its own LOI reads as an organization that does not know its numbers.
-
-Work the example organization throughout: Bright Futures Tutoring, a youth-education nonprofit with a $420,000 annual budget, 3 staff, serving 250 students, invited by the Hearthstone Foundation to propose for $75,000 to expand to 325 students.
+Build a coherent private-foundation proposal: local evidence supports the need, activities support the objectives, evaluation fits the team, and the budget pays for the stated work. Preserve the amount, duration, scale and headline outcome of an invited letter of inquiry (LOI) when one is supplied. Use the user's organization and facts; teaching examples are never facts about the applicant.
 
 ## Operating procedure
 
-Build in this order - logic model before objectives, objectives before evaluation, activities before budget - because each section is derived from the previous one, and writing them independently is how contradictions get in.
+For a full proposal, work in dependency order: baseline → logic model → objectives → evaluation; activities → budget; then assemble in the funder's order. For a single section, short paragraph or diagnostic revision, do only the relevant work and honor the requested length and format. Keep internal checking internal; do not append a skill-use explanation or a full-proposal checklist to a short deliverable.
 
 ### Step 1: Fix the baseline numbers
 
-Copy the LOI's numbers as immutable: ask amount, duration, what it buys, scale, headline outcome. Collect the rest: program costs by line, staff roles and salaries allocated to the program, outcome data from the last two years with sources, and the local need data. Label every guessed number as a guess and resolve it before submission.
+Extract supplied commitments: ask amount, currency, duration, funded scope, scale and headline outcome. Keep them consistent across sections. If source documents conflict, identify the specific conflict rather than silently selecting a value. Without an LOI, draft from the user's stated commitments; another skill is not a prerequisite.
+
+Distinguish documented facts, derived calculations, proposed design choices and missing information. Label estimates as planning estimates, not local market prices or actual quotations unless supported. Unknown baselines, names, sources and permissions stay marked as “待补” or “to confirm”; do not import an example project's numbers. Ask only for information essential to a blocked decision, and complete the supported parts meanwhile. A draft with unresolved material assumptions is not submission-ready.
 
 ### Step 2: Write the need statement with local data
 
-The rule: never national statistics alone. National data may frame the problem in one sentence; the case must stand on local numbers - school-district reading scores, county poverty rates, your own waitlist. Bright Futures: "38 percent of third-graders in Riverton County read at grade level (district assessment data), against 61 percent statewide. Bright Futures' waitlist has held above 40 students for three consecutive terms." A funder giving locally wants proof you know the community, and your own waitlist is need data no one else has. Describe the problem as the community's, never as the organization's need for money - funders fund solutions to problems, not organizations' budget gaps.
+Make the case about the community's problem, not the organization's budget gap. National statistics may frame the issue; local population data, service records, waiting lists or direct observations must carry the local case. Use available local evidence with its supplied source, date and population; if provenance is missing, attribute it to information supplied by the applicant and flag the missing source. Do not invent a survey, agency, record or citation to make a number look sourced. Insufficient local evidence calls for a focused request for evidence, not fabricated data to meet a quota.
+
+Separate observation from interpretation. Service volume shows use, not necessarily unmet demand or growth; a peak waiting time does not alone prove its cause. Rates from different populations, grades or instruments cannot establish program effectiveness. Use past results to support a plausible design while stating comparability limits.
 
 ### Step 3: Build the logic model
 
-Four columns, real numbers in every cell, arrows only where you can defend the causal claim:
+Use four columns with explicit units and defensible links:
 
-- Inputs: what goes in (dollars, staff, sites, curriculum).
-- Activities: what the organization does with the inputs.
-- Outputs: countable units of delivery (sessions held, students enrolled).
-- Outcomes: the change in people (reading levels gained, grade promotion). Outputs are what you did; outcomes are what changed. Conflating them is the most common logic-model failure.
+| Inputs | Activities | Outputs | Outcomes |
+|---|---|---|---|
+| Funds, staff time, sites and other resources | Named work, frequency and timing | Countable delivery units: sessions, unique people, repeat visits | Changes in participants' skills, behavior or circumstances |
 
-The worked artifact below is Bright Futures' model. Its outcome numbers are canonical for the pack: impact-report-builder and donor-communications cite the same 72 percent reading-gain figure, and nonprofit-board-pack tracks it as a program KPI.
+Quantify what is known or proposed, marking proposed values as such; unknown values remain to confirm. Do not force a number into every cell. Distinguish unique participants from attendance/household visits, group sessions from participant-hours, and planned delivery from completed delivery. Derive cumulative service volume from the actual enrollment and delivery schedule, including setup time and staggered entry, rather than multiplying the final caseload by the entire grant period.
 
 ### Step 4: Convert outcomes to SMART objectives
 
-Each priority outcome becomes one objective: specific, measurable, achievable, relevant, time-bound. Achievable means anchored to your own baseline - improve on last year's actuals by a defensible increment, not a round aspirational number. Bright Futures: "By June 30, at least 70 percent of the 325 enrolled students will gain one or more grade levels in reading, as measured by fall-to-spring benchmark assessment." Three to five objectives; more signals a program that has not chosen its priorities.
+Make priority outcome objectives specific, measurable, achievable, relevant and time-bound. Anchor targets to comparable baseline evidence; maintaining a result while expanding access may be reasonable, so do not require automatic year-on-year improvement. Without a baseline, identify how and when it will be established and label any proposed target for confirmation.
+
+Keep the objective set focused and follow the user's or funder's requested count. Delivery/access objectives are valid too: label them as outputs or process measures rather than recasting attendance or service volume as participant change. Each objective needs an appropriate indicator, unit/denominator, target and deadline, with a measurement method in the evaluation plan. When revising without the original objectives, retain numbered “待补” rows; do not claim to know which rows already have indicators.
 
 ### Step 5: Write the evaluation plan matched to capacity
 
-The rule: promise only the measurement a 3-person team can actually run. Do not promise an RCT, a comparison group, or an external evaluator on a $75,000 grant - a program officer knows what those cost (external evaluation alone typically runs 5-10 percent of a project budget) and reads the overpromise as inexperience. Right-sized for Bright Futures: pre/post benchmark assessments already administered by partner schools, attendance tracking, teacher feedback surveys twice a year, and a named staff member (the program director) who owns data collection. State who collects what, when, and how results feed back into the program.
+Fit the method to the actual staff time, budget, service design and funder requirements. Honor exclusions such as no RCT or no external evaluator. A small grant alone does not prove a method unethical or an external evaluator redundant. Prefer a small set of useful measures embedded in routine work over a separate research system.
+
+For each objective state what is collected, from whom, when, by which role, and how results inform a service decision. Name the data owner by role; leave an unknown personal name to confirm. Existing partner assessments are an option only if the instrument, access, consent and partner workload are confirmed. Otherwise mark the dependency and offer a feasible internal record or brief before/after measure, with its limits. Do not assume partners will collect data for free.
+
+Estimate collection, entry, follow-up, review and reporting time from record/sample counts and frequency, noting peak periods and whether figures are per person or team totals. Reduce measures or frequency when work exceeds capacity. If project type or scale is unknown, give a compact adaptable plan with the key fields to confirm rather than inventing a complete project background.
+
+For change measures, define the baseline/follow-up population and denominator, note missing follow-up and response bias, and distinguish percentages from percentage-point changes. A single-group before/after comparison describes change during participation, not proof that the project caused it.
 
 ### Step 6: Build the budget and narrative with line-to-activity tracing
 
-The alignment rule: every budget line traces to a named activity in the logic model, and every activity has a home in the budget. Orphan lines (money with no activity) and unfunded activities (work with no money) are the two flags reviewers circle. Format the narrative as line → amount → activity it enables → basis of estimate. Bright Futures' $75,000: fourth tutor salary and benefits $46,000 (delivers tutoring at Site 2 - Activity 1); Site 2 rent and utilities $12,000 (Activity 1); curriculum licenses and materials for 75 additional students $7,500 (Activity 1); assessment and data tools $3,500 (Activity 3); allocated program-director supervision $6,000 (Activities 1-3). Total $75,000. Keep any admin/overhead allocation within the funder's stated cap, commonly 10-15 percent for project grants.
+Every budget line must support named project work, and every activity needs an identified funding/resource source. Show existing funding and in-kind support separately from the amount requested; do not assume they are secured. An activity funded elsewhere need not be charged again to this grant.
+
+Use line → amount → supported activity → calculation/estimate basis. Recompute each unit price × quantity × period, component subtotal and grand total; verify units and rounding, not just whether the listed amounts sum to the ask. Reconcile paid hours and materials with the service schedule and staff allocation. Do not invent quantities or adjust an unexplained balancing line just to hit a fixed ask.
+
+Administration/indirect costs depend on the funder's permitted categories, allocation method, cap and cap denominator. If the guide is unavailable, mark compliance unverified; a customary percentage is not permission. For a vague cost: split identifiable components, seek the missing basis for a plausible project cost, or delete a prohibited, duplicate or unrelated cost. Missing documentation alone does not establish that the underlying cost is ineligible. Recalculate after changes; any reallocation or revised ask must be justified and consistent with the LOI/funder conditions, with approval to confirm where needed.
 
 ### Step 7: Answer sustainability without fiction
 
-The question means "what happens when our money ends," and the credible patterns are: diversification (the expansion joins a funding mix - for Bright Futures, individual donors and two other pending foundation asks from the grant-prospect-researcher pipeline); earned or committed revenue (school-district contracts under discussion); demonstrated renewal history (funders who have renewed before); and cost-step-down (year-one startup costs like curriculum licenses do not recur). Never promise "the program will be self-sustaining" without a mechanism - reviewers have read that sentence a thousand times and believe it zero.
+Explain what resources and costs remain after the grant. Use mechanisms supported by the input: recurring giving, committed in-kind support, contracts, pending applications, renewal history or genuinely reusable startup assets. Preserve each source's status: committed, recurring but variable, under discussion or planned application. Do not turn a proposed application into secured income, assume stable donors, rank an expense as the largest without evidence, or guarantee uninterrupted service from an unquantified funding mix. Where relevant to a full proposal, identify the remaining gap and a proportionate fallback; a short paragraph needs only the requested mechanisms and an honest qualification.
 
 ### Step 8: Assemble and cross-check
 
-Assemble in the funder's required order and run the consistency pass: LOI numbers = proposal numbers; every objective appears in the evaluation plan; every budget line traces to an activity; page and attachment limits respected.
+Follow the funder's section order, page limits and attachments. Before calling a full draft ready, reconcile:
 
-## Worked artifact: Bright Futures logic model
+- supplied commitments across the LOI, narrative, model, objectives and budget;
+- each objective with its indicator and feasible evaluation responsibility;
+- activity frequency, phased enrollment, cumulative outputs, training/measurement dates and available staff hours;
+- line calculations, component totals, requested vs other resources, and verified funder cost rules.
 
-```
-LOGIC MODEL - Bright Futures Tutoring reading expansion (12 months)
-
-INPUTS                    ACTIVITIES                 OUTPUTS                     OUTCOMES
-$75,000 Hearthstone       A1. Twice-weekly small-    5,200 tutoring sessions     70%+ of students gain
-grant + $34,000 existing  group tutoring at 2        delivered (325 students     1+ grade level in
-program funds             sites, 32 weeks            x 32 wks x 0.5 avg)         reading (baseline: 72%
-                                                                                 of 250 students last yr)
-4 tutors (3.0 existing    A2. Family engagement:     325 students enrolled;
-+ 1.0 new FTE) +          2 family nights per        150+ family-night           85%+ of students
-program director (0.2)    site per year              attendances                 promoted to next grade
-                                                                                 on schedule
-2 school sites            A3. Benchmark assessment   650 assessments scored
-(1 existing + 1 new)      fall and spring; teacher   (2 per student); 2          Waitlist reduced from
-                          surveys 2x/year            survey rounds               40+ to under 15
-Licensed curriculum
-for 325 students
-```
-
-Read across, not down: inputs fund activities, activities produce countable outputs, outputs drive the outcome claims - and the outcome column is anchored to last year's actual (72 percent of 250 students), which is what makes "70 percent of 325" achievable rather than aspirational.
+Resolve discrepancies or name the exact outstanding assumption. A checked box or matching grand total is not evidence of reconciliation. Report only material submission blockers; do not expose an internal audit page unless requested.
 
 ## Deliverable
 
-A submission-ready proposal: local-data need statement, the logic model above, 3-5 SMART objectives, a capacity-matched evaluation plan with a named data owner, a budget narrative with every line traced to an activity, a mechanism-based sustainability answer, and a completed consistency pass against the LOI.
+Deliver the requested text directly in the user's language and format. A full proposal normally includes local need, project design and logic model, focused SMART objectives, feasible evaluation, team, schedule, traced budget and mechanism-based sustainability. A section request stays a section; a diagnostic request includes the requested revisions and only the missing materials needed to finish them. Do not claim to have reviewed an unavailable original or verified unavailable sources. Use a file when requested or useful and actually supported by the environment; no specific tool is required.
 
 ## Do NOT
 
-- Do not rest the need statement on national statistics alone; local data is the proof of community knowledge.
-- Do not put outputs in the outcome column - sessions delivered is not students improved.
-- Do not promise evaluation beyond staff capacity; an RCT promise on a $75,000 grant reads as inexperience, not rigor.
-- Do not leave orphan budget lines or unfunded activities; reviewers reconcile the two documents.
-- Do not answer sustainability with "we will become self-sustaining" absent a mechanism.
-- Do not let any number drift from the LOI that earned the invitation.
+- Substitute a teaching example for applicant facts, or fill unknowns merely to make a complete-looking proposal.
+- Relabel outputs as outcomes, or describe non-comparable rates as causal evidence.
+- Promise data access, evaluation work or funding beyond confirmed capacity and commitments.
+- Treat a typical overhead rate as the funder's rule or hide arithmetic errors behind a correct total.
 
 ## Quality bar
 
-- Need statement cites at least two local data points with sources.
-- Every logic-model cell has a real number; outcome baselines come from actual prior-year data.
-- Every objective is measured in the evaluation plan; the plan names its data owner.
-- Budget totals the exact ask; every line names its activity; overhead within the funder's cap.
-- Numbers agree with grant-loi-writer, impact-report-builder, and nonprofit-board-pack.
+The requested scope is complete and usable; claims and sources have the right status; numbers have explicit units and reconcile; objectives, measurement and costs align; unresolved information is visible without overwhelming the deliverable. Short requests remain short.
 
 ## Escalation
 
-Upstream: unqualified funders go back through grant-prospect-researcher; no LOI yet means grant-loi-writer first. After an award, the outcome numbers promised here become the reporting baseline in impact-report-builder, and the award updates the pipeline figures in nonprofit-board-pack. For government proposals with federal compliance requirements (indirect cost rate agreements, single audit), engage a grants professional; this skill covers private foundation proposals and is not legal or accounting advice.
+Use existing LOI, pipeline and reporting records when supplied, keeping commitments consistent across them; no other skill is required. For government proposals with specialized compliance requirements, flag the need for qualified grants/accounting review while completing supported drafting. This skill focuses on private foundation proposals.

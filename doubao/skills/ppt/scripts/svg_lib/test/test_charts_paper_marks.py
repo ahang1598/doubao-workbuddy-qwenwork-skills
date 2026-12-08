@@ -169,7 +169,7 @@ def test_grouped_bar_reference_lines_in_every_cartesian_view():
     for kwargs in (
         dict(series=summary),
         dict(series=summary, orientation="vertical", multi_mode="single"),
-        dict(series=wide, value_scale="log"),
+        dict(series=wide),
         dict(series=interval),
     ):
         svg = make_grouped_bar(cats, reference_lines=ref, width=560, height=330, **kwargs)

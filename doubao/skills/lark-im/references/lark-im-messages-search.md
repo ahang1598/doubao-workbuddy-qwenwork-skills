@@ -153,9 +153,9 @@ Whenever the final response uses, paraphrases, or summarizes information returne
 
 ## Resource Rendering
 
-Search results reuse the same content formatter as other read commands. Image messages are rendered as placeholders such as `![Image](img_xxx)`; `folder` messages in results are expanded one level (see [`lark-im-chat-messages-list`](lark-im-chat-messages-list.md#resource-rendering) for the marker/download contract); resource binaries are **not** downloaded automatically.
+Search results reuse the same content formatter as other read commands. Standalone image messages render as `[Image: img_xxx]`; images embedded in a rich-text `post` render as `![Image](img_xxx)`. `folder` messages in results are expanded one level (see [`lark-im-chat-messages-list`](lark-im-chat-messages-list.md#resource-rendering) for the marker/download contract); resource binaries are **not** downloaded automatically.
 
-Use `im +messages-resources-download` if you need to fetch the underlying image or file bytes from a specific message.
+For manual download, follow [resource download](lark-im-messages-resources-download.md) if you need to fetch the underlying image or file bytes from a specific message.
 
 ## AI Usage Guidance
 

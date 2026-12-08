@@ -18,11 +18,11 @@
 
     <!-- ==================== 命名规范说明 ==================== -->
     <!--
-    元素名：小写, HTML 兼容优先（p, ul, span）
-    属性名：camelCase（textType, fontSize, textAlign）
-    类型名：PascalCase（TextType, FontFamilyType）
-    枚举值：kebab-case（sub-headline, left-right-arrow）
-  -->
+        元素名：小写, HTML 兼容优先（p, ul, span）
+        属性名：camelCase（textType, fontSize, textAlign）
+        类型名：PascalCase（TextType, FontFamilyType）
+        枚举值：kebab-case（sub-headline, left-right-arrow）
+    -->
 
     <!-- ==================== 基础类型定义 ==================== -->
     <!-- Color: 颜色类型 -->
@@ -40,19 +40,23 @@
     <xs:simpleType name="SolidColor">
         <xs:annotation>
             <xs:documentation>
-                支持 RGB/RGBA 两种颜色格式：
+                支持 RGB/RGBA、十六进制和固定颜色名：
                 - RGB: rgb(r,g,b)
                 - 说明：r,g,b 为 [0,255] 的整数
                 - 示例：rgb(255,0,0)
                 - RGBA: rgba(r,g,b,a)
                 - 说明：r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数
                 - 示例：rgba(255,0,0,0.5)
+                - HEX: #RGB 或 #RRGGBB，十六进制字母不区分大小写
+                - 固定颜色名: white、black、transparent
+                - RGB/RGBA 均接受三个或四个参数；缺少 alpha 时为 1
+                - 回写使用 RGB/RGBA，保留颜色与透明度语义，不保证保留输入写法
                 注意：允许空格，如 rgb(255, 0, 0) 也是有效格式
             </xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
-            <!-- 仅支持 rgb(r,g,b) 和 rgba(r,g,b,a) 格式 -->
-            <xs:pattern value="(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))"/>
+            <!-- 支持 RGB/RGBA 参数变体、3/6 位 HEX 和固定颜色名 -->
+            <xs:pattern value="(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)"/>
         </xs:restriction>
     </xs:simpleType>
 
@@ -103,7 +107,7 @@
 
                 颜色停靠点说明：
                 - 格式：颜色 位置%
-                - 颜色：必须为 rgb(r,g,b) 或 rgba(r,g,b,a) 格式
+                - 颜色：支持 SolidColor 的 RGB/RGBA、3/6 位 HEX 和固定颜色名
                 - 无透明通道: rgb(r,g,b)，其中 r,g,b 为 [0,255] 的整数
                 - 含透明通道: rgba(r,g,b,a)，其中 r,g,b 为 [0,255] 的整数，a 为 0 或 0.x ... 1 或 1.0 的浮点数
                 - 颜色停靠点（color stop）:
@@ -113,16 +117,16 @@
         </xs:annotation>
         <xs:restriction base="xs:string">
             <!-- 线性渐变：仅支持角度(deg) -->
-            <xs:pattern value="linear-gradient\(\s*\d+deg\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)"/>
+            <xs:pattern value="linear-gradient\(\s*\d+deg\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)+\s*\)"/>
 
             <!-- 射线渐变：circle, 位置支持0-100%的百分比 -->
-            <xs:pattern value="radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)"/>
+            <xs:pattern value="radial-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)+\s*\)"/>
 
             <!-- 矩形渐变：circle,位置支持0-100%的百分比 -->
-            <xs:pattern value="rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)"/>
+            <xs:pattern value="rect-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)+\s*\)"/>
 
             <!-- 形状渐变：circle, 位置支持0-100%的百分比 -->
-            <xs:pattern value="shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)(\s*,\s*(rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0(\.\d+)?|1(\.0+)?)\s*\))\s+\d{1,3}%)+\s*\)"/>
+            <xs:pattern value="shape-gradient\(\s*circle(\s+at\s+\d{1,3}%\s+\d{1,3}%)?\s*,\s*((rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)(\s*,\s*(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?|white|black|transparent)\s+\d{1,3}%)+\s*\)"/>
         </xs:restriction>
     </xs:simpleType>
 
@@ -675,6 +679,8 @@
             <xs:enumeration value="dash-dot"><xs:annotation><xs:documentation>短划线-点</xs:documentation></xs:annotation></xs:enumeration>
             <xs:enumeration value="long-dash-dot"><xs:annotation><xs:documentation>长划线-点</xs:documentation></xs:annotation></xs:enumeration>
             <xs:enumeration value="long-dash-dot-dot"><xs:annotation><xs:documentation>长划线-点-点</xs:documentation></xs:annotation></xs:enumeration>
+            <xs:enumeration value="sys-dash-dot"><xs:annotation><xs:documentation>系统划线-点</xs:documentation></xs:annotation></xs:enumeration>
+            <xs:enumeration value="sys-dash-dot-dot"><xs:annotation><xs:documentation>系统划线-点-点</xs:documentation></xs:annotation></xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
@@ -816,8 +822,8 @@
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="color" type="sml:Color" use="optional"/>
-        <!-- 边框宽度（像素）, 只支持整数 -->
-        <xs:attribute name="width" type="xs:nonNegativeInteger" use="optional"/>
+        <!-- 边框宽度（像素）, 支持正整数和正小数；隐藏边框时省略 border 或使用透明色 -->
+        <xs:attribute name="width" type="sml:PositiveSize" use="optional"/>
         <xs:attribute name="dashArray" type="sml:DashArrayType" use="optional" default="solid"/>
         <xs:attribute name="compound" type="sml:CompoundType" use="optional" default="single"/>
         <xs:attribute name="lineCap" type="sml:LineCapType" use="optional" default="butt"/>
@@ -1053,55 +1059,144 @@
         </xs:sequence>
     </xs:complexType>
 
-    <!-- ==================== 页面切换类型 ==================== -->
+    <!-- ==================== 页面切换类型 (transition) ==================== -->
     <!--
-    页面切换协议: 仅页面级 transition, 不含元素动画。
-    属性名 camelCase, 枚举值 kebab-case。
-  -->
+        页面切换协议：仅页面级 transition，不含元素 animations。
+        XML 属性名 camelCase，枚举值 kebab-case。
+    -->
 
-    <!-- TransitionEffectType: 页面切换效果 -->
+    <!-- TransitionEffectType: 页面切换效果枚举 -->
     <xs:simpleType name="TransitionEffectType">
         <xs:annotation>
             <xs:documentation>
-                页面切换类型, 20 种效果加关闭状态 none
-                type="none" 表示显式关闭切换, 不是"未配置"
+                页面切换类型：20 种效果及关闭状态 none。各效果名称与含义见枚举说明。
             </xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
-            <xs:enumeration value="none"/>
-            <xs:enumeration value="fade"/>
-            <xs:enumeration value="cut"/>
-            <xs:enumeration value="push"/>
-            <xs:enumeration value="cover"/>
-            <xs:enumeration value="pull"/>
-            <xs:enumeration value="slides-flip"/>
-            <xs:enumeration value="wipe"/>
-            <xs:enumeration value="split"/>
-            <xs:enumeration value="blinds"/>
-            <xs:enumeration value="checkerboard"/>
-            <xs:enumeration value="cube"/>
-            <xs:enumeration value="box"/>
-            <xs:enumeration value="rotate"/>
-            <xs:enumeration value="orbit"/>
-            <xs:enumeration value="gallery"/>
-            <xs:enumeration value="page-curl-double"/>
-            <xs:enumeration value="page-curl-single"/>
-            <xs:enumeration value="peel-off"/>
-            <xs:enumeration value="morph"/>
-            <xs:enumeration value="random"/>
+            <xs:enumeration value="none">
+                <xs:annotation>
+                    <xs:documentation>关闭页面切换。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="fade">
+                <xs:annotation>
+                    <xs:documentation>淡入：通过透明度变化切换前后页面。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="cut">
+                <xs:annotation>
+                    <xs:documentation>切入：直接切换页面。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="push">
+                <xs:annotation>
+                    <xs:documentation>推入：下一页将上一页推出画面。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="cover">
+                <xs:annotation>
+                    <xs:documentation>插入：下一页覆盖上一页。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="pull">
+                <xs:annotation>
+                    <xs:documentation>抽入：上一页移出，显露下方的下一页。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="slides-flip">
+                <xs:annotation>
+                    <xs:documentation>滑入：前后页面沿选定轴缩放并移动。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="wipe">
+                <xs:annotation>
+                    <xs:documentation>擦除：以矩形遮罩逐步显露下一页。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="split">
+                <xs:annotation>
+                    <xs:documentation>分割：两片遮罩向内收拢或向外展开。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="blinds">
+                <xs:annotation>
+                    <xs:documentation>百叶窗：以等距条带逐步显露下一页。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="checkerboard">
+                <xs:annotation>
+                    <xs:documentation>棋盘：以交错网格逐步显露下一页。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="cube">
+                <xs:annotation>
+                    <xs:documentation>立方体：以立方体旋转方式切换页面。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="box">
+                <xs:annotation>
+                    <xs:documentation>盒状内翻：页面向盒体内部翻转。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="rotate">
+                <xs:annotation>
+                    <xs:documentation>旋转：以页面边缘为轴切换页面。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="orbit">
+                <xs:annotation>
+                    <xs:documentation>轨道：页面沿景深轨道交换。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="gallery">
+                <xs:annotation>
+                    <xs:documentation>画廊：带反射的画廊式页面切换。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="page-curl-double">
+                <xs:annotation>
+                    <xs:documentation>双页卷曲。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="page-curl-single">
+                <xs:annotation>
+                    <xs:documentation>单页卷曲。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="peel-off">
+                <xs:annotation>
+                    <xs:documentation>揭开：从页面一角揭开。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="morph">
+                <xs:annotation>
+                    <xs:documentation>平滑：按 morphMode 指定的粒度匹配并过渡。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="random">
+                <xs:annotation>
+                    <xs:documentation>随机：每次播放时选择一种具体切换效果。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
     <!-- TransitionStyleType: fade / cut 的样式 -->
     <xs:simpleType name="TransitionStyleType">
         <xs:annotation>
-            <xs:documentation>
-                fade / cut 效果的 style, 默认 smoothly
-            </xs:documentation>
+            <xs:documentation>fade / cut 的过渡方式：smoothly 为直接过渡，through-black 为先过渡至黑屏，再显示下一页。</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
-            <xs:enumeration value="smoothly"/>
-            <xs:enumeration value="through-black"/>
+            <xs:enumeration value="smoothly">
+                <xs:annotation>
+                    <xs:documentation>直接在前后页面之间过渡。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="through-black">
+                <xs:annotation>
+                    <xs:documentation>经过黑屏再切换到下一页。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
@@ -1109,65 +1204,126 @@
     <xs:simpleType name="TransitionDirectionType">
         <xs:annotation>
             <xs:documentation>
-                方向白名单, 是所有 type 取值的并集; 每种 type 只接受其中一个子集:
-                - push / cover / pull / cube / box / rotate / orbit: from-bottom, from-top, from-left, from-right
-                - wipe: 上述四向加 from-top-left, from-top-right, from-bottom-left, from-bottom-right
-                - gallery: from-left, from-right
-                - slides-flip / blinds / checkerboard: horizontal, vertical
-                - split: in, out
-                XSD 无法表达"取值随 type 变化", 子集由 xml_lint 的
-                validate_transition_semantics 逐 type 校验
+                页面切换方向。可用值随 type 而变化：
+                - push/cover/pull/cube/box/rotate/orbit: from-bottom / from-top / from-left / from-right
+                - wipe: 上述四向 + from-top-left / from-top-right / from-bottom-left / from-bottom-right
+                - gallery: from-left / from-right
+                - slides-flip/blinds/checkerboard: horizontal / vertical
+                - split: in / out
+                各效果只接受上述对应方向；不接受其他效果的方向值。
             </xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
-            <xs:enumeration value="from-bottom"/>
-            <xs:enumeration value="from-top"/>
-            <xs:enumeration value="from-left"/>
-            <xs:enumeration value="from-right"/>
-            <xs:enumeration value="from-top-left"/>
-            <xs:enumeration value="from-top-right"/>
-            <xs:enumeration value="from-bottom-left"/>
-            <xs:enumeration value="from-bottom-right"/>
-            <xs:enumeration value="horizontal"/>
-            <xs:enumeration value="vertical"/>
-            <xs:enumeration value="in"/>
-            <xs:enumeration value="out"/>
+            <xs:enumeration value="from-bottom">
+                <xs:annotation>
+                    <xs:documentation>从下方进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-top">
+                <xs:annotation>
+                    <xs:documentation>从上方进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-left">
+                <xs:annotation>
+                    <xs:documentation>从左侧进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-right">
+                <xs:annotation>
+                    <xs:documentation>从右侧进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-top-left">
+                <xs:annotation>
+                    <xs:documentation>从左上方进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-top-right">
+                <xs:annotation>
+                    <xs:documentation>从右上方进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-bottom-left">
+                <xs:annotation>
+                    <xs:documentation>从左下方进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="from-bottom-right">
+                <xs:annotation>
+                    <xs:documentation>从右下方进入。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="horizontal">
+                <xs:annotation>
+                    <xs:documentation>水平方向。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="vertical">
+                <xs:annotation>
+                    <xs:documentation>垂直方向。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="in">
+                <xs:annotation>
+                    <xs:documentation>向页面中心收拢。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="out">
+                <xs:annotation>
+                    <xs:documentation>从页面中心向外展开。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
     <!-- TransitionOrientationType: split 的 orientation -->
     <xs:simpleType name="TransitionOrientationType">
         <xs:annotation>
-            <xs:documentation>
-                split 效果的方向轴, 默认 horizontal
-            </xs:documentation>
+            <xs:documentation>split 的分割轴：horizontal 为水平，vertical 为垂直；direction 决定向内收拢或向外展开。</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
-            <xs:enumeration value="horizontal"/>
-            <xs:enumeration value="vertical"/>
+            <xs:enumeration value="horizontal">
+                <xs:annotation>
+                    <xs:documentation>水平分割轴。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="vertical">
+                <xs:annotation>
+                    <xs:documentation>垂直分割轴。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
     <!-- TransitionMorphModeType: morph 的 morphMode -->
     <xs:simpleType name="TransitionMorphModeType">
         <xs:annotation>
-            <xs:documentation>
-                morph 效果的粒度模式, 默认 by-object
-            </xs:documentation>
+            <xs:documentation>morph 的平滑切换粒度：按对象、单词或字符匹配。</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
-            <xs:enumeration value="by-object"/>
-            <xs:enumeration value="by-word"/>
-            <xs:enumeration value="by-character"/>
+            <xs:enumeration value="by-object">
+                <xs:annotation>
+                    <xs:documentation>按对象匹配。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="by-word">
+                <xs:annotation>
+                    <xs:documentation>按单词匹配。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="by-character">
+                <xs:annotation>
+                    <xs:documentation>按字符匹配。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
         </xs:restriction>
     </xs:simpleType>
 
-    <!-- TransitionDurationType: 页面切换时长(毫秒) -->
+    <!-- TransitionDurationType: 页面切换时长（毫秒） -->
     <xs:simpleType name="TransitionDurationType">
         <xs:annotation>
-            <xs:documentation>
-                页面切换时长, 单位毫秒, 合法区间 0-86399999, 缺省 1000
-            </xs:documentation>
+            <xs:documentation>页面切换时长，单位毫秒；合法范围为 0–86399999，省略时为 1000。0 表示零时长。</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:integer">
             <xs:minInclusive value="0"/>
@@ -1179,19 +1335,31 @@
     <xs:complexType name="TransitionType">
         <xs:annotation>
             <xs:documentation>
-                页面切换节点, 只能出现在 slide/animation 下
-                属性:
-                - type: 必填, 20 种切换效果之一或 none; none 表示关闭, 禁止携带 durationMs 及任何效果参数
-                - durationMs: 切换时长毫秒, 缺省 1000
-                - style: fade / cut 的样式
-                - direction: 方向类效果的方向, 取值子集随 type 变化
+                页面切换 (transition) 节点，位于 slide/animation 下。
+                XML 表达最终有效配置；导出时展开已有继承效果，显式关闭输出 type="none"，不保留继承关系。
+                当前完整继承链既无效果也无显式关闭时，导出省略 transition；容器内无其它配置时可省略 animation。
+                效果字段（style/direction/orientation/morphMode/invX/invY）按 type 生效；
+                结构错误、未知属性及必填 type 缺失或非法时，NodeServer 在本页写入前拒绝。
+                已声明的可选参数缺省或非法时取该效果默认值，不适用的可选参数忽略。
+                XSD 保持单属性类型、枚举和范围约束；运行时容错不扩大规范取值。
+
+                缺省参数的往返语义：省略的可选属性取该 type 的协议默认值；导出省略等于默认值的可选属性。
+                例如 &lt;transition type="page-curl-single" durationMs="1000" invX="false" invY="false"/&gt;
+                导出为 &lt;transition type="page-curl-single"/&gt;，再次解析仍为 1000 ms、false/false。
+                type、显式关闭、合法零时长及合法非默认参数保留；默认或不支持的可选值省略该属性。
+                不支持的效果类型省略 transition；来源缺失或有效值读取失败仍通过导出错误通道报错。
+                完整形式与精简形式均可输入；默认值是协议约定，往返保证语义等价。
+                Rewrite 未提供切换时不修改页面自身的切换设置；自身效果或关闭保持，缺省或继承状态随新版式的 layout/master 生效。
+                合法 type 的可选参数按默认值补齐后形成完整效果，不沿用旧效果参数；关闭须显式提供 none。
+
+                属性：
+                - type: 必填，20 种页面切换效果或 none；none 表示关闭，规范输出只保留 type，运行时忽略已声明的可选参数
+                - durationMs: 切换时长，单位毫秒，默认 1000
+                - style: fade/cut 样式
+                - direction: 方向类/擦除/分割/百叶窗/棋盘/空间类效果方向
                 - orientation: split 的方向轴
                 - morphMode: morph 的粒度
-                - invX / invY: 卷曲类效果的翻转, 缺省 false
-
-                每种 type 只接受自己的参数, 写了不适用的参数或不在该 type 子集内的取值,
-                改写路径(update-slide / replace-slide)整单拒绝并报错, 新建路径跳过该切换
-                只留静态页面, 因此由 xml_lint 在提交前拦截
+                - invX / invY: 卷曲类分别沿水平 / 垂直方向翻转，默认 false
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="type" type="sml:TransitionEffectType" use="required"/>
@@ -1204,6 +1372,618 @@
         <xs:attribute name="invY" type="xs:boolean" use="optional"/>
     </xs:complexType>
 
+    <!-- SlideAdvanceAfterMsType: 自动换片等待时长（毫秒） -->
+    <xs:simpleType name="SlideAdvanceAfterMsType">
+        <xs:annotation>
+            <xs:documentation>自动换片等待时长，单位毫秒。合法范围为 0–4294967295；0 是合法值；属性缺失表示不启用自动换片。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="4294967295"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ==================== 元素动画类型 ==================== -->
+
+    <xs:simpleType name="ElementReferenceType">
+        <xs:annotation>
+            <xs:documentation>
+                当前 slide 内的非空关系键，用于关联页面元素与动画。
+                只有被动画或其它页内关系引用的元素需要提供 refId；同一 slide 内必须唯一。
+                协议不约定 refId 与持久化 RecordId 的关系，也不约定其生成格式。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationIdType">
+        <xs:annotation>
+            <xs:documentation>元素动画实例的非空持久化标识；创建新动画时可以省略。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:attributeGroup name="ElementReferenceAttributes">
+        <xs:annotation>
+            <xs:documentation>
+                页面元素的可选页内引用属性。未被任何关系引用的元素可以省略 refId。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:attribute name="refId" type="sml:ElementReferenceType" use="optional"/>
+    </xs:attributeGroup>
+
+    <xs:simpleType name="ElementAnimationTimingType">
+        <xs:annotation>
+            <xs:documentation>
+                元素动画相对于时间线前一个动画的触发方式。
+                典型顺序：A 为 on-click，B 为 same-time-as-previous，C 为 after-previous，D 为 on-click。
+                点击后 A 与 B 并发播放；该并发组完成后 C 自动播放；D 等待下一次点击。
+                连续的 same-time-as-previous 加入同一并发组；after-previous 等待整个前组完成。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="on-click">
+                <xs:annotation>
+                    <xs:documentation>等待下一次点击后播放，并开始新的点击步骤和并发组。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="same-time-as-previous">
+                <xs:annotation>
+                    <xs:documentation>与前一个动画同时开始，加入前一个动画所在的并发组。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="after-previous">
+                <xs:annotation>
+                    <xs:documentation>前一个并发组播放完成后自动开始，不额外等待点击。</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationTimeMsType">
+        <xs:annotation>
+            <xs:documentation>元素动画时长，单位毫秒；仅接受 0–600000 的整数，省略时为 1000。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:nonNegativeInteger">
+            <xs:maxInclusive value="600000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationDelayMsType">
+        <xs:annotation>
+            <xs:documentation>元素动画延迟，单位毫秒；仅接受 0–60000 的整数，省略时为 0。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="sml:ElementAnimationTimeMsType">
+            <xs:maxInclusive value="60000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationRepeatCountType">
+        <xs:annotation>
+            <xs:documentation>元素动画总播放次数，合法范围为 1–1000；省略时为 1。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationEffectNameType">
+        <xs:annotation>
+            <xs:documentation>
+                元素动画效果名称。公开 XML 使用带类别前缀的 kebab-case 值，
+            </xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <!-- 入场动画 -->
+            <xs:enumeration value="entrance-appear">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素无过渡地直接出现。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-fade-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素透明度由 0 渐变至 100% 后出现。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-fly-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素保持不透明，从画布边缘外沿指定方向飞入目标位置。 专属可选参数：direction = from-bottom | from-top | from-left | from-right |
+                        from-bottom-left | from-bottom-right | from-top-left | from-top-right。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-float-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素从目标附近轻移，并由透明渐显至目标位置。 专属可选参数：direction = from-bottom | from-top。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-expand">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素横向由较小尺寸拉伸至原尺寸，同时渐显。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-swivel-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素绕 Y 轴连续翻转并渐显。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-zoom-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素从缩小状态放大至正常尺寸，同时渐显。 专属可选参数：direction = object-center | slide-center。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-grow-turn">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素旋转并由小到大、由透明到可见。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-rise-up">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素从画布下方上升至目标位置并轻微回弹。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-spinner-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素快速回旋，并由小到大、由透明到可见。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-basic-zoom-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素从缩小状态缩放至正常尺寸，不叠加淡入。 专属可选参数：direction = in | in-from-screen-center | in-slightly | out |
+                        out-from-screen-bottom | out-slightly。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-stretch-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素沿指定轴缩放并位移伸展进入，同时渐显。 专属可选参数：direction = across | from-bottom | from-top | from-left | from-right。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-boomerang-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素旋转、压扁并沿回旋轨迹飞入，最终恢复原形。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-basic-swivel-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素沿水平或垂直轴多次翻转显现，不叠加透明度变化。 专属可选参数：direction = horizontal | vertical。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-wipe-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        线性遮罩从指定方向擦开，逐步显露元素。 专属可选参数：direction = from-bottom | from-top | from-left | from-right。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-wheel-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        扇形遮罩绕元素中心旋转，按辐条数逐步显露元素。 专属可选参数：spoke = 1 | 2 | 3 | 4 | 8。spoke 表示辐条数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-blinds-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        多条水平或垂直百叶遮罩同步展开，逐步显露元素。 专属可选参数：direction = horizontal | vertical。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-split">
+                <xs:annotation>
+                    <xs:documentation>
+                        遮罩沿水平或垂直轴从两侧或中心劈裂，逐步显露元素。 专属可选参数：axis = horizontal | vertical；mode = in | out。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-box">
+                <xs:annotation>
+                    <xs:documentation>
+                        盒状矩形遮罩由边缘或中心展开，逐步显露元素。 专属可选参数：mode = in | out。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-peek-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素沿指定方向探入，并由边缘遮罩逐步显露。 专属可选参数：direction = from-bottom | from-top | from-left | from-right。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-strips">
+                <xs:annotation>
+                    <xs:documentation>
+                        多条阶梯状带区沿指定对角方向依次显露元素。 专属可选参数：direction = from-top-right | from-top-left | from-bottom-right |
+                        from-bottom-left。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-random-bars">
+                <xs:annotation>
+                    <xs:documentation>
+                        随机条带沿水平或垂直方向逐步显露元素。 专属可选参数：axis = horizontal | vertical。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-dissolve-in">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素以颗粒溶解方式逐步显现。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="entrance-whip">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素以快速挥鞭式轨迹进入并恢复原形。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+
+            <!-- 强调动画 -->
+            <xs:enumeration value="emphasis-grow-shrink">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素缩放至指定的横纵百分比以形成强调。 专属可选参数：scaleX = 0%–9999%；scaleY = 0%–9999%。两个轴均以显式整数百分比字符串表示，不支持小数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="emphasis-spin">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素原地旋转指定角度以形成强调。 专属可选参数：rotate = -9999–9999。rotate 表示旋转角度，单位度，仅支持整数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="emphasis-pulse">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素轻微放大并明暗脉动，随后恢复。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="emphasis-transparency">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素暂时变为半透明，随后恢复。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="emphasis-teeter">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素以小角度左右交替摇摆，随后归位。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="emphasis-flash">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素短暂隐藏后重新出现，形成一次闪烁。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+
+            <!-- 退场动画 -->
+            <xs:enumeration value="exit-disappear">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素无过渡地直接消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-fade-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素透明度由 100% 渐变至 0 后消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-fly-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素保持不透明，沿指定方向飞出至画布边缘外。 专属可选参数：direction = to-bottom | to-top | to-left | to-right | to-bottom-left |
+                        to-bottom-right | to-top-left | to-top-right。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-float-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素从目标位置轻移，并由可见渐隐至透明。 专属可选参数：direction = to-bottom | to-top。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-contract">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素横向收缩至较小尺寸，同时渐隐。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-swivel-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素绕 Y 轴连续翻转并渐隐消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-zoom-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素由正常尺寸缩小，同时渐隐消失。 专属可选参数：direction = object-center | slide-center。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-shrink-turn">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素边旋转边缩小并渐隐消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-sink-down">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素先轻微上移，再下沉至画布外并渐隐。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-spinner-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素快速回旋并缩小、渐隐消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-basic-zoom-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素由正常尺寸缩放退出，不叠加淡出。 专属可选参数：direction = out | out-to-screen-center | out-slightly | in |
+                        in-to-screen-bottom | in-slightly。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-stretch-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素沿单轴拉伸退出并渐隐消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-boomerang-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素压扁、旋转并沿回旋轨迹飞出，最终消失。 无专属参数，仅支持通用时间参数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-basic-swivel-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        元素沿水平或垂直轴多次翻转后消失，不叠加透明度变化。 专属可选参数：direction = horizontal | vertical。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-wipe-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        线性遮罩沿指定方向闭合，逐步擦除元素。 专属可选参数：direction = from-bottom | from-top | from-left | from-right。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-wheel-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        扇形遮罩绕元素中心旋转闭合，按辐条数逐步移除元素。 专属可选参数：spoke = 1 | 2 | 3 | 4 | 8。spoke 表示辐条数。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="exit-blinds-out">
+                <xs:annotation>
+                    <xs:documentation>
+                        多条水平或垂直百叶遮罩同步闭合，逐步移除元素。 专属可选参数：direction = horizontal | vertical。
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationDirectionType">
+        <xs:annotation>
+            <xs:documentation>
+                元素动画方向值全集。每种效果支持的合法子集见效果名称文档；direction 无协议默认值。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="from-bottom"/>
+            <xs:enumeration value="from-top"/>
+            <xs:enumeration value="from-left"/>
+            <xs:enumeration value="from-right"/>
+            <xs:enumeration value="from-bottom-left"/>
+            <xs:enumeration value="from-bottom-right"/>
+            <xs:enumeration value="from-top-left"/>
+            <xs:enumeration value="from-top-right"/>
+            <xs:enumeration value="to-bottom"/>
+            <xs:enumeration value="to-top"/>
+            <xs:enumeration value="to-left"/>
+            <xs:enumeration value="to-right"/>
+            <xs:enumeration value="to-bottom-left"/>
+            <xs:enumeration value="to-bottom-right"/>
+            <xs:enumeration value="to-top-left"/>
+            <xs:enumeration value="to-top-right"/>
+            <xs:enumeration value="across"/>
+            <xs:enumeration value="horizontal"/>
+            <xs:enumeration value="vertical"/>
+            <xs:enumeration value="object-center"/>
+            <xs:enumeration value="slide-center"/>
+            <xs:enumeration value="in"/>
+            <xs:enumeration value="in-from-screen-center"/>
+            <xs:enumeration value="in-to-screen-bottom"/>
+            <xs:enumeration value="in-slightly"/>
+            <xs:enumeration value="out"/>
+            <xs:enumeration value="out-from-screen-bottom"/>
+            <xs:enumeration value="out-to-screen-center"/>
+            <xs:enumeration value="out-slightly"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationSpokeType">
+        <xs:annotation>
+            <xs:documentation>轮子动画的辐条数，只允许 1、2、3、4 或 8。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:positiveInteger">
+            <xs:enumeration value="1"/>
+            <xs:enumeration value="2"/>
+            <xs:enumeration value="3"/>
+            <xs:enumeration value="4"/>
+            <xs:enumeration value="8"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationScaleType">
+        <xs:annotation>
+            <xs:documentation>
+                放大或缩小百分比，只接受显式整数百分比字符串，数值范围 0–9999。
+                100% 表示原始大小，150% 表示原始大小的 1.5 倍；支持 +150% 和前导零。
+                小数、裸数字、负号、NaN、INF、指数和空白均不合法。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+?0*[0-9]{1,4}%"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationRotateType">
+        <xs:annotation>
+            <xs:documentation>强调旋转角度，单位度；仅接受 -9999–9999 的整数。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="-9999"/>
+            <xs:maxInclusive value="9999"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationAxisType">
+        <xs:annotation>
+            <xs:documentation>动画作用轴，horizontal 表示水平，vertical 表示垂直。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="horizontal"/>
+            <xs:enumeration value="vertical"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ElementAnimationInOutType">
+        <xs:annotation>
+            <xs:documentation>遮罩由内向外或由外向内的模式，只允许 in 或 out。</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="in"/>
+            <xs:enumeration value="out"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="ElementAnimationEffectType">
+        <xs:annotation>
+            <xs:documentation>
+                单个元素动画实例。targetRef 指向当前 slide 内一个元素的 refId；
+                type 是必填的受支持效果枚举；AI 生成只接受已知效果。
+
+                timing 省略时为 on-click；delayMs 省略时为 0；repeatCount 省略时为 1。
+                durationMs 省略时统一为 1000 毫秒
+
+                协议不携带原始未知 type 或 options，避免引入任意字符串效果类型。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:attribute name="id" type="sml:ElementAnimationIdType" use="optional"/>
+        <xs:attribute name="targetRef" type="sml:ElementReferenceType" use="required"/>
+        <xs:attribute name="type" type="sml:ElementAnimationEffectNameType" use="required"/>
+        <xs:attribute name="timing" type="sml:ElementAnimationTimingType" use="optional" default="on-click"/>
+        <xs:attribute name="durationMs" type="sml:ElementAnimationTimeMsType" use="optional" default="1000"/>
+        <xs:attribute name="delayMs" type="sml:ElementAnimationDelayMsType" use="optional" default="0"/>
+        <xs:attribute name="repeatCount" type="sml:ElementAnimationRepeatCountType" use="optional" default="1"/>
+        <xs:attribute name="direction" type="sml:ElementAnimationDirectionType" use="optional"/>
+        <xs:attribute name="spoke" type="sml:ElementAnimationSpokeType" use="optional"/>
+        <xs:attribute name="scaleX" type="sml:ElementAnimationScaleType" use="optional"/>
+        <xs:attribute name="scaleY" type="sml:ElementAnimationScaleType" use="optional"/>
+        <xs:attribute name="rotate" type="sml:ElementAnimationRotateType" use="optional"/>
+        <xs:attribute name="axis" type="sml:ElementAnimationAxisType" use="optional"/>
+        <xs:attribute name="mode" type="sml:ElementAnimationInOutType" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="ElementAnimationTimelineType">
+        <xs:annotation>
+            <xs:documentation>
+                当前 slide 的元素动画时间线。effect 的 XML 顺序就是播放顺序。
+                timeline 可以为空；每个 effect 对应一个独立动画实例。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="effect" type="sml:ElementAnimationEffectType"
+                                    minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ==================== 纯结构组合 ==================== -->
+    <xs:element name="group">
+        <xs:annotation>
+            <xs:documentation>
+                纯结构组合，仅提供可选的 id/refId，不定义坐标、尺寸、变换或样式。
+                成员按 XML 顺序排列，只包含 data 的合法叶子；叶子仍使用页面绝对坐标，不支持嵌套 group。
+                至少包含一个成员；单成员 XML 合法，应用时直接处理唯一子项，不先建组再删除。
+                refId 在当前页内唯一；只有 data 直属 group 可作为动画 targetRef，group 成员不能作为动画目标。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:choice minOccurs="1" maxOccurs="unbounded">
+                <xs:element ref="sml:shape"/>
+                <xs:element ref="sml:line"/>
+                <xs:element ref="sml:polyline"/>
+                <xs:element ref="sml:img"/>
+                <xs:element ref="sml:table"/>
+                <xs:element ref="sml:icon"/>
+                <xs:element ref="sml:embed"/>
+                <xs:element ref="sml:chart"/>
+                <xs:element ref="sml:undefined"/>
+            </xs:choice>
+            <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
+        </xs:complexType>
+    </xs:element>
+
     <!-- ==================== 幻灯片类型 ==================== -->
     <xs:complexType name="SlideType">
         <xs:annotation>
@@ -1211,9 +1991,13 @@
                 单页幻灯片结构
                 子元素:
                 - style: 页面样式(背景色等), style的fill默认颜色为白色rgba(255, 255, 255, 1)
-                - data: 页面元素容器(shape/line/polyline/img/table/icon/embed/chart/undefined)
+                - data: 页面元素容器(shape/line/polyline/img/table/icon/embed/chart/undefined/group)
                 - note: 演讲者备注
-                - animation: 页面动画配置, 本期只包含可选的页面切换 transition
+                - animation: 页面动画配置，可包含页面切换 transition 和元素动画 timeline
+                属性:
+                - id: 幻灯片唯一标识符
+                - advanceOnClick: 是否允许点击画布后换片，遵循 xs:boolean 词法，省略时默认为 true
+                - advanceAfterMs: 自动换片等待时长（毫秒），接受 0–4294967295 的整数；省略表示不启用自动换片
             </xs:documentation>
         </xs:annotation>
         <xs:sequence>
@@ -1239,6 +2023,7 @@
                         <xs:element ref="sml:embed"/>
                         <xs:element ref="sml:chart"/>
                         <xs:element ref="sml:undefined"/>
+                        <xs:element ref="sml:group"/>
                     </xs:choice>
                 </xs:complexType>
             </xs:element>
@@ -1268,19 +2053,26 @@
             <xs:element name="animation" minOccurs="0" maxOccurs="1">
                 <xs:annotation>
                     <xs:documentation>
-                        页面动画配置, 本期只包含可选的页面切换 transition
-                        省略或空容器都表示"未提供切换配置", 即沿用继承结果, 不等于关闭切换
+                        页面动画配置。transition 描述页面之间的切换，timeline 描述当前页元素动画顺序。
+                        两者互相独立，可分别省略，也可以同时提供；空 timeline 表示显式的空元素动画列表。
                     </xs:documentation>
                 </xs:annotation>
                 <xs:complexType>
                     <xs:sequence>
-                        <xs:element name="transition" type="sml:TransitionType" minOccurs="0" maxOccurs="1"/>
+                        <xs:element name="transition" type="sml:TransitionType"
+                                                minOccurs="0" maxOccurs="1"/>
+                        <xs:element name="timeline" type="sml:ElementAnimationTimelineType"
+                                                minOccurs="0" maxOccurs="1"/>
                     </xs:sequence>
                 </xs:complexType>
             </xs:element>
         </xs:sequence>
         <!-- id属性：幻灯片唯一标识符, 用途：便于引用和链接到特定幻灯片 -->
         <xs:attribute name="id" type="xs:string" use="optional"/>
+        <!-- 点击换片开关。省略时使用默认值 true。 -->
+        <xs:attribute name="advanceOnClick" type="xs:boolean" use="optional" default="true"/>
+        <!-- 自动换片时长（毫秒）。省略表示不启用自动换片。 -->
+        <xs:attribute name="advanceAfterMs" type="sml:SlideAdvanceAfterMsType" use="optional"/>
     </xs:complexType>
 
     <!-- ==================== 演示文稿类型（根元素） ==================== -->
@@ -1301,7 +2093,38 @@
         <xs:sequence>
             <xs:element name="title" type="xs:string" minOccurs="0"/>
             <xs:element name="theme" type="sml:ThemeType" minOccurs="0"/>
-            <xs:element name="slide" type="sml:SlideType" minOccurs="1" maxOccurs="100"/>
+            <xs:element name="slide" type="sml:SlideType" minOccurs="1" maxOccurs="100">
+                <xs:unique name="ElementRefUniqueWithinSlide">
+                    <xs:annotation>
+                        <xs:documentation>同一 slide 的元素树中，已提供的 refId 不能重复。</xs:documentation>
+                    </xs:annotation>
+                    <xs:selector xpath="sml:data/* | .//sml:group/*"/>
+                    <xs:field xpath="@refId"/>
+                </xs:unique>
+                <xs:unique name="TopLevelElementRefUniqueWithinSlide">
+                    <xs:annotation>
+                        <xs:documentation>仅 data 直属元素的 refId 可用作当前页动画目标。</xs:documentation>
+                    </xs:annotation>
+                    <xs:selector xpath="sml:data/*"/>
+                    <xs:field xpath="@refId"/>
+                </xs:unique>
+                <xs:unique name="AnimationEffectIdUniqueWithinSlide">
+                    <xs:annotation>
+                        <xs:documentation>同一 slide 中，已提供的元素动画实例 id 不能重复。</xs:documentation>
+                    </xs:annotation>
+                    <xs:selector xpath="sml:animation/sml:timeline/sml:effect"/>
+                    <xs:field xpath="@id"/>
+                </xs:unique>
+                <xs:keyref name="ElementAnimationTargetReference" refer="sml:TopLevelElementRefUniqueWithinSlide">
+                    <xs:annotation>
+                        <xs:documentation>
+                            每个元素动画 targetRef 必须命中当前 slide/data 直属元素的 refId，不允许引用其子孙元素。
+                        </xs:documentation>
+                    </xs:annotation>
+                    <xs:selector xpath="sml:animation/sml:timeline/sml:effect"/>
+                    <xs:field xpath="@targetRef"/>
+                </xs:keyref>
+            </xs:element>
         </xs:sequence>
         <xs:attribute name="id" type="xs:string" use="optional"/>
         <xs:attribute name="width" type="xs:positiveInteger" use="required"/>
@@ -1350,9 +2173,9 @@
 
                 autoStartAt 运行计数器示例（显式指定重置, 未指定沿用前序计数器）:
                 &lt;content autoStartAt="5"&gt;
-                &lt;p list="number"&gt;A&lt;/p&gt;                    &lt;!-- A=5, 继承 content 初始值 --&gt;
-                &lt;p list="number" autoStartAt="10"&gt;B&lt;/p&gt;    &lt;!-- B=10, 本段显式重置 --&gt;
-                &lt;p list="number"&gt;C&lt;/p&gt;                    &lt;!-- C=11, 沿用前序计数器递增 --&gt;
+                    &lt;p list="number"&gt;A&lt;/p&gt;                    &lt;!-- A=5, 继承 content 初始值 --&gt;
+                    &lt;p list="number" autoStartAt="10"&gt;B&lt;/p&gt;    &lt;!-- B=10, 本段显式重置 --&gt;
+                    &lt;p list="number"&gt;C&lt;/p&gt;                    &lt;!-- C=11, 沿用前序计数器递增 --&gt;
                 &lt;/content&gt;
 
                 子元素:
@@ -1448,7 +2271,7 @@
                 - bulletChar: 自定义列表符号字符, 可选
                 - marginLeft: 段落左侧缩进宽度
                 - marginRight: 段落右侧缩进宽度
-                - indent: 首行缩进宽度
+                - indent: 首行偏移（像素）；正值为首行缩进，0 为无首行偏移，负值为悬挂缩进
                 - tabStopPos/defaultTabSize: 段落级 Tab 配置, 覆盖 content 同名配置
             </xs:documentation>
         </xs:annotation>
@@ -1481,7 +2304,7 @@
             <xs:attribute name="bulletChar" type="sml:BulletCharType" use="optional"/>
             <xs:attribute name="marginLeft" type="xs:double" use="optional" />
             <xs:attribute name="marginRight" type="xs:double" use="optional" />
-            <xs:attribute name="indent" type="sml:NonNegativeDouble" use="optional"/>
+            <xs:attribute name="indent" type="xs:double" use="optional"/>
             <xs:attribute name="tabStopPos" type="sml:TabStopPosType" use="optional"/>
             <xs:attribute name="defaultTabSize" type="sml:TabSizeType" use="optional"/>
         </xs:complexType>
@@ -1562,6 +2385,7 @@
         </xs:annotation>
         <xs:complexType>
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="type" type="xs:string" use="optional"/>
         </xs:complexType>
     </xs:element>
@@ -1587,10 +2411,10 @@
                 子元素:
                 - fill: 填充样式, 可选, 无fill标签表示无填充, 空fill标签表示默认填充样式(type="text"的默认填充颜色为透明rgba(255, 255, 255, 0), 其他类型的默认填充颜色为rgba(222, 224, 227, 1)))
                 - border: 边框样式, 可选
-                - 无border标签: 无边框
-                - 空border标签: 默认边框
-                - type="text": 透明边框 rgba(255, 255, 255, 0)
-                - type为其他值: 纯色取 S+10%, B-10%；渐变色各颜色停靠点取 S+10%, B-10%；图片/图案无边框
+                    - 无border标签: 无边框
+                    - 空border标签: 默认边框
+                        - type="text": 透明边框 rgba(255, 255, 255, 0)
+                        - type为其他值: 纯色取 S+10%, B-10%；渐变色各颜色停靠点取 S+10%, B-10%；图片/图案无边框
                 - content: 图形内的文本内容, 可选, 富文本
                 - reflection: 倒影效果, 可选, 无reflection标签表示无倒影效果, 空reflection标签表示默认倒影效果
                 - shadow: 外阴影效果, 可选, 无shadow标签表示无外阴影效果, 空shadow标签表示默认外阴影效果
@@ -1606,6 +2430,7 @@
             </xs:all>
 
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="type" type="sml:ShapeType" use="required"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
             <xs:attribute name="topLeftY" type="sml:YType" use="required"/>
@@ -1657,6 +2482,7 @@
             </xs:all>
             <xs:attribute name="type" type="sml:LineType" use="optional" default="straight-connector1"/>
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="startX" type="sml:XType" use="required"/>
             <xs:attribute name="startY" type="sml:YType" use="required"/>
             <xs:attribute name="endX" type="sml:XType" use="required"/>
@@ -1703,6 +2529,7 @@
             </xs:all>
 
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="type" type="sml:PolylineType" use="optional" default="bent-connector2"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
             <xs:attribute name="topLeftY" type="sml:YType" use="required"/>
@@ -1750,6 +2577,7 @@
                 <xs:element name="fill" type="sml:FillType" minOccurs="0"/>
             </xs:all>
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="src" type="xs:string" use="required"/>
             <xs:attribute name="alt" type="xs:string" use="optional"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
@@ -1797,6 +2625,7 @@
             </xs:all>
 
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="iconType" type="xs:string" use="optional" default="iconpark/Base/setting.svg"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
             <xs:attribute name="topLeftY" type="sml:YType" use="required"/>
@@ -1840,6 +2669,7 @@
                 <xs:element name="shadow" type="sml:ShadowType" minOccurs="0"/>
             </xs:sequence>
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
             <xs:attribute name="topLeftY" type="sml:YType" use="required"/>
             <xs:attribute name="width" type="sml:PositiveSize" use="required"/>
@@ -1934,6 +2764,7 @@
                 </xs:element>
             </xs:sequence>
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
             <xs:attribute name="topLeftY" type="sml:YType" use="required"/>
             <xs:attribute name="flipX" type="xs:boolean" use="optional" default="false"/>
@@ -1995,13 +2826,13 @@
                 示例：
                 - 基础公式：
                 &lt;formula&gt;
-                &lt;latex&gt;&lt;![CDATA[ E = mc^2 ]]&gt;&lt;/latex&gt;
+                        &lt;latex&gt;&lt;![CDATA[ E = mc^2 ]]&gt;&lt;/latex&gt;
                 &lt;/formula&gt;
             </xs:documentation>
         </xs:annotation>
         <xs:complexType>
             <xs:choice minOccurs="1" maxOccurs="1">
-                <xs:element name="latex">
+                  <xs:element name="latex">
                     <xs:annotation>
                         <xs:documentation>
                             LaTeX 格式的公式内容。
@@ -2624,6 +3455,17 @@
 
     <!-- 以下是图表相关定义 -->
     <!-- ==================== 基础枚举类型 ==================== -->
+    <xs:simpleType name="ChartSolidColor">
+        <xs:annotation>
+            <xs:documentation>
+                图表纯色仅支持 RGB、RGBA 和 transparent；图表上下文不支持 HEX、white、black。
+            </xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0(\.\d+)?|1(\.0+)?)\s*)?\)|transparent)"/>
+        </xs:restriction>
+    </xs:simpleType>
+
     <xs:simpleType name="ChartLineStyleType">
         <xs:annotation>
             <xs:documentation>
@@ -2708,20 +3550,18 @@
         <xs:annotation>
             <xs:documentation>
                 雷达图外轮廓形状枚举
-                可选值: polygon(多边形) | circle(圆形)
+                可选值: polygon(多边形)
             </xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:string">
             <xs:enumeration value="polygon"/>
-            <xs:enumeration value="circle"/>
         </xs:restriction>
     </xs:simpleType>
 
     <xs:simpleType name="ChartAxisLabelAngleType">
         <xs:annotation>
             <xs:documentation>
-                坐标轴标签旋转角度枚举
-                可选值: -90 | -45 | 0 | 45 | 90 (单位：度)
+                坐标轴标签旋转角度（单位：度），仅支持 -90、-45、0、45、90。
             </xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:integer">
@@ -2775,6 +3615,20 @@
         </xs:restriction>
     </xs:simpleType>
 
+    <xs:simpleType name="ChartAxisPositionType">
+        <xs:annotation><xs:documentation>坐标轴位置：left 为左侧，right 为右侧，bottom 为底部；省略时使用图表默认位置。</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="left"/><xs:enumeration value="right"/><xs:enumeration value="bottom"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ChartInvalidType">
+        <xs:annotation><xs:documentation>缺失值处理：break 断开，zero 按零值处理，link 连接缺失值两侧的有效点。</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="break"/><xs:enumeration value="zero"/><xs:enumeration value="link"/>
+        </xs:restriction>
+    </xs:simpleType>
+
     <xs:simpleType name="ChartComboSeriesType">
         <xs:annotation>
             <xs:documentation>
@@ -2798,7 +3652,7 @@
                 图表字体样式基类（所有文本元素的基础配置）
 
                 属性:
-                - fontSize: 字号大小
+                - fontSize: 字号大小(px)，范围 [1,4000]，支持小数
                 - bold: 是否加粗
                 - italic: 是否斜体, 默认false
                 - underline: 是否下划线, 默认false
@@ -2811,12 +3665,12 @@
         <xs:attribute name="italic" type="xs:boolean" use="optional" default="false"/>
         <xs:attribute name="underline" type="xs:boolean" use="optional" default="false"/>
         <xs:attribute name="strikethrough" type="xs:boolean" use="optional" default="false"/>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartGlobalFontType" >
         <xs:attribute name="size" type="sml:FontSizeType" use="optional" default="12"/>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartTitleType" mixed="true">
@@ -2866,7 +3720,7 @@
                     <xs:element name="chartBorder" type="sml:ChartBorderType" minOccurs="0"/>
                 </xs:all>
                 <xs:attribute name="overlay" type="xs:boolean" use="optional"/>
-                <xs:attribute name="background" type="sml:SolidColor" use="optional"/>
+                <xs:attribute name="background" type="sml:ChartSolidColor" use="optional"/>
                 <xs:attribute name="textAlign" type="sml:ChartTextAlignType" use="optional" default="left"/>
                 <xs:attribute name="fontFamily" type="sml:FontFamilyType" use="optional"/>
             </xs:extension>
@@ -2916,7 +3770,7 @@
 
                 - separator: 标签要素之间的分隔符；换行使用 &amp;#10;，保留首尾空白
                 - legendKey: 是否显示系列图例色块
-                - showGuidLine: 是否显示标签引导线（沿用快照字段拼写）
+                - showGuidLine: 是否显示标签引导线
 
                 注意: category、value、percentage至少有一项为true
             </xs:documentation>
@@ -2947,7 +3801,7 @@
                 - color: 背景颜色，省略时使用图表默认背景；无填充可使用透明色 rgba(0,0,0,0)
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:simpleType name="ChartDashType">
@@ -2961,7 +3815,7 @@
             <xs:element name="chartBackgroundGradient" type="sml:ChartGradientType" minOccurs="0"/>
             <xs:element name="chartBorder" type="sml:ChartBorderType" minOccurs="0"/>
         </xs:all>
-        <xs:attribute name="background" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="background" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartBorderType">
@@ -2973,7 +3827,6 @@
                 - color: 边框颜色，默认 rgb(222, 224, 227)
                 - width: 边框宽度(像素), 默认 1；无边框可设置为0，或不设置chartBorder
                 - style: 边框样式(solid|dashed|dotted), 默认 solid
-                - radius: 圆角半径(像素), 默认 6
                 - dash: OOXML 原始虚线列表，空白分隔；设置时优先于 style
                 子元素: chartGradient 为边框渐变
             </xs:documentation>
@@ -2981,10 +3834,9 @@
         <xs:all>
             <xs:element name="chartGradient" type="sml:ChartGradientType" minOccurs="0"/>
         </xs:all>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="width" type="sml:NonNegativeDouble" use="optional" default="1"/>
         <xs:attribute name="style" type="sml:ChartLineStyleType" use="optional" default="solid"/>
-        <xs:attribute name="radius" type="xs:nonNegativeInteger" use="optional" />
         <xs:attribute name="dash" type="sml:ChartDashType" use="optional"/>
     </xs:complexType>
 
@@ -3000,7 +3852,7 @@
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="offset" type="sml:RatioType" use="required"/>
-        <xs:attribute name="color" type="sml:SolidColor" use="required"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="required"/>
         <xs:attribute name="opacity" type="sml:RatioType" use="optional"/>
     </xs:complexType>
 
@@ -3024,7 +3876,6 @@
                 - type: 渐变类型(linear|radial)
                 - x0/y0/x1/y1: 线性渐变起止点坐标
                 - r0/r1: 径向渐变半径
-                - gradientMethod: 渐变算法/插值方式
 
                 子元素:
                 - stops: 渐变色标列表
@@ -3040,7 +3891,6 @@
         <xs:attribute name="y1" type="xs:double" use="optional"/>
         <xs:attribute name="r0" type="xs:double" use="optional"/>
         <xs:attribute name="r1" type="xs:double" use="optional"/>
-        <xs:attribute name="gradientMethod" type="xs:string" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartColorThemeType">
@@ -3049,7 +3899,7 @@
                 图表配色主题（定义系列颜色序列, 按系列索引循环应用）
 
                 属性:
-                - themeId: 主题标识（可选），主要用于兼容线上图表导出，AI生成不使用主题标识
+                - themeId: 主题标识（可选）；color 子元素定义具体的系列颜色
 
                 子元素:
                 - color: 主题颜色项(建议至少1个), 每个color定义一个系列的颜色
@@ -3066,7 +3916,7 @@
                             - value: 颜色值(必需)
                         </xs:documentation>
                     </xs:annotation>
-                    <xs:attribute name="value" type="sml:SolidColor" use="required"/>
+                    <xs:attribute name="value" type="sml:ChartSolidColor" use="required"/>
                 </xs:complexType>
             </xs:element>
         </xs:sequence>
@@ -3110,18 +3960,6 @@
         </xs:all>
     </xs:complexType>
 
-    <xs:complexType name="ChartTooltipType">
-        <xs:annotation>
-            <xs:documentation>
-                图表 Tooltip 配置
-
-                属性:
-                - format: 数字格式代码，例如 0%、0.00%、0.00、#,##0.00、¥#,##0.00, 0万
-            </xs:documentation>
-        </xs:annotation>
-        <xs:attribute name="format" type="xs:string" use="optional"/>
-    </xs:complexType>
-
     <!-- ==================== 数据可视化元素配置：三层体系 ==================== -->
     <!-- 配置优先级：单元素配置 > 系列级配置 > 全局配置 -->
 
@@ -3138,7 +3976,7 @@
                 - size: 数据点大小(像素)
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="shape" type="sml:ChartPointShapeType" use="optional" default="circle"/>
         <xs:attribute name="size" type="xs:nonNegativeInteger" use="optional"/>
     </xs:complexType>
@@ -3188,7 +4026,7 @@
                                 <xs:element name="chartLabels" type="sml:ChartDataLabelsType" minOccurs="0"/>
                             </xs:sequence>
                             <xs:attribute name="index" type="xs:positiveInteger" use="required"/>
-                            <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+                            <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
                             <xs:attribute name="shape" type="sml:ChartPointShapeType" use="optional"/>
                             <xs:attribute name="size" type="xs:nonNegativeInteger" use="optional"/>
                         </xs:complexType>
@@ -3209,30 +4047,30 @@
                 - color: 线条颜色
                 - width: 线条宽度(像素), 默认2
                 - style: 线条样式(solid|dashed|dotted), 默认solid
+                - invalidType: 缺失值处理(break|zero|link)
+                - width 只允许正整数
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="width" type="xs:positiveInteger" use="optional" default="2"/>
         <xs:attribute name="style" type="sml:ChartLineStyleType" use="optional" default="solid"/>
+        <xs:attribute name="invalidType" type="sml:ChartInvalidType" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartSeriesLineType">
         <xs:annotation>
             <xs:documentation>
                 图表系列线条配置（第二层：单系列统一配置）
-                继承ChartGlobalLineType的所有属性
-
                 子元素:
                 - strokeGradient: 该系列线条渐变(可选)
             </xs:documentation>
         </xs:annotation>
-        <xs:complexContent>
-            <xs:extension base="sml:ChartGlobalLineType">
-                <xs:sequence>
-                    <xs:element name="strokeGradient" type="sml:ChartGradientType" minOccurs="0"/>
-                </xs:sequence>
-            </xs:extension>
-        </xs:complexContent>
+        <xs:sequence>
+            <xs:element name="strokeGradient" type="sml:ChartGradientType" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
+        <xs:attribute name="width" type="xs:positiveInteger" use="optional" default="2"/>
+        <xs:attribute name="style" type="sml:ChartLineStyleType" use="optional" default="solid"/>
     </xs:complexType>
 
     <!-- 面积配置 -->
@@ -3246,7 +4084,7 @@
                 - color: 填充颜色
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartSeriesAreaType">
@@ -3280,18 +4118,14 @@
                 - borderColor: 柱子边框颜色
                 - borderWidth: 柱子边框宽度(像素), 默认0
                 - borderStyle: 柱子边框样式(solid|dashed|dotted), 默认solid
-                - backgroundColor: 柱子背景颜色
-                - width: 柱子宽度(像素), 未设置时自动计算
                 - overlap: OOXML 系列重叠率[-100,100]
                 - gapWidth: OOXML 柱间距百分比[0,500]，不是像素
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
-        <xs:attribute name="borderColor" type="sml:SolidColor" use="optional"/>
-        <xs:attribute name="borderWidth" type="xs:nonNegativeInteger" use="optional" default="0"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
+        <xs:attribute name="borderColor" type="sml:ChartSolidColor" use="optional"/>
+        <xs:attribute name="borderWidth" type="sml:NonNegativeDouble" use="optional" default="0"/>
         <xs:attribute name="borderStyle" type="sml:ChartLineStyleType" use="optional" default="solid"/>
-        <xs:attribute name="backgroundColor" type="sml:SolidColor" use="optional" />
-        <xs:attribute name="width" type="xs:nonNegativeInteger" use="optional"/>
         <xs:attribute name="overlap" use="optional">
             <xs:simpleType>
                 <xs:restriction base="xs:double">
@@ -3314,7 +4148,7 @@
         <xs:annotation>
             <xs:documentation>
                 图表系列柱子配置（第二层：单系列统一配置 + 单柱精确定制）
-                继承ChartGlobalBarsType的所有属性；普通柱状/条形/组合图系列不建议设置backgroundColor、width
+                继承ChartGlobalBarsType的所有属性
                 适用于: 柱状图、条形图、组合图的柱状部分、帕累托图数值柱
 
                 属性:
@@ -3355,9 +4189,9 @@
                                 <xs:element name="fillGradient" type="sml:ChartGradientType" minOccurs="0"/>
                             </xs:sequence>
                             <xs:attribute name="index" type="xs:positiveInteger" use="required"/>
-                            <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
-                            <xs:attribute name="borderColor" type="sml:SolidColor" use="optional"/>
-                            <xs:attribute name="borderWidth" type="xs:nonNegativeInteger" use="optional"/>
+                            <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
+                            <xs:attribute name="borderColor" type="sml:ChartSolidColor" use="optional"/>
+                            <xs:attribute name="borderWidth" type="sml:NonNegativeDouble" use="optional"/>
                             <xs:attribute name="borderStyle" type="sml:ChartLineStyleType" use="optional"/>
                         </xs:complexType>
                     </xs:element>
@@ -3388,8 +4222,8 @@
         </xs:sequence>
         <xs:attribute name="index" type="xs:positiveInteger" use="required"/>
         <xs:attribute name="offsetRadius" type="sml:RatioType" use="optional"/>
-        <xs:attribute name="borderColor" type="sml:SolidColor" use="optional"/>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="borderColor" type="sml:ChartSolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartSectorsType">
@@ -3413,7 +4247,7 @@
             <xs:element name="fillGradient" type="sml:ChartGradientType" minOccurs="0"/>
             <xs:element name="chartSector" type="sml:ChartSectorType" minOccurs="0" maxOccurs="unbounded"/>
         </xs:sequence>
-        <xs:attribute name="borderColor" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="borderColor" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="innerRadius" type="sml:RatioType" use="optional" default="0"/>
         <xs:attribute name="offsetRadius" type="sml:RatioType" use="optional" default="0"/>
         <xs:attribute name="startAngle" type="sml:RotationType" use="optional" default="0"/>
@@ -3442,7 +4276,7 @@
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="enable" type="xs:boolean" use="required"/>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartSeriesType">
@@ -3462,7 +4296,6 @@
                 - chartBars: 柱子样式配置(可选)
                 - chartSectors: 扇区样式配置(可选)
                 - chartLabels: 数据标签配置(可选)
-                - chartTooltip: 数据提示框配置(可选)
                 - chartInvertIfNegative: 柱/条负值反色配置(可选)
                 - chartWaterfall: 瀑布图单系列配置(可选), 仅瀑布图使用
             </xs:documentation>
@@ -3474,7 +4307,6 @@
             <xs:element name="chartBars" type="sml:ChartSeriesBarsType" minOccurs="0"/>
             <xs:element name="chartSectors" type="sml:ChartSectorsType" minOccurs="0"/>
             <xs:element name="chartLabels" type="sml:ChartDataLabelsType" minOccurs="0"/>
-            <xs:element name="chartTooltip" type="sml:ChartTooltipType" minOccurs="0"/>
             <xs:element name="chartInvertIfNegative" type="sml:ChartInvertIfNegativeType" minOccurs="0"/>
             <xs:element name="chartWaterfall" type="sml:ChartWaterfallSeriesConfigType" minOccurs="0"/>
         </xs:all>
@@ -3496,7 +4328,7 @@
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="width" type="sml:NonNegativeDouble" use="optional"/>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="dash" type="sml:ChartDashType" use="optional"/>
     </xs:complexType>
 
@@ -3544,7 +4376,7 @@
                 - type: 坐标轴类型(必需)
                 * 直角坐标系: x(横轴)、y(纵轴)
                 * 极坐标系: angle(角度轴)、radius(半径轴)
-                - position: 坐标轴位置(可选)(left|right), 仅对y轴有效
+                - position: 坐标轴位置(可选)：left 为左侧，right 为右侧，bottom 为底部；省略时使用图表默认位置
                 - max: 坐标轴最大值(不设置时自动计算)
                 - min: 坐标轴最小值(不设置时自动计算)
                 - orientation: minMax(正序)|maxMin(逆序)，与旧 reverse 语义不同
@@ -3570,7 +4402,7 @@
             <xs:element name="chartDomainGradient" type="sml:ChartGradientType" minOccurs="0"/>
         </xs:all>
         <xs:attribute name="type" type="sml:ChartAxisKindType" use="required"/>
-        <xs:attribute name="position" type="sml:ChartYAxisPositionType" use="optional"/>
+        <xs:attribute name="position" type="sml:ChartAxisPositionType" use="optional"/>
         <xs:attribute name="max" type="xs:integer" use="optional"/>
         <xs:attribute name="min" type="xs:integer" use="optional"/>
         <xs:attribute name="orientation" use="optional">
@@ -3590,7 +4422,7 @@
                 </xs:restriction>
             </xs:simpleType>
         </xs:attribute>
-        <xs:attribute name="domainColor" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="domainColor" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="domainWidth" type="sml:NonNegativeDouble" use="optional"/>
         <xs:attribute name="domainDash" type="sml:ChartDashType" use="optional"/>
     </xs:complexType>
@@ -3626,18 +4458,6 @@
         </xs:annotation>
     </xs:complexType>
 
-    <xs:complexType name="ChartLineStepType">
-        <xs:annotation>
-            <xs:documentation>
-                图表阶梯折线配置（空标签即启用, 将折线转换为阶梯状）
-                适用于: 折线图、面积图、组合图
-
-                无属性
-                无子元素
-            </xs:documentation>
-        </xs:annotation>
-    </xs:complexType>
-
     <xs:complexType name="ChartStackType">
         <xs:annotation>
             <xs:documentation>
@@ -3645,9 +4465,11 @@
                 适用于: 面积图、条形图、柱状图、组合图
 
                 属性:
+                - enabled: 是否启用堆叠；空标签保持既有启用语义，显式 false 可表示瀑布图关闭堆叠
                 - percentage: 是否启用百分比堆叠(显示占比而非绝对值), 默认false
             </xs:documentation>
         </xs:annotation>
+        <xs:attribute name="enabled" type="xs:boolean" use="optional"/>
         <xs:attribute name="percentage" type="xs:boolean" use="optional" default="false"/>
     </xs:complexType>
 
@@ -3657,7 +4479,7 @@
                 雷达图专用配置
 
                 属性:
-                - shape: 雷达图外轮廓形状(polygon|circle), 默认polygon
+                - shape: 雷达图外轮廓形状(polygon), 默认polygon
                 - area: 是否填充区域(类似面积图效果), 默认true
             </xs:documentation>
         </xs:annotation>
@@ -3673,7 +4495,6 @@
                 属性:
                 - aggregate: 是否聚合相同维度的数据
                 - showNegativeSize: 是否显示大小为负数的气泡, 默认false
-                - opacityGradientStyle: 气泡透明度渐变方式(linear|radial)
 
                 子元素:
                 - chartIdLabel: 气泡标识标签及字体样式(可选)
@@ -3684,7 +4505,6 @@
         </xs:all>
         <xs:attribute name="aggregate" type="xs:boolean" use="optional"/>
         <xs:attribute name="showNegativeSize" type="xs:boolean" use="optional" default="false"/>
-        <xs:attribute name="opacityGradientStyle" type="sml:ChartGradientKindType" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartWaterfallSeriesStyleType">
@@ -3700,9 +4520,9 @@
                 - borderStyle: 边框样式(solid|dashed|dotted)
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="opacity" type="sml:RatioType" use="optional"/>
-        <xs:attribute name="borderColor" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="borderColor" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="borderWidth" type="sml:NonNegativeDouble" use="optional"/>
         <xs:attribute name="borderStyle" type="sml:ChartLineStyleType" use="optional"/>
     </xs:complexType>
@@ -3719,58 +4539,10 @@
                 - opacity: 线条透明度[0,1]
             </xs:documentation>
         </xs:annotation>
-        <xs:attribute name="color" type="sml:SolidColor" use="optional"/>
+        <xs:attribute name="color" type="sml:ChartSolidColor" use="optional"/>
         <xs:attribute name="width" type="sml:NonNegativeDouble" use="optional"/>
         <xs:attribute name="style" type="sml:ChartLineStyleType" use="optional"/>
         <xs:attribute name="opacity" type="sml:RatioType" use="optional"/>
-    </xs:complexType>
-
-    <xs:complexType name="ChartWaterfallTotalLabelsType">
-        <xs:annotation>
-            <xs:documentation>
-                瀑布图汇总标签配置
-                继承图表通用字体样式
-
-                属性:
-                - template: 标签模板
-                - position: 标签位置(default|top|middle|bottom)
-                - category: 是否显示类别名
-                - value: 是否显示数值
-            </xs:documentation>
-        </xs:annotation>
-        <xs:complexContent>
-            <xs:extension base="sml:ChartFontStyleType">
-                <xs:attribute name="template" type="xs:string" use="optional"/>
-                <xs:attribute name="position" use="optional">
-                    <xs:simpleType>
-                        <xs:restriction base="xs:string">
-                            <xs:enumeration value="default"/>
-                            <xs:enumeration value="top"/>
-                            <xs:enumeration value="middle"/>
-                            <xs:enumeration value="bottom"/>
-                        </xs:restriction>
-                    </xs:simpleType>
-                </xs:attribute>
-                <xs:attribute name="category" type="xs:boolean" use="optional"/>
-                <xs:attribute name="value" type="xs:boolean" use="optional"/>
-            </xs:extension>
-        </xs:complexContent>
-    </xs:complexType>
-
-    <xs:complexType name="ChartWaterfallTitleTextType">
-        <xs:annotation>
-            <xs:documentation>
-                瀑布图标题文本
-
-                属性:
-                - positive: 正值标题
-                - negative: 负值标题
-                - subtotal: 小计标题
-            </xs:documentation>
-        </xs:annotation>
-        <xs:attribute name="positive" type="xs:string" use="optional"/>
-        <xs:attribute name="negative" type="xs:string" use="optional"/>
-        <xs:attribute name="subtotal" type="xs:string" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartWaterfallSubtotalType">
@@ -3780,20 +4552,17 @@
 
                 属性:
                 - index: 小计节点索引, 从0开始
-                - mode: 小计计算模式(0|1)
-                - alias: 小计别名
+                - mode: 小计计算模式，仅支持1（将源数据中的现有值转成小计）
             </xs:documentation>
         </xs:annotation>
         <xs:attribute name="index" type="xs:nonNegativeInteger" use="required"/>
         <xs:attribute name="mode" use="required">
             <xs:simpleType>
                 <xs:restriction base="xs:integer">
-                    <xs:enumeration value="0"/>
                     <xs:enumeration value="1"/>
                 </xs:restriction>
             </xs:simpleType>
         </xs:attribute>
-        <xs:attribute name="alias" type="xs:string" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartWaterfallSubtotalsType">
@@ -3809,12 +4578,10 @@
 
                 属性:
                 - firstValueAsTotal: 是否将首值作为汇总值
-                - lastValueAsSubtotal: 是否将末值作为小计值
 
                 子元素:
                 - chartNegativeStyle: 负值柱样式
                 - chartTotalStyle: 汇总柱样式
-                - chartTitleText: 正值、负值和小计标题文本
                 - chartSubtotals: 小计节点列表
 
                 正值柱样式复用同一 chartSeries 下的 chartBars
@@ -3823,11 +4590,9 @@
         <xs:all>
             <xs:element name="chartNegativeStyle" type="sml:ChartWaterfallSeriesStyleType" minOccurs="0"/>
             <xs:element name="chartTotalStyle" type="sml:ChartWaterfallSeriesStyleType" minOccurs="0"/>
-            <xs:element name="chartTitleText" type="sml:ChartWaterfallTitleTextType" minOccurs="0"/>
             <xs:element name="chartSubtotals" type="sml:ChartWaterfallSubtotalsType" minOccurs="0"/>
         </xs:all>
         <xs:attribute name="firstValueAsTotal" type="xs:boolean" use="optional"/>
-        <xs:attribute name="lastValueAsSubtotal" type="xs:boolean" use="optional"/>
     </xs:complexType>
 
     <xs:complexType name="ChartWaterfallType">
@@ -3837,18 +4602,13 @@
 
                 属性:
                 - firstValueAsTotal: 是否将首值作为汇总值
-                - lastValueAsSubtotal: 是否将末值作为小计值
-                - cornerRadius: 柱体圆角(default|small|large)
                 - gradient: 是否启用渐变填充
                 - connectorLine: false 时隐藏柱体连接线
-                - totalLabels: false 时隐藏汇总标签
 
                 子元素:
                 - chartConnectorLine: 柱体连接线样式
-                - chartTotalLabels: 汇总标签样式
                 - chartNegativeStyle: 负值柱样式
                 - chartTotalStyle: 汇总柱样式
-                - chartTitleText: 正值、负值和小计标题文本
                 - chartSubtotals: 小计节点列表
 
                 正值柱样式复用 chartPlot 下的 chartBars
@@ -3856,32 +4616,13 @@
         </xs:annotation>
         <xs:all>
             <xs:element name="chartConnectorLine" type="sml:ChartWaterfallConnectorLineType" minOccurs="0"/>
-            <xs:element name="chartTotalLabels" type="sml:ChartWaterfallTotalLabelsType" minOccurs="0"/>
             <xs:element name="chartNegativeStyle" type="sml:ChartWaterfallSeriesStyleType" minOccurs="0"/>
             <xs:element name="chartTotalStyle" type="sml:ChartWaterfallSeriesStyleType" minOccurs="0"/>
-            <xs:element name="chartTitleText" type="sml:ChartWaterfallTitleTextType" minOccurs="0"/>
             <xs:element name="chartSubtotals" type="sml:ChartWaterfallSubtotalsType" minOccurs="0"/>
         </xs:all>
         <xs:attribute name="firstValueAsTotal" type="xs:boolean" use="optional"/>
-        <xs:attribute name="lastValueAsSubtotal" type="xs:boolean" use="optional"/>
-        <xs:attribute name="cornerRadius" use="optional">
-            <xs:simpleType>
-                <xs:restriction base="xs:string">
-                    <xs:enumeration value="default"/>
-                    <xs:enumeration value="small"/>
-                    <xs:enumeration value="large"/>
-                </xs:restriction>
-            </xs:simpleType>
-        </xs:attribute>
         <xs:attribute name="gradient" type="xs:boolean" use="optional"/>
         <xs:attribute name="connectorLine" use="optional">
-            <xs:simpleType>
-                <xs:restriction base="xs:string">
-                    <xs:enumeration value="false"/>
-                </xs:restriction>
-            </xs:simpleType>
-        </xs:attribute>
-        <xs:attribute name="totalLabels" use="optional">
             <xs:simpleType>
                 <xs:restriction base="xs:string">
                     <xs:enumeration value="false"/>
@@ -3976,7 +4717,6 @@
                 图表额外配置
                 - chartRadar: 雷达图特有配置(可选), 仅雷达图使用
                 - chartSmooth: 平滑折线开关(可选), 适用于折线/面积/雷达/组合图
-                - chartStep: 阶梯折线开关(可选), 适用于折线/面积/组合图
                 - chartStack: 堆叠设置(可选), 适用于面积/条形/柱状/组合图
                 - chartBubble: 气泡图专用配置(可选), 仅气泡图使用
                 - chartWaterfall: 瀑布图全局配置(可选), 仅瀑布图使用
@@ -3986,7 +4726,6 @@
         <xs:all>
             <xs:element name="chartRadar" type="sml:ChartRadarType" minOccurs="0"/>
             <xs:element name="chartSmooth" type="sml:ChartLineSmoothType" minOccurs="0"/>
-            <xs:element name="chartStep" type="sml:ChartLineStepType" minOccurs="0"/>
             <xs:element name="chartStack" type="sml:ChartStackType" minOccurs="0"/>
             <xs:element name="chartBubble" type="sml:ChartBubbleType" minOccurs="0"/>
             <xs:element name="chartWaterfall" type="sml:ChartWaterfallType" minOccurs="0"/>
@@ -3996,7 +4735,7 @@
 
 
     <!-- ==================== 数据配置 ==================== -->
-    <xs:complexType name="ChartDataFieldType">
+    <xs:complexType name="ChartDataFieldType" mixed="true">
         <xs:annotation>
             <xs:documentation>
                 图表数据字段定义
@@ -4005,28 +4744,28 @@
                 - name: 字段名称(必需), 列标题或系列名称
                 - valueType: 数据值类型(string|number)
 
+                子元素: chartParsedValues 为解析后的数据项列表（可选）；CSV文本是输入数据，不要求同时提供该列表。
                 内容: CSV格式的数据值（逗号分隔）
                 - 用逗号 ', ' 分割值, 禁止传入 array
                 - 当 valueType="string" 时, 若字符串包含逗号需用双引号包裹, 如："a, b", c, d
                 - 当 valueType="number" 时, 直接用逗号分割数字, 如：1, 2, 3.5
             </xs:documentation>
         </xs:annotation>
-        <xs:simpleContent>
-            <xs:extension base="xs:string">
-                <xs:attribute name="name" type="xs:string" use="required"/>
-                <xs:attribute name="valueType" type="sml:ChartValueType" use="optional"/>
-            </xs:extension>
-        </xs:simpleContent>
+        <xs:sequence>
+            <xs:element name="chartParsedValues" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="valueType" type="sml:ChartValueType" use="optional"/>
     </xs:complexType>
 
-    <xs:complexType name="ChartDataDim2FieldType">
+    <xs:complexType name="ChartDataDim2FieldType" mixed="true">
         <xs:annotation>
             <xs:documentation>
                 图表第二维度字段
                 继承通用图表数据字段；role 仅用于气泡图，标识x、y、group、size字段角色
             </xs:documentation>
         </xs:annotation>
-        <xs:simpleContent>
+        <xs:complexContent mixed="true">
             <xs:extension base="sml:ChartDataFieldType">
                 <xs:attribute name="role" use="optional">
                     <xs:simpleType>
@@ -4039,7 +4778,7 @@
                     </xs:simpleType>
                 </xs:attribute>
             </xs:extension>
-        </xs:simpleContent>
+        </xs:complexContent>
     </xs:complexType>
 
     <xs:complexType name="ChartDataDim1Type">
@@ -4109,16 +4848,13 @@
                 - flipX: 水平翻转, 默认false
                 - flipY: 垂直翻转, 默认false
                 - alpha: 透明度 [0,1], 默认1
-                - ooxml: 是否按 Office OOXML 导入图语义渲染整张图表
 
                 子元素:
                 - chartTitle: 标题设置 (可选)
-                - chartSubTitle: 副标题设置 (可选)
                 - chartStyle: 图表样式 (可选)
                 - chartPlotArea: 绘图区配置 (必需)
                 - chartData: 数据容器 (必需)
                 - chartLegend: 图例配置(可选)
-                - chartTooltip: Tooltip 配置(可选)
                 - reflection: 倒影效果 (可选)
                 - shadow: 外阴影效果 (可选)
             </xs:documentation>
@@ -4126,16 +4862,15 @@
         <xs:complexType>
             <xs:all>
                 <xs:element name="chartTitle" type="sml:ChartMainTitleType" minOccurs="0"/>
-                <xs:element name="chartSubTitle" type="sml:ChartTitleType" minOccurs="0"/>
                 <xs:element name="chartStyle" type="sml:ChartStyleType" minOccurs="0"/>
                 <xs:element name="chartLegend" type="sml:ChartLegendType" minOccurs="0"/>
-                <xs:element name="chartTooltip" type="sml:ChartTooltipType" minOccurs="0"/>
                 <xs:element name="chartPlotArea" type="sml:ChartPlotAreaType" minOccurs="1"/>
                 <xs:element name="chartData" type="sml:ChartDataType" minOccurs="1"/>
                 <xs:element name="reflection" type="sml:ReflectionType" minOccurs="0"/>
                 <xs:element name="shadow" type="sml:ShadowType" minOccurs="0"/>
             </xs:all>
             <xs:attribute name="id" type="xs:string" use="optional"/>
+            <xs:attributeGroup ref="sml:ElementReferenceAttributes"/>
             <xs:attribute name="topLeftX" type="sml:XType" use="required"/>
             <xs:attribute name="topLeftY" type="sml:YType" use="required"/>
             <xs:attribute name="width" type="sml:PositiveSize" use="required"/>
@@ -4144,7 +4879,6 @@
             <xs:attribute name="flipX" type="xs:boolean" use="optional" default="false"/>
             <xs:attribute name="flipY" type="xs:boolean" use="optional" default="false"/>
             <xs:attribute name="alpha" type="sml:AlphaType" use="optional" default="1"/>
-            <xs:attribute name="ooxml" type="xs:boolean" use="optional"/>
         </xs:complexType>
     </xs:element>
 

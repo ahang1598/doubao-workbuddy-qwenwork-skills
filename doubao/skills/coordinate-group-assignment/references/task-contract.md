@@ -38,8 +38,21 @@
 python3 scripts/validate_task_graph.py path/to/task-plan.json
 ```
 
-脚本只校验 ID、依赖、循环和评分项覆盖等结构条件；任务粒度、日期可行性和分工公平性仍需人工检查。
+脚本校验 ID、依赖、循环、评分项覆盖及下述可选时长数值；任务粒度、日期可行性、正文一致性和分工公平仍需人工检查。
 
 ## 任务字段与依赖规则
 
 每项任务必须有 `task_id`、非空 `title`、`owner`、`acceptance_criteria`、`rubric_links`、`depends_on` 和 `status`。`depends_on` 只能引用同一任务图中存在的 ID，不得自依赖或形成循环。`owner` 可以是 `unassigned`，但不能缺失；`status` 只能是 `todo`、`doing`、`submitted`、`accepted` 或 `blocked`。
+
+## 可选汇报时长预算
+
+有汇报时长分配且保存 TaskPlan 时，在根级添加 `presentation_timing`；无汇报的旧任务图无需此字段。
+所有值用秒，有限数值，预算大于0，缓冲不小于0，每段大于0。`segments` 包含全部讲述和切换段；
+`buffer_seconds` 另计缓冲，不在分段重复计算。
+
+```json
+{"presentation_timing":{"budget_seconds":360,"buffer_seconds":20,"segments":[{"label":"背景","seconds":100},{"label":"分析","seconds":140},{"label":"结论与切换","seconds":100}]}}
+```
+
+`sum(segments.seconds) + buffer_seconds <= budget_seconds`，超出返回错误；未提供此字段时脚本不校验时长。
+此例只示字段，不规定任何作业的时长分配。

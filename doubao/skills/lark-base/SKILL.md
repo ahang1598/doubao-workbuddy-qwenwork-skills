@@ -1,6 +1,6 @@
 ---
 name: lark-base
-version: 1.5.7
+version: 1.5.8
 description: 多维表格：可视化表格数据库与业务系统，可搭建台账/进度/项目/订单/客户/排班等业务场景，具备多表联动、多视图、表单问卷、仪表盘、自动化工作流、行列权限；遇到 /record/ 记录分享链接时使用
 metadata:
   requires:

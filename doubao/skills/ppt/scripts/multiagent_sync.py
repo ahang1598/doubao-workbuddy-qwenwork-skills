@@ -567,11 +567,11 @@ CAP_TABLE_WITH_CHART = 8   # plan capacity (conservative): a table of > 8 rows l
 CAP_TABLE_ALONE = 20       # > 20 table rows do not fit one page at 12pt even alone
 CAP_CHARTS_WITH_TABLE = 2  # > 2 charts plus a table = 4+ blocks
 CAPACITY_MSG = "容量超了"
-_TABLE_RECIPES = ("row_table", "text_table", "table_block", "heat_matrix", "variance_table", "rank_table", "dumbbell_table",
+_TABLE_RECIPES = ("row_table", "text_table", "table_block", "heat_matrix", "variance_table", "dumbbell_table",
                   "distribution_table", "scorecard", "kpi_spark_table", "kpi_scorecard", "table_panel", "appendix")
 _TABLE_WORD = r"表|table|清单|名单|登记|register"
-_CHART_WORD = (r"折线|柱|条形|横向条|堆叠|面积|散点|气泡|饼|环形|瀑布|桥|矩阵图|热力|漏斗|雷达|"
-               r"columns|lines|bars|bubble|scatter|waterfall|bridge|donut|pie|area|risk_matrix|marimekko|treemap|slope|"
+_CHART_WORD = (r"折线|柱|条形|横向条|堆叠|面积|散点|气泡|饼|环形|瀑布|桥|矩阵图|热力|漏斗|"
+               r"columns|lines|bars|bubble|scatter|waterfall|bridge|donut|pie|area|risk_matrix|marimekko|slope|"
                r"dumbbell|fan|pareto|ridgeline|funnel|chart")
 _ROW_COUNT = re.compile(r"(?:全|共|约)?\s*(\d{1,3})\s*(?:行|条|家|项|个(?:公司|企业|对象|国家|品牌|产品|事件)|只股票|款)")
 
@@ -808,13 +808,13 @@ CHART_RELATIONS = {
     "expand": ("总量→展开", "左图一根柱 / 一段在右图或右表拆开：expand_panels + expand，被展开的段 accent、其余灰"),
     "slices": ("同一指标两个切面", "同一总量按两种维度切（按地区 / 按产品），柱位、年份、总计一致，同对象同色"),
     "stock_flow": ("结构→变化", "左 100% 堆叠讲份额，右桥图讲增量来自谁，两图分类与颜色一致"),
-    "multiples": ("同尺度小多图", "small_multiples 共用尺度 / 基准线 ref=，每格一个大数字 kpi="),
+    "multiples": ("并排多面板趋势", "panel_trends / panel_pair 共用口径对比各对象趋势，每栏一句结论"),
     "drivers": ("总量 + 驱动分解", "左大图总量，右侧 2–6 个驱动因子小图（同年份、最新期同色），或驱动树每个节点一张小图"),
     "chain": ("三栏论证链", "2–3 张图共用类别轴与配色，每张图的判断句小标题连起来 = 页标题"),
     "evidence": ("定量 + 定性互证", "左图右引述 / 访谈原话，原话引线连到图上那一段"),
 }
 _REL_ALIASES = {"展开": "expand", "drill": "expand", "切面": "slices", "两个切面": "slices", "结构变化": "stock_flow",
-                "结构→变化": "stock_flow", "小多图": "multiples", "small_multiples": "multiples", "驱动": "drivers",
+                "结构→变化": "stock_flow", "多面板": "multiples", "panel_trends": "multiples", "驱动": "drivers",
                 "驱动分解": "drivers", "论证链": "chain", "三栏": "chain", "互证": "evidence", "引述": "evidence"}
 
 
@@ -831,7 +831,7 @@ def relation_issues(pages):
         if not isinstance(r, dict) or not str(r.get("p", "")).isdigit() or r.get("chart") is False:
             continue
         rec = str(r.get("recipe", "")).split("/")[0].strip()
-        if rec in ("small_multiples", "baseline_panels", "shared_time", "shared_rows", "expand_row", "expand_bar",
+        if rec in ("shared_time", "shared_rows", "expand_row", "expand_bar",
                    "expand_segment", "pie_of_pie", "panel_trends", "panel_pair") and not r.get("rel"):
             continue   # the recipe itself is the relation
         _, tables, charts = _row_load(r)
@@ -1053,7 +1053,7 @@ def plan_check(directory):
            or (x == "roadmap" and not re.search(r"Range|甘特|起止", str(r.get("body", ""))))]
     if len(data) >= 8 and len(tbl) > max(2, 0.2 * len(data)):
         out.append(f"表格页偏多 {tbl}（{len(tbl)}/{len(data)} 个数据页）：表格只给精确值，论点要靠图——"
-                   "多对象 × 一个指标改条形 / 点图（rank_table 带 Bar）、两期改 dumbbell_table、两指标改 bubble_map、"
+                   "多对象 × 一个指标改条形 / 点图（row_table 带 Bar）、两期改 dumbbell_table、两指标改 bubble_map、"
                    "事件清单改 timeline；只留 1–2 页真正需要逐格读数的财务 / 估值表")
     import collections as _cc
     data_names = {k for k, v in g.items() if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", k)
@@ -1099,7 +1099,7 @@ def plan_check(directory):
                    f"每章一行 dict(p=章起始页, recipe=\"chapter_nav\", title=章名, chart=False, deps=[])"
                    "（Main 用 contents(..., current=第几章) 一行做，SECTIONS 的章起始页指向它），并在 plan.py 写 CHAPTER_DESCS")
     timey = [int(r["p"]) for r in allp if str(r.get("p", "")).isdigit()
-             and re.search(r"row_table|rank_table|dumbbell_table", str(r.get("recipe", "")))
+             and re.search(r"row_table|dumbbell_table", str(r.get("recipe", "")))
              and re.search(r"(?:逐年|历年|按年|年度|20\d{2}\s*[-–—~至到]\s*20\d{2}|季度|近\s*\d+\s*年).{0,30}(?:Bar|条|柱|趋势|增长)|"
                            r"(?:Bar|横条).{0,20}(?:年份|年度|季度)", f"{r.get('title', '')} {r.get('body', '')}")]
     if timey:
@@ -1677,10 +1677,10 @@ BUILDER_STALE = 540   # s without a heartbeat (t: refreshed by next, frame() and
 #                       before a builder's page is handed to someone else
 SUMMARY_SETTLE = 180   # s after the last research .done (all directions in) before the exec summary goes out anyway
 SUMMARY_SHARE = 0.7    # ... or once this share of the content pages after it is written
-_HEAVY_RECIPES = ("heat_matrix", "bubble", "scatter", "sankey", "mekko", "bridge", "waterfall", "small_multiples",
+_HEAVY_RECIPES = ("heat_matrix", "bubble", "scatter", "sankey", "mekko", "bridge", "waterfall",
                   "panel_pair", "mixed_columns_page", "kpi_charts_page", "four_columns", "columns_page", "diagram_page",
-                  "layered_area", "pie_of_pie", "ridgeline", "football", "sensitivity", "scorecard", "score_options",
-                  "treemap", "bump")
+                  "layered_area", "pie_of_pie", "ridgeline", "football", "scorecard", "score_options",
+                  "bump")
 #                       recipes Main never builds itself (it closes the deck: P1–P3, reviews, finish)
 
 

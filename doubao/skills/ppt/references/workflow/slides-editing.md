@@ -39,7 +39,7 @@
 
 **主原稿 PPTX**：导入成在线 Slides，导入结果就是之后编辑和交付的对象，不再回头动本地文件。
 
-> 主原稿或参考模板是 PPTX 时，拿到文件后第一步必须通过 lark-cli drive +import 导入在线 Slides。禁止先使用 python-pptx、解压 PPTX、LibreOffice、本地渲染或其他方式解析内容。导入完成后，通过服务端 XML 和 xml_inspect.py 理解原稿，需要查看原稿布局时再使用页面截图。导入失败时先排查导入问题，不得静默切换为本地解析后继续编辑。
+> 主原稿或参考模板是 PPTX 时，拿到文件后第一步必须通过 lark-cli drive +import 导入在线 Slides。禁止先使用 python-pptx、解压 PPTX、LibreOffice、本地渲染或其他方式解析内容。导入完成后，通过服务端 XML 和 xml_inspect.py 理解原稿。导入失败时先排查导入问题，不得静默切换为本地解析后继续编辑。
 
 ```bash
 lark-cli drive +import --file "./<deck>.pptx" --type slides --json
@@ -123,16 +123,7 @@ python3 scripts/xml_inspect.py --input "./source.xml" --slide-id "$SID" --mode r
 
 ### 1.4 按需理解原稿布局
 
-XML 内容与结构摘要用于定位页面，content 模式读取页面文字和数据，raw XML 确认对象结构。需要理解原稿布局时，可按需使用[截图](../cli/lark-slides-screenshot.md)查看相关页面。
-
-```bash
-# 单页传一个 --slide-id；多页重复该参数，单次最多 8 页
-lark-cli slides +screenshot \
-  --presentation "$PRES" \
-  --slide-id "$SID_1" \
-  --slide-id "$SID_2" \
-  --output-dir ./screenshots/
-```
+XML 内容与结构摘要用于定位页面，content 模式读取页面文字和数据，raw XML 确认对象结构。
 
 记录页数/页序、章节、主要文本和数据、图片/图表分布、字体/配色/对齐。内容保护任务保存文本与数据快照；视觉任务保留 `<p>`、`<note>`、表格单元格和图表数据的完整字符串，内容任务另列保护项及允许新增/改写的字段。保护项必须带语义锚点并保留完整表达、来源和结论，不能只存摘要或无上下文的数字。“更多/更少”任务记录修改前数量或覆盖页面。
 
@@ -236,6 +227,7 @@ lark-cli api GET "/open-apis/drive/v1/medias/<file_token>/download" --output "<f
 | **跨页统一改某个属性**（整份换字体、换配色等全局改写） | [`+update-slide`](../cli/lark-slides-update-slide.md)（每页一次） | 没有字段级 patch，逐块 `block_replace` 代价高；把受影响的页逐页整页覆盖更省事 |
 | 多页版式重建、整页坐标重排 | [`+update-slide`](../cli/lark-slides-update-slide.md)（每页一次） | 原地整页覆盖，`slide_id` 和页序不变，不生成新链接 |
 | 添加或修改页面切换动画 | [`+update-slide`](../cli/lark-slides-update-slide.md)，保留原页其他内容，修改 `<animation>` 后整页写回 | 页面级配置；具体写法见 quick ref「[animation 页面切换](../xml/xml-schema-quick-ref.md#animation-页面切换)」 |
+| 添加或修改元素动画 | [`+update-slide`](../cli/lark-slides-update-slide.md)，完整保留 `<data>` 中被引用元素的 `refId` 与 `<animation><timeline>` | `targetRef` 只能指向同页直接 data 元素的 `refId`；整页覆写时省略 timeline 会保留既有元素动画，显式 `<timeline/>` 才清空。具体写法见 quick ref 的「元素动画 timeline」。 |
 | 追加新页 | [`+add-slide`](../cli/lark-slides-add-slide.md)，插到某页前加 `--before-slide-id` | 省略 `--before-slide-id` 就是追加到末尾 |
 | **删除整页** | [`+delete-slide`](../cli/lark-slides-delete-slide.md) | **不可逆**（可走 `+history-revert` 回滚），删前先确认这页确实不要了；一份 deck 至少得留一页 |
 
@@ -243,7 +235,7 @@ lark-cli api GET "/open-apis/drive/v1/medias/<file_token>/download" --output "<f
 
 ### 6.2 XML 与写入
 
-动手前必读 [`xml-schema-quick-ref.md`](../xml/xml-schema-quick-ref.md)、涉及选择、修改字体时还必读 [`fonts.md`](../xml/fonts.md)。不要编 ID；转义 `& < >`；禁用 emoji，语义图标使用 IconPark；新增页补演讲者备注 `<note>`，整页重建保留原演讲者备注。除非用户要求换风格，新元素复用原稿字体、层级、配色、留白和对齐轴。
+动手前必读 [`xml-schema-quick-ref.md`](../xml/xml-schema-quick-ref.md)、涉及选择、修改字体时还必读 [`fonts.md`](../xml/fonts.md)。不要编服务端持久 `id`；元素动画使用当前页唯一的 `refId` / `targetRef`，并在整页覆写时保持这对引用关系。转义 `& < >`；禁用 emoji，语义图标使用 IconPark；新增页补演讲者备注 `<note>`，整页重建保留原演讲者备注。除非用户要求换风格，新元素复用原稿字体、层级、配色、留白和对齐轴。
 
 编辑时只修改本轮授权的字段。其余内容沿用原稿，保留原值、单位、关联关系和完整含义；视觉任务保留原有文字与数据，授权新增内容不得覆盖原稿内容。
 
@@ -304,10 +296,9 @@ lark-cli slides +delete-slide --presentation "$PRES" --slide-id "$SID"
 
 - [lark-slides-replace-slide.md](../cli/lark-slides-replace-slide.md) — `+replace-slide` 命令、parts 字段、合法根元素、报错（编辑主命令，细节都在这）
 - [lark-slides-update-slide.md](../cli/lark-slides-update-slide.md) — 整页原地覆盖（多页就每页各跑一次）
-- [lark-slides-xml-presentation-slide-get.md](../cli/lark-slides-xml-presentation-slide-get.md) — 单页读取
 - [lark-slides-add-slide.md](../cli/lark-slides-add-slide.md) — 追加/插入新页（`--before-slide-id` 定位）
 - [lark-slides-delete-slide.md](../cli/lark-slides-delete-slide.md) — 删除整页（不可逆）
-- [lark-slides-xml-presentations-get.md](../cli/lark-slides-xml-presentations-get.md) — `+xml-get` 回读全文到本地文件
+- [lark-slides-xml-presentations-get.md](../cli/lark-slides-xml-presentations-get.md) — `+xml-get` 回读全文或单页到本地文件
 - [lark-slides-media-upload.md](../cli/lark-slides-media-upload.md) — 上传图片拿 `file_token`
 - [xml-schema-quick-ref.md](../xml/xml-schema-quick-ref.md) — XML 元素与属性速查
 - [validation-xml.md](validation-xml.md) — 写入结果与按需读取

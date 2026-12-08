@@ -132,6 +132,9 @@
   "risk": {
     "HIT": "risk.hit"
   },
+  "clarification": {
+    "OBSERVED": "clarification.observed"
+  },
   "stop": {
     "OBSERVED": "stop.observed"
   }
