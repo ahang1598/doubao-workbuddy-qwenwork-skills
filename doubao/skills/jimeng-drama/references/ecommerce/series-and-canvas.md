@@ -87,7 +87,7 @@ Checkpoint 3（资产入画布与确定性排版）和 Checkpoint 4（报价/余
    cd '<剧名>' && jimeng-novel transcribe out/E01.mp4 --text-file out/E01.lines.txt --srt out/E01.srt --wait 180
    cd '<剧名>' && jimeng-novel compose --clips-file out/E01/clips.txt --srt out/E01.srt --out out/E01.mp4
    ```
-3. **成片文件直交与回挂画布**：先直接把最终 `out/E01.mp4` 视频文件交付给用户在对话内播放下载，再上传绑定为 `E01/成片` 节点并运行 `canvas_layout.py` 自动排入「第1集分镜」组首位：
+3. **成片文件直交与回挂画布**：先直接把最终 `out/E01.mp4` 视频文件交付给用户在对话内播放下载，再上传绑定为 `E01/成片` 节点并运行 `canvas_layout.py` 自动排入「第1集分镜」组最右末端：
    ```bash
    cd '<剧名>' && jimeng-novel resource upload --file 'out/E01.mp4' --wait 60 -j
    cd '<剧名>' && jimeng-novel node create --key 'E01/成片' --input '{"type":"video","name":"第1集成片","assetId":"<assetId>"}'

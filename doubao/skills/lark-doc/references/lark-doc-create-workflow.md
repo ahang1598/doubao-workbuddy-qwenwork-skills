@@ -4,7 +4,7 @@
 
 本工作流统一处理飞书云文档创建：
 
-- **从零创作 / 基于原文改写后另建新稿**。进入[“创作与改写新稿”](#创作与改写新稿)，依次完成 **理解需求与用户过往写作风格 → 收集素材 → 内容与排版共同规划 → 生成 XML 并对照验稿 → 创建并按需回读 → 交付**。基于原文改写时，在 Step 1 读取原文并明确保留要求，再按 Step 2 获取历史样文。
+- **从零创作 / 基于原文改写后另建新稿**。进入[“创作与改写新稿”](#创作与改写新稿)，依次完成 **理解需求与用户过往写作风格 → 收集素材 → 内容与排版共同规划 → 生成 Markdown 或 XML 并对照验稿 → 创建并按需回读 → 交付**。基于原文改写时，在 Step 1 读取原文并明确保留要求，再按 Step 2 获取历史样文。
 - **在原文档上改写**：走 [`+update`](lark-doc-update.md)，同样先读取历史样文并模拟用户风格，只修改用户要求的范围。
 - **创建空文档 / 原样导入完整内容**：直接使用 [Shortcut](#shortcut)；需要改写原文后再创建时，按上面的“创作与改写新稿”流程执行。
 
@@ -109,7 +109,7 @@
 
 **重要说明：**
 
-在理解 Step 2 中写作风格的基础上，规划排版与可视化。可视化必须服务于写作风格，本步骤中提供了一些可视化建议，但若用户过往写作风格中已经体现了明显的可视化特征，则不允许与用户风格冲突，例如，如果用户完全不是用某项可视化效果，那么在后续写作中也不应该使用。
+在理解 Step 2 中写作风格的基础上，规划排版与可视化。在本步骤一次性判断全文是否需要可视化。需要时，确定每处要表达的信息、呈现形式、位置以及需保留的样式或交互，供 Step 5 选择生成格式。可视化必须服务于写作风格，本步骤中提供了一些可视化建议，但若用户过往写作风格中已经体现了明显的可视化特征，则不允许与用户风格冲突，例如，如果用户完全不是用某项可视化效果，那么在后续写作中也不应该使用。
 
 #### 正文标题层级与编号
 
@@ -120,10 +120,6 @@
 - **无编号**。正文标题省略 `seq` 和文字编号。
 - **自动阿拉伯层级**。适用于 `1 → 1.1 → 1.1.1 → 1.1.1.1`。所有参与编号的正文标题均写 `seq="auto"`。标题文本只写标题内容，序号由系统生成。
 - **手写编号**。适用于 `一、→（一）→1.→（1）` 或 `01、02` 等写法。所有正文标题省略 `seq` 属性。使用中文层级时，按该体系逐层展开，避免接入 `1.1`、`1.1.1` 等阿拉伯小数层级。
-
-#### 生成文档的必读分支
-- XML：进入 XML 制作前，先读[XML 制作指导](lark-doc-xml.md)
-- 凡是需要制作html-block，**必须**同时读取 [HTML block 视觉与文字指导](lark-doc-html-block.md)。
 
 #### 表达载体与图型建议
 
@@ -177,7 +173,7 @@
 
 ##### 原生表的载体与列宽建议
 
-比较表、执行矩阵和清单使用原生能力，不用HTML重造表格或加编辑按钮代替原生。表头、强调、对齐和布局参照样文；没有相应依据时，可用浅灰表头、局部加粗和顶端对齐。列宽按正文实际可用宽度适配，用XML的colgroup/colwidth明确分配。固定列宽不是自动适配100%；仅在实际无法容纳时调整布局，不因默认示例改变样文的表格结构。
+比较表、执行矩阵和清单使用原生能力，不用HTML重造表格或加编辑按钮代替原生。表头、强调、对齐和布局参照样文；没有相应依据时，可用浅灰表头、局部加粗和顶端对齐。列宽按正文实际可用宽度适配，需要明确分配列宽时用 XML 的 `colgroup`/`colwidth`。固定列宽不是自动适配100%；仅在实际无法容纳时调整布局，不因默认示例改变样文的表格结构。
 
 ##### 引用、提示与阅读节奏建议
 
@@ -198,11 +194,12 @@ blockquote用于确有引用性质的原话、邮件、话术或示例文案。�
 
 ### Step 5：生成 release candidate。
 
-按 Step 2–4 已确定的内容与呈现方式，直接生成完整 XML。采用样文时，重读本次的 `writing-style.md`，将其与本次事实共同用于写作。
+按 Step 2–4 已确定的内容与呈现方式，为整篇 release candidate 选择一种格式。采用样文时，将本次要重读的 `writing-style.md` 与所选格式需要的指南并发读取，结合样文和本次事实写作。
+
+- **Markdown**。如果 Markdown 能完整承载正文和 Step 4 定下的呈现要求（如标题、段落、列表、普通表格和图片），读取 [Markdown 格式参考](lark-doc-md.md)，生成 Markdown 格式的 release candidate。
+- **XML**。如果 Markdown 无法完整承载其中任一项要求，按 Step 4 已定的方案读取指南。仅需自动标题编号、指定表格列宽等原生 XML 能力时，格式指南只读 [XML 制作指导](lark-doc-xml.md)。需要制作画板或 HTML block 时，并发读取 XML 制作指导和对应的可视化章节。画板读取[画板工作流](lark-doc-visualization.md#lark-doc-whiteboard)，HTML block 读取[视觉与文字指导](lark-doc-visualization.md#lark-doc-html-block)。读完所需指南后，生成 XML 格式的 release candidate。涉及 HTML block 时，在编写 HTML/CSS 或写入 `.html` 文件前完成读取。
 
 若 `writing-style.md` 中有与本次任务主题相关的样文片段，则严格仿写其文档结构，以及表达顺序、长短句搭配、停顿、分支组织、block 用法等个人写作风格；若 `writing-style.md` 中的片段与本次任务主题差异较大，那么仅仿写表达顺序、长短句搭配、停顿、分支组织、block 用法等个人写作风格，而不用严格遵照样文的文档结构。原作者的习惯性语病不作为语言校对中的待修复项。
-
-**HTML block 制作前置检查：**本次方案若包含需要新建或重新排版的`html5-block`，在编写任何 HTML/CSS 或调用 Write 写入 `.html` 文件前，必须完整读取 [HTML block 视觉与文字指导](lark-doc-html-block.md)。
 
 在不与用户写作习惯冲突的前提下，也要关注以下方面：
 - **句段逻辑**：每个段落集中表达一个中心意思，句与句、段与段之间必须明确体现并列、递进、转折、因果、时间或总分关系；不得出现无衔接跳转、前后矛盾或结论缺少依据。
@@ -211,20 +208,18 @@ blockquote用于确有引用性质的原话、邮件、话术或示例文案。�
 - **表达一致**：同一对象、动作和状态全文同名；
 - **不默认在文末使用参考文档列表**，除非用户要求，或者用户写作风格中有体现。
 
-将 Step 3 拟定的主标题写入唯一的 `<title>`，并按 Step 4 的规划写入正文标题层级与编号。原生内容使用已有标题层级、加粗、列表和对齐，不虚构字体大小或 CSS 参数。
+Step 3 拟定的主标题在创建 Markdown 文档时通过 `--title` 传入，使用 XML 时写入唯一的 `<title>`。正文标题层级与编号按 Step 4 的规划写入。原生内容使用已有标题层级、加粗、列表和对齐，不虚构字体大小或 CSS 参数。
 
-下文的 `draft_cwd` 为本次执行 CLI 的可写目录，`work_dir` 为其中本次任务独占的相对子目录，`draft_path` 为草稿相对 `draft_cwd` 的路径，含 `work_dir` 前缀（例如 `draft/draft.xml`）。
+下文的 `draft_cwd` 为本次执行 CLI 的可写目录，`work_dir` 为其中本次任务独占的相对子目录，`draft_path` 为草稿相对 `draft_cwd` 的路径，含 `work_dir` 前缀（例如 `draft/draft.md` 或 `draft/draft.xml`）。
 
-1. 公开网络图片使用 `<img href="URL"/>`；已有本地图片使用 `<img path="@./downloads/image.png"/>`；画板使用 `<whiteboard type="svg" path="@./<work_dir>/diagram.svg"/>` 并遵循[`画板工作流`](lark-doc-whiteboard.md)；HTML 使用 `<html5-block path="@./<work_dir>/widget.html"/>` 并遵循[`拓展标签`](lark-doc-xml-extended-blocks.md)。
-2. 直接在 `<draft_cwd>/<draft_path>` 创建并写入完整的 XML 文档草稿。新建资源建议放 `<draft_cwd>/<work_dir>`，已有资源可原地复用。CWD 内优先用相对路径，其他位置用允许访问的绝对路径。XML 内相对资源先查 CWD，仅文件不存在时回退到 XML 所在目录。
-3. 首次写入后，发现 XML 语法问题时只修复最小范围，不无故重写正确内容。
+1. 使用 XML 时，公开网络图片使用 `<img href="URL"/>`；已有本地图片使用 `<img path="@./downloads/image.png"/>`；画板使用 `<whiteboard type="svg" path="@./<work_dir>/diagram.svg"/>` 并遵循[`画板工作流`](lark-doc-visualization.md#lark-doc-whiteboard)；HTML 使用 `<html5-block path="@./<work_dir>/widget.html"/>`，按 Step 5 的 HTML block 指导制作。
+2. 直接在 `<draft_cwd>/<draft_path>` 按所选格式写入完整文档草稿。新建资源建议放 `<draft_cwd>/<work_dir>`，已有资源可原地复用。CWD 内优先用相对路径，其他位置用允许访问的绝对路径。XML 内相对资源先查 CWD，仅文件不存在时回退到 XML 所在目录。
+3. 首次写入后，发现语法问题时只修复最小范围，不无故重写正确内容。
 4. 对照用户本次要求、材料依据与内容安排核对内容与事实。本次采用样文时，重读 `writing-style.md`，对照样文核对草稿的主标题、结构、详略、措辞、正文标题层级与编号和 block 用法。检查是否被默认摘要、结尾总结、列表、高亮块或文末参考文档列表覆盖。按本次要求和事实依据局部修正偏差。
 
-### Step 6：创建文档并处理局部失败。
+### Step 6：创建文档。
 
-1. 按[创建命令](#创建命令)使用同一个 `draft_path` 创建文档并读取响应。创建成功、响应无影响交付的异常且无需按下文验收时，直接交付。
-2. 用户明确要求验收时，执行相应检查。本次采用样文时，按 [`+fetch`](lark-doc-fetch.md) 回读仿写范围，对照 `writing-style.md` 核对风格。仿写整篇结构时回读全文。有标题编号要求时，核对实际显示的编号及其属性。
-3. 创建结果存在影响交付的 warning、局部资源失败或回读发现风格偏差时，按 [`+update`](lark-doc-update.md) 对已创建文档做最小范围修复。修复风格后回读相应范围验证。
+按[创建命令](#创建命令)使用同一个 `draft_path` 创建文档并读取响应。`--doc-format` 与 Step 5 的候选稿一致，分别为 `markdown` 或 `xml`。创建成功、响应无影响交付的异常且无需验收时，直接交付。
 
 ### Step 7：交付。
 
@@ -238,16 +233,16 @@ blockquote用于确有引用性质的原话、邮件、话术或示例文案。�
 
 ### 创建命令
 
-从 XML（默认）或 Markdown 内容创建一个新的飞书云文档；[“创作与改写新稿”流程](#创作与改写新稿)默认使用 XML，仅在用户明确要求使用 Markdown 或原样导入 Markdown 时使用 Markdown。
+从 XML 或 Markdown 内容创建一个新的飞书云文档。[“创作与改写新稿”流程](#创作与改写新稿)使用 Step 5 选定的格式，原样导入时使用原文格式。
 
-写入前必须按 `--doc-format` 读取对应格式参考：`xml` 读取 [`lark-doc-xml.md`](lark-doc-xml.md)，`markdown` 读取 [`lark-doc-md.md`](lark-doc-md.md)；Markdown 中使用 XML 扩展标签时还须读取 `lark-doc-xml.md`。
+写入前必须按 `--doc-format` 读取对应格式参考：`xml` 读取 [`lark-doc-xml.md`](lark-doc-xml.md)，`markdown` 读取 [`lark-doc-md.md`](lark-doc-md.md)；Markdown 中使用 XML 扩展标签时，并发读取 Markdown 和 XML 两份格式参考。
 
 #### 命令
 
 ```bash
 # 简单内容优先使用 `--content -`，文件导入如下：
 lark-cli docs +create --doc-format xml --content "@<XML 文件相对路径>"
-lark-cli docs +create --doc-format markdown --content "@./draft.md"
+lark-cli docs +create --doc-format markdown --title "<文档标题>" --content "@./draft.md"
 ```
 
 #### 返回值
@@ -283,7 +278,7 @@ lark-cli docs +create --doc-format markdown --content "@./draft.md"
 |`--title`|否|文档标题，Markdown 导入时使用；XML 创建推荐在 `--content` 开头写 `<title>...</title>`；多个标题仅保留第一个|
 |`--content`|视情况|文档内容（XML 或 Markdown 格式）；不传 `--content` 时必须传 `--title`|
 |`--reference-map`|否|结构化 `reference_map` JSON object；必须与 `--content` 一起使用。普通写入优先把结构写在正文里；该参数主要用于保留或回放已有 `document.reference_map`。支持直接 JSON、任务独占目录内的相对 `@file`，或 `-` 从 stdin 读取。|
-|`--doc-format`|否|CLI 与语义创作均默认 `xml`，并建议显式传入；仅用户明确要求 Markdown 或保真导入 Markdown 时使用 `markdown`。不要混用完整的 XML 与 Markdown 文档格式；Markdown 中允许使用文档已定义的 XML 扩展标签。|
+|`--doc-format`|否|CLI 默认 `xml`，建议按实际内容格式显式传入 `markdown` 或 `xml`。不要混用完整的 XML 与 Markdown 文档格式；Markdown 中允许使用文档已定义的 XML 扩展标签。|
 |`--parent-token`|否|父文件夹或知识库节点 token（与 `--parent-position` 互斥）|
 |`--parent-position`|否|父节点位置，如 `my_library`（与 `--parent-token` 互斥）|
 

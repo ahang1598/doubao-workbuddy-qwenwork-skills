@@ -6,9 +6,9 @@
 
 - 平台目录：`doubao/`
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
-- 当前索引条目数：277
-- 当前索引文件数：4572
-- 最近变更：[2026-12-08-180008](doubao/change-logs/2026-12-08-180008.md) - Doubao 本次同步新增 23 个文件、修改 339 个文件、删除 66 个文件。 新增条目：skills/doubao-visualization。 移除条目已归档：skills/browser-use, skills/browser-use-automation, skills/computer-use-automation, skills/ge...
+- 当前索引条目数：280
+- 当前索引文件数：4573
+- 最近变更：[2026-12-10-142721](doubao/change-logs/2026-12-10-142721.md) - Doubao 本次同步新增 13 个文件、修改 46 个文件、删除 12 个文件。 新增条目：skills/doubao-rta-visualization, skills/ecom-copilot-product-detail-skill, skills/ecom-copilot-search-res-skill, skills/seed-music...
 
 ## 数据来源
 
@@ -148,7 +148,8 @@
 | doubao-record | `doubao/skills/doubao-record` | skill | 1 | 「录音转写」技能：现场录制会议、课堂、通话、口述或外放声音，实时转文字并出纪要。未附音频文件或链接时直接开录；已附音频文件不走此技能。支持录音中查询；选中本技能无其他输入直接开录。 |
 | doubao-reference-audit | `doubao/skills/doubao-reference-audit` | skill | 3 | 用于用户提交论文、学位论文或参考文献清单后，系统审查参考文献真实性、题录准确性、文内—文后对应关系以及正文主张是否得到被引文献支持，并生成专业、清晰、可直接指导修改的论文引用审计报告与飞书文档。用户要求“论文审计”“参考文献检查”“引用核对”“引用是否支持观点”“检查错引、过度推断或二手转引”时使用。开放主题综述、普通论文精读、论文代写或仅做语言润色时不使用。 |
 | doubao-research-proposal | `doubao/skills/doubao-research-proposal` | skill | 14 | 用于国自然、国社科等基金申请、开题报告、博士后/人才计划、研究计划书等学术提案的撰写、审查和优化；当用户需要基于已有研究成果形成立项书、区分事实与 AI 建议、检查任务书一致性、补强论证逻辑时使用。 |
-| doubao-sentiment-tracker | `doubao/skills/doubao-sentiment-tracker` | skill | 6 | 当用户在网页端或电脑客户端需要进行舆情监控、调研、社交媒体反馈收集、用户评价、品牌声量追踪时使用。支持微博、知乎、即刻、脉脉、B站、抖音.等多平台的舆情搜索、内容筛选和原始帖子溯源。注意：判断用户所处平台是手机端时，禁止触发这个skill。 |
+| doubao-rta-visualization | `doubao/skills/doubao-rta-visualization` | skill | 4 | 当回答需要内嵌可视化或展示图文混排结果时使用。适合数据图表、流程架构、关系图解、时间线、算法演示、参数交互和二维动画等场景。统一通过 HTML renderer 使用 HTML、SVG、Canvas 2D 和 ECharts，提供手机端、PC 端及基础风格规范；直接内嵌展示，不交付 HTML 文件。 |
+| doubao-sentiment-tracker | `doubao/skills/doubao-sentiment-tracker` | skill | 6 | 当用户在网页端、电脑客户端或手机端需要进行舆情监控、调研、社交媒体反馈收集、用户评价、品牌声量追踪时使用。支持微博、知乎、即刻、脉脉、B站、抖音.等多平台的舆情搜索、内容筛选和原始帖子溯源。 |
 | doubao-shortvideo-writing | `doubao/skills/doubao-shortvideo-writing` | skill | 6 | 仅当用户明确需要3分钟以内的短视频分镜、拍摄脚本、逐镜头脚本、storyboard、镜头表、视频脚本表格，或需要把选题、口播稿、文案、产品信息、营销卖点、活动信息、已有脚本改成可拍摄的短视频分镜时使用。不要用于小红书图文笔记、公众号文章、论文/学术写作、翻译、润色、摘要、标题库、账号定位、直播话术、评论区话术、平台运营报告或无需镜头拆解的普通口播稿；即使用户说“使用这个 Skill/按这个 Skill 来”，也必须先判断是否需要可... |
 | doubao-stock-screening | `doubao/skills/doubao-stock-screening` | skill | 9 | 根据用户给定的业务范围、财务指标或其他条件筛选上市公司，说明入选原因并按要求排序。适用于建立股票池和复筛已有名单；不用于交易执行、自动监控或单公司完整估值。 |
 | doubao-tiktok-ads-analyst | `doubao/skills/doubao-tiktok-ads-analyst` | skill | 6 | 分析 TikTok Ads 投放数据，解读核心指标、趋势、漏斗、受众与视频素材，提供预算与优化建议。支持用户提供的离线数据或平台关联取数；单纯查询和实际广告配置变更由相邻能力处理。 |
@@ -156,7 +157,6 @@
 | doubao-ui-design | `doubao/skills/doubao-ui-design` | skill | 167 | 豆包官方 UI 设计：用于可评审网页或移动端界面，并交付设计说明与可运行原型。覆盖官网、Landing、Dashboard、B 端后台、App、小程序、H5、活动页、设计展板、数据大屏的设计、改版、还原。海报/配图交 doubao-creative-design；完整应用交 doubao-app-builder；只编辑飞书文档交 lark-doc。 |
 | doubao-ultimate-guide | `doubao/skills/doubao-ultimate-guide` | skill | 64 | 统一攻略创作总控 Skill：根据用户需求路由到旅游攻略、健身攻略、美食烹饪教程、游戏攻略四个分支。短攻略直接对话输出即可，长攻略或需要分享时才创建飞书/Lark 文档。适用于旅行行程、训练健身、菜谱烹饪、游戏实战攻略等中文攻略类创作；不适用于泛资讯、商业分析、医疗诊断、金融投资、法律意见、纯文案包装、无明确攻略目标或不安全/违规请求。 |
 | doubao-visual-creative | `doubao/skills/doubao-visual-creative` | skill | 29 | 输出品牌、时尚、空间、包装、文旅 IP、活动视觉等设计企划案，交付高视觉密度 PPT/飞书 Slides（也叫 lark-slide-pro）或飞书文档；也支持只要生图/只要提示词、以及文档载体；延续修改同样触发。不用于普通汇报 PPT、数据图表、视频、前端与纯格式转换。 |
-| doubao-visualization | `doubao/skills/doubao-visualization` | skill | 4 | 当回答需要内嵌可视化或展示图文混排结果时使用。适合数据图表、流程架构、关系图解、时间线、算法演示、参数交互和二维动画等场景。统一通过 HTML renderer 使用 HTML、SVG、Canvas 2D 和 ECharts，提供手机端、PC 端及基础风格规范；直接内嵌展示，不交付 HTML 文件。 |
 | doubao-wealth-planning | `doubao/skills/doubao-wealth-planning` | skill | 42 | 为个人或家庭分析现金流、应急资金、债务、保障、教育和养老目标，并制定财富规划或年度复盘。涉及当地规则或资产配置时核对辖区与风险承受能力；不替代持牌投资、税务、保险或法律意见。 |
 | doubao-wechat-writing | `doubao/skills/doubao-wechat-writing` | skill | 12 | 生成、润色、改写、策划和评估非商业微信公众号文章，并在用户明确要求时上传至微信公众号、保存草稿、发送预览或发表。写公众号稿、标题、排版、配图、文章评估，或要求上传、预览、发布到微信公众平台时使用。正式成品先以飞书在线文档交付。 |
 | douyin-live-inspect | `doubao/skills/douyin-live-inspect` | skill | 281 | 抖音、小红书、B 站直播实时质检与视频单项、批量质检，识别画面、话术及内容风险。支持按品牌或账号名查找抖音直播间，按直播间和日期查询本机历史报告中的商品、报价与二创片段；交付质检报告及含评分的内容复盘与优化建议。 |
@@ -164,6 +164,8 @@
 | draft-policy-from-rules | `doubao/skills/draft-policy-from-rules` | skill | 1 | Use when the user needs 制度修订、条款起草、规则整理成制度、上位依据对照、章节归类重组、制度优化建议、合并拆分边界判断或变化点汇总 from scattered rules, superior requirements, current制度文本, business plans,口头规则 or整改要求. |
 | dreamina-canvas-cli | `doubao/skills/dreamina-canvas-cli` | skill | 26 | 通过即梦（dreamina-canvas）完成图片、视频、音频与 3D 模型创作及即梦画布管理，涵盖授权、生成、编辑与结果交付，支持文生图、图生图、文生视频、多模态参考视频、首尾帧视频、智能配音、音乐生成、文生 3D 与图生 3D。用户提出图片、视频、音频、3D 模型、影视或短剧等创作需求，或明确提到即梦、Dreamina、上传参考素材或查看生成进度时，先阅读此 Skill。 |
 | earned-value-mgmt | `doubao/skills/earned-value-mgmt` | skill | 7 | When the user wants to track the financial progress of a large project. Also use when the user mentions "EVM," "Cost Performance Index (CPI)," "Schedule Performance Index (SPI)," "Estimated at Completion (EAC)," or "p... |
+| ecom-copilot-product-detail-skill | `doubao/skills/ecom-copilot-product-detail-skill` | skill | 1 | 用于豆包电商商品详情页中的继续追问场景。当用户基于当前商品详情页询问价格优惠、是否划算、尺码规格、材质参数、物流发货、服务保障、评价口碑、差评风险、适用建议、与前序浏览商品对比，或要求基于当前商品做搭配推荐、同款/类似款推荐、平替推荐时触发。订单、退款、售后进度、物流单号等交易履约问题不使用本技能。 |
+| ecom-copilot-search-res-skill | `doubao/skills/ecom-copilot-search-res-skill` | skill | 1 | 用于豆包电商搜索结果页中的继续追问场景。当用户基于当前搜索结果页继续找商品、调整筛选或排序、缩小范围、找平替、找同款或类似款，或追问页内商品详情、优惠、尺码、材质、服务、评价，或查询订单、发起售后时触发。 |
 | education-content-iteration | `doubao/skills/education-content-iteration` | skill | 1 | Use when the user asks to revise, diagnose, structure, generate, or iteratively polish educational content such as 教学文本、教案修改、课件大纲、课程表述、题目练习、刷题陪练或讲座框架，并提到文本润色、格式对齐、用户反馈、定稿、优化表述、按样例修改等场景。 |
 | equity-technical-analysis | `doubao/skills/equity-technical-analysis` | skill | 7 | 对股票或股票池执行可复算的技术诊断、技术条件筛选与信号后表现统计。当用户询问均线、MACD、背离、量价、形态、支撑压力、多周期冲突、按技术条件选股，或统计技术信号后续表现时使用；涉及已有持仓的具体买卖/仓位计划时转 portfolio-trading-decision，涉及显著性检验、参数寻优或可交易回测时转 quant-research。 |
 | evaluation-evidence-synthesis | `doubao/skills/evaluation-evidence-synthesis` | skill | 1 | 用于已有明确评价对象、指标或判断标准，并需把报告、访谈、表格或图片中的证据整理成可追溯评价结论、问题和风险说明的场景。无评价标准或仅需一般数据分析时不使用。 |
@@ -197,7 +199,7 @@
 | inspect-excel-before-work | `doubao/skills/inspect-excel-before-work` | skill | 1 | Use when 用户要求基于新版Excel或附件做分析、计算、填报、汇总、抽取、回填或导出，并出现“先看表头”“确认字段口径”“核对sheet结构”“样本抽查”“跨文件校验”“模板识别”“发现异常先确认”等信号，尤其适用于多sheet、多版本、多附件或模板变更。 |
 | internship-recruiting-tracker | `doubao/skills/internship-recruiting-tracker` | skill | 16 | 当用户请求实习或校园招聘跟踪、职位描述匹配、截止日期提醒、申请计划、简历差距审查、跟进消息或实习校招提醒时，使用本技能。 |
 | jianying-create | `doubao/skills/jianying-create` | skill | 6 | 用户说“使用剪映 MCP”或要列出、查找、打开剪映草稿时，先加载本技能。豆包当前任务在云电脑时，直接请用户手动切换到「本地电脑」，暂停搜索和调用剪映工具，也不自行切换执行环境或尝试其他设备。用户提出“剪映”“剪辑”“剪视频”“制作视频”等明确创作或编辑需求，或询问剪映反馈入口时，也使用本技能。支持多轨道与画布创作、Seedance 素材生成、口播去水词、智能包装、解说制作、按稿粗剪、字幕修改、批量切片与多版本剪辑、项目检索、剧本与... |
-| jimeng-drama | `doubao/skills/jimeng-drama` | skill | 94 | 仅当用户明确提到「即梦」品牌（含 Dreamina、即梦画布、即梦短剧等品牌称谓）时才路由到本技能；未提及该品牌的通用短剧、漫剧或影视创作需求不适用。命中后，从故事或剧本开始，完成短剧与漫剧的剧本创作、角色和场景设计、分镜规划、图片与视频生成以及成片合成，支持在即梦画布中管理节点、素材和生成任务。其定位为内置的专业短剧剧组：用户一句话即可开拍，自动拆解剧本、角色、场景与分镜，批量推进多集生产，使规模化创作保持专业、可控、可返修。 |
+| jimeng-drama | `doubao/skills/jimeng-drama` | skill | 94 | 商品剧情带货、品牌植入和商品拟人短剧使用电商流程。创作短剧、漫剧或有角色和台词的剧情视频时，从剧本写作、角色与场景设计、分镜预演到视频生成和成片后期，各环节都优先使用本技能，也可单独完成其中一项。可从创意、已有剧本或小说起步，批量选题、按不同方向分别写剧本、写分集大纲、修改单集或做剧本医生诊断，支持纯文本交付。可生成角色三视图、场景图、道具图和分镜图，拆镜头、写视频提示词、做白模预演，也可按已有分镜试拍、审片、局部重拍、加字幕并合... |
 | job-modeling-and-selection-design | `doubao/skills/job-modeling-and-selection-design` | skill | 7 | 对齐业务真实需求，完成岗位JD、人才画像/胜任力模型，并据此设计同岗统一、能力映射、证据化的结构化面试与甄选方案。在用户需要写JD、搭胜任力模型、设计校招/社招题本、评分锚点、panel分工与debrief模板时使用。不用于候选级面试执行、ATS写入、简历批量搜筛、录用决定、组织规划、绩效、薪酬或人才分析。 |
 | keyword-configuration-analysis | `doubao/skills/keyword-configuration-analysis` | skill | 1 | Use when the user asks for keyword configuration, keyword screening, ad diagnosis, bidding suggestions, spreadsheet analysis of keyword performance, keyword-list updates, Search Term optimization, negative keywords, o... |
 | lark-approval | `doubao/skills/lark-approval` | skill | 20 | 飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情、发起原生审批实例，以及查询、创建、回复、编辑、删除审批评论。当用户要处理审批任务、查看审批实例、搜索或发起审批、操作审批评论时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。 |
@@ -205,10 +207,10 @@
 | lark-base | `doubao/skills/lark-base` | skill | 169 | 多维表格：可视化表格数据库与业务系统，可搭建台账/进度/项目/订单/客户/排班等业务场景，具备多表联动、多视图、表单问卷、仪表盘、自动化工作流、行列权限；遇到 /record/ 记录分享链接时使用 |
 | lark-calendar | `doubao/skills/lark-calendar` | skill | 16 | 飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新/回复日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。 |
 | lark-contact | `doubao/skills/lark-contact` | skill | 5 | 飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent),也支持修改本人的签名、头像、飞书名片背景图/封面。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息,或要修改本人签名、头像或名片背景时使用。不支持修改他人资料。不负责部门树遍历、... |
-| lark-doc | `doubao/skills/lark-doc` | skill | 26 | 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档 |
+| lark-doc | `doubao/skills/lark-doc` | skill | 21 | 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档 |
 | lark-drive | `doubao/skills/lark-drive` | skill | 64 | 飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入，也可通过 `drive +fetch` 把 Drive 文件读取为 Markdown（含知识库里映射为 wiki URL 的 Drive 文件）。用户需要整理云盘目录、处理云空间资源 URL/token、判断链... |
 | lark-im | `doubao/skills/lark-im` | skill | 62 | 飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员（含用户、AE / Agent Employee 和应用机器人）、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送交互卡片（Interactive Card）。当用户需要发消息、查看或搜索聊天记录、创建或读取消息分享链接快照、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会... |
-| lark-mail | `doubao/skills/lark-mail` | skill | 38 | 飞书邮箱：Use when user mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、邮件收信规则、自动回复等；use for mail/email intent only. Do not use for docs/sheets/calendar/auth setup/pure contact lookup/IM chat tasks. |
+| lark-mail | `doubao/skills/lark-mail` | skill | 38 | 飞书邮箱：当用户提到起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、邮件收信规则、自动回复等需求时使用；仅用于邮件相关意图。不用于云文档、电子表格、日历、登录授权、通讯录查询或即时通讯任务。 |
 | lark-markdown | `doubao/skills/lark-markdown` | skill | 6 | 飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管理操作。 |
 | lark-meeting | `doubao/skills/lark-meeting` | skill | 21 | 飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-node-id 或妙记 URL 查询相关信息。预约会议、忙闲和会议室管理走 lark-calendar。实时发言、会议字幕及事件、会中互动、文档共享、录制控制和主持管理走 lark-meeting-realtime。 |
 | lark-meeting-realtime | `doubao/skills/lark-meeting-realtime` | skill | 17 | 基于会议或关联录音的实时发言、聊天和共享内容回答问题；查询进行中的飞书会议，邀请参会人，发送会中文本/表情，管理会议聊天、倒计时、文档共享、录制、本人麦克风、主持操作及个人笔记。 |
@@ -242,7 +244,7 @@
 | photo-abstract-editorial | `doubao/skills/photo-abstract-editorial` | skill | 18 | Create a clean, vertical editorial artwork that preserves an uploaded photograph as the original image and pairs it with a restrained, photo-derived abstract memory panel and poetic English title. Use when asked to tr... |
 | pipeline-outbound-account-growth | `doubao/skills/pipeline-outbound-account-growth` | skill | 15 | 对CRM锚定或用户给定的账户/线索集合完成公司研究与字段补全、账户信号、可解释优先级、拓客草稿、管道健康、确定性forecast及扩建保有，输出管道拓客与账户增长经营包。CRM和Sales Intelligence连接器只负责真值读取、字段来源、映射与受控动作，不作为业务Skill。 |
 | plan-course-registration-cn | `doubao/skills/plan-course-registration-cn` | skill | 10 | 帮助中国大陆高校学生比较本校具体课程或教学班并制定可复核的选课、换课与退补选方案。用于核对培养方案、先修条件、时间冲突、学分归属或操作风险；单独做成绩统计、教师评价、课堂笔记或院校职业规划时不使用。 |
-| ppt | `doubao/skills/ppt` | skill | 398 | 飞书幻灯片：创建和编辑幻灯片。创建演示文稿、读取幻灯片内容、管理幻灯片页面（创建、删除、读取、局部替换）。当用户需要创建或编辑幻灯片、读取或修改单个页面时使用。 |
+| ppt | `doubao/skills/ppt` | skill | 398 | 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。 |
 | ppt-framework-planning | `doubao/skills/ppt-framework-planning` | skill | 1 | Use when the user needs to plan, review, restructure, or optimize a reporting PPT framework from meeting minutes, drafts, existing slides, 申报材料, 评分标准, 新增要求, or feedback; trigger keywords include “PPT框架”, “汇报逻辑”, “会议纪要... |
 | presentation-change-control | `doubao/skills/presentation-change-control` | skill | 4 | 用于已有 PPT 或飞书幻灯片需要局部新增、删除、重排、替换或样式继承，且必须保护页序、关键数字和交付质量的场景。新建整份演示或简单读取不使用。 |
 | private-domain-marketing-operations | `doubao/skills/private-domain-marketing-operations` | skill | 4 | 基于用户授权和生命周期信号设计私域分层、内容触达、社群服务、转化培育、留存召回和实验复盘。 |
@@ -263,6 +265,7 @@
 | scale-maker | `doubao/skills/scale-maker` | skill | 7 | 面向已有明确构念与研究场景的实证研究量表查找与测量设计技能，支持判断测量方式、生成双语检索策略、核验原始量表与中文版本、比较候选工具，并规划问卷整合和信效度检验。适用于查找量表、选择测量工具及为既定变量设计问卷；研究问题尚未明确、纯质性研究或仅分析现成数据时不使用。 |
 | scientific-visualization | `doubao/skills/scientific-visualization` | skill | 18 | Create and audit truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use for figure design, multi-panel layouts, uncertainty and missing-data displays, color/contrast review... |
 | security-threat-review | `doubao/skills/security-threat-review` | skill | 7 | 对需求文档、技术设计文档、架构方案进行安全威胁评审（STR），基于 STRIDE 方法论识别威胁、评估风险、检查合规并输出可执行的整改建议。当用户上传或提供设计/需求/架构文档并要求安全评审、威胁建模、风险分析、STR 分析、安全审查时使用。不适用于代码级漏洞扫描、渗透测试执行、告警研判或通用安全知识问答。 |
+| seed-music-doubao | `doubao/skills/seed-music-doubao` | skill | 4 | 用户要写一首歌或纯音乐、改编一首已有歌曲、或用某个演唱声音来唱时使用：先读完本 skill，再按 text_to_music / audio_to_music / voice_clone 的路由调用。指向具体原曲或给了参考音频→audio_to_music，缺音频先索要，不改走文生；只要新歌、纯音乐或只描述演唱声音→text_to_music；用户要选声、换声、克隆或用他的声音→voice_clone。不处理播放或搜索已有歌曲、跟... |
 | seedance-25 | `doubao/skills/seedance-25` | skill | 1 | 介绍 Seedance 2.5 的视频生成参数。用户指定 Seedance 2.5 或显式调用本 Skill 时使用；实际生成前必须路由 doubao-creative-video，固定使用 seedance_2.5。 |
 | seedance-real-selling-video | `doubao/skills/seedance-real-selling-video` | skill | 3 | Seedance 2.5 真人感出海 AI 带货视频技能，整合「去 AI 感」与「去广告感」双向优化。四大真实感支柱（混合光源、生活杂物、毛孔纹理、手机拍摄）+ 六条核心补丁语句 + 负面轰炸 + 三段锁定 + 结尾质量指令区块 + 15–25 秒带货四段式脚本。当用户需要：(1)做 AI 真人带货 / UGC 口播 / 种草视频，(2)让 AI 视频更真实更像手机实拍、降低 AI 味和广告感，(3)排查塑料皮肤、崩手多指、眼神闪... |
 | sheet | `doubao/skills/sheet` | skill | 54 | 表格全场景（本地Excel/CSV与飞书/doubao在线表格）：创建、读写、分析、计算、财务建模、语义处理、可视化与美化。若用户上传附件、提供表格链接/token，或要求任何表格操作，必须加载。 |
@@ -308,6 +311,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-10-142721 | [2026-12-10-142721](doubao/change-logs/2026-12-10-142721.md) | Doubao 本次同步新增 13 个文件、修改 46 个文件、删除 12 个文件。 新增条目：skills/doubao-rta-visualization, skills/ecom-copilot-product-detail-skill, skills/ecom-copilot-search-res-skill, skills/seed-music... |
 | 2026-12-08-180008 | [2026-12-08-180008](doubao/change-logs/2026-12-08-180008.md) | Doubao 本次同步新增 23 个文件、修改 339 个文件、删除 66 个文件。 新增条目：skills/doubao-visualization。 移除条目已归档：skills/browser-use, skills/browser-use-automation, skills/computer-use-automation, skills/ge... |
 | 2026-12-07-162550 | [2026-12-07-162550](doubao/change-logs/2026-12-07-162550.md) | Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/html。 |
 | 2026-11-30-113044 | [2026-11-30-113044](doubao/change-logs/2026-11-30-113044.md) | Doubao 本次同步新增 132 个文件、修改 160 个文件、删除 44 个文件。 新增条目：skills/dreamina-canvas-cli, skills/jianying-create, skills/jimeng-drama。 受影响范围：skills/browser-operator, skills/byted-mediakit-im... |
@@ -327,4 +331,3 @@
 | 2026-10-29-180008 | [2026-10-29-180008](doubao/change-logs/2026-10-29-180008.md) | Doubao 本次同步新增 5 个文件、修改 125 个文件、删除 102 个文件。 受影响范围：skills/computer-use-automation, skills/doubao-enterprise-search, skills/doubao-market-hotspot, skills/doubao-private-company, sk... |
 | 2026-10-28-180005 | [2026-10-28-180005](doubao/change-logs/2026-10-28-180005.md) | Doubao 本次同步新增 2 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/record-operations-to-skill。 受影响范围：skills/record-operations-to-skill。 |
 | 2026-10-28-141824 | [2026-10-28-141824](doubao/change-logs/2026-10-28-141824.md) | Doubao 本次同步新增 32 个文件、修改 272 个文件、删除 10 个文件。 新增条目：skills/browser-use, skills/general-computer-use。 受影响范围：skills/browser-record-replay, skills/browser-use, skills/byted-mediakit-au... |
-| 2026-10-21-180007 | [2026-10-21-180007](doubao/change-logs/2026-10-21-180007.md) | Doubao 本次同步新增 9 个文件、修改 109 个文件、删除 2 个文件。 受影响范围：skills/doubao-creative-design, skills/doubao-creative-drama, skills/doubao-creative-video, skills/lark-calendar, skills/lark-mail,... |

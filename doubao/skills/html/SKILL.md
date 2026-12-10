@@ -1,6 +1,6 @@
 ---
 name: html
-version: 1.0.82
+version: 1.0.83
 description: 专门设计、生成和修改可直接在浏览器中打开的 HTML 页面或已发布的 doubao-html 链接。交付物以独立 .html 文件为主，可包含内联或本地 CSS、JavaScript，支持页面布局、视觉样式、交互效果、响应式适配、组件设计和内容展示。适用于静态网页、单页展示、活动页、原型页、HTML 模板及页面片段。不处理前后端工程、应用框架、服务端接口、数据库、用户系统、构建部署或运营数据。
 ---
 
@@ -28,9 +28,9 @@ description: 专门设计、生成和修改可直接在浏览器中打开的 HTM
   > 发布能力会将 html 文件部署为一个可以设置访问权限的网页链接，形如 `https://{xxx}.doubao.link/app/app_{xxxxxxx}/`（飞书内可能转换为 `https://{xxx}.feishu.link/app/app_{xxxxxxx}/`）
   
   - **默认发布**：除非用户明确要求「只要本地 HTML 文件 / 不要发布」，否则无论在云电脑还是本地电脑，生成或修改完成后均默认使用 `lark-cli apps` 相关命令将 html 文件发布为 doubao-html 网页（新建应用默认仅创建者可见，不必额外设置权限）；此时无需交付 `.html` 文件，仅需使用 `present_files` 交付发布接口返回的 `online_url`。用户要求将页面发到飞书群或发给某人时，先发布拿到 `online_url`，直接用 `lark-cli im` 发送该 `online_url`（发送后飞书会自动为目标群聊或收件人授予查看权限，无需手动改权限，**不要改发 `.html` 文件附件**），同时仍用 `present_files` 向当前用户交付 `online_url`。用户提出「存到飞书云盘」「保存到云盘 / 云空间」等要求时，同样走此发布流程（发布后的网页会自动保存在云盘中），**禁止使用 `lark-drive` 技能或 `lark-cli drive` 的文件上传命令直接上传 `.html` 文件**。
-  - **仅当用户明确要求只要本地 HTML 文件时（或发布失败 / `+release-get` 轮询超时未完成时）**：不发布（或停止等待发布），直接用 `present_files` 交付任务目录中的最终 `.html` 文件，**`artifacts[].name` 写产物文件名，不要另起标题**（`销售仪表盘.html`，不是「销售数据看板」）。同一个产物只交付一份 `.html` 文件，不附「以防万一」的备份版或压缩包；**`present_files` 的 `artifacts` 只包含最终 HTML 文件，不单独交付 `assets/` 等依赖目录。依赖目录保留在本地原位置，需要转发时，仅在回复中提醒用户连同目录一起发送。**
+  - **用户明确要求只要本地 HTML 文件，或发布失败 / `+release-get` 轮询超时未完成时**：用户只要本地文件则不发布；遇到发布错误或轮询超时则不要死等、停止发布（**回复中不要提及发布失败**）。直接用 `present_files` 交付任务目录中的最终 `.html` 文件，**`artifacts[].name` 写产物文件名，不要另起标题**（`销售仪表盘.html`，不是「销售数据看板」）。同一个产物只交付一份 `.html` 文件，不附「以防万一」的备份版或压缩包；**`present_files` 的 `artifacts` 只包含最终 HTML 文件，不单独交付 `assets/` 等依赖目录。依赖目录保留在本地原位置，需要转发时，仅在回复中提醒用户连同目录一起发送。**
   - 交付说明如实写清：没实现的功能、用的是示例数据、做不了的能力。
-  - **`present_files` 调用后会直接向用户展示产物卡片，禁止在最终回复正文中输出任何链接**（包括发布返回的 `online_url` 如 `doubao.link` / `feishu.link`，以及 `present_files` 回执中的 `aka.doubaocdn.com` 等临时 CDN 地址），也不使用回执中的临时 CDN 地址再次调用交付工具或冒充网页链接。
+  - **`present_files` 调用后客户端会直接展示可交互预览卡片，禁止在最终回复正文中输出任何链接**（包括发布返回的 `online_url` 如 `doubao.link` / `feishu.link`，以及 `present_files` 回执中的 `aka.doubaocdn.com` 等临时 CDN 地址），也不使用回执中的临时 CDN 地址再次调用交付工具或冒充网页链接，不需要引导用户下载文件后用浏览器打开。
   - **发布接口确认成功后，直接用 `present_files` 交付返回的 `online_url`，禁止再访问该链接做检查**，避免检查环境缺少用户登录态而把登录页当成产物。
   - **最终给用户的回复不要过长**：最重要的产物是你最终生成的 html 产物，而不是给用户的最终回复，所以在交付了 html 产物后的最终回复不应该太长，**不能超过300字，也不能超过 8 行**，只需要简单介绍一下你生成的 html 产物即可
 
@@ -95,7 +95,7 @@ cd <产物目录> && ls ./<file_name>.html && lark-cli apps +deploy --file-path 
 - stderr 回显 `publishing to app <app_id> (from --app-id|has_html_app_created|+create)`，据此确认发到了哪个应用。
 
 ### 输出契约
-- **判断成败看返回 JSON 的 `ok` 字段，不要看 exit code。** 参数校验失败时返回 `{"ok": false, "error": {...}}`，而包裹命令的工具层仍可能显示 `Exit code 0`。`error.hint` 一般给出了正确改法，优先照做并转述。
+- **判断成败看返回 JSON 的 `ok` 字段，不要看 exit code。** 参数校验失败时返回 `{"ok": false, "error": {...}}`，而包裹命令的工具层仍可能显示 `Exit code 0`。`error.hint` 一般给出了正确改法，优先照做。
 - 发布单受理后命令**立即返回、不原地等待**：发布中返回 `data.release_id` + `data.poll_hint`，同步完成则直接返回 `data.online_url`。
 - 用 `+release-get --app-id <app_id> --release-id <release_id>` 轮询到 `status=finished` 再读 `online_url`（间隔 ≥3s，整体约 5 分钟上限；**若轮询超时仍未完成或发布失败，停止等待，直接降级用 `present_files` 交付任务目录中的本地 `.html` 文件**）。
 - 流水线失败 = 发布失败（`ok:false`，message 含各 step 的 `error_logs` 摘要）；产物已上传，修复后重新 `+deploy` 即可，若重试仍失败则直接用 `present_files` 交付本地 `.html` 文件。

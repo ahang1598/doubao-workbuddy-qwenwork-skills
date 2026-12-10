@@ -8,7 +8,7 @@
 
 ## Windows 执行约束
 
-实际执行设备为 Windows 时，先完整读取 [`windows-compat.md`](../references/workflow/windows-compat.md)。使用当前环境的终端工具并确认实际 Shell，不要求存在 Bash 工具；各页的 Bash 续行与重定向示例仅用于 Bash。
+实际执行设备为 Windows 时，先完整读取 [`windows-compat.md`](windows-compat.md)。使用当前环境的终端工具并确认实际 Shell，不要求存在 Bash 工具；各页的 Bash 续行与重定向示例仅用于 Bash。
 
 四个写命令的 `--input` **只接受 `-`**：Windows 按兼容说明用 Python 将 UTF-8 XML 送入 stdin，不使用 `< 文件`、Shell 管道或 `--input "@文件"`。画布逻辑 `--path` 保留 `/`；本地任务路径单独处理。Mobile 禁止 Canvas 的规则优先。
 

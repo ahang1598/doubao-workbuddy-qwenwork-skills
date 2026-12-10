@@ -69,7 +69,8 @@
   - 账号/报价：`status`、`login`、`account get`、`promotion get -j`、`watermark`、`model list/describe`、`credit get/estimate`
   - 节点/素材：`resource upload --file <路径> --wait 30`、`node create/update/batch/list --config/get/run --wait 480 --out out/E01/result/reset/finalize`
   - 排版/审片：`python3 '<电商脚本目录>/canvas_layout.py' --project .`、`frames out/E01/ --every 1 --detect-subs`、`compose ... --out out/E01.mp4`、`transcribe`、`upscale`
-- **登录与打开页面**：先查 `status`，有效即继续；需新授权按 `login --help` 非交互取链接并执行等待命令（以 CLI 成功为准，不清空凭据、不并发 login/logout）。豆包宿主用 `sidebar_create_tab`（先 `sidebar_list_tabs` 复用，不用系统 `open` 或自动化代点；打开授权页后不在回复重发链接）；其他宿主在同一浏览器打开并发可点击链接。仅 `promotion get` 返回 `priceStatus=available` 且 `estimatedCredits=0` 才提示预计 0 积分；会员受限见 [membership-prompt.md](ecommerce/membership-prompt.md)。
+- 登录授权和打开画布时，遵循主 Skill 的[授权与页面打开](../SKILL.md#授权与页面打开)。
+- 仅 `promotion get` 返回 `priceStatus=available` 且 `estimatedCredits=0` 才提示预计 0 积分；会员受限见 [membership-prompt.md](ecommerce/membership-prompt.md)。
 
 ## 铁律与内容底线
 

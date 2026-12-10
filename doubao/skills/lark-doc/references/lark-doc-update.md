@@ -171,4 +171,4 @@ lark-cli docs +update --doc "xx" --command block_delete --start-block-id blkFirs
 
 ## 需要查文档
 
-可查看 [`+fetch`](lark-doc-fetch.md)。
+可查看 [`+fetch`](../SKILL.md#lark-doc-fetch)。

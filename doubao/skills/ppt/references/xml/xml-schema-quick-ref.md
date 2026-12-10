@@ -341,18 +341,6 @@
 
 需要在形状内放文字时添加 `<content>`，文字留在实心区域；宽高按轮廓调整，例如环形箭头可使用接近正方形的宽高，避免过度拉伸。
 
-Chevron（横向阶段中的一个步骤）：
-
-```xml
-<shape type="chevron" topLeftX="120" topLeftY="240" width="180" height="64">
-  <fill><fillColor color="rgb(37,99,235)"/></fill>
-  <content fontSize="16" color="rgb(255,255,255)" textAlign="center" verticalAlign="middle" paddingLeft="24" paddingRight="24">
-    <p>评估</p>
-  </content>
-</shape>
-```
-
-多个阶段可保持相同的 `topLeftY` 和 `height`，依次调整 `topLeftX` 与阶段文字，形成横向连续排列。
 
 ### line
 

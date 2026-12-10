@@ -290,7 +290,7 @@ lark-cli slides +delete-slide --presentation "$PRES" --slide-id "$SID"
 
 根据本次写入响应确认操作成功并记录页面 ID。结果不明确时按 [error-handling.md](error-handling.md) 只读确认实际状态。
 
-用 present_files 交付最终链接，并简述主要修改、实际范围和明确未支持项。前轮已经交付过、链接未变化也不能省略本轮交付。
+在线编辑按[总入口 Step 8](../../SKILL.md#step-8--交付) 交付本轮修改的稿件，并简述主要修改、实际范围和明确未支持项。前轮已经交付过、链接未变化也不能省略本轮交付。
 
 ## 相关文档
 

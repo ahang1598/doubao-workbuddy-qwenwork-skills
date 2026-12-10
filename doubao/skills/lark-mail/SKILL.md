@@ -1,7 +1,7 @@
 ---
 name: lark-mail
 version: 1.0.0
-description: "飞书邮箱：Use when user mentions 起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、邮件收信规则、自动回复等；use for mail/email intent only. Do not use for docs/sheets/calendar/auth setup/pure contact lookup/IM chat tasks."
+description: "飞书邮箱：当用户提到起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、邮件收信规则、自动回复等需求时使用；仅用于邮件相关意图。不用于云文档、电子表格、日历、登录授权、通讯录查询或即时通讯任务。"
 metadata:
   requires:
     bins: ["lark-cli"]
@@ -280,24 +280,24 @@ Shortcut 是对常用操作的高级封装（`lark-cli mail +<verb> [flags]`）�
 
 | Shortcut | 说明 |
 |----------|------|
-| [`+message`](references/lark-mail-message.md) | Use only when reading full content for one email by one message ID. For multiple message IDs, use `mail +messages`; do not loop `mail +message`. When using this tool, be sure to preserve the citation sources. |
-| [`+messages`](references/lark-mail-messages.md) | Use when reading full content for multiple emails by message ID. Accepts comma-separated message IDs; CLI handles more than 20 IDs in batches and merges output. |
-| [`+read-shared-card`](references/lark-mail-read-shared-card.md) | Read mail authorized by an IM shared-mail card using its ownerId and cardId. Supports users without a mailbox account and only requests attachment download URLs when explicitly enabled. |
-| [`+thread`](references/lark-mail-thread.md) | Use when querying a full mail conversation/thread by thread ID. Returns all messages in chronological order, including replies and drafts, with body content and attachments metadata, including inline images. |
-| [`+thread-modify`](references/lark-mail-thread-modify.md) | Modify existing mail threads by adding/removing label IDs or moving them to a folder. Batches thread IDs in groups of 20 and returns success_thread_ids / failed_thread_ids. |
-| [`+thread-trash`](references/lark-mail-thread-trash.md) | Soft-delete existing mail threads. Batches thread IDs in groups of 20 and returns success_thread_ids / failed_thread_ids. Requires --yes. |
-| [`+triage`](references/lark-mail-triage.md) | List mail summaries (date/from/subject/message_id). Use --query for full-text search, --filter for exact-match conditions. When using this tool, be sure to preserve the citation sources. |
-| [`+reply`](references/lark-mail-reply.md) | Reply to a message and save as draft (default). Use --confirm-send to send immediately after user confirmation. Sets Re: subject, In-Reply-To, and References headers automatically. |
-| [`+reply-all`](references/lark-mail-reply-all.md) | Reply to all recipients and save as draft (default). Use --confirm-send to send immediately after user confirmation. Includes all original To and CC automatically. |
-| [`+send`](references/lark-mail-send.md) | Compose a new email and save as draft (default). Use --confirm-send to send immediately after user confirmation. |
-| [`+draft-create`](references/lark-mail-draft-create.md) | Create a brand-new mail draft from scratch (NOT for reply or forward). For reply drafts use +reply; for forward drafts use +forward. Only use +draft-create when composing a new email with no parent message. |
-| [`+draft-edit`](references/lark-mail-draft-edit.md) | Use when updating an existing mail draft without sending it. Prefer this shortcut over calling raw drafts.get or drafts.update directly, because it performs draft-safe MIME read/patch/write editing while preserving unchanged structure, attachments, and headers where possible. |
-| [`+forward`](references/lark-mail-forward.md) | Forward a message and save as draft (default). Use --confirm-send to send immediately after user confirmation. Original message block included automatically. |
-| [`+send-receipt`](references/lark-mail-send-receipt.md) | Send a read-receipt reply for an incoming message that requested one (i.e. carries the READ_RECEIPT_REQUEST label). Body is auto-generated (subject / recipient / send time / read time) to match the Lark client's receipt format — callers cannot customize it, matching the industry norm that read-receipt bodies are system-generated templates, not free-form replies. Intended for agent use after the user confirms. |
-| [`+decline-receipt`](references/lark-mail-decline-receipt.md) | Dismiss the read-receipt request banner on an incoming mail by clearing its READ_RECEIPT_REQUEST label, without sending a receipt. Use when the user wants to silence the prompt but refuse to confirm they have read it. Idempotent — safe to re-run. |
-| [`+signature`](references/lark-mail-signature.md) | List or view email signatures with default usage info. |
-| [`+auto-reply`](references/lark-mail-auto-reply.md) | Get mailbox auto-reply settings. |
-| [`+auto-reply-modify`](references/lark-mail-auto-reply.md) | Modify mailbox auto-reply settings with friendly flags after user confirmation. |
-| [`+share-to-chat`](references/lark-mail-share-to-chat.md) | Share an email or thread as a card to a Lark IM chat. |
-| [`+template-create`](references/lark-mail-template-create.md) | Create a personal mail template. Scans HTML <img src> local paths (reusing draft inline-image detection), uploads inline images and non-inline attachments to Drive, rewrites HTML to cid: references, and POSTs a Template payload to mail.user_mailbox.templates.create. |
-| [`+template-update`](references/lark-mail-template-update.md) | Update an existing mail template. Supports --inspect (read-only projection), --print-patch-template (prints a JSON skeleton for --patch-file), and flat flags (--set-subject / --set-name / etc). Internally it GETs the template, applies the patch, rewrites <img> local paths to cid: refs, and PUTs a full-replace update (no optimistic locking: last-write-wins). |
+| [`+message`](references/lark-mail-message.md) | 仅用于根据单个邮件 ID 读取一封邮件的完整内容。读取多个邮件 ID 对应的邮件时，使用 `mail +messages`，不要循环调用 `mail +message`。使用此工具时，务必保留引用来源。 |
+| [`+messages`](references/lark-mail-messages.md) | 根据邮件 ID 批量读取多封邮件的完整内容。邮件 ID 可用逗号分隔；超过 20 个时，CLI 会分批处理并合并输出。 |
+| [`+read-shared-card`](references/lark-mail-read-shared-card.md) | 使用 IM 邮件分享卡片中的 ownerId 和 cardId，读取卡片授权范围内的邮件。没有邮箱账户的用户也可使用；仅在显式启用时请求附件下载 URL。 |
+| [`+thread`](references/lark-mail-thread.md) | 根据会话 ID 查询完整的邮件会话。按时间顺序返回会话中的所有邮件（包括回复和草稿），以及正文和附件元数据（包括内嵌图片）。 |
+| [`+thread-modify`](references/lark-mail-thread-modify.md) | 为已有邮件会话添加或移除标签，或将会话移至指定文件夹。CLI 根据会话 ID 分批处理，每批 20 个，并返回 success_thread_ids / failed_thread_ids。 |
+| [`+thread-trash`](references/lark-mail-thread-trash.md) | 软删除已有邮件会话。CLI 根据会话 ID 分批处理，每批 20 个，并返回 success_thread_ids / failed_thread_ids。执行时需传入 `--yes` 确认。 |
+| [`+triage`](references/lark-mail-triage.md) | 列出邮件摘要（date/from/subject/message_id）。使用 --query 进行全文搜索，使用 --filter 指定精确匹配条件。使用此工具时，务必保留引用来源。 |
+| [`+reply`](references/lark-mail-reply.md) | 回复邮件，默认保存为草稿。用户确认后，使用 --confirm-send 立即发送。自动为主题添加 Re: 前缀，并设置 In-Reply-To 和 References 邮件头。 |
+| [`+reply-all`](references/lark-mail-reply-all.md) | 回复所有收件人，默认保存为草稿。用户确认后，使用 --confirm-send 立即发送。自动包含原邮件的所有 To 和 CC 收件人。 |
+| [`+send`](references/lark-mail-send.md) | 撰写新邮件，默认保存为草稿。用户确认后，使用 --confirm-send 立即发送。 |
+| [`+draft-create`](references/lark-mail-draft-create.md) | 从零创建全新的邮件草稿，不用于回复或转发。创建回复草稿使用 +reply，创建转发草稿使用 +forward。仅在撰写没有原邮件上下文的新邮件时使用 +draft-create。 |
+| [`+draft-edit`](references/lark-mail-draft-edit.md) | 修改已有邮件草稿，不发送邮件。优先使用此快捷命令，而非直接调用原生 drafts.get 或 drafts.update；它通过读取 MIME、应用补丁并写回的方式安全编辑草稿，同时尽可能保留未改动的结构、附件和邮件头。 |
+| [`+forward`](references/lark-mail-forward.md) | 转发邮件，默认保存为草稿。用户确认后，使用 --confirm-send 立即发送。自动包含原邮件内容块。 |
+| [`+send-receipt`](references/lark-mail-send-receipt.md) | 为请求已读回执的来信（带有 READ_RECEIPT_REQUEST 标签）发送已读回执。正文自动生成，包含主题、收件人、发送时间和阅读时间，格式与飞书客户端一致。与已读回执通常由系统按模板生成的做法一致，调用方不能自定义正文或自由撰写回复。智能体应在用户确认后调用此命令。 |
+| [`+decline-receipt`](references/lark-mail-decline-receipt.md) | 清除来信的 READ_RECEIPT_REQUEST 标签，以关闭已读回执请求提示，不发送回执。适用于用户希望关闭提示，但不愿告知发件人自己已读的场景。操作幂等，可安全重复执行。 |
+| [`+signature`](references/lark-mail-signature.md) | 列出或查看邮箱签名，并显示默认使用情况。 |
+| [`+auto-reply`](references/lark-mail-auto-reply.md) | 获取邮箱自动回复设置。 |
+| [`+auto-reply-modify`](references/lark-mail-auto-reply.md) | 用户确认后，使用便捷的命令行参数修改邮箱自动回复设置。 |
+| [`+share-to-chat`](references/lark-mail-share-to-chat.md) | 将邮件或邮件会话以卡片形式分享到飞书 IM 聊天。 |
+| [`+template-create`](references/lark-mail-template-create.md) | 创建个人邮件模板。扫描 HTML 中 <img src> 的本地路径（复用草稿的内嵌图片检测逻辑），将内嵌图片和非内嵌附件上传到 Drive，将 HTML 中的引用改为 cid: 引用，再通过 POST 将 Template 请求体提交至 mail.user_mailbox.templates.create。 |
+| [`+template-update`](references/lark-mail-template-update.md) | 更新已有邮件模板。支持 --inspect（只读查看模板信息）、--print-patch-template（输出供 --patch-file 使用的 JSON 模板），以及 --set-subject / --set-name 等 flag。内部先通过 GET 获取模板，应用补丁，将 <img> 中的本地路径改为 cid: 引用，再通过 PUT 全量替换模板（无乐观锁，以最后一次写入为准）。 |

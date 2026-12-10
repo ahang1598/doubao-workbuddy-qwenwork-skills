@@ -58,6 +58,6 @@ jimeng-novel node batch --input '{"nodes":[{"key":"E01/成片","type":"video","n
 
 多集都合完后再拼一条全剧（`compose --clip out/E01.mp4 --clip out/E02.mp4 … --out out/全剧.mp4`），同样交付，key 用 `全剧/成片`。重做后把新版上传，用原 key 在同一条 batch 记录中换成本次的 assetId 再提交。
 
-建好节点后按「画布上放什么」跑 `project.py canvas push`。用 `jimeng-novel node get --key E01/成片 -j`（全剧换对应 key）核对 `data.state.selectedAssetId` 与本次上传的 assetId 一致。用 `jimeng-novel canvas get -j` 取实际分组和 `data.url`，在交付消息里给可点击的画布链接，并告诉用户在哪看，如「第1集分镜 → 第1集成片」（组内第一个）。全剧在「全剧成片」组。上传、同步或回读遇阻时照常交付已合好的文件，说明画布哪一步还没完成。
+建好节点后按「画布上放什么」跑 `project.py canvas push`。用 `jimeng-novel node get --key E01/成片 -j`（全剧换对应 key）核对 `data.state.selectedAssetId` 与本次上传的 assetId 一致。用 `jimeng-novel canvas get -j` 取实际分组和 `data.url`，在交付消息里给可点击的画布链接，并告诉用户在哪看，如「第1集分镜 → 第1集成片」（组内最右末端）。全剧在「全剧成片」组。上传、同步或回读遇阻时照常交付已合好的文件，说明画布哪一步还没完成。
 
 请用户重点看开场 3 秒、集尾钩子是否落在最后一个画面、段间有无跳变（compose 的接缝拼图可以先自己看一遍）。不满意的段只重做那一段再重新拼（根因判断见 `shots/shot-review.md`）。别断言「没有 BGM」：视频模型可能在音轨里自带氛围音乐，你听不到就没法确认。如实说「生成音轨里可能带氛围音乐」，用户在意时给办法：重生成该段，或合成时压低、替换原音轨。

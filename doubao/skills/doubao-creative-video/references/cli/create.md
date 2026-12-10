@@ -6,7 +6,7 @@
 
 ## 命令
 
-以下为 Bash 示例。Windows 必须先读 [`windows-compat.md`](../references/workflow/windows-compat.md)，用 Python 模板将 `item.xml` 送入 stdin；CLI 参数仍为 `--input -`，不能传文件路径或 `@文件`。
+以下为 Bash 示例。Windows 必须先读 [`windows-compat.md`](windows-compat.md)，用 Python 模板将 `item.xml` 送入 stdin；CLI 参数仍为 `--input -`，不能传文件路径或 `@文件`。
 
 ```bash
 design-cli design-workspace +create \

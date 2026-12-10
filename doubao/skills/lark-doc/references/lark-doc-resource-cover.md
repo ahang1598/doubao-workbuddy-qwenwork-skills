@@ -7,7 +7,7 @@ Docx 封面图不是正文里的 `<img token="...">` 素材块。读取、更新
 - 用户要下载文档封面图：`docs +resource-download --type cover`
 - 用户要设置/替换文档封面图：`docs +resource-update --type cover`
 - 用户要删除文档封面图：`docs +resource-delete --type cover`
-- 用户要下载正文图片、附件、画板缩略图：继续使用 [`docs +media-download`](lark-doc-media-download.md)
+- 用户要下载正文图片、附件、画板缩略图：继续使用 [`docs +media-download`](lark-doc-media.md#lark-doc-media-download)
 
 ## 命令
 
@@ -63,5 +63,5 @@ lark-cli docs +resource-delete --doc doxcnXXX --type cover
 
 ## 参考
 
-- [lark-doc-media-download](lark-doc-media-download.md) — 下载正文素材或画板缩略图
-- [lark-doc-media-insert](lark-doc-media-insert.md) — 在正文插入图片/文件
+- [lark-doc-media-download](lark-doc-media.md#lark-doc-media-download) — 下载正文素材或画板缩略图
+- [lark-doc-media-insert](lark-doc-media.md#lark-doc-media-insert) — 在正文插入图片/文件

@@ -5,7 +5,7 @@
 > [!IMPORTANT]
 > 当前这条链路只支持**读取已有思维笔记**，以及在**已有思维笔记**里读取节点、创建子节点。
 > `mindnotes nodes create` 是新增/更新节点命令，**不是**新建一个新的思维笔记。
-> 如果用户要**新建思维笔记**，不要走本链路，改走 [lark-doc-whiteboard](lark-doc-whiteboard.md)。
+> 如果用户要**新建思维笔记**，不要走本链路，改走 [lark-doc-whiteboard](lark-doc-visualization.md#lark-doc-whiteboard)。
 
 ## 获取 `mindnote_id`
 
@@ -83,16 +83,16 @@ lark-cli mindnotes nodes create \
 
 ### 节点图片（`nodes[].images`）
 
-`nodes[].images` 接收的是**图片 token**，不是本地文件路径，也不是 URL。
+在 `nodes[].images` 的图片对象中填写上传返回的 `token`。
 
 ```bash
 # 先上传图片，拿到 token
-lark-cli docs +media-upload --file ./image.png --parent-type mindnote_image --parent-node <mindnote_token>
+lark-cli docs +media-upload --file ./image.png --parent-type mindnote_image --parent-node "<mindnote_token>"
 
-# 再把 token 写进节点
+# 再用 token 和尺寸更新节点图片
 lark-cli mindnotes nodes create \
   --mindnote-id "<mindnote_token>" \
-  --data '{"client_token":"<client_token>","nodes":[{"node_id":"node_existing123","images":[{"token":"canonical_token"}]}]}'
+  --data '{"client_token":"<client_token>","nodes":[{"node_id":"node_existing123","images":[{"token":"canonical_token","width":640.5,"height":480}]}]}'
 ```
 
 参数说明：
@@ -103,11 +103,15 @@ lark-cli mindnotes nodes create \
 | `--parent-type` | 是 | 上传目标类型；图片使用 `mindnote_image` |
 | `--parent-node` | 是 | 传 Mindnote 的 token |
 | `nodes[].images[].token` | 是 | 上传后返回的图片 token |
+| `nodes[].images[].width` | 否 | 图片宽度，单位 px，范围 0–132070，支持小数 |
+| `nodes[].images[].height` | 否 | 图片高度，单位 px，范围 0–132070，支持小数 |
+
+指定尺寸时，同时传入 `width` 和 `height`。两个字段都省略时，图片按默认小图样式插入。
 
 ## 推荐工作流
 
 1. 先判断用户目标是不是“新建一个思维笔记”。
-2. 如果是新建思维笔记，切到 [lark-doc-whiteboard](lark-doc-whiteboard.md)。
+2. 如果是新建思维笔记，切到 [lark-doc-whiteboard](lark-doc-visualization.md#lark-doc-whiteboard)。
 3. 如果是操作已有思维笔记，先按上方「获取 `mindnote_id`」确认已拿到 Mindnote 文档 token。
 4. 确认目标类型是 **Mindnote** 后，把真实 Mindnote token 作为 `--mindnote-id`。
 5. 先执行 `mindnotes nodes list`，确认目标 `parent_id`。
@@ -120,6 +124,6 @@ lark-cli mindnotes nodes create \
 
 ## 参考
 
-- [lark-doc-fetch](lark-doc-fetch.md) — 获取文档内容
-- [lark-doc-whiteboard](lark-doc-whiteboard.md) — 新建思维笔记走画板链路
+- [lark-doc-fetch](../SKILL.md#lark-doc-fetch) — 获取文档内容
+- [lark-doc-whiteboard](lark-doc-visualization.md#lark-doc-whiteboard) — 新建思维笔记走画板链路
 - [lark-drive](../../lark-drive/SKILL.md) — 解析 Mindnote / Wiki 等云空间资源

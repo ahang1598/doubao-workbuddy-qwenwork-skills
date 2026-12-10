@@ -102,7 +102,7 @@ lark-cli mail user_mailbox.rules delete --as user \
   --yes
 ```
 
-Quick codes above: condition `type=6` = subject, `operator=1` = contains, action `type=3` = mark as read.
+上面的示例通过 `type=6` 指定邮件主题，用 `operator=1` 判断是否包含指定文本，再通过动作 `type=3` 将邮件标记为已读。
 
 ## 原生 API
 

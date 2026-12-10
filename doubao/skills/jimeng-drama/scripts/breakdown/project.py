@@ -19,9 +19,8 @@
       本地 md 为准，和画布同步（要求剧目录已 jimeng-novel init）：
       - push：story/setting.md、outline.md、E01.md… 推成文本节点（key story/setting、story/outline、story/E01）；
         cast/ 里每个角色的每个造型推成角色卡（一个造型一张）（key cast/<角色>.<造型>，带外观白描、音色），每个场景的每个版本推成场景卡（一个版本一张）（cast/<场景>.<版本>，带描述）；
-        建三个分组：剧本（设定、大纲、各集剧本）、角色、场景；有道具图再加「道具」；分镜按集分组，片段视频 E01/S01、分镜图 shots/E01.S01 和这一集的成片 E01/成片（排第一个）进「第1集分镜」；全剧合成 全剧/成片 进「全剧成片」。默认造型、母版的卡就叫资产名，其他造型、版本叫「名·版本」。
-        每组用 jimeng-novel group arrange 一次排好并建组。从左到右排剧本、角色、场景和道具、各集分镜。场景和道具分组上下排列，同段分镜图和视频相邻。
-        已经排好的组不再提交。手动挪过的节点下次推送会被挪回网格；--layout 把整体起点重新定到画布上别的东西右边。
+        建三个分组：剧本（设定、大纲、各集剧本）、角色、场景；有道具图再加「道具」；分镜按集分组，片段视频 E01/S01 主干横排、分镜图 shots/E01.S01 挂正上方、改版变体挂正下方、这一集的成片 E01/成片 排最右末端，全进「第1集分镜」；全剧合成 全剧/成片 进「全剧成片」排在各集之后。默认造型、母版的卡就叫资产名，其他造型、版本叫「名·版本」。
+        常规 push 保留已有未变分组的手排位置，仅增量落位新组或避碰扩组；传 --layout 时全量整理并调用内置 Web SDK 自动流水线布局（layout auto）。
         同一个 key 已有就更新；画布上这一项在上次推送之后被改过的，不覆盖，列进 conflicts（先 diff 合回本地再推；确认要覆盖加 --force）。
         卡上的图不在这里生成：在卡上用同一个 key 带 --model、--prompt-file 再 node update、node run。
       - diff：列出画布上在上次推送之后被改过、或画布上没有的项；改过的文本节点把画布上的正文存到 .canvas-pull/<key>.md，供合回本地。
@@ -653,7 +652,7 @@ def plain(v):
 
 
 def canvas_items(project):
-    """本地要上画布的东西：文本节点、角色卡、场景卡，每项带 key、type、name、要同步的字段、分组。"""
+    """本地要上画布的东西：文本节点、角色卡、场景卡、道具图片节点，每项带 key、type、name、要同步的字段、分组。"""
     items = []
     story = project / 'story'
     for stem, name in (('setting', '故事设定'), ('outline', '分集大纲')):
@@ -667,6 +666,9 @@ def canvas_items(project):
     for f in sorted((project / 'cast').glob('*.md')):
         text = read_text(f)
         kind = cast_kind(text)
+        # 道具模板带「状态清单」而不带角色/场景字段，仅在画布同步阶段托管为图片节点，不介入 cast_targets/check 校验
+        if not kind and setting_value(text, '状态清单') is not None:
+            kind = 'prop'
         if not kind:
             continue
         m = re.search(r'(?m)^# (.+)$', text)
@@ -677,18 +679,29 @@ def canvas_items(project):
             if sec == '设定':
                 continue
             first = first or sec
-            # 默认造型、母版就叫资产名本身；其他造型、版本才带后缀
-            fields = {'name': title if sec == first else f'{title}·{sec}'}
+            legacy = None
             if kind == 'role':
+                # 角色卡对齐画布原生字段：basicInfo.name 存角色名，appearanceName 存造型名（默认造型显示「基础形象」）
+                fields = {'name': title, 'appearance': {'name': '基础形象' if sec == '默认' else sec}}
                 if plain(setting_value(text, '外观白描')):
                     fields['description'] = plain(setting_value(text, '外观白描'))
                 if plain(setting_value(text, '音色')):
                     fields['voice'] = {'mode': 'description', 'description': plain(setting_value(text, '音色'))}
-            else:
+                legacy = {'name': title if sec == first else f'{title}·{sec}',
+                          **{k: v for k, v in fields.items() if k not in ('name', 'appearance')}}
+                node_type, group = 'role', '角色'
+            elif kind == 'scene':
+                # 场景卡母版叫场景名本身，其他时段版本带后缀
+                fields = {'name': title if sec == first else f'{title}·{sec}'}
                 if plain(setting_value(text, '描述')):
                     fields['description'] = plain(setting_value(text, '描述'))
                 fields['viewName'] = fields['name']  # 场景卡标题显示的是 viewName
-            items.append({'key': f'cast/{title}.{sec}', 'type': kind, 'fields': fields, 'group': '角色' if kind == 'role' else '场景'})
+                node_type, group = 'scene', '场景'
+            else:
+                fields = {'name': title if sec == first else f'{title}·{sec}'}
+                node_type, group = 'image', '道具'
+            items.append({'key': f'cast/{title}.{sec}', 'type': node_type, 'fields': fields, 'legacy_fields': legacy,
+                          'group': group})
     return items
 
 
@@ -699,8 +712,21 @@ def managed(config, fields):
         v = config.get(k)
         if k == 'voice':
             v = {'mode': (v or {}).get('mode'), 'description': (v or {}).get('description')} if v else None
+        elif k == 'appearance':
+            v = {'name': ((v or {}).get('name') or '').strip()} if v else None
         out[k] = v.strip() if isinstance(v, str) else v
     return out
+
+
+def local_cast_image(project, key):
+    """查找 cast/<名>.<造型>.(png|jpg|jpeg|webp) 的本地已有图，返回相对 project 的路径。"""
+    if not key.startswith('cast/'):
+        return None
+    for ext in ('.png', '.jpg', '.jpeg', '.webp'):
+        p = project / f'{key}{ext}'
+        if p.is_file():
+            return p.relative_to(project).as_posix()
+    return None
 
 
 def digest(d):
@@ -722,7 +748,7 @@ def canvas_nodes(project):
             return nodes
 
 
-def canvas_sync(project, mode, force=False, relayout=False):
+def canvas_sync(project, mode, force=False, relayout=False, layout_strategy='horizontal-directed-cluster'):
     if not (project / '.jimeng/config.json').exists():
         raise SystemExit(json.dumps({'ok': False, 'error': '剧目录还没绑定画布：先在剧目录下 jimeng-novel init'}, ensure_ascii=False))
     state_path = project / SYNC_FILE
@@ -730,20 +756,42 @@ def canvas_sync(project, mode, force=False, relayout=False):
     items = canvas_items(project)
     nodes, groups, doc = canvas_view(project)  # node list 一次带回每张卡的内容
     report = {'pushed': [], 'unchanged': [], 'conflicts': [], 'canvas_changed': [], 'missing': [], 'errors': []}
-    batch, pending = [], {}
+    batch, pending, batch_keys, type_mismatch = [], {}, [], set()
     for it in items:
-        key, local = it['key'], it['fields']
+        orig_key = it['key']
+        key, local = orig_key, it['fields']
         lh = digest(local)
         node = nodes.get(key)
+        # 老画布若已有同名同状态的 prop/ 图片节点，直接复用，避免新建重复空卡并断掉旧分镜引用
+        if node is None and it['type'] == 'image' and it['group'] == '道具' and key.startswith('cast/'):
+            alt_key = 'prop/' + key[len('cast/'):]
+            alt_node = nodes.get(alt_key)
+            if alt_node and alt_node.get('type') == 'image':
+                key = alt_key
+                it['key'] = alt_key
+                node = alt_node
         ch = None
+        legacy_match = False
         if node:
             if node.get('type') != it['type']:
                 report['errors'].append({'key': key, 'error': f'画布上这个 key 是 {node.get("type")} 节点，不是 {it["type"]}'})
+                type_mismatch.add(key)
                 continue
-            canvas = managed(node.get('config') or {}, local)
+            node_cfg = node.get('config') or {}
+            canvas = managed(node_cfg, local)
             ch = digest(canvas)
+            legacy = it.get('legacy_fields')
+            # 旧版推送不写 appearanceName，画布仅保留默认值「基础形象」；若用户手改过造型名则不视为旧版原样，走冲突保护
+            ap_name = ((node_cfg.get('appearance') or {}).get('name') or '').strip()
+            if legacy is not None and state.get(key) is not None and ap_name in ('', '基础形象'):
+                legacy_match = digest(managed(node_cfg, legacy)) == state.get(key)
         last = state.get(key)
-        edited = node is not None and last is not None and ch != last
+        edited = node is not None and last is not None and ch != last and not legacy_match
+        bind_img = None
+        if mode == 'push' and it['type'] in ('role', 'scene', 'image'):
+            selected = (node.get('selectedAssetId') if node else None) or ((node.get('state') or {}).get('selectedAssetId') if node else None)
+            if not selected:
+                bind_img = local_cast_image(project, orig_key)
         if mode == 'diff':
             if node is None:
                 report['missing'].append(key)
@@ -760,16 +808,32 @@ def canvas_sync(project, mode, force=False, relayout=False):
             continue
         if node is not None and ch == lh:
             state[key] = lh
-            report['unchanged'].append(key)
+            if bind_img:
+                batch.append({'key': key, 'asset': f'file:{bind_img}'})
+                batch_keys.append(key)
+            else:
+                report['unchanged'].append(key)
             continue
-        if node is not None and lh == last and not force:  # 本地没改、画布上被改过：推送不动它，提示去 diff 合回本地；--force 照样用本地覆盖
-            report['unchanged'].append(key)
+        if node is not None and lh == last and not force:  # 本地没改、画布上被改过：推送不动文字，空卡仍可补挂本地图
             report['canvas_changed'].append({'key': key})
+            if bind_img:
+                batch.append({'key': key, 'asset': f'file:{bind_img}'})
+                batch_keys.append(key)
+            else:
+                report['unchanged'].append(key)
             continue
         if node is not None and not force and (edited or last is None):
-            report['conflicts'].append({'key': key, 'why': '画布上这一项在上次推送之后被改过' if edited else '画布上已有这一项、内容和本地不同，且没有推送记录'})
+            report['conflicts'].append({
+                'key': key,
+                'fields': [k for k in local if canvas.get(k) != local.get(k)],
+                'why': '画布上这一项在上次推送之后被改过' if edited else '画布上已有这一项、内容和本地不同，且没有推送记录',
+            })
             continue
-        batch.append({'key': key, **({'type': it['type']} if node is None else {}), **local})
+        entry = {'key': key, **({'type': it['type']} if node is None else {}), **local}
+        if bind_img:
+            entry['asset'] = f'file:{bind_img}'
+        batch.append(entry)
+        batch_keys.append(key)
         pending[key] = lh
     if batch:
         # 新建和更新的卡一条 node batch 写完：读一次画布、一个事务，要么全写要么都不写
@@ -781,19 +845,30 @@ def canvas_sync(project, mode, force=False, relayout=False):
             os.unlink(f.name)
         if env.get('ok'):
             for n in (env.get('data') or {}).get('nodes') or []:
-                state[n['key']] = pending[n['key']]
+                if n['key'] in pending:
+                    state[n['key']] = pending[n['key']]
                 report['pushed'].append(n['key'])
                 if n.get('created'):
                     nodes[n['key']] = {'key': n['key'], 'nodeId': n.get('nodeId'), 'type': n.get('type')}
         else:
-            report['errors'].append({'keys': sorted(pending), 'error': (env.get('error') or {}).get('message')})
+            report['errors'].append({'keys': sorted(batch_keys), 'error': (env.get('error') or {}).get('message')})
     if mode == 'push':
-        report['groups'] = canvas_groups(project, items, state, relayout, (nodes, groups, doc))
+        edges = _LAST_CANVAS_EDGES if (relayout and layout_strategy != 'grid') else None
+        report['groups'] = canvas_groups(
+            project, items, state, relayout, (nodes, groups, doc),
+            skip_keys=type_mismatch, edges=edges, layout_strategy=layout_strategy,
+        )
         write_text(state_path, json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))
     out = {k: v for k, v in report.items() if v}
-    if mode == 'push' and report['canvas_changed']:
-        out['canvas_changed'] = [x['key'] for x in report['canvas_changed']]
-        out['hint'] = 'canvas_changed 里的卡在画布上被改过、本地没改，这次没动；跑 canvas diff 看改了什么，合回本地 md；确认不要画布上的改动就加 --force'
+    if mode == 'push':
+        if report['canvas_changed']:
+            out['canvas_changed'] = [x['key'] for x in report['canvas_changed']]
+        if report['canvas_changed'] and report['conflicts']:
+            out['hint'] = 'canvas_changed 与 conflicts 里的卡均未覆盖，请先跑 canvas diff 逐项核对并合回需保留的画布改动；注意 --force 会覆盖两份清单里的全部差异，只有确认全部以本地 md 为准时才使用'
+        elif report['canvas_changed']:
+            out['hint'] = 'canvas_changed 里的卡在画布上被改过、本地没改，这次没动；跑 canvas diff 看改了什么，合回本地 md；确认不要画布上的改动就加 --force'
+        elif report['conflicts']:
+            out['hint'] = 'conflicts 里的卡与画布内容不一致且未覆盖（见 fields），请先跑 canvas diff 核对差异并合回本地 md 后再推送'
     # 排版建组失败也算没完成（比如 CLI 超时），退出码非 0，重跑 push 会接着做
     out['ok'] = not report['conflicts'] and not report['errors'] and all(g.get('ok', True) for g in report.get('groups') or [])
     print(json.dumps(out, ensure_ascii=False))
@@ -809,26 +884,82 @@ SHOT_COLUMNS = 6
 SHOT_TYPES = ('image', 'video')
 GROUP_COLUMNS = (('剧本',), ('角色',), ('场景', '道具'))  # 最右一列是各集分镜
 # 每种节点的最小格子（有图的卡的尺寸），卡上出图变大后也不会挤到旁边；画布上更大的 CLI 按实际尺寸算
-SLOT = {'text': (420, 360), 'scene': (420, 372), 'role': (362, 468)}
+SLOT = {'text': (420, 360), 'scene': (420, 372), 'role': (362, 468), 'video': (270, 480), 'image': (380, 420)}
 SHOT_KEY = re.compile(r'E(\d+)/(.+)|shots/E(\d+)\.(.+)')  # 片段视频 E01/S01、分镜图 shots/E01.S01
 SHOT_GROUP = re.compile(r'第(\d+)集分镜')
-FINAL_SEG = '成片'  # 一集的成片 E01/成片，排在这一集分镜组的第一个
-FULL_KEY, FULL_GROUP = re.compile(r'全剧/.+'), '全剧成片'  # 全剧合成 全剧/成片，单独一组，排在各集分镜组上面
+FINAL_SEG = '成片'  # 一集的成片 E01/成片，排在这一集分镜组最右末端
+FULL_KEY, FULL_GROUP = re.compile(r'全剧/.+'), '全剧成片'  # 全剧合成 全剧/成片，单独一组，排在各集分镜组之后
+GROUP_PADDING = 40  # 画布 SDK 的 GROUP_CHILDREN_PADDING
+AUTO_HORIZONTAL_GAP = 240  # layout auto 列间间距
+AUTO_VERTICAL_GAP = FRAME_GAP  # layout auto 行间间距，避免组标题贴到上一组底边
+AUTO_LAYOUT_STRATEGIES = (
+    'horizontal-directed-cluster', 'vertical-directed-cluster',
+    'dag-layered', 'incremental-stress', 'component-packing', 'grid',
+)
 
 
 def natural(s):
     return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', s)]
 
 
+def shot_parts(key):
+    """拆解分镜 key -> (ep, base_seg, variant, is_storyboard)。成片永远不拆变体。"""
+    m = SHOT_KEY.fullmatch(key)
+    if not m:
+        return None
+    ep, seg = (int(m.group(1)), m.group(2)) if m.group(1) else (int(m.group(3)), m.group(4))
+    is_sb = key.startswith('shots/')
+    if seg == FINAL_SEG:
+        return ep, FINAL_SEG, '', is_sb
+    base, _, variant = seg.partition('.')
+    return ep, base, variant, is_sb
+
+
 def shot_groups(nodes):
-    """分镜按集分组：{'第1集分镜': [keys]}，这一集的成片 E01/成片 排第一个，其余按段排；同一段的分镜图在前、视频在后。"""
+    """分镜按集分组：{'第1集分镜': [keys]}，按主镜头序号排，同段分镜图在前、主视频居中、改版变体随后，本集成片排最末。"""
     eps = {}
     for k in nodes:
-        m = SHOT_KEY.fullmatch(k)
-        if m:
-            ep, seg = (int(m.group(1)), m.group(2)) if m.group(1) else (int(m.group(3)), m.group(4))
-            eps.setdefault(ep, []).append((seg != FINAL_SEG, natural(seg), not k.startswith('shots/'), k))
+        parts = shot_parts(k)
+        if parts:
+            ep, base, variant, is_sb = parts
+            eps.setdefault(ep, []).append((base == FINAL_SEG, natural(base), not is_sb, bool(variant), natural(variant), k))
     return {f'第{ep}集分镜': [k for *_, k in sorted(eps[ep])] for ep in sorted(eps)}
+
+
+def shot_columns_of(keys):
+    """把同一集分镜按主段聚成列：[{'base', 'top': [分镜图], 'main': 主视频, 'variants': [局改/派生版]}]。"""
+    ordered = {}
+    for k in keys:
+        parts = shot_parts(k)
+        if not parts:
+            ordered.setdefault(k, {'base': k, 'top': [], 'videos': []})['videos'].append((False, k))
+            continue
+        _, base, variant, is_sb = parts
+        col = ordered.setdefault(base, {'base': base, 'top': [], 'videos': []})
+        if is_sb:
+            col['top'].append(k)
+        else:
+            col['videos'].append((bool(variant), k))
+    has_2d_col = any(
+        (col['top'] and col['videos']) or len(col['top']) > 1 or len(col['videos']) > 1
+        for col in ordered.values()
+    )
+    cols = []
+    for col in ordered.values():
+        top = sorted(col['top'], key=natural)
+        videos = sorted(col['videos'], key=lambda item: (item[0], natural(item[1])))
+        if videos:
+            main = videos[0][1]
+            variants = [k for _, k in videos[1:]]
+        elif top and not has_2d_col:
+            main, variants, top = top[0], top[1:], []
+        elif top:
+            # 本集已有 2D 分层时，纯分镜图列仍保持在上方分镜图带，不掉进主视频行或变体行
+            main, variants = None, []
+        else:
+            continue
+        cols.append({'base': col['base'], 'top': top, 'main': main, 'variants': variants})
+    return cols
 
 
 def chunks_of(group, keys):
@@ -838,8 +969,8 @@ def chunks_of(group, keys):
         if group in ('角色', '场景'):
             tag = k.rsplit('.', 1)[0]
         elif SHOT_GROUP.fullmatch(group):
-            m = SHOT_KEY.fullmatch(k)
-            tag = m.group(2) or m.group(4)
+            parts = shot_parts(k)
+            tag = parts[1] if parts else k
         else:
             tag = group
         chunks.setdefault(tag, []).append(k)
@@ -868,25 +999,237 @@ def episode_group_id(groups, name, member_ids):
     raise ValueError(f'{name}：{reason}，请先区分组名')
 
 
+_LAST_CANVAS_EDGES = {}
+
+
 def canvas_view(project):
-    """画布现状：有 key 的节点、分组、文档里每个节点的位置和尺寸。"""
+    """画布现状：有 key 的节点、分组、文档里每个节点的位置和尺寸（同时缓存 edges 避免重复请求）。"""
+    global _LAST_CANVAS_EDGES
     nodes = canvas_nodes(project)
     env = jn(project, 'canvas', 'get', '--full')
     if not env.get('ok'):
         raise SystemExit(json.dumps({'ok': False, 'error': env.get('error')}, ensure_ascii=False))
     data = env.get('data') or {}
-    doc = data['document']['nodes']
+    document = data.get('document') or {}
+    doc = document.get('nodes') or {}
+    _LAST_CANVAS_EDGES = document.get('edges') or {}
     return nodes, list(document_groups(doc).values()), doc
 
 
+def canvas_edges(project):
+    env = jn(project, 'canvas', 'get', '--full')
+    if not env.get('ok'):
+        return {}
+    return ((env.get('data') or {}).get('document') or {}).get('edges') or {}
+
+
+def _card_size(key, types, nodes, doc):
+    nid = (nodes.get(key) or {}).get('nodeId') if nodes else None
+    card = (doc or {}).get(nid) or {}
+    w, h = card.get('w'), card.get('h')
+    if isinstance(w, (int, float)) and isinstance(h, (int, float)) and w > 0 and h > 0:
+        return float(w), float(h)
+    return tuple(float(v) for v in SLOT.get(types.get(key), (270, 480)))
+
+
+def _node_box(card):
+    """读取节点/分组的展开态包围盒（折叠分组优先取 expandedSize，容忍 null 字段）。"""
+    if not isinstance(card, dict):
+        return None
+    x, y = card.get('x'), card.get('y')
+    if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
+        return None
+    data = card.get('data') or {}
+    exp = data.get('expandedSize') if data.get('collapsed') else None
+    w = exp.get('w') if isinstance(exp, dict) and isinstance(exp.get('w'), (int, float)) else card.get('w')
+    h = exp.get('h') if isinstance(exp, dict) and isinstance(exp.get('h'), (int, float)) else card.get('h')
+    if not isinstance(w, (int, float)) or not isinstance(h, (int, float)):
+        return None
+    return {'x': float(x), 'y': float(y), 'w': float(w), 'h': float(h)}
+
+
+def _boxes_overlap(a, b):
+    return a['x'] < b['x'] + b['w'] and a['x'] + a['w'] > b['x'] and a['y'] < b['y'] + b['h'] and a['y'] + a['h'] > b['y']
+
+
+def _find_free_origin(x, y, width, height, obstacles, gap=FRAME_GAP):
+    """在不重叠任何已有顶层框的前提下，从 (x, y) 向下避让找到空闲落位。"""
+    cx, cy = float(x), float(y)
+    for _ in range(256):
+        cand = {'x': cx, 'y': cy, 'w': width, 'h': height}
+        hit = next((o for o in obstacles if _boxes_overlap(cand, o)), None)
+        if hit is None:
+            return cx, cy
+        cy = max(cy + 1.0, hit['y'] + hit['h'] + gap)
+    return cx, cy
+
+
+def _move_nodes(project, node_ids, dx, dy):
+    payload = {'nodeIds': list(node_ids), 'delta': {'x': round(float(dx), 2), 'y': round(float(dy), 2)}}
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False)
+    try:
+        return jn(project, 'layout', 'move', '--input-file', f.name)
+    finally:
+        os.unlink(f.name)
+
+
+def _group_edge_owners(group_ids, doc, edges):
+    """返回目标顶层分组集合中实际参与跨组连线的分组 ID 集合。"""
+    if not edges or len(group_ids) < 2:
+        return set()
+    target = set(group_ids)
+    parents = {nid: card.get('parentId') for nid, card in (doc or {}).items() if isinstance(card, dict) and card.get('parentId')}
+    for gid in group_ids:
+        for cid in ((doc or {}).get(gid) or {}).get('children') or []:
+            parents[cid] = gid  # 以最新分组 children 为准，覆盖重排前的旧 parentId
+
+    def owner(nid):
+        cur, seen = nid, set()
+        while cur and cur not in seen:
+            if cur in target:
+                return cur
+            seen.add(cur)
+            cur = parents.get(cur)
+        return None
+
+    linked = set()
+    for e in edges.values():
+        s, t = owner(e.get('source')), owner(e.get('target'))
+        if s and t and s != t:
+            linked.add(s)
+            linked.add(t)
+    return linked
+
+
+def _downstream_unmanaged_ids(managed_gids, unmanaged_root_ids, doc, edges):
+    """返回被我方托管分组通过跨组边指向（处于下游）的外部未托管顶层节点/分组 ID 集合。"""
+    if not edges or not managed_gids or not unmanaged_root_ids:
+        return set()
+    managed_set = set(managed_gids)
+    unmanaged_set = set(unmanaged_root_ids)
+    all_roots = managed_set | unmanaged_set
+    parents = {nid: card.get('parentId') for nid, card in (doc or {}).items() if isinstance(card, dict) and card.get('parentId')}
+    for gid in all_roots:
+        for cid in ((doc or {}).get(gid) or {}).get('children') or []:
+            parents[cid] = gid
+
+    def owner(nid):
+        cur, seen = nid, set()
+        while cur and cur not in seen:
+            if cur in all_roots:
+                return cur
+            seen.add(cur)
+            cur = parents.get(cur)
+        return None
+
+    downstream = set()
+    for e in edges.values():
+        s, t = owner(e.get('source')), owner(e.get('target'))
+        if s in managed_set and t in unmanaged_set:
+            downstream.add(t)
+    return downstream
+
+
+def plan_shot_pipeline(keys, types, nodes, doc, origin_x, origin_y):
+    """分镜 2D 流水线坐标：主干 S01->S0N 横排（分镜图挂正上方、改版变体挂正下方），本集成片独立占最右末列。"""
+    cols = shot_columns_of(keys)
+    regular_cols = [c for c in cols if c['base'] != FINAL_SEG]
+    final_cols = [c for c in cols if c['base'] == FINAL_SEG]
+    has_vertical = any(c['top'] or c['variants'] for c in cols)
+    if not has_vertical and not (final_cols and len(regular_cols) >= SHOT_COLUMNS):
+        return None
+    if not regular_cols:
+        regular_cols, final_cols = cols, []
+
+    placements = []
+    band_y = origin_y + GROUP_PADDING
+    first_main_y = None
+    max_band_right = origin_x + GROUP_PADDING
+    for start in range(0, len(regular_cols), SHOT_COLUMNS):
+        band = regular_cols[start:start + SHOT_COLUMNS]
+        top_h = 0.0
+        main_h = 0.0
+        col_sizes = []
+        for col in band:
+            t_sizes = [_card_size(k, types, nodes, doc) for k in col['top']]
+            m_size = _card_size(col['main'], types, nodes, doc) if col['main'] else None
+            v_sizes = [_card_size(k, types, nodes, doc) for k in col['variants']]
+            col_top_h = sum(h for _, h in t_sizes) + GAP * max(0, len(t_sizes) - 1) if t_sizes else 0.0
+            top_h = max(top_h, col_top_h)
+            if m_size:
+                main_h = max(main_h, m_size[1])
+            widths = [*(w for w, _ in t_sizes), *(w for w, _ in v_sizes)]
+            if m_size:
+                widths.append(m_size[0])
+            col_w = max(widths) if widths else float(SLOT['video'][0])
+            col_sizes.append((col, col_w, t_sizes, m_size, v_sizes, col_top_h))
+        main_y = band_y + (top_h + GAP if top_h > 0 else 0.0)
+        if first_main_y is None:
+            first_main_y = main_y
+        col_x = origin_x + GROUP_PADDING
+        band_bottom = main_y + main_h
+        for col, col_w, t_sizes, m_size, v_sizes, col_top_h in col_sizes:
+            if col['top']:
+                ty = main_y - GAP - col_top_h
+                for tk, (_, th) in zip(col['top'], t_sizes):
+                    placements.append({'key': tk, 'x': round(col_x, 2), 'y': round(ty, 2)})
+                    ty += th + GAP
+            if col['main']:
+                placements.append({'key': col['main'], 'x': round(col_x, 2), 'y': round(main_y, 2)})
+            vy = main_y + main_h + GAP
+            for vk, (_, vh) in zip(col['variants'], v_sizes):
+                placements.append({'key': vk, 'x': round(col_x, 2), 'y': round(vy, 2)})
+                vy += vh + GAP
+                band_bottom = max(band_bottom, vy - GAP)
+            max_band_right = max(max_band_right, col_x + col_w)
+            col_x += col_w + GAP
+        band_y = band_bottom + GAP * 2
+
+    if final_cols:
+        fx = max_band_right + GAP
+        fy_main = first_main_y if first_main_y is not None else (origin_y + GROUP_PADDING)
+        for col in final_cols:
+            t_sizes = [_card_size(k, types, nodes, doc) for k in col['top']]
+            m_size = _card_size(col['main'], types, nodes, doc) if col['main'] else None
+            v_sizes = [_card_size(k, types, nodes, doc) for k in col['variants']]
+            col_top_h = sum(h for _, h in t_sizes) + GAP * max(0, len(t_sizes) - 1) if t_sizes else 0.0
+            widths = [*(w for w, _ in t_sizes), *(w for w, _ in v_sizes)]
+            if m_size:
+                widths.append(m_size[0])
+            col_w = max(widths) if widths else float(SLOT['video'][0])
+            if col['top']:
+                ty = max(origin_y + GROUP_PADDING, fy_main - GAP - col_top_h)
+                for tk, (_, th) in zip(col['top'], t_sizes):
+                    placements.append({'key': tk, 'x': round(fx, 2), 'y': round(ty, 2)})
+                    ty += th + GAP
+            if col['main']:
+                placements.append({'key': col['main'], 'x': round(fx, 2), 'y': round(fy_main, 2)})
+            vy = fy_main + (m_size[1] if m_size else 0.0) + GAP
+            for vk, (_, vh) in zip(col['variants'], v_sizes):
+                placements.append({'key': vk, 'x': round(fx, 2), 'y': round(vy, 2)})
+                vy += vh + GAP
+            fx += col_w + GAP
+    return placements
+
+
+_CURRENT_VIEW = None
+
+
 def arrange_group(project, name, keys, types, group_id, x, y):
-    is_shots = name == FULL_GROUP or bool(SHOT_GROUP.fullmatch(name))
-    cells = [SLOT[t] for t in {types.get(k) for k in keys} if t in SLOT]
-    columns = SHOT_COLUMNS if is_shots else ROW_SLOTS.get(name, ROW_SLOTS_DEFAULT)
-    spec = {'name': name, 'columns': columns, 'origin': {'x': x, 'y': y}, 'gap': GAP,
-            'nodes': [c if len(c) > 1 else c[0] for c in chunks_of(name, keys)]}
-    if cells:
-        spec['cellWidth'], spec['cellHeight'] = max(w for w, _ in cells), max(h for _, h in cells)
+    nodes, doc = _CURRENT_VIEW or (None, None)
+    is_episode = bool(SHOT_GROUP.fullmatch(name))
+    is_shots = name == FULL_GROUP or is_episode
+    placements = plan_shot_pipeline(keys, types, nodes, doc, x, y) if (is_episode and nodes and doc) else None
+    if placements is not None:
+        spec = {'name': name, 'nodes': placements}
+    else:
+        cells = [SLOT[t] for t in {types.get(k) for k in keys} if t in SLOT and t in ('text', 'scene', 'role')]
+        columns = SHOT_COLUMNS if is_shots else ROW_SLOTS.get(name, ROW_SLOTS_DEFAULT)
+        spec = {'name': name, 'columns': columns, 'origin': {'x': x, 'y': y}, 'gap': GAP,
+                'nodes': [c if len(c) > 1 else c[0] for c in chunks_of(name, keys)]}
+        if cells:
+            spec['cellWidth'], spec['cellHeight'] = max(w for w, _ in cells), max(h for _, h in cells)
     if group_id:
         spec['groupId'] = group_id
     # JSON 走文件：放在命令行里经过 Windows 的 .cmd 包装时，引号会被 cmd.exe 吃掉
@@ -896,6 +1239,244 @@ def arrange_group(project, name, keys, types, group_id, x, y):
         return jn(project, 'group', 'arrange', '--input-file', f.name)
     finally:
         os.unlink(f.name)
+
+
+def has_cross_group_edges(group_ids, doc, edges):
+    """检查目标顶层分组之间是否存在跨组依赖边，避免无边画布误触发有向重排。"""
+    return bool(_group_edge_owners(group_ids, doc, edges))
+
+
+def run_sdk_auto_layout(project, group_ids, strategy, isolated_placement='left'):
+    payload = {'nodeIds': list(group_ids), 'strategy': strategy}
+    if strategy != 'grid':
+        payload['isolatedPlacement'] = isolated_placement
+        payload['horizontalGap'] = AUTO_HORIZONTAL_GAP
+        payload['verticalGap'] = AUTO_VERTICAL_GAP
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False)
+    try:
+        return jn(project, 'layout', 'auto', '--input-file', f.name)
+    finally:
+        os.unlink(f.name)
+
+
+def _group_box_estimate(name, keys, types, nodes, doc):
+    if SHOT_GROUP.fullmatch(name):
+        w, h = shot_frame_size(name, keys, nodes, doc)
+        if w != float('inf') and h != float('inf'):
+            return w, h
+    cols = SHOT_COLUMNS if (name == FULL_GROUP or SHOT_GROUP.fullmatch(name)) else ROW_SLOTS.get(name, ROW_SLOTS_DEFAULT)
+    sizes = {k: _card_size(k, types, nodes, doc) for k in keys}
+    if not sizes:
+        return 400.0, 400.0
+    # 与 arrange_group / Go flowGridLayout.plan 共用分块换行与最小槽位规则，避免多造型/多版本换行低估组高
+    cells = [SLOT[t] for t in {types.get(k) for k in keys} if t in SLOT and t in ('text', 'scene', 'role')]
+    cell_w = max([*(w for w, _ in sizes.values()), *(w for w, _ in cells)])
+    cell_h = max([*(h for _, h in sizes.values()), *(h for _, h in cells)])
+    uniform_h = bool(cells)
+    slot, y, row_h, max_x, max_y = 0, 0.0, 0.0, 0.0, 0.0
+    for block in chunks_of(name, keys):
+        if slot > 0 and slot + len(block) > cols:
+            y += (cell_h if uniform_h else row_h) + GAP
+            slot, row_h = 0, 0.0
+        for key in block:
+            if slot == cols:
+                y += (cell_h if uniform_h else row_h) + GAP
+                slot, row_h = 0, 0.0
+            w, h = sizes[key]
+            max_x = max(max_x, slot * (cell_w + GAP) + w)
+            max_y = max(max_y, y + h)
+            row_h = max(row_h, h)
+            slot += 1
+    return max_x + 2 * GROUP_PADDING, max_y + 2 * GROUP_PADDING
+
+
+def _push_colliding_managed(project, moved_gid, moved_box, live_boxes, managed_gids, locked_boxes, runner=None):
+    """扩组或落位后，若撞到其他已托管顶层组，按最小位移推开并确保已定稿的被推组之间互不重叠。"""
+    move_fn = runner or _move_nodes
+    queue = [moved_gid]
+    anchored = {moved_gid}
+    for _ in range(len(managed_gids) * 4 + 4):
+        if not queue:
+            break
+        src_id = queue.pop(0)
+        src_box = live_boxes.get(src_id)
+        if not src_box:
+            continue
+        candidates = sorted(
+            (oid for oid in managed_gids if oid != src_id and oid not in anchored and live_boxes.get(oid)),
+            key=lambda oid: (live_boxes[oid]['x'], live_boxes[oid]['y']),
+        )
+        for other_id in candidates:
+            other_box = live_boxes[other_id]
+            if not _boxes_overlap(src_box, other_box):
+                continue
+            shift_right = (src_box['x'] + src_box['w'] + FRAME_GAP) - other_box['x']
+            shift_down = (src_box['y'] + src_box['h'] + FRAME_GAP) - other_box['y']
+            settled_obs = [*locked_boxes, *(live_boxes[k] for k in anchored if k in live_boxes)]
+            order = [('x', shift_right), ('y', shift_down)] if (0 < shift_right <= shift_down or shift_down <= 0) else [('y', shift_down), ('x', shift_right)]
+            chosen = None
+            for axis, step in order:
+                if step <= 0:
+                    continue
+                cx = other_box['x'] + (step if axis == 'x' else 0.0)
+                cy = other_box['y'] + (step if axis == 'y' else 0.0)
+                for _ in range(64):
+                    cand = {'x': cx, 'y': cy, 'w': other_box['w'], 'h': other_box['h']}
+                    hit = next((o for o in settled_obs if _boxes_overlap(cand, o)), None)
+                    if hit is None:
+                        chosen = (cx, cy)
+                        break
+                    if axis == 'x':
+                        cx = max(cx + 1.0, hit['x'] + hit['w'] + FRAME_GAP)
+                    else:
+                        cy = max(cy + 1.0, hit['y'] + hit['h'] + FRAME_GAP)
+                if chosen is not None:
+                    break
+            if chosen is None:
+                all_obs = [*locked_boxes, *(b for k, b in live_boxes.items() if k != other_id)]
+                chosen = _find_free_origin(other_box['x'], other_box['y'], other_box['w'], other_box['h'], all_obs)
+            dx, dy = chosen[0] - other_box['x'], chosen[1] - other_box['y']
+            if abs(dx) > 1e-6 or abs(dy) > 1e-6:
+                env = move_fn(project, [other_id], dx, dy)
+                if env.get('ok'):
+                    live_boxes[other_id] = {'x': chosen[0], 'y': chosen[1],
+                                            'w': other_box['w'], 'h': other_box['h']}
+                    anchored.add(other_id)
+                    queue.append(other_id)
+
+
+def _finalize_pipeline_semantics(project, managed_by_name, layout_strategy, linked_gids, runner_get=None, move_fn=None):
+    """在 SDK layout auto 后兜底业务语义顺序：全部分集按集号单调递增、无边资产回资产列、全剧成片永居末端。返回移动失败列表。"""
+    all_ep_count = sum(1 for n in managed_by_name if SHOT_GROUP.fullmatch(n))
+    has_unlinked_non_script = any(gid not in linked_gids and n != '剧本' for n, gid in managed_by_name.items())
+    if all_ep_count < 2 and not has_unlinked_non_script and FULL_GROUP not in managed_by_name:
+        return []
+    get_env = (runner_get() if runner_get else jn(project, 'canvas', 'get', '--full'))
+    if not get_env.get('ok'):
+        return [{'group': '*', 'groupId': None, 'error': (get_env.get('error') or {}).get('message') or 'canvas get failed'}]
+    raw_nodes = ((get_env.get('data') or {}).get('document') or {}).get('nodes') or {}
+    boxes = {}
+    for name, gid in managed_by_name.items():
+        box = _node_box(raw_nodes.get(gid))
+        if box:
+            boxes[name] = box
+    if not boxes:
+        return []
+    move = move_fn or _move_nodes
+    is_vertical = layout_strategy == 'vertical-directed-cluster'
+    errors = []
+
+    def try_move(group_name, gid, fx, fy):
+        b = boxes[group_name]
+        dx, dy = fx - b['x'], fy - b['y']
+        if abs(dx) <= 1e-6 and abs(dy) <= 1e-6:
+            return True
+        res = move(project, [gid], dx, dy)
+        if res.get('ok'):
+            boxes[group_name] = {'x': fx, 'y': fy, 'w': b['w'], 'h': b['h']}
+            return True
+        errors.append({
+            'group': group_name,
+            'groupId': gid,
+            'error': (res.get('error') or {}).get('message') or 'layout move failed',
+        })
+        return False
+
+    all_eps = sorted(
+        (int(SHOT_GROUP.fullmatch(n).group(1)), n)
+        for n in managed_by_name
+        if SHOT_GROUP.fullmatch(n) and n in boxes
+    )
+    linked_eps = [(num, n) for num, n in all_eps if managed_by_name[n] in linked_gids]
+    ep_name_set = {n for _, n in all_eps}
+
+    # 1. 把未参与 layout auto 的无边资产组（如未被引用的道具）放回资产列底端，绝不落到剧本左侧
+    non_ep_placed = [
+        boxes[n] for n, gid in managed_by_name.items()
+        if n in boxes and n not in ep_name_set and n != FULL_GROUP and (gid in linked_gids or n == '剧本')
+    ]
+    asset_names = [n for n in ('商品', '角色', '场景', '道具') if n in boxes]
+    linked_assets = [boxes[n] for n in asset_names if managed_by_name[n] in linked_gids]
+    script_box = boxes.get('剧本')
+    for name in asset_names:
+        gid = managed_by_name[name]
+        if gid in linked_gids:
+            continue
+        b = boxes[name]
+        if linked_assets:
+            tx = min(a['x'] for a in linked_assets) if not is_vertical else max(a['x'] + a['w'] for a in linked_assets) + FRAME_GAP
+            ty = max(a['y'] + a['h'] for a in linked_assets) + FRAME_GAP if not is_vertical else min(a['y'] for a in linked_assets)
+        elif script_box:
+            tx, ty = script_box['x'] + script_box['w'] + FRAME_GAP, script_box['y']
+        else:
+            tx, ty = b['x'], b['y']
+        # 避让已定稿非分集组和已连线分集组
+        obs = [*non_ep_placed, *(boxes[n] for _, n in linked_eps)]
+        fx, fy = _find_free_origin(tx, ty, b['w'], b['h'], obs)
+        try_move(name, gid, fx, fy)
+        non_ep_placed.append(boxes[name])
+        linked_assets.append(boxes[name])
+
+    # 2. 合并有边与无边分集组，统一按集号（第1集 -> 第2集 -> 第3集...）单调排布，避免出现 1, 3, 2 乱序
+    has_unlinked_eps = len(linked_eps) < len(all_eps)
+    need_ep_reorder = has_unlinked_eps
+    if not need_ep_reorder and len(linked_eps) >= 2:
+        coords = [boxes[n]['x'] if is_vertical else boxes[n]['y'] for _, n in linked_eps]
+        need_ep_reorder = coords != sorted(coords)
+    placed_ep_boxes = []
+    if need_ep_reorder and all_eps:
+        if not is_vertical:
+            target_x = min(boxes[n]['x'] for _, n in linked_eps) if linked_eps else max((p['x'] + p['w'] for p in non_ep_placed), default=0.0) + FRAME_GAP
+            cur_y = min(boxes[n]['y'] for _, n in linked_eps) if linked_eps else min((p['y'] for p in non_ep_placed), default=0.0)
+            for _, ep_name in all_eps:
+                b = boxes[ep_name]
+                fx, fy = _find_free_origin(target_x, cur_y, b['w'], b['h'], [*non_ep_placed, *placed_ep_boxes])
+                moved = try_move(ep_name, managed_by_name[ep_name], fx, fy)
+                placed_ep_boxes.append(boxes[ep_name])
+                cur_y = (boxes[ep_name]['y'] if moved else fy) + b['h'] + FRAME_GAP
+        else:
+            cur_x = min(boxes[n]['x'] for _, n in linked_eps) if linked_eps else min((p['x'] for p in non_ep_placed), default=0.0)
+            target_y = min(boxes[n]['y'] for _, n in linked_eps) if linked_eps else max((p['y'] + p['h'] for p in non_ep_placed), default=0.0) + FRAME_GAP
+            for _, ep_name in all_eps:
+                b = boxes[ep_name]
+                obs = [*non_ep_placed, *placed_ep_boxes]
+                fx, fy = float(cur_x), float(target_y)
+                for _ in range(128):
+                    cand = {'x': fx, 'y': fy, 'w': b['w'], 'h': b['h']}
+                    hit = next((o for o in obs if _boxes_overlap(cand, o)), None)
+                    if hit is None:
+                        break
+                    fx = max(fx + 1.0, hit['x'] + hit['w'] + FRAME_GAP)
+                moved = try_move(ep_name, managed_by_name[ep_name], fx, fy)
+                placed_ep_boxes.append(boxes[ep_name])
+                cur_x = (boxes[ep_name]['x'] if moved else fx) + b['w'] + FRAME_GAP
+    else:
+        placed_ep_boxes = [boxes[n] for _, n in all_eps]
+
+    # 3. 无论全剧成片是否有连线，均在分集定稿后校验其位于最末且不与任何组重叠
+    placed_boxes = [*non_ep_placed, *placed_ep_boxes]
+    if FULL_GROUP in boxes:
+        gid = managed_by_name[FULL_GROUP]
+        b = boxes[FULL_GROUP]
+        overlaps_any = any(_boxes_overlap(b, p) for p in placed_boxes)
+        if placed_ep_boxes:
+            if is_vertical:
+                tx = min(e['x'] for e in placed_ep_boxes)
+                ty = max(e['y'] + e['h'] for e in placed_ep_boxes) + FRAME_GAP
+                misplaced = b['y'] < ty - 1e-6
+            else:
+                tx = max(e['x'] + e['w'] for e in placed_ep_boxes) + FRAME_GAP
+                ty = min(e['y'] for e in placed_ep_boxes)
+                misplaced = b['x'] < tx - 1e-6
+        else:
+            tx = max((p['x'] + p['w'] for p in placed_boxes), default=0.0) + FRAME_GAP
+            ty = min((p['y'] for p in placed_boxes), default=0.0)
+            misplaced = b['x'] < tx - 1e-6
+        if gid not in linked_gids or overlaps_any or misplaced:
+            fx, fy = _find_free_origin(tx, ty, b['w'], b['h'], placed_boxes)
+            try_move(FULL_GROUP, gid, fx, fy)
+    return errors
 
 
 def root_frames(nodes, roots, parents, keys):
@@ -911,11 +1492,19 @@ def root_frames(nodes, roots, parents, keys):
 
 
 def shot_frame_size(name, keys, nodes, doc):
-    """与 group arrange 相同的网格尺寸，含首尾留白，同段的图和视频尽量同排。"""
-    padding = 40  # 画布 SDK 的 GROUP_CHILDREN_PADDING
+    """与 group arrange / 2D 分镜流水线相同的组框尺寸，含首尾留白。"""
     cards = {key: doc.get(nodes[key]['nodeId'], {}) for key in keys}
     if any(card.get('w') is None or card.get('h') is None for card in cards.values()):
         return float('inf'), float('inf')  # 尺寸尚不可见时，保守地放在右侧已有内容下方。
+    if SHOT_GROUP.fullmatch(name):
+        types = {key: nodes[key].get('type') for key in keys}
+        placements = plan_shot_pipeline(keys, types, nodes, doc, 0, 0)
+        if placements:
+            max_x = max(p['x'] + cards[p['key']]['w'] for p in placements)
+            max_y = max(p['y'] + cards[p['key']]['h'] for p in placements)
+            min_x = min(p['x'] for p in placements)
+            min_y = min(p['y'] for p in placements)
+            return (max_x - min_x) + 2 * GROUP_PADDING, (max_y - min_y) + 2 * GROUP_PADDING
     cell_width = max(card['w'] for card in cards.values())
     width, height, slots, row_height = 0, 0, 0, 0
     for block in chunks_of(name, keys):
@@ -927,7 +1516,7 @@ def shot_frame_size(name, keys, nodes, doc):
             width = max(width, slots * (cell_width + GAP) + card['w'])
             row_height = max(row_height, card['h'])
             slots += 1
-    return width + 2 * padding, height + row_height + 2 * padding
+    return width + 2 * GROUP_PADDING, height + row_height + 2 * GROUP_PADDING
 
 
 def free_shot_y(x, y, width, height, obstacles):
@@ -999,37 +1588,57 @@ def push_shots(project, nodes_file):
     return {'ok': True, 'groups': expected, 'url': checked['data'].get('url'), 'batch': batch['data']}
 
 
-def canvas_groups(project, items, state, relayout=False, view=None, shot_updates=None):
-    """分组：剧本（设定、大纲、各集剧本）、角色、场景；有道具图再加「道具」；分镜按集一组（「第1集分镜」：成片 E01/成片 排第一个，再是片段视频 E01/S01、分镜图 shots/E01.S01）；全剧合成 全剧/成片 进「全剧成片」。
-    每组一条 group arrange。场景和道具共用角色右边的一列，各集分镜与全剧成片在最右一列。同一角色的造型、同一场景的版本、同一段的分镜图和视频挨着，放不下整串换行。
-    排版起点第一次排时定下（画布上别的东西右边），记在推送记录里，--layout 重新定。"""
+def canvas_groups(project, items, state, relayout=False, view=None, shot_updates=None, skip_keys=(),
+                  edges=None, layout_strategy='horizontal-directed-cluster'):
+    """分组：剧本（设定、大纲、各集剧本）、角色、场景；有道具图再加「道具」；分镜按集一组（「第1集分镜」：主干片段 S01→S0N 横排，分镜图挂正上方、局改版挂正下方，本集成片 E01/成片 排最末）；全剧合成 全剧/成片 进「全剧成片」排在各集之后。
+    常规 push 保留已有未变分组的手排位置，仅增量落位新组或原地扩组；传 --layout 时全量整理并在存在跨组连线时调用 CLI 内置 Web SDK 自动流水线布局（layout auto）。"""
+    global _CURRENT_VIEW
     nodes, groups, doc = view or canvas_view(project)  # 推送开头读到的画布；这次新建的卡已补进 nodes
+    skip = set(skip_keys)
     managed_keys = {it['key'] for it in items}
     types = {key: node.get('type') for key, node in nodes.items()}
-    types.update({it['key']: it['type'] for it in items})
-    wanted = {}
-    for it in items:
-        if it['key'] in nodes:
-            wanted.setdefault(it['group'], []).append(it['key'])
+    types.update({it['key']: it['type'] for it in items if it['key'] not in skip})
     group_names = {g['groupId']: g.get('name') for g in groups}
     # parentId 与分组 children 都能标识已有归属。只允许显式提交的分镜跨组移动。
     parents = {member: g['groupId'] for g in groups for member in g['members']}
     parents.update({nid: card['parentId'] for nid, card in doc.items() if card.get('parentId')})
+    wanted = {}
+    for it in items:
+        node = nodes.get(it['key'])
+        if not (it['key'] not in skip and node and node.get('type') == it['type']):
+            continue
+        # 已被用户放进其他自定义组（如「剧本组」「空间调度」「资产检查」）的卡不再强抢，只收散卡与本标准组已有卡
+        parent_id = parents.get(node.get('nodeId'))
+        if not parent_id or group_names.get(parent_id) == it['group']:
+            wanted.setdefault(it['group'], []).append(it['key'])
     card_groups = {'role': '角色', 'scene': '场景'}
     for key, node in sorted(nodes.items()):
         group = card_groups.get(node.get('type'))
-        if not group or key in managed_keys or not re.fullmatch(r'cast/[^/]+\.[^/]+', key):
+        if not group or key in managed_keys or key in skip or not re.fullmatch(r'cast/[^/]+\.[^/]+', key):
             continue
         # 续作或直接在画布建的卡可以没有对应 md。只整理散卡和本组已有的卡，保留用户的其他分组。
         card = doc.get(node.get('nodeId'))
         if card and (not card.get('parentId') or group_names.get(card['parentId']) == group):
             wanted.setdefault(group, []).append(key)
-    props = sorted(k for k, n in nodes.items() if k.startswith('cast/') and k not in managed_keys and n.get('type') == 'image')
+    props = []
+    for k, n in sorted(nodes.items()):
+        if not (k.startswith(('cast/', 'prop/')) and k not in managed_keys and k not in skip and n.get('type') == 'image'):
+            continue
+        card = doc.get(n.get('nodeId'))
+        parent_id = parents.get(n.get('nodeId'))
+        if not parent_id or group_names.get(parent_id) == '道具':
+            props.append(k)
     if props:
-        wanted['道具'] = props
-    full = sorted(k for k in nodes if FULL_KEY.fullmatch(k))
+        wanted.setdefault('道具', []).extend(props)
+    full = []
+    for k, n in sorted(nodes.items()):
+        if not (FULL_KEY.fullmatch(k) and k not in skip and n.get('type') in SHOT_TYPES):
+            continue
+        parent_id = parents.get(n.get('nodeId'))
+        if not parent_id or group_names.get(parent_id) == FULL_GROUP:
+            full.append(k)
     episodes = canvas_episodes(nodes)
-    shot_wanted = ({FULL_GROUP: full} if full else {}) | episodes
+    shot_wanted = episodes | ({FULL_GROUP: full} if full else {})
     wanted.update(shot_wanted)
     ours = {k for keys in wanted.values() for k in keys}
     ours_ids = {nodes[k].get('nodeId') for k in ours if k in nodes}
@@ -1056,19 +1665,28 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
         elif shot_updates is None and name not in episodes and not g.get('members'):  # 空分组 group arrange 管不到；有成员的旧分组，成员被移走后 CLI 自动删
             env = jn(project, 'group', 'dissolve', '--group-id', g['groupId'])
             done.append({'group': name, 'action': 'dissolve', 'ok': env.get('ok')})
+    mine_ids = {g['groupId'] for g in mine}
+    unmanaged_root_map = {}
+    for gid, v in doc.items():
+        if not v.get('parentId') and gid not in ours_ids | mine_ids:
+            b = _node_box(v)
+            if b:
+                unmanaged_root_map[gid] = b
+    unmanaged_root_boxes = list(unmanaged_root_map.values())
+    has_unmanaged_roots = any(not v.get('parentId') and gid not in ours_ids | mine_ids for gid, v in doc.items())
+    downstream_unmanaged = _downstream_unmanaged_ids(mine_ids | ours_ids, unmanaged_root_map.keys(), doc, edges) if relayout else set()
     fixed = {}
     obstacles = []
     if shot_updates is not None:
         moving = {gid for gid, _ in targets.values() if gid is not None}
         moving.update(nodes[key]['nodeId'] for _, members in targets.values() for key in members)
-        roots = {nid: frame for nid, frame in doc.items() if nid not in parents
-                 and all(frame.get(field) is not None for field in ('x', 'y', 'w', 'h'))}
+        roots = {nid: box for nid, frame in doc.items() if nid not in parents and (box := _node_box(frame)) is not None}
         # 非目标集（含全剧成片）只提供位置，即使同名组有手工备注也不参与写入。
         fixed = {name: root_frames(nodes, roots, parents, keys) for name, keys in shot_wanted.items()
                  if name not in shot_updates}
         # 从上游节点当前所在的组框起算，也支持没落过本地 md 的续作。
         upstream = [key for key, node in nodes.items()
-                    if key.startswith(('cast/', 'story/')) or node.get('type') in ('role', 'scene')]
+                    if key.startswith(('cast/', 'prop/', 'story/')) or node.get('type') in ('role', 'scene')]
         frames = root_frames(nodes, roots, parents, upstream)
         if not frames:
             frames = [v for gid, v in roots.items() if gid not in ours_ids and gid not in moving
@@ -1080,45 +1698,152 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
                            key=lambda f: f['y'])
     else:
         if relayout or 'layout_origin' not in state:
-            mine_ids = {g['groupId'] for g in mine}
-            others = [v for gid, v in doc.items() if not v.get('parentId') and gid not in ours_ids | mine_ids]
-            state['layout_origin'] = [max((v.get('x', 0) + v.get('w', 0) for v in others), default=-FRAME_GAP) + FRAME_GAP, 0]
+            if downstream_unmanaged:
+                # 若存在被我方托管组连线指向的下游自定义组，绝不把上游资产反推到其右侧；优先保持在原有起点区域并 2D 避碰
+                existing_boxes = [b for gid in mine_ids if (b := _node_box(doc.get(gid)))]
+                state['layout_origin'] = [
+                    min((b['x'] for b in existing_boxes), default=0.0),
+                    min((b['y'] for b in existing_boxes), default=0.0),
+                ]
+            else:
+                right_edge = max(((b['x'] + b['w']) for b in unmanaged_root_boxes), default=-FRAME_GAP)
+                state['layout_origin'] = [right_edge + FRAME_GAP, 0]
         x, top = state['layout_origin']
         columns = (*GROUP_COLUMNS, tuple(shot_wanted))
-    for group_names_in_column in columns:
-        column = [name for name in group_names_in_column if name in wanted]
-        if not column:
-            continue
-        right, y = x, top
-        for name in column:
-            keys = wanted[name]
-            if name in fixed:
-                y = max([y] + [f['y'] + f['h'] + FRAME_GAP for f in fixed[name]])
+    # 增量模式追踪已有未变分组与未托管外部框，防止新组或扩组与其重叠
+    live_managed_boxes = {}
+    for gid in mine_ids:
+        b = _node_box(doc.get(gid))
+        if b:
+            live_managed_boxes[gid] = b
+    managed_by_name = {}
+    managed_group_ids = []
+    doc_after = dict(doc)
+    prev_view = _CURRENT_VIEW
+    _CURRENT_VIEW = (nodes, doc)
+    try:
+        for group_names_in_column in columns:
+            column = [name for name in group_names_in_column if name in wanted]
+            if not column:
                 continue
-            group_id = keep.get(name)
-            if name in targets:
-                group_id, keys = targets[name]
-                if not keys:
+            right, y = x, top
+            for name in column:
+                keys = wanted[name]
+                if name in fixed:
+                    y = max([y] + [f['y'] + f['h'] + FRAME_GAP for f in fixed[name]])
                     continue
-                if obstacles:
+                group_id = keep.get(name)
+                if name in targets:
+                    group_id, keys = targets[name]
+                    if not keys:
+                        continue
+                elif group_id is None and name in group_names.values():
+                    done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': '同名分组含有其他节点，请先区分组名'})
+                    return done
+                group_doc = doc.get(group_id) if group_id else None
+                # 优先读取已被本轮前置分组推开后的实时坐标，避免用运行初的旧 doc 覆盖
+                group_box = live_managed_boxes.get(group_id) or (_node_box(group_doc) if group_doc is not None else None)
+                target_member_ids = {nodes[k]['nodeId'] for k in keys if k in nodes}
+                existing_member_ids = set(group_doc.get('children') or []) if isinstance(group_doc, dict) else None
+                # 增量保护：非 --layout 且成员集合未变时，跳过重排以完整保留用户手排的分组与卡片位置。
+                if not relayout and shot_updates is None and group_box is not None and existing_member_ids == target_member_ids:
+                    managed_group_ids.append(group_id)
+                    managed_by_name[name] = group_id
+                    live_managed_boxes[group_id] = group_box
+                    right = max(right, group_box['x'] + group_box['w'])
+                    y = max(y, group_box['y'] + group_box['h'] + FRAME_GAP)
+                    continue
+                if shot_updates is not None:
+                    # 已有分集组被用户手挪过时，优先在原地扩组；若原地会撞到障碍物（含同批刚排好的组）再退回避碰落位
                     width, height = shot_frame_size(name, keys, nodes, doc)
-                    y = free_shot_y(x, y, width, height, obstacles)
-            elif group_id is None and name in group_names.values():
-                done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': '同名分组含有其他节点，请先区分组名'})
-                return done
-            env = arrange_group(project, name, keys, types, group_id, x, y)
-            if not env.get('ok'):
-                # 下一组接在这一组的框后面，这组没排成就停；重跑 push 会接着排
-                done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': (env.get('error') or {}).get('message')})
-                return done
-            d = env.get('data') or {}
-            if d.get('changed') or (shot_updates and name in shot_updates):
-                action = 'create' if d.get('created') else 'arrange'
-                done.append({'group': name, 'groupId': d['groupId'], 'action': action, 'keys': len(keys), 'ok': True})
-            f = d['frame']
-            right = max(right, f['x'] + f['width'])
-            y = f['y'] + f['height'] + FRAME_GAP
-        x = right + FRAME_GAP
+                    if group_box is not None and width != float('inf'):
+                        cand = {'x': group_box['x'], 'y': group_box['y'], 'w': width, 'h': height}
+                        other_roots = [b for nid, f in doc.items() if nid not in parents and nid not in moving and (b := _node_box(f))]
+                        other_roots.extend(b for k, b in live_managed_boxes.items() if k != group_id and k in managed_group_ids)
+                        if not any(_boxes_overlap(cand, o) for o in other_roots):
+                            gx, gy = group_box['x'], group_box['y']
+                        else:
+                            if obstacles:
+                                y = free_shot_y(x, y, width, height, obstacles)
+                            gx, gy = x, y
+                    else:
+                        if obstacles:
+                            y = free_shot_y(x, y, width, height, obstacles)
+                        gx, gy = x, y
+                elif not relayout and group_box is not None:
+                    est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
+                    cand = {'x': group_box['x'], 'y': group_box['y'], 'w': est_w, 'h': est_h}
+                    if any(_boxes_overlap(cand, lock) for lock in unmanaged_root_boxes):
+                        other_obs = [*unmanaged_root_boxes, *(b for k, b in live_managed_boxes.items() if k != group_id)]
+                        gx, gy = _find_free_origin(x, y, est_w, est_h, other_obs)
+                    else:
+                        gx, gy = group_box['x'], group_box['y']
+                elif not relayout:
+                    # 增量新建组：针对所有已有托管组和未托管外部节点做 2D 避碰，绝不撞在手排组或后续组上
+                    est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
+                    other_obs = [*unmanaged_root_boxes, *(b for k, b in live_managed_boxes.items() if k != group_id)]
+                    gx, gy = _find_free_origin(x, y, est_w, est_h, other_obs)
+                elif downstream_unmanaged:
+                    # 下游有自定义组时在上方/左侧原地重排并做 2D 避碰：若纵向叠放撞到下方自定义组，优先顺延到右侧新列
+                    est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
+                    placed_obs = [*unmanaged_root_boxes, *(live_managed_boxes[k] for k in managed_group_ids if k in live_managed_boxes)]
+                    cand = {'x': float(x), 'y': float(y), 'w': est_w, 'h': est_h}
+                    if any(_boxes_overlap(cand, o) for o in placed_obs):
+                        cand_right = {'x': float(right + FRAME_GAP), 'y': float(top), 'w': est_w, 'h': est_h}
+                        if not any(_boxes_overlap(cand_right, o) for o in placed_obs):
+                            gx, gy = cand_right['x'], cand_right['y']
+                        else:
+                            gx, gy = _find_free_origin(x, y, est_w, est_h, placed_obs)
+                    else:
+                        gx, gy = x, y
+                else:
+                    gx, gy = x, y
+                env = arrange_group(project, name, keys, types, group_id, gx, gy)
+                if not env.get('ok'):
+                    # 下一组接在这一组的框后面，这组没排成就停；重跑 push 会接着排
+                    done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': (env.get('error') or {}).get('message')})
+                    return done
+                d = env.get('data') or {}
+                gid = d.get('groupId') or group_id
+                f = d['frame']
+                new_box = {'x': float(f['x']), 'y': float(f['y']), 'w': float(f['width']), 'h': float(f['height'])}
+                if gid:
+                    managed_group_ids.append(gid)
+                    managed_by_name[name] = gid
+                    live_managed_boxes[gid] = new_box
+                    doc_after[gid] = {**(doc_after.get(gid) or {}), 'children': list(target_member_ids)}
+                    # 若增量扩组撞到了旁边未变的托管组，顺滑推开碰撞的下游托管组（对齐 Web pushCollidingSiblings）
+                    if not relayout and shot_updates is None:
+                        _push_colliding_managed(project, gid, new_box, live_managed_boxes, list(live_managed_boxes.keys()), unmanaged_root_boxes)
+                if d.get('changed') or (shot_updates and name in shot_updates):
+                    action = 'create' if d.get('created') else 'arrange'
+                    done.append({'group': name, 'groupId': gid, 'action': action, 'keys': len(keys), 'ok': True})
+                right = max(right, new_box['x'] + new_box['w'])
+                y = max(y, new_box['y'] + new_box['h'] + FRAME_GAP)
+            x = max(x, right + FRAME_GAP)
+    finally:
+        _CURRENT_VIEW = prev_view
+    # 仅在显式 --layout 且存在跨组依赖边、且不覆盖外部未托管节点时调用 Web SDK 有向流水线自动布局。
+    # 仅把「剧本 + 存在跨组连线的组」送进 SDK（排除全剧成片与无边道具/分集，防止被拽到最左），再做语义顺序兜底。
+    if relayout and shot_updates is None and layout_strategy != 'grid' and not has_unmanaged_roots:
+        linked_gids = _group_edge_owners(managed_group_ids, doc_after, edges)
+        if linked_gids:
+            auto_ids = [
+                gid for name, gid in managed_by_name.items()
+                if gid in linked_gids or name == '剧本'
+            ]
+            if len(auto_ids) >= 2:
+                auto_env = run_sdk_auto_layout(project, auto_ids, layout_strategy, isolated_placement='left')
+                if auto_env.get('ok'):
+                    finalize_errors = _finalize_pipeline_semantics(project, managed_by_name, layout_strategy, linked_gids)
+                    entry = {'group': '*', 'action': 'layout_auto', 'strategy': layout_strategy,
+                             'groups': len(auto_ids), 'ok': not finalize_errors}
+                    if finalize_errors:
+                        entry['errors'] = finalize_errors
+                    done.append(entry)
+                else:
+                    done.append({'group': '*', 'action': 'layout_auto_skipped', 'strategy': layout_strategy,
+                                 'warning': (auto_env.get('error') or {}).get('message'), 'ok': True})
     return done
 
 
@@ -1129,7 +1854,9 @@ def main():
     p.add_argument('action', nargs='?', choices=('push', 'diff', 'shots'), help='canvas：push、diff 或 shots')
     p.add_argument('--nodes-file', type=Path, help='canvas shots：要建的分镜节点清单（node batch JSON）')
     p.add_argument('--force', action='store_true', help='canvas push：画布上改过的也覆盖')
-    p.add_argument('--layout', action='store_true', help='canvas push：把剧本、角色、场景重新排整齐（会覆盖手动挪过的位置）')
+    p.add_argument('--layout', action='store_true', help='canvas push：按流水线重新整理全剧分组（会覆盖手动挪过的位置）')
+    p.add_argument('--layout-strategy', choices=AUTO_LAYOUT_STRATEGIES, default='horizontal-directed-cluster',
+                   help='canvas push --layout：跨组自动布局策略（默认 horizontal-directed-cluster）')
     p.add_argument('--project', type=Path, required=True)
     p.add_argument('--source', type=Path)
     p.add_argument('--media', choices=('photoreal', 'anime2d', 'cg3d'), default='photoreal')
@@ -1153,7 +1880,7 @@ def main():
     elif a.command == 'canvas':
         if not a.action:
             p.error('canvas 要跟 push、diff 或 shots')
-        raise SystemExit(0 if canvas_sync(a.project, a.action, a.force, a.layout)['ok'] else 1)
+        raise SystemExit(0 if canvas_sync(a.project, a.action, a.force, a.layout, a.layout_strategy)['ok'] else 1)
     else:
         check(a.project)
 

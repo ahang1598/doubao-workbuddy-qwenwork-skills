@@ -43,7 +43,7 @@ Checkpoint 1（素材盘点、输入图硬检与 3 方向立项）和 Checkpoint
 
 ### 3.1 商品原图直绑
 
-每张需引用的商品原图执行一次上传 + 绑定（`resource upload` 支持本地文件与 HTTPS 直链，单文件上限 128 MiB）：
+每张需引用的商品原图执行一次上传 + 绑定（`resource upload` 支持本地文件与 HTTPS 直链，单文件上限 256 MiB）：
 
 ```bash
 cd '<剧名>' && jimeng-novel resource upload --file 'source/product_front.png' --wait 30 -j

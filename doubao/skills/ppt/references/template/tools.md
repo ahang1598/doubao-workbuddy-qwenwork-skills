@@ -84,7 +84,7 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_authoring_plan.py" run
   --presentation "<同一deck ID>" --start-page 14
 ```
 
-回执未确认时，按发布响应的 `recovery_flag` 给原命令追加恢复参数，保留原目标、XML 和 `validation_policy`，只读核对原页。存在业务 ACK 时使用 `--recover-readback`；误用通用 `--recover-write` 也会进入相同的严格 ACK 回读，不重复写入。确认实际内容并查看恢复报告后，从 `next_page` 继续同一份计划。不要换成裸追加命令或修改登记跳过停点。`published_all` 证明逐页写入被确认，后续仍完成主流程的全稿内容、视觉核对与导出交付。
+回执未确认时，按发布响应的 `recovery_flag` 给原命令追加恢复参数，保留原目标、XML 和 `validation_policy`，只读核对原页。存在业务 ACK 时使用 `--recover-readback`；误用通用 `--recover-write` 也会进入相同的严格 ACK 回读，不重复写入。确认实际内容并查看恢复报告后，从 `next_page` 继续同一份计划。不要换成裸追加命令或修改登记跳过停点。`published_all` 证明逐页写入被确认，交付及按需审查见模板主流程 Step 6。
 
 ## 发布与恢复
 
@@ -107,7 +107,7 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_publish.py" \
   --page "$PAGE" --mode component_reuse --link "$LINK"
 ```
 
-首次更新保留页加真实 `--slide-id`；后续同页使用登记 ID。source/layout/chart/style 参数有需要才提供，不要求每页先准备校验 JSON。`published` 是已写入；全部页面完成后直接导出并交付，用户明确要求检查时再核对实际稿。
+首次更新保留页加真实 `--slide-id`；后续同页使用登记 ID。source/layout/chart/style 参数有需要才提供，不要求每页先准备校验 JSON。`published` 是已写入；全部页面完成后按模板主流程 Step 6 交付，用户明确要求检查时再核对实际稿。
 
 **误报直接跳过**：需要时原命令加 `--no-lint`，可选 `--reason "原模板出血/已看图"`，跳过本地视觉检查和服务端 lint，无需旧拒绝报告或声明文件。无效单页 XML、错目标、真实 API 拒绝不因此变成功。`--strict` 才恢复旧的合同与启发式阻断；旧 `--exception-file` 仅作可选严格调试兼容。
 
