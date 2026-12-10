@@ -8,7 +8,7 @@
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：280
 - 当前索引文件数：4573
-- 最近变更：[2026-12-10-142721](doubao/change-logs/2026-12-10-142721.md) - Doubao 本次同步新增 13 个文件、修改 46 个文件、删除 12 个文件。 新增条目：skills/doubao-rta-visualization, skills/ecom-copilot-product-detail-skill, skills/ecom-copilot-search-res-skill, skills/seed-music...
+- 最近变更：[2026-12-10-180006](doubao/change-logs/2026-12-10-180006.md) - Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/doubao-map-moa。
 
 ## 数据来源
 
@@ -120,7 +120,7 @@
 | doubao-interpretation | `doubao/skills/doubao-interpretation` | skill | 1 | AI 同传（同声传译）：用户要现在开同传，或要把现场、通话里正在说的话实时翻译时使用；问用法、翻译已有文字、录音转写或会议纪要、闲聊都不开启。也用于查看同传记录与纪要、处理结束与设置类问题。 |
 | doubao-journal-format | `doubao/skills/doubao-journal-format` | skill | 14 | 用于对学术论文类 Word/DOCX 文档进行期刊、学校、会议或课程要求的格式排版与修复。当用户需要把论文原稿套用.docx 模板或明确格式规则、或提到论文排版、期刊投稿格式、学位论文格式、会议论文模板、时使用；如果同一请求同时包含论文 Word 排版和任何非排版任务，必须先停止并询问用户选择“只做格式排版”还是“作为复合任务拆分处理”，在用户明确选择前不得执行排版。不用于论文写作、润色、降重、翻译、代写、文献检索、补引用、验证引... |
 | doubao-listing-localization | `doubao/skills/doubao-listing-localization` | skill | 10 | Cross-border ecommerce Listing and Product Optimization for Amazon, TEMU, Walmart Marketplace, TikTok Shop, Shopify, AliExpress, Etsy, Google Shopping, Shopee, Lazada, Ozon, and other marketplace or independent-store... |
-| doubao-map-moa | `doubao/skills/doubao-map-moa` | skill | 1 | 当用户查询地点地址、自己所在位置或街道、附近地点、两地距离或耗时、怎么走、公交地铁线路，或要求导航、地图展示时使用。交易类与非交易类地点的纯位置查询均适用；包括“从 A 到 B”“多久到”“哪个更近”“导航去这里”等短句、比较和上下文承接，起终点省略时先读取再定位或追问。消费推荐、消费事实咨询和整体旅行编排由 doubao-trade-locallife 主导，不用于路线费用、打车耗时与费用或接驾 ETA。 |
+| doubao-map-moa | `doubao/skills/doubao-map-moa` | skill | 1 | 当用户问地点在哪、自己所在位置或街道、附近地点、两地距离或耗时、怎么走、公交地铁线路，或要求导航、地图展示时使用。包括“从 A 到 B”“多久到”“哪个更近”“导航去这里”等短句、比较和上下文承接；起终点省略时也先读取，再判断定位或追问。不用于消费推荐、整体旅行行程、路线费用、打车耗时与费用或接驾 ETA；消费推荐和旅行编排交 doubao-trade-locallife。 |
 | doubao-market-hotspot | `doubao/skills/doubao-market-hotspot` | skill | 15 | 分析宏观、政策、监管、地缘、供需、行业或公司具体事件对企业经营、行业格局及公开市场定价的影响。适用于核实事件进展与时间线、拆解商业与财务传导机制、比较受影响主体暴露度、结合市场基线判断预期反映程度及梳理后续可观测验证信号；不用于无明确事件驱动的上市公司完整基本面研究、批量选股或日常新闻摘要。 |
 | doubao-marketing-material-review | `doubao/skills/doubao-marketing-material-review` | skill | 1 | 营销素材审核。当用户上传待审核的广告宣传语、营销海报、社交媒体推广文案、直播话术等营销素材时，从虚假宣传、夸大宣传、绝对化用语、比较广告、引证数据真实准确性、价格违规、有奖营销、知识产权、风险行业违规宣传（如金融、医疗、三品一械、教育等特殊监管行业）、数据对外披露、不当承诺或表达等维度开展全面审查与风险扫描，对违规点归类、逐条分析判断并直接给出修改建议。当用户提到"营销素材审核""广告文案合规审查""宣传语合规""看看这段宣传/文... |
 | doubao-marketing-plan | `doubao/skills/doubao-marketing-plan` | skill | 5 | 首席营销策划官。用于生成、改写、优化并默认以飞书文档/Lark Doc 交付，以首席营销策划官的全域营销能力，把用户模糊的业务诉求转化为资深操盘手会交付的实战级方案。 |
@@ -311,6 +311,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-10-180006 | [2026-12-10-180006](doubao/change-logs/2026-12-10-180006.md) | Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/doubao-map-moa。 |
 | 2026-12-10-142721 | [2026-12-10-142721](doubao/change-logs/2026-12-10-142721.md) | Doubao 本次同步新增 13 个文件、修改 46 个文件、删除 12 个文件。 新增条目：skills/doubao-rta-visualization, skills/ecom-copilot-product-detail-skill, skills/ecom-copilot-search-res-skill, skills/seed-music... |
 | 2026-12-08-180008 | [2026-12-08-180008](doubao/change-logs/2026-12-08-180008.md) | Doubao 本次同步新增 23 个文件、修改 339 个文件、删除 66 个文件。 新增条目：skills/doubao-visualization。 移除条目已归档：skills/browser-use, skills/browser-use-automation, skills/computer-use-automation, skills/ge... |
 | 2026-12-07-162550 | [2026-12-07-162550](doubao/change-logs/2026-12-07-162550.md) | Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/html。 |
@@ -330,4 +331,3 @@
 | 2026-10-30-180007 | [2026-10-30-180007](doubao/change-logs/2026-10-30-180007.md) | Doubao 本次同步新增 0 个文件、修改 2 个文件、删除 0 个文件。 受影响范围：skills/lark-doc。 |
 | 2026-10-29-180008 | [2026-10-29-180008](doubao/change-logs/2026-10-29-180008.md) | Doubao 本次同步新增 5 个文件、修改 125 个文件、删除 102 个文件。 受影响范围：skills/computer-use-automation, skills/doubao-enterprise-search, skills/doubao-market-hotspot, skills/doubao-private-company, sk... |
 | 2026-10-28-180005 | [2026-10-28-180005](doubao/change-logs/2026-10-28-180005.md) | Doubao 本次同步新增 2 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/record-operations-to-skill。 受影响范围：skills/record-operations-to-skill。 |
-| 2026-10-28-141824 | [2026-10-28-141824](doubao/change-logs/2026-10-28-141824.md) | Doubao 本次同步新增 32 个文件、修改 272 个文件、删除 10 个文件。 新增条目：skills/browser-use, skills/general-computer-use。 受影响范围：skills/browser-record-replay, skills/browser-use, skills/byted-mediakit-au... |
