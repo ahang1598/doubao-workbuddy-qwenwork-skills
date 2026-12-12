@@ -8,7 +8,7 @@
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：280
 - 当前索引文件数：4573
-- 最近变更：[2026-12-10-180006](doubao/change-logs/2026-12-10-180006.md) - Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/doubao-map-moa。
+- 最近变更：[2026-12-12-143039](doubao/change-logs/2026-12-12-143039.md) - Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/doubao-record。
 
 ## 数据来源
 
@@ -311,6 +311,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-12-143039 | [2026-12-12-143039](doubao/change-logs/2026-12-12-143039.md) | Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/doubao-record。 |
 | 2026-12-10-180006 | [2026-12-10-180006](doubao/change-logs/2026-12-10-180006.md) | Doubao 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/doubao-map-moa。 |
 | 2026-12-10-142721 | [2026-12-10-142721](doubao/change-logs/2026-12-10-142721.md) | Doubao 本次同步新增 13 个文件、修改 46 个文件、删除 12 个文件。 新增条目：skills/doubao-rta-visualization, skills/ecom-copilot-product-detail-skill, skills/ecom-copilot-search-res-skill, skills/seed-music... |
 | 2026-12-08-180008 | [2026-12-08-180008](doubao/change-logs/2026-12-08-180008.md) | Doubao 本次同步新增 23 个文件、修改 339 个文件、删除 66 个文件。 新增条目：skills/doubao-visualization。 移除条目已归档：skills/browser-use, skills/browser-use-automation, skills/computer-use-automation, skills/ge... |
@@ -330,4 +331,3 @@
 | 2026-10-31-180008 | [2026-10-31-180008](doubao/change-logs/2026-10-31-180008.md) | Doubao 本次同步新增 114 个文件、修改 149 个文件、删除 56 个文件。 受影响范围：skills/doubao-announcement-analysis, skills/doubao-creative-design, skills/doubao-creative-drama, skills/doubao-creative-video,... |
 | 2026-10-30-180007 | [2026-10-30-180007](doubao/change-logs/2026-10-30-180007.md) | Doubao 本次同步新增 0 个文件、修改 2 个文件、删除 0 个文件。 受影响范围：skills/lark-doc。 |
 | 2026-10-29-180008 | [2026-10-29-180008](doubao/change-logs/2026-10-29-180008.md) | Doubao 本次同步新增 5 个文件、修改 125 个文件、删除 102 个文件。 受影响范围：skills/computer-use-automation, skills/doubao-enterprise-search, skills/doubao-market-hotspot, skills/doubao-private-company, sk... |
-| 2026-10-28-180005 | [2026-10-28-180005](doubao/change-logs/2026-10-28-180005.md) | Doubao 本次同步新增 2 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/record-operations-to-skill。 受影响范围：skills/record-operations-to-skill。 |
