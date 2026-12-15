@@ -1,0 +1,45 @@
+.memo-login {
+  display: flex;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #f7f8fc;
+}
+
+.memo-login__shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.memo-login__eyebrow {
+  color: #5672f6;
+  font-size: 13px;
+}
+
+.memo-login__title {
+  margin-top: 10px;
+  color: #171a24;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.memo-login__description {
+  margin: 12px 0 28px;
+  color: #697184;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.memo-login__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #5672f6;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}

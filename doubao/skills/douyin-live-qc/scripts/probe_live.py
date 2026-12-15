@@ -136,11 +136,13 @@ def probe(item):
         if platform != "douyin":
             data = observe_room(room_id)
             status = "OFF" if data.get("status") == "not_live" else "LIVE"
-            return data["page_url"], data.get("page_title", platform), status, platform
+            _, resolved_id = room_input(data["page_url"])
+            label = name if name and not name.startswith(("https://", "http://")) else "直播间"
+            return resolved_id or "-", label, status, ""
     except LiveSourceError as exc:
         return ("-", "", "ERR", str(exc))
     except Exception:
-        return (room_id.split("?")[0], "", "ERR", "Unable to verify live room")
+        return ("-", "", "ERR", "Unable to verify live room")
     room_id = rid
     url = f"https://live.douyin.com/{room_id}"
     for attempt in range(2):

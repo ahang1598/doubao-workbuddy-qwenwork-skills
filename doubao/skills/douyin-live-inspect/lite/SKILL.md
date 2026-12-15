@@ -9,7 +9,7 @@ description: 免火山登录的直播与本地视频质检，检测字幕和抽�
 
 ## 适用范围
 
-- 直播：抖音、小红书、B 站详情长链接及官方分享短链。B 站按[来源准备](references/startup.md#b-站来源与恢复)解析。小红书启动前按[来源准备](references/startup.md#直播间断流后续采)取流。
+- 直播：抖音直播详情页和官方分享短链、HTTP(S) FLV。通用直播链接先在宿主浏览器观察播放器的 FLV，再按[来源准备](references/startup.md#启动步骤)提交。
 - 视频：本地文件或已物化附件，直接执行[视频流程](references/video.md)，不使用下方直播提交格式。
 - 按直播间和日期查询已归档商品、报价或二创片段时，按[历史商品知识库](references/delivery.md#历史商品知识库)执行 `history-search`，无需创建任务。
 - 新直播默认字幕检测与每分钟一帧画面抽检；用户明确只检字幕时传 `image_inspection=false`。

@@ -1,225 +1,87 @@
 # 报告模式工作流
 
-生成完整季度点评报告。定位是**解释性点评**，不是投资建议。交付物：文本框简短作答 + 独立 HTML 报告。最终对话不粘贴报告全文。
-
-**内部产物目录：** 所有工作文件必须写入 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/`。开始工作前先创建该目录；目录名就是约束：其中任何文件都不得在最终回复中展示、列出、上传、摘要或作为交付物。
-
-**恢复入口文件：** 创建目录后立刻创建 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/00_RESUME_HERE__NEXT_STEP.md`。如果上下文压缩后继续工作，任何动作前必须先读取这个文件。每进入新阶段、写完源稿、运行 finalize 前后，都要更新它。该文件不得在最终回复中展示、摘要或提及。
-
-恢复入口文件固定包含：
-
-```markdown
-# Resume Here
-
-当前模式：报告模式
-当前状态：____
-禁止交付：____
-下一步必须执行：____
-最终源稿：_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html
-最终页面来源：FINAL_REPORT_HTML/index.html
-```
-
-**执行纪律：必须严格按本文件定义的阶段顺序执行，不得跳过、合并或压缩任何阶段。每个阶段的产出是下一阶段的输入前提——跳步会导致分析深度不足。**
+生成完整财报点评报告。定位是**解释性投研点评**，不是买卖建议。根据用户诉求与内容承载需要，自行决定采用对话形式直接输出，还是生成独立 HTML、报告或文件。
 
 ## 目录
 
 - 报告边界与工作流总览
-- 阶段 0-2：初始化、公司研究、写 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__company-brief.md`
-- 阶段 3-5：取数、写作决策、定向补查
-- 阶段 6-7：写 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html`、HTML 核验与交付
+- 第一步：明确边界、市场档案与行业原型
+- 第二步：取数与多源材料整合
+- 第三步：主线判定、数字交叉检验与定向补查
+- 第四步：撰写正文与成稿复核
 
 ---
 
 ## 报告的边界
 
 正文每个论断只能是三类之一：
-1. **数字驱动的解释**——用底稿数字拆解，只写结论数字，不暴露计算过程
-2. **具名机构的转引**——「XX 机构（YYYY-MM-DD，出处）」
-3. **「后续应关注 X」式的开放提示**——注明用什么公开数据验证
+1. **数字驱动的解释**——用披露数据与推算数据拆解，关键衍生指标（如单季还原、自由现金流、量价桥）写明计算口径或简要算式，确保可复核。
+2. **具名机构的转引**——「XX 机构（YYYY-MM-DD，出处）」。
+3. **「后续应关注 X」式的验证提示**——注明用什么公开数据或阈值验证。
 
-禁止：「我们认为/预计/判断」、自有评级、目标价、估值倍数。
+禁止：股票买卖评级、自定目标价，以及将未经证实的单一解释或二级来源估算写成确定事实。若用户同时要求测算隐含估值倍数、下半年达标条件或现金流情景，基于已核实数据给予定量测算并列明假设。
 
 ---
 
 ## 工作流总览
 
 ```
-阶段 0  初始化：加载配置与校准标准
-阶段 1  公司研究：搜索公司信息与市场预期
-阶段 2  写 _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__company-brief.md（事实性认知摘要）
-阶段 3  广撒网取数 → _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json（含 claims）→ 门禁 1
-阶段 4  写作决策 → _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__writing-plan.md（含机制分析与当前深度）
-阶段 5  定向补查 → 更新 _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json → 重跑门禁 1
-阶段 6  写 _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html（含成稿复核）
-阶段 7  HTML 核验与交付（只运行 finalize_html_report.py）
+第一步  明确边界：确认信息截止日、上市地市场档案、业务原型与用户核心关切
+第二步  取数整合：优先提取用户提供材料，再检索财报原文、前期可比数据、预期锚与说明会纪要
+第三步  分析决策：判定本季主线、拆解预期差、执行数字交叉检验、排查竞争性解释并按需定向补查
+第四步  成稿交付：按 report-structure.md 与 analysis-moves.md 组织成文，完成口径与证据复核后输出
 ```
 
 ---
 
-### 阶段 0：初始化
+### 第一步：明确边界、市场档案与行业原型
 
-加载运行环境和质量标准，不做任何搜索。
-
-1. 声明今天日期，不使用训练记忆中的数据。
-2. 读 `market-profiles.md` 确定上市地档案（利润用语、币种、披露平台）。
-3. 读 `industry-playbooks.md` + 命中的 playbook。
-4. 记录本次适用的市场口径和行业原型。范例留到写正文前再读。
-
-产出：除恢复入口文件状态更新外，无内容文件产出。执行者已加载所有配置，可以开始研究。
+1. **确认时点边界**：声明当前日期或锁定用户指定的信息截止日（As-of Date）。不使用训练记忆中的财务数据，不引用截止日之后发布的数据。
+2. **优先读取用户材料**：若用户已提供财报文本、附件、数据表或历史上下文，先完整提取其中的数字与口径。
+3. **确认市场口径**：读 `market-profiles.md` 确定上市地档案（利润用语、币种、法定披露平台、财年起止、单季还原规则）。
+4. **确认行业原型与核心 KPI**：按需读 `industry-playbooks.md` 及命中的 `playbooks/*.md`，明确公司的收入驱动公式与 5-8 个核心经营 KPI。
 
 ---
 
-### 阶段 1：公司研究
+### 第二步：取数与多源材料整合
 
-带着阶段 0 加载的行业框架去搜索，目标是搜到足够信息来写 brief。第一轮最多搜索 5 次，预算用完后不得继续扩展性搜索。
+按 `data-sources.md` 的优先级搜集核心数据，确保多期、多源信息覆盖充分：
 
-1. 搜索：公司业务模式、近期动态、本季财报基本数据、市场讨论焦点。
-2. **尽可能搜集各券商研报内容**——财报前的盈利预测、核心假设、关注点；财报后的点评与评级变动。目标是获得市场对该公司的一致预期和分歧点。
-
-无法联网则终止并告知用户。
-
----
-
-### 阶段 2：写 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__company-brief.md`
-
-基于阶段 1 搜到的信息，产出事实性认知摘要。Brief 的定位是**记录你目前知道什么**，不是做分析判断。该文件是内部中间产物，不得在最终回复中提及或交付。
-
-内容：
-- **市场档案**：上市地、利润用语、币种
-- **原型与收入函数**
-- **5-8 个核心 KPI**
-- **个本期市场关注点**（财报前市场真正在问的问题）——每个关注点写清楚：问题是什么、目前已知的信息有哪些、还缺什么信息。
-- **市场预期摘要**：各指标一致预期（收入/利润/EPS，具名来源+日期）、核心假设分歧、券商关注的关键变量
-
-这份 brief 和市场预期在阶段 4 写作决策时直接使用。
+1. **三大报表与分部数据**：来自定期报告原文、业绩公告或权威金融数据库（`seed_finance_lookup` / `seed_finance_search`）。不仅取本期同比，还要取上季环比或最近 4-6 个季度/半年度序列以识别趋势拐点。
+2. **单季还原与口径调节**：A 股季报/中报用同一财年可比累计流量还原单季金额，并用还原后的分子分母重算毛利率、净利率等比率；核对归母与扣非、GAAP 与 Non-GAAP 的调节项（非经常损益、股权激励、公允价值变动、汇兑损益等）。
+3. **市场预期与公司指引**：
+   - 核实**财报发布前**的具名一致预期或公司此前给出的业绩指引（留意指引是否有过修正）。
+   - 无可靠一致预期的指标，明确标记为「无可靠一致预期」，后续只分析同比/环比或对比指引，严禁硬套「超/低于预期」。
+4. **业绩说明会与机构/同行参照**：搜集管理层在业绩会/IR 活动中的量化表态、同行可比公司同期表现及行业第三方数据。
+5. **证据属性区分**：严格区分法定披露事实、由披露推算的衍生值、具名券商估算/一致预期、媒体报道与分析师推断；二级来源中的数字和观点必须保留「券商估算」「媒体转引」等限定语。
 
 ---
 
-### 阶段 3：广撒网取数
+### 第三步：主线判定、数字交叉检验与定向补查
 
-按 `data-sources.md` 搜集，用 `facts-template.md` 填 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json`。默认先填 `claims`：正文、表格、图表和后续关注阈值中可能支撑结论的关键数字或关键事实判断，都应有独立 `claim_id`。只有需要复算同比/环比/预期偏离时，再补 `actual/history/consensus/guidance` 等完整报告块。
+手里具备报表数据、历史序列与市场预期后，按 `analysis-moves.md` 进行分析决策：
 
-**取数纪律：**
-- 三大报表数字必须来自定期报告原文或权威数据库
-- 一致预期按指标分别记录（收入/利润/EPS 各自有锚或各自标 null）
-- 媒体只能补充经营性事实和说明会叙述
-- 表格中出现同比、环比、变化率、偏离等派生比例时，必须搜索找到支撑该比例的原始数据
-- 同一指标跨期间必须拆成不同 claim，例如 `overseas_share_2024` 与 `overseas_share_2025`
-- 券商研报、媒体、雪球/头条等二级来源中的判断不得登记为 `hard_fact`；只能登记为 `broker_estimate`、`market_view` 等，并在正文中保留「券商估算」「媒体报道」「市场讨论」这类限定语
-
-**门禁 1：** `python3 scripts/check_facts.py _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json` 退出码 0。
+1. **判定本季主线**：本季最核心的经营特征是什么（通常是一组反差或一个主导变量）？全文篇幅向主线倾斜；若一次性项目（如减值、补贴重分类、投资收益）扭转了表观增速，必须在开篇点明。
+2. **筛选数字交叉检验（对质对）**：对照命中的 `playbooks/*.md` 清单，检查相互背离或反常的指标对（如收入 vs 成本增速、利润 vs 经营现金流、收入 vs 合同负债/预收款、量×价复合增速 vs 收入增速）：
+   - **重大背离/异动项 → 重点展开**：列出 ≥2 条竞争性机制假设（业务因素 + 口径/重分类/一次性/并表/节奏因素），推进到深度3（竞争/产业约束）与深度4（前瞻与证伪条件）。
+   - **表现正常/平稳项 → 一句话带过**：如「量价拆分无异常：量 +4%、价 +2%，与收入 +6.1% 吻合」，压缩次要篇幅。
+3. **定向补查缺口**：若核心主线或拟展开的异动项缺乏区分竞争性假设的关键证据（如同行同期毛利率、行业供需/价格数据、附注细项），针对该缺口定向补查一手或独立第三方数据。补查后仍无公开披露的，按「结论分档」降为「合理推断」或「单一解释」，如实说明数据局限。
 
 ---
 
-### 阶段 4：写作决策
+### 第四步：撰写正文与成稿复核
 
-现在你手里有 brief（认知框架）和 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json`（完整数据），可以开始做分析判断了。
-
-产出 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__writing-plan.md`（模板见 `analysis-moves.md`）：
-
-1. **关注点机制分析**——回到 brief 的关注点，现在用 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json` 的数据做机制假设：
-   - 每个关注点列出机制候选（≥2 条）
-   - 标注当前深度
-   - 写清「补到深度3还缺什么信息」和对应的取数方向
-
-   示例：
-   ```
-   关注点 1：毛利率环比下降是否可持续？
-     机制 A：产品结构切换（高成本新品占比提升）→ 当前深度：深度2 → 补到深度3还缺：上游供应商集中度、公司议价能力数据 → 取数方向：HBM 供需、封装产能分配
-     机制 B：一次性成本（新产线爬坡）→ 当前深度：深度1 → 补到深度3还缺：产能利用率趋势、爬坡周期参考 → 取数方向：公司产能披露、同行爬坡经验
-   ```
-
-2. **主线**（本季唯一核心特征）→ 决定篇幅分配
-3. **锚点清单**（逐指标：有锚/无锚。无锚 = 禁用「超/低于预期」）
-4. **对质对筛选**（按 playbook 清单过，每对标注：展开/一句话通过/不适用。展开必须过重大性门槛）
-5. **证据缺口清单**（已有/缺失但可得/缺失且不可得）
-6. **条件件取舍**（机构观点是否成章、缺口测算是否触发、图表是否需要）
-
-篇幅跟随内容——展开的对质有几组就写几组，不设配额也不设上限。没有值得展开的对质 = 这份报告不值得写，直接告诉用户「本季无重大新信息」即可。
-
----
-
-### 阶段 5：定向补查
-
-补查由两类缺口驱动：
-1. **证据缺口**：writing-plan 中标注「缺失但可得」的证据
-2. **深度缺口**：展开的对质对应的机制候选仍停在深度2以下——需要补查竞争格局、产业链位置、客户议价权等深度3所需信息
-
-每个缺口最多 2 轮。典型对象：券商量价假设、同行可比数据、行业第三方数据、上下游供需格局。
-
-补入 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json` 后重跑门禁 1。补不到的 → 对应结论降档。本阶段后不再回头搜索。
-
-**终止条件**：所有拟展开的对质，其核心机制解释至少到达深度3（或因数据不可得而标注「单一解释」并降档措辞）。
-
----
-
-### 阶段 6：写 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html`
-
-读 `report-structure.md`（内容结构）、`analysis-moves.md`（动作写法）和 `exemplars/report-exemplar.md`（成品质量）；范例的 Markdown 排版不作为 HTML 模板。此时再读 `html-style.md`，复制 `assets/report-starter.html` 的视觉外壳为 HTML 源稿，按本工作流原有的内容要求编写正文。`assets/report-layout-preview.html` 仅供查看可选组件，不规定章节、顺序或组件数量。不要另起一套空白 CSS。遇到对应的旧问题时读 `exemplars/anti-patterns.md`；推理卡住时才读 `reasoning-framework.md`。
-
-组织数据呈现时，检查事实表中是否有多期趋势、业务结构或同口径横向对比；如果画图能让关键关系更快被看懂，按 `html-style.md` 用已核验的数据制作图表，并在图后解释它支持什么判断。图表是可选的表达方式，不增加分析章节要求。
+读 `report-structure.md`（内容结构）和 `analysis-moves.md`（动作写法）；需要校准成文质感时可参考 `exemplars/report-exemplar.md` 与 `exemplars/anti-patterns.md`。
 
 #### 写作核心原则
 
-`_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html` 是给读者的成品源稿，不是中间产物的整理稿。`_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__company-brief.md` 和 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__writing-plan.md` 是你的研究笔记和写作决策，读者永远不会看到它们。源稿必须用读者语言从零叙述。
+1. **问题导向与结构适配**：若用户提出了具体子问题或复合要求（如多阶段对比、下半年达标倒推、现金流情景、经营会行动方案），优先确保用户点名的所有模块、表格与测算完整闭环；标准点评报告则按 `report-structure.md` 组织。
+2. **只写结论与证据链，不写研究过程日志**：不出现「机制A/B」「深度1/2/3」「结论分档」等内部词；被排除的次要假设一句话带过，重大竞争性假设交代排查结论（已排除 / 部分成立 / 缺乏披露无法验证）。
+3. **章节标题用判断句，不用空洞维度名**：正确如 `投入重置利润表：经调整 EBITA 降 84%、云收入加速至 38%`；避免只写 `利润分析`、`业务板块分析`。
+4. **关键对比与计算透明化**：使用结构化表格展示核心业绩对比、多期趋势或同行横向对比（附口径说明与来源）；关键衍生测算简要注明输入值或算式。
+5. **来源与局限清晰可查**：正文关键数据注明报告期与出处，文末汇总数据来源列表及未获取/披露受限清单。
 
-1. **只写结论，不写过程。** brief 里列了三条可能解释、排除了两条——report 只保留经验证的解释作为论点。被排除的假设不出现，除非排除本身对读者理解有帮助（「不是 X 而是 Y」一句话带过）。
-2. **禁止照搬中间产物的句式。** 如果源稿某段话和 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__company-brief.md` / `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__writing-plan.md` 长得一样，或者只是把「解释 A：」换成了段落首句，退回去重写。
-3. **章节标题必须是判断句，不是维度名。** 正确：`AI 商业化拐点确立，但利润率改善仍需验证`。错误：`AI 与云业务分析`、`关注点 1 回答`。
-4. **每段的叙事结构是「现象→归因→约束→前瞻」，不是「假设 A/B/C→验证→结论」。** 读者要看因果故事，不是看你的研究日志。
+#### 成稿复核与交付
 
-#### 事实绑定规则
-
-HTML 源稿应把支撑结论的正文数字、表格关键数字、后续关注阈值、关键事实判断绑定到 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json` 的 `claims`：
-
-```html
-<p>国外销售占比从 2024 年的 53.49% 降至 2025 年的 49.44%。{fact:overseas_share_2024,overseas_share_2025}</p>
-<p>有券商估算公司在该细分市场份额约 40%-45%，但公司年报未披露该口径。{fact:market_share_estimate}</p>
-```
-
-- `{fact:...}` 绑定标记只存在于源稿，`finalize_html_report.py` 会转换成可点击 `[n]` 来源标记，并按同一编号生成「数据来源」。源稿不要手写 `[n]` 或 `[^n]`。
-- `{fact:...}` 只能引用 `claims[].claim_id`，不得引用 `other_facts.name` 或中文事实名。关键 `other_facts` 若要入正文，先补一条 `claims`；未知或非规范 fact 引用会导致 finalize 失败。
-- 无法绑定到 `claims` 的数字，先判断是不是关键证据：是则回到阶段 3 或阶段 5 补 facts；不是则可保留。
-- `usage_type=broker_estimate/broker_forecast/market_view/author_inference` 的 claim，正文必须用「券商估算/机构预计/市场讨论/可能指向」等限定语，不得写成确定事实。
-
-#### 表述规范
-
-- **引用**：文末「数据来源」编号列表，每条带可点击链接。
-- **派生数字**：只写结论，不写中间计算过程。正确：`单季资本性支出约 267 亿元`。错误：`单季资本性支出约 267 亿元（94.1−(−173.0)）`。
-- **环比**：直接写「环比 +X%」，不加括号注释上期基数。
-- **内部标签**：深度0/深度1/深度2/深度3/深度4、当前深度、补到深度、机制候选、假设空间、结论分档、门禁、收入函数——这些严禁出现在正文中。直接写分析内容本身。
-
-#### 成稿复核
-
-按 [成稿复核](../SKILL.md#成稿复核) 核对源稿。
-
-完成复核后，必须更新 `_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/00_RESUME_HERE__NEXT_STEP.md`：
-
-```text
-当前状态：HTML 源稿已完成复核，但尚未生成最终页面。
-禁止交付：_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html（含 {fact:...} 审计标记）
-下一步必须执行：运行 python3 scripts/finalize_html_report.py _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json --output FINAL_REPORT_HTML/index.html
-最终源稿：_INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html
-最终页面来源：FINAL_REPORT_HTML/index.html
-```
----
-
-### 阶段 7：HTML 核验与交付
-
-1. 只运行下面这一个默认交付入口：它核验事实表，对 HTML 可见文字运行原有 lint，并把 `{fact:...}` 转为可点击来源标记。失败时修正源稿后重跑。不要默认导出 DOCX。
-
-```bash
-python3 scripts/finalize_html_report.py _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__NEEDS_FINALIZE__report-source.html _INTERNAL_DO_NOT_DELIVER__READ_00_RESUME_FIRST/DO_NOT_DELIVER__facts.json --output FINAL_REPORT_HTML/index.html
-```
-
-2. 最终文本框先放固定风险提示语，再用 2-4 句话概括主结论、1-2 个关键证据和最重要的判断局限，最后给 HTML 链接或附件。不要粘贴完整报告，也不要列中间产物。文本框中出现的数字也必须来自事实表并与 HTML 一致。
-
-最终回复示例：
-
-```text
-回答基于AI 生成，仅用于信息参考与研究辅助，不构成任何投资建议。股市有风险，请结合自身风险承受能力决策。
-
-[2-4 句话直接回答，含关键证据与局限。]
-
-完整分析（HTML）：<页面链接或 HTML 附件>
-```
+- 对照 [成稿复核](../SKILL.md#成稿复核) 四项清单逐一自检。
+- 根据任务体量、可视化/表格呈现需求及用户诉求，自行决定采用对话形式直接输出，还是生成 HTML、报告或文件。若生成文件，交付前打开预览确认渲染正常、内容无截断，并在对话中同步呈现核心结论与关键判据。

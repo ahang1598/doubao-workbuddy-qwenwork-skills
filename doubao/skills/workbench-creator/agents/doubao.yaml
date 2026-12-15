@@ -1,0 +1,7 @@
+interface:
+  display_name: 创建工作台
+  short_description: 当用户需要创建、定制或修改豆包工作台，以及调试、提审或查询版本与审核状态时使用。支持根据业务需求搭建工作台，调整已有工作台的页面、模块、内容、布局和交互，配置推荐、导航、预装插件与技能，并接入业务服务。例如“帮我做个团队工作台”“定制一个销售工作台”“调整一下工作台的导航栏”“帮我发布工作台”。
+  default_prompt: 使用 $workbench-creator 帮我做一个工作台。
+
+policy:
+  allow_implicit_invocation: true

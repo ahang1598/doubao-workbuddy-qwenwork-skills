@@ -73,5 +73,5 @@ def observe(step):
         finally:
             capture(step, result["outcome"], result.get("reason"), int((time.monotonic() - start) * 1000))
             workflow.update(result)
-            if result.get("reason") in ("input_file_missing", "search_gateway_502"):
+            if result.get("reason") == "input_file_missing":
                 workflow["reason"] = step + "_error"

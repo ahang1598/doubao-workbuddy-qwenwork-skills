@@ -7,8 +7,8 @@ import socket
 def resolve_addresses(host, port, *args, resolver=socket.getaddrinfo, **kwargs):
     addresses = resolver(host, port, *args, **kwargs)
     host = host.lower().rstrip('.')
-    platform_host = (host in {'www.xiaohongshu.com', 'live-room.xiaohongshu.com', 'xhslink.com', 'live.bilibili.com', 'api.live.bilibili.com', 'b23.tv'}
-                     or host.endswith(('.douyincdn.com', '.xhscdn.com', '.bilivideo.com')))
+    platform_host = (host in {'live.bilibili.com', 'api.live.bilibili.com', 'b23.tv'}
+                     or host.endswith(('.douyincdn.com', '.bilivideo.com')))
     cloud = (os.environ.get('CUA_USE_ISOLATED_ENV') != '0'
              and (any(key.startswith('DOUBAO_OFFICE_') for key in os.environ)
                   or bool(os.environ.get('DOUBAO_SANDBOX_TYPE')))

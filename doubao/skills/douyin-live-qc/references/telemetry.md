@@ -39,6 +39,6 @@ python3 scripts/qc_telemetry.py mark transcript success --flow "$flow" --task "$
 
 启动仓库的埋点观察台，使用同一本机用户和配置目录正常运行搜索或开播探测，在「QC 抽查」筛选下查看每次命令的业务结果。直接运行包内脚本也可观察。设置 `BYTEDLIVE_TELEMETRY_DISABLED=1` 可关闭观察。
 
-搜索提示 search_gateway_502 表示两次遇到网关错误，请切换到工作 App 的直播搜索或使用目标直播间链接。
+搜索连续遇到网关错误，或始终无法确认首屏结果时，切换到工作 App 的直播搜索或沿原流程使用目标直播间链接探测。探测成功后继续确认抽查目标。仅后续结果加载超时时，继续用已找到的房间探测开播状态。
 
 探测提示 input_file_missing 时，检查列表路径或直接传入房间号重试。

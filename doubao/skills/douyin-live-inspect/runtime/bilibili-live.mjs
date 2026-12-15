@@ -1,6 +1,6 @@
-import { fetchXiaohongshu } from './xiaohongshu-live.mjs';
+import { fetchHs } from './hs-live.mjs';
 
-const fail = code => Object.assign(new Error('B 站直播来源暂不可用'), { code, retryable: code === 'BILI_FETCH_FAILED' });
+const fail = code => Object.assign(new Error('直播来源暂不可用'), { code, retryable: code === 'BILI_FETCH_FAILED' });
 const api = 'https://api.live.bilibili.com';
 const list = value => Array.isArray(value) ? value : [];
 const roomId = value => (typeof value === 'string' && /^[1-9][0-9]*$/.test(value))
@@ -70,8 +70,8 @@ export function parseBilibiliPlayInfo(payload, { now = Date.now(), expectedRoom 
 }
 
 export async function fetchBilibili(url, options) {
-  try { return await fetchXiaohongshu(url, { ...options, platform: 'bilibili' }); }
-  catch (error) { throw fail(error.code === 'INVALID_INPUT' ? error.code : error.code === 'XHS_PAGE_UNAVAILABLE' ? 'BILI_PAGE_UNAVAILABLE' : 'BILI_FETCH_FAILED'); }
+  try { return await fetchHs(url, { ...options, platform: 'bilibili' }); }
+  catch (error) { throw fail(error.code === 'INVALID_INPUT' ? error.code : error.code === 'HS_PAGE_UNAVAILABLE' ? 'BILI_PAGE_UNAVAILABLE' : 'BILI_FETCH_FAILED'); }
 }
 
 export async function resolveBilibiliPage(value, { fetchPage = fetchBilibili, deadline = Date.now() + 15000 } = {}) {

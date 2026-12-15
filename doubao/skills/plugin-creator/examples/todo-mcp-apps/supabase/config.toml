@@ -1,0 +1,4 @@
+[functions.todo-mcp]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/todo-mcp/index.ts"

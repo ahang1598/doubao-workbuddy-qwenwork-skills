@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "private-memo": {
+      "type": "streamable-http",
+      "url": "https://<BRANCH_DOMAIN>/functions/v1/private-memo"
+    }
+  }
+}

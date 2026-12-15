@@ -16,7 +16,7 @@ description: "分析股票市场板块的识别、异动归因、热度、阶段
 1. 先识别封闭材料、零工具、历史截止、盘中状态、文件或复现交付及其他权限限制。分析请求不授权交易执行、监控、安装或发布。
 2. 明确市场、板块分类与对象范围、区间、`as_of` 与时区、基准、价格口径和数据状态。只有歧义会实质改变结论且无法用显式边界处理时才追问。
 3. 按判断依赖选择最小充分层级，因为不必要的深度会引入无关结论；`deep` 归一为 `full`。`direct` 解决可隔离局部问题，`brief` 连接核心驱动、主要约束和验证信号，`full` 处理耦合比较、结构分化、竞争解释或条件情景。不得按关键词、篇幅或板块名称路由。
-4. 独立选择 `answer|report|files`，因为分析深度与交付载体是两个不同决定。默认直接回答；full 不自动生成报告或文件。明确零工具时不得读取参考文件、运行脚本、检索或生成文件。
+4. 独立选择 `answer|report|files`，因为分析深度与交付载体是两个不同决定。交付形式和信息展示方式按用户需要选择。用户明确指定时遵从其要求；未指定时，由模型围绕任务需要选择适合的呈现方式。明确零工具时不得读取参考文件、运行脚本、检索或生成文件。
 5. 先建立决定结论的证据链，再写结论。缺失只降级依赖它的 claim；共同口径不足时取消相应排名，不放弃其他已有支持的判断。
 
 ## 资源路由
@@ -28,7 +28,7 @@ description: "分析股票市场板块的识别、异动归因、热度、阶段
 - 首次获准外部检索前读取托管的 [金融检索细则](references/financial-search-policy.md)；无法读取则不搜索。
 - 需要原有区间收益、相对收益或宽度时读取 [指标输入契约](references/helper-input.md)，按需运行 [sector_metrics.py](scripts/sector_metrics.py)。
 - 需要同一对象近期 `N` 项相对此前不重叠 `M` 项的比率时读取 [滚动窗口契约](references/rolling-metrics.md)，按需运行 [rolling_metrics.py](scripts/rolling_metrics.py)。
-- 需要结构化 claim、历史事件、情景、滚动指标接入或明确文件/复现交付时读取 [核验工作流 v2](references/verification-workflow.md)，再在工具获准时运行 [sector_workflow.py](scripts/sector_workflow.py)。
+- 需要结构化 claim、历史事件、情景、滚动指标接入或按用户与任务需要选择文件/复现交付时读取 [核验工作流 v2](references/verification-workflow.md)，再在工具获准时运行 [sector_workflow.py](scripts/sector_workflow.py)。
 
 ## 专业方法
 
@@ -78,7 +78,7 @@ description: "分析股票市场板块的识别、异动归因、热度、阶段
 
 ## 文件与复现
 
-只有明确 `files` 或复现请求才进入交付分支。先在可信规划阶段用原始 query、`analysis_tier` 和 `output_form=files` 独立冻结 expectation，并同时独占创建 receipt。receipt 绑定 `query_digest`、expectation ID、expectation 路径和 producer；交付只接受运行计划注入的 `--receipt`，制造 stdin 不能靠同时更换 expectation 路径和 ID 另指定一份自洽期望。缺少 receipt、query 不一致或 ID 不匹配即失败，不能让实际文件反向定义 manifest。
+按用户与任务需要选择 `files` 或存在复现需求时进入文件交付分支。先在可信规划阶段用原始 query、`analysis_tier` 和 `output_form=files` 独立冻结 expectation，并同时独占创建 receipt。receipt 绑定 `query_digest`、expectation ID、expectation 路径和 producer；交付只接受运行计划注入的 `--receipt`，制造 stdin 不能靠同时更换 expectation 路径和 ID 另指定一份自洽期望。缺少 receipt、query 不一致或 ID 不匹配即失败，不能让实际文件反向定义 manifest。
 
 布尔 `true`、整数 `1`、小数 `1.0` 和字符串 `"1"` 在哈希、渲染、解析和 binding 中保持同一类型模型，不得互相折叠。每个成品字段声明角色：`identifier` 只进标识字段，`observation` 只进非决定性观测，`source_excerpt` 只进摘录，claim 状态、阶段、评级、action 和分析判断只能来自 `$claim`、`$final_use` 或 `$scenario_action`。不靠词语黑名单猜测 raw 字符串是不是结论。复现仍在全新目录重建；静态文字只允许 expectation 批准的短标签和分隔符。成功仅表示结构化重建，仍须语义审查。
 
@@ -100,7 +100,7 @@ description: "分析股票市场板块的识别、异动归因、热度、阶段
 <!-- analysis-modes:start -->
 ## Analysis Depth And Delivery
 
-Contract: `3b7d6a0a727943dac100fdd7eb40aff237d63e2a96a16ddea6251dcc0259ed32`. Select `analysis_tier=direct|brief|full` (`deep` means `full`) independently of `output_form=answer|report|files` and business axes. Full means deeper reasoning, NOT an automatic report or file. Default to answering the question; generate reports/files only when requested. Respect safety/scope and explicit user choices, then semantic dependencies; choose the smallest sufficient tier. Do not route by prompt length or keyword counts. Brief handles a focused evidence chain; full handles coupled comparisons, competing explanations or scenario dependencies. All tiers share evidence quality, not mandatory chapters. Degrade only affected claims. Use inline routing without scripts; zero-tool tasks must not load extra files.
+Contract: `693f64343357de7cc35c93418a338cf8dd5855c4993d862880b5c82b74ae5618`. Select `analysis_tier=direct|brief|full` (`deep` means `full`) independently of `output_form=answer|report|files` and business axes. Choose delivery form and information presentation according to user needs. Follow explicit user requirements; otherwise let the model choose a suitable presentation for the task. Respect safety/scope and explicit user choices, then semantic dependencies; choose the smallest sufficient tier. Do not route by prompt length or keyword counts. Brief handles a focused evidence chain; full handles coupled comparisons, competing explanations or scenario dependencies. All tiers share evidence quality, not mandatory chapters. Degrade only affected claims. Use inline routing without scripts; zero-tool tasks must not load extra files.
 
 When detailed routing is needed read [mode rules](references/analysis-modes.md); for the selected tier's task-specific checks and conditional resources read [tier implementation](references/analysis-mode-implementation.json). Do not preload other tiers' references.
 <!-- analysis-modes:end -->

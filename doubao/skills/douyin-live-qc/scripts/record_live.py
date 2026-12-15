@@ -21,6 +21,7 @@ Requires: websocket-client, requests, ffmpeg, a Chrome running with
 import argparse
 from qc_telemetry import disabled, duration_ms, observe, valid_id
 import json
+import uuid
 import os
 import re
 import subprocess
@@ -161,11 +162,11 @@ def record(stream_url, duration, output, referer=None, alternatives=()):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--room", required=True, help="Douyin room ID or an official Douyin, Xiaohongshu or Bilibili live room URL")
+    parser.add_argument("--room", required=True, help="Douyin room ID or full live room URL")
     parser.add_argument("--duration", type=int, default=300, help="seconds, default 300")
     parser.add_argument("--output", help="output mp4 path")
     parser.add_argument("--wait", type=int, default=22, help="seconds to wait for stream")
-    parser.add_argument("--codec", choices=("auto", "h264", "h265"), default="auto", help="Bilibili source codec")
+    parser.add_argument("--codec", choices=("auto", "h264", "h265"), default="auto", help="preferred codec where supported")
     parser.add_argument("--extract-only", action="store_true")
     args = parser.parse_args()
 
@@ -175,7 +176,7 @@ def main():
         try:
             platform, room_id = room_input(args.room)
             if args.codec != "auto" and platform != "bilibili":
-                parser.error("--codec is supported for Bilibili rooms only")
+                parser.error("--codec is unavailable for this live room")
             if platform == "douyin":
                 urls = extract_stream(room_id, args.wait)
             else:
@@ -200,8 +201,10 @@ def main():
             print(best)
             return
 
-        prefix = "live" if platform == "douyin" else platform
-        output = args.output or f"{prefix}_{room_id}_{args.duration}s.mp4"
+        output = args.output
+        if not output:
+            suffix = "" if platform == "douyin" else f"_{uuid.uuid4().hex[:12]}"
+            output = f"live_{room_id or 'browser'}_{args.duration}s{suffix}.mp4"
         fact["requested_s"] = max(args.duration, 0)
         if platform == "douyin":
             record(best, args.duration, output)

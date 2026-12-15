@@ -85,7 +85,7 @@ repair 的 retry_command_argv 保留原 --next、dispatcher、规则版本及批
 
 直播采集失败后查询原 task_dir 的 `status`。默认返回简短 `capture_failure`，只在报告说明缺失范围和原因；不交付诊断附件。用户明确要求排查时才使用 `status --include-diagnostics`，参见 [诊断按需提供](delivery.md#诊断按需提供)，然后继续原 `next_action`。
 
-抖音、B 站和小红书直播已收到媒体后断流，由原任务间隔重连，工作台显示重连时继续处理已有内容。恢复后沿原时间轴续录，报告列出未录区间；单段字幕或抽帧失败仅影响对应证据。等待期间仍响应用户停止和任务时限，不另开任务。仅 `source_end_reason=offline` 且 `live_source_status=not_live` 时可称停播。`source_ended`、`capture_status=ended/failed`、收尾阶段或报告就绪均不能单独作为停播依据；此规则同时适用于中间进度播报和最终交付。冻结任务只恢复收尾。
+直播已收到媒体后断流，由原任务间隔重连，工作台显示重连时继续处理已有内容。恢复后沿原时间轴续录，报告列出未录区间；单段字幕或抽帧失败仅影响对应证据。等待期间仍响应用户停止和任务时限，不另开任务。仅 `source_end_reason=offline` 且 `live_source_status=not_live` 时可称停播。`source_ended`、`capture_status=ended/failed`、收尾阶段或报告就绪均不能单独作为停播依据；此规则同时适用于中间进度播报和最终交付。冻结任务只恢复收尾。
 
 - `STREAM_RETRY_EXHAUSTED` 只表示连续尝试未取得新片段；`NO_CAPTURED_CONTENT` 表示缺少可检测内容；`stop_reason=source_ended` 是失败也会触发的收尾信号。重试耗尽不能直接称为页面解析失败。它们都不能证明停播，HTTP 404、EOF 和零媒体也不能；停播结论须有解析器明确返回 `not_live` 的证据。
 - `DOUYIN_FETCH_FAILED` 属于页面解析；没有此码不能排除拉流阶段的网络、TLS、HTTP 或编码器错误。以 `assessment` 和安全诊断为依据，明确的最终异常优先于历史尝试，最近保存的 `attempts` 只作辅助证据；不把某一次错误推广到全部尝试。

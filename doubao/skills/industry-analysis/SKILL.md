@@ -13,7 +13,7 @@ description: "回答中文行业基本面问题，适用于行业、价值链环
 - `brief`：一个聚焦判断，需要说明决定性驱动、约束、因果机制和验证条件。只选择影响该判断的维度。
 - `full`：周期、增长、竞争、跨行业比较或进入决策包含耦合关系，需要可比证据、替代解释、敏感性和条件情景。`deep` 是 `full` 的别名。
 
-路由依据用户意图和推理依赖，不依据关键词或篇幅。答案、报告和文件是独立的交付选择；默认内联回答，`full` 也可以很简洁，且不自动意味着报告或文件。尊重用户明确限定的范围和简洁度。层级、停止和降级边界不清楚时，读取 [references/analysis-mode-implementation.json](references/analysis-mode-implementation.json)。
+路由依据用户意图和推理依赖，不依据关键词或篇幅。答案、报告和文件是独立的交付选择；交付形式和信息展示方式按用户需要选择。用户明确指定时遵从其要求；未指定时，由模型围绕任务需要选择适合的呈现方式。尊重用户明确限定的范围和简洁度。层级、停止和降级边界不清楚时，读取 [references/analysis-mode-implementation.json](references/analysis-mode-implementation.json)。
 
 行业基本面包括银行和保险。系统研究任何股票板块的行情阶段、内部市场强弱或深层交易持续性属于 `finance-sector`；单板块日度简报可属于 `market-briefing`。行业价格、供需和库存周期仍属于本 Skill。公司案例可用于行业比较，单家公司质量或估值属于相邻公司研究范围；说明边界，不声称已调用其他 Skill。
 
@@ -29,7 +29,7 @@ description: "回答中文行业基本面问题，适用于行业、价值链环
 - 市场进入：痛点与预算 → 技术、标准、认证和采购门槛 → 替代方案与分销 → 单位经济性和可复制性 → 分阶段证明与停止条件。
 - 产业投资机会：瓶颈 → 受益或受压环节 → 利润由谁保留 → 资本、现金流和估值实现条件。
 
-定义、利润迁移、政策或技术传导、路线比较及上述任务的完整判据，按当前问题读取 [references/industry-methods.md](references/industry-methods.md) 的对应小节，不通读无关任务。若用户要求报告，报告结构跟随该任务主线；否则直接作答。
+定义、利润迁移、政策或技术传导、路线比较及上述任务的完整判据，按当前问题读取 [references/industry-methods.md](references/industry-methods.md) 的对应小节，不通读无关任务。按用户与任务需要选择呈现方式；选择报告时，报告结构跟随该任务主线。
 
 解释机制时同时给出决定性驱动、阻断约束、最有力的替代解释和验证或证伪信号。事实缺口只降低依赖该事实的结论，不迫使无关部分一并失效，也不强制给出数字预测。
 
@@ -86,7 +86,7 @@ description: "回答中文行业基本面问题，适用于行业、价值链环
 <!-- analysis-modes:start -->
 ## Analysis Depth And Delivery
 
-Contract: `3b7d6a0a727943dac100fdd7eb40aff237d63e2a96a16ddea6251dcc0259ed32`. Select `analysis_tier=direct|brief|full` (`deep` means `full`) independently of `output_form=answer|report|files` and business axes. Full means deeper reasoning, NOT an automatic report or file. Default to answering the question; generate reports/files only when requested. Respect safety/scope and explicit user choices, then semantic dependencies; choose the smallest sufficient tier. Do not route by prompt length or keyword counts. Brief handles a focused evidence chain; full handles coupled comparisons, competing explanations or scenario dependencies. All tiers share evidence quality, not mandatory chapters. Degrade only affected claims. Use inline routing without scripts; zero-tool tasks must not load extra files.
+Contract: `693f64343357de7cc35c93418a338cf8dd5855c4993d862880b5c82b74ae5618`. Select `analysis_tier=direct|brief|full` (`deep` means `full`) independently of `output_form=answer|report|files` and business axes. Choose delivery form and information presentation according to user needs. Follow explicit user requirements; otherwise let the model choose a suitable presentation for the task. Respect safety/scope and explicit user choices, then semantic dependencies; choose the smallest sufficient tier. Do not route by prompt length or keyword counts. Brief handles a focused evidence chain; full handles coupled comparisons, competing explanations or scenario dependencies. All tiers share evidence quality, not mandatory chapters. Degrade only affected claims. Use inline routing without scripts; zero-tool tasks must not load extra files.
 
 When detailed routing is needed read [mode rules](references/analysis-modes.md); for the selected tier's task-specific checks and conditional resources read [tier implementation](references/analysis-mode-implementation.json). Do not preload other tiers' references.
 <!-- analysis-modes:end -->

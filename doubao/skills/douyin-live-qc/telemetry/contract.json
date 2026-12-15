@@ -16,6 +16,6 @@
     "report_create": ["success", "failure", "unknown"],
     "report_delivery": ["success", "failure", "unknown"]
   },
-  "reasons": ["dependency", "browser", "search_error", "no_matches", "probe_error", "no_live_detected", "stream_unavailable", "record_error", "duration_unverified", "transcription_error", "scan_error", "review_error", "create_error", "delivery_error", "unknown"],
+  "reasons": ["dependency", "browser", "search_error", "search_gateway_502", "search_results_unconfirmed", "no_matches", "probe_error", "no_live_detected", "stream_unavailable", "record_error", "duration_unverified", "transcription_error", "scan_error", "review_error", "create_error", "delivery_error", "unknown"],
   "counts": ["targets", "recorded", "transcripts", "mp4_delivered", "minutes_delivered", "materials", "continued", "reviewed", "generated", "delivered"]
 }

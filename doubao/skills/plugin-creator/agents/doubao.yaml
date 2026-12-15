@@ -1,0 +1,7 @@
+interface:
+  display_name: 创建插件
+  short_description: 当用户想创建或修改豆包插件、增加或调整插件功能、调试或提审插件时使用，例如“帮我做个插件”“给这个插件增加一个功能”。也用于查询插件版本或审核状态。
+  default_prompt: 使用 $plugin-creator 帮我做一个插件。
+
+policy:
+  allow_implicit_invocation: true

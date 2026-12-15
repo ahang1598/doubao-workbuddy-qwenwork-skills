@@ -177,7 +177,10 @@ def mark(flow, step, outcome, *, task=None, attempt=None, reason=None, elapsed_m
                         ("targets", "recorded", "transcripts", "materials", "continued", "reviewed", "generated", "delivered"))
         diagnostic = outcome in ("failure", "partial", "empty", "unknown")
         decision = outcome in ("deferred", "ended") and after != before
-        if milestone or diagnostic or decision:
+        search_recovered = (step in ("search", "probe") and outcome == "success"
+                            and before["current_stage"] == "search"
+                            and before["current_result"] == "failure")
+        if milestone or diagnostic or decision or search_recovered:
             state["revision"] += 1
             after["flow_revision"] = state["revision"]
             if diagnostic:

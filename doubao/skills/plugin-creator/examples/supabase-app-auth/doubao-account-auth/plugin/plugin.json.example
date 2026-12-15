@@ -1,0 +1,16 @@
+{
+  "name": "private-memo",
+  "description": "使用当前豆包账号登录并按用户隔离保存私有备忘录",
+  "extensions": {
+    "com.doubao": {
+      "displayName": { "zh": "私有备忘录" },
+      "displayDescription": { "zh": "使用当前豆包账号登录并保存和查询个人私有备忘录" },
+      "mcpServers": {
+        "private-memo": {
+          "displayName": { "zh": "私有备忘录服务" },
+          "displayDescription": { "zh": "保存和查询当前豆包账号自己的备忘录" }
+        }
+      }
+    }
+  }
+}

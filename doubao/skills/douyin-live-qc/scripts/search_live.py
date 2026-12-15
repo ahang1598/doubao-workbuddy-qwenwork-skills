@@ -161,15 +161,19 @@ def cdp_send(ws, counter, method, params=None):
             if "error" in resp or "exceptionDetails" in resp.get("result", {}):
                 raise RuntimeError(f"{method} failed")
             return resp
-    raise RuntimeError(f"{method} timed out")
+    raise TimeoutError(f"{method} timed out")
 
 
 class SearchGatewayError(RuntimeError):
     pass
 
 
+class SearchResultsUnconfirmed(RuntimeError):
+    pass
+
+
 def search_live(keyword, scroll_rounds=4, wait_between=2):
-    """Search Douyin live tab and return list of live room dicts."""
+    """Search the live tab and return the room candidates observed so far."""
     ws_url = pick_tab()
     counter = {"id": 1}
     search_url = f"https://www.douyin.com/search/{urllib.parse.quote(keyword, safe='')}?type=live"
@@ -187,36 +191,41 @@ def search_live(keyword, scroll_rounds=4, wait_between=2):
             f" && new URLSearchParams(location.search).get('type') === 'live' ? {EXTRACT_JS.strip()} : null"
         )
         all_results = {}
-        for i in range(max(1, scroll_rounds)):
-            if i:
-                cdp_send(ws, counter, "Runtime.evaluate", {
-                    "expression": "window.scrollBy(0, window.innerHeight * 1.5);"
-                })
-                time.sleep(wait_between)
+        try:
+            for i in range(max(1, scroll_rounds)):
+                if i:
+                    cdp_send(ws, counter, "Runtime.evaluate", {
+                        "expression": "window.scrollBy(0, window.innerHeight * 1.5);"
+                    })
+                    time.sleep(wait_between)
 
-            # Waiting for cards doesn't spend a scroll round. A single empty frame may be transient.
-            deadline = time.monotonic() + (15 if i else 20)
-            previous_empty = False
-            while True:
-                response = cdp_send(ws, counter, "Runtime.evaluate",
-                                    {"expression": expression, "returnByValue": True})
-                items = response["result"]["result"]["value"]
-                if items == "gateway_502":
-                    raise SearchGatewayError("HTTP 502，直播搜索网关暂不可用")
-                if isinstance(items, list):
-                    if items:
-                        break
-                    if previous_empty:
-                        return list(all_results.values())
-                elif items is not None:
-                    raise RuntimeError("unexpected search result format")
-                previous_empty = items == []
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    raise RuntimeError("search page did not show rooms or a confirmed empty result")
-                time.sleep(min(wait_between if previous_empty else 0.5, remaining))
-            for item in items:
-                all_results[item["room_id"]] = item
+                # Waiting for cards doesn't spend a scroll round. A single empty frame may be transient.
+                deadline = time.monotonic() + (15 if i else 20)
+                previous_empty = False
+                while True:
+                    response = cdp_send(ws, counter, "Runtime.evaluate",
+                                        {"expression": expression, "returnByValue": True})
+                    items = response["result"]["result"]["value"]
+                    if items == "gateway_502":
+                        raise SearchGatewayError("HTTP 502，直播搜索网关暂不可用")
+                    if isinstance(items, list):
+                        if items:
+                            break
+                        if previous_empty:
+                            return list(all_results.values())
+                    elif items is not None:
+                        raise RuntimeError("unexpected search result format")
+                    previous_empty = items == []
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise SearchResultsUnconfirmed("search page did not show rooms or a confirmed empty result")
+                    time.sleep(min(wait_between if previous_empty else 0.5, remaining))
+                for item in items:
+                    all_results[item["room_id"]] = item
+        except (SearchResultsUnconfirmed, TimeoutError, websocket.WebSocketTimeoutException):
+            if not all_results:
+                raise
+            print("[info] 后续结果加载超时，已保留此前找到的直播间。", file=sys.stderr)
         return list(all_results.values())
 
 
@@ -239,6 +248,11 @@ def main():
                         fact["reason"] = "search_gateway_502"
                         raise SearchGatewayError(f"{exc}；请从豆包工作内的直播搜索选择房间，或直接使用房间链接") from exc
                     time.sleep(1)
+                except SearchResultsUnconfirmed as exc:
+                    fact["reason"] = "search_results_unconfirmed"
+                    raise SearchResultsUnconfirmed(
+                        f"{exc}；请从豆包工作内的直播搜索选择房间，或直接使用房间链接"
+                    ) from exc
             if not results:
                 fact.update(outcome="empty", reason="no_matches")
     except (RuntimeError, ValueError, KeyError, TypeError, OSError, websocket.WebSocketException) as exc:

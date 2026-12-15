@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我的待办</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 12px;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      input {
+        flex: 1 1 12rem;
+        min-width: 0;
+      }
+      input,
+      button {
+        padding: 4px 8px;
+        font: inherit;
+      }
+      ul {
+        padding-inline-start: 24px;
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>我的待办</h1>
+    <form id="create">
+      <input id="title" aria-label="待办标题" placeholder="待办标题" required />
+      <button id="add" type="submit" disabled>新增</button>
+    </form>
+    <p id="status" role="status">正在连接宿主…</p>
+    <ul id="items" aria-label="待办列表"></ul>
+    <button id="refresh" type="button" disabled>刷新</button>
+    <button id="next" type="button" hidden disabled>下一页</button>
+    <!-- script -->
+  </body>
+</html>

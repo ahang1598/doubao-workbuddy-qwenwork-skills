@@ -1,5 +1,5 @@
 import { bilibiliObservedSources, validateBilibiliBrowserSource } from '../runtime/bilibili-live.mjs';
-import { prepareBrowserSource } from './xiaohongshu-browser-source.mjs';
+import { prepareBrowserSource } from './hs-browser-source.mjs';
 
 await prepareBrowserSource({
   observedSources: bilibiliObservedSources,

@@ -1,5 +1,5 @@
 interface:
   display_name: "医学文献检索"
-  short_description: "以证据脉络思维导图呈现医学文献调研"
+  short_description: "以原始论文或指南直接回答检索问题，定位图表和条文。"
   default_prompt: >-
-    使用 $doubao-medical-literature-search 开展医学文献检索与调研：先明确主题、范围和交付目标，再按 SKILL.md 和文件路由检索、筛选并综合证据，给出调研结论与可追溯来源，按需求交付回答、报告或综述论文。
+    使用 $doubao-medical-literature-search 回答我的医学问题，给出结论、依据和我需要的交付形式。

@@ -21,6 +21,7 @@ import tempfile
 import threading
 import time
 
+from runtime.stream_hosts import browser_page
 from runtime.store import Store, now_iso
 from runtime import live_backlog
 from runtime.platform_support import process_options, kill_tree, stop_capture
@@ -169,10 +170,10 @@ def resolve_douyin(source, *, cancel=None, timeout_ms=15000):
     return result
 
 
-class XiaohongshuResolveError(SourceError):
+class HsResolveError(SourceError):
     def __init__(self,error):
-        from runtime.xiaohongshu_live import ERRORS
-        super().__init__(error.code if error.code in ERRORS | {'INVALID_INPUT','SOURCE_CANCELLED'} else 'XHS_FETCH_FAILED', error.retryable)
+        from runtime.hs_live import ERRORS
+        super().__init__(error.code if error.code in ERRORS | {'INVALID_INPUT','SOURCE_CANCELLED'} else 'HS_FETCH_FAILED', error.retryable)
         self.source_failure=error.source_failure
 
 
@@ -184,12 +185,12 @@ class BilibiliResolveError(SourceError):
 
 
 def resolve_platform_live(store,cancel=None):
-    from runtime.xiaohongshu_source import take_candidate, source_module
-    from runtime.xiaohongshu_live import XiaohongshuLiveError as XhsError
+    from runtime.hs_source import take_candidate, source_module
+    from runtime.hs_live import HsLiveError as HsError
     module=source_module(store.task()['source'])
     resolve_live=module.resolve_live
-    error_type=getattr(module,'BilibiliLiveError',XhsError)
-    wrapped_error=BilibiliResolveError if error_type is not XhsError else XiaohongshuResolveError
+    error_type=getattr(module,'BilibiliLiveError',HsError)
+    wrapped_error=BilibiliResolveError if error_type is not HsError else HsResolveError
     stopped=lambda:stop_requested(store,cancel) or bool(store.task().get('live_ended_at'))
     deadline=None
     last=None
@@ -205,7 +206,7 @@ def resolve_platform_live(store,cancel=None):
                 if stopped():raise error_type('SOURCE_CANCELLED')
                 store.update_task(source_refresh_required=False,source_handoff_stage=None,source_handoff_error=None,live_source_status='not_live' if result['status']=='not_live' else 'live',source_error_code='none',source_end_reason='offline' if result['status']=='not_live' else 'unknown')
                 return result
-            except (error_type, XhsError) as error:
+            except (error_type, HsError) as error:
                 last=error
                 if error.code in {'INVALID_INPUT','SOURCE_CANCELLED','BILI_REPLAY_UNSUPPORTED','BILI_ROOM_UNAVAILABLE'}:raise
                 if deadline is None:deadline=time.monotonic()+180
@@ -221,7 +222,7 @@ def resolve_platform_live(store,cancel=None):
                 raise error_type('BROWSER_SOURCE_TIMEOUT',last.source_failure)
         if not stopped() and last is not None:raise last
         raise error_type('SOURCE_CANCELLED')
-    except (error_type, XhsError) as error:raise wrapped_error(error) from None
+    except (error_type, HsError) as error:raise wrapped_error(error) from None
     finally:
         store.update_task(source_refresh_required=False)
         from runtime.platform_support import file_lock
@@ -243,19 +244,19 @@ def resolve_with_retry(store, cancel=None, *, recovering=False):
         try:
             source = store.task()['source']
             host = urlsplit(source).hostname
-            if host in {'www.xiaohongshu.com','xhslink.com','live.bilibili.com','b23.tv'}:
+            if (browser_page(source) and host not in {'live.douyin.com','www.douyin.com','v.douyin.com'}) or host in {'live.bilibili.com','b23.tv'}:
                 return resolve_platform_live(store,cancel)
             if host not in {'live.douyin.com', 'www.douyin.com', 'v.douyin.com'}:
                 return {'status': 'ready', 'streamUrl': source}
             left=deadline-time.monotonic() if deadline is not None else 30
             if left<=0:raise last_error or DouyinResolveError('DOUYIN_FETCH_FAILED',True)
-            from runtime.xiaohongshu_source import DOUYIN_ROOM_HOSTS, take_candidate, prepare_candidate
-            from runtime.xiaohongshu_live import XiaohongshuLiveError
+            from runtime.hs_source import DOUYIN_ROOM_HOSTS, take_candidate, prepare_candidate
+            from runtime.hs_live import HsLiveError
             browser = None
             if host in DOUYIN_ROOM_HOSTS and (store.root/'.browser-source.json').exists():
                 try:
                     browser = prepare_candidate(source, take_candidate(store))
-                except XiaohongshuLiveError:
+                except HsLiveError:
                     pass  # Expired observations fall back to the original room resolver.
             if browser:
                 resolved = {'status':'ready', 'streamUrl':browser['stream_url']}
@@ -279,7 +280,7 @@ def resolve_with_retry(store, cancel=None, *, recovering=False):
             transient_page=(recovering and isinstance(error,DouyinResolveError)
                             and error.code=='DOUYIN_PAGE_UNAVAILABLE'
                             and not error.source_failure.get('http_status'))
-            if isinstance(error, (XiaohongshuResolveError, BilibiliResolveError)):raise
+            if isinstance(error, (HsResolveError, BilibiliResolveError)):raise
             if isinstance(error, SourceError) and not error.retryable and not transient_page:
                 raise
             store.log('source_retry', getattr(error, 'code', type(error).__name__))
@@ -657,14 +658,14 @@ def capture(task_dir, cancel=None, bridge=None):
         received_media = bool(end)
         recovering = received_media
         room_host = urlsplit(task['source']).hostname
-        platform_room = room_host in {'live.douyin.com','www.douyin.com','v.douyin.com',
-                                      'live.bilibili.com','b23.tv','www.xiaohongshu.com','xhslink.com'}
+        platform_room = browser_page(task['source']) or room_host in {'live.douyin.com','www.douyin.com','v.douyin.com',
+                                      'live.bilibili.com','b23.tv'}
         previous_url = None
         while not stop_requested(store, cancel) and not store.task().get('live_ended_at'):
             if resolved is None:
                 try:
                     resolved = resolve_with_retry(store, cancel, recovering=recovering)
-                except (DouyinResolveError, BilibiliResolveError, XiaohongshuResolveError) as error:
+                except (DouyinResolveError, BilibiliResolveError, HsResolveError) as error:
                     if ((not received_media and (not platform_room or error.code == 'BILI_REPLAY_UNSUPPORTED'))
                             or error.code in {'INVALID_INPUT', 'SOURCE_CANCELLED', 'BROWSER_SOURCE_TASK_CLOSED'}):
                         raise
@@ -786,7 +787,7 @@ def capture(task_dir, cancel=None, bridge=None):
                 reason = capture_end_reason(store,current)
             else:
                 reason = ('stream_retry_exhausted' if isinstance(error, SourceError) and error.code=='STREAM_RETRY_EXHAUSTED' else
-                          'source_resolution_failed' if isinstance(error, (DouyinResolveError,XiaohongshuResolveError,BilibiliResolveError)) else 'capture_failed')
+                          'source_resolution_failed' if isinstance(error, (DouyinResolveError,HsResolveError,BilibiliResolveError)) else 'capture_failed')
             store.update_task(capture_status='stopped' if stopped else 'failed',
                               source_end_reason=reason,
                               live_source_status=current.get('live_source_status','unknown') if stopped else 'unknown',

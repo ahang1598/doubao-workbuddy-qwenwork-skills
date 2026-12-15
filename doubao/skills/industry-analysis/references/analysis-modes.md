@@ -18,8 +18,7 @@ can still lead to a local answer. Do not add irrelevant analysis to fill a tier.
 
 ## Select Delivery Separately
 
-Default to `answer`. Use `report` or `files` only when the user's intent calls for
-that form; `full` does not imply either. A requested format does not by itself
+Choose delivery form and information presentation according to user needs. Follow explicit user requirements; otherwise let the model choose a suitable presentation for the task. A requested format does not by itself
 increase reasoning depth. Respect requested brevity and scope, explaining any
 material limit instead of silently expanding the task. All depths share evidence
 quality, not mandatory chapters, a fixed length or an obligatory template.

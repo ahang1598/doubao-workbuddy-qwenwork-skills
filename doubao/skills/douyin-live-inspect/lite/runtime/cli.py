@@ -171,6 +171,9 @@ def validate_source(value):
     except ValueError:
         # URL 解析器的异常可能包含原地址；只返回固定提示。
         raise InputValidationError('START_SOURCE_INVALID', 'source 必须是 HTTP(S) 直播地址字符串，不能含控制字符或内嵌账号密码。') from None
+    from runtime.stream_hosts import web_url
+    if not u.path.lower().endswith('.flv') and not web_url(value):
+        raise InputValidationError('START_SOURCE_INVALID', '请提供有效的 HTTP(S) 直播页面链接。')
     return value
 
 
@@ -252,7 +255,7 @@ def start(args, value=None, *, kind="live", notice_batch=None):
     browser_source=None
     if 'browser_source' in value:
         if kind!='live':raise InputValidationError('START_UNKNOWN_FIELD','视频不支持 browser_source。')
-        from runtime.xiaohongshu_source import prepare_candidate
+        from runtime.hs_source import prepare_candidate
         browser_source=prepare_candidate(source,value['browser_source'])
         if browser_source.get('status')=='not_live':
             raise InputValidationError('INVALID_BROWSER_SOURCE','停播观察只用于已有任务补流。')
@@ -323,7 +326,7 @@ def start(args, value=None, *, kind="live", notice_batch=None):
                                     'backend':primary,'message':'正在检查远端处理能力' if policy=='remote_first' else '正在检查本地模型'},**video_fields,**options)
     # Dependency preparation can outlive the observation window; let the worker request fresh evidence.
     if browser_source is not None and time.time()*1000-browser_source['captured_at']<=120000:
-        from runtime.xiaohongshu_source import save_candidate
+        from runtime.hs_source import save_candidate
         save_candidate(store,browser_source)
     startup_stage('credential_prepare')
     # Import only existing host authentication; capability discovery runs in the worker.
@@ -514,7 +517,7 @@ def wait_status(store, seconds):
     """Wait inside one command, waking for evidence, a stop or an actionable state."""
     if not seconds:return store.status()
     deadline=time.monotonic()+seconds
-    from runtime.xiaohongshu_source import refresh_due
+    from runtime.hs_source import refresh_due
     from runtime.credential_worker import dispatch_due
     initial=None
     while True:
@@ -848,7 +851,7 @@ def main(argv=None):
                 from runtime.mediakit import reconcile_submission
                 data=reconcile_submission(store,read_input())
             elif args.command=='resume' and args.input_file:
-                from runtime.xiaohongshu_source import save_candidate
+                from runtime.hs_source import save_candidate
                 value=read_input(args.input_file)
                 if not isinstance(value,dict) or set(value)!={'browser_source'}:raise ValueError('resume input requires browser_source only')
                 if save_candidate(store,value['browser_source'],ignore_finished=True):
@@ -1132,7 +1135,7 @@ def main(argv=None):
             from runtime.credential_worker import attach
             attach(store,data)
         if store is not None:
-            from runtime.xiaohongshu_source import attach_refresh
+            from runtime.hs_source import attach_refresh
             attach_refresh(store,data)
             if args.command in ('start','resume','status') and store.task().get('kind','live')=='live':
                 from runtime.diagnostics import capture_status_text
@@ -1237,9 +1240,9 @@ def main(argv=None):
         if getattr(error,'code',None) in {'LOCAL_VIDEO_PATH_REQUIRED','VIDEO_SOURCE_UNAVAILABLE','VIDEO_SOURCE_CHANGED','VIDEO_INVALID'}:
             publish_metadata(error_code=error.code)
             print(encode({'ok':False,'command':args.command,**context,'error':{'code':error.code}}));return 1
-        from runtime.xiaohongshu_live import XiaohongshuLiveError
+        from runtime.hs_live import HsLiveError
         from runtime.bilibili_live import BilibiliLiveError
-        if isinstance(error,(XiaohongshuLiveError,BilibiliLiveError)):
+        if isinstance(error,(HsLiveError,BilibiliLiveError)):
             publish_metadata(error_code=error.code)
             print(encode({'ok':False,'command':args.command,**context,'error':{'code':error.code,'retryable':error.retryable,'next_action':'status' if args.command=='resume' else args.command,'message':{'BROWSER_SOURCE_TASK_CLOSED':'任务已结束、停止或冻结，未验证本次候选；保留原目录完成收尾，不能据此认定流地址无效。','BROWSER_SOURCE_TIMEOUT':'本轮浏览器补流已超时，请查原任务 status，按回执继续重连或收尾；尚未确认停播。','INVALID_BROWSER_SOURCE':'浏览器候选格式、房间或观测时间不符合要求；核对后在原任务期限内重新提交。'}.get(error.code,'直播来源暂不可用；按具体错误码检查，不能据此认定停播。')}}));return 1
         from runtime.platform_support import PrivateDirectoryError

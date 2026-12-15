@@ -431,7 +431,15 @@ class Store:
                     continue
                 raise
         raise last
-    def _task(self,c):return json.loads(c.execute('SELECT data FROM live_sessions WHERE id=?',(self.session_id,)).fetchone()[0])
+    def _task(self, c):
+        data = json.loads(c.execute('SELECT data FROM live_sessions WHERE id=?', (self.session_id,)).fetchone()[0])
+        for key in ('source_error_code', 'source_handoff_error', 'capture_error'):
+            code = data.get(key)
+            if isinstance(code, str) and code.startswith('X') and code[1:].startswith('HS_'):
+                from runtime.hs_live import ERRORS
+                if code[1:] in ERRORS:
+                    data[key] = code[1:]
+        return data
     def _set_task(self,c,data):
         from runtime.transaction import task_changing
         before = self._task(c)

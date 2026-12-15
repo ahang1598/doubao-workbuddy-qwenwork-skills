@@ -1,5 +1,5 @@
 import { isBilibiliUrl, resolveBilibiliLive } from './bilibili-live.mjs';
-import { isXiaohongshuUrl, resolveXiaohongshuLive } from './xiaohongshu-live.mjs';
+import { resolveHsLive } from './hs-live.mjs';
 import http from 'node:http';
 import https from 'node:https';
 import { lookup as dnsLookup } from 'node:dns/promises';
@@ -100,7 +100,7 @@ export async function probeBrowserStream(value, { lookup = dnsLookup, timeoutMs 
   finally { clearTimeout(timer); }
 }
 
-export async function resolveTaskSource(input, { resolveAnonymous = resolveDouyinLive, probe = probeBrowserStream, now = Date.now, resolveXhs = resolveXiaohongshuLive, resolveBili = resolveBilibiliLive } = {}) {
+export async function resolveTaskSource(input, { resolveAnonymous = resolveDouyinLive, probe = probeBrowserStream, now = Date.now, resolveHs = resolveHsLive, resolveBili = resolveBilibiliLive } = {}) {
   if (['live_page_url', 'douyin_url', 'live_pull_url'].filter(key => input[key] !== undefined).length > 1) throw fail('INVALID_INPUT', '请只提供一个直播来源。');
   const pageUrl = input.live_page_url ?? input.douyin_url;
   if (['activity_id', 'ActivityId', 'room_id', 'roomId'].some(key => input[key] !== undefined)) {
@@ -125,8 +125,10 @@ export async function resolveTaskSource(input, { resolveAnonymous = resolveDouyi
   if (input.live_page_url !== undefined && isBilibiliUrl(pageUrl)) {
     return resolveBili(pageUrl, { browserSource: input.browser_source, probe, now });
   }
-  if (input.live_page_url !== undefined && isXiaohongshuUrl(pageUrl)) {
-    return resolveXhs(pageUrl, { browserSource: input.browser_source, now });
+  if (input.live_page_url !== undefined) {
+    let nativePage;
+    try { nativePage = validateDouyinLiveUrl(pageUrl); } catch { /* Browser-observed page. */ }
+    if (!nativePage) return resolveHs(pageUrl, { browserSource: input.browser_source, probe, now });
   }
   input = { ...input, douyin_url: pageUrl };
   try { return await resolveAnonymous(pageUrl); }

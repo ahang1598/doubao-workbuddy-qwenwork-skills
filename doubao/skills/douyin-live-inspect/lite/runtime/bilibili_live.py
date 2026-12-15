@@ -1,10 +1,10 @@
-"""B 站直播解析；候选仅来自播放响应，传输复用有界隔离 HTTP。"""
+"""直播解析；候选仅来自播放响应，传输复用有界隔离 HTTP。"""
 import json
 import re
 import time
 from urllib.parse import urlsplit, urljoin, parse_qs
 from runtime.http_fetch import safe_failure
-from runtime.xiaohongshu_live import fetch as fetch_platform, XiaohongshuLiveError, probe_failure
+from runtime.hs_live import fetch as fetch_platform, HsLiveError, probe_failure
 
 HOSTS = {'live.bilibili.com', 'b23.tv'}
 ERRORS = {'BILI_FETCH_FAILED', 'BILI_PAGE_UNAVAILABLE', 'BILI_AUTH_REQUIRED',
@@ -14,7 +14,7 @@ ERRORS = {'BILI_FETCH_FAILED', 'BILI_PAGE_UNAVAILABLE', 'BILI_AUTH_REQUIRED',
 
 class BilibiliLiveError(Exception):
     def __init__(self, code, diagnostic=None):
-        super().__init__('B 站直播来源暂不可用')
+        super().__init__('直播来源暂不可用')
         self.code = code
         self.retryable = code == 'BILI_FETCH_FAILED'
         self.source_failure = safe_failure(diagnostic)
@@ -113,7 +113,7 @@ def parse_room(payload, now=None, expected_room=None):
 def fetch(url, **kwargs):
     try:
         return fetch_platform(url, platform='bilibili', **kwargs)
-    except XiaohongshuLiveError as error:
+    except HsLiveError as error:
         raise BilibiliLiveError('SOURCE_CANCELLED' if error.code == 'SOURCE_CANCELLED' else 'BILI_FETCH_FAILED', error.source_failure) from None
 
 

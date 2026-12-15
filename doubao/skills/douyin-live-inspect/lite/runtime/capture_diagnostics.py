@@ -8,17 +8,20 @@ import sys
 import sqlite3
 from runtime.diagnostics import capture_failed
 
-CODES = {'BILI_FETCH_FAILED', 'BILI_PAGE_UNAVAILABLE', 'BILI_AUTH_REQUIRED', 'BILI_STREAM_UNAVAILABLE', 'BILI_LIVE_STATE_UNKNOWN', 'BILI_ROOM_UNAVAILABLE', 'BILI_REPLAY_UNSUPPORTED', 'XHS_FETCH_FAILED','XHS_PAGE_UNAVAILABLE','XHS_AUTH_REQUIRED','XHS_STREAM_UNAVAILABLE','XHS_LIVE_STATE_UNKNOWN','BROWSER_SOURCE_TIMEOUT','BROWSER_SOURCE_TASK_CLOSED','INVALID_BROWSER_SOURCE','STREAM_RETRY_EXHAUSTED','DOUYIN_FETCH_FAILED','DOUYIN_PAGE_UNAVAILABLE',
+CODES = {'BILI_FETCH_FAILED', 'BILI_PAGE_UNAVAILABLE', 'BILI_AUTH_REQUIRED', 'BILI_STREAM_UNAVAILABLE', 'BILI_LIVE_STATE_UNKNOWN', 'BILI_ROOM_UNAVAILABLE', 'BILI_REPLAY_UNSUPPORTED', 'HS_FETCH_FAILED','HS_PAGE_UNAVAILABLE','HS_AUTH_REQUIRED','HS_STREAM_UNAVAILABLE','HS_LIVE_STATE_UNKNOWN','BROWSER_SOURCE_TIMEOUT','BROWSER_SOURCE_TASK_CLOSED','INVALID_BROWSER_SOURCE','STREAM_RETRY_EXHAUSTED','DOUYIN_FETCH_FAILED','DOUYIN_PAGE_UNAVAILABLE',
          'DOUYIN_FLV_UNAVAILABLE','DOUYIN_RESOLVER_UNAVAILABLE','SOURCE_CANCELLED','none'}
 REASONS = {'stream_retry_exhausted','source_resolution_failed','capture_failed','offline','end_requested',
            'unknown','user_stop','duration_limit','execution_limit'}
 CATEGORIES = {'http_error','process_exit','encoder_unavailable','permission_denied','tls_error',
               'network_timeout','connection_error','invalid_media','stream_missing','ffmpeg_configuration_error'}
-EXCEPTIONS = {'SourceError','BilibiliResolveError','XiaohongshuResolveError','DouyinResolveError','PermissionError','OSError','RuntimeError',
+EXCEPTIONS = {'SourceError','BilibiliResolveError','HsResolveError','DouyinResolveError','PermissionError','OSError','RuntimeError',
               'OperationalError','DatabaseError','MemoryError','TimeoutError','FileNotFoundError','ValueError'}
-FILES = {'bilibili_live.py','xiaohongshu_live.py','xiaohongshu_source.py','media.py','realtime.py','platform_support.py','douyin_live.py','store.py','video.py'}
-FUNCTIONS = {'resolve_xiaohongshu','resolve_platform_live','resolve_live','fetch','capture','capture_session','resolve_with_retry','resolve_douyin','collect','consume',
+FILES = {'bilibili_live.py','hs_live.py','hs_source.py','media.py','realtime.py','platform_support.py','douyin_live.py','store.py','video.py'}
+FUNCTIONS = {'resolve_platform_live','resolve_live','fetch','capture','capture_session','resolve_with_retry','resolve_douyin','collect','consume',
              'join','start','guarded_capture','media_popen','connection','nofollow_open','capture_video'}
+LEGACY_EXCEPTIONS = {'80912c0bcc8071867620fcf2ea5f887a3b793b44016648f8bf94bbe186400818', 'b614e0ed91744e4e9f2107efec8d3add366ac18000b171cd64a000077a83ab58'}
+LEGACY_FILES = {'4af92d71e267cd800f52c7d8f9698ed52d081262706d26ede6afb882722c9a72', '56dae5144a2a9f585d9a29108f7ccde3d250928bfcacde921831e41e18313b73', 'ac65ff1c7e28eb037178ef9b2eaebc961bda402bb03d8e9c152b70196b0e925b', '37a74a82733543279b63a5d7c5626b971cb36ecb590a2757a5156b91e036c7d2'}
+LEGACY_FUNCTIONS = {'8f70ea1ffddba75b4f3da5ba33bcba831a016daf928daf54b29badb90ca86c3f'}
 MESSAGES = {
     'out_of_memory':'运行时明确报告内存不足，保留已检测内容并按原任务收尾。',
     'storage_error':'运行时明确报告本地存储异常，保留原任务及已有证据，按安全错误码排查。',
@@ -62,21 +65,27 @@ def safe_process(value):
     return result
 
 
+# Older releases persisted these exception and frame names in task directories.
+def _known_name(value, names, historical):
+    return _allowed(value, names) or (isinstance(value, str) and len(value) <= 64
+            and hashlib.sha256(value.encode('utf-8', 'surrogatepass')).hexdigest() in historical)
+
+
 def safe_exception(value):
     if not isinstance(value,dict):return {}
     result={}
     from runtime.http_fetch import safe_failure
     source = safe_failure(value.get('source_failure'))
     if source:result['source_failure'] = source
-    if _allowed(value.get('category'),EXCEPTIONS):result['category']=value['category']
+    if _known_name(value.get('category'), EXCEPTIONS, LEGACY_EXCEPTIONS):result['category']=value['category']
     if value.get('code')=='OUT_OF_MEMORY':result['code']='OUT_OF_MEMORY'
     for key in ('errno','winerror','sqlite_errorcode'):
         if _integer(value.get(key)):result[key]=value[key]
     frames=[]
     for frame in (value.get('frames') if isinstance(value.get('frames'),list) else [])[-8:]:
-        if not isinstance(frame,dict) or not _allowed(frame.get('file'),FILES):continue
+        if not isinstance(frame,dict) or not _known_name(frame.get('file'), FILES, LEGACY_FILES):continue
         item={'file':frame['file']}
-        if _allowed(frame.get('function'),FUNCTIONS):item['function']=frame['function']
+        if _known_name(frame.get('function'), FUNCTIONS, LEGACY_FUNCTIONS):item['function']=frame['function']
         if type(frame.get('line')) is int and 0<frame['line']<100000:item['line']=frame['line']
         frames.append(item)
     if frames:result['frames']=frames

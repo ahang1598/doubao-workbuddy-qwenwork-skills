@@ -42,7 +42,7 @@ v2 有意加强 claim、scenario 和 delivery 合同；不接受 v1 输入。原
 
 ## Delivery
 
-仅在用户明确请求文件时提供。规划阶段把 `{request, artifacts}` 写入请求文件，再用 `--freeze-expectation REQUEST.json EXPECTATION.json RECEIPT.json` 独占创建不可覆盖的 `sector-expectation-v1` 与 `sector-expectation-receipt-v1`。receipt 含 `query_digest`、request、expectation ID、expectation 路径、`frozen_at`、`producer` 和 `receipt_digest`（哈希不含 `frozen_at`）。交付必须由外部运行计划注入 `--receipt`；stdin 中的路径或 ID 只能与 receipt 交叉核对，不能另选一份自洽 expectation。
+按用户与任务需要选择文件交付时提供。规划阶段把 `{request, artifacts}` 写入请求文件，再用 `--freeze-expectation REQUEST.json EXPECTATION.json RECEIPT.json` 独占创建不可覆盖的 `sector-expectation-v1` 与 `sector-expectation-receipt-v1`。receipt 含 `query_digest`、request、expectation ID、expectation 路径、`frozen_at`、`producer` 和 `receipt_digest`（哈希不含 `frozen_at`）。交付必须由外部运行计划注入 `--receipt`；stdin 中的路径或 ID 只能与 receipt 交叉核对，不能另选一份自洽 expectation。
 
 规范 JSON 区分 `true`、`1`、`1.0` 和 `"1"`：整数保持整数 token，Decimal 始终带小数点或指数，解析用 `parse_int=int` 与 `parse_float=Decimal`。哈希、渲染、解析和 binding 共用该类型模型。
 

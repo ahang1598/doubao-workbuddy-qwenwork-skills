@@ -9,7 +9,10 @@
       "report",
       "files"
     ],
-    "default_output_form": "answer",
+    "default_output_form": null,
+    "output_form_selection": "explicit_user_requirements_else_model_by_task_needs",
+    "information_presentation": "selected_by_user_and_task_needs",
+    "question_type_restricts_output_form": false,
     "full_implies_report": false,
     "full_implies_files": false,
     "length_or_keywords_determine_tier": false,

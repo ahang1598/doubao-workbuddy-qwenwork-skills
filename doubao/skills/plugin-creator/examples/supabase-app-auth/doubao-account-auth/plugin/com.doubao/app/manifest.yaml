@@ -1,0 +1,29 @@
+manifest_version: 2
+name: 豆包私有备忘录参考模板
+
+mcp_server:
+  # 须与根 mcp.json 中 private-memo 的 url 完全一致
+  end_point: https://<BRANCH_DOMAIN>/functions/v1/private-memo
+  description: 使用 Supabase Auth JWT 和 PostgreSQL RLS 隔离用户备忘录
+  mcp_config:
+    protocol: Streamable
+  user_auth:
+    fetch_token_url: https://<BRANCH_DOMAIN>/auth/v1/integrations/doubao/mcp/fetch-token?apikey=<SUPABASE_ANON_KEY>
+    refresh_token_url: https://<BRANCH_DOMAIN>/auth/v1/integrations/doubao/mcp/refresh-token?apikey=<SUPABASE_ANON_KEY>
+    delete_userinfo_url: https://<BRANCH_DOMAIN>/auth/v1/integrations/doubao/mcp/delete-userinfo?apikey=<SUPABASE_ANON_KEY>
+
+tools:
+  save_private_memo:
+    description: 保存当前登录用户自己的备忘录
+    login_type: normal
+    auth_header_key: X-DB-ACCESS-TOKEN
+    output:
+      kind: execution_result
+  list_recent_private_memos:
+    description: 查询当前登录用户最近的备忘录
+    login_type: normal
+    auth_header_key: X-DB-ACCESS-TOKEN
+    output:
+      kind: execution_result
+
+permissions: []
