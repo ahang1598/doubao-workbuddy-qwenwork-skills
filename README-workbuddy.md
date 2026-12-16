@@ -8,7 +8,7 @@
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：663
 - 当前索引文件数：18383
-- 最近变更：[2026-12-15-180002](workbuddy/change-logs/2026-12-15-180002.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 最近变更：[2026-12-16-180008](workbuddy/change-logs/2026-12-16-180008.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -731,6 +731,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-16-180008 | [2026-12-16-180008](workbuddy/change-logs/2026-12-16-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-15-180002 | [2026-12-15-180002](workbuddy/change-logs/2026-12-15-180002.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-12-143039 | [2026-12-12-143039](workbuddy/change-logs/2026-12-12-143039.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-10-180006 | [2026-12-10-180006](workbuddy/change-logs/2026-12-10-180006.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -750,4 +751,3 @@
 | 2026-11-05-180009 | [2026-11-05-180009](workbuddy/change-logs/2026-11-05-180009.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-04-180008 | [2026-11-04-180008](workbuddy/change-logs/2026-11-04-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-03-210234 | [2026-11-03-210234](workbuddy/change-logs/2026-11-03-210234.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-10-31-180008 | [2026-10-31-180008](workbuddy/change-logs/2026-10-31-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
