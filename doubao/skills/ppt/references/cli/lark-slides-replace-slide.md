@@ -14,7 +14,7 @@ Shortcut 会自动：
 # 大 JSON 推荐走 CWD 内文件
 lark-cli slides +replace-slide --no-lint \
   --presentation "$PID" --slide-id "$SID" \
-  --parts @./parts.json
+  --parts "@./parts.json"
 ```
 
 `parts.json`：
@@ -70,3 +70,7 @@ lark-cli slides +replace-slide --no-lint \
 编辑前用 `+xml-get --slide-id "$SID"` 取得最新 `block_id`。成功时检查 `ok: true`，记录 `data.revision_id`；成功附带的 `issues` 不触发修复。
 
 失败时用 `failed_part_index` / `failed_reason` 定位 part。`3350001` 时重新回读确认 block ID 与 XML；`4000153` 表示整批未生效。按 [error-handling.md](../workflow/error-handling.md) 处理，不自动重试或进入 lint 清零循环。
+
+## XML 语法速查
+
+[查看 XML 语法速查](../xml/xml-schema-quick-ref.md)

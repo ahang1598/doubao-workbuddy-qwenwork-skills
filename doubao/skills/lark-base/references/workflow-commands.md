@@ -8,6 +8,7 @@
 
 `+workflow-update` 是完整替换：以 `+workflow-get` 结果为基线，保留 `title`、`status`、`steps`，复制 `steps` 的全部嵌套内容，只改本次目标路径；不得只按常用字段重拼。
 保留步骤 ID、`next`、分支连线、消息和动作内部配置、按钮文本和跳转目标；不回传响应外层元数据。节点附加要求见 [AI Agent](workflow-ai-agent.md)、[APIHub](workflow-apihub.md)。
+更新被拒时先对照 get 基线：被点名的步骤、公式或条件是本次改动造成的，恢复原样后重提；本次未改动、原样回写仍被拒时，整次更新未保存，该流程标未完成并保持更新前状态，向用户说明被拒位置，不得删除、改写这些内容或改成固定值来换取保存。
 
 请求体里的 `status` 不切换运行态；启停只用 `+workflow-enable`／`+workflow-disable`。响应缺少状态、结果未知或用户明确要求核验时再 get。更新前读取完整定义以保留未修改步骤；平台返回顺序和只读元数据变化不算业务变更。
 额外差异无法解释时按[配置不符与停用恢复](../scenes/workflow.md#配置不符与停用恢复)处理，不启用。运行态单独判断；临时停用后的 `status` 无须等于最初启用态。
@@ -43,7 +44,7 @@ lark-cli base +workflow-create --base-token "<base_token>" --as user --json '{
 - 每个 step 必有 `id`、`type`、`title`、`data`；`next` 是字符串或 `null`；分支连线写 `children.links`。`AddRecordTrigger` 的 `data` 必带 `table_name` 和 `watched_field_name`（写主字段名）。
 - `condition_list` 是数组。`FindRecordAction`／`SetRecordAction` 的 `filter_info` 写 `{"conjunction":"and","conditions":[...]}`，条件结构同上例；`value` 一律是数组。单选值写 `{"value_type":"option","value":{"name":"x"}}`，文本写 `{"value_type":"text","value":"x"}`。
 - 接收人写 `[{"value_type":"ref","value":"$.<step_id>.<fld_id>"}]` 或 `[{"value_type":"user","value":{"id":"ou_xxx"}}]`，不能是字符串。
-- 日期常量只有 `today`／`tomorrow`／`yesterday`／`now` 或具体日期；`ReminderTrigger` 的 `field_name` 必须是日期字段；分支条件不引用公式字段。
+- 日期常量只有 `today`／`tomorrow`／`yesterday`／`now` 或具体日期；`ReminderTrigger` 的 `field_name` 必须是日期字段；新建的分支条件不引用公式字段；get 返回的 `formula` 项（网页公式）按[值类型](workflow-values.md)原样保留。
 
 交付前按 [Workflow 开工必读](../scenes/workflow.md#开工必读) 的核对表逐项核对。
 
@@ -62,6 +63,7 @@ lark-cli base +workflow-create --base-token "<base_token>" --as user --json '{
 | recordInfo.conditions must be non-empty | `condition_list` 写成 `[]` → `ChangeRecordTrigger` 必须写非空条件；其他触发器条件可选且本次不需要时写 `null` 或省略；见[触发器协议](workflow-triggers.md) |
 | At least one of filter info and ref info is required | 缺定位 → SetRecordAction、FindRecordAction 的 `filter_info` 和 `ref_info` 二选一，另一项写 `null`；两者同时非空也错 |
 | client token is empty | 缺 `client_token` → 生成唯一值；重试按上节 |
+| `formula ...` / `condition formula ...`（800004006） | get 返回的公式或含公式条件被改动 → 对照 get 基线恢复原样再提交；原样仍被拒按[更新与启停](#更新与启停)停止，不删改公式或条件 |
 | valueType 'text' not allowed for fieldType '3' | select 格式错 → 改用 option |
 | Undefined Step Type | StepType 不支持 → 用 AddRecordTrigger，不用 CreateRecordTrigger |
 | prompt references an unknown reference from step | stepId 不存在 → 引用步骤须在同一 workflow 的 steps |

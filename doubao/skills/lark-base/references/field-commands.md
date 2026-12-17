@@ -77,7 +77,7 @@ lark-cli base +field-create --base-token "<base_token>" --table-id "<table_id>" 
 lark-cli base +field-create --base-token "<base_token>" --table-id "<table_id>" --json '{"name":"负责人","type":"user","multiple":false,"description":"参考[字段约定](https://example.com/field-spec)"}'
 lark-cli base +field-create --base-token "<base_token>" --table-id "<table_id>" --json '[{"name":"备注","type":"text"},{"name":"金额","type":"number","style":{"type":"currency","precision":2,"currency_code":"CNY"}}]'
 lark-cli base +field-create --base-token "<base_token>" --table-id "<table_id>" --as user --json '{"name":"关联客户","type":"link","link_table":"客户表","bidirectional":true,"bidirectional_link_field_name":"关联订单"}'
-# formula 不收 style；lookup 必带 where；两者先阅读再确认
+# 数值 formula 可配 style；lookup 必带 where；两者先阅读再确认
 lark-cli base +field-create --base-token "<base_token>" --table-id "<table_id>" --as user --i-have-read-guide --json '{"name":"日期状态","type":"formula","expression":"IF(AND([状态]!=\"已完成\",[日期]<TODAY()),\"是\",\"否\")"}'
 lark-cli base +field-create --base-token "<base_token>" --table-id "<table_id>" --as user --i-have-read-guide \
   --json '{"name":"客户状态","type":"lookup","from":"客户表","select":"状态","where":{"logic":"and","conditions":[["客户名称","intersects",{"type":"field_ref","field":"关联客户"}]]}}'

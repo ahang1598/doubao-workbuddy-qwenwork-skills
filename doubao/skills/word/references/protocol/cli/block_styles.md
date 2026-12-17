@@ -39,4 +39,4 @@ lark-cli docs +local-fetch --doc "<token>" \
 - character set/clear 原样使用精确范围的 `expected_text_range_fingerprint`；clear 原样使用该范围 `fallback_effective_fingerprint`，不能使用 block 层同名字段。set 的 effective guard 来自同一文档版本的 character catalog computed。
 - 如果缺失样式链、run toggle 或 table conditional run 导致范围无法完整解析，就停止这次写入。普通正文 XML 不包含此查询返回的字符样式绑定。
 
-分页时把 `data.command_result.next_cursor` 原样传给下一次 `--cursor`，保持查询条件不变，读取至 `truncated=false`。`style_update.expected_usage_fingerprint` 必须来自同一文档版本、`include_descendants=true` 的完整影响集合；不能使用默认 exact-only 查询、单页 items 或客户端自行计算的 hash。各页 fingerprint 相同也不代表已读取完整影响面。
+分页时把 `data.command_result.next_cursor` 原样传给下一次 `--cursor`，保持查询条件不变，读取至 `truncated=false`。

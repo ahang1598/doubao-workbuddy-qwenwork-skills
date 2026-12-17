@@ -4,7 +4,7 @@
 
 用户提供模板、空版式、VI 或 PDF/图片风格参考制作新内容，以及已有 PPT 换模板时走本流程；按输入用途判 L1–L9，不按扩展名判定。PDF 仅作事实材料走普通新建，要求同内容同版式 1:1 复刻走总入口的复刻分支。**MainAgent 独立完成解析、资料整理、全部页面、视觉修订和交付**。模板制作不启动多 agent，也无需角色判断、派单或交接。已发现的具体问题按下文「困难页优化」处理。
 
-**核心原则：先用模板的整页与组件表达内容。** 模板包括内容组件、图表、装饰图、形状、排版关系，以及各文字角色的字体、字号、字色，不只是页眉页脚和配色。逐页按 **整页适配 → 借用组件 → 同族新建** 的顺序选择。替换旧事实与示例内容，保留适用的视觉设计。
+**核心原则：先用模板的整页、母版与组件表达内容。** 模板包括母版与版式（`<masters>` 中的背景、页眉页脚、边饰与版式绑定 `layoutId`）、单页内容组件、图表、装饰图、形状、排版关系，以及各文字角色的字体、字号、字色，不只是单页元素和配色。逐页按 **整页适配 → 借用组件 → 同族新建** 的顺序选择。替换旧事实与示例内容，保留适用的视觉设计。
 
 内容尚未定稿时，按自然匹配的模板结构组织叙述；用户给定完整材料或逐页内容时，先保证内容完整，组件随内容适配。不要为了复用删事实、改口径，也不要因一个槽位不合适而抛弃整页可用资产。
 
@@ -103,15 +103,16 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/parse_template.py" \
 
 L3 的 page-plan 每页写 `layout`、标题/正文/图表各用哪个 placeholder、对应 bbox。没有原页的0页模板不标 `fixed_template`；它是按真实空版式落位。若平台画布必须缩放，所有坐标使用同一明确比例，保留版式内留白。
 
-**L3 从真实空槽开始写，而非看完目录后自行估坐标。** 每页选定 layout 后，生成该页原生 XML 与外部槽位绑定（版式名以目录实际值为准）：
+**L3 从真实空槽开始写，而非看完目录后自行估坐标。** 0页模板跑完 `template_layout_materialize.py` + `parse_template.py` 后，`source-slides/slide-NN.xml` 已是各版式带真实 `layoutId`、背景与槽位 marker 的原生 SML 页，可直接复制所选版式对应的 `source-slides/slide-NN.xml` 到 `authoring/` 填槽并发布；若需为单页显式生成槽位契约或骨架（版式名以目录实际值为准），运行：
 ```bash
 mkdir -p "$WORK_DIR/manifest/layout-contracts"
 python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_layout_contract.py" \
   --manifest "$WORK_DIR/manifest/layouts.json" --layout "<真实版式名>" --instance-id P1 \
+  --layout-id "<对应导入页的 layout_id，可选>" \
   --output "$WORK_DIR/manifest/layout-contracts/page-01.json" \
   --skeleton "$WORK_DIR/manifest/layout-contracts/page-01.slots.xml"
 ```
-以选定版式的 `source-slides/slide-NN.xml` 完整框架为作者底稿。slots文件提供原空槽的几何与样式；按工作稿marker及receipt将实际原生元素ID绑定到对应slot。只在内容槽填标题、正文；图表/表格/图片替换对应内容槽时保留其 slot ID，元素完整落在槽 bbox 内。一个槽内组合多个元素时，用 `<page-NN>.bindings.json` 的 `elements` 将各元素 ID 映射到同一 slot ID。标题以原槽风格为起点；长标题先精简或调宽/行高，必要时适度调整字号，保持字阶和可读性。原字体不可用时在 bindings 的 `font_substitutions` 写替代字体与具体理由，保持原字形职责。保留底稿已有背景和无文字装饰，图片背景/logo 在 bindings 的 `decorative_ids` 明确登记，文字/图表/表格不能标装饰。Title Only/Blank 没有内容占位区时用 `--free-regions` 提供选定留白区的 name/bbox，再生成绑定；不修改源标题槽来扩大内容区。用法见 [发布与恢复](tools.md#发布与恢复)。
+以选定版式的 `source-slides/slide-NN.xml` 完整框架（含根 `<slide layoutId="...">`）为作者底稿。slots文件提供原空槽的几何与样式；按工作稿marker及receipt将实际原生元素ID绑定到对应slot。只在内容槽填标题、正文；图表/表格/图片替换对应内容槽时保留其 slot ID，元素完整落在槽 bbox 内。一个槽内组合多个元素时，用 `<page-NN>.bindings.json` 的 `elements` 将各元素 ID 映射到同一 slot ID。标题以原槽风格为起点；长标题先精简或调宽/行高，必要时适度调整字号，保持字阶和可读性。原字体不可用时在 bindings 的 `font_substitutions` 写替代字体与具体理由，保持原字形职责。保留底稿已有背景、母版 `layoutId` 和无文字装饰，图片背景/logo 在 bindings 的 `decorative_ids` 明确登记，文字/图表/表格不能标装饰。Title Only/Blank 没有内容占位区时用 `--free-regions` 提供选定留白区的 name/bbox，再生成绑定；不修改源标题槽来扩大内容区。多页确定后优先用一次性 Python 脚本生成全部 `authoring/slide-NN.xml` 并交 `template_authoring_plan.py` 顺序发布，避免逐页重复探查。用法见 [发布与恢复](tools.md#发布与恢复)。
 
 **L2/L4–L8：解析模板 + 复用导入副本为交付 deck**。只操作导入副本，不修改用户提供的源模板：
 一条命令跑完解析 + 导入 + 清空到 1 页:
@@ -126,12 +127,11 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/parse_template.py" \
 
 **在线来源转 PPTX**：Slides 链接取实际 presentation token，再用 `lark-cli drive +export --as user --token <token> --doc-type slides --file-extension pptx --output-dir "$WORK_DIR"` 导出；Wiki 链接先用 `lark-cli wiki +node-get --as user --node-token <wiki URL/token>` 读取实际 `obj_token`，确认类型为 slides。
 
-**统一实际画布（导入后、制作典型页前）**：模板尺寸不一定是 960×540。先回读当前交付 deck 的整稿 XML，从 `<presentation width="..." height="...">` 取得实际 SML 坐标宽高，保存为本题 `DECK_W/DECK_H`；导入后的源页坐标也按这组数解释。PPTX 的 EMU/英寸、截图像素、默认尺寸都不能替代实际 SML 尺寸。L1/L9 新建的 deck 同样读返回的实际尺寸。
+**统一实际画布（导入后、制作典型页前）**：模板尺寸不一定是 960×540。已跑 `parse_template.py` 时，直接从输出 JSON 或 `template-index.json` 的 `canvas.sml_width` / `canvas.sml_height`（或 `source-slides/full.xml` 根 `<presentation width="..." height="...">`）读取本题 `DECK_W/DECK_H`，无需再发一次网络回读；L1/L9 新建的空白 deck 或缺少该字段时，回读一次整稿 XML 取得实际 SML 宽高。PPTX 的 EMU/英寸、截图像素、默认尺寸都不能替代实际 SML 尺寸。
 
 ```bash
-# 在任务 CWD 运行，DECK 为当前交付 deck 的真实 ID
+# 仅在新建空白 deck（L1/L9）或本地还没有 full.xml 时运行，DECK 为当前交付 deck 的真实 ID
 lark-cli slides +xml-get --as user --presentation "$DECK" --output ./canvas-baseline.xml --json > ./canvas-baseline-response.json
-# 先确认回读响应 ok:true，再从 XML 根读取并记录尺寸
 read DECK_W DECK_H < <(python3 -c 'import xml.etree.ElementTree as E; r=E.parse("canvas-baseline.xml").getroot(); print(r.attrib["width"], r.attrib["height"])')
 ```
 
@@ -172,13 +172,14 @@ echo $! > "$WORK_DIR/.purge_deck.pid"  # pid 落盘 · 后续 tool call 里读�
 - Step 3 只是发工作卡片链接(deck 还是空的),不需要等 purge。**Step 6 交付前**确认清扫结果并回读页数,避免用户点开看到模板残留。
 - purge_deck.py 失败不阻塞内容准备，但交付前必须删净残留页并核对页序，不能把进程结束当作清扫成功。
 
-**解析后先读索引与全稿联图，再按计划读选中的源页和组件；完整源页始终保留**：
+**解析后先读索引与全稿联图，再按计划读选中的源页和组件；完整源页与母版始终保留**：
 
 | 产物 | 何时 Read | 用途 |
 |---|---|---|
-| `manifest/template-index.json` | Step 2 一次 | **唯一轻量索引**:含 stdout envelope 关键字段 + 每页 200 字文字预览(`slides[N].preview_text`)+ `overview.paths`(数组,大 deck 会分片成多张 jpg)+ `visual_language`(主色 palette + 字体族,按角色继承)+ `assets_with_tokens`(模板自带图 file_token 清单,Step 5 引用图片从这里取,不需要重传)+ 每页 `content_skeleton_path`(active_rebuild 页的干净起点) |
+| `manifest/template-index.json` | Step 2 一次 | **唯一轻量索引**:含 stdout envelope 关键字段 + 每页 `layout_id` 与 200 字文字预览(`slides[N].preview_text`)+ `masters`(母版/版式列表、各版式被哪些源页使用、`effective_has_visuals` 及非占位固化文字 `effective_static_texts`)+ `overview.paths`(数组,大 deck 会分片成多张 jpg)+ `visual_language`(主色 palette + 字体族,按角色继承)+ `assets_with_tokens`(模板单页与母版自带图 file_token 清单,Step 5 引用图片从这里取,不需要重传)+ 每页 `content_skeleton_path`(active_rebuild 页的干净起点,已保留原页 `layoutId`) |
+| `manifest/masters-index.json` / `source-slides/masters.xml` | 需要查看或切换母版版式时按需 Read | `parse_template.py` 已自动拉取并落盘的服务端 `<masters>` 索引与原始 XML：列出每个 `<master>` 与 `<layout>` 的背景、静态装饰和 `placeholder="true"` 占位槽。直接读本地文件即可，不必再手跑 CLI 拉母版（部分环境的 `slides +xml-get` 尚未开放 `--include-master` flag，底层等价命令为 `slides xml_presentations get --xml-presentation-id "$DECK" --params '{"include_master":true}'`）。注意：带 `include_master` 拉取的正文页已将母版元素分离到 `<masters>` 并通过 `<slide layoutId="...">` 引用，不带该参数拉取则会将母版元素摊平进单页 `<data>`，二者不要混用导致背景或装饰重复叠加；`<masters>` 仅只读参考，不可传给 `xml_lint.py` 或页面写入接口 |
 | `thumbs/overview*.jpg` 或 `.pdf` | Step 2 一次 | 全稿联图;从 `template-index.json.overview.paths`(数组)按顺序 Read 所有分片;大 deck 会分成 `overview-1.jpg`/`overview-2.jpg`/...(每张 ≤ 3800px 保证 Read 工具能读);Read 工具对 JPG 和 PDF 都支持,不需要强行转格式 |
-| `source-slides/slide-NN.xml` | 首次选择该源页/组件时完整读取；后续复用已读原件，来源改变再读 | 该页导入飞书后的完整 SXSD，是 cover/toc/chapter/transition/ending 每页 authoring/*.xml 的起点。内容页选组件时也读取候选源页完整 XML；品牌骨架只作为确需同族新建的起点，不是内容页默认起点|
+| `source-slides/slide-NN.xml` | 首次选择该源页/组件时完整读取；后续复用已读原件，来源改变再读 | 该页导入飞书后的完整 SXSD（根 `<slide>` 含该页原 `layoutId`），是 cover/toc/chapter/transition/ending 每页 authoring/*.xml 的起点。内容页选组件时也读取候选源页完整 XML；品牌骨架只作为确需同族新建的起点，不是内容页默认起点|
 
 `capability_level=minimal` 或 `overview.ok=false` 时，跳过看 overview，直接 Read `source-slides/slide-NN.xml` 反推每页结构。
 
@@ -207,7 +208,7 @@ echo $! > "$WORK_DIR/.purge_deck.pid"  # pid 落盘 · 后续 tool call 里读�
 
 | 资产 | 复用与适配 |
 |---|---|
-| 品牌框架 | 保留对应页型的页眉页脚、背景、导航、标题区、品牌资产及几何。L8 按换模板约定迁移视觉，排除模板样例机构的 logo/国旗/人物；L9 不搬参考品牌 |
+| 品牌框架与母版（`layoutId`） | 保留对应页型的母版 `layoutId`、页眉页脚、背景、导航、标题区、品牌资产及几何。很多模板把底图、渐变、Logo 与边饰放在 `<masters>` 中而非单页 `<data>` 里——只要 `<slide layoutId="...">` 保留对应版式 ID，服务端会自动继承渲染母版底图与静态装饰，并自动隐藏母版中未填的 `placeholder="true"` 占位提示框；不要在 `<slide><data>` 中再铺一层满画布纯白矩形遮挡母版。当 `masters.layouts[]` 含有分章高亮导航版式（`highlighted_static_texts` 标出各版式高亮的章节词）时，**跨源页复用组件时必须把当前页根 `<slide layoutId="...">` 同步切到与当前章节对应的导航版式 ID**，避免直接照搬组件来源页的旧章节 `layoutId` 造成顶栏高亮章节错位；当版式存在顶栏条带（`effective_top_band_bottom_y` 非空）时，页面标题框 `topLeftY` 须落在 `effective_top_band_bottom_y + 12px` 以下，不与母版顶栏贴边重叠。反之，若查看 `overview` 与 `effective_static_texts` 发现某版式或母版质量粗糙、固化了广告网址/无关样例机构 Logo/跨主题旧字或与当前页新构图冲突，可改绑同模板内干净的版式 `layoutId` 或直接省略 `layoutId` 自建干净底色。L8 按换模板约定迁移视觉，排除模板样例机构的 logo/国旗/人物；L9 不搬参考品牌 |
 | 内容组件 | 时间线、流程、金字塔、蜂窝、对比组、指标组、引文框等是可复用整体。保留节点、连线、底形、编号、标签与相对位置，替换文字；数量变化复制/删减完整节点后重排 |
 | 装饰图与装饰形状 | 水墨、纹理、抽象图画、边饰、曲线等默认保留，包含仅出现一页的装饰；不能用跨页出现次数判断是否值得保留。保留宽高比与叠放关系，不把装饰位替换为主题照片 |
 | 数据图表 | 优先原地更新原生图表的数据与标签；保留适用的图种、系列顺序、配色职责、图例、标注及小多图布局。轴范围按新数据调整。截图图表可按同样规格重建原生图表 |
@@ -315,7 +316,7 @@ L6 或其它含图表模板，先读 `template-index.json` 的原生图表索引
 
 ### Step 3 · 开工通知
 
-用 `present_files` 发出 Step 1 的 `lark.deck.url`，并在正文说明可以点开卡片关注制作进度。用户明确说不要链接时，只用正文通知开工。成稿按 Step 6 单独交付。
+用 `present_files` 发出 Step 1 的 `lark.deck.url`，并在回复里附上简短说明。这个链接和 Step 6 交付用的是同一个地址，但两次都必须发，不能省掉任何一次：这里是开工通知，Step 6 才是成稿交付。
 
 ### Step 4 · 上传图片
 
@@ -335,9 +336,9 @@ L6 或其它含图表模板，先读 `template-index.json` 的原生图表索引
 配方中的新内容先完成讲稿，与图表和标签共用同一份已计算、已按单位格式化的 `values`。`fill` 的新文字和 notes 可用 `{{key}}` 引用它，减少数字、时期和单位被再次手打或改写。L8 配方保留原 notes，包括原稿的空备注。
 
 **写页起点**：
-- `fixed_template`：复制选定完整源页到 authoring，读取副本，替换文字/数据/内容图片。
-- `component_reuse`：读取所选源页完整 XML，从主来源页或其外框开始，拷入 `reuse` 声明的完整元素组，保留 ID 对应和组内几何；同页 ID 冲突时确定性重命名并记录映射，不能只改 ID 伪装新建。所有必要连线、标签、底形、装饰一同保留。
-- `active_rebuild`：可用 content-skeleton 起步，但先从完整源页补齐标题槽字阶、单页装饰和品牌框架，再按已记录的理由组织新内容。没有“至少删除多少元素”的要求。
+- `fixed_template`：复制选定完整源页到 authoring，读取副本，保留根 `<slide>` 上的 `layoutId`（追加新页时仅去掉源 `id`），替换文字/数据/内容图片。
+- `component_reuse`：读取所选源页完整 XML，从主来源页或其外框开始（默认保留主来源页的 `layoutId`），拷入 `reuse` 声明的完整元素组，保留 ID 对应和组内几何；同页 ID 冲突时确定性重命名并记录映射，不能只改 ID 伪装新建。所有必要连线、标签、底形、装饰一同保留。
+- `active_rebuild`：可用 content-skeleton 起步（已自动去掉源 `id` 并保留对应页 `layoutId`），先核对 `masters-index.json` 判断母版层已提供哪些底图/页眉页脚，再从完整源页补齐标题槽字阶、单页装饰和品牌框架，按已记录的理由组织新内容。若原母版与新内容冲突或质量不佳，可切换到干净版式 `layoutId` 或省略 `layoutId`。没有“至少删除多少元素”的要求。
 
 结构页只换标题/章节名时从完整源页按 `fixed_template` 填槽。源标题由上下两个独立字框组成时，各字框分别换字；例如两源槽分别填“甲”“骨”，说明文字另写。保持源 `shape/p/span/vert` 结构，不合并成 `ea-vert` 的多个段落——竖排中的段落可能变成从右到左的多列。确需改变构图才记 `component_reuse` 并保留完整组件；仅换文字不需要重建字框。
 
@@ -353,15 +354,15 @@ L6 或其它含图表模板，先读 `template-index.json` 的原生图表索引
 
 **完整资料与自然表达**：模板的原诗/故事只用作视觉样板，新题用真实内容重新写，不保原格律/句法。文献先弄清实际测量项目、回归方式、B/β与预测/因果范围，再写简明讲解；不要把一般教科书列表当成该文测过的项目。方案/报告读取全部段落与表格后形成内容提纲，尤其后半的建设任务、交付物和部署选型；只讲推广阶段不能代替建设路线。已有资料能回答的内容不默认扩新事实，引用机构不替换。
 
-图表数据先从原材料用代码汇总，标题与图例用同一结果。长类别名用语义换行或独立完整标签，不让绘图器自动省略；近邻数值标签扩大绘图区/错开放置，不缩小到不可读。统计存量、期间流量、季度与年度使用正确口径；绝对增量和增长率分开，不能把“增长最快”写成“新增最多”。加权/简单均值按实际计算说明，不用模板词或先验替换。
+图表数据先从原材料用代码汇总，标题与图例用同一结果。长类别名用语义换行或独立完整标签，不让绘图器自动省略；饼图/圆环图旁已列完整图例卡片时，图上标签只开百分比数值（关闭 `category` 牵引文字）或保持短类名，避免外拉标签被图框截成 `…`；近邻数值标签扩大绘图区/错开放置，不缩小到不可读。统计存量、期间流量、季度与年度使用正确口径；绝对增量和增长率分开，不能把“增长最快”写成“新增最多”。加权/简单均值按实际计算说明，不用模板词或先验替换。
 
-填入目标语言后，按文字角色适配容量。横排标题或标签末尾仅剩一个字、一个括号或缩写落到下一行时，先精简标题或把缩写/补充说明移到正文；需保留原文的 L8 用合适宽度与语义断行保留全文。确实需要两行时，给完整“标题＋说明”组件留足高度，并相应移动下方说明，不能只增大标题框。`shape-auto-fit` 只扩展自身，不会移动兄弟元素；警告已指出 growing would reach 下方文本时，原位加高不能解决遮挡。多行中文正文保持合适行距与模板字阶，容量不足时调整完整节点或换同族组件。数字、年份和短标签先确定一行可读的字框，再安排说明。首个典型内容页同时核对原构图、完整本题文字和讲稿，完成这一个真实适配页后再展开其它页。
+填入目标语言后，按文字角色适配容量。横排标题或胶囊徽标/短标签末尾仅剩一个字（如“月”“年”）、一个括号或缩写落到下一行时，先加宽胶囊/文本框或精简前缀词保持单行居中；需保留原文的 L8 用合适宽度与语义断行保留全文。确实需要两行时，给完整“标题＋说明”组件留足高度，并相应移动下方说明，不能只增大标题框。`shape-auto-fit` 只扩展自身，不会移动兄弟元素；警告已指出 growing would reach 下方文本时，原位加高不能解决遮挡。多行中文正文保持合适行距与模板字阶，容量不足时调整完整节点或换同族组件。数字、年份和短标签先确定一行可读的字框，再安排说明。首个典型内容页同时核对原构图、完整本题文字和讲稿，完成这一个真实适配页后再展开其它页。
 
 文字框的可用区按真实形状计算。圆/椭圆的内框比外接矩形小，默认内边距还会吃掉容量；先用 `template_text_fit.py prepare --source <作者副本> --ids <文字容器ID> --output <新副本>` 调整选中容器内边距并得到容量建议。它保留文字、字号、几何和讲稿，给的是启发式估算；用典型页截图确认。仍放不下时按返回的 `needed_bbox` 调整完整节点或改选同族组件，不将标签逐字挤成竖列。
 
 **固定页与容量**：`fixed_template` 固定的是原页构图，不能仅因“更居中”“更好看”移动标题、署名或装饰。条目增删时只在原条目区重排，保持标题和品牌框架在原位。长文本先按原可用区换行/精简冗词；检查图片区压住的部分不属于文字安全区，背景容器或前景装饰遮挡的区域不属于文字可用区，换行不能挤出有效文本区域。真正需要改变构图时改记 `component_reuse` 并记录移动的组件与原因，不伪称整页固定。
 
-**内容页多样、过渡页按需要使用**：过渡页统一风格，但不为沿用模板页数或凑目标页数机械插章页。需要章节切换时，让主体区域有醒目的章节标题/导览；只有小页眉、正文空着的骨架不能当成完成的章页。可以把章标题并入该章第一张内容页，页数预算用于真实资料。内容组件按关系复用，不要求每种源页都用一遍；同指标比较保持一致形式。
+**内容页多样、过渡页按需要使用**：过渡页统一风格，但不为沿用模板页数或凑目标页数机械插章页。若模板含有专门的章节过渡页设计（居中大编号、满幅色带或装饰主视觉），章节过渡页复用该完整过渡页；**若模板未提供专门的章节过渡页（或某源页除母版顶栏与左上角小标题外中部大片留白，这其实是尚未填充的内容页壳而非章节过渡页），严禁把“只有顶部一行小标题、中部大片空白”的空壳当作章节过渡页交付**——此时优先将章节标题直接并入该章第 1 张内容页把页数留给真实干货；确需独立章节过渡页时，必须在页面中部构建同色系大号章节序号、章节主标题与本章核心小节导览卡，保证视觉重心饱满。内容组件按关系复用，不要求每种源页都用一遍；同指标比较保持一致形式。
 
 **装饰和文字**：装饰不因“不是跨页品牌资产”而删除；固定页保持装饰位置尺寸。组件迁移时允许整体移动/等比缩放，不拉伸水墨、作品或人物。按标题/正文/标签分别继承字体、字号、字重、文字色，不能统一用频次最高的字体。跨页可复用章节装饰、logo、背景与小装饰，内容照片按内容使用。
 
@@ -379,7 +380,7 @@ L6 或其它含图表模板，先读 `template-index.json` 的原生图表索引
 
 L8 交付前逐页比较原稿与成稿的可见文本、表格单元格、图表标签/数值、符号和备注；短标签、重复KPI、模板英文眉标也计入新增文字。`from_source` 必须一一对应，不用只核对长段正文的方法漏掉这些变化。
 
-**L8 从原稿内容树组成迁移稿。** 一条命令准备完整原生源树：
+**L8 从原稿内容树组成迁移稿（优先走脚本，勿逐页手抄原稿文字/表格/图表）。** 一条命令准备完整原生源树：
 ```bash
 SOURCE_DIR="$WORK_DIR/original-source"
 python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_migration.py" prepare-source \
@@ -408,7 +409,7 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_migration.py" compose 
 
 **文字与备注**：替换全部旧示例事实，检查图内文字；联系方式等未知就删槽，不造“示例”。通常给本页写 3–5 句讲稿；L8 只保留原备注，原稿无备注则留空。
 
-追加新页必须去掉 slide 根 id；源元素 id 可保留，单页内唯一。源 XML/图表数据是复用证据，不用“改掉 ID”来躲检查。首个典型适配内容页核对源图与目标截图后再扩展；其余首稿正常页不逐页截图；诊断留到全稿检查；怀疑未写入、缺图或实际内容错误时及时核对当前页。
+追加新页必须去掉 `<slide>` 根 `id`，但要按需保留适用的 `layoutId`（无论是 `+add-slide` 还是 `+update-slide`，省略 `layoutId` 都会让服务端将该页重绑到空白版式，从而不渲染母版底图与页眉页脚；若母版质量不佳或遮挡新内容则可有意省略，发布报告中的 `master_layout_advisory` 仅作非阻断提醒）。普通单页或整稿 `+xml-get` 回读默认不返回 `layoutId` 属性，但服务端仍保持已写入的版式绑定，无需为此重跑回读校验。源元素 id 可保留，单页内唯一。源 XML/图表数据是复用证据，不用“改掉 ID”来躲检查。首个典型适配内容页核对源图与目标截图后再扩展；其余首稿正常页不逐页截图；诊断留到全稿检查；怀疑未写入、缺图或实际内容错误时及时核对当前页。
 
 #### 连续发布完整稿
 
@@ -434,8 +435,8 @@ source/layout/chart/style 参数有现成材料可提供，以便复用和诊断
 
 ### Step 6 · 交付
 
-1. **确认残留页清扫结果**：仅 Step 1 启动了补删任务时检查它的回执/日志，并回读实际页序确认残留 ID 已消失。使用该任务的进程/会话句柄等待完成；不要按裸 PID 循环无期限等待，也不把进程消失等同于删净。仍有失败 ID 时只补删这些残留对象。
-2. **交付**：MainAgent 按[总入口 Step 8](../../SKILL.md#step-8--交付) 用 `present_files` 交付。需要导出时，使用已写入全部页面的交付 deck，而非源模板。说明完成情况及已确认的限制。本轮交付后停止额外自发修改；
+1. **确认残留页清扫结果**：仅在 Step 1 的 `parse_template.py` 返回了**非空** `purge_failed_slide_ids` 并实际启动了 `purge_deck.py` 补删任务时，才检查该补删日志并回读确认残留 ID 已消失；若 `purge_failed_slide_ids` 为空（解析阶段已删净），**无需再额外调用 `+xml-get` 或 `purge_deck.py` 排查残留页**，`published-pages.json` 已登记全部真实页面 ID，直接进入下一步交付。使用补删任务的进程/会话句柄等待完成；不要按裸 PID 循环无期限等待，也不把进程消失等同于删净。仍有失败 ID 时只补删这些残留对象。
+2. **交付**：MainAgent 按[总入口 Step 8](../../SKILL.md#step-8--交付) 用 `present_files` 交付。需要导出时，使用已写入全部页面的交付 deck，而非源模板。正文简述完成情况，不要重复贴链接，避免信息冗余，链接用 `present_files` 交付
 
 ## 不要做
 

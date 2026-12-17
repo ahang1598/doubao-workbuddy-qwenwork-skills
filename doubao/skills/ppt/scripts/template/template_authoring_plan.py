@@ -293,6 +293,17 @@ def _prepare_page(page, context):
         text_report=xml_path.with_suffix('.text-fit.json')
         _artifact(artifacts,text_report,_json_bytes({k:v for k,v in fitted.items() if k!='xml'}))
         row['text_fit_report']=str(text_report)
+    if 'layout_id' in page:
+        lid = page['layout_id']
+        if lid is not None and not isinstance(lid, str):
+            raise ValueError('layout_id must be a string or null')
+        root = _root(raw)
+        if lid is None or not lid.strip():
+            root.attrib.pop('layoutId', None)
+        else:
+            root.set('layoutId', lid.strip())
+        raw = ET.tostring(root, encoding='utf-8')
+        row['layout_id'] = root.get('layoutId')
     if row.get('fill_report'):
         report_path=Path(row['fill_report'])
         report=json.loads(artifacts[report_path])

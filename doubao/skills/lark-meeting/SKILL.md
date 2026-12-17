@@ -72,11 +72,17 @@ Calendar 日程 ──meeting_note────────────► Doc（
 - Note 与 Minutes 分别来自 AI 总结和录制两条独立链路。一场会议可能同时有两类产物、只有其中一类，也可能都没有；不能根据 `note_id` 推断必然存在 `minute_token`，反之亦然。
 - Minutes 可以由本地音视频直接生成，因此不一定关联 `meeting_id` 或 Calendar `event_id`。
 - Calendar `meeting_note`、Note `note_id`、Minutes `minute_token` 和各类 Doc token 标识不同对象，不能互换、代入其他域的命令或从一者反推另一者。
+
+## 会议场景约定
+
+消息开头的 `[会议](链接)` 是系统自动加的 skill 入口标签，锚文本（「会议」）不是用户输入的内容，不要把它和后面的文字拼起来当成一句话解析。
+
 ## 场景手册
 
 按任务目标选择一个主场景，只执行所需章节。已有 `chat_id` 且只需消息读写时直接使用 [lark-im](../lark-im/SKILL.md)；明确要日程绑定群时使用 [lark-calendar](../lark-calendar/SKILL.md)。
 
 - **会议尾窗（Lark meeting exit window）**：用户可能提前离会，也可能在会议结束后发起请求。未指定其他会议时，使用上下文中的 `meeting_id`；查询会议内容时，先读取 [lark-meeting-realtime](../lark-meeting-realtime/SKILL.md) 并查询会中事件，不因已有会议 ID 或用户要求总结而先查会后产物。事件不可用或内容不足时，再查询会后产物。仅查询链接、参会人等信息时沿用原流程。
+- [查询指定录音及其产物](references/lark-recording-list.md)：已有 `recording_id` 时，使用 `recording info get` 查询该录音的关联产物及可用的实时内容。
 - [查询会议及其产物](scenes/query-meeting-and-artifacts.md)：按主题、时间、参会人或 `meeting_id` / `meeting_no` / `event_id` 定位历史会议；查询参会人、录像和会议关联的智能纪要或妙记；基于会议记录总结或复盘；查询会后群聊，或已有 `meeting_id`、未说明会议状态时只读查询当前绑定。
 - [查询当前用户录音列表](references/lark-recording-list.md)：没有会议标识、需要列出自己的录音或按时间筛选录音时，使用 `recording +list`；通过录音关联的产物标识继续读取妙记或纪要。
 - [查询妙记及其产物](scenes/query-minutes-and-artifacts.md)：已有妙记 URL / `minute_token`，或按标题、所有者、参与者搜索妙记；读取总结、待办、章节、关键词、逐字稿，下载原始音视频，或查询关联智能纪要。

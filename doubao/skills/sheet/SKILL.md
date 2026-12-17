@@ -1,6 +1,6 @@
 ---
 name: sheet
-version: 4.2.2
+version: 4.2.5
 description: "表格全场景（本地Excel/CSV与飞书/doubao在线表格）：创建、读写、分析、计算、财务建模、语义处理、可视化与美化。若用户上传附件、提供表格链接/token，或要求任何表格操作，必须加载。"
 metadata:
   requires:
@@ -94,7 +94,7 @@ metadata:
 - **补齐后直接在线交付，允许上传且无其他本地加工**：`python3 scripts/excel_apply_edits.py --source ./before.xlsx --output ./output.xlsx --changes ./changes.json --scope '明细!D2:D20' --publish-state ./publish.json --name "交付标题"`；需要计算值时同次加 `--read-range '明细!D2:D6'`，直接消费 `delivery` 的取值与导入回执。
 - **仅本地交付、禁止上传或还要本地加工**：`python3 scripts/excel_apply_edits.py --source ./before.xlsx --output ./output.xlsx --changes ./changes.json --scope '明细!D2:D20'`，只保存不上传。用法与拒绝边界见 `references/guide-execution-flow.md`。
 
-新增区域表头与数据共用列定义，数据从完整表头区之后开始，多行表头或既有模板不压平；不扩并原合并区。用户要求的范围 / 维度驱动结果生成，统计派生列按定义构造，同一口径复用。多源合并尚无等价实现时用 `from scripts.sheet_data import MappedTable, UniqueLookup` 接已有迭代器；仅新单行字段表可用 `table.write_to(result_ws, header_row=2)` 写表头与全部记录，行号按结果区定位；追加已有明细则直接迭代 `table`，不重写表头。匹配保留完整身份键：唯一项才用 `match.value`；要求全部匹配时用 `match.project(fields)` 保留整组字段，明确去重才加 `distinct=True`。多列合入单格时用 `match.text_columns` 同步限长，完整 `overflow` 在允许的明细区保留，见 `references/guide-execution-flow.md`。已有可靠处理链沿用，不为模块另读或序列化数据。新建普通字段表且分块能减少生成工作时，可用 `python3 scripts/excel_build_workbook.py --spec ./book.json --output ./report.xlsx`；样式 / 结构调整不走内容编辑脚本。格式按 `references/ref-excel-visual-standards.md`，速度优先按 `references/mode-speed-first.md`。保存后处理已知异常，再导入与交付；不为证明完成另起排版或预览。
+新增区域表头与数据共用列定义，数据从完整表头区之后开始，多行表头或既有模板不压平；不扩并原合并区。用户要求的范围 / 维度驱动结果生成，统计派生列按定义构造，同一口径复用。多源合并尚无等价实现时用 `from scripts.sheet_data import MappedTable, UniqueLookup` 接已有迭代器；仅新单行字段表可用 `table.write_to(result_ws, header_row=2)` 写表头与全部记录，行号按结果区定位；追加已有明细则直接迭代 `table`，不重写表头。在已有筛选的同一明细区追加、拆行或增列时，若明细超出原筛选范围，在同一段写入代码中将原筛选范围（用 openpyxl 写入本地 Excel 时，工作表级筛选对应 `ws.auto_filter.ref`）的相应边界扩到变更后的明细末行或末列。保留原筛选表头和条件，条件列随字段移动，表外备注、合计及独立结果区不纳入。匹配保留完整身份键：唯一项才用 `match.value`；要求全部匹配时用 `match.project(fields)` 保留整组字段，明确去重才加 `distinct=True`。多列合入单格时用 `match.text_columns` 同步限长，完整 `overflow` 在允许的明细区保留，见 `references/guide-execution-flow.md`。已有可靠处理链沿用，不为模块另读或序列化数据。新建普通字段表且分块能减少生成工作时，可用 `python3 scripts/excel_build_workbook.py --spec ./book.json --output ./report.xlsx`；样式 / 结构调整不走内容编辑脚本。格式按 `references/ref-excel-visual-standards.md`，速度优先按 `references/mode-speed-first.md`。保存后处理已知异常，再导入与交付；不为证明完成另起排版或预览。
 
 **LibreOffice 只经脚本调用，两种模式都适用**：不直接执行 `soffice` / `libreoffice` / `unoconv`，也不 `pkill soffice`——裸命令落在共享 profile，一次中断后续启动全失败。用户要求格式转换 / 预览、后续操作依赖转换结果，或需定位已知版式异常时，用 `python3 scripts/excel_lo_convert.py <文件> <格式> --outdir <目录>`（png 只渲染一个子表首页、csv 只导出一个子表，默认第一个可见子表，`--sheet` 选择）。同一 xlsx 输入重复转 CSV/XLSX 可从首次加 `--reuse`；PDF/PNG 始终重新渲染。
 
@@ -137,7 +137,7 @@ metadata:
 | 读数据 | `+csv-get`（纯值/CSV）、`+cells-get`（公式/样式/批注）<br>**默认读全量**，不必分页；结果过大时自动落盘，按回执的 `output_path` 读文件 | 读 `references/lark-sheets-read-data.md` |
 | 写入数据 | `+csv-put`（无类型歧义纯文本）、`+table-put`（typed；量值/真日期；标签/编号/前导零/文本数字用 object，禁裸 csv-put）、`+cells-set`（公式/富写入；多个区域合入 `--writes`，按数据量分批提交，仅补内容不带样式；模板内容与样式均可覆盖时才用 `--copy-to-range`）、`+cells-set-style`（样式）、`+cells-set-image`（单元格图片） | 读 `references/lark-sheets-write-cells.md` |
 | 格式继承（新列/新行） | 物理插行 / 插列用 `+dim-insert --inherit-style before\|after`；新区域用 `+range-copy --paste-type formats` 先铺样式再写值；已有格仅补内容时保留原样式，用户要求复制格式时才套模板 | 读 `references/lark-sheets-range-operations.md`；插行插列再读 `references/lark-sheets-sheet-structure.md` |
-| 查询字体 / 设置前确认字体 | `+font-list --output-path ./fonts.json` | 读 `references/lark-sheets-workbook.md` |
+| 查询 / 设置用户指定的字体 | 先用 `+font-list --output-path ./fonts.json` 按名称或别名匹配目标样式，再用其 `styles[].write_value` 写入（原名与之一致时原样保留，含中文，不擅自换字体） | 读 `references/lark-sheets-workbook.md` |
 | 工作簿操作 | `+workbook-create`、`+workbook-info`、`+workbook-import`、`+sheet-copy`、`+revision-get`、`+workbook-export`；读取导入回执的 `data.extra`，有合适方案时优先考虑替代，不强制替换；可交完整 Excel 或双交并说明差异 | 读 `references/lark-sheets-workbook.md` |
 | 行列操作 | 排序用 `+range-sort` 原子移动整行；布局变更才用 `+cells-merge` / `+cells-unmerge`，仅补内容保留合并区、写左上角，新增结果列不扩并原区；清空内容才用 `+cells-clear`；尺寸用 `+cols-resize` / `+rows-resize` | 读 `references/lark-sheets-range-operations.md`；涉结构布局再读 `references/lark-sheets-sheet-structure.md` |
 | 美化收尾 | `+styles-put`：样式 / 合并 / 行高列宽 / 冻结**一份规格一次交付**，不要拆成多次 `+cells-set-style` / `+cells-merge` / `+cols-resize`（十几次往返换同一个结果）；只冻结表头用 `+dim-freeze --rows 1`——**没有 `+sheet-freeze` 这个命令** | 读 `references/lark-sheets-styles-put.md` |
@@ -173,6 +173,8 @@ metadata:
 
 > 写前读取用于目标定位与业务计算，已有信息足够时直接复用。写入后处理回执中的错误和异步状态，再继续后续操作或交付；写后内容比对用于用户明确要求的核验；已有信息显示具体异常时，仅按受影响范围定位和修复，不能据此扩展为全表复验。不因“保持原样”或“已完成”表述另起一轮回读、抽样重算或逐行比对。
 
+> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
+
 ### 公共 flag 速查
 
 各 reference 的 shortcut 标题下用一行徽章列出公共 / 系统 flag（如 `_公共四件套 · 系统：--dry-run_`）。徽章不声明必填性；各命令的必填、可选及互斥关系以对应 reference 入参说明为准。
@@ -180,8 +182,6 @@ metadata:
 #### 公共 flag（定位资源）
 
 **公共四件套** = `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`：`spreadsheet` 指工作簿、`sheet` 指子表。默认按两组 XOR 定位，每组二选一必填；命令明确标注子表定位可选时允许省略，省略后的范围按该命令说明执行。条件格式 / 图表 / 筛选视图 / 透视表 / 迷你图 / 浮动图片等对象另用各自的 `--*-id` 定位：
-
-> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
 
 1. **spreadsheet 定位（必填）**：`--url`（解析 `/sheets/`、`/spreadsheets/`、`/wiki/` 三种链接；wiki 链接自动定位背后的电子表格）与 `--spreadsheet-token`（裸 token）二选一。**例外**：`+workbook-create` / `+workbook-import` 产出**还不存在**的表，不接受任何定位 flag。
 2. **sheet 定位**：支持 `--sheet-id` / `--sheet-name` 的命令按入参说明选一种；是否必填由该命令规定。徽章 `公共：URL/token（无 sheet 定位）` 指 URL/token 这一组只定位工作簿、不定位子表；命令仍可另有 `--sheet-id` / `--sheet-name` 参数，按该命令说明使用。

@@ -38,7 +38,7 @@ result = run_plan(plan, work_dir=WORK_DIR, presentation=DECK)
 - `fill`：完整组件 `source/ids/fill_plan` 与本题 `notes`（字符串或段落数组），新文字与讲稿同时填入。`fill_plan` 由 `template_reuse.py prepare-fill` 生成并逐槽完成。
 - `ready`：已准备好的单页 `xml` 与该页已有 layout/chart/style 等合同、绑定。讲稿已经在 XML 中。 设置 `apply_values: true` 时，从共享值单次填入原生正文、标题、表格与notes中的 `{{key}}`；属性、图片路径、图表和SVG保留原样。默认ready不改原文。
 
-每页可选 `no_lint: true` 直接跳过已判断的视觉误报，`reason` 只是说明，`strict: true` 才启用严格阻断；默认不要求豁免 JSON。
+每页可选 `no_lint: true` 直接跳过已判断的视觉误报，`reason` 只是说明，`strict: true` 才启用严格阻断；默认不要求豁免 JSON。每页默认保留 `source` / `frame` / `xml` 根 `<slide>` 上的 `layoutId`（继承对应母版背景与页眉页脚）；需要显式指定或切换版式时可在该页写 `"layout_id": "<目标layoutId>"`，确因母版质量不佳需要解绑为空白版式时可写 `"layout_id": null`。
 
 `fill/ready` 可选 `explicit_numbering: true` 把现有有序列表起点显式化；各 operation 可选 `text_fit_ids` 对指定文字容器准备内边距，失败则返回该页容量问题。二者保留已有字、顺序、角色和几何。
 
@@ -107,7 +107,7 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_publish.py" \
   --page "$PAGE" --mode component_reuse --link "$LINK"
 ```
 
-首次更新保留页加真实 `--slide-id`；后续同页使用登记 ID。source/layout/chart/style 参数有需要才提供，不要求每页先准备校验 JSON。`published` 是已写入；全部页面完成后按模板主流程 Step 6 交付，用户明确要求检查时再核对实际稿。
+首次更新保留页加真实 `--slide-id`；后续同页使用登记 ID。source/layout/chart/style 参数有需要才提供，不要求每页先准备校验 JSON。发布器不会篡改作者 XML 中的 `layoutId`：当模板存在母版/版式但当前 `<slide>` 未设置 `layoutId` 时，返回值与报告会附带非阻断提示 `master_layout_advisory`（提醒该页将解绑为空白版式，若是有意弃用劣质母版直接忽略即可）；若作者保留了 `layoutId`，单页回读省略 `layoutId` 的服务端行为已由发布器自动兼容。`published` 是已写入；全部页面完成后按模板主流程 Step 6 交付，用户明确要求检查时再核对实际稿。
 
 **误报直接跳过**：需要时原命令加 `--no-lint`，可选 `--reason "原模板出血/已看图"`，跳过本地视觉检查和服务端 lint，无需旧拒绝报告或声明文件。无效单页 XML、错目标、真实 API 拒绝不因此变成功。`--strict` 才恢复旧的合同与启发式阻断；旧 `--exception-file` 仅作可选严格调试兼容。
 
@@ -119,7 +119,7 @@ python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_publish.py" \
 
 ### L3 版式槽
 
-先用 `template_layouts.py --pptx ... --output "$WORK_DIR/manifest/layouts.json"` 读取真实目录，再逐页用 `template_layout_contract.py --manifest ... --layout "<名称>" --instance-id P2 --output "$WORK_DIR/manifest/layout-contracts/page-02.json" --skeleton "$WORK_DIR/authoring/slide-02.xml"` 生成空槽。填内容后发布：
+先用 `template_layouts.py --pptx ... --output "$WORK_DIR/manifest/layouts.json"` 读取真实目录，再逐页用 `template_layout_contract.py --manifest ... --layout "<名称>" --instance-id P2 [--layout-id "<对应导入页的layoutId>"] --output "$WORK_DIR/manifest/layout-contracts/page-02.json" --skeleton "$WORK_DIR/authoring/slide-02.xml"` 生成空槽（传入可选 `--layout-id` 时，生成的 `<slide>` 会附带对应 `layoutId` 以继承母版底图与静态装饰）。填内容后发布：
 
 ```bash
 python3 "$LARK_SLIDES_SKILL_DIR/scripts/template/template_publish.py" \

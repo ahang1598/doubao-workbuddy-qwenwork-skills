@@ -14,7 +14,7 @@
 
 | 操作需求 | 使用工具 | 说明 |
 |---------|---------|------|
-| 查询当前环境可用字体 | `+font-list --output-path ./fonts.json` | 将目录落盘，按名称或别名检索后设置字体 |
+| 查询 / 设置用户指定的字体 | `+font-list --output-path ./fonts.json` | 先按名称、本地化名称或别名匹配目标样式，再写入其 `styles[].write_value`（原名与之一致时原样保留，含中文） |
 | 查看工作簿结构 | `+workbook-info` | 获取子表列表、名称、行列数、冻结位置等元数据。已通过产物交付工具交付的表格，在回复中用产物名称指代，不再追加 URL 引用。引用其他来源表的信息时，保留工具结果 `citations` 字段中 `<url>...</url>` 内的原始 URL，并紧随对应表述以 `<RichMediaReference>["url"]</RichMediaReference>` 格式标注。 |
 | 获取当前 revision | `+revision-get` | 获取当前文档 revision（版本号），可作为 recover / undo / changeset 复核的版本锚点 |
 | 新建工作簿（可预填数据） | `+workbook-create` | 从内存数据建一张新表（`--values` / `--sheets` typed） |
@@ -478,13 +478,15 @@ lark-cli sheets +sheet-hide-gridline --url "..." --sheet-id "$SID"
 
 ### `+font-list`
 
-查询目标表格渲染环境的字体：
+用户指定字体时，先查目录再设置：
 
 ```bash
 lark-cli sheets +font-list --url '<spreadsheet-url>' --output-path ./fonts.json
 ```
 
-- 在文件中检索，根据当前任务需要决定输出内容。检索未命中不能据此断言不支持。
-- 写入回执中的字体 warning 必须保留并告知用户，不因 warning 拒绝写入、重试或擅自替换字体。
+- 先按名称、`localized_names` 或 `aliases` 检索文件定位候选样式（只取相关候选，区分编号、变体和字重）。
+- 确认写入值：选定目标样式后，取其 `styles[].write_value` 写入 `font_family`（不得直接把检索别名当写入值；用户原名与 `write_value` 一致时原样保留，含中文）。
+- 候选有歧义先询问；未命中或查询失败只说明未确认，不断言不支持。
+- 字体 warning 如实告知，不因此拒写、重试或换字体。
 
-===== 全文完（共 490 行）=====
+===== 全文完（共 492 行）=====

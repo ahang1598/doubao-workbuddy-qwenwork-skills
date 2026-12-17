@@ -17,7 +17,7 @@ lark-cli slides +screenshot \
 
 ```bash
 lark-cli slides +screenshot \
-  --content @./slide.xml \
+  --content "@./slide.xml" \
   --output-name preview \
   --output-dir ./screenshots/
 ```

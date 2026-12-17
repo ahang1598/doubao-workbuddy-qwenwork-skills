@@ -373,6 +373,11 @@ def _payload_comparison(payload, actual):
         if root:
             left_attrs = {k: v for k, v in left_attrs.items() if k not in root_metadata}
             right_attrs = {k: v for k, v in right_attrs.items() if k not in root_metadata}
+            # Single-slide +xml-get readback omits slide layoutId unless full
+            # --include-master is requested; allow omitted layoutId on readback
+            # while still flagging an explicit mismatched layoutId.
+            if 'layoutId' in left_attrs and 'layoutId' not in right_attrs:
+                left_attrs.pop('layoutId')
         # Only insertion is verified. Removing authored IDs/defaults is not.
         if (local(left.tag) == 'note' and 'id' not in left_attrs
                 and right_attrs.get('id') and not actual_uses.get(right_attrs['id'])):
@@ -673,6 +678,55 @@ def _exception_decision(exception_file, reports: Path, presentation: str,
         raise ValueError('单页例外校验失败：' + str(exc)) from exc
 
 
+def _master_layout_advisory(root: ET.Element, source_path: Path | None, work: Path, link: str | None) -> dict | None:
+    """Non-blocking reminder when authored <slide> omits layoutId despite available template layouts."""
+    if link in ('L1', 'L9'):
+        return None
+    authored_lid = (root.get('layoutId') or '').strip()
+    if authored_lid:
+        return None
+
+    source_lid = None
+    if source_path and source_path.is_file():
+        try:
+            src_root = ET.parse(str(source_path)).getroot()
+            source_lid = (src_root.get('layoutId') or '').strip() or None
+        except Exception:
+            source_lid = None
+
+    available_layouts: list[str] = []
+    masters_idx_path = work / 'manifest' / 'masters-index.json'
+    if masters_idx_path.is_file():
+        try:
+            m_idx = json.loads(masters_idx_path.read_text(encoding='utf-8'))
+            if isinstance(m_idx, dict) and m_idx.get('available'):
+                available_layouts = [
+                    str(lay['id'])
+                    for lay in m_idx.get('layouts', [])
+                    if isinstance(lay, dict) and lay.get('id')
+                ]
+        except Exception:
+            available_layouts = []
+
+    if not source_lid and not available_layouts:
+        return None
+
+    hint_lid = f'（如源页 layoutId="{source_lid}"）' if source_lid else (
+        f'（可选版式见 manifest/masters-index.json，如 {available_layouts[0]}）' if available_layouts else ''
+    )
+    return {
+        'status': 'layout_id_omitted',
+        'blocking': False,
+        'source_layout_id': source_lid,
+        'available_layout_ids': available_layouts[:12],
+        'message': (
+            f'当前 <slide> 未设置 layoutId，服务端会将其绑定到空白版式并跳过原模板母版背景/装饰渲染。'
+            f'若是有意弃用质量欠佳或不适配的模板母版，忽略本提示即可；'
+            f'若希望继承模板母版底图与页眉页脚，请在 <slide> 上保留对应 layoutId{hint_lid}。'
+        ),
+    }
+
+
 def publish(*, presentation: str, xml, page: int, mode: str, work_dir,
             source=None, slide_id=None, runner=None, exception_file=None, local_cache=None,
             validation_policy='advisory', no_lint=False, reason=None,
@@ -728,6 +782,8 @@ def publish(*, presentation: str, xml, page: int, mode: str, work_dir,
                'report_path': str(report_path), **extra}
         if 'initial_blank' in report:
             out['initial_blank'] = report['initial_blank']
+        if 'master_layout_advisory' in report:
+            out['master_layout_advisory'] = report['master_layout_advisory']
         if not out['ok'] and extra.get('write_acknowledged'):
             out['recovery_flag'] = '--recover-readback'
             out['next'] = '保留原 pending；原发布命令加 --recover-readback，只回读核对原 ACK 页面，不再写入。'
@@ -868,6 +924,9 @@ def publish(*, presentation: str, xml, page: int, mode: str, work_dir,
                 if enforce_checks:
                     raise ValueError(report['source_reference']['error'])
                 source_path = None
+            layout_advisory = _master_layout_advisory(root, source_path, work, link)
+            if layout_advisory is not None:
+                report['master_layout_advisory'] = layout_advisory
             digest = hashlib.sha256(raw).hexdigest()
             style_record = None
             style_path = Path(style_card).resolve() if style_card else work/'manifest/style-card.json'

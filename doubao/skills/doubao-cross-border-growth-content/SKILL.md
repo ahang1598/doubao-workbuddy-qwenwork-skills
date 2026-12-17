@@ -1,6 +1,6 @@
 ---
 name: doubao-cross-border-growth-content
-description: Evidence-grounded cross-border ecommerce content operations for short-video and livestream scripts, UGC or creator briefs, multilingual captions, localized content angles, image/video briefs, content calendars, hook matrices, creative tests, Spark or creator reuse, and production handoffs. Use for content-first or mixed content-and-growth requests on TikTok Shop, Instagram/Reels, Meta, Amazon, Shopify, Shopee, Lazada, AliExpress, Ozon, and similar channels. For ads-only budget, bid, account-structure, scaling, or pause decisions, validate evidence and creative implications only; do not route to a named ads skill unless a current ads/growth skill is available.
+description: 依托实证依据开展跨境电商内容运营，覆盖短视频与直播脚本、用户原创内容（UGC）或达人创作简报、多语言字幕、本地化内容切入点、图文 / 视频创作简报、内容排期表、引流钩子矩阵、创意测试、Spark 或达人内容复用以及制作交接。
 ---
 
 # Cross-Border Content Ops V2.1

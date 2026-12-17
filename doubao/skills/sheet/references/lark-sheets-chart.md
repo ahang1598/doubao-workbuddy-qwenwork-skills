@@ -1,4 +1,4 @@
-> ⚠️ **强制前置条件**：本文档共 587 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
+> ⚠️ **强制前置条件**：本文档共 592 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
 
 # Lark Sheet Chart
 
@@ -102,6 +102,7 @@ python3 scripts/lark_chart_size_advisor.py "<表格 URL 或 spreadsheet token>" 
   - 默认让 `--data-range` 包含真正的表头行 / 列；表头上方的合并大标题必须跳过。
   - 数据和语义表头分离时，`--data-range` 只传纯数据，`--header-range` 传对应的一行（column）或一列（row）表头。范围可以是不连续多范围，也支持来自多个子表；不要因为跨子表就退回原始 snapshot。
   - 横向类别行属于 `--data-range`，不是 `--header-range`；按行组织时传 `--data-direction row`。
+- **数据源含隐藏行列或筛选**：数据源存在隐藏行列或筛选且需在图表中展示时，通过 `snapshot.data.includeHiddenOrFilter: true` 开启（默认关闭）。新建图表仅需展示当前筛选可见数据时可省略；已有图表若此前开启过、需切回仅展示可见数据时，用 `+chart-update --properties '{"snapshot":{"data":{"includeHiddenOrFilter":false}}}'` 显式关闭。
 - **数据源必须是数值 / 日期型**：图表只渲染数值型单元格。用 `+cells-set` 构造数据源时，给数字 / 日期单元格设 `cell_styles.number_format`，不要留成纯文本，否则该系列渲染为空。
 - **数值 / 日期显示异常**：坐标轴沿用源单元格格式。日期显示成序列号、大数值显示成科学计数法时，修正源数据的 `cell_styles.number_format`，不要给图表轴构造未定义的 format 字段。
 - **轴口径错误**：用户要"占比 / 比例"时，用饼图或 `--stack percent`，并核对数据源与标签确实表达百分比，不要交付仍以原始计数为纵轴的图。
@@ -548,6 +549,10 @@ lark-cli sheets +chart-config-update --url "..." --sheet-id "$SID" --chart-id "c
 # 只调整尺寸；无需携带 snapshot
 lark-cli sheets +chart-update --url "..." --sheet-id "$SID" --chart-id "chrXXX" \
   --properties '{"size":{"width":640,"height":400}}'
+
+# 开启「显示隐藏与被筛选的数据」
+lark-cli sheets +chart-update --url "..." --sheet-id "$SID" --chart-id "chrXXX" \
+  --properties '{"snapshot":{"data":{"includeHiddenOrFilter":true}}}'
 ```
 
 #### 高级 `properties` 边界
@@ -584,4 +589,4 @@ lark-cli sheets +chart-delete --url "https://example.feishu.cn/sheets/shtXXX" --
 
 > `+chart-create` / `+chart-update` 是 write 级别，按需可用 `--dry-run` 预览，不要求 `--yes`。只有 `+chart-delete`（high-risk-write）必须 `--yes`。
 
-===== 全文完（共 587 行）=====
+===== 全文完（共 592 行）=====

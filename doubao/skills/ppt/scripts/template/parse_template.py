@@ -74,8 +74,10 @@ from typing import Any
 
 try:  # both direct CLI and `from scripts.template import parse_template`
     from .template_chart_inventory import inventory as _native_chart_inventory, summarize as _native_chart_summary
+    from .template_master_index import inject_slide_layout_id as _inject_slide_layout_id, parse_masters_xml as _parse_masters_xml
 except ImportError:
     from template_chart_inventory import inventory as _native_chart_inventory, summarize as _native_chart_summary
+    from template_master_index import inject_slide_layout_id as _inject_slide_layout_id, parse_masters_xml as _parse_masters_xml
 
 
 def prepare_template_input(source: Path, work: Path) -> Path:
@@ -1051,6 +1053,9 @@ def _is_retryable_error(returncode: int | None, stderr: str, timed_out: bool, st
         "429",
         "rate limit",
         "too many requests",
+        # 飞书 Slides OpenAPI 瞬态内部错误（常见于 drive +import 刚完成立即拉取 master_xml）
+        "3350005",
+        "server internal error",
         # lark-cli 特有:临时 token 过期(subprocess 重启会自动重新 auth · 值得重试)
         "temporary token expired",
         "token expired",
@@ -1292,6 +1297,16 @@ def _import_pptx_to_lark(
     return {"ok": False, "error": f"import ticket={ticket} not ready after {elapsed}s polling · timeout"}
 
 
+def _strip_slide_animation_xml(xml_str: str) -> str:
+    """Remove top-level <animation>...</animation> from source slide XML.
+
+    Imported PPTX animation effect.id values are bound to the original slide record;
+    updating the cleared first page or adding a new slide with stale effect.id triggers
+    API 4000154 (`effect.id is not an original unique same-page animation`).
+    """
+    return re.sub(r"\s*<animation(?:\s[^>]*)?(?:/>|>.*?</animation>)", "", xml_str, flags=re.S)
+
+
 def _fetch_single_slide_xml(
     xml_presentation_id: str, slide_number: int, work: Path, source_dir: Path, timeout: int, max_attempts: int
 ) -> tuple[int, dict | None]:
@@ -1325,6 +1340,9 @@ def _fetch_single_slide_xml(
         content = xml_path.read_text(encoding="utf-8", errors="ignore")
         m = re.search(r'<slide[^>]*\bid="([^"]+)"', content)
         slide_id = m.group(1) if m else ""
+        cleaned = _strip_slide_animation_xml(content)
+        if cleaned != content:
+            xml_path.write_text(cleaned, encoding="utf-8")
     except Exception:
         slide_id = ""
     return slide_number, {
@@ -1409,6 +1427,139 @@ def _fetch_slides_per_page(
     return {"ok": True, "slides": slides_meta}
 
 
+def _extract_envelope_dict(stdout: str) -> dict | None:
+    text = (stdout or "").strip()
+    idx = text.find("{")
+    if idx < 0:
+        return None
+    try:
+        obj = json.loads(text[idx:])
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+def _fetch_full_xml_with_master(
+    xml_presentation_id: str,
+    work: Path,
+    rel_output: str,
+    timeout: int,
+    max_attempts: int,
+) -> tuple[int | None, str, str, bool, str | None]:
+    """Fetch full presentation XML with master/layout XML and slide layoutId attributes.
+
+    Tries `slides +xml-get --include-master` first; if the installed lark-cli predates
+    `--include-master`, falls back to `slides xml_presentations get --params '{"include_master":true}'`
+    and writes `data.xml_presentation.content` to `rel_output`, then falls back to plain `+xml-get`.
+    Returns `(rc, stdout, stderr, timed_out, master_xml)`.
+    """
+    full_xml_path = work / rel_output
+    cmd_with_master = [
+        "lark-cli",
+        "slides",
+        "+xml-get",
+        "--presentation",
+        xml_presentation_id,
+        "--include-master",
+        "--output",
+        rel_output,
+        "--json",
+    ]
+    rc, stdout, stderr, timed_out = _run_with_retry(
+        cmd_with_master, cwd=str(work), timeout=timeout, max_attempts=max_attempts, op_name="slides +xml-get --include-master"
+    )
+    if not timed_out and rc == 0:
+        env = _extract_envelope_dict(stdout) or {}
+        data = env.get("data") if isinstance(env.get("data"), dict) else {}
+        master_xml = data.get("master_xml") if isinstance(data.get("master_xml"), str) else None
+        return rc, stdout, stderr, timed_out, master_xml
+
+    if not _is_unknown_flag(stdout, stderr, "--include-master"):
+        return rc, stdout, stderr, timed_out, None
+
+    raw_cmd = [
+        "lark-cli",
+        "slides",
+        "xml_presentations",
+        "get",
+        "--xml-presentation-id",
+        xml_presentation_id,
+        "--params",
+        '{"include_master":true}',
+        "--json",
+    ]
+    r_rc, r_stdout, r_stderr, r_timed_out = _run_with_retry(
+        raw_cmd, cwd=str(work), timeout=timeout, max_attempts=max_attempts, op_name="slides xml_presentations get (include_master)"
+    )
+    if not r_timed_out and r_rc == 0:
+        env = _extract_envelope_dict(r_stdout) or {}
+        data = env.get("data") if isinstance(env.get("data"), dict) else {}
+        xp = data.get("xml_presentation") if isinstance(data.get("xml_presentation"), dict) else {}
+        content = xp.get("content") if isinstance(xp.get("content"), str) else None
+        if env.get("ok") is True and content:
+            full_xml_path.parent.mkdir(parents=True, exist_ok=True)
+            full_xml_path.write_text(content, encoding="utf-8")
+            master_xml = data.get("master_xml") if isinstance(data.get("master_xml"), str) else None
+            return 0, r_stdout, r_stderr, False, master_xml
+
+    plain_cmd = [
+        "lark-cli",
+        "slides",
+        "+xml-get",
+        "--presentation",
+        xml_presentation_id,
+        "--output",
+        rel_output,
+        "--json",
+    ]
+    p_rc, p_stdout, p_stderr, p_timed_out = _run_with_retry(
+        plain_cmd, cwd=str(work), timeout=timeout, max_attempts=max_attempts, op_name="slides +xml-get"
+    )
+    return p_rc, p_stdout, p_stderr, p_timed_out, None
+
+
+def _backfill_per_page_masters_and_layout_ids(
+    xml_presentation_id: str,
+    work: Path,
+    source_dir: Path,
+    got_slides: list[dict],
+    timeout: int = 120,
+) -> str | None:
+    """Best-effort fetch of master_xml and slide layoutId mapping after per-page fallback."""
+    rel_tmp = "source-slides/.master-probe-full.xml"
+    tmp_path = work / rel_tmp
+    try:
+        rc, _out, _err, timed_out, master_xml = _fetch_full_xml_with_master(
+            xml_presentation_id, work, rel_tmp, timeout=timeout, max_attempts=1
+        )
+        if timed_out or rc != 0 or not tmp_path.exists():
+            return master_xml
+        raw_content = tmp_path.read_text(encoding="utf-8", errors="ignore")
+        id_to_layout: dict[str, str] = {}
+        for tag_str in re.findall(r"<slide\b[^>]*>", raw_content):
+            m_id = re.search(r'\bid="([^"]+)"', tag_str)
+            m_lid = re.search(r'\blayoutId="([^"]+)"', tag_str)
+            if m_id and m_lid and m_lid.group(1).strip():
+                id_to_layout[m_id.group(1)] = m_lid.group(1).strip()
+        for item in got_slides:
+            sid = item.get("slide_id") or ""
+            lid = id_to_layout.get(sid)
+            if not lid:
+                continue
+            item["layout_id"] = lid
+            rel_xml = item.get("local_xml_path")
+            if rel_xml:
+                p = work / rel_xml
+                if p.exists():
+                    patched = _inject_slide_layout_id(p.read_text(encoding="utf-8"), lid)
+                    p.write_text(patched, encoding="utf-8")
+        return master_xml
+    except Exception:
+        return None
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 def _fetch_and_split_slides(
     xml_presentation_id: str,
     work: Path,
@@ -1417,7 +1568,7 @@ def _fetch_and_split_slides(
     total_slides_hint: int | None = None,
     prefer_per_page_threshold: int = 30,
 ) -> dict:
-    """`+xml-get` 拉全稿 SXSD → 拆成每页 XML 落到 source-slides/slide-NN.xml。
+    """`+xml-get` 拉全稿 SXSD（含 master_xml 与 layoutId）→ 拆成每页 XML 落到 source-slides/slide-NN.xml。
 
     路径选择:
     - 小 deck(页数 < prefer_per_page_threshold,默认 30)· 或页数未知 → 走整包一次拉(1 API 调用 · 秒完)
@@ -1425,10 +1576,17 @@ def _fetch_and_split_slides(
 
     整包失败时也会兜底到单页并发(用作双保险 · 但主路径已经能避开)。
 
-    返回 {ok, full_xml_path, slides: [{slide_num, slide_id, local_xml_path}], error}
+    返回 {ok, full_xml_path, master_xml_path, master_xml, slides: [{slide_num, slide_id, layout_id, local_xml_path}], error}
     """
     source_dir = work / "source-slides"
     source_dir.mkdir(parents=True, exist_ok=True)
+
+    def _persist_master_xml(m_xml: str | None) -> str | None:
+        if not m_xml or not m_xml.strip():
+            return None
+        m_path = source_dir / "masters.xml"
+        m_path.write_text(m_xml, encoding="utf-8")
+        return str(m_path.relative_to(work))
 
     # 大 deck 直接走单页并发(整包 API 服务端序列化慢 · 常 timeout)
     if total_slides_hint and total_slides_hint >= prefer_per_page_threshold:
@@ -1444,9 +1602,14 @@ def _fetch_and_split_slides(
         got_slides = per_page_result.get("slides", [])
         if per_page_result["ok"] or (got_slides and len(got_slides) >= total_slides_hint * 0.8):
             failed_pages = per_page_result.get("failed", [])
+            master_xml = _backfill_per_page_masters_and_layout_ids(
+                xml_presentation_id, work, source_dir, got_slides
+            )
             return {
                 "ok": True,
                 "full_xml_path": None,
+                "master_xml_path": _persist_master_xml(master_xml),
+                "master_xml": master_xml,
                 "slides": got_slides,
                 "fallback_used": "per_page_fetch_direct" if per_page_result["ok"] else "per_page_fetch_direct_partial",
                 "per_page_failed_pages": failed_pages,
@@ -1459,20 +1622,10 @@ def _fetch_and_split_slides(
             "failed_slide_numbers": per_page_result.get("failed", []),
         }
 
-    # 小 deck / 未知页数 → 走整包一次拉
+    # 小 deck / 未知页数 → 走整包一次拉（附带 include_master 取回 master_xml 和每页 layoutId）
     rel_output = "source-slides/full.xml"
-    cmd = [
-        "lark-cli",
-        "slides",
-        "+xml-get",
-        "--presentation",
-        xml_presentation_id,
-        "--output",
-        rel_output,
-        "--json",
-    ]
-    rc, _stdout, stderr, timed_out = _run_with_retry(
-        cmd, cwd=str(work), timeout=timeout, max_attempts=max_attempts, op_name="slides +xml-get"
+    rc, _stdout, stderr, timed_out, master_xml = _fetch_full_xml_with_master(
+        xml_presentation_id, work, rel_output, timeout=timeout, max_attempts=max_attempts
     )
     if stderr and "binary not found" in stderr:
         return {"ok": False, "error": "lark-cli binary not found in PATH"}
@@ -1494,6 +1647,8 @@ def _fetch_and_split_slides(
             return {
                 "ok": True,
                 "full_xml_path": None,
+                "master_xml_path": None,
+                "master_xml": None,
                 "slides": got_slides,
                 "fallback_used": "per_page_fetch" if per_page_result["ok"] else "per_page_fetch_partial",
                 "full_xml_error": f"server timeout on full fetch: {(_stdout or stderr or '')[:200]}",
@@ -1528,6 +1683,13 @@ def _fetch_and_split_slides(
 
     tree = LET.parse(str(full_xml_path))
     root = tree.getroot()
+    sml_w = root.get("width")
+    sml_h = root.get("height")
+    sml_canvas = (
+        {"width": int(float(sml_w)), "height": int(float(sml_h))}
+        if sml_w and sml_h
+        else None
+    )
     # 命名空间：从 tag 里抠出来，形如 "{ns}presentation"
     m = re.match(r"\{([^}]+)\}", root.tag)
     ns = m.group(1) if m else ""
@@ -1535,6 +1697,7 @@ def _fetch_and_split_slides(
     slides_meta = []
     for i, slide in enumerate(root.findall(slide_tag), start=1):
         slide_id = slide.get("id") or ""
+        layout_id = (slide.get("layoutId") or "").strip() or None
         # 序列化单页
         try:
             # lxml 优先
@@ -1552,12 +1715,14 @@ def _fetch_and_split_slides(
         if ns:
             xml_str = xml_str.replace(f"{{{ns}}}", "")
 
+        xml_str = _strip_slide_animation_xml(xml_str)
         out_path = source_dir / f"slide-{i:02d}.xml"
         out_path.write_text(xml_str, encoding="utf-8")
         slides_meta.append(
             {
                 "slide_num": i,
                 "slide_id": slide_id,
+                "layout_id": layout_id,
                 "local_xml_path": str(out_path.relative_to(work)),
             }
         )
@@ -1565,6 +1730,9 @@ def _fetch_and_split_slides(
     return {
         "ok": True,
         "full_xml_path": str(full_xml_path.relative_to(work)),
+        "master_xml_path": _persist_master_xml(master_xml),
+        "master_xml": master_xml,
+        "sml_canvas": sml_canvas,
         "slides": slides_meta,
     }
 
@@ -1597,7 +1765,11 @@ def _delete_single_slide_no_retry(deck_id: str, sid: str, work: Path, timeout: i
 
 
 def _purge_deck_to_one_page(
-    deck_id: str, slide_ids: list[str], work: Path, phase_deadline_sec: float | None = None
+    deck_id: str,
+    slide_ids: list[str],
+    work: Path,
+    phase_deadline_sec: float | None = None,
+    first_layout_id: str | None = None,
 ) -> dict:
     """删掉除第 1 页外的所有页 + 把第 1 页覆盖成空白 slide。
 
@@ -1638,10 +1810,11 @@ def _purge_deck_to_one_page(
     # (2) 把第 1 页清空成空白 slide(+update-slide 覆盖)· 这一步用带重试的版本(只 1 次调用 · 重试可控)
     # 默认带 --no-lint(空白页只是占位 · 服务端 lint 只会误报)· lark-cli < 1.0.96 无此 flag,
     # 遇到 unknown flag 就去掉重试。unknown flag 属于 invalid_arg,_is_retryable_error 归类为
-    # 非重试,首次失败就返回,不会浪费重试次数。
+    # 非重试,首次失败就返回,不会浪费重试次数。保留原页 layoutId 防止首张占位页脱绑母版。
     empty_xml_path = work / ".empty-slide.xml"
+    layout_attr = f' layoutId="{first_layout_id.strip()}"' if first_layout_id and first_layout_id.strip() else ""
     empty_xml_path.write_text(
-        f'<slide xmlns="https://www.larkoffice.com/sml/2.0" id="{first_id}"></slide>',
+        f'<slide xmlns="https://www.larkoffice.com/sml/2.0" id="{first_id}"{layout_attr}></slide>',
         encoding="utf-8",
     )
     cleared_first_page = False
@@ -1820,7 +1993,7 @@ def _skel_compute_brand_asset_signatures(
                 continue
             for child in data:
                 tag = _skel_local(child.tag)
-                if tag not in ("shape", "line", "img", "icon", "table", "chart", "embed", "polyline"):
+                if tag not in ("shape", "line", "img", "icon", "table", "chart", "embed", "polyline", "group"):
                     continue
                 sig = _skel_shape_signature(child)
                 sig_pages[sig].add(n)
@@ -1851,16 +2024,17 @@ def _skel_compute_brand_asset_signatures(
 def _skel_extract_for_page(root: ET.Element, brand_sigs: set[tuple]) -> str:
     """从一个 slide 的 root 提取只含 brand_assets 的骨架 XML。
 
-    保留: <style> 节点、<data> 里 signature ∈ brand_sigs 且不含文字的 shape
+    保留: layoutId 等页面属性（去掉源页 id 防覆盖冲突）、<style> 节点、<data> 里 signature ∈ brand_sigs 且不含文字的 shape
     删除: <note>、内容占位 shape、非 brand_asset 装饰
     """
     ET.register_namespace("", _SKELETON_SXSD_NS)
 
-    new_root = ET.Element(root.tag, attrib=dict(root.attrib))
+    root_attrib = {k: v for k, v in root.attrib.items() if _skel_local(k) != "id"}
+    new_root = ET.Element(root.tag, attrib=root_attrib)
 
     for child in root:
         tag = _skel_local(child.tag)
-        if tag == "note":
+        if tag in ("note", "animation"):
             continue
         if tag == "style":
             new_root.append(child)
@@ -1869,8 +2043,10 @@ def _skel_extract_for_page(root: ET.Element, brand_sigs: set[tuple]) -> str:
             new_data = ET.SubElement(new_root, child.tag, attrib=dict(child.attrib))
             for gc in child:
                 gc_tag = _skel_local(gc.tag)
-                if gc_tag not in ("shape", "line", "img", "icon", "table", "chart", "embed", "polyline"):
+                if gc_tag not in ("shape", "line", "img", "icon", "table", "chart", "embed", "polyline", "group", "undefined"):
                     new_data.append(gc)
+                    continue
+                if gc_tag == "undefined":
                     continue
                 sig = _skel_shape_signature(gc)
                 if sig in brand_sigs and not _skel_has_text_content(gc):
@@ -1886,8 +2062,16 @@ def _skel_extract_for_page(root: ET.Element, brand_sigs: set[tuple]) -> str:
     xml_bytes = ET.tostring(new_root, encoding="utf-8", xml_declaration=False)
     xml_str = xml_bytes.decode("utf-8")
 
+    lid = (root_attrib.get("layoutId") or "").strip()
+    layout_note = (
+        f"根 <slide layoutId=\"{lid}\"> 已绑定该页对应的母版/版式背景与装饰（见 manifest/masters-index.json）；"
+        "若母版合适请保留 layoutId 且勿重复铺白底遮挡，若母版不适配新布局可去掉或改绑其他版式。"
+        if lid
+        else ""
+    )
     header = (
         "<!-- 内容页骨架 · 由 parse_template.py 自动生成 · 仅保留跨 3+ 页复用的 brand_assets。"
+        f"{layout_note}"
         "Step 5.2 应 cp 本文件到 authoring/slide-NN.xml, 然后 Write 填内容 shape。 -->\n"
     )
     return header + xml_str
@@ -2377,28 +2561,48 @@ def _extract_taxonomy_candidates(
 
 
 def _extract_file_tokens_from_source_slides(source_slides_dir: Path) -> list[dict]:
-    """扫 source-slides/*.xml 抽出所有 <img src="box_xxx"> 里的 file_token，去重后返回。
+    """扫 source-slides/*.xml（含 masters.xml）抽出所有 <img src="..."> 与 <fillImg src="..."> 里的 file_token，去重后返回。
 
-    产物按出现顺序返回 [{"file_token": "box_xxx", "used_in_slide_num": [1, 3]}, ...]
+    产物按出现顺序返回 [{"file_token": "box_xxx", "used_in_slide_num": [1, 3], "source": "template"}, ...]
+    仅出现在母版/版式中的图片记为 used_in_slide_num: [], source: "template_master"。
     MainAgent 需要复用图片时直接从这里拿 file_token，不需要 +media-upload。
     """
     tokens: dict[str, list[int]] = {}
+    master_only: set[str] = set()
+    token_pattern = re.compile(r'<(?:img|fillImg)\b[^>]*\bsrc="([^"]+)"')
     for xml_path in sorted(source_slides_dir.glob("slide-*.xml")):
         try:
             slide_num = int(re.search(r"slide-(\d+)", xml_path.name).group(1))
         except (AttributeError, ValueError):
             continue
         content = xml_path.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'<img[^>]*\bsrc="([^"]+)"', content):
-            src = m.group(1)
-            # 只收 file_token（box_ / boxcn 开头之类），跳过占位符 @path 或 http 外链
-            if src.startswith("@") or src.startswith("http"):
+        for m in token_pattern.finditer(content):
+            src = m.group(1).strip()
+            if not src or src.startswith("@") or src.startswith("http"):
                 continue
             tokens.setdefault(src, [])
             if slide_num not in tokens[src]:
                 tokens[src].append(slide_num)
 
-    return [{"file_token": tok, "used_in_slide_num": pages, "source": "template"} for tok, pages in tokens.items()]
+    masters_path = source_slides_dir / "masters.xml"
+    if masters_path.exists():
+        m_content = masters_path.read_text(encoding="utf-8", errors="ignore")
+        for m in token_pattern.finditer(m_content):
+            src = m.group(1).strip()
+            if not src or src.startswith("@") or src.startswith("http"):
+                continue
+            if src not in tokens:
+                tokens[src] = []
+                master_only.add(src)
+
+    return [
+        {
+            "file_token": tok,
+            "used_in_slide_num": pages,
+            "source": "template_master" if tok in master_only else "template",
+        }
+        for tok, pages in tokens.items()
+    ]
 
 
 def main() -> int:
@@ -2606,6 +2810,9 @@ def main() -> int:
     lark_info: dict[str, Any] = {"template_imported": False, "deck": None}
     template_id_internal: str | None = None
     file_tokens: list[dict] = []  # 模板自带图 file_token 清单，offline 模式下为空列表
+    master_xml_raw: str | None = None
+    master_xml_rel_path: str | None = None
+    sml_canvas_dims: dict[str, int] | None = None
     if not args.offline_only:
         # (1) 导入模板到飞书（只读参考，用于拉 SXSD；id 只脚本内部用）
         imp = _import_pptx_to_lark(
@@ -2674,10 +2881,14 @@ def main() -> int:
             shutil.rmtree(tmp_unpack, ignore_errors=True)
             return 5
 
+        master_xml_raw = split.get("master_xml")
+        master_xml_rel_path = split.get("master_xml_path")
+        sml_canvas_dims = split.get("sml_canvas")
         for split_slide in split["slides"]:
             idx = split_slide["slide_num"] - 1
             if 0 <= idx < len(slides_manifest):
                 slides_manifest[idx]["slide_id"] = split_slide["slide_id"]
+                slides_manifest[idx]["layout_id"] = split_slide.get("layout_id")
                 slides_manifest[idx]["local_xml_path"] = split_slide["local_xml_path"]
 
         # (3) 清空导入 deck 到 1 页 —— 单线程串行删 + 保留第 1 页(revert 会连 master/theme 一起删,导致后续 +add-slide 报 block is empty)
@@ -2730,7 +2941,11 @@ def main() -> int:
             shutil.rmtree(tmp_unpack, ignore_errors=True)
             return 6
 
-        purge = _purge_deck_to_one_page(template_id_internal, all_slide_ids, work)
+        first_layout_id = next(
+            (s.get("layout_id") for s in split["slides"] if s.get("slide_id") == all_slide_ids[0] and s.get("layout_id")),
+            None,
+        )
+        purge = _purge_deck_to_one_page(template_id_internal, all_slide_ids, work, first_layout_id=first_layout_id)
         # 新版 purge 一趟扫 · 总是 ok=true(除非空 slide_ids)· 部分失败通过 failed_slide_ids 报告
         purge_deleted = purge.get("deleted_count", 0)
         purge_failed_sids = purge.get("failed_slide_ids", [])
@@ -2801,6 +3016,30 @@ def main() -> int:
     taxonomy_path = manifest_dir / "taxonomy-candidates.json"
     taxonomy_path.write_text(json.dumps(taxonomy_candidates, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # === 母版/版式索引（从服务端 master_xml 及每页 layoutId 解析） ===
+    try:
+        masters_index = _parse_masters_xml(
+            master_xml_raw,
+            slides_manifest,
+            canvas_h=(sml_canvas_dims["height"] if sml_canvas_dims else None),
+        )
+    except Exception as e:
+        masters_index = {
+            "available": False,
+            "error": str(e),
+            "masters_count": 0,
+            "layouts_count": 0,
+            "masters": [],
+            "layouts": [],
+            "slide_layout_map": {},
+            "image_tokens": [],
+        }
+    masters_index["master_xml_path"] = master_xml_rel_path
+    masters_index_rel_path = "manifest/masters-index.json"
+    (manifest_dir / "masters-index.json").write_text(
+        json.dumps(masters_index, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
     # === 拆分 manifest：template-index.json（轻量）+ slides/slide-NN.json（单页详情）===
     slides_dir = manifest_dir / "slides"
     slides_dir.mkdir(parents=True, exist_ok=True)
@@ -2814,6 +3053,7 @@ def main() -> int:
                 "slide_num": n,
                 "role": meta["role"],
                 "slide_id": meta.get("slide_id"),
+                "layout_id": meta.get("layout_id"),
                 "local_xml_path": meta.get("local_xml_path"),
                 # preview_text 从 100 字扩到 200 字，让 MainAgent 轻量看每页大致文字
                 "preview_text": (meta.get("preview_text") or "")[:200],
@@ -2886,7 +3126,7 @@ def main() -> int:
             "report_path": "manifest/source-import-preparation.json",
             "source_original_preserved": True,
         },
-        "canvas": {"width_inch": canvas_w, "height_inch": canvas_h},
+        "canvas": {"width_inch": canvas_w, "height_inch": canvas_h, **({"sml_width": sml_canvas_dims["width"], "sml_height": sml_canvas_dims["height"]} if sml_canvas_dims else {})},
         "total_slides": total,
         "capability_level": capability_level,
         "capabilities": capabilities,
@@ -2907,6 +3147,37 @@ def main() -> int:
         "lark": lark_info,
         # 品牌视觉语言：主色 palette + 字体族。MainAgent 写内容页时字体和主色照这里搬（规则 5.2.1）
         "visual_language": visual_language,
+        # 飞书服务端母版/版式摘要（完整结构见 manifest/masters-index.json 与 source-slides/masters.xml）
+        "masters": {
+            "available": masters_index.get("available", False),
+            "masters_count": masters_index.get("masters_count", 0),
+            "layouts_count": masters_index.get("layouts_count", 0),
+            "master_xml_path": master_xml_rel_path,
+            "index_path": masters_index_rel_path,
+            "slide_layout_map": masters_index.get("slide_layout_map", {}),
+            "layouts": [
+                {
+                    "id": lay["id"],
+                    "master_id": lay.get("master_id"),
+                    "used_by_slides": lay.get("used_by_slides", []),
+                    "effective_has_visuals": lay.get("effective_has_visuals", False),
+                    "static_count": lay.get("static_count", 0),
+                    "placeholder_count": lay.get("placeholder_count", 0),
+                    "effective_static_texts": lay.get("effective_static_texts", []),
+                    **(
+                        {"highlighted_static_texts": lay["highlighted_static_texts"]}
+                        if lay.get("highlighted_static_texts")
+                        else {}
+                    ),
+                    **(
+                        {"effective_top_band_bottom_y": lay["effective_top_band_bottom_y"]}
+                        if lay.get("effective_top_band_bottom_y") is not None
+                        else {}
+                    ),
+                }
+                for lay in masters_index.get("layouts", [])
+            ],
+        },
         # Chart palette stays distinct from decoration/logo palette. Use source plot
         # types, series/point colors and group geometry when updating data charts.
         "native_charts": {**native_summary, "inventory_path": native_chart_path,
@@ -2929,6 +3200,7 @@ def main() -> int:
             "slide_num": meta["slide_num"],
             "role": meta["role"],
             "slide_id": meta.get("slide_id"),
+            "layout_id": meta.get("layout_id"),
             "local_xml_path": meta.get("local_xml_path"),
             "shell_shapes": meta.get("shell_shapes", []),
             "content_shapes": meta.get("content_shapes", []),
@@ -2954,6 +3226,8 @@ def main() -> int:
         "first_page_write": template_index["first_page_write"],
         "empty_text_cleanup": template_index["empty_text_cleanup"],
         "template_index_path": "manifest/template-index.json",
+        "masters_index_path": masters_index_rel_path,
+        "master_xml_path": master_xml_rel_path,
         "slides_detail_dir": "manifest/slides/",
         "theme_path": "manifest/theme.json",
         "native_chart_inventory_path": native_chart_path,
@@ -2961,7 +3235,7 @@ def main() -> int:
         "decorations_path": "manifest/decorations.json",
         "taxonomy_candidates_path": "manifest/taxonomy-candidates.json",
         "total_slides": total,
-        "canvas": {"width_inch": canvas_w, "height_inch": canvas_h},
+        "canvas": {"width_inch": canvas_w, "height_inch": canvas_h, **({"sml_width": sml_canvas_dims["width"], "sml_height": sml_canvas_dims["height"]} if sml_canvas_dims else {})},
         "assets_count": len(assets_manifest),
         "decorations_count": decorations.get("total_decorations", 0),
         "taxonomy_summary": {

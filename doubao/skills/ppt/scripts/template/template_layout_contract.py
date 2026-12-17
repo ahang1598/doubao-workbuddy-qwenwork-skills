@@ -212,7 +212,7 @@ def _color_validation(value, theme, cmap):
     return {'mode':'warning','reason':'uncertain_source_color'}
 
 
-def build_layout_contract(manifest, layout_name, *, free_regions=None, instance_id=None):
+def build_layout_contract(manifest, layout_name, *, free_regions=None, instance_id=None, layout_id=None):
     """Build deterministic JSON from a schema_version=1 layout manifest, without IO."""
     if manifest.get('schema_version') != 1:
         raise ValueError('Unsupported layout manifest schema_version')
@@ -229,11 +229,17 @@ def build_layout_contract(manifest, layout_name, *, free_regions=None, instance_
         raise ValueError('Invalid source_sha256 in manifest')
     manifest_sha = fingerprint(manifest)
     if source_sha is None: warnings.append('Legacy manifest has no PPTX source hash; source_hash identifies manifest JSON')
+    layout_meta = {k:layout.get(k) for k in ('name','type','source_file','master_file')}
+    if layout_id is not None:
+        lid = str(layout_id).strip()
+        if not lid:
+            raise ValueError('layout_id must be a nonempty string when supplied')
+        layout_meta['sml_layout_id'] = lid
     contract = {'schema_version':1, 'contract_type':'template_layout',
                 'source_pptx':manifest.get('source_pptx'), 'source_sha256':source_sha,
                 'source_hash':{'algorithm':'sha256','kind':'pptx' if source_sha else 'manifest','value':source_sha or manifest_sha},
                 'manifest_sha256':manifest_sha, 'canvas_sml':copy.deepcopy(canvas),
-                'layout':{k:layout.get(k) for k in ('name','type','source_file','master_file')},
+                'layout':layout_meta,
                 'instance_id':instance_id, 'slots':[], 'free_area_policy':'explicit_regions_only', 'warnings':warnings}
     for ordinal, slot in enumerate(layout.get('placeholders',[])):
         if not valid_bbox(slot.get('bbox')):
@@ -265,11 +271,15 @@ def build_layout_contract(manifest, layout_name, *, free_regions=None, instance_
     return contract
 
 
-def generate_skeleton(contract):
+def generate_skeleton(contract, *, layout_id=None):
     """Generate exact native text boxes. Replace nontext slot boxes with real content."""
     if contract.get('contract_type') != 'template_layout' or contract.get('schema_version') != 1:
         raise ValueError('Unsupported layout contract')
-    root = ET.Element('slide', {'xmlns':SML_NS})
+    slide_attrs = {'xmlns':SML_NS}
+    effective_lid = layout_id if layout_id is not None else (contract.get('layout') or {}).get('sml_layout_id')
+    if effective_lid is not None and str(effective_lid).strip():
+        slide_attrs['layoutId'] = str(effective_lid).strip()
+    root = ET.Element('slide', slide_attrs)
     data = ET.SubElement(root,'data')
     for slot in contract['slots']:
         if not valid_bbox(slot.get('bbox')): raise ValueError(f'Invalid slot bbox: {slot.get("slot_id")}')
@@ -496,7 +506,8 @@ def validate_layout_contract(sml, contract, *, manifest=None, bindings=None, tol
             regions = [{k:slot.get(k) for k in ('name','bbox','allowed_kinds','required')}
                        for slot in contract.get('slots',[]) if slot.get('role') == 'free']
             expected_contract = build_layout_contract(manifest,layout.get('name'),
-                free_regions=regions,instance_id=contract.get('instance_id'))
+                free_regions=regions,instance_id=contract.get('instance_id'),
+                layout_id=layout.get('sml_layout_id'))
             keys = ('slot_id','role','source_placeholder_id','source_placeholder_idx','bbox',
                     'required','geometry','allowed_kinds','text_style','sml_text_style','sml_font_families')
             # New derived evidence is checked when present; old frozen contracts
@@ -614,6 +625,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest',type=Path)
     parser.add_argument('--layout')
+    parser.add_argument('--layout-id', help='Optional Lark Slides SML layoutId (from template-index.json / masters-index.json) to bind onto generated <slide>')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--skeleton',type=Path)
     parser.add_argument('--free-regions',type=Path)
@@ -638,7 +650,8 @@ def main(argv=None):
         for path in outputs:
             if path.exists() or path.is_symlink(): raise FileExistsError(f'Output already exists: {path}')
         contract = build_layout_contract(read_json(args.manifest),args.layout,
-            free_regions=read_json(args.free_regions) if args.free_regions else None,instance_id=args.instance_id)
+            free_regions=read_json(args.free_regions) if args.free_regions else None,
+            instance_id=args.instance_id,layout_id=args.layout_id)
         encoded = json.dumps(contract,ensure_ascii=False,indent=2)+'\n'
         skeleton = generate_skeleton(contract) if args.skeleton else None
         created = []

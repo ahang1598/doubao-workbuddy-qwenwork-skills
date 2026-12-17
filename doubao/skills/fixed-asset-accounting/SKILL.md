@@ -1,6 +1,7 @@
 ---
 name: fixed-asset-accounting
-description: When the user wants to account for property, plant and equipment or intangibles — capitalization, depreciation, disposals, impairment, or the fixed asset register. Also use when the user mentions "capitalize vs expense," "useful life," "componentization," "asset disposal," "impairment test," "CIP/WIP transfer," or "fixed asset rollforward."
+description: 当用户需要对不动产、厂房及设备或无形资产进行会计核算，包括资本化、折旧、处置、减值，或是固定资产台账相关业务。
+
 metadata:
   version: 1.0.0
 ---

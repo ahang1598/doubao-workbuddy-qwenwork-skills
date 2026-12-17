@@ -26,7 +26,8 @@
 
 - 仅通过分享模式 `share_token` 填写普通字段、上传本地附件；不接受 `base_token + table_id + view_id` 管理定位。`form_id` 仅用于管理，不得用 Base、table 或 form ID 拼分享链接。
 - `+form-submit` 是 `high-risk-write`：传 `--yes`；否则返回 `confirmation_required` 并以非零码退出。`--dry-run` 除外。该 CLI flag 不扩大 Scene 授权。
-- 权限：`base:form:update`；有 `attachments` 时还需 `docs:document.media:upload`。限流：单应用 20 QPS、单用户 5 QPS。
+- 权限：无本地附件只需原提交权限 `base:form:update`；有本地附件时才需 `base:form:read` 和 `docs:document.media:upload`，只调分享详情，不读整表或全部字段。真实网关仍验证填写权，无权访问不放行。限流：单应用 20 QPS、单用户 5 QPS。
+- 普通附件非空 `accepted_file_types` 按实际内容匹配 image/video；空文件与未知受限类型拒绝，伪装后缀不能改变类别。普通附件省略、null 或 [] 按 Web 默认不限类型；签字不受普通附件开关限制，仅接受 PNG，类型限制仍由服务端校验。媒体开关仅是 CLI 上传前本地内容检查，不承诺后端所有提交入口强校验，也不以 Editing 灰度作为发布前置。
 - 提交依赖当前有效的 `+form-detail` 结果：核对类型、必填、显隐并取得附件所需 `base_token`；结果仍有效时不重复读取。
 
 ### 提取分享标识（share_token）
@@ -64,7 +65,7 @@ lark-cli base +form-detail --share-token "<share_token>" --format pretty
 
 **识别只读计算题**：`type` 为 `formula`（带 `expression`）或 `lookup`（带 `from` / `select` / `where`）的题目由系统计算，填写人不作答；`+form-questions-list` 返回的题目同样按此识别。
 
-**签字题无法从 `+form-detail` 识别**：签字题在这里显示为普通 `attachment`（不带 `style`），与附件题无法区分。需要判断某道附件题是否为签字题时，用 `+form-questions-list` 读取，签字题回显 `{"type":"attachment","style":{"type":"signature"}}`；没有管理权限读不到题目列表时，按题目标题和用户说明判断，并向用户索取签名图片。
+**识别签字题**：`+form-detail` 返回 `{"type":"attachment","style":{"type":"signature"}}`，直接按详情识别，无需管理接口或按题名猜测；普通附件返回 `accepted_file_types`。
 
 ### 填写时的显示条件（filter）
 
@@ -114,14 +115,14 @@ CLI 依次执行：校验全部文件存在、大小 ≤2GB 且为常规文件�
 
 ### 签字题
 
-签字题（`attachment` + `style.type=signature`）和附件题一样放在 `attachments` 里，值为本地 **PNG** 图片路径数组，CLI 同样先上传、再合并提交（需要 `--base-token`）：
+签字题（`attachment` + `style.type=signature`）放在 `attachments` 中，仅接受用户提供的 PNG 图片路径（需要 `--base-token`）。CLI 原样上传，不转换格式；普通附件媒体开关不适用签字题。
 
 ```json
 {"attachments":{"本人签字":["./signature.png"]}}
 ```
 
-- 识别签字题见 [详情返回与读取重点](#详情返回与读取重点)：`+form-detail` 里签字题显示为普通 `attachment`，要用 `+form-questions-list` 确认 `"style":{"type":"signature"}`。
-- 只接受 PNG 文件。其他格式或超过张数上限会被服务端拒绝（不落库），但报错可能不直接说明原因；提交前先核对文件格式与张数，被拒时从格式和张数排查，不换写法反复重试。
+- 识别签字题见 [详情返回与读取重点](#详情返回与读取重点)，仅使用分享详情中的真实题型与样式。
+- 后端仅接收 PNG，非 PNG 与超过张数上限仍由服务端拒绝。上传成功不等于提交成功，超时先对账，不重放未知写入。
 - 只能使用用户提供的签名图片。用户没有提供时向用户索取；不得自行生成、绘制、合成或伪造签名图片，也不得拿其他图片代替。
 - 签字题必填时不传会被拒绝；用户拿不出签名图片时如实报告无法提交，不绕过。
 - 这是表单提交口径；记录写入时签字单元格只读，见 [签字附件限制](record-attachments.md#签字附件限制)。

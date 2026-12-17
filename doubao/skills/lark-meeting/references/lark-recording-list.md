@@ -33,3 +33,11 @@ lark-cli recording +list --start 2026-09-01 --end 2026-09-20 --page-all --page-l
 - `artifacts[].type = 1`：妙记，取 `artifact_token` 作为 `minute_token`；若为空，不能用 `artifact_id` 代替，应待 token 可用后再查询。转入[妙记及其产物场景](../scenes/query-minutes-and-artifacts.md)。
 - `artifacts[].type = 2`：智能纪要，取 `artifact_id` 作为 `note_id`，转入[智能纪要及关联产物场景](../scenes/query-note-and-artifacts.md)；不要求有 `artifact_token`。
 - 产物可能正在生成、暂不可用或尚未返回；缺少产物不代表录音不存在。产物详情仍按各自接口校验访问权限。
+
+## Inspect a selected Recording
+
+Use `lark-cli recording info get --recording-id <recording_id>` for one owned Recording. It returns all associated Minutes and Note artifacts, including their generation states. Follow Minutes via `artifact_token`, and Note via `artifact_id`, using the existing Minutes/Note content commands in this skill.
+
+Only realtime recordings without an associated Note may also return `subtitles` and `text_summary`. A generating Note already suppresses realtime content; completed Minutes alone do not. Missing realtime fields describe current availability, not final emptiness. Keep all IDs and timestamps as strings.
+
+Each detail subtitle sentence contains `speaker`, `text`, `language`, `start_time_ms`, `end_time_ms`, and `sentence_id`. `speaker` follows structured transcript semantics with optional `speaker_id`, `speaker_type`, and `speaker_name`. Identified Lark users receive app-scoped open IDs; anonymous or name-only speakers omit the ID. There is no separate `user_names` map/list or generated anonymous ID. Start/end times are absolute RFC3339 strings, not relative offsets; unavailable timestamps are omitted.

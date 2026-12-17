@@ -6843,6 +6843,49 @@ class SyntaxRollbackRegressionTest(SxsdSyntaxTestCase):
 
 
 class SxsdSyntaxAttributeTest(SxsdSyntaxTestCase):
+    def test_accepts_optional_slide_layout_id(self) -> None:
+        # xs:token collapses only XML whitespace (#x20, #x9, #xA, #xD).
+        for attributes in ("", ' layoutId="laa"', ' layoutId="  laa  "', ' layoutId="&#xA0;"'):
+            with self.subTest(attributes=attributes):
+                issues = self.validate(
+                    f'<slide xmlns="{SML_NAMESPACE}"{attributes}><data>'
+                    '<shape type="text" topLeftX="10" topLeftY="20" width="300" height="80">'
+                    '<content textType="body"><p>Valid</p></content></shape>'
+                    '</data></slide>'
+                )
+                self.assertEqual(issues, [])
+
+    def test_rejects_blank_slide_layout_id(self) -> None:
+        for layout_id in ("", "   ", "&#x9;&#xA;&#xD; "):
+            with self.subTest(layout_id=layout_id):
+                issues = self.validate(f'<slide xmlns="{SML_NAMESPACE}" layoutId="{layout_id}"><data/></slide>')
+                issue = self.assert_issue(issues, "sxsd_value_out_of_range", path="slide", attr="layoutId")
+                self.assertEqual(issue["expected"], "minLength 1")
+
+    def test_accepts_slide_layout_id_in_fragment_and_presentation(self) -> None:
+        slide = (
+            '<slide layoutId="laa"><data>'
+            '<shape type="text" topLeftX="10" topLeftY="20" width="300" height="80">'
+            '<content textType="body"><p>Valid</p></content></shape>'
+            '</data></slide>'
+        )
+        presentation = f'<presentation xmlns="{SML_NAMESPACE}" width="960" height="540">{slide}</presentation>'
+        for xml in (slide, presentation):
+            with self.subTest(xml=xml):
+                self.assertEqual(self.validate(xml), [])
+
+    def test_rejects_layout_id_on_shape(self) -> None:
+        issues = self.validate(
+            f'<slide xmlns="{SML_NAMESPACE}"><data>'
+            '<shape type="rect" topLeftX="10" topLeftY="20" width="300" height="80" layoutId="laa"/>'
+            '</data></slide>'
+        )
+        self.assert_issue(issues, "sxsd_unsupported_attr", path="slide/data/shape", attr="layoutId")
+
+    def test_rejects_masters_root(self) -> None:
+        with self.assertRaises(xml_lint.XmlLayoutLintError):
+            xml_lint.lint_xml(f'<masters xmlns="{SML_NAMESPACE}"/>')
+
     def test_xsd_pattern_translation_only_expands_whitespace_classes(self) -> None:
         self.assertEqual(
             sxsd_validator.python_pattern_for_xsd(r"\s+\S+\w+\d+"),

@@ -15,6 +15,7 @@
 **规格要点**：
 
 - 顶层 `{styles:[...]}`，每项对应一个目标子表，`name` 必须是真实子表名（不确定先 `+workbook-info` 查，禁止猜 `Sheet1`）。
+- **用户指定字体时先查再设**：先按 `references/lark-sheets-workbook.md` 的 `+font-list` 按名称或别名匹配目标样式，再取其 `styles[].write_value` 写入 `font_family`（不把检索别名直接写入；用户原名与 `write_value` 一致时原样保留，含中文，不擅自换字体）。
 - 每个子表项按固定顺序执行：`cell_merges` → `cell_styles` → `row_sizes` → `col_sizes` → `freeze`；样式盖章允许覆盖含合并区的区域（合并区限制只针对值写入，样式不受限）。
 - `row_sizes` / `col_sizes` 只需 `{range, size}`（px，即像素尺寸；`standard` / 行的 `auto` 才需显式 `type`）。尺寸键统一是 `size`。
 - 加边框用 `border` 简写：`{"style":"solid","color":"#DDDDDD"}` 应用到四边；只有分侧不同样式才用 `border_styles` 完整形态。
@@ -92,4 +93,4 @@ JSON
 - `Validate`：`--styles` 必须是合法 JSON、`styles` 非空数组；每项 `name` 必填、至少给 `cell_merges` / `cell_styles` / `row_sizes` / `col_sizes` / `freeze` 之一；`cell_styles` 每项至少一个样式字段；展开后受子操作数（100）与总格数预算约束，超限报错给拆分建议。
 - `DryRun`：输出展开后每个子操作的请求模板，不发起调用。
 
-===== 全文完（共 95 行）=====
+===== 全文完（共 96 行）=====

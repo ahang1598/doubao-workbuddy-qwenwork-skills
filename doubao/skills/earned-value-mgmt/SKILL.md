@@ -1,6 +1,6 @@
 ---
 name: earned-value-mgmt
-description: When the user wants to track the financial progress of a large project. Also use when the user mentions "EVM," "Cost Performance Index (CPI)," "Schedule Performance Index (SPI)," "Estimated at Completion (EAC)," or "project financial audit."
+description: 当用户需要跟踪大型项目的财务进度时使用。当用户提及 “EVM”、“成本绩效指数（CPI）”、“进度绩效指数（SPI）”、“完工估算（EAC）” 或 “项目财务审计” 时，也可使用。
 metadata:
   version: 1.0.0
 ---

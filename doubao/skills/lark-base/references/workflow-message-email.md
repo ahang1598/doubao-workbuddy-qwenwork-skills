@@ -23,8 +23,8 @@
 - `order_id` 区分独立列表；连续列表可省略，同组跨普通段落或其他块继续编号。另起列表使用新的 `order_id`。
 - `order` 仅用于序列首项起点（默认 1）；后续项省略则递增，显式值须匹配计算结果，不在中途重启。父序列跨子层继续，重新进入子层时另起子序列。
 - 完整更新保留 GET 中的 `order_id` / `order`，只改文本时不重排编号。
-- 片段为 text/ref/link；style 仅作用于当前片段，不向相邻片段继承。整行同样式须覆盖行内所有片段，纯文本可合并。支持 bold/italic/strikethrough 布尔及七色 `gray/red/orange/yellow/green/blue/purple`；link 整体只设外层 style，text/link 为非空 text/ref 数组，子项无 style、不嵌套 link、不插入媒体。
-- 读取无法表达的存量片段时沿用文字占位或过滤，不能视为保留原始片段。
+- 片段为 text/ref/link（读出的 `formula` 项只读保留）；style 仅作用于当前片段，不向相邻片段继承。整行同样式须覆盖行内所有片段，纯文本可合并。支持 bold/italic/strikethrough 布尔及七色 `gray/red/orange/yellow/green/blue/purple`；link 整体只设外层 style，text/link 为非空 text/ref 数组，子项无 style、不嵌套 link、不插入媒体。
+- 公式例外：读取时返回 `formula` 项，规则见[值类型](workflow-values.md)；其他无法表达的存量片段沿用文字占位或过滤，不能视为保留原始片段。
 - 本地与服务端校验、`--no-validate` 和完整更新规则见 [命令契约](workflow-commands.md#写入预检)。
 
 正文含图片或智能总结时另读 [图片与智能总结引用](#图片与智能总结引用)；引用记录作表格或列表展示时另读 [记录展示规则](#一条消息展示多条记录)。

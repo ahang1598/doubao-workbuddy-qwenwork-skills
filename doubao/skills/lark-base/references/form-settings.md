@@ -57,6 +57,10 @@ GET 与 PATCH 的 `data` 同形；带版本的请求也使用此结构：
 
 成功写入会推进 `revision`；旧值重试必然继续 conflict，重试前必须重新读取。
 
+## 填写页提交按钮
+
+`+form-update --submit-button-text "确认提交"` 设置填写页文案，1..12 UTF-16 单元。先 form-get，修改后独立回读submit_button；不要把开始按钮、结果页或跳转动作当填写页按钮，按钮单项更新不重置名称/描述/主题。
+
 ## 提交设置（+form-submission-settings-get / +form-submission-settings-update）
 更新前执行共同前置。update 每次只能修改一个顶层组：
 

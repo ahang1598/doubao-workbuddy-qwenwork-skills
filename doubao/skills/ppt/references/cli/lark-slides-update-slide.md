@@ -10,7 +10,7 @@
 lark-cli slides +update-slide --no-lint \
   --presentation "$PID" \
   --slide-id "$SID" \
-  --content @./page.xml
+  --content "@./page.xml"
 ```
 
 `--content -` 可从 stdin 读取；复杂 XML 不要内联。写入前可追加 `--dry-run`。
@@ -40,7 +40,7 @@ lark-cli slides +xml-get \
 
 # 复制为 page.xml 后编辑，保留原元素 id；新增元素不写 id。
 lark-cli slides +update-slide --no-lint \
-  --presentation "$PID" --slide-id "$SID" --content @./page.xml
+  --presentation "$PID" --slide-id "$SID" --content "@./page.xml"
 ```
 
 首次读取不要传 `--remove-attr-id`，否则写回会重建全部元素 ID，导致评论和 block 链接失效，而且页面视觉上可能完全一样，不会显式报错。
@@ -56,3 +56,7 @@ lark-cli slides +update-slide --no-lint \
 - 原元素带原 ID 可更新；无 ID 元素会新增；遗漏元素会删除；遗漏 `<note>` 会清空备注。
 - 成功时检查 `ok: true`，记录 `data.slide_id`、`data.revision_id`；成功附带的 `issues` 不触发修复。
 - `3350001`：检查页面 ID、缺少 `<content/>` 的 shape、不支持的元素和超出 960×540 的坐标；`3350002`：版本不存在；`4000153`：页面维持原状。按 [error-handling.md](../workflow/error-handling.md) 处理，不自动重试或进入 lint 清零循环。
+
+## XML 语法速查
+
+[查看 XML 语法速查](../xml/xml-schema-quick-ref.md)

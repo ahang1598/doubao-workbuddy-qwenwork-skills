@@ -36,8 +36,9 @@ lark-cli slides +xml-get \
 | 参数 | 必填 | 说明 |
 |---|---|---|
 | `--presentation` | 是 | token、Slides URL 或 wiki URL |
-| `--revision-id` | 否 | 默认 `-1`（最新）；指定历史版本号时整稿仍返回当前内容，单页会报错 |
+| `--revision-id` | 否 | 默认 `-1`（最新）；正数仅支持全文读指定版本，单页报错 |
 | `--output` | 否 | 保存纯 XML 的相对路径 |
+| `--include-master` | 否 | 按需附带只读母版/版式 XML（`data.master_xml`），与 `--raw` 互斥 |
 | `--lint` | 否 | 请求服务端版式 lint 报告，见响应的 `data.issues`；同时传入 `--no-lint` 或 `--raw` 时忽略 `--lint` |
 | `--no-lint` | 否 | 显式跳过服务端版式 lint 检查，可配合 `--output` 或 `--raw` |
 | `--raw` | 否 | XML 直接写 stdout |

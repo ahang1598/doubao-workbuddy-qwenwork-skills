@@ -17,6 +17,7 @@
 |user|`{id,name}`；所有用户 value 的 ID 统一用 CLI 转换的 OpenID `ou_xxxx`|
 |group|`{id,name}`；所有群 value 的 ID 统一用 CLI 转换的 ChatID `oc_xxxx`，如 `{"id":"oc_xxx","name":"群名"}`|
 |ref|前置节点输出路径 string；格式见[引用路径格式](workflow-outputs.md#引用路径格式)|
+|formula|`{id,formula}`，网页编辑器里的公式（不是公式字段）；`+workflow-get` 对网页保存的公式返回此项，保留的项须整项原样留在原步骤；本次提交仍保留公式的条件根（同一分支的完整条件树）内，含公式（左值或右值）的条件整条原样保留（左值、运算符、右值不改），且不增删条件；用户明确要求删除该条件根内全部公式条件、提交后不再含公式时，可按正常授权和结构校验更新。不得为绕过无关更新拒绝擅删公式条件。公式的新建、改写、多复制或移到其他步骤均被拒，由用户在网页新建或修改|
 
 date 值可以是具体时间 `"2025/01/01"`、`"2025/01/01 11:00"`，或相对时间：`now`、`today`、`yesterday`（这三个可加时刻，如 `"today 11:00"`），以及 `lastWeek`、`currentMonth`、`lastMonth`、`theLastWeek`、`theNextWeek`、`theLastMonth`、`theNextMonth`。
 

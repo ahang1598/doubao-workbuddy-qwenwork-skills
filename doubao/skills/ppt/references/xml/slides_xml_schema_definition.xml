@@ -1985,6 +1985,12 @@
     </xs:element>
 
     <!-- ==================== 幻灯片类型 ==================== -->
+    <xs:simpleType name="MasterLayoutRecordIdType">
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
     <xs:complexType name="SlideType">
         <xs:annotation>
             <xs:documentation>
@@ -2069,6 +2075,8 @@
         </xs:sequence>
         <!-- id属性：幻灯片唯一标识符, 用途：便于引用和链接到特定幻灯片 -->
         <xs:attribute name="id" type="xs:string" use="optional"/>
+        <!-- 布局引用的归属由服务校验 -->
+        <xs:attribute name="layoutId" type="sml:MasterLayoutRecordIdType" use="optional"/>
         <!-- 点击换片开关。省略时使用默认值 true。 -->
         <xs:attribute name="advanceOnClick" type="xs:boolean" use="optional" default="true"/>
         <!-- 自动换片时长（毫秒）。省略表示不启用自动换片。 -->

@@ -1,6 +1,6 @@
 ---
 name: study-abroad-program-planning
-description: 规划留学申请、研学路线、选校、材料和时间线。 Use when the user needs 留学与研学规划; route out when a hard boundary applies.
+description: 规划留学申请、研学路线、选校、材料和时间线。
 ---
 
 # 留学与研学规划

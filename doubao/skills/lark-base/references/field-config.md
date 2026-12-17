@@ -48,7 +48,7 @@ JSON 顶层形状、批量执行、完整更新、确认参数见[创建协议](
 | `user` / `group_chat` | — | `multiple`；仅 `user` 支持 `default_value` |
 | `created_by` / `updated_by` | — | — |
 | `link` | `link_table` | `bidirectional` `bidirectional_link_field_name` |
-| `formula` | `expression` | — |
+| `formula` | `expression` | `style`（数值结果格式） |
 | `lookup` | `from` `select` `where` | `aggregate` |
 | `auto_number` | — | `style.rules` |
 | `attachment` | — | `style.type`（`plain` / `signature`） |
@@ -73,7 +73,7 @@ JSON 顶层形状、批量执行、完整更新、确认参数见[创建协议](
 
 #### `plain`
 
-`precision` 取 `0..4`、默认 `2`，按已确定精度显式配置；`percentage`、`thousands_separator` 均默认 `false`。
+普通数值 precision 0..4（默认 2），percentage=true 时百分比 precision 仅接受 0 或 2。按已确定精度显式配置；`percentage`、`thousands_separator` 均默认 `false`。
 
 `{"type":"number","name":"金额","style":{"type":"plain","precision":2,"percentage":false,"thousands_separator":true},"default_value":8}`
 
@@ -124,10 +124,10 @@ JSON 顶层形状、批量执行、完整更新、确认参数见[创建协议](
 
 ### `link` 字段
 
-- `link_table` 必填；不支持 `multiple`。关联数量由 link CellValue 的记录 ID 对象数组表达，见[关联单元格](record-cell-values.md#关联记录link)；单元格表示当前记录关联到的对侧表记录集合。
+- `link_table` 必填；`multiple:false` 本侧最多关联一条，去重后越界拒绝不截断；反向基数单独配置。关联数量由 link CellValue 的记录 ID 对象数组表达，见[关联单元格](record-cell-values.md#关联记录link)；单元格表示当前记录关联到的对侧表记录集合。
 - `bidirectional` 默认 `false`；为 `true` 时在被关联表自动创建反向字段；任一侧关系变化同步另一侧对应记录。
 - 未指定名称时，`name` 和仅双向使用的 `bidirectional_link_field_name` 写成 `关联<表名>`，不得与任何表同名；同名会使公式 `[名称].[字段]` 按表名解析并取整张表，而非关联记录。
-- 关联字段筛选是 Base 前端的 UI-only 属性；OpenAPI 不支持，CLI 无法读取、创建、更新；不得因接口返回缺失判定未配置。
+- `selection_filter` 是目标表静态候选筛选：AND/OR、多条件与既有 operator，不能引用当前行或嵌套；省略保留，null/空条件清除。只过滤选择器候选，不拦截 API 直写。
 
 `{"type":"link","name":"关联订单表","link_table":"订单表","bidirectional":true,"bidirectional_link_field_name":"反向关联"}`
 
@@ -188,7 +188,7 @@ JSON 顶层形状、批量执行、完整更新、确认参数见[创建协议](
 | 单选、多选 | `type:"select"`；`multiple` 分别为 `false`、`true` |
 | 数字、进度、货币 | `type:"number"`；`style.type` 分别为 `plain`、`progress`、`currency`，省略样式默认为 `plain` |
 | 人员 | `type:"user"`；单／多人按业务选型 |
-| 公式 | `type:"formula"`；必带 `expression`，不带 `style` |
+| 公式 | `type:"formula"`；必带 `expression`，数值结果可带 `style` |
 | 自动编号 | `type:"auto_number"` |
 | 地理位置 | `type:"location"` |
 
@@ -198,7 +198,11 @@ JSON 顶层形状、批量执行、完整更新、确认参数见[创建协议](
 
 ### 暂不支持字段
 
-Object（对象字段）、Stage（流程字段）暂不受 CLI 支持；显示为 `not_support` 并受保护：不得修改、读取内容。
+Object（对象字段）仍为 `not_support`。Stage 使用原生 `type:"stage"`，不是单选替代；配置 `options` 的 name/color/stage_type/transition_rule/fields_config_info，Condition 的 required_fields 来自本表，ConditionAndPerson 再指定人员/创建人 permission_field_ids。创建不传阶段 ID，更新保留真实 ID 与完整顺序；convert_mode 为 NextStage，禁止类型转换、删除和直接写状态，删阶段须先确认原生状态迁移影响。
+
+完成某个业务阶段前必须填写字段时，将该阶段设为普通节点 `stage_type:"Default"`，在该节点配置 `transition_rule.type:"Condition"` 和本表字段名数组 `required_fields`（`[]` 表示无必填要求）。需要完成前校验的业务阶段保留为普通节点，再接 `EndDone` / `EndCancel` 终态；终态本身不支持必填拦截，即使回读有 `required_fields` 也不生效。
+
+数值公式可用 `style:{"type":"number","precision":2,"percentage":true}`，普通数值 precision 0..4（默认 2），percentage=true 时百分比 precision 仅接受 0 或 2。percentage 默认 false；非数值结果拒绝该样式。0.25 保留数值并显示25.00%；省略保留，null恢复自动。完整写入协议见 [公式字段](lark-base-field-formula.md)。条码允许 `allowed_edit_modes:{"manual":false,"scan":true}`，仅v3写入返回SCAN_ONLY且该字段不写；旧v1仍可手写，不宣称全API限制。普通附件capture为[]或["environment","user"]，媒体accepted_file_types为image/video；省略保留，[]解除，来源与媒体类型独立。非移动上传MOBILE_ONLY，签字保护不变。配置后独立回读并验证真实填写/上传，不把文件选择器或暂存上传成功当提交强校验。
 
 ## 易错点
 

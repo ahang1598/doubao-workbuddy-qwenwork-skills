@@ -48,7 +48,11 @@ lark-cli slides +create --title "项目汇报"
 ```bash
 PID=$(lark-cli slides +create --title "项目汇报" --jq '.data.xml_presentation_id')
 lark-cli slides +add-slide --no-lint \
-  --presentation "$PID" --slide @./page-01.xml
+  --presentation "$PID" --slide "@./page-01.xml"
 ```
 
 页面失败按 [error-handling.md](../workflow/error-handling.md) 处理。`4000153` 表示该页未写入，不进入 lint 清零循环。不要擅自转移 owner。
+
+## XML 语法速查
+
+[查看 XML 语法速查](../xml/xml-schema-quick-ref.md)

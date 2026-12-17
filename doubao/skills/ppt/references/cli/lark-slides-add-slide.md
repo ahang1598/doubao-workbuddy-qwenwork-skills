@@ -8,12 +8,12 @@
 # 推荐：XML 文件位于 CWD 内
 lark-cli slides +add-slide --no-lint \
   --presentation "$PID" \
-  --slide @./page-03.xml
+  --slide "@./page-03.xml"
 
 # 插页
 lark-cli slides +add-slide --no-lint \
   --presentation "$PID" \
-  --slide @./cover.xml \
+  --slide "@./cover.xml" \
   --before-slide-id "$SID"
 ```
 
@@ -42,3 +42,7 @@ lark-cli slides +add-slide --no-lint \
 - `3350001`：检查 XML/转义及 `--before-slide-id`；优先改用 `@file`。
 - `4000153`：页面未写入，按 [error-handling.md](../workflow/error-handling.md) 处理；不要自动重试或进入 lint 清零循环。
 - 权限失败：检查 Slides 编辑权限；wiki 还需读取节点权限，自动图片上传还需媒体上传权限。
+
+## XML 语法速查
+
+[查看 XML 语法速查](../xml/xml-schema-quick-ref.md)

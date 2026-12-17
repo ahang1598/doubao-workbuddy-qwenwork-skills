@@ -123,9 +123,9 @@ lark-cli docs +local-fetch --doc "<token>" --scope table_geometry --block-id "<t
 
 - 知道文字但不知道块 ID 时，可以用 `search --keyword`，调用时不传 `--detail`。
 
-  搜索使用固定的结构化返回，每条结果包含 `block_id`、UTF-16 `range`、`matched_text`、可选 `context` 和 `read_only`。
+  搜索使用固定的结构化返回，每条结果包含 `block_id`、UTF-16 `range`、`matched_text`、可选 `context` 和 `read_only`，还可返回所属正文顶层块的 `top_level_block_id`。`block_id` 是命中的文本块，`range` 是该块内的字符范围；命中块本身就在正文顶层时，两个 ID 相同。
 
-  用上下文区分候选；需要完整块 XML 和样式时，读取目标所属的正文顶层范围并使用 `--detail full`。标为 `read_only=true` 的范围不能直接写入。
+  返回 `top_level_block_id` 且与 `block_id` 不同时，说明命中的是顶层块内部的文本块；后续 Fetch 必须使用 `top_level_block_id` 读取所属范围，再按 `block_id` 定位具体编辑目标，不再额外查父块。读取单个顶层块时，`range` 的 `--start-block-id` 和 `--end-block-id` 均传该顶层 ID；读取结构和块 ID 用 `--detail with-ids`，需要样式或 XML 属性用 `--detail full`。用上下文区分候选，标为 `read_only=true` 的范围不能直接写入。
 - 搜索没有分页游标。`truncated=true` 时，只能用当前结果找候选。需要全部命中时，缩小关键词或分段读取，避免按截断的结果计数或替换。
 - 有待审修订时，搜索和普通正文读取都可能包含待删除和待插入的文字。
 
@@ -173,7 +173,7 @@ lark-cli docs +local-fetch --doc "<token>" --scope table_geometry --block-id "<t
 
 从返回 XML 提取目标时，使用 XML 解析按 `id` 属性定位，不用依赖属性顺序或固定标签形状的正则；本地提取失败先检查解析方法，不据此认定 Fetch 失败或目标不存在。
 
-所属顶层块尚未确定时，先按上述 scope 规则读取并确认包含关系，不要猜测父 ID。后续操作使用当前 ID。
+搜索已返回 `top_level_block_id` 时直接复用；未返回且所属顶层块尚未确定时，才按上述 scope 规则读取并确认包含关系，不要猜测父 ID。后续操作使用当前 ID。
 
 ## 返回值
 
@@ -183,7 +183,9 @@ lark-cli docs +local-fetch --doc "<token>" --scope table_geometry --block-id "<t
   "data": {
     "document": {
       "document_id": "doccn_xxx",
-      "content": "<p id=\"blk_xxx\">...</p><h1 id=\"blk_heading\">...</h1>"
+      "content": "<p id=\"blk_xxx\">...</p><h1 id=\"blk_heading\">...</h1>",
+      "document_mode": "editing",
+      "document_page_count": 12
     }
   }
 }
@@ -228,6 +230,11 @@ Update 不接受 `<fragment>`、`<outline>`；`<notes>` 可随正文片段写入
 常用字段包括 `file_path`、`relative_path`、`file_name`、`mime_type`、`size`、`document_page_count`、`exported_page_count`、`page_indexes`、`quality`；以当前 CLI 实际输出为准。
 
 `page_indexes` 是实际导出的 0 基页索引；请求页码仍是 1 基闭区间。路径只用于本次任务。
+
+### 可选返回字段
+
+- `document_mode`：当前文档模式，取值为 `editing`（编辑）、`revising`（修订）或 `reading`（阅读）；已返回时直接复用，缺失且需要确认时查询 `revisions`。
+- `document_page_count`：当前文档排版总页数，不是本次读取或导出的页数；PDF 实际导出页数看 `data.command_result.exported_page_count`，字段缺失时不自行推断。
 
 ### 读取失败
 

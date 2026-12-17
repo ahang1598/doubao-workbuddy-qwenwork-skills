@@ -3173,6 +3173,7 @@
 | 属性 | 必需 | 默认/固定 | 类型 | 枚举、数值与格式约束 |
 |---|---|---|---|---|
 | `id` | 否 | - | `string` | 字符串 |
+| `layoutId` | 否 | - | `MasterLayoutRecordIdType` | 类型：token；限制：最短长度 1 |
 | `advanceOnClick` | 否 | 默认 `true` | `boolean` | 布尔值：true / false / 1 / 0 |
 | `advanceAfterMs` | 否 | - | `SlideAdvanceAfterMsType` | 自动换片等待时长，单位毫秒。合法范围为 0–4294967295；0 是合法值；属性缺失表示不启用自动换片。；整数；限制：>= 0，<= 4294967295 |
 

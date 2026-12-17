@@ -1,6 +1,6 @@
 ---
 name: scientific-visualization
-description: Create and audit truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly. Use for figure design, multi-panel layouts, uncertainty and missing-data displays, color/contrast review, image metadata validation, and journal export planning.
+description: 使用 Matplotlib、Seaborn 或 Plotly 创建并核验真实、易读、可直接用于发表的科学图表。可用于图表设计、多面板布局、不确定性与缺失数据展示、色彩与对比度检查、图像元数据校验以及期刊导出方案规划。
 license: MIT
 compatibility: Requires Python 3.11+ and uv for pinned examples. Bundled CLIs are network-free and load Matplotlib, Pillow, or pypdf only when needed. Plotly static export with Kaleido v1 requires a compatible Chrome/Chromium installation.
 allowed-tools: Read Write Edit Bash Glob Grep

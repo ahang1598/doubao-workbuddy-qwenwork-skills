@@ -5,7 +5,7 @@
 ## 开工必读
 
 - `+field-create` 仅有 `--json`，无 `--name/--type/--from/--select`；单字段也传数组 `[{...}]`。只建 1 个字段时返回 `data.field`，2 个及以上返回 `data.fields[]`，统一取 ID：`--jq '(.data.fields // [.data.field])[].id'`；`data.created` 是布尔。字段 JSON 与建表相同，见[示例](../references/field-commands.md#调用示例)。
-- 公式／查找字段先读 [Formula / Lookup](field-formula-lookup.md)，再带 `--i-have-read-guide`；公式写在字段对象顶层的 `expression` 键（不包成 `formula:{…}`／`property:{…}`，否则报 `Request validation failed with 2 issues`），formula 不收 `style`，lookup 必带 `where`；不等用 `!=`，`<>` 报 compile failed。
+- 公式／查找字段先读 [Formula / Lookup](field-formula-lookup.md)，再带 `--i-have-read-guide`；公式写在字段对象顶层的 `expression` 键（不包成 `formula:{…}`／`property:{…}`，否则报 `Request validation failed with 2 issues`），数值 formula 可收 `style:{"type":"number","precision":2,"percentage":true}`，省略保留、null 恢复自动，lookup 必带 `where`；不等用 `!=`，`<>` 报 compile failed。
 - 公式报 `validation_error: validation_error` = 字段重名；引用不存在的字段、未知函数在创建时不报错。建前 `+field-list` 查重；失败后先查是否已建，不换表达式反复试。
 - `+field-update` 用 `--field-id` 并带 `--yes`；改 formula／lookup 时同样带 `--i-have-read-guide`。
 

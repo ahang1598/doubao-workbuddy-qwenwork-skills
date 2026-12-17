@@ -98,7 +98,7 @@ def inventory(source_dir):
             for e in data:
                 if not isinstance(e.tag,str):continue
                 elements.append({'id':e.get('id'),'type':local(e),'attributes':dict(e.attrib),'member_ids':[x.get('id') for x in e.iter() if x.get('id')], 'text_runs':runs(e),'text_slots':text_slots(e),'xml':ET.tostring(e,encoding='unicode',with_tail=False)})
-        pages.append({'source':str(path),'slide_id':root.get('id'),'elements':elements})
+        pages.append({'source':str(path),'slide_id':root.get('id'),'layout_id':root.get('layoutId'),'elements':elements})
     return {'schema_version':1,'slides':pages}
 
 def extract(source,ids):

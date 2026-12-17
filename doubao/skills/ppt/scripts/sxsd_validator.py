@@ -502,11 +502,15 @@ def issue(
     return result
 
 
+def collapse_xsd_whitespace(value: str) -> str:
+    return re.sub(r"[ \t\n\r]+", " ", value).strip(" ")
+
+
 def builtin_scalar_value(type_name: str, value: str) -> Decimal | str | bool:
     if type_name in {"string", "anyURI"}:
         return value
     if type_name == "token":
-        return " ".join(value.split())
+        return collapse_xsd_whitespace(value)
     if type_name == "boolean":
         if value not in {"true", "false", "1", "0"}:
             raise ValueError("expected boolean")
@@ -667,7 +671,7 @@ def value_error_for_type(
         base_error = value_error_for_type(base_name, value, model, resolving)
         if base_error is not None:
             return base_error
-        length_value = " ".join(value.split()) if rule.base == "token" else value
+        length_value = collapse_xsd_whitespace(value) if base_name == "token" else value
         for facet, bound in rule.length_bounds:
             allowed = len(length_value) >= bound if facet == "minLength" else len(length_value) <= bound
             if not allowed:
