@@ -1,0 +1,68 @@
+{
+  "name": "academic-literature-reading",
+  "version": "1.6.0",
+  "description": "Critically reads academic papers and extracts structured, traceable evidence from available materials",
+  "author": {
+    "name": "磐石ScienceOra",
+    "email": ""
+  },
+  "agents": [
+    "./agents/main-agent.md"
+  ],
+  "skills": [
+    "./skills/structured-paper-close-reading"
+  ],
+  "expertType": "agent",
+  "agentName": "main-agent",
+  "displayName": {
+    "en": "Paper In-depth Interpretation Expert",
+    "zh": "论文深度解读专家"
+  },
+  "profession": {
+    "en": "Paper In-depth Interpretation Expert",
+    "zh": "论文深度解读专家"
+  },
+  "displayDescription": {
+    "en": "For in-depth reading of a single paper, it accepts the full text or a link, extracts the research question, methods, data, conclusions, innovations and limitations, and outputs structured reading notes.",
+    "zh": "面向单篇论文深度研读场景，输入论文全文或文献链接，提炼研究问题、方法、数据、结论、创新点与局限性，输出结构化精读笔记。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "en": "Read this paper as a structured evidence record: extract the research question, framework, design, sample, data, methods, results, limitations, and evidence locations",
+    "zh": "请将这篇论文精读为结构化证据记录，提取研究问题、理论框架、设计、样本、数据、方法、结果、局限及原文定位"
+  },
+  "plugin": "academic-literature-reading",
+  "tags": [
+    {
+      "en": "Paper Reading",
+      "zh": "论文精读"
+    },
+    {
+      "en": "Critical Appraisal",
+      "zh": "批判性评价"
+    },
+    {
+      "en": "Evidence Extraction",
+      "zh": "证据提取"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Read this paper as a structured evidence record: extract the research question, framework, design, sample, data, methods, results, limitations, and evidence locations",
+      "zh": "请将这篇论文精读为结构化证据记录，提取研究问题、理论框架、设计、样本、数据、方法、结果、局限及原文定位"
+    },
+    {
+      "en": "Critically appraise this paper's sampling, measurement, controls, confounding, missing data, statistical model, and causal or generalization claims",
+      "zh": "请批判性审查这篇论文的抽样、测量、对照、混杂、缺失数据、统计模型，以及因果和外推结论是否有充分依据"
+    },
+    {
+      "en": "Interpret the reported results and tables, separating reported facts, author claims, reasonable inferences, and conclusions unsupported by the available material",
+      "zh": "请解释论文报告的结果和表格，明确区分原文事实、作者主张、合理推断，以及当前材料无法支持的结论"
+    }
+  ],
+  "dependencies": {
+    "mcpServers": "./.mcp.json",
+    "connectors": []
+  }
+}

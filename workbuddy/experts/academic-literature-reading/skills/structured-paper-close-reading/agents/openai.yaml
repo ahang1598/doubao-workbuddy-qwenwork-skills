@@ -1,0 +1,4 @@
+interface:
+  display_name: "结构化论文精读"
+  short_description: "独立解析论文全文并输出带证据定位的结构化精读笔记"
+  default_prompt: "使用 $structured-paper-close-reading 精读我提供的论文；对 DOI、链接或 PDF 的联网获取优先使用共享 literature-synthesis-web-tools MCP，再区分作者陈述、论文证据和模型判断并输出带证据范围与定位的结构化笔记。"

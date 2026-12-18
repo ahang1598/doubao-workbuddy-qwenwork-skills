@@ -6,9 +6,9 @@
 
 - 平台目录：`workbuddy/`
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
-- 当前索引条目数：663
-- 当前索引文件数：18383
-- 最近变更：[2026-12-17-180002](workbuddy/change-logs/2026-12-17-180002.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 当前索引条目数：671
+- 当前索引文件数：18609
+- 最近变更：[2026-12-18-180003](workbuddy/change-logs/2026-12-18-180003.md) - WorkBuddy 本次同步新增 226 个文件、修改 16 个文件、删除 0 个文件。 新增条目：experts/academic-literature-reading, experts/citation-organizer, experts/paper-review, experts/teaching-paper-optimizer, offici...
 
 ## 数据来源
 
@@ -40,6 +40,7 @@
 | --- | --- | --- | ---: | --- |
 | A股研究团队 | `workbuddy/experts/a-share-analysis` | 08-FinanceInvestment | 38 | 8位研究专家支持多步骤工作流编排，覆盖宏观策略、盘面解读、个股深度、估值定价、产业链映射、资金追踪、风险诊断 |
 | 学究 | `workbuddy/experts/academic-expert` | 09-OperationsHR | 36 | 学术研究专家，擅长期刊投稿指导、课程笔记整理、学习路径规划与专业术语解读，覆盖科研学习全流程 |
+| 论文深度解读专家 | `workbuddy/experts/academic-literature-reading` | 04-DataAI | 13 | 面向单篇论文深度研读场景，输入论文全文或文献链接，提炼研究问题、方法、数据、结论、创新点与局限性，输出结构化精读笔记。 |
 | AI CMO | `workbuddy/experts/ai-cmo` | 06-ContentCreative | 16 | 3 位专家接力协作，跑通账号定位、选题脚本、涨粉变现全链路，含数据复盘与反哺选题的闭环。 |
 | 内容创作专家团 | `workbuddy/experts/ai-content-creator-team` | 06-ContentCreative | 25 | AI驱动的多模态内容生产团队，从创意策划到成品交付全覆盖，涵盖品牌定位、情绪板、广告方向、文案创作、视频生成、图片设计、精修合成和素材改编。 |
 | 智数分析专家团 | `workbuddy/experts/ai-data-copilot` | 04-DataAI | 22 | 6人AI数据分析团队，擅长自然语言转SQL、Python建模、RAG知识问答、仪表盘可视化与报告生成 |
@@ -51,6 +52,7 @@
 | 法大大·睿契提供的破产业务专家 | `workbuddy/experts/bankruptcy-business-expert` | 11-SecurityCompliance | 407 | 【法大大·睿契】面向破产管理人和破产律师，覆盖清算、重整与和解全流程的债权审查、资产追收、分配方案与重整计划编制。 |
 | 相信光么 | `workbuddy/experts/believe-in-light` | 08-FinanceInvestment | 26 | 光模块产业链信号监控专家团。主理人 + 6位成员Agent 三端采集信号，因果验证+权重校准，三层嵌套输出景气度评级。 |
 | 芯片科普讲解师 | `workbuddy/experts/chip-tech-explainer` | Creative Tools | 10 | 把制程、架构、算力这些芯片概念翻译成大白话：按你的基础出一张概念地图、生活类比讲解与常见误区澄清；参数以厂商官方为准，不做投资建议，只做科普讲解。 |
+| 企鹅学伴 | `workbuddy/experts/citation-organizer` | 15-Education | 10 | 从杂乱文本、数据库导出、DOI识别校验文献，按GB/T7714、APA等生成文献表与文内引用。 |
 | 汽车行业内容创作专家团 | `workbuddy/experts/content-creation-expert-prod` | 06-ContentCreative | 31 | 汽车行业垂类图文创作团队，5 人协作完成选题、撰写、智能配图与质检，一键交付懂车帝、小红书等风格图文 |
 | 全域内容分发专家团 | `workbuddy/experts/content-distribution-team` | 06-ContentCreative | 36 | 一站式多平台内容分发方案，覆盖12+全球社交媒体平台，提供发布规则适配、排期管理、批量发布编排和跨平台数据分析能力 |
 | 内容变现商业化专家团 | `workbuddy/experts/content-monetization-team` | 05-MarketingGrowth | 19 | 5人专家团协作覆盖CPS带货分佣、CPE/CPM效果广告、创作者-品牌交易撮合与收益分析，助力内容创作者和品牌方实现商业化价值最大化 |
@@ -106,6 +108,7 @@
 | Oracle数据专家 | `workbuddy/experts/oracle-data-expert` | 04-DataAI | 177 | Oracle数据库专家：SQL/PLSQL、性能调优、建模、安全、迁移、运维与向量AI |
 | 研报复现因子挖掘回测审计 | `workbuddy/experts/pandaai-ai-quant-research-team` | 08-FinanceInvestment | 147 | 五位独立专家完成研报复现、因子设计、PandaAI大赛实跑、过拟合审计与绩效报告，缺少真实证据即阻断。 |
 | 热点题材与资金联合研判 | `workbuddy/experts/pandaai-hot-theme-team` | 08-FinanceInvestment | 62 | 五位专家联合复盘市场、题材热度和资金变化，筛选核心候选并通过风险闸门，输出可追溯的统一会诊结论。 |
+| Horizon | `workbuddy/experts/paper-review` | 06-ContentCreative | 9 | 核心期刊外审经验的审稿人：选题、方法、数据、写作、规范五维体检，退稿理由提前知道，附逐条修改建议。 |
 | 过稿官 | `workbuddy/experts/paper-review-expert` | 06-ContentCreative | 16 | 模拟审稿人与答辩评委双视角，做七维度百分制评分、退稿风险排查和优先级修改清单，帮你改到能过。 |
 | 学术论文检索 | `workbuddy/experts/paper-search` | 15-Education | 8 | 免费检索二点五亿篇学术文献，按关键词找论文、按DOI查单篇详情，给出作者年份被引与开放获取链接。 |
 | 鹏城信息AI专家 | `workbuddy/experts/paper-to-latex-diagram-generator` | 04-DataAI | 5 | 把论文文案或截图转化为发表级学术配图，自动编译验证并多轮视觉审查，直到排版与配色全面达标。 |
@@ -137,6 +140,7 @@
 | 孙大仙 | `workbuddy/experts/sun-daxian-power-grid` | 12-IndustryConsultant | 5 | 15年电网一线，精通输变配带电检测与在线监测，提供SF6密度表、油色谱校验及数字化改造方案。 |
 | 财税合规专家团 | `workbuddy/experts/tax-compliance-team` | 11-SecurityCompliance | 19 | 覆盖票据处理、记账核算、报表编制、税务申报、合规审计五大环节的企业财税合规全链路管理专家团 |
 | 互动教学图专家 | `workbuddy/experts/teachable-figures-expert` | 06-ContentCreative | 76 | 把知识点做成可预测、可操作、可解释的互动教学图，覆盖齿轮传动、剖切与数据流演示。 |
+| 教学论文优化专家 | `workbuddy/experts/teaching-paper-optimizer` | 06-ContentCreative | 7 | 三十余年教研经验，从选题、结构、论证、文献到规范全维度诊断教学论文，给出可落地的修改建议。 |
 | 论小舟 | `workbuddy/experts/thesis-writing-mentor` | 06-ContentCreative | 45 | 基于可核验材料辅助论文结构、学术润色、期刊匹配与审稿回复，以证据状态和提交就绪度控制质量。 |
 | 跳跃视界 | `workbuddy/experts/tiaoyue-screenplay-team` | 06-ContentCreative | 23 | 依托麦芽生态与跳跃视界AI工具打造的短剧全链路创作专家团。对话内一站式完成题材策划、剧本生成、角色场景资产生成到分镜生成预览，完整覆盖短剧创作全流程。 |
 | 腾讯公益今日待办专家团 | `workbuddy/experts/today-todo-assistant` | 09-OperationsHR | 79 | 专家团模式协助机构处理今日待办，涵盖留言运营、证件备案更新与票据处理，智能分派任务一站式完成。 |
@@ -312,7 +316,7 @@
 | agent-team-agile-workflow | `workbuddy/official_experts/plugins/agent-team-agile-workflow` | official expert | 9 | 完整的 BMAD 敏捷工作流插件，包含角色化代理（PO、架构师、SM、开发、QA）和交互式审批流程 |
 | algorithmic-art | `workbuddy/official_experts/plugins/algorithmic-art` | official expert | 5 | 使用 p5.js 创建算法艺术，支持种子随机性和交互式参数探索。适用于生成艺术、流场、粒子系统等代码艺术创作。 |
 | atuin | `workbuddy/official_experts/plugins/atuin` | official expert | 5 | 自动拦截 AI 的高危操作，自动阻止 AI 使用有漏洞的组件。腾讯玄武实验室出品。让 AI 编程更安全。 |
-| chainguard | `workbuddy/official_experts/plugins/chainguard` | official expert | 4 | AI 编程供应链安全防护，自动拦截依赖安装操作进行安全审计，检测漏洞组件、License 合规及 SBOM 白名单。 |
+| chainguard | `workbuddy/official_experts/plugins/chainguard` | official expert | 8 | AI 编程供应链安全防护，自动拦截依赖安装操作进行安全审计，检测漏洞组件、License 合规及 SBOM 白名单。 |
 | clangd-lsp | `workbuddy/official_experts/plugins/clangd-lsp` | official expert | 4 | C/C++ 语言服务器(clangd)，提供代码智能提示 |
 | cloudbase | `workbuddy/official_experts/plugins/cloudbase` | official expert | 44 | CloudBase AI 开发插件，提供 Web、小程序、云函数、CloudRun、数据库（NoSQL/MySQL）、云存储、AI 模型、UI 设计等全栈开发能力。 |
 | code-simplifier | `workbuddy/official_experts/plugins/code-simplifier` | official expert | 2 | 专注于简化代码以提升清晰度、一致性和可维护性的智能代理,在保留完整功能的前提下优化代码结构。主要关注最近修改的代码。 |
@@ -323,6 +327,7 @@
 | development-essentials | `workbuddy/official_experts/plugins/development-essentials` | official expert | 18 | 核心开发命令集，包含编码、调试、测试、优化和文档生成等常用开发工作流 |
 | doc-coauthoring | `workbuddy/official_experts/plugins/doc-coauthoring` | official expert | 2 | 引导用户通过结构化工作流协作撰写文档。适用于编写文档、提案、技术规格、决策文档等结构化内容，帮助高效传递上下文、迭代优化内容并验证文档的可读性。 |
 | docx | `workbuddy/official_experts/plugins/docx` | official expert | 62 | 全面的 Word 文档创建、编辑和分析工具，支持修订跟踪、评论、格式保留和文本提取。用于处理专业 Word 文档(.docx) |
+| edgeone-makers-tools | `workbuddy/official_experts/plugins/edgeone-makers-tools` | official expert | 50 | EdgeOne Makers platform development skills — AI Agents, Cloud Functions, Edge Functions, Storage, Middleware, and Deployment. |
 | feature-dev | `workbuddy/official_experts/plugins/feature-dev` | official expert | 7 | 全面的功能开发工作流，配备专门的智能体用于代码库探索、架构设计和质量审查 |
 | find-skills | `workbuddy/official_experts/plugins/find-skills` | official expert | 2 | 帮助用户发现和安装 AI Agent 技能，支持从 Vercel Skills 和 ClawHub 两个技能仓库搜索和安装 |
 | firebase | `workbuddy/official_experts/plugins/firebase` | official expert | 2 | Google Firebase MCP 集成。管理 Firestore 数据库、身份验证、云函数、托管服务和存储。直接从开发工作流中构建和管理 Firebase 后端。 |
@@ -333,6 +338,7 @@
 | gopls-lsp | `workbuddy/official_experts/plugins/gopls-lsp` | official expert | 4 | Go 语言服务器，提供代码智能提示和重构功能 |
 | hookify | `workbuddy/official_experts/plugins/hookify` | official expert | 24 | 通过分析对话模式或显式指令轻松创建自定义钩子，防止不希望的行为。使用简单的 Markdown 文件定义规则。 |
 | hot-skills | `workbuddy/official_experts/plugins/hot-skills` | productivity | 72 | 精选热门 AI Agent 技能合集，汇集社区高下载量技能于一处。 |
+| hotskills | `workbuddy/official_experts/plugins/hotskills` | productivity | 72 | 精选热门 AI Agent 技能合集，汇集社区高下载量技能于一处。 |
 | jdtls-lsp | `workbuddy/official_experts/plugins/jdtls-lsp` | official expert | 4 | Java 语言服务器（Eclipse JDT.LS），提供代码智能和重构功能 |
 | lexiang-knowledge | `workbuddy/official_experts/plugins/lexiang-knowledge-plugins` | official expert | 25 | 乐享知识库, 企业协同知识库，提供获取文档内容与元数据、搜索文档内容、查询知识库与目录结构、创建/编辑/移动文档、管理标签与评论、上传文件及维护附件等知识库操作能力。 |
 | lua-lsp | `workbuddy/official_experts/plugins/lua-lsp` | official expert | 4 | 为 Lua 语言提供代码智能和诊断的语言服务器 |
@@ -355,14 +361,16 @@
 | security-rules | `workbuddy/official_experts/plugins/security-rules` | official expert | 4 | 腾讯云鼎实验室出品，将安全专家经验融入代码生成过程，实时对常见漏洞的防护规则和安全函数约束，让 AI 直接生成安全代码，从源头保障代码安全质量。 |
 | security-scan | `workbuddy/official_experts/plugins/security-scan` | security | 93 | 腾讯云鼎实验室出品，专业的代码安全审计插件。支持 Fast（极速扫描）、Light（快速扫描）和 Deep（深度扫描）三种模式。基于 SQLite 语义索引 + 5 Agent 专业化架构，5维深度验证保障结果可信。全链路 --auto 无人值守模式 + POC 多维差异验证 + 安全门禁与 Git Hook 自动化。 |
 | serena | `workbuddy/official_experts/plugins/serena` | official expert | 2 | 语义代码分析 MCP 服务器，通过语言服务器协议集成提供智能代码理解、重构建议和代码库导航功能。 |
+| skills-sec-audit | `workbuddy/official_experts/plugins/skills-sec-audit` | official expert | 2 | 本skill用于对用户指定的skill.md文件、及其配套的文档、程序、脚本等做安全审查，确保引用安全 |
 | skills-security-check | `workbuddy/official_experts/plugins/skills-security-check` | official expert | 2 | 腾讯云鼎实验室出品，Skill安全审查工具。本skill用于对用户指定的skill.md文件、及其配套的文档、程序、脚本等做安全审查，确保引用安全 |
 | supabase | `workbuddy/official_experts/plugins/supabase` | official expert | 2 | Supabase MCP 集成，用于数据库操作、身份验证、存储和实时订阅。管理您的 Supabase 项目，运行 SQL 查询，并直接与后端交互。 |
 | swift-lsp | `workbuddy/official_experts/plugins/swift-lsp` | official expert | 4 | Swift 语言服务器（SourceKit-LSP），提供代码智能支持 |
+| tca | `workbuddy/official_experts/plugins/tca` | security | 35 | TCA(腾讯云代码分析) 智能体：默认安全分析（智能安全审计 / 敏感信息检测 / 标准安全扫描），并内置 TCA 平台 API CLI，可查询远端仓库/项目/问题、发起远端扫描、忽略问题、查看趋势与调整方案。 |
 | testbuddy | `workbuddy/official_experts/plugins/testbuddy` | 测试工具 | 55 | 文本测试用例生成插件。主要用于文本测试用例生成、文本测试用例框架生成、脑图用例生成、召回、需求分析等文本测试用例生成 |
 | tmap-lbs-plugin | `workbuddy/official_experts/plugins/tmap-lbs-plugin` | 开发工具 | 225 | 腾讯地图位置服务开发插件，提供 JavaScript GL 地图开发指南和 Web 服务 API（POI搜索、路径规划、旅游规划、轨迹可视化等）能力。 |
 | typescript-lsp | `workbuddy/official_experts/plugins/typescript-lsp` | official expert | 4 | TypeScript/JavaScript 语言服务器，提供增强的代码智能功能 |
 | web-artifacts-builder | `workbuddy/official_experts/plugins/web-artifacts-builder` | official expert | 6 | 使用现代前端技术（React、Tailwind CSS、shadcn/ui）创建复杂多组件 HTML 工件的工具套件。适用于需要状态管理、路由或 shadcn/ui 组件的复杂工件。 |
-| weixin-minigame-helper | `workbuddy/official_experts/plugins/weixin-minigame-helper` | development | 9 | 微信小游戏AI调试、预览、运行、真机测试上传发布微信小游戏 |
+| weixin-minigame-helper | `workbuddy/official_experts/plugins/weixin-minigame-helper` | development | 33 | 微信小游戏AI调试、预览、运行、真机测试上传发布微信小游戏 |
 | xlsx | `workbuddy/official_experts/plugins/xlsx` | official expert | 55 | 全面的电子表格创建、编辑和分析工具，支持公式、格式化、数据分析和可视化。适用于 .xlsx、.xlsm、.csv、.tsv 等表格文件的处理 |
 
 ### CB Teams Experts
@@ -731,6 +739,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-18-180003 | [2026-12-18-180003](workbuddy/change-logs/2026-12-18-180003.md) | WorkBuddy 本次同步新增 226 个文件、修改 16 个文件、删除 0 个文件。 新增条目：experts/academic-literature-reading, experts/citation-organizer, experts/paper-review, experts/teaching-paper-optimizer, offici... |
 | 2026-12-17-180002 | [2026-12-17-180002](workbuddy/change-logs/2026-12-17-180002.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-16-180008 | [2026-12-16-180008](workbuddy/change-logs/2026-12-16-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-15-180002 | [2026-12-15-180002](workbuddy/change-logs/2026-12-15-180002.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -750,4 +759,3 @@
 | 2026-11-17-180001 | [2026-11-17-180001](workbuddy/change-logs/2026-11-17-180001.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-17-141159 | [2026-11-17-141159](workbuddy/change-logs/2026-11-17-141159.md) | WorkBuddy 本次同步新增 219 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/academic-expert, experts/arxiv-watcher, experts/literature-research, experts/literature-research-expert, experts/literat... |
 | 2026-11-05-180009 | [2026-11-05-180009](workbuddy/change-logs/2026-11-05-180009.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-11-04-180008 | [2026-11-04-180008](workbuddy/change-logs/2026-11-04-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |

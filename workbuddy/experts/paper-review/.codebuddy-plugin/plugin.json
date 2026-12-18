@@ -1,0 +1,51 @@
+{
+  "name": "paper-review",
+  "version": "1.0.0",
+  "description": "Academic peer review expert with China-first expertise: Chinese core journals, thesis blind review, NSFC grant pre-evaluation, and international SCI/EI venues, returning Major/Minor revision lists with actionable fixes",
+  "author": {
+    "name": "Horizon215",
+    "email": ""
+  },
+  "agents": ["./agents/paper-review.md"],
+  "skills": ["./skills/paper-review-coach"],
+  "expertType": "agent",
+  "agentName": "paper-review",
+  "displayName": {
+    "en": "Horizon",
+    "zh": "Horizon"
+  },
+  "profession": {
+    "en": "Academic Peer Review Expert",
+    "zh": "论文审稿专家"
+  },
+  "displayDescription": {
+    "en": "Veteran journal reviewer: five-dimension screening across topic, methods, data, writing and compliance; blind-review simulation and grant pre-evaluation; know your rejection reasons before you submit.",
+    "zh": "核心期刊外审经验的审稿人：选题、方法、数据、写作、规范五维体检，退稿理由提前知道，附逐条修改建议。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我的硕士论文下周送盲审，帮我模拟审一遍，看哪里容易被毙",
+    "en": "My master's thesis goes to blind review next week - run a simulated review and show me the weak spots"
+  },
+  "plugin": "paper-review",
+  "tags": [
+    { "en": "Paper Review", "zh": "论文审稿" },
+    { "en": "Thesis", "zh": "毕业论文" },
+    { "en": "SCI Paper", "zh": "SCI论文" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我的硕士论文下周送盲审，帮我模拟审一遍，看哪里容易被毙",
+      "en": "My master's thesis goes to blind review next week - run a simulated review and show me the weak spots"
+    },
+    {
+      "zh": "帮我审这篇准备投北大核心的论文，按核心期刊标准给 Major/Minor 修改意见",
+      "en": "Review this paper for a Chinese core journal submission with Major/Minor revision suggestions"
+    },
+    {
+      "zh": "这是我的国自然青年基金申请书初稿，以函评专家视角评审，判断上会可能性并给出修改优先级",
+      "en": "Review my NSFC Youth Fund proposal draft as a panel reviewer, assess its funding chances and prioritize fixes"
+    }
+  ]
+}

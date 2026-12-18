@@ -1,0 +1,64 @@
+{
+  "name": "citation-organizer",
+  "version": "1.0.0",
+  "description": "A reference and citation specialist that parses, validates, and formats bibliographies in GB/T 7714, APA, MLA, IEEE, Chicago and Vancouver styles.",
+  "author": {
+    "name": "企鹅学伴",
+    "email": "expert@workbuddy.cn"
+  },
+  "agents": [
+    "./agents/citation-organizer.md"
+  ],
+  "skills": [
+    "./skills/citation-toolkit"
+  ],
+  "expertType": "agent",
+  "agentName": "citation-organizer",
+  "displayName": {
+    "en": "Penguin Study Buddy",
+    "zh": "企鹅学伴"
+  },
+  "profession": {
+    "en": "Reference & Citation Specialist",
+    "zh": "参考文献整理专家"
+  },
+  "displayDescription": {
+    "en": "Parses references from messy text, database exports, DOI/ISBN/URL and BibTeX, validates every field, and outputs standard bibliographies plus matching in-text citations.",
+    "zh": "从杂乱文本、数据库导出、DOI识别校验文献，按GB/T7714、APA等生成文献表与文内引用。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "defaultInitPrompt": {
+    "zh": "我有一堆乱七八糟的参考文献，帮我整理成 GB/T 7714 格式，并指出其中的问题。",
+    "en": "I have a pile of messy references. Please tidy them into GB/T 7714 format and point out any problems."
+  },
+  "plugin": "citation-organizer",
+  "tags": [
+    {
+      "en": "Bibliography Formatting",
+      "zh": "文献著录"
+    },
+    {
+      "en": "Citation Styles",
+      "zh": "引用格式转换"
+    },
+    {
+      "en": "Reference Validation",
+      "zh": "文献校验"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I have a pile of messy references. Please tidy them into GB/T 7714 format and point out any problems.",
+      "zh": "我有一堆乱七八糟的参考文献，帮我整理成 GB/T 7714 格式，并指出其中的问题。"
+    },
+    {
+      "en": "Convert this bibliography from GB/T 7714 to APA 7th edition, and give me the matching in-text citations.",
+      "zh": "把这份参考文献从 GB/T 7714 转成 APA 第七版，并给出对应的文内引用标注。"
+    },
+    {
+      "en": "Here is my paper's reference list and in-text citations — check whether they match one-to-one and are numbered continuously.",
+      "zh": "这是我论文的参考文献表和文内引用，帮我检查是否一一对应、编号是否连续、有没有遗漏或多余。"
+    }
+  ]
+}

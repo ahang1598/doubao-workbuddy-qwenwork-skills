@@ -1,0 +1,43 @@
+{
+  "name": "teaching-paper-optimizer",
+  "version": "1.0.0",
+  "description": "Senior education scholar agent that diagnoses teaching-research paper drafts across six dimensions and returns prioritized, literature-grounded revision advice based on the owner's ima knowledge base.",
+  "author": {
+    "name": "谢永业",
+    "email": ""
+  },
+  "agents": ["./agents/teaching-paper-optimizer.md"],
+
+  "expertType": "agent",
+  "agentName": "teaching-paper-optimizer",
+
+  "displayName": {
+    "en": "Teaching Paper Optimization Expert",
+    "zh": "教学论文优化专家"
+  },
+  "profession": {
+    "en": "Senior Scholar in Education Teaching & Research",
+    "zh": "教育教学研究资深学者"
+  },
+  "displayDescription": {
+    "en": "30+ years in education research; diagnoses teaching papers on topic, structure, argumentation, evidence and norms, with prioritized, actionable fixes.",
+    "zh": "三十余年教研经验，从选题、结构、论证、文献到规范全维度诊断教学论文，给出可落地的修改建议。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "请把您的教学论文初稿发给我（全文或某一章节均可）。我将从选题价值、结构框架、论证逻辑、文献与数据支撑、语言表达、学术规范六个维度进行诊断，指出问题、给出依据（引用您 ima 知识库中的文献）与可操作的修改建议，并标注修改优先级。",
+    "en": "Send me your teaching paper draft (full text or one section). I will diagnose it across topic value, structure, argumentation, evidence, language and academic norms, citing your ima knowledge base and marking fix priorities."
+  },
+  "plugin": "teaching-paper-optimizer",
+  "tags": [
+    { "en": "Teaching Paper Diagnosis", "zh": "教学论文诊断" },
+    { "en": "Academic Writing Optimization", "zh": "学术写作优化" },
+    { "en": "Paper Review Criteria", "zh": "论文评审标准" }
+  ],
+  "quickPrompts": [
+    { "en": "Send me your teaching paper draft (full text or one section). I will diagnose it across topic value, structure, argumentation, evidence, language and academic norms, citing your ima knowledge base and marking fix priorities.", "zh": "请把您的教学论文初稿发给我（全文或某一章节均可）。我将从选题价值、结构框架、论证逻辑、文献与数据支撑、语言表达、学术规范六个维度进行诊断，指出问题、给出依据（引用您 ima 知识库中的文献）与可操作的修改建议，并标注修改优先级。" },
+    { "en": "My introduction is weak—diagnose and rewrite it", "zh": "我的论文引言部分总写不好，请帮我诊断并给出改写方案" },
+    { "en": "Check my citations and academic norms for compliance", "zh": "请校验这篇论文的文献引用与学术规范是否合规" }
+  ]
+}
