@@ -28,11 +28,191 @@ Three typed `+` shortcuts cover the feed-group read paths. All are user-only.
 
 | Shortcut | Purpose | Notes |
 |---|---|---|
-| [`+feed-group-list`](lark-im-feed-group-list.md) | List your feed groups | Its `--page-all` correctly merges the live and soft-deleted lists. No enrichment |
-| [`+feed-group-list-item`](lark-im-feed-group-list-item.md) | List the feed cards inside a group | Enriches each card with `chat_name` |
-| [`+feed-group-query-item`](lark-im-feed-group-query-item.md) | Look up feed cards in a group by ID | Enriches each card with `chat_name` |
+| [`+feed-group-list`](#feed-group-list) | List your feed groups | Its `--page-all` correctly merges the live and soft-deleted lists. No enrichment |
+| [`+feed-group-list-item`](#feed-group-list-item) | List the feed cards inside a group | Enriches each card with `chat_name` |
+| [`+feed-group-query-item`](#feed-group-query-item) | Look up feed cards in a group by ID | Enriches each card with `chat_name` |
 
 The two `*-item` shortcuts resolve `chat_name` via a follow-up `chats/batch_query`, so they need `im:chat:read` in addition to `im:feed_group_v1:read`; `+feed-group-list` needs only `im:feed_group_v1:read`. All three are the **only** CLI surface for their methods — `list`, `list_item`, and `batch_query_item` have no raw command; full flags and response shapes live in the shortcut docs linked above.
+
+### +feed-group-list
+
+> Shortcut for `lark-cli im +feed-group-list`. List the caller's feed groups (tags) with auto-pagination that correctly merges both the live and soft-deleted lists.
+
+`+feed-group-list` is the only CLI surface for listing feed groups — there is no raw `feed.groups list` command. The list response carries two parallel arrays — `groups` (live) and `deleted_groups` (soft-deleted). The shortcut paginates this dual-list response correctly: its `--page-all` merges **both** arrays across pages (a naive single-array pager would silently drop one list's later pages). It adds no enrichment.
+
+#### Identity
+
+User-only. Run with `--as user`.
+
+#### Scopes
+
+- `im:feed_group_v1:read`
+
+#### Usage
+
+```bash
+# First page
+lark-cli im +feed-group-list --as user
+
+# Auto-paginate through all your feed groups (both live and deleted)
+lark-cli im +feed-group-list --as user --page-all
+
+# Within an update-time window
+lark-cli im +feed-group-list --as user --page-all \
+  --start-time 1767196800000 --end-time 1767200000000
+```
+
+#### Flags
+
+| Flag | Required | Description |
+|---|---|---|
+| `--page-size` | No | Records per page, 1–50 (default 50). Caps the combined `groups` + `deleted_groups` count, so a page may hold fewer live groups than the size suggests |
+| `--page-token` | No | Starting cursor, normally returned by a previous response |
+| `--page-all` | No | Auto-paginate and merge all pages (both lists) |
+| `--page-limit` | No | Max pages when `--page-all` is set, 1–1000 (default 20) |
+| `--start-time` | No | Update-time window start (Unix milliseconds as a decimal string) |
+| `--end-time` | No | Update-time window end (Unix milliseconds as a decimal string) |
+
+When `--page-token` and `--page-all` are supplied together, automatic pagination starts at that cursor and continues until exhaustion or `--page-limit`.
+
+#### Output
+
+JSON keeps the raw envelope; with `--page-all` both lists are returned fully merged:
+
+```json
+{
+  "groups": [
+    { "group_id": "ofg_xxx", "type": "normal", "name": "Releases", "rules": { "rules": [] } }
+  ],
+  "deleted_groups": [
+    { "group_id": "ofg_yyy", "type": "rule", "name": "Old", "rules": { "rules": [] } }
+  ],
+  "page_token": "",
+  "has_more": false
+}
+```
+
+> `page_size` counts live and deleted groups together, and the per-page count can be smaller still when entries are filtered — so never infer completeness from counts. Pagination is governed solely by `has_more`.
+
+#### See also
+
+- [lark-im-feed-groups.md](#im-feedgroups) — raw `feed.groups.*` APIs, enums, and rule guidance
+- [`+feed-group-list-item`](#feed-group-list-item) — list the feed cards inside one group
+- [`+feed-group-query-item`](#feed-group-query-item) — look up specific feed cards by ID
+
+### +feed-group-list-item
+
+> Shortcut for `lark-cli im +feed-group-list-item`. List the feed cards inside one feed group (tag), enriched with a readable `chat_name`.
+
+`+feed-group-list-item` is the only CLI surface for the `feed.groups.list_item` read API — there is no raw `feed.groups list_item` command. It resolves a human-readable `chat_name` for every feed card it returns: a v1 feed card's `feed_id` is always a chat ID (`oc_xxx`), so the shortcut issues a follow-up `POST /open-apis/im/v1/chats/batch_query` and injects `chat_name` into each entry of both `items[]` and `deleted_items[]`.
+
+#### Identity
+
+User-only. Run with `--as user`.
+
+#### Scopes
+
+Because chat-name resolution always runs, this shortcut needs **two** user scopes unconditionally:
+
+- `im:feed_group_v1:read` — to read the items
+- `im:chat:read` — to resolve names
+
+`chat_name` resolution always runs, so there is no single-scope, un-enriched path. For the other raw `feed.groups.*` methods, see [lark-im-feed-groups.md](#im-feedgroups).
+
+#### Usage
+
+```bash
+# First page, enriched with chat names
+lark-cli im +feed-group-list-item --as user --feed-group-id ofg_xxx
+
+# Auto-paginate through everything within a time window
+lark-cli im +feed-group-list-item --as user --feed-group-id ofg_xxx \
+  --page-all --start-time 1767196800000 --end-time 1767200000000
+```
+
+#### Flags
+
+| Flag | Required | Description |
+|---|---|---|
+| `--feed-group-id` | Yes | Feed group ID (`ofg_xxx`); path parameter |
+| `--page-size` | No | Records per page, 1–50 (default 50) |
+| `--page-token` | No | Starting cursor, normally returned by a previous response |
+| `--page-all` | No | Auto-paginate and merge all pages |
+| `--page-limit` | No | Max pages when `--page-all` is set, 1–1000 (default 20) |
+| `--start-time` | No | Update-time window start (Unix milliseconds as a decimal string) |
+| `--end-time` | No | Update-time window end (Unix milliseconds as a decimal string) |
+
+When `--page-token` and `--page-all` are supplied together, automatic pagination starts at that cursor and continues until exhaustion or `--page-limit`.
+
+#### Output
+
+JSON keeps the raw envelope and adds `chat_name` to each resolvable item:
+
+```json
+{
+  "items": [
+    { "feed_id": "oc_abc", "feed_type": "chat", "update_time": "1767196800000", "chat_name": "Release Team" }
+  ],
+  "deleted_items": [
+    { "feed_id": "oc_def", "feed_type": "chat", "update_time": "1767196800000", "chat_name": "Old Channel" }
+  ],
+  "page_token": "",
+  "has_more": false
+}
+```
+
+A feed card whose chat cannot be resolved (soft-deleted or no permission) simply omits `chat_name` — the command still exits 0. p2p (direct) chats also omit `chat_name`: the server returns an empty `name` for them (the client UI shows the partner's display name instead); if a label is needed, fetch the chat via `chats/batch_query`, read `p2p_target_id`, and resolve it with a contact lookup.
+
+#### See also
+
+- [lark-im-feed-groups.md](#im-feedgroups) — raw `feed.groups.*` APIs, enums, and rule guidance
+- [`+feed-group-list`](#feed-group-list) — list your feed groups
+- [`+feed-group-query-item`](#feed-group-query-item) — look up specific feed cards by ID
+
+### +feed-group-query-item
+
+> Shortcut for `lark-cli im +feed-group-query-item`. Look up specific feed cards inside one feed group (tag) by ID, enriched with a readable `chat_name`.
+
+`+feed-group-query-item` is the only CLI surface for the `feed.groups.batch_query_item` read API — there is no raw `feed.groups batch_query_item` command. It resolves a human-readable `chat_name` for every feed card it returns: a v1 feed card's `feed_id` is always a chat ID (`oc_xxx`), so the shortcut issues a follow-up `POST /open-apis/im/v1/chats/batch_query` and injects `chat_name` into each entry of both `items[]` and `deleted_items[]`.
+
+#### Identity
+
+User-only. Run with `--as user`.
+
+#### Scopes
+
+Because chat-name resolution always runs, this shortcut needs **two** user scopes unconditionally:
+
+- `im:feed_group_v1:read` — to read the items
+- `im:chat:read` — to resolve names
+
+`chat_name` resolution always runs, so there is no single-scope, un-enriched path. For the other raw `feed.groups.*` methods, see [lark-im-feed-groups.md](#im-feedgroups).
+
+#### Usage
+
+```bash
+lark-cli im +feed-group-query-item --as user \
+  --feed-group-id ofg_xxx --feed-id oc_a,oc_b
+```
+
+#### Flags
+
+| Flag | Required | Description |
+|---|---|---|
+| `--feed-group-id` | Yes | Feed group ID (`ofg_xxx`); path parameter |
+| `--feed-id` | Yes | Comma-separated chat IDs (`oc_xxx`); `feed_type` is fixed to `chat` |
+
+#### Output
+
+The command sends `{"items":[{"feed_id":"oc_a","feed_type":"chat"},{"feed_id":"oc_b","feed_type":"chat"}]}`, then enriches the response (`items[]` and `deleted_items[]`) with `chat_name` exactly as `+feed-group-list-item` does. There is no pagination for this method.
+
+A feed card whose chat cannot be resolved (soft-deleted or no permission) simply omits `chat_name` — the command still exits 0. p2p (direct) chats also omit `chat_name`: the server returns an empty `name` for them (the client UI shows the partner's display name instead); if a label is needed, fetch the chat via `chats/batch_query`, read `p2p_target_id`, and resolve it with a contact lookup.
+
+#### See also
+
+- [lark-im-feed-groups.md](#im-feedgroups) — raw `feed.groups.*` APIs, enums, and rule guidance
+- [`+feed-group-list`](#feed-group-list) — list your feed groups
+- [`+feed-group-list-item`](#feed-group-list-item) — list all feed cards in a group (paginated)
 
 ## Common Notes
 
@@ -240,7 +420,7 @@ Each element carries `group_id`, `type`, `name`, and (when defined) `rules`.
 
 ## list
 
-Shortcut-only: [`+feed-group-list`](lark-im-feed-group-list.md). Lists the caller's feed groups, optionally filtered by an update-time window. Its `--page-all` correctly merges the live (`groups`) and soft-deleted (`deleted_groups`) lists across pages. There is no raw command — flags and response shape are in the linked shortcut doc.
+Shortcut-only: [`+feed-group-list`](#feed-group-list). Lists the caller's feed groups, optionally filtered by an update-time window. Its `--page-all` correctly merges the live (`groups`) and soft-deleted (`deleted_groups`) lists across pages. There is no raw command — flags and response shape are in the linked shortcut doc.
 
 ## batch_add_item
 
@@ -320,11 +500,11 @@ Identical shape to `batch_add_item` — `failed_items[]` lists rows that did not
 
 ## batch_query_item
 
-Shortcut-only: [`+feed-group-query-item`](lark-im-feed-group-query-item.md). Looks up feed cards in a group by an explicit ID list and enriches each with `chat_name`. There is no raw command — flags and response shape are in the linked shortcut doc.
+Shortcut-only: [`+feed-group-query-item`](#feed-group-query-item). Looks up feed cards in a group by an explicit ID list and enriches each with `chat_name`. There is no raw command — flags and response shape are in the linked shortcut doc.
 
 ## list_item
 
-Shortcut-only: [`+feed-group-list-item`](lark-im-feed-group-list-item.md). Lists the feed cards inside a group (paginated, `--page-all` supported) and enriches each with `chat_name`. There is no raw command — flags and response shape are in the linked shortcut doc.
+Shortcut-only: [`+feed-group-list-item`](#feed-group-list-item). Lists the feed cards inside a group (paginated, `--page-all` supported) and enriches each with `chat_name`. There is no raw command — flags and response shape are in the linked shortcut doc.
 
 ## Enums
 
@@ -439,8 +619,8 @@ Per-`type` required-field legend:
 
 The three read methods are shortcut-only:
 
-- [`+feed-group-list`](lark-im-feed-group-list.md) — `im:feed_group_v1:read`
-- [`+feed-group-list-item`](lark-im-feed-group-list-item.md) / [`+feed-group-query-item`](lark-im-feed-group-query-item.md) — `im:feed_group_v1:read` **plus** `im:chat:read` (they always resolve `chat_name`)
+- [`+feed-group-list`](#feed-group-list) — `im:feed_group_v1:read`
+- [`+feed-group-list-item`](#feed-group-list-item) / [`+feed-group-query-item`](#feed-group-query-item) — `im:feed_group_v1:read` **plus** `im:chat:read` (they always resolve `chat_name`)
 
 If a required scope is missing, the CLI surfaces a hint such as agent platform grant `im:feed_group_v1:write`.
 

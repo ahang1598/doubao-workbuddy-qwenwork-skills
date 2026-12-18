@@ -962,7 +962,7 @@
         "E01S01-SHOT006"
       ],
       "batch_id": "",
-      "tool_mode": "media_to_video",
+      "generation_path": "media_reference",
       "model": "seedance 2.0 fast",
       "source_video_file": "",
       "edit_verification": null,
@@ -1033,6 +1033,8 @@
 
 完整模式填写 `project_data_card_revision` 和 `storyboard_manifest`。轻量模式不创建这两个上游文件，因此在视频 manifest 中将对应字段留空；它改为通过请求快照记录 `episodes/ep_1/02_分镜/分镜_完整分镜表_ep_1.md` 和实际使用的 Prompt 路径，以维持生成追溯。
 
+`segments[].generation_path` 只能为 `text`、`image`、`media_reference`、`single_video_edit`，必须与本次真实输入组合一致；任务类型由模型从 Prompt 推断，请求中不另设 `task_type`。`displayed_parameter_table.task_type` 仅作为确认展示的历史兼容记录保留。
+
 生成目标沿用 `video.md` 实际职责，不为每段补钩子或闭环。返回后保存登记并直接交付，不播放/试听、不写质检报告或 observed seam。只有后续调用所需尾帧才提取并记录真实来源，不能用更早帧冒充实际尾态。
 
 `segments[].status`：`planned` 是待执行计划；规划准备期间 Prompt 可暂空，但取得本批生成确认前必须由 mainagent 写好完整正文，依赖后段写好完整 Prompt 模板与接续要求。依赖未就绪时，真实输入及实际提交请求快照可暂空，不能据此延后正文创作或伪造素材。`generated` 是工具真实完成并保存结果；`blocked` 是真实失败或当前应具备的必要输入无法取得；按已声明依赖等待前段结果时仍保留 `planned`，不能把等待写成 `generated`。旧项目 `candidate|accepted|rejected` 可按历史意义读取，不能要求新产物先经接受才能拼接，也不为未审片降级候选。
@@ -1056,7 +1058,7 @@ Prompt 由主 Agent 对照分镜直接撰写并审读，具体五层写法与完
 
 多个独立轻量项目同属一次真实生成确认时，先逐条展示各自参数、内容和完整人声，并明确本次共同批次范围；各项目保留独立且唯一的 `confirmation_id`，引用同一真实 `interaction_ask_call_id`、确认结果与时间。每份 manifest 的数量和范围只登记本项目在当前批次的实际片段，`final_parameters_text` 保留含全部当前任务的实际展示原文；不为共同确认虚构多次工具调用。总任务上限按一次真实确认跨项目合计，不能靠拆 manifest 绕过；轻量首次沿用同次规划列表与全片预览，不追加一套批次展示。
 
-`text_to_video` 不得登记媒体输入；`image_to_video` 只登记图片；`media_to_video` 至少登记一类真实图片、音频或视频输入，并按 `video.md` 核对实际 schema；长视频普通续段默认 `video_inputs: []`，只登记实际传入的尾帧、本段必要图片和音频。上一段视频的来源追溯不等于本次工具输入，不为满足路由补传视频。`video_edit` 必须登记真实源视频，在请求中按 `video.md` 锁定原比例、源时长及不足 4 秒输入的已确认例外和授权编辑范围，真实输出只保留工具返回事实。不要求生成后探测 `output_duration_s`、`duration_preserved` 等自填证明；旧 `edit_verification` 仅保留为历史记录。
+`generation_path` 与媒体输入必须一致：`text` 不得登记媒体输入；`image` 只登记图片；`media_reference` 至少登记一类真实图片、音频或视频输入，并按 `video.md` 核对实际 schema；长视频普通续段默认 `video_inputs: []`，只登记实际传入的尾帧、本段必要图片和音频。上一段视频的来源追溯不等于本次工具输入，不为满足路由补传视频。`single_video_edit` 必须登记真实源视频，在请求中按 `video.md` 锁定原比例、源时长及低于工具真实最短时长时的已确认例外和授权编辑范围，真实输出只保留工具返回事实。不要求生成后探测 `output_duration_s`、`duration_preserved` 等自填证明；旧 `edit_verification` 仅保留为历史记录。
 
 每集首个 segment 的集内 `incoming_seam` 均写 `START/not_applicable`，仅表示本集没有前一段。`ep_2` 及以后各集的首个 segment 另将 `incoming_episode_seam` 写成 `episode_seams.json` 对应 `EPSEAMxxx` 的完整快照；`ep_1` 首段及非首段的该字段写 `null`。每个视频批次中的同名字段必须与该快照一致；集内 `START` 不能豁免跨集真实事实、参考输入与连续性核验。
 

@@ -10,34 +10,38 @@
   'tertiaryColor': '#F4EFE6'
 }}}%%
 flowchart TD
-    Title["self-instruct 系数据训练小模型：三条改造路线与一条反证"]
-    Core["2023 年以来，自生成指令数据要怎样改造才能在 1B–13B 小模型上真正换来 benchmark 提升？"]
+    Title["Mamba 研究脉络：从选择性 SSM 到跨模态应用与能力边界"]
+    Core["Mamba 能否以线性复杂度替代或补充 Transformer？"]
     Title --> Core
     classDef title fill:#F4EFE6,stroke:#9A7B4F,color:#1F2933,stroke-width:1px
     classDef core fill:#E8EEF6,stroke:#2F5D8C,color:#102A43,stroke-width:1.5px
     classDef theme fill:#E6F0EA,stroke:#3B7C6E,color:#1F2933,stroke-width:1px
     class Title title
     class Core core
-    N1[["规模与多样性优先（LaMini-LM） (R1 R2)"]]
+    N1[["理论谱系：S4→Mamba→Mamba-2 (R1 R2 R3)"]]
     class N1 theme
-    N2[["改指令生成器（Evol-Instruct / Ada-Instruct） (R3 R4 R7)"]]
+    N2[["语言模型与混合架构 (R2 R6 R13)"]]
     class N2 theme
-    N3[["换种子来源（OSS-Instruct / Magpie） (R5 R6)"]]
+    N3[["视觉骨干与扫描设计 (R9 R10 R7 R8)"]]
     class N3 theme
-    N4[["配比与规模边界（Tülu / Ensemble-Instruct） (R8 R9)"]]
+    N4[["视频与多模态 (R10 R14)"]]
     class N4 theme
-    N5[["人类指令不可替代（反证） (R10)"]]
+    N5[["医学影像与科学时序 (R11 R12)"]]
     class N5 theme
+    N6[["效率、内核与硬件 (R3 R10)"]]
+    class N6 theme
+    N7[["能力边界与反证 (R4 R5 R7 R8)"]]
+    class N7 theme
     Core -->|引出| N1
-    Core -->|引出| N2
-    Core -->|引出| N3
-    Core -->|引出| N4
-    Core -->|引出| N5
-    N4 -->|限定| N1
-    N4 -->|限定| N2
+    N1 -->|扩展| N2
     N1 -->|扩展| N3
-    N2 -->|分化| N3
-    N3 -->|补充| N2
-    N5 -->|反驳| N1
-    N5 -->|限定| N3
+    N1 -->|扩展| N5
+    N2 -->|限定| N7
+    N3 -->|质疑| N7
+    N4 -->|沿用| N3
+    N5 -->|补充| N3
+    N6 -->|限定| N2
+    N7 -->|反驳| N2
+    N2 -->|分化| N4
+    N3 -->|融合| N5
 </whiteboard>

@@ -1,5 +1,5 @@
 {
-  "topic": "2023年以来基于 self-instruct 类自生成指令数据、训练小模型并做 benchmark 评测的 instruction tuning 论文",
+  "topic": "Mamba（选择性状态空间模型）研究全景",
   "current_stage": "done",
   "completed": [
     "literature-scout",
@@ -8,5 +8,5 @@
   ],
   "last_blocked": null,
   "requirement_checklist": "C:\\Users\\15805\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.skills\\doubao-academic-researcher\\.workflow\\requirement_checklist.json",
-  "updated_at": "2026-11-20T08:50:48+00:00"
+  "updated_at": "2026-12-17T12:38:01+00:00"
 }

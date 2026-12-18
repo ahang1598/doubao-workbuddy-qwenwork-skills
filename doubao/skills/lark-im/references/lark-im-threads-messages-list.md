@@ -100,7 +100,7 @@ lark-cli im +threads-messages-list --thread omt_xxx --page-token <PAGE_TOKEN>
 
 Thread replies are rendered into human-readable text. Standalone image messages render as `[Image: img_xxx]`; images embedded in a rich-text `post` render as `![Image](img_xxx)`. `folder` replies are expanded one level (children rendered inside a `<folder ...>` tag); by default resource binaries are **not** downloaded.
 
-Pass `--download-resources` to download every eligible resource (image/file/audio/video/media + post-embedded, excluding stickers) into `./lark-im-resources/` in one pass and attach a `resources` block to each reply (see [message enrichment](lark-im-message-enrichment.md#resource-auto-download---download-resources-opt-in)). Otherwise download individual resources manually through `im +messages-resources-download` (see [lark-im-messages-resources-download](lark-im-messages-resources-download.md)).
+Pass `--download-resources` to download every eligible resource (image/file/audio/video/media + post-embedded, excluding stickers) into `./lark-im-resources/` in one pass and attach a `resources` block to each reply (see [message enrichment](lark-im-message-enrichment.md#resource-auto-download---download-resources-opt-in)). Otherwise download individual resources manually through `im +messages-resources-download` (see [lark-im-messages-resources-download](../SKILL.md#im-messages-resources-download)).
 
 ## Common Errors and Troubleshooting
 
@@ -113,4 +113,4 @@ Pass `--download-resources` to download every eligible resource (image/file/audi
 ## References
 
 - [lark-im](../SKILL.md) - all message-related commands
-- [lark-im-chat-messages-list](lark-im-chat-messages-list.md) - fetch conversation messages (source of `thread_id`)
+- [lark-im-chat-messages-list](../SKILL.md#im-chat-messages-list) - fetch conversation messages (source of `thread_id`)

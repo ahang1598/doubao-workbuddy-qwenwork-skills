@@ -1,0 +1,27 @@
+{
+  "logic_title": "Mamba 研究脉络：从选择性 SSM 到跨模态应用与能力边界",
+  "core_question": "Mamba 能否以线性复杂度替代或补充 Transformer？",
+  "nodes": [
+    {"id": "M1", "label": "理论谱系：S4→Mamba→Mamba-2", "evidence": ["R1", "R2", "R3"]},
+    {"id": "M2", "label": "语言模型与混合架构", "evidence": ["R2", "R6", "R13"]},
+    {"id": "M3", "label": "视觉骨干与扫描设计", "evidence": ["R9", "R10", "R7", "R8"]},
+    {"id": "M4", "label": "视频与多模态", "evidence": ["R10", "R14"]},
+    {"id": "M5", "label": "医学影像与科学时序", "evidence": ["R11", "R12"]},
+    {"id": "M6", "label": "效率、内核与硬件", "evidence": ["R3", "R10"]},
+    {"id": "M7", "label": "能力边界与反证", "evidence": ["R4", "R5", "R7", "R8"]}
+  ],
+  "edges": [
+    {"source": "core", "target": "M1", "relation": "引出"},
+    {"source": "M1", "target": "M2", "relation": "扩展"},
+    {"source": "M1", "target": "M3", "relation": "扩展"},
+    {"source": "M1", "target": "M5", "relation": "扩展"},
+    {"source": "M2", "target": "M7", "relation": "限定"},
+    {"source": "M3", "target": "M7", "relation": "质疑"},
+    {"source": "M4", "target": "M3", "relation": "沿用"},
+    {"source": "M5", "target": "M3", "relation": "补充"},
+    {"source": "M6", "target": "M2", "relation": "限定"},
+    {"source": "M7", "target": "M2", "relation": "反驳"},
+    {"source": "M2", "target": "M4", "relation": "分化"},
+    {"source": "M3", "target": "M5", "relation": "融合"}
+  ]
+}

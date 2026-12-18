@@ -1,37 +1,77 @@
 {
-  "topic": "2023 年以来基于 self-instruct（自生成指令数据）做 instruction tuning、训练小模型并完成 benchmark 评测的论文",
+  "topic": "Mamba（选择性状态空间模型）研究全景：架构演进、跨模态应用与能力边界",
   "requirements": [
     {
       "id": "R1",
-      "requirement": "找出 2023 年以来在 instruction tuning 上用 self-instruct 方法（Self-Instruct 原范式及 Evol-Instruct / OSS-Instruct / Magpie 等自生成指令数据变体）生成训练数据、训练小模型（参数量约 1B–13B）的论文",
+      "requirement": "梳理 Mamba 及状态空间模型的理论谱系与核心机制（S4→Mamba→Mamba-2）",
       "priority": "main",
       "in_scope": "yes",
-      "carrier": "六、主题章节（按三条路线分）+ 文献清单表",
-      "resolution": "六、主题章节（一）–（三）逐条列出并分析；第十一节参考文献第 1–10 条"
+      "carrier": "六、主题章节（一），并对应三、文献多维地图 A 行",
+      "resolution": "六（一）已展开 S4→Mamba→Mamba-2 的机制谱系，并在三中列为 A 行"
     },
     {
       "id": "R2",
-      "requirement": "每篇入选论文须核实确实做了 benchmark 评测（给出评测 benchmark 名称与结果方向），不能只是人工偏好比较",
+      "requirement": "覆盖 Mamba 在语言模型与混合架构中的表现与证据",
       "priority": "main",
       "in_scope": "yes",
-      "carrier": "文献清单表「评测 benchmark」列 + 各主题章节正文",
-      "resolution": "第三节文献多维地图表与（一）（二）（三）对比表的「评测方式 / benchmark」列，主题章节正文逐篇给出 benchmark 名称"
+      "carrier": "六、主题章节（二）",
+      "resolution": "六（二）已用 8B 受控对比、Jamba、蒸馏与 Nemotron-H 证据展开"
     },
     {
       "id": "R3",
-      "requirement": "区分「严格复现 Self-Instruct 流水线」与「self-instruct 类自生成数据」两条路线，并标出不符合条件的边界工作（如只训 65B/175B 大模型、或只有人工评测无 benchmark）",
-      "priority": "secondary",
+      "requirement": "覆盖视觉骨干、视频与多模态应用",
+      "priority": "main",
       "in_scope": "yes",
-      "carrier": "第四、研究视角与本文结构 导航段 + 七、争议与开放问题中的「边界判定」",
-      "resolution": "四、研究视角与本文结构的分类轴说明；七、争议与开放问题末尾「条件不完全满足的边界工作」清单（6 篇）"
+      "carrier": "六、主题章节（三）（四）",
+      "resolution": "六（三）（四）已分别覆盖视觉骨干、视频与多模态"
     },
     {
       "id": "R4",
-      "requirement": "给出该方向现阶段的研究现状判断：共识、争议、明显空白，供选题参考",
+      "requirement": "覆盖医学影像与时间序列等长序列应用",
       "priority": "secondary",
       "in_scope": "yes",
-      "carrier": "一、核心结论 + 七、争议与开放问题 + 八、可研究的方向",
-      "resolution": "一、核心结论 6 条判断；七、争议与开放问题；八、可研究的方向 5 条"
+      "carrier": "六、主题章节（五）",
+      "resolution": "六（五）已覆盖 U-Mamba、SegMamba、医学 SSM 综述、3D 分析、S-Mamba、FMamba"
+    },
+    {
+      "id": "R5",
+      "requirement": "梳理效率、硬件与部署层面的证据",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "六、主题章节（六）",
+      "resolution": "六（六）已覆盖 Mamba-2、MARCA、GPU 训练刻画与效率综述"
+    },
+    {
+      "id": "R6",
+      "requirement": "呈现批评、反证与能力边界（copying、state tracking、视觉必要性）",
+      "priority": "main",
+      "in_scope": "yes",
+      "carrier": "六、主题章节（七）与七、争议与开放问题",
+      "resolution": "六（七）与第七节已呈现 TC0、copying、recency 与视觉必要性反证"
+    },
+    {
+      "id": "R7",
+      "requirement": "给出可研究方向与代表性论文清单（不少于30篇，含近三年）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "八、可研究的方向与十一、参考文献",
+      "resolution": "第八节给出 5 条可研究方向，第十一节列出 42 篇含链接文献"
+    },
+    {
+      "id": "R8",
+      "requirement": "产出3-6段连续文献综述示例正文",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "十、完整文献综述参考稿",
+      "resolution": "第十节已给出 5 段、约 2150 字的连续综述示例"
+    },
+    {
+      "id": "R9",
+      "requirement": "中文撰写，正文作者-年份夹注，文末参考文献逐条附链接",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "全篇格式",
+      "resolution": "全篇中文，正文作者-年份夹注，文末 42 条均附原文链接"
     }
   ]
 }
