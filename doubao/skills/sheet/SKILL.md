@@ -1,6 +1,6 @@
 ---
 name: sheet
-version: 4.2.5
+version: 4.2.8
 description: "表格全场景（本地Excel/CSV与飞书/doubao在线表格）：创建、读写、分析、计算、财务建模、语义处理、可视化与美化。若用户上传附件、提供表格链接/token，或要求任何表格操作，必须加载。"
 metadata:
   requires:
@@ -117,7 +117,6 @@ metadata:
 | **通用** | 需要读取或处理已有表格的内容（附件 / 飞书链接）——编辑、整理、补齐、分析、汇总、生成结果表都算（不含纯文件级操作） | `references/guide-execution-flow.md`——需要写入结果且用户没点落点时写新 sheet、原 sheet 一张不删，已有表 + 新数据 = **追加**、原有行一行不丢；用户点名要就地改 / 补齐 / 替换 / 删除时，按其授权在原表改 |
 | 通用 | 表内承载财务数据（营收 / 成本 / 利润 / 损益 / 现金流 / 估值 / DCF / 三张表 / 预算 / 税务 / 纳税 / 发票 / 审计 / 折旧 / 资产 / 负债 / 固定资产 / 无形资产 / 贷款 / 债券 / 利率 / 投资 / 薪酬 / 研发费用 / 招待费 / 捐赠 / EBITDA / IRR / NPV / LBO 等） | `references/ref-financial-modeling-standards.md` |
 | 通用 | 文本语义抽取 / 归类 / 打标 / 汇总 | 按「语义结果质量」处理 |
-| 通用 | 要输出数据分析报告 | `references/template-report.md` |
 | **飞书** | 写飞书公式之前 | `references/lark-sheets-formula-translation.md`（飞书函数与 Excel 有差异） |
 | 飞书 | 用户明确要求诊断公式 | `references/lark-sheets-formula-verify.md` |
 | 飞书 | 动作涉样式 / 美化 / 行高列宽 / 数字格式 | `references/lark-sheets-visual-standards.md`——⚠️ 其美化标准只适用于**从零新建的表**和**用户点名要美化的范围**；改已有表时**样式守恒**，原表行高 / 列宽 / 对齐 / 颜色 / 字体是基线，未被要求调整的一项不动，套用即破坏原格式 |
@@ -135,7 +134,7 @@ metadata:
 | 你要做的事 | ✅ 正确写法 | 操作参考（标准模式动手前读） |
 | --- | --- | --- |
 | 读数据 | `+csv-get`（纯值/CSV）、`+cells-get`（公式/样式/批注）<br>**默认读全量**，不必分页；结果过大时自动落盘，按回执的 `output_path` 读文件 | 读 `references/lark-sheets-read-data.md` |
-| 写入数据 | `+csv-put`（无类型歧义纯文本）、`+table-put`（typed；量值/真日期；标签/编号/前导零/文本数字用 object，禁裸 csv-put）、`+cells-set`（公式/富写入；多个区域合入 `--writes`，按数据量分批提交，仅补内容不带样式；模板内容与样式均可覆盖时才用 `--copy-to-range`）、`+cells-set-style`（样式）、`+cells-set-image`（单元格图片） | 读 `references/lark-sheets-write-cells.md` |
+| 写入数据 | `+csv-put`（无类型歧义纯文本）、`+table-put`（typed；量值/真日期；标签/编号/前导零/文本数字用 object，禁裸 csv-put）、`+cells-set`（公式/富写入；多个区域合入 `--writes`，按数据量分批提交，仅补内容不带样式；模板内容与样式均可覆盖时才用 `--copy-to-range`）、`+cells-set-style`（样式）、`+cells-set-image`（单元格图片；批量插图按宿主执行限制分段处理，不在单个长脚本中持续写入） | 读 `references/lark-sheets-write-cells.md` |
 | 格式继承（新列/新行） | 物理插行 / 插列用 `+dim-insert --inherit-style before\|after`；新区域用 `+range-copy --paste-type formats` 先铺样式再写值；已有格仅补内容时保留原样式，用户要求复制格式时才套模板 | 读 `references/lark-sheets-range-operations.md`；插行插列再读 `references/lark-sheets-sheet-structure.md` |
 | 查询 / 设置用户指定的字体 | 先用 `+font-list --output-path ./fonts.json` 按名称或别名匹配目标样式，再用其 `styles[].write_value` 写入（原名与之一致时原样保留，含中文，不擅自换字体） | 读 `references/lark-sheets-workbook.md` |
 | 工作簿操作 | `+workbook-create`、`+workbook-info`、`+workbook-import`、`+sheet-copy`、`+revision-get`、`+workbook-export`；读取导入回执的 `data.extra`，有合适方案时优先考虑替代，不强制替换；可交完整 Excel 或双交并说明差异 | 读 `references/lark-sheets-workbook.md` |
@@ -161,7 +160,7 @@ metadata:
 
 1. **最小改动**：按坐标和属性界定授权；补值不重刷原格式，美化不清理原文本或改写公式；恢复公式使用改前表达式，不以 CSV 显示值回填公式区。用户没点名要删 / 改名 / 隐藏时，已有 Sheet 一张不动；补齐只写空格，已有空格的底色 / 边框 / 验证也保留，不因填完内容清除原提示色。填写模板保留行标签与字段列序，不为说明来源擅自扩列或合并待填区。
 2. **目标子表**：先确认真实末行与目标区域；多级表头结合上层标题、子标题与合并范围定位字段，不只按底层同名标题匹配。未点名子表时只从 `resource_type=sheet && is_hidden=false` 的可见网格候选里选，唯一才自动使用，多张不得按 index 猜。涉及“所有 / 每个 sheet”时先 `+workbook-info` 列全再逐个处理；读取其他子表不扩大修改范围。回写要按行号定位时取 `row_indices`（或加 `--include-row-prefix` 读 `[row=N]`），`cells-get` 的样式字段与值分开处理。
-3. **公式计算**：可推导值默认写落格公式，用户明确要求固定结果时写值；其余数值计算引用源格，不将 Python 计算值硬编码回填。按字段、阈值边界（以上/至少=`>=`，超过/大于=`>`）、单位/时区与完整源范围编写公式。AI 公式按 `lark-sheets-ai-formula-monitoring` 分流：无需 AI 真值时写入成功即可交付；需 AI 真值时等待计算完成再读取结果，原位编辑按映射回写 AI 值。pending 不据此静态回退。
+3. **公式计算**：可推导值默认写落格公式，用户明确要求固定结果时写值；其余数值计算引用源格，不将 Python 计算值硬编码回填。按字段、阈值边界（以上/至少=`>=`，超过/大于=`>`）、单位/时区与完整源范围编写公式。AI 公式按 `references/lark-sheets-write-cells.md` 的「依赖 AI 公式结果时取值与回写」执行：无需 AI 真值时写入成功即可交付；需 AI 真值时等待计算完成再读取结果，原位编辑按映射回写 AI 值。pending 不据此静态回退。
 4. **完整继承样式**：新增行列时禁止只读值只写值——原表字体、对齐、底色（含奇偶行交替）、四边框都延续到新区域。**物理插入行 / 列**用 `+dim-insert --inherit-style before|after`（原生继承，比补刷可靠）；**新区域或用户要求复制格式时**用 `+range-copy --paste-type formats`；已有格仅补内容时保留原样式。非规则样式继承用 `+cells-get --include style` 读源区样式随值写回。无论走哪条路径，新增区域优先沿用源区行高列宽，已适配的不重设；行高不随样式继承，确需补齐时用 `+rows-resize` 一次设置，合并与跨列标题按原布局延续。详见 `references/lark-sheets-write-cells.md`。
 5. **原子操作**：排序用 `+range-sort`，`--range` 覆盖完整记录宽度，先按表头确定业务主键及优先级，再写入 `--sort-keys`；自定义等级用辅助键，不改原标签；删除记录用 `+dim-delete`，清空内容 / 格式才用 `+cells-clear`；禁止读值后用 `+csv-put` 覆盖来模拟排序 / 删除。仅跨类型且有顺序依赖时才用 high-risk `+batch-update`。
 6. **标色分流**：数据变化后应自动重算的高亮 / 标红用条件格式——凡按值 / 规则决定哪些格上色的都算，哪怕只标一次；静态样式只用于用户逐个点名的单元格或人工判断的结果，装饰性美化按视觉规范。两条路径取色字段用同一判据：用户中文语境下的"标红 / 染色 / 标记"指**单元格背景色**，"文字红 / 字体红 / 把字变红"才用字体色，默认无说明时选背景色。
@@ -185,14 +184,15 @@ metadata:
 
 1. **spreadsheet 定位（必填）**：`--url`（解析 `/sheets/`、`/spreadsheets/`、`/wiki/` 三种链接；wiki 链接自动定位背后的电子表格）与 `--spreadsheet-token`（裸 token）二选一。**例外**：`+workbook-create` / `+workbook-import` 产出**还不存在**的表，不接受任何定位 flag。
 2. **sheet 定位**：支持 `--sheet-id` / `--sheet-name` 的命令按入参说明选一种；是否必填由该命令规定。徽章 `公共：URL/token（无 sheet 定位）` 指 URL/token 这一组只定位工作簿、不定位子表；命令仍可另有 `--sheet-id` / `--sheet-name` 参数，按该命令说明使用。
-   - ⚠️ **不确定 sheet 名时禁止猜 `Sheet1`**：除非对话或上下文已出现具体值，第一步先 `+workbook-info` 拿 `sheets[].sheet_id/title` 再选——中文表的子表常叫"数据"/"工作表 1"/业务名，猜名大概率撞 `sheet not found`。
+   - ⚠️ **不确定 sheet 名时禁止猜 `Sheet1`**：仅当目标子表和读取范围已明确、只需显示值时，才可跳过结构查询直接 `+csv-get`；原始值用 `+cells-get --value-render-option raw_value`（需配套新版 CLI，默认仍是显示值，不能恢复源数据已丢失的精度），公式表达式用 `+cells-get --include formula`，单元格样式用 `+cells-get --include style`，合并信息用 `+sheet-info --include merges`。尚需了解结构才能确定目标、范围或后续处理方式时，先 `+workbook-info`；URL 带子表 ID 不代表这些信息已齐备。
+   - **已知目标始终显式选表**：用户点名或已确认的目标优先；仅当链接所指子表就是本次目标时，才复用 URL 的 `?sheet=<id>` 填 `--sheet-id`，兼容 Skill 与 CLI 独立升级。不能把当前打开的标签当作用户指定的修改或删除对象。仅在命令明确支持 URL 选表时（如配套新版 CLI 的 `+csv-get` / `+cells-get`），显式 `--sheet-id` / `--sheet-name` 优先于 URL，均未提供才自动选择唯一可见网格子表；不能套用到所有命令。`+sheet-delete` 必须显式选择；`+table-get` 省略子表参数会读取所有子表，不按 URL 的 `?sheet=` 限定。`--dry-run` 不联网选表，跨版本调用显式传入目标。
    - ⚠️ **要求 sheet 定位的命令，`--range` 里的 `Sheet1!` 前缀不能替代它**：仍须传 `--sheet-id` / `--sheet-name`。
    - ⚠️ **A1 引用含 `!` 时整段用单引号包裹**（`--range 'Sheet1!A1:B2'`，挡 bash history expansion；别用 `set +H`，sh/dash 下非法）。sheet 名要在 A1 里内层再包单引号时用 `'\''` 转义。
    - **不接受 sheet 定位的命令**：工作簿级（`+workbook-info` / `+sheet-list` / `+font-list` / `+sheet-create` / `+revision-get` / `+changeset-get` / `+history-list|revert|revert-status`）、批量与整表级（`+batch-update` / `+batch-chart-create|update` / `+cells-batch-clear` / `+styles-put` / `+dropdown-update|delete`），以及子表名写在 payload 里的 `+table-put`。`+workbook-export` 只接 `--sheet-id`（无 `--sheet-name`），`+pivot-create` 用 `--target-sheet-id/name`（XOR，可都不传）。本行是速记，完整定位约束见对应 reference。
 
 ```bash
-# +csv-get 要求两组定位（占位符别原样填；表名先 +workbook-info 查）
-lark-cli sheets +csv-get --url "https://.../sheets/shtXXX" --sheet-name "<真实表名>" --range "A1:F30"
+# 目标子表和读取范围已明确，仅取显示值
+lark-cli sheets +csv-get --url "https://.../sheets/shtXXX?sheet=<子表ID>" --sheet-id "<子表ID>" --range "A1:F30"
 ```
 
 #### 系统 flag

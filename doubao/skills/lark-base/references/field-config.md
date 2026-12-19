@@ -202,7 +202,7 @@ Object（对象字段）仍为 `not_support`。Stage 使用原生 `type:"stage"`
 
 完成某个业务阶段前必须填写字段时，将该阶段设为普通节点 `stage_type:"Default"`，在该节点配置 `transition_rule.type:"Condition"` 和本表字段名数组 `required_fields`（`[]` 表示无必填要求）。需要完成前校验的业务阶段保留为普通节点，再接 `EndDone` / `EndCancel` 终态；终态本身不支持必填拦截，即使回读有 `required_fields` 也不生效。
 
-数值公式可用 `style:{"type":"number","precision":2,"percentage":true}`，普通数值 precision 0..4（默认 2），percentage=true 时百分比 precision 仅接受 0 或 2。percentage 默认 false；非数值结果拒绝该样式。0.25 保留数值并显示25.00%；省略保留，null恢复自动。完整写入协议见 [公式字段](lark-base-field-formula.md)。条码允许 `allowed_edit_modes:{"manual":false,"scan":true}`，仅v3写入返回SCAN_ONLY且该字段不写；旧v1仍可手写，不宣称全API限制。普通附件capture为[]或["environment","user"]，媒体accepted_file_types为image/video；省略保留，[]解除，来源与媒体类型独立。非移动上传MOBILE_ONLY，签字保护不变。配置后独立回读并验证真实填写/上传，不把文件选择器或暂存上传成功当提交强校验。
+数值公式可用 `style:{"type":"number","precision":2,"percentage":true}`，普通数值 precision 0..4（默认 2），percentage=true 时百分比 precision 仅接受 0 或 2。percentage 默认 false；非数值结果拒绝该样式。0.25 保留数值并显示25.00%；省略保留，null恢复自动。完整写入协议见 [公式字段](lark-base-field-formula.md)。条码允许 `allowed_edit_modes:{"manual":false,"scan":true}`，仅v3写入返回SCAN_ONLY且该字段不写；旧v1仍可手写，不宣称全API限制。普通附件仅移动端拍摄用字段**顶层** `capture:["environment","user"]`（只接受 `[]` 或 environment、user 两个都给），经 `+field-update --json` 写；不要放进 style/property、不要加 upload_source/mobile_only，也不要走 `+form-questions-*`（题目通道会把 capture 清空且不收该参数）；完整步骤见 [表单题目·仅移动端拍摄](form-questions.md#仅移动端拍摄普通附件题只能手机拍照上传现场拍摄)。媒体 `accepted_file_types` 为 image/video，省略保留，[]解除，与 capture 相互独立。非移动上传MOBILE_ONLY，签字保护不变。配置后独立回读并验证真实填写/上传，不把文件选择器或暂存上传成功当提交强校验。
 
 ## 易错点
 

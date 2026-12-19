@@ -22,6 +22,8 @@ def _reference(value, sheet_name):
     if column > 16384 or row > 1048576:
         raise ValueError('input reference exceeds Excel bounds')
     sheet = value.rsplit('!', 1)[0] if '!' in value else quote_sheetname(sheet_name)
+    if not sheet.startswith("'"):
+        sheet = quote_sheetname(sheet)
     return sheet + '!' + absolute_coordinate(address.upper())
 
 

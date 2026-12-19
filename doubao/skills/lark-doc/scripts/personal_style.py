@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """捕获 writing-references 输出，仅依赖 Python 标准库。
 
-从用户可写任务目录运行：python "/绝对路径/lark-doc/scripts/personal_style.py" --limit 12000
+从用户可写任务目录运行：python "/绝对路径/lark-doc/scripts/personal_style.py" --query "搜索优化 研发 周报 进展 问题 下周计划" --limit 12000
 LIMIT 按 Python 字符数计；>= LIMIT 时保存至当前工作目录下的相对目录。
 LIMIT 是原始输出的落盘触发阈值，不保证摘要总长度小于此值。
 原始文件保存所捕获的 stdout/stderr 合并流的原始字节，不重排 JSON。
@@ -42,14 +42,17 @@ class CliNotFoundError(RuntimeError):
     """lark-cli 不在 PATH 中。"""
 
 
-def execute_cli():
+def execute_cli(query=None):
     cli_path = shutil.which("lark-cli")
     if cli_path is None:
         raise CliNotFoundError("未找到 lark-cli，请确认已安装并加入 PATH。")
+    cli_args = list(CLI_ARGS)
+    if query is not None:
+        cli_args.extend(["--extra-param", json.dumps({"query": query})])
     # 直接调用可执行程序，无需额外启动 Bash/PowerShell。
     # 在 Python 内捕获，避免原始大输出先进入外部工具的显示/截断环节。
     return subprocess.run(
-        [cli_path, *CLI_ARGS],
+        [cli_path, *cli_args],
         check=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -167,16 +170,19 @@ def render_output(raw_bytes, limit, output_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--query", help="本次写作需求的关键词（空格分隔，保留关键信息，不超过 200 字，非空字符串）")
     parser.add_argument("--limit", type=int, default=LIMIT, help="长度阈值（字符数）")
     parser.add_argument("--output-dir", type=Path, default=Path("writing_references_tmp"),
                         help="相对于运行时当前工作目录的保存目录")
     args = parser.parse_args()
+    if args.query is not None and not args.query.strip():
+        parser.error("--query 必须为非空字符串")
     if args.limit <= 0:
         parser.error("--limit 必须大于 0")
     if args.output_dir.is_absolute():
         parser.error("--output-dir 必须为相对路径")
     try:
-        completed = execute_cli()
+        completed = execute_cli(args.query)
         output = render_output(completed.stdout, args.limit, args.output_dir)
         sys.stdout.buffer.write(output)
         sys.stdout.buffer.flush()

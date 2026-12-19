@@ -13,6 +13,21 @@
 - `dbx init <name> --app` 创建工程并安装前端依赖（选项见 `dbx init --help`）；Kit 无需加入前端依赖，在首次 `dbx dev --app` 时由 CLI 按需安装。遇到权限错误时先处理报错路径权限再重跑。
 - 初始化工程已接入支持匿名工具发现的官方咖啡菜单远程 MCP 示例（同步配置了根目录 `mcp.json`、`plugin.json` 与 `com.doubao/app/manifest.yaml`）。用 `dbx upload` 保存并安装测试版，手动开启「调试模式」后，在豆包工作会话发送“打开咖啡菜单”即可验证出卡。
 - `package.json` 声明前端依赖，随包提供对应锁文件，已有项目沿用自身包体系和版本。Hooks 从 `@doubao-dev/framework` 导入，端能力从 `@doubao-dev/framework/api` 导入。
+- `dbx upload` 打包 `com.doubao/app/` 时默认仅排除各级 `node_modules/` 及硬护栏（`.git`、`.dbx`、`.env*`、`.DS_Store`/`Thumbs.db`、符号链接等）。如需额外排除或反选补回文件，在 `com.doubao/app/doubao.config.ts` 中配置 `cloudBuild.ignore`（相对 `com.doubao/app/` 的 POSIX glob，支持 `!` 反选，按数组顺序后写覆盖前写；硬护栏不可反选，`package.json` 和 `manifest.yaml` 不可忽略）：
+
+```ts
+export default {
+  cloudBuild: {
+    ignore: [
+      'dist/**', // 额外排除构建产物
+      'src/fixtures/**', // 额外排除测试素材
+      '!dist/keep/', // 先反选目录本身
+      '!dist/keep/**', // 再反选目录下文件
+      'dist/keep/**/*.map' // 剔除 sourcemap
+    ]
+  }
+};
+```
 
 `com.doubao/app/src/app.config.ts` 示例：
 
@@ -111,7 +126,7 @@ dbx app devices status --cwd /path/to/project --dev-id app-agent
 未发现服务时，先检查原 dev 进程是否运行、是否启用 `--agent`，以及两边的工程与 dev-id 是否一致。没有连接设备时，用二维码流程连接；没有渲染目标时，先推送或打开一个页面或卡片，再查询状态。断线后先等待恢复，需要重新授权时重新发起 `qr-code`。结束本次调试时，用原进程句柄发送 Ctrl+C 或 SIGTERM。
 
 - **`input`**：不传 `--uid` 和 `--node-id` 时，直接调用 CDP `Input.insertText` 向当前焦点插入文本，不主动点击、聚焦或读回完整输入值。指定元素时，依次执行 touch、focus、setValue、getValue 并派发 BTS input 绑定，返回实际读到的值（输入框没有 tap 绑定时仍继续 focus）；`--value ''` 仅在指定元素时清空输入框。
-- **`scroll-to`**：使用快照 `uid` 对应的真实节点 ID，在 BTS 调用 `scrollIntoView`；平滑动画完成与实际位置需通过快照或截图检查。
+- **`scroll-to`**：使用快照 `uid` 对应的真实节点 ID，在 MTS 调用 `scrollIntoView`。可通过快照或截图确认平滑动画结束后的实际位置。
 - **`eval-selector-query`**：接受指令元组数组，例如 `--query '[["select","#target"],["fields",{"id":true,"unique_id":true}],["selectUniqueID","66"],["invoke",{"method":"boundingClientRect"}]]'`。`select` / `selectAll` 接受 CSS 选择器，`selectUniqueID` 接受真实节点 ID（不是快照 `uid`），另支持 `selectRoot`、`path`、`setNativeProps`；选择节点后需提交一个节点操作再选下一个节点。默认末尾执行 `exec`（也可显式追加 `["exec"]`），结果以操作在输入数组中的下标为 key（如 `"1"`、`"3"`），单项失败保留其他结果，`setNativeProps` 不产生结果项。
 
 ### 查询 JSB

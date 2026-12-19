@@ -1,6 +1,6 @@
 ---
 name: lark-base
-version: 1.5.9
+version: 1.5.10
 description: 多维表格：可视化表格数据库与业务系统，可搭建台账/进度/项目/订单/客户/排班等业务场景，具备多表联动、多视图、表单问卷、仪表盘、自动化工作流、行列权限；遇到 /record/ 记录分享链接时使用
 metadata:
   requires:
@@ -86,12 +86,12 @@ Query、Mock、计算字段也可承接独立目标；用到依赖能力不改�
 | 只要一个统计答案：计数、排名、Top N、占比、对比、趋势 | 先读 [Analyze-data](scenes/analyze-data.md#开工必读)，用 SQL 在完整数据上算，答复数字照抄查询结果；原话点名的类别能对上字段选项时，第一条取数命令（SQL 或 `+record-list`）就只取这些选项 | 不能凭部分记录估算或心算；不能省略筛选边界 |
 | 自然语言筛选、Top N、分组、比率、占比或动态时间 | 当前主责先读 [统计口径与条件](references/shared-statistics-rules.md#任务口径与核对)，把口径对应到实际查询或保存配置及结果 | 不能仅靠名称、文案或另一对象的正确配置证明范围正确 |
 | 新建或追加 Dashboard 组件 | 交 [Dashboard](scenes/dashboard.md)，第一条 `+dashboard-block-create` 前读其[开工必读](scenes/dashboard.md#开工必读)（指标口径在此）；原话里的筛选、分组、排序写进图表组件本身，另建筛选视图只算补充，“出单／单量”用计数；**规划任何组件坐标前完整读 [视觉规范](references/dashboard-visual-standards.md)（Read 传 `limit: 600`）**（画布 48 列、组件清单决策树、尺寸表、骨架只在此），按它定好每个组件坐标；为凑页面类别补建或顺带建的看板同样适用，不因是补充产物跳过；完成组件配置与布局 | 不能只建组件而漏掉布局操作 |
-| 报名、登记、收集、问卷、表单链接，或本轮实际创建表单（包括视图组合中的表单） | 设计底表字段及创建或改题前读 [Form 开工必读](scenes/form.md#开工必读)，完成题目属性、实际题序及用户要求的提交设置，再按需交付入口 | 不能以表单创建成功或底表字段代替表单配置完成 |
-| 未来触发的提醒、定时、事件触发的通知、自动汇总、状态联动或自动写入 | 交 [Workflow](scenes/workflow.md)；第一条 `+workflow-create` 前读其[开工必读](scenes/workflow.md#开工必读)定动作、写入目标和接收人，再按协议写请求体 | 禁止 Base 外 scheduled job（包括平台的定时任务工具，如 `create_cron_job`）；禁止只建字段、视图或发一条即时消息代替未来执行 |
+| 报名、登记、收集、问卷、表单链接，或本轮实际创建表单（包括视图组合中的表单） | 设计底表字段及创建或改题前读 [Form 开工必读](scenes/form.md#开工必读)：指定底表原表绑定、原字段 ID／原名复用，显式题型优先；完成题目、题序、有效期、原生通知与提交按钮，再按需交付入口 | 不新建同义表／字段，不用文案或 Workflow 替代实际表单配置 |
+| 未来触发的提醒、定时、事件触发的通知、自动汇总、状态联动或自动写入 | 表单提交／定时通知（含群接收人）交 [Form 通知](references/form-settings.md#通知配置form-notifications-get--form-notifications-update)；非表单通知交 [Workflow](scenes/workflow.md)，第一条 `+workflow-create` 前读其[开工必读](scenes/workflow.md#开工必读)定动作、写入目标和接收人，再按协议写请求体 | 禁止 Base 外 scheduled job（包括平台的定时任务工具，如 `create_cron_job`）；禁止只建字段、视图或发一条即时消息代替未来执行 |
 | 出现 /app/ 链接、app_token，或原话明确 AppMode、应用页面、页面组、导航、应用组件、应用内入口 | 交 [AppMode](scenes/app-mode.md#任务分流)；泛称“应用/入口/看板”不单独触发 | 不用普通 Base 产物替代 App |
 | 交付物包含 App（含本轮新建）时的角色、页面可见性、表／字段／记录范围或复制限制 | 交 [App 权限](scenes/app-permission.md)；先分新建 / 更新，分别固定页面、数据表的授权原句与对象，再生成权限并逐角色回读 | 页面可见、组件取数和关联关系不授权数据表，数据表授权也不开放页面；不得用关联 Base 角色代替 App 权限 |
 | 普通 Base 的角色、字段/记录范围、敏感数据或排他访问 | 交 [Permission](scenes/permission.md)，第一条 `+role-create` 前读其[开工必读](scenes/permission.md#开工必读)（原话到 table_rule_map 的对照表在此）；生成“允许主体 × 排除主体 × 资源 × 能力”账本并按权限安全流程执行；只为题面出现的角色建角色，只对题面点名的表授权，能力不超过原话（“查看”即 `read_only`，未点名的表不写入角色）；“所有数据表”“其他表保持只读”等集合表述按 Permission 正文展开 | 不自建题面没有的「普通用户」等兜底角色，不借它给未点名的表开放编辑 |
-| 只要求当前一次性总结、即时通知或会话内分析 | 即时通知走消息路径，不因“提醒/通知”字样建 Workflow；分析交 Analyze-data；明确要求保存/沉淀才建持久结果 | 不得擅自新增 Workflow、总结表、Helper 表或下游表；一次性但未来执行的任务仍交 Workflow |
+| 只要求当前一次性总结、即时通知或会话内分析 | 即时通知走消息路径，不因“提醒/通知”字样建 Workflow；分析交 Analyze-data；明确要求保存/沉淀才建持久结果 | 不得擅自新增 Workflow、总结表、Helper 表或下游表；一次性但未来执行的表单提醒交原生 Form 通知，其他未来执行任务交 Workflow |
 | 从外部数据源导入数据到多维表格、将外部数据同步至多维表格，或查找多维表格三方扩展能力（插件能力） | 先读 [插件搜索](references/plugin-search.md)，使用 `+plugin-search` 做全局发现。外部数据导入或同步时，将 `--plugin-types` 指定为 `data_connector`，并优先使用外部产品名作为 `--keyword`；有匹配候选时优先向用户推荐连接器方案，未找到、候选能力不满足或用户明确要求自建时再考虑其他实现路径 | 插件搜索无需先定位、创建或猜测 Base；外部数据导入或同步先搜索连接器候选，再决定是否需要自建；候选不能表述成已安装、已授权或已经完成导入／同步 |
 | 用户明确要求生成或修改基于 Base 数据的网页、页面或网站，提供已有 Base 页面，或还原 Base 页面历史版本 | 生成或修改时，交 [Webpage](scenes/webpage.md#开工必读)，先完整读取该 Scene，再按其流程开发并提交 Base 页面；还原历史版本时，先用 `+url-resolve` 解析完整链接，`block_type=webpage` 时读 [网页历史还原](references/webpage-history-restore.md)，其他类型交对应入口 | 未明确页面载体时，表单、原生仪表盘、看板视图和 HTML 仍走原入口；不得因原生组件不支持而自动改走 Webpage；不凭“还原”或 `table` 参数猜目标类型，页面历史还原不走页面开发或 push 流程 |
 

@@ -51,7 +51,7 @@ Agent 操作豆包小程序插件真机时，保持 `dev --app --agent` 运行�
 
 命令参数、客户端枚举与自动探测规则见 `dbx dev --help`。客户端真机预览仅支持 macOS 与 Windows：个人工作台需已关联 `resourceId`（交互终端可一键保存个人壳，非交互须先 `dbx upload` 或 `dbx pull`）；商店/企业工作台复用当前账号通过 `dbx preview` 安装的测试版（交互终端未安装时可一键安装，非交互须先 `dbx preview` 或显式传 `--id <id>`）。已有壳时只替换当前页面资源，不上传测试版，沿用宿主的工作台身份和业务权限。
 
-- **`overlay` 边界**：通过 CDP 拦截 `/workbench/plugin/get` 响应，仅在 `plugin_id` 一致时替换 `home`、`nav.rail`、`composer.actionbar` 和 `settings.more-menu`，不上传或修改服务端配置。本地图标相对 `com.doubao/workbench/`，由 CLI 内联为 `data:image/...;base64`（Manifest ≤ 1 MiB，配置加图片 ≤ 10 MiB）。推荐引用、MCP 工具权限与新增服务仍须先正常更新版本。
+- **`overlay` 边界**：通过 CDP 拦截 `/workbench/plugin/get` 响应，仅在 `plugin_id` 一致时替换 `home`、`nav.rail` 和 `settings.more-menu`，不上传或修改服务端配置。本地图标相对 `com.doubao/workbench/`，由 CLI 内联为 `data:image/...;base64`（Manifest ≤ 1 MiB，配置加图片 ≤ 10 MiB）。推荐引用、MCP 工具权限与新增服务仍须先正常更新版本。
 - **`takeover` 边界**：通过 CDP 读取当前首页 React props 中的 `workbench.id`（读不到时明确报错，不按标题猜测），匹配后替换 MCP App HTML。相对 JS、CSS、图片与模块从本地映射并保留原 sandbox/CSP 限制；已打开宿主工作台须允许随包资源的 HTTPS base/CSP，否则使用内联 HTML 或先打开含随包资源的版本。静态监听模式不支持站点根路径 `/assets/...`、框架 HMR 或 URL 模式工作台（使用 Vite/Rsbuild 等开发服务时传 `--url` 反代）。
 - **窗口匹配与待命**：按解析出的预览目标 ID（个人工程取 `resourceId`，商店/企业工程取 `dbx preview` 安装的测试版，或通过 `--id <id>` 指定）筛选客户端 `*-chat` 聊天页面（不选 `*-launcher` 悬浮窗），优先复用已打开的同 ID 工作台或在现有会话页内导航（最多等待 30 秒）；多窗口无法自动判定时交互终端选择，非交互须只保留一个目标窗口。离开目标工作台时自动待命不退出，切回同一工作台自动恢复。
 - **远程调试开关与诊断**：首次连接桌面客户端前先向用户确认是否允许开启远程调试；命令会通过系统协议处理器打开 `{client}://inspect/#remote-debugging`（不查找安装路径、不需 macOS 辅助功能权限、不支持自定义客户端数据目录），未开启时请用户在 Remote debugging 区域手动勾选 `Allow remote debugging for this browser instance` 并确认连接授权（CLI 等待最多 60 秒自动连接）。连接后同步提供本机 `/__dbx/diagnostics` 诊断服务与 `~/.dbx/diagnostics/session-*.jsonl` 日志（查询方式见[本地预览](../guides/workbench-ui.md#本地预览)）。

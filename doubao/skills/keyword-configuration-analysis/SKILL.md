@@ -13,23 +13,21 @@ Turn keyword lists, ad reports, backend configs, or spreadsheet data into execut
 
 - Use the platform/site, product, purpose, analysis window, source, format, and read-only/editing scope already supplied. Ask only for missing information that would change the requested decision; give useful conditional guidance when exact data is unavailable. General explanations do not require a full intake or a report upload.
 - For a quick question, lead with the decision and its main conditions. For a short beginner explanation, cover the starting action, when to review, and what to exclude in a few short paragraphs or bullets. Keep the workflow and checks internal; do not narrate Skill loading or add an unsolicited full audit.
-- For 小红书聚光, honor the named module and dates; do not mix `聚光数据汇总` with `聚光定向消耗` when targeting data is excluded. If `cpuv` is the main KPI, prioritize lower valid `cpuv`; use other metrics as diagnostics.
 - For Amazon, distinguish backend `Search Term` from advertising search-term reports and from title/bullets/description. Use the requested site, language, product specifications, and campaign purpose; do not transfer one product's exclusions to another.
 
 ### 2. Read structure and locate the authoritative fields
 
 - Inspect workbook sheets, screenshots, table headers, config variables, and keyword arrays before extracting or editing. If a workbook appears empty despite supplied data, inspect worksheet rows/XML or reset reader dimensions before declaring data absent.
-- 聚光 delivery fields may include `搜索主题`, `消费`, `展现量`, `点击量`, `ctr`, `cpc`, `cpm`, `进店uv`, `转化率`, `cpuv`, and `小红星任务期阅读UV`. Planning fields may include `关键词`, `推荐理由`, `竞争指数`, `月搜索指数`, and `市场出价`; join planning and actual delivery by exact keyword, and disclose any normalization used.
+- Join planning and actual delivery by exact keyword, and disclose any normalization used.
 - Read product/specification sources and keyword candidates together. For Search Term screening, compare candidates against all supplied front-end fields: `标题`, `商品亮点`, `五点说明`, and `产品描述`.
 - For config changes, locate the requested list and its callers. A request to replace one topic list does not authorize changes to sibling lists or collection logic.
 
 ### 3. Clean keywords and metrics with explicit formulas
 
 - Normalize text, currency, percentages, and invalid values without changing keyword meaning. Preserve raw values for reconciliation; missing data is not zero. With approximate/range inputs, label derived metrics as estimates; do not infer exact bounds from approximate spend or assume positive UV from an upper bound alone.
-- 聚光 `CTR = 点击量 / 展现量`, `CPC = 消费 / 点击量`, `进店转化率 = 进店uv / 点击量`, and `CPUV = 消费 / 进店uv` (lower is better). These are visit metrics; do not call them order conversion or infer purchase intent without order data.
+- These are visit metrics; do not call them order conversion or infer purchase intent without order data.
 - For a zero denominator, mark the relevant metric undefined/zero-denominator, not zero or an infinity to rank. Do not drop the row's spend from overall costs. If the source shows `#DIV/0!`, check the denominator before attributing the error to zero.
-- Rank only rows with valid comparable CPUV. Overall CPUV uses all spend and all UV in the requested scope, including zero-UV spend; a valid-row subset is a separate diagnostic, not a substitute. Use `sum(消费) / sum(进店uv)`, never the average of row-level CPUV. Exclude summary rows from detail sums, then reconcile to the source total; total UV zero means overall CPUV is undefined.
-- Actual-to-planning CPC ratio is actual `cpc / 市场出价`, not `cpuv / 市场出价`. Observed CPC is not the configured bid: describe a bid change as a test unless the current bid and constraints are known.
+- Observed CPC is not the configured bid: describe a bid change as a test unless the current bid and constraints are known.
 
 ### 4. Filter by relevance, language, and campaign intent
 

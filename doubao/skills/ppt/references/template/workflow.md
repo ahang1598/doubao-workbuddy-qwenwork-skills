@@ -436,7 +436,7 @@ source/layout/chart/style 参数有现成材料可提供，以便复用和诊断
 ### Step 6 · 交付
 
 1. **确认残留页清扫结果**：仅在 Step 1 的 `parse_template.py` 返回了**非空** `purge_failed_slide_ids` 并实际启动了 `purge_deck.py` 补删任务时，才检查该补删日志并回读确认残留 ID 已消失；若 `purge_failed_slide_ids` 为空（解析阶段已删净），**无需再额外调用 `+xml-get` 或 `purge_deck.py` 排查残留页**，`published-pages.json` 已登记全部真实页面 ID，直接进入下一步交付。使用补删任务的进程/会话句柄等待完成；不要按裸 PID 循环无期限等待，也不把进程消失等同于删净。仍有失败 ID 时只补删这些残留对象。
-2. **交付**：MainAgent 按[总入口 Step 8](../../SKILL.md#step-8--交付) 用 `present_files` 交付。需要导出时，使用已写入全部页面的交付 deck，而非源模板。正文简述完成情况，不要重复贴链接，避免信息冗余，链接用 `present_files` 交付
+2. **交付**：MainAgent 按[总入口 Step 8](../../SKILL.md#step-8--交付) 用 `present_files` 交付。需要导出时，使用已写入全部页面的交付 deck，而非源模板。回复正文不重复贴链接，避免信息冗余，链接用 `present_files` 交付。
 
 ## 不要做
 

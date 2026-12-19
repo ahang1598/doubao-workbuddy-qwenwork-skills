@@ -19,6 +19,8 @@ system reminder 中可能已经加载了文档内容，truncated 字段表示文
 
 **遵循用户的写作风格**：无论是新建还是编辑已有文档，生成正文前通过需 [`scripts/personal_style.py`](scripts/personal_style.py) 获取并读取相关历史样文，并按[创建工作流](references/lark-doc-create-workflow.md)或[更新工作流](references/lark-doc-update.md)中的要求筛选原文片段、记录习惯并对照验稿，并在后续写作和编辑过程中遵照用户风格，除非用户明确要求不这么做。
 
+样文以 Markdown 返回不代表用户偏好 Markdown，文档写入格式仍按本 Skill 的创建或更新流程选择。
+
 **关注路径权限**: 本文件所处路径为 `skill` 专用路径，为**只读权限**，当使用的指令需要新建文件时会报错，请关注 `SystemPrompt` 中 `Main project directory` 相关内容，该路径具备可写权限，当需要进行新建时需切换到该路径执行相关指令，例如执行 `scripts/personal_style.py` 或写入正文草稿。脚本和草稿均从用户可写的任务目录运行，使用 skill 的实际绝对路径定位脚本；不要在可能只读的 skill 安装目录创建输出。
 
 不使用“一、”“（一）”等格式的文字编号，而应该使用 `seq="auto"` 系统自动编号，除非用户要求，或者在用户的历史文档写作风格中出现类似风格。
@@ -81,7 +83,6 @@ system reminder 中可能已经加载了文档内容，truncated 字段表示文
   - 参数支持文件输入时，必须直接使用上述 `@file` 形式（`@` 前必须加双引号），避免文本解码或重编码导致内容损坏。常见问题：在 PowerShell 5.X 上，双引号会被直接移除，导致内容解码失败。
   - 文件读写走工具本身或 Python**：不要用 `>` / `Out-File` / `Get-Content ... | cli --xxx -`，PowerShell 5 默认非 UTF-8、加 BOM、走 stdin 时非 ASCII 字节会被重编码。读写文件形式时使用统一编码，比如 utf-8
 - **身份：文档操作推荐显式指定 `--as user`。**
-- **最终给用户的回复不要过长**：最重要的产物是你最终生成的文档产物，而不是给用户的最终回复。最终回复 **不能超过300字，也不能超过 8 行**，只需要简单介绍一下产物即可
 
 ### 文档意图澄清
 
@@ -223,7 +224,6 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 - 同时读取 `content` 和 `reference_map.comments`（含回复），并关注 `data.tips`。
 - 图片评论的 `bbox` 为归一化坐标（0～1），顺序为 `x_min y_min x_max y_max`。x 乘原图宽、y 乘原图高定位选区，结合其中的文字和视觉元素确定评论指向的具体内容。
 - 出现评论或回复缺失或截断提示，或用户明确要求获取全部评论时，按需使用 [`lark-drive`](../lark-drive/SKILL.md) 补查。
-- 凡在最终回复中需要引用本文档信息时，须保留 citations 字段，提取 url 进行回复。
 
 #### 理解局部读取结果
 

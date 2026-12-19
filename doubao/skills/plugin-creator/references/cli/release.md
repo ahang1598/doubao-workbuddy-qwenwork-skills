@@ -53,12 +53,13 @@
 
 平台按单个插件包校验 ZIP 文件大小、整包解压总量（各 ≤16 MB）和 ZIP 条目数（≤1024）。Skill / MCP 服务数量限制以当前平台配置和校验回执为准。按返回的文件和字段修复。包目录见[路径与打包](project.md#路径与打包)。
 
-| 图标 | 要求 |
+| 图标 / 配图 | 要求 |
 | --- | --- |
 | 标准协议插件主图标、`chatIcon`、Skill 和 MCP 图标 | 可选，PNG / JPEG，512×512，单张 ≤500 KB |
 | 豆包小程序插件主图标 | 首次创建豆包小程序插件时必填，GIF / JPEG / PNG / WebP，512×512，≤10 MiB，四角像素均不能完全透明 |
+| 工作台详情页预览图（`banner.images`） | 商店/企业工作台可选（Takeover 首页建议配置），PNG / JPEG，推荐 16:9、≥ 1280×720 px、单张 ≤ 5 MB（以平台校验回执为准），支持多张按序轮播 |
 
-主图标和 `chatIcon` 可共用文件。字段位置和回退规则见[根清单](../protocols/doubao/package/plugin-json.md#展示字段)和[业务 Skill](../protocols/doubao/package/business-skills.md#frontmatter-字段)。
+主图标和 `chatIcon` 可共用文件。商店或企业 Takeover 工作台上传提审前，主动引导开发者准备实景截图并配置到 `plugin.json` 的 `extensions["com.doubao"].banner.images`（截图时建议折叠左侧栏，避免带入个人头像与历史会话记录）；Overlay 工作台可按需选配，未配置时回退默认预览。预览图随版本保存并在正式上架后生效。字段位置和回退规则见[根清单](../protocols/doubao/package/plugin-json.md#展示字段)、[工作台详情页预览图](../protocols/doubao/package/plugin-json.md#工作台详情页预览图)和[业务 Skill](../protocols/doubao/package/business-skills.md#frontmatter-字段)。
 
 ## 提审当前草稿
 

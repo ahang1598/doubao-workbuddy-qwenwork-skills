@@ -10,6 +10,7 @@
 | 配置可选模型与默认模型 | [选择工作台模型](#选择工作台模型) |
 | 预装已有 Skill 或插件 | [预装资源声明](#预装资源声明) |
 | 随包 HTML 接管首页（Takeover） | [Takeover 随包 HTML 首页](#takeover-随包-html-首页) |
+| 配置商店 / 企业工作台详情页预览图 | [工作台详情页预览图](../package/plugin-json.md#工作台详情页预览图) |
 | 避坑自查 | [常见坑](#常见坑) |
 
 ## 工程结构
@@ -47,7 +48,7 @@ my-workbench/
 
 工具调用仍按使用者授权及服务端规则校验。`additionalContext` 不得作为工具授权或业务校验的依据。
 
-`reconfig` 的键决定界面区域；`nav.rail`、`composer.actionbar`、`composer.model-menu` 和 `settings.more-menu` 各是一个完整的 JSON 键。
+`reconfig` 的键决定界面区域；`nav.rail`、`composer.model-menu` 和 `settings.more-menu` 各是一个完整的 JSON 键。
 
 Manifest 的 `entrypoint.type` 枚举：
 
@@ -61,7 +62,6 @@ Manifest 的 `entrypoint.type` 枚举：
 | --- | --- |
 | `home` | `overlay` 配置欢迎区和推荐。`takeover` 使用 `entrypoint.target.type: "html"` 加载随包首页，并支持可选 `conversationOpenMode` 配置发起会话的打开方式（见[自定义首页会话打开方式](#自定义首页会话打开方式)）；两种模式的字段分开填写 |
 | `nav.rail` | `overlay` 追加导航入口，入口目标为 `mcp-tool` |
-| `composer.actionbar` | `overlay` 在输入框下方追加快捷入口，支持资源激活、预填草稿、打开链接/深链及分组菜单，见[输入框快捷入口](#输入框快捷入口) |
 | `composer.model-menu` | 配置启用模型和默认模型，见[选择工作台模型](#选择工作台模型) |
 | `settings.more-menu` | `overlay` 在头像菜单中追加选项。每项通过 `entrypoint` 打开 `mcp-tool` 页面，或通过 `action` 的 `open-link` 动作打开 HTTPS 链接 |
 
@@ -72,10 +72,9 @@ Manifest 的 `entrypoint.type` 枚举：
 | 欢迎区 `welcome` | 标题、图标（`icon` 或分主题 `icons`）可省略，分别回退到宿主问候语和工作台图标；可选配置 `avatarAnimation` 欢迎头像动效，见[欢迎头像动效](#欢迎头像动效) |
 | 推荐 `suggestions` | 豆包默认首页省略此字段时展示默认推荐。自定义推荐按目标资源分组：外部预装资源按 `type + id` 声明，随包 Skill 按 `type: "skill"` + `name` 声明（`name` 取本包 `skills/<name>/SKILL.md` 的 `name`，与 `id` 不可同填）。同一目标只声明一组；每项 `text` 必须非空白，`prompt` 缺省或为空时用 `text` 预填输入框 |
 | 导航项 | `id` 为区域内唯一非空白稳定标识（按主协议必填；配置 `id` 或 `defaultPosition` 时须全部显式填写，1～4096 字符，禁止首尾空白与控制字符）；`text` 缺省时使用工具名，`icon` / `icons` 缺省时使用宿主图标；可选 `defaultPosition` 指定默认落位（`above` 位于「新工作任务/新对话」入口组上方、`below` 位于入口组下方，缺省、`more` 位于侧栏「更多」末尾） |
-| 输入框快捷入口 | `text` 必须非空白，`icon` 可省略；`action` 与分组 `items` 二选一，见[输入框快捷入口](#输入框快捷入口) |
 | 菜单项 | `id` 在区域内唯一且稳定，`text` 必须非空白，`icon` / `icons` 可省略。见[头像菜单链接示例](#头像菜单链接) |
 
-各区域的图标路径相对 `com.doubao/workbench/`，例如 `assets/welcome.png`。`welcome`、`nav.rail` 和 `settings.more-menu` 还支持通过 `icons` 数组配置浅/深色分主题图标（`[{ "src": "assets/icon-light.png", "theme": "light" }, { "src": "assets/icon-dark.png", "theme": "dark" }]`，省略 `theme` 表示通用）。插件列表图标见 [展示字段](../package/plugin-json.md#展示字段)。
+各区域的图标路径相对 `com.doubao/workbench/`，例如 `assets/welcome.png`。`welcome`、`nav.rail` 和 `settings.more-menu` 还支持通过 `icons` 数组配置浅/深色分主题图标（`[{ "src": "assets/icon-light.png", "theme": "light" }, { "src": "assets/icon-dark.png", "theme": "dark" }]`，省略 `theme` 表示通用）。插件列表图标与工作台详情页预览图（`banner.images`）写在根 `plugin.json` 中，见 [展示字段](../package/plugin-json.md#展示字段) 和 [工作台详情页预览图](../package/plugin-json.md#工作台详情页预览图)。
 
 ### 欢迎头像动效
 
@@ -109,58 +108,6 @@ Manifest 的 `entrypoint.type` 枚举：
 
 - **路径与格式**：视频须放在 `com.doubao/workbench/assets/avatar/` 下，使用小写扩展名；支持 WebM（VP9，透明背景推荐带 Alpha 通道的 VP9 WebM）、MP4 / MOV（H.264）或 MKV（H.264 / VP9），导出建议 256×266 px、30 fps、无音轨。
 - **托管资源额度**：单版本最多 100 个文件；引用有效头像视频时，`web/` 与清单引用的图片、头像视频解压后总大小上限为 **10 MiB**（未引用头像视频时为 5 MiB）。
-
-### 输入框快捷入口
-
-`reconfig["composer.actionbar"]` 在工作台激活期间为新会话和历史会话追加输入框快捷入口（宿主先展示官方项，再按声明顺序展示工作台项；超出区域在 PC/Web 收纳进「更多」，移动端横向滑动）。
-
-- `mode`：固定为 `"overlay"`。
-- `items`：可选条目数组；每项必填非空白 `text`，可选相对 `com.doubao/workbench/` 的 `icon`，并在 `action`（叶子条目）与非空 `items`（分组子菜单，可递归）之间二选一。
-- `action.type` 支持三种动作：
-  - `toggle-resource`：必填 `target`（`type` 为 `skill` 或 `plugin`，`id` 须匹配 `preinstall-resources.json` 中的预装声明），不填 `prompt`；点击切换该资源激活态，发送消息时附带引用。
-  - `prefill`：可选 `target`（`skill` 或 `plugin`）和 `prompt`（省略或为空时使用 `text`）；点击在草稿光标处插入文本及资源引用。
-  - `open-link`：必填 `target`（`type` 为 `link` 时 `url` 为非空 HTTPS 地址；`type` 为 `deeplink` 时为宿主可识别深链），不填 `prompt`。
-
-```json
-{
-  "schemaVersion": "1.0",
-  "reconfig": {
-    "composer.actionbar": {
-      "mode": "overlay",
-      "items": [
-        {
-          "text": "合同审查",
-          "icon": "assets/contract-review.png",
-          "action": {
-            "type": "toggle-resource",
-            "target": { "type": "plugin", "id": "353061888002" }
-          }
-        },
-        {
-          "text": "查历史意见",
-          "action": {
-            "type": "prefill",
-            "prompt": "查询同类合同的历史审查意见，列出可参考的条款。",
-            "target": { "type": "plugin", "id": "353061888002" }
-          }
-        },
-        {
-          "text": "审批入口",
-          "items": [
-            {
-              "text": "政策文件索引",
-              "action": {
-                "type": "open-link",
-                "target": { "type": "link", "url": "https://legal.example.com/policies" }
-              }
-            }
-          ]
-        }
-      ]
-    }
-  }
-}
-```
 
 ### 自定义首页会话打开方式
 
@@ -431,7 +378,7 @@ app
 - **随包 HTML 缺失任意相对引用文件会直接导致整页加载失败**：除了禁止相对 `fetch()`、带 query 的模块导入和外部 CSS 相对路径（线上必 403），HTML 里哪怕只多写了一个不存在的 `<link rel="icon" href="./favicon.ico">` 或 `<img src="./missing.png">`，真机宿主也会中止整页加载，见[随包静态资源约束](#随包静态资源约束)。
 - **禁止依赖浏览器持久化存储、`history.pushState` 与原生弹窗**：`localStorage` / `sessionStorage` 仅内存有效（不持久化），`document.cookie` 恒为空，`indexedDB` 与跨路径 `pushState` 抛 `SecurityError`，原生弹窗静默失效，见[沙箱运行时限制](#沙箱运行时限制)。
 - **工作台不支持内置 App、CLI 或 Hooks**：工作台专用 Skill 可随包放入 `skills/<name>/SKILL.md`；复用已有能力优先通过 `preinstall-resources.json` 预装，或通过 `mcp.json` 直连远程 MCP，见[工程结构](#工程结构)。
-- **`nav.rail`、`composer.actionbar`、`composer.model-menu`、`settings.more-menu` 是完整 JSON 键**：直接写在 `reconfig` 第一层，不要拆成嵌套对象，见[工作台作者配置](#工作台作者配置)。
+- **`nav.rail`、`composer.model-menu`、`settings.more-menu` 是完整 JSON 键**：直接写在 `reconfig` 第一层，不要拆成嵌套对象，见[工作台作者配置](#工作台作者配置)。
 - **预装 `id` 仅用于工作台预装引用，不能用于 `dbx pull`**：预装填写 `dbx workbench resource search` 返回的 `id`，外部预装推荐的 `suggestions[].target` 按 `type + id` 匹配 `preinstall-resources.json`；随包 Skill 推荐按 `type: "skill"` + `name` 匹配 `skills/<name>/SKILL.md`，`name` 与 `id` 不可同填；拉取源码请使用 `dbx list` 获取工程 ID，见[预装资源声明](#预装资源声明)。
-- **工作台图标路径基准不同**：Manifest 内图标路径相对 `com.doubao/workbench/`（如 `assets/welcome.png`），不要写 `./` 相对插件根目录，见[工作台作者配置](#工作台作者配置)。
+- **工作台图标与详情页预览图路径基准不同**：`com.doubao/workbench/manifest.json` 内图标路径相对 `com.doubao/workbench/`（如 `assets/welcome.png`），不要写 `./`；根 `plugin.json` 中的 `icon`、`chatIcon` 和 `banner.images` 路径均须以 `./` 开头并相对插件根目录（如 `./com.doubao/assets/home.png`），见[工作台作者配置](#工作台作者配置)和[工作台详情页预览图](../package/plugin-json.md#工作台详情页预览图)。
 - **预装插件与声明侧栏导航是两项独立配置**：侧栏 `mcp-tool` 目标工具还须接受 `{}`、声明 `global` 入口并关联支持 `fullscreen` 的 UI Resource，见[工作台的 MCP 服务](#工作台的-mcp-服务)。

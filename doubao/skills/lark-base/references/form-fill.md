@@ -16,6 +16,7 @@
 | 定位表单 | 从分享链接[提取 `share_token`](#提取分享标识share_token) |
 | 读取题目、必填、显隐、附件所需 Base token | `+form-detail` |
 | 构造普通值、附件、时区 | `fields`、`attachments`、`--timezone` |
+| 填写“其他”或普通选项的补充文本 | [补充文本填写](#补充文本填写) |
 | 识别签字题、提交签名图片 | [签字题](#签字题) |
 | 提交或预览 | `+form-submit`、`--dry-run` |
 | `800004014`、超时或网络错误后判断是否已提交 | [结果不确定时的查询与重试](#结果不确定时的查询与重试) |
@@ -26,7 +27,7 @@
 
 - 仅通过分享模式 `share_token` 填写普通字段、上传本地附件；不接受 `base_token + table_id + view_id` 管理定位。`form_id` 仅用于管理，不得用 Base、table 或 form ID 拼分享链接。
 - `+form-submit` 是 `high-risk-write`：传 `--yes`；否则返回 `confirmation_required` 并以非零码退出。`--dry-run` 除外。该 CLI flag 不扩大 Scene 授权。
-- 权限：无本地附件只需原提交权限 `base:form:update`；有本地附件时才需 `base:form:read` 和 `docs:document.media:upload`，只调分享详情，不读整表或全部字段。真实网关仍验证填写权，无权访问不放行。限流：单应用 20 QPS、单用户 5 QPS。
+- 权限：提交需 `base:form:update`；fields 或 attachments 非空时需 `base:form:read`，内部只读一次分享详情检查补充关系；有本地附件才额外需 `docs:document.media:upload`，不读 owner 全表或全部字段。真实网关仍验证填写权，无权访问不放行。限流：单应用 20 QPS、单用户 5 QPS。
 - 普通附件非空 `accepted_file_types` 按实际内容匹配 image/video；空文件与未知受限类型拒绝，伪装后缀不能改变类别。普通附件省略、null 或 [] 按 Web 默认不限类型；签字不受普通附件开关限制，仅接受 PNG，类型限制仍由服务端校验。媒体开关仅是 CLI 上传前本地内容检查，不承诺后端所有提交入口强校验，也不以 Editing 灰度作为发布前置。
 - 提交依赖当前有效的 `+form-detail` 结果：核对类型、必填、显隐并取得附件所需 `base_token`；结果仍有效时不重复读取。
 
@@ -100,6 +101,24 @@ lark-cli base +form-detail --share-token "<share_token>" --format pretty
 ```
 
 附件不得放入 `fields`，也不得在其中传 `file_token` 或其他附件格式。
+
+### 补充文本填写
+
+先读 `+form-detail` 中可见父题的 `option_extra_input`，使用真实 `related_field_name` 作为 `fields` 的键，单独提交字符串。关联 Text 不作为独立题目，不返回无关隐藏列、原始 exInfo 或历史值；不因题目列表没有该 Text 就另建一道题。配置关系见[其他与普通选项的补充文本](form-questions.md#其他与普通选项的补充文本)。
+
+父题仍按选项名称提交：单选为字符串，多选为字符串数组；补充文本与父题放在同一次 `+form-submit` 的 `fields` 中，不用 `{option,text}` 对象，也不把自由文本当新选项名。
+
+```bash
+lark-cli base +form-submit --share-token "<share_token>" \
+  --json '{"fields":{"兴趣":["运动","其他"],"兴趣补充":"天文摄影"}}' --yes
+```
+
+“兴趣”“其他”“兴趣补充”仅作示例，题名、选项名及关联列名均以当前分享详情为准。
+
+- 父选项选中且关系 `required:true` 时，补充 key 必须存在、值为非空白字符串；可选关系可省略补充 key。该 `required` 只约束选中此选项时的补充文本，不等于整题必填。
+- 未选父选项却传补充文本、补充值非字符串、使用中的关系显式 invalid／目标损坏或列名歧义，CLI 在提交前拒绝；有效分享关系可省略 status。按当前详情修正，不猜列名或重建关联列。普通未知 key 和原题目规则仍由服务端权威校验。
+- 取消映射后，该 Text 不再是合法表单 key；不继续提交该 key，不删原选项、关联 Text 或历史值。
+- 选择与补充文本分别写入原生独立列。`--dry-run` 仅预览 detail → submit（有附件时 detail → upload → submit），不联网或创建记录，不能代替真实提交验收；结果未知按[查询与重试](#结果不确定时的查询与重试)处理。
 
 ### 附件上传（attachments）
 

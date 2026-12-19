@@ -5,6 +5,7 @@ workbooks nor infer business fields, normalize identities or evaluate formulas.
 """
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from importlib import import_module
 from io import BytesIO
 import math
 from numbers import Integral, Real
@@ -39,7 +40,7 @@ def _check_xml_attribute(value):
 
 def _check_literal_text(value, preserves_carriage_returns):
     _check_written_text(value, preserves_carriage_returns)
-    if re.search(r"_[xX][0-9A-Fa-f]{4}_", value):
+    if re.search(r"_[xX][0-9A-Fa-f]{4}_", value) or 'x005F_' in value:
         raise ValueError('literal OOXML escape text cannot be written losslessly by this writer; '
                          'preserve the original text and use a lossless writing path, do not rewrite or remove it')
 
@@ -107,7 +108,7 @@ def _check_native_formula_metadata(formula, kind):
         _check_xml_attribute(attribute)
 
 
-def _check_numeric_cell(value, safe_string):
+def _check_numeric_cell(value, safe_string, cell, number_formats):
     if isinstance(value, Decimal):
         if not value.is_finite():
             raise ValueError('nonfinite values must be handled by the task missing-value policy')
@@ -140,6 +141,13 @@ def _check_numeric_cell(value, safe_string):
         # openpyxl stores its registered NumPy booleans as numeric 0 and 1.
         if safe_string(value) != str(int(bool(value))):
             raise ValueError('numeric value cannot be stored exactly; use text to preserve the source value')
+    if not cell.has_style:
+        return
+    number_format = cell.number_format
+    if number_formats.is_date_format(number_format) or number_formats.is_timedelta_format(number_format):
+        raise ValueError('{}: numeric value with date/time number format {!r} would reload as a temporal value; '
+                         'choose an authorized numeric format or provide an actual date/time value'.format(
+                             cell.coordinate, number_format))
 
 
 def _check_temporal_cell(value, cell):
@@ -226,7 +234,14 @@ class MappedTable:
                     result[dst] = values[src]
                 yield result
 
-    def write_to(self, worksheet, header_row, start_column=1):
+    def write_to(self, worksheet, header_row, start_column=1, key_fields=()):
+        """Write headers and rows in mapped field order to the given worksheet.
+
+        key_fields uses mapped field names and is empty by default: ordinary
+        numeric writes do not protect key types. Selected numeric keys must
+        retain their types and values after saving and reloading. On failure,
+        headers and earlier cells may be already written; this is not atomic.
+        """
         if type(header_row) is not int or not 1 <= header_row < 1048576:
             raise ValueError('header_row must leave room for data within Excel rows')
         if type(start_column) is not int or not 1 <= start_column <= 16385 - len(self.fields):
@@ -236,6 +251,12 @@ class MappedTable:
         from openpyxl.cell.rich_text import CellRichText, TextBlock
         from openpyxl.compat import NUMERIC_TYPES, safe_string
         from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
+
+        key_fields = _fields(key_fields, 'key_fields') if key_fields else ()
+        if set(key_fields) - set(self.fields):
+            raise ValueError('key_fields must refer to mapped fields')
+        number_formats = import_module('openpyxl.styles.numbers')
+        cast_number = import_module('openpyxl.worksheet._reader')._cast_number if key_fields else None
 
         for field in self.fields:
             _check_cell_text(field, preserves_carriage_returns=LXML)
@@ -275,7 +296,12 @@ class MappedTable:
                     elif isinstance(value, TIME_TYPES):
                         _check_temporal_cell(value, cell)
                     elif not isinstance(value, bool) and isinstance(value, NUMERIC_TYPES):
-                        _check_numeric_cell(value, safe_string)
+                        _check_numeric_cell(value, safe_string, cell, number_formats)
+                        if self.fields[column - start_column] in key_fields:
+                            reloaded = cast_number(safe_string(value))
+                            if type(reloaded) is not type(value) or reloaded != value:
+                                raise ValueError('{}: numeric key type cannot be preserved; '
+                                                 'choose an explicit distinct text encoding'.format(cell.coordinate))
                     if isinstance(value, str) and value == '':
                         # Write an empty inline string element so the cell reloads as text.
                         cell.value = CellRichText()
@@ -290,8 +316,25 @@ class MappedTable:
 class Match:
     """A lookup outcome; only an unambiguous match exposes a single value."""
     def __init__(self, candidates):
-        self.candidates = tuple(dict(row) for row in candidates)
-        self.status = "missing" if not self.candidates else "unique" if len(self.candidates) == 1 else "ambiguous"
+        self._source_candidates = tuple(dict(row) for row in candidates)
+        self._candidates = self._source_candidates
+        self.status = ("missing" if not self._source_candidates else
+                       "unique" if len(self._source_candidates) == 1 else "ambiguous")
+
+    @classmethod
+    def _from_index(cls, candidates):
+        match = cls.__new__(cls)
+        match._source_candidates = candidates
+        match._candidates = None
+        match.status = 'missing' if not candidates else 'unique' if len(candidates) == 1 else 'ambiguous'
+        return match
+
+    @property
+    def candidates(self):
+        """Return candidate snapshots, copying indexed rows only on first access."""
+        if self._candidates is None:
+            self._candidates = tuple(dict(row) for row in self._source_candidates)
+        return self._candidates
 
     def value(self, field):
         if self.status != "unique":
@@ -377,6 +420,7 @@ class UniqueLookup:
             key = self._key(row)
             if key is not None:
                 self._index.setdefault(key, []).append(dict(row))
+        self._index = {key: tuple(candidates) for key, candidates in self._index.items()}
 
     def _key(self, row):
         if not isinstance(row, dict):
@@ -394,7 +438,7 @@ class UniqueLookup:
         return tuple(key)
 
     def find(self, record):
-        return Match(self._index.get(self._key(record), ()))
+        return Match._from_index(self._index.get(self._key(record), ()))
 
 
 def extract_span(source, start, end):

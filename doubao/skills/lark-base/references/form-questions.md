@@ -4,6 +4,7 @@
 
 - [创建或复用题目](#创建或复用题目form-questions-create)（含 [电话号码题](#电话号码题)、[超链接、公式、查找引用、签字题](#超链接公式查找引用签字题)）
 - [更新题目](#更新题目form-questions-update)
+- [其他与普通选项的补充文本](#其他与普通选项的补充文本)（选项内原生输入）
 - [删除题目](#删除题目form-questions-delete)
 - [可见题目与排序](#可见题目与排序)
 - [题目属性协议](#题目属性协议)
@@ -11,9 +12,62 @@
 题目来源、标题保护、目标属性与数据保护范围见 [Form Scene](../scenes/form.md#共同约束与收集项核对)。
 题目属性更新不改变题序；重排使用 [可见题目与排序](#可见题目与排序)。
 
+## 其他与普通选项的补充文本
+
+要求“其他可自行填写”或“选中某选项后补充说明”时，在父选择题上配置 `option_extra_input`：填写页选中该选项后在选项处输入，不增加独立题号；底表由服务端创建或复用关联 Text 列保存补充值。这是原生选项输入，不是另一道文本题，也不需要用 `visible_rule` 配置补充题。仅普通静态单/多选支持，动态选项、Stage、人员派生选择字段不支持；`--revision` 可选非负 table revision，显式 0 保留。
+
+```bash
+# 新建父选择题，同时启用“其他”的原生补充输入
+lark-cli base +form-questions-create --base-token "<base_token>" --table-id "<table_id>" --form-id "<form_id>" \
+  --questions '[{"type":"select","title":"兴趣","multiple":true,"options":[{"name":"运动"}],"option_extra_input":[{"option":"其他","enabled":true,"type":"other","required":true}]}]'
+
+# 已有父题：从题目列表定位真实 field_id 和选项，再只更新补充关系
+lark-cli base +form-questions-list --base-token "<base_token>" --table-id "<table_id>" --form-id "<form_id>"
+lark-cli base +form-questions-update --base-token "<base_token>" --table-id "<table_id>" --form-id "<form_id>" \
+  --questions '[{"id":"<field_id>","option_extra_input":[{"option":"<option_id>","enabled":true,"type":"other","required":true}]}]'
+```
+
+单选用 `multiple:false`，普通选项的补充输入用 `type:normal` 并引用已有选项。仅复用字段加题时，先按[形态 B](#形态-b已有字段题目)加入父题，再按上述更新配置关系。示例的 `required:true` 只要求选中该选项时补充文本非空，不等于父题必填；选填补充用 `required:false`。
+
+- option 必填，现存 ID 优先、唯一名称兜底；新 other 可建该名普通选项，normal 只能引用现存静态选项。enabled 必须 boolean；新关系提供 other|normal，required 默认 false，已有关系省略 type/required 保留。
+- 取消用 `{"option":"optID","enabled":false}`，不带 type/required；省略或 [] 保留映射，null 拒绝，同一选项不可重复。不能自报关联列 ID/名称；服务端创建或复用独立 Text 列，不作为第二道题。
+- 用 `+form-questions-list` 核对父题的关系：option_id/option_name/type/required/related_field_id/related_field_name/status；`option_extra_input_enabled` 表示当前管理人的启用能力，不单独证明该选项已配置。页面验收时选中目标选项，确认在选项处出现输入而非新增题目；配置回读不等于已验证实际页面或提交。invalid 不猜目标或重建，能力／权限受阻不退成独立文本题。
+- 只更新 id/option_extra_input（可同时含 input_range_limit/option_limit/accepted_file_types），不带展示字段时，保留标题、描述、必填、显隐、顺序及未改限制，不恢复隐藏题；混入展示字段仍按原全量覆盖合同。
+- 配置修改共享选择字段，影响其他表单；取消保留选项、Text 列与历史值，不自动删列。分享详情和提交见 [补充文本填写](form-fill.md#补充文本填写)。
+
+## 地理位置题
+
+仅移动端定位用 `--input-type only_mobile`，对应原生 `property.inputType=ONLY_MOBILE`；不限设备用 `not_limit` / `NOT_LIMIT`。新建省略默认为 `NOT_LIMIT`，更新省略保留存量定位方式。flag 只适用于单题；批量在每题 JSON 写 `property:{"inputType":"ONLY_MOBILE"}`，同一调用不要混用 flag 与 JSON property。
+
+```bash
+lark-cli base +form-questions-create --base-token "<base_token>" --table-id "<table_id>" --form-id "<form_id>" \
+  --input-type only_mobile --questions '[{"type":"location","title":"定位"}]'
+lark-cli base +form-questions-update --base-token "<base_token>" --table-id "<table_id>" --form-id "<form_id>" \
+  --input-type only_mobile --questions '[{"id":"<field_id>"}]'
+lark-cli base +form-questions-list --base-token "<base_token>" --table-id "<table_id>" --form-id "<form_id>"
+```
+
+仅更新定位方式时保留展示、必填和显隐；与其他题目属性同改时仍带回需保留的完整配置。创建或更新后独立 GET 核对 `property.inputType`，配置回读不代表真实移动设备定位已验证。普通字段共享此配置，未经授权不修改其他表单共用字段的定位方式。
+
 ## 普通多选与附件限制
 
 仅普通多选题接受题目级`option_limit:{"min":1,"max":2}`，非负整数，0为单边不限；正max≥min且不超过可选项。更新省略保留，null解除（回读0/0）；人员/部门数量限制不属于本契约，不能套通用人数上限。新建普通附件题可带accepted_file_types:["image","video"]；已有字段媒体配置通过field-update明确修改，同字段在其他表单共享，签字不支持。独立回读后仍须验证越界/错误媒体真实提交拒绝，无新记录。
+
+### 仅移动端拍摄（普通附件题，"只能手机拍照上传/现场拍摄"）
+
+`capture` 是**普通附件字段顶层**属性，只能走字段通道 `+field-update --json`，**不要**用 `+form-questions-create/update` 设置（题目通道服务端把附件 `capture` 固定为 `[]` 且不接收该参数，会被清空），也不要嵌进 `style`/`property` 或加 `upload_source`/`mobile_only` 这类不存在的键。
+
+1. 定位该附件题的字段 ID：`+form-questions-list` 找到 type 为 attachment 的题目 `id`（即 field_id）。
+2. 字段顶层写双原生相机（取值只接受 `[]` 或同时给 environment、user 两个）：
+   ```bash
+   lark-cli base +field-update --base-token "<base>" --table-id "<table>" --field-id "<fld附件>" \
+     --json '{"name":"<原字段名，保持不变>","type":"attachment","capture":["environment","user"]}' --yes
+   ```
+   仅手机拍摄与媒体类型独立：还要"只能传图片/视频"时同一次在顶层加 `"accepted_file_types":["image"]`（仅图片）或 `["image","video"]`；不需要就别带。
+3. 独立回读确认：`+field-get --field-id <fld>` 的 `property.capture` 为 `[environment,user]`，并 `+form-questions-list` 看该附件题投影。回读到字段不代表真实移动端相机已验证，按任务要求再做真机/上传校验。
+4. 解除拍摄限制：顶层 `"capture":[]`。字段被多表单共享时，改它会影响所有引用表单，未经授权不动共用字段。
+
+字段层协议见 [字段配置](field-config.md#附件字段)。
 
 ## 创建或复用题目（+form-questions-create）
 
@@ -49,13 +103,14 @@
 
 | 字段 | 必填 | 规则 |
 |---|---|---|
-| `title` | 是 | 问题标题（字段名） |
+| `title` | 是 | 问题标题（字段名）；AI 新生成题目或将有序大纲转为题目时不带纯顺序编号前缀，题号与必填标记由表单渲染；原字段名、来源题号、语义编号及用户明确要求的例外见 [标题规则](../scenes/form.md#共同约束与收集项核对) |
 | `type` | 是 | 上述基础类型之一；电话默认 `text`，明确要求电话样式时加 `style.type=phone`（兼容别名 `phone`）；超链接、签字按业务语义使用 `url`、`signature` |
 | `description` | 否 | 纯文本或 Markdown 链接，如 `[文本](https://example.com)` |
 | `required` | 否 | true/false |
 | `option_display_mode` | 否 | 仅 `select`：`0`=下拉，`1`=纵向（默认），`2`=横向 |
 | `multiple` | 否 | `select`/`user` 是否多选（bool） |
 | `options` | 否 | 仅 `select`：`[{"name":"选项1","hue":"Blue"}]`；hue=`Red/Orange/Yellow/Green/Blue/Purple/Gray` |
+| `option_extra_input` | 否 | 普通静态 `select` 的选项内补充输入，见[配置与示例](#其他与普通选项的补充文本)；关联 Text 列不作为独立题目 |
 | `style` | 否 | 见[样式协议](#题目样式与数字精度) |
 | `expression` | `formula` 必填 | 公式表达式，语法与 `+field-create` 的 formula 相同 |
 | `from` / `select` / `where` | `lookup` 必填 | 查找引用定义，写法与 `+field-create` 的 lookup 相同 |
@@ -77,6 +132,7 @@
 | `option_display_mode` | 否 | 仅 `select`：`0`/`1`（默认）/`2` |
 | `visible_rule` | 否 | 见[显隐条件](#显隐条件visible_rule) |
 
+- 使用原字段 `field_id`，省略 `title` 保留原字段名；顺序变化不改原题号／字段名称。原名（含括号、英文标识、空格）不能近义替换；先按指定候选范围筛题再复用，不新建候选外的相似题。`basicFieldInfo` 或字段回读的原 ID／原名才证明复用，问卷标题和题目显示位置不改变字段身份。
 - strict schema：带 `type`、`style`、`options`、`multiple`、`name` 会被拒绝。
 - `options` 是形态 A 的字段选项定义，不是过滤器；形态 B 和更新无选项子集参数。`option_display_mode` 只改展示，`visible_rule` 只改整题显隐，均不限制答案。
 - 范围与共享字段保护见 [Form 决策](../scenes/form.md#必填条件显示与输入范围)。
@@ -92,6 +148,10 @@
 | `datetime` | `{"format":"yyyy/MM/dd"}` | format=`yyyy/MM/dd`、`yyyy/MM/dd HH:mm`、`MM-dd`、`MM/dd/yyyy`、`dd/MM/yyyy` |
 | `attachment`（签字） | `{"type":"signature"}` | 签字题；不传 `style` 为普通附件题 |
 
+显式题型优先：普通问答用 `text/plain`；全部价格题要求整数时每题用 `number/plain/precision:0`；NPS／0～10 数字图标评价用 `number/rating/icon:number/min:0/max:10`，回读应为 Rating 样式，不是普通 Number；组织多人选择用 `user/multiple:true`，不做静态姓名 MultiSelect。
+
+日期按小时／分钟填写时显式写 `style:{"format":"yyyy/MM/dd HH:mm"}`，独立 `+form-questions-list` 核 `style.format` 并用 `+field-get` 核字段时间格式。若提交含 HH:mm 而回读仅年月日，保留请求与回读证据，标记时间精度未落实；不能靠描述／时长公式宣称成功，未确认接口支持前不以字段改型绕过。
+
 数字完整协议见 [number 配置](field-config.md#number-字段)。
 
 **已确认不支持的样式，新建题目按普通类型收集；已有字段按样式保护处理**：
@@ -103,7 +163,7 @@
 
 ### 电话号码题
 
-电话信息默认用普通 `text`。用户明确要求专用电话样式时，规范形态是 `{"type":"text","style":{"type":"phone"}}`；`{"type":"phone"}` 仅作为兼容别名。若别名同时携带 `plain`、`email`、`url`、`barcode` 或未知 style，整批请求会在写入前失败。
+收集电话号码、手机号、联系电话时默认建专用电话样式题，规范形态是 `{"type":"text","style":{"type":"phone"}}`，`{"type":"phone"}` 为兼容别名；不要默认建成普通文本题。仅当用户明确要求只做普通文本记录、不要电话格式时，才用不带 style 的普通 `text`。若别名同时携带 `plain`、`email`、`url`、`barcode` 或未知 style，整批请求会在写入前失败。
 
 用户明确要求的电话号码题**不适用**下方 [样式拒绝后的恢复](#样式拒绝后的恢复)：创建失败时不得静默去掉 style，也不得先把已有 Phone 字段改为 plain 再加入表单。服务端未就绪或返回不支持时，如实报告错误。
 
@@ -115,7 +175,7 @@
 
 - 写法：`{"type":"text","style":{"type":"url"},"title":"作品链接"}`，或别名 `{"type":"url","title":"作品链接"}`（不传 `style` 时自动展开为 `text` + `url`）。底层字段类型为超链接（Url）。
 - 别名 `url` 不能再带非 `url` 的 `style`，例如 `{"type":"url","style":{"type":"plain"}}`：冲突时**整批拒绝**，同批其他合法题目也不会创建，修正后整批重发。
-- 题目语义是链接／网址／主页时一律建超链接题。用户的附加要求超链接题做不到时（如字数限制、要提交一个不合法的链接），也**不能为了满足它而改建普通文本题**：照常建超链接题，并说明该要求无法设置／该链接会被拒；要提交不合法链接时，提交前指出并向用户确认，或照提交并如实报告被拒。
+- 用户明确指定“问答题／普通文本题”时用 `{"type":"text","style":{"type":"plain"}}`，即使内容是官网／网址也不套 Url。未指定题型且语义是链接／网址／主页时才默认超链接；仅字数限制或非法链接这类附加要求不授权改型，保留超链接并说明限制，提交非法链接前向用户确认或如实报告被拒。
 
 **公式（只读计算题）**
 
@@ -199,18 +259,19 @@ lark-cli base +form-questions-create --base-token "<base_token>" --table-id "<ta
 
 ### 全量覆盖与更新基线
 
-- 本命令全量覆盖，不是 patch；未带属性回落默认值，空字符串／`null`／空数组写空。
+- 普通题目属性全量覆盖，不是 patch；未带展示属性回落默认值，空字符串／`null`／空数组写空。位置配置例外：省略 `property.inputType` 保留原值，仅传 `id` 与定位配置时保留展示、必填和显隐。选项补充配置例外：只传 `id/option_extra_input`（可同时含输入范围、多选数量、附件媒体限制），不带展示字段时保留原展示、必填、显隐、顺序及未改限制，见[增量更新示例](#其他与普通选项的补充文本)。
 - 更新前用 `+form-questions-list` 读完整配置，只从下表的可写键中带回保留项。字段的 `type/style/options` 不进更新 payload。`--questions` 传 JSON 数组，不使用 `@file`。只传 `{"id":"q_002","title":"新标题"}` 会清 `description`、使 `required=false`、清 `visible_rule`。
 - 仅在用户明确要求时传空值：`description:""` 清描述；`visible_rule:null` 或 `conditions:[]` 清条件；`input_range_limit:null` 清范围。
 - 更新不改题序；成功回包的 `.data.questions` 只含本次题目。题序见[下节](#可见题目与排序)。
 
 ### 更新请求与属性默认值
 
-每个对象必须含 `id`，表示目标完整配置。公式、查找引用、签字题的必填与显隐条件限制见本页「超链接、公式、查找引用、签字题」的共同约束。
+每个对象必须含 `id`；普通更新表示目标完整配置，仅选项补充或定位配置按上述保留例外处理。公式、查找引用、签字题的必填与显隐条件限制见本页「超链接、公式、查找引用、签字题」的共同约束。
 
 | 字段 | 必填 | 省略／空值语义 |
 |---|---|---|
 | `id` | 是 | 问题 ID（field_id），不可修改 |
+| `option_extra_input` | 否 | 普通静态选择题按选项增量配置；省略／`[]` 保留，取消显式 `enabled:false`，`null` 拒绝；见[配置与示例](#其他与普通选项的补充文本) |
 | `title` | 否 | 省略回落字段名；空串写空标题（若允许）；也是 `+form-submit` 的字段键，保留须带回 |
 | `description` | 否 | 纯文本或 Markdown 链接；省略或空串均清空 |
 | `required` | 否 | 省略回落 `false` |

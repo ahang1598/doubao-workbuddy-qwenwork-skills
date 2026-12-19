@@ -1,6 +1,6 @@
 ---
 name: ppt
-version: 1.0.134
+version: 1.0.147
 description: 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。
 metadata:
   requires:
@@ -16,7 +16,7 @@ metadata:
 
 ## 权威经验
 
-1. **页面写入默认请求跳过 lint**：`+add-slide`、`+update-slide`、`+replace-slide` 均传 `--no-lint`；含图页的 `publish_slide()` 也采用此默认。成功后记录页面 ID 并继续。默认制作与交付不主动执行 lint、布局或视觉自检、成稿预览、截图复检和写后内容验收，也不分页阅读报告、建立 lint 基线或进入清零修复循环。。独立检查与审查工具仅在用户明确要求检查时调用。服务端仍可能拒绝写入，失败处理见 [`error-handling.md`](references/workflow/error-handling.md)。
+1. **页面写入默认请求跳过 lint**：`+add-slide`、`+update-slide`、`+replace-slide` 均传 `--no-lint`；含图页的 `publish_slide()` 也采用此默认。成功后记录页面 ID 并继续。默认制作与交付不主动执行 lint、布局或视觉自检、成稿预览和写后内容验收，也不分页阅读报告、建立 lint 基线或进入清零修复循环。独立检查与审查工具仅在用户明确要求检查时调用。服务端仍可能拒绝写入，失败处理见 [`error-handling.md`](references/workflow/error-handling.md)。
 2. **开工通知与成稿交付分开**。新建稿按 Step 5 通知开工；成稿按 [Step 8](#step-8--交付) 用 `present_files` 交付。
 3. **按当前场景、需求和步骤选中的必读文档必须完整读完，尾部有重要信息，不要中途截断**。Read 工具单次返回有 token 上限，`limit` 单位为行数；大文件需用 `offset` + `limit` 分段续读，直到返回 `[End of file.]` 为止。
 4. 牢记幻灯片 URL 和关键 ID（`xml_presentation_id`、`slide_id`、`revision_id`、`file_token`、`block_id`、`obj_token`）。
@@ -202,7 +202,7 @@ lark-cli slides +add-slide --no-lint \
 
 ### Step 8 · 交付
 
-在线成稿用 `present_files` 按本轮要求交付，正文简述完成情况，不重复贴链接。编辑后即使 URL 未变，也须在本轮重新交付。
+在线成稿用 `present_files` 按本轮要求交付，回复正文不重复贴链接。编辑后即使 URL 未变，也须在本轮重新交付。
 
 | 用户要什么 | 交付动作 |
 |---|---|

@@ -1,11 +1,11 @@
-> ⚠️ **强制前置条件**：本文档共 681 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
+> ⚠️ **强制前置条件**：本文档共 698 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
 
 # Lark Sheet Write Cells
 
 ## 写入边界
 
 1. **明确写入边界**：写入前建议能回答"目标 range 的起止行列号是多少？是否落在用户授权范围内？"。除用户明示要修改的区域外，避免扩张到原数据列以外或新建 Sheet。
-2. **护原表 · 派生产物落点（写排名 / 标记 / 汇总 / 改写列时易丢数据）**：用户指定了落点或模板已有对应待填字段时，按该范围填写；先区分行标签与输入格，不能把描述拼回标签列、合并空白输入列来腾版面。**没有对应落点的派生结果**才追加到该表有效字段之后或新建子表；在已确认的目标表块内，以表头和数据中最右的有值列确定末字段；整表 `current_region` 只作扫描上界，不把其他表块、`column_count` / `max_column` 或右侧空白占位当成末字段。已有读取结果足以确定落点、字段连续性与内容占用时直接复用；信息不足时，在写入前补读目标及相邻区域。保留既有字段名和列序，不因溯源方便擅自扩列；中间映射可留在工作文件。覆盖仅限用户允许的单元格；定位信息不足时，用 `+sheet-info` / `+csv-get` 补齐。
+2. **护原表 · 派生产物落点（写排名 / 标记 / 汇总 / 改写列时易丢数据）**：用户指定了落点或模板已有对应待填字段时，按该范围填写；先区分行标签与输入格，不能把描述拼回标签列、合并空白输入列来腾版面。**没有对应落点的派生结果**才追加到该表有效字段之后或新建子表；在已确认的完整业务范围内，以目标表块的表头和数据中最右的有值列确定末字段；`current_region` 不能单独作为整表扫描上界，不把其他表块、`column_count` / `max_column` 或右侧空白占位当成末字段。已有读取结果足以确定落点、字段连续性与内容占用时直接复用；完整范围未知时，用不带 `--range` 的 `+table-get` 获取 used range 并按完整性回执取数，超出工具上限则以物理网格为界分段读取必要字段，具体见 `references/lark-sheets-read-data.md`。保留既有字段名和列序，不因溯源方便擅自扩列；中间映射可留在工作文件。覆盖仅限用户允许的单元格；局部定位信息不足时，用 `+sheet-info` / `+csv-get` 补齐。
 
 **用户指定字体时先查再设**：先按 `references/lark-sheets-workbook.md` 的 `+font-list` 按名称或别名匹配目标样式，再取其 `styles[].write_value` 写入 `font_family`（不把检索别名直接写入；用户原名与 `write_value` 一致时原样保留，含中文，不擅自换字体）。
 
@@ -90,6 +90,21 @@ lark-cli sheets +range-copy --url "<表格URL>" --sheet-name "<真实表名>" \
 
 **只提交本轮变更**：读取范围由目标定位与业务计算所需的数据决定；编辑已有表只提交本轮要改的坐标与属性；非连续目标用下方 `--writes`，不要为凑矩形把保留格填成空串 / null。仅改样式不回写值，已有公式区不以CSV求值结果覆盖。
 
+## 依赖 AI 公式结果时取值与回写
+
+仅用户要求 AI 计算结果或下一步确实依赖该值时走本节；只需写入公式时，成功回执即可交付，不因使用 AI 公式另加核验步骤。
+
+- **先固定回写映射**：原位编辑需要从中间结果区回写 AI 值时，在工作文件保留源记录键 / 原坐标、AI 公式单元格、授权目标单元格的一一对应。中间区域也须在授权范围内；不按筛选后的数组序号推算原行，不将结果写回标签列。
+- **按需等待并取值**：写入成功不代表异步计算完成。已有回执提示等待时先等待，再用 `+cells-get --include formula` 只取依赖的 AI 结果范围，从返回的原始标量 `value` 取值，不能把显示文本当成原值。读取结果明确为 pending / 计算中时保留公式，按返回的等待提示再取未完成范围，不重写同一公式触发重算。仍未完成、无法确认结果已就绪或调用失败时停止依赖步骤，交付可用部分并说明未完成范围；不把空值自行判成计算完成。
+- **只回写已就绪的结果**：需要写回 AI 值时，按已保存映射把读取到的值用 `+cells-set --writes` 写入原授权目标，不夹带样式或覆盖其它格。需要保留联动的结果仍保留公式；pending 不改成静态猜测值。
+
+```bash
+lark-cli sheets +cells-get --url "<表格URL>" --sheet-id "<结果子表ID>" --range "H2:H20" --include formula
+lark-cli sheets +cells-set --url "<表格URL>" --sheet-id "<目标子表ID>" --writes @./ai-results.json
+```
+
+`ai-results.json` 按下方 `--writes` 的结构组织，只包含本轮已就绪结果及其映射目标。例如百分比显示为 `40%`、原始 `value` 为数值 `0.4` 时回写数值 `0.4`，不写字符串 `"40%"`；pending 或结果类型无法确认时不生成该格的静态写入。
+
 ## `+cells-set` 写入要点（常用模式 / 公式 / 样式）
 
 > 以下是用 `+cells-set`（及 `+cells-set-style`）做富写入时的常用模式与准则；选哪个 shortcut 见上方「使用场景」。
@@ -114,6 +129,8 @@ lark-cli sheets +cells-clear --url "<表格URL>" --sheet-name "Sheet1" \
 例如 `--cells '[[{"value":null},{"value":""},{}]]'` 从 A1 写入时，A1 清空、B1 保存空字符串、C1 内容保留；不要用空字符串或 null 给“跳过”占位。
 
 > **单元格图片 vs 浮动图片**：图若**属于某条记录、要随那行排序 / 筛选 / 增删**（凭证 / 证件照 / 每行配图，话里带「对应 / 每行 / 这列」等绑定词）→ **单元格图片**（本工具）：用 `+cells-set-image`（最短）或 `+cells-set` 的 `rich_text` + `type: "embed-image"`。只是自由摆放的装饰（logo / 水印 / 封面）→ 浮动图片，见 lark-sheets-float-image。别因「浮动图更好控制 / 更熟」默认选浮动图——它承载"对应某记录"的图会随增删行 / 排序错位。
+
+**批量插图分段执行**：按宿主执行限制分段处理，不在单个长脚本中持续写入；按子表和单元格保存逐项成功回执，不以整批状态推断逐项结果。鉴权失败时停止无效重试，仅在取得有效凭证后恢复未完成部分，跳过已确认成功项；结果不明项不盲目重写，无法恢复时如实说明，不擅自减少用户要求的数量。
 
 **批量写入按允许改动的属性分流**，不逐行调用：
 
@@ -189,17 +206,17 @@ JSON
 - **做法 A（推荐）**：先按正确类型写 value / formula，再用 `+cells-set-style` 或 `+styles-put` 对整行补齐 `cell_styles` + `border_styles`；不要用 `--copy-to-range` 纯刷样式。汇总行的 bold / 背景色 / 上边框见 `references/lark-sheets-visual-standards.md` 的「场景一 → 1A. 添加汇总行 / 表头行」。
 - **做法 B**：一次写入，但每个 cell（含空白格）都显式带 `cell_styles` + `border_styles`，**不能用 `{}`**。
 
-**判断是不是"新行"**：写入 range 超出 `+csv-get` 返回的 `current_region` 右 / 下边界（如 `current_region=A1:H10`、写 `A11:H11`）即新行，建议按上述做法补边框。
+**判断是不是"新行"**：以已确认的完整目标表块范围区分追加行与已有行；不能仅因写入位置超出一次 `+csv-get` 的 `current_region` 就认定为新行。确认是追加行后按上述做法继承边框；已有行只改内容时保留原样式，范围不明时按「写入边界」取数。
 
 ## 富文本单元格：超链接 / @人 / @文档（`rich_text`）
 
 带显示文本的超链接、@人、@文档这类富内容**建议**走 `+cells-set` 的 `rich_text` 字段（`cells[].rich_text` 数组，每段一个对象、带 `type`），**不能**直接传普通字符串——纯字符串只会被当作纯文本存进单元格。完整字段跑 `lark-cli sheets +cells-set --print-schema --flag-name cells`，常用段类型：
 
 - **超链接（带显示文本）**：`{"type":"link","text":"飞书","link":"https://www.feishu.cn"}`。纯 URL 不需要 `rich_text`，直接写普通字符串即可。
-- **@人**：`{"type":"mention","mention_token":"<userId>","notify":false}`。**仅支持同租户用户，单次写入最多 50 人。** `notify` **默认 `true`**（会给被 @ 的人发通知），不想发务必显式传 `false`。
-- **@文档**：同样 `"type":"mention"`，`mention_token` 传文档 token（如 `shtXXX`）。
+- **@人**：`{"type":"mention","text":"@张三","mention_token":"ou_xxx","notify":false}`。`mention_token` **必须传 `open_id`（`ou_` 开头）或 `union_id`（`on_` 开头），禁止传短 `user_id` 或姓名**。**仅支持同租户用户，单次写入最多 50 人。** `notify` **默认 `true`**（会给被 @ 的人发通知），不想发务必显式传 `false`。
+- **@文档**：`{"type":"mention","text":"文档标题","mention_token":"shtXXX","mention_type":3,"link":"https://example.feishu.cn/sheets/shtXXX"}`。**必须显式传 `mention_type`**（`3`=电子表格、`22`=新版文档、`8`=多维表格等；省略视为 `0=@人` 并按人员 token 校验拒绝）**和 `link`**（否则卡片不可点）。
 
-`mention_type`（类型编号）等可选字段以 `--print-schema` 输出为准。
+完整 `mention_type` 枚举等字段以 `--print-schema` 输出为准。
 
 各段的 `style` 只设置字色、字体、字号、字重、字形与文字线条；背景、对齐、换行和数字格式放在同一单元格的 `cell_styles` 中。`font_line:"underline-line-through"` 表示同时开启下划线和删除线，`"none"` 清除两者。
 
@@ -298,6 +315,8 @@ lark-cli sheets +dropdown-set \
 >
 > ⚠️ **`--ranges` 类批量 flag 的 sheet 前缀必须「裸写」**——`+cells-batch-clear` / `+dropdown-update` / `+dropdown-delete` 的 `--ranges` 解析器不接受引号：表名含点或空格（如 `2025.9`、`一月份`）也直接写 `2025.9!A1`，写成 `'2025.9'!A1` 会被当成表名一部分、报 `sheet not found`。**但 `--source-range`、透视表 `--source`、`--range` 走 A1 标准**：sheet 名带单引号（如 `'Sheet1'!A1:B2`）是标准写法、裸写也接受，回读统一返回带引号形式——别把 `--ranges` 的裸写要求套到这些 flag 上。
 
+> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
+
 `+dropdown-update`（多 range 批量更新）的目标 `--ranges` 是 JSON 数组（每项带 sheet 前缀），同一份选项 + 配色应用到所有 range。它会替换完整验证规则；需要保留现有配色时，按上文先回读并透传 `--colors`。
 
 ## Shortcuts
@@ -326,8 +345,6 @@ _公共四件套 · 系统：`--dry-run`_
 | `--allow-overwrite` | bool | optional | 允许覆盖非空 cell（默认 true）；设为 false 时遇非空 cell 报错 |
 | `--max-cells` | int | optional | 防爆，默认 50000（隐藏 flag：不在 `--help` 列出，但可正常传入） |
 | `--copy-to-range` | string | optional | 复制范围（A1 表示法）：把 --range 中 --cells 写入的内容（值/公式/样式，取决于实际传入字段）复制到该区域，公式引用自动平移（如 C2=B2 → C3=B3）。适合先写一行/一块模板再扩展填充整列/整区域（如 --range A1:G1 写模板、--copy-to-range A1:G100 填充 100 行）。支持整行 3:6、整列 C:E、到列尾 D3:D、到行尾 D3:3；支持英文逗号分隔多个目标区域，如 C1:D2,E5:F6 |
-
-> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
 
 ### `+cells-set-style`
 
@@ -678,4 +695,4 @@ lark-cli sheets +table-put --url "<表URL>" \
 - `Validate`：XOR 公共四件套；`+cells-set` 的 `--cells` 必须能解析为各行等宽的 JSON 二维矩阵（落区按其行列数推断）；`+cells-set-style` 的样式 flag 至少一个非空（或带 `--border-styles`）；`+cells-set-image` 的 `--range` 必须是单 cell（起止 cell 相同）；`+csv-put` 的 `--csv` 必须能按 RFC 4180 解析；`+table-put` 给了 `--styles` 则按子表名 / 顺序 / 数量与 `--sheets.sheets` 对齐校验；防爆参数上限校验。
 - `DryRun`：输出目标 range + 推断尺寸 + 是否覆盖非空 cell 警告，零网络副作用。
 
-===== 全文完（共 681 行）=====
+===== 全文完（共 698 行）=====
