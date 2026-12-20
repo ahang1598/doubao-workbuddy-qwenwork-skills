@@ -8,7 +8,7 @@
 - 来源：`/mnt/c/Users/15805/.workbuddy/plugins/marketplaces/codebuddy-plugins-official/plugins`
 - 条目数：61
 - 文件数：1463
-- 最近同步：2026-12-19 18:00:03 +0800
+- 最近同步：2026-12-20 18:00:02 +0800
 
 ## 场景导航（按用途）
 
