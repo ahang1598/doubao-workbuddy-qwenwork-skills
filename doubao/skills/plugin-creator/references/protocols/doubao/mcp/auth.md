@@ -1,9 +1,26 @@
 # MCP 鉴权配置
 
-连接配置见 [MCP 配置](../package/mcp-json.md)。无需鉴权或使用标准 MCP OAuth 时，不需要额外鉴权文件；服务要求授权时由宿主进入 OAuth，不在包内重复声明授权地址或预注册客户端凭据。App 身份资料授权见 [豆包 MCP Apps 扩展](apps/runtime.md#app-身份资料权限)，与服务鉴权分别处理。
+**个人插件不会注入随包声明的静态凭据**。服务必须使用 API Key 或静态令牌时，先确认是否改用商店或企业自建插件。不要把真实凭据写入 `mcp.json`。
 
-- **商店插件**：仅支持已实现动态客户端注册（DCR）的标准 MCP OAuth，不支持 `com.doubao/auth/<服务键>.json` 静态凭据。
-- **企业自建插件**：支持标准 MCP OAuth，也支持通过 `com.doubao/auth/<服务键>.json` 声明静态凭据（API Key / Token）。
+个人工作台和 `dbx preview --workbench` 测试版不接受随包静态凭据，可[预装已配置鉴权的插件](../workbench/configuration.md#预装资源声明)。
+
+连接配置见 [MCP 配置](../package/mcp-json.md)。匿名访问和标准 MCP OAuth 均无需鉴权文件。OAuth 由宿主发起，包内不声明授权地址或客户端凭据。App 身份资料授权见 [豆包 MCP Apps 扩展](apps/runtime.md#app-身份资料权限)。
+
+## MCP 静态令牌支持对照表
+
+以下适用于 `streamable-http` 和 `sse` 远程 MCP 服务。
+
+| 能力 | 个人插件 | 商店插件 | 企业自建插件 |
+| --- | --- | --- | --- |
+| `mcp.json` 固定非敏感请求头 | 支持 | 支持 | 支持 |
+| 用户填写静态凭据，按模板注入 Bearer 或 X-API-Key | 不支持 | 支持 | 支持 |
+| 平台预置凭据 | 不支持 | 需平台开通并预置 | 需平台开通并预置 |
+
+## 对话内主动授权与工具级增量授权
+
+- **对话内主动授权**：使用 `Doubao Dev CLI` 或「创建插件」开发的标准协议插件与工作台内插件默认支持对话内主动授权。MCP 服务未完成授权时不会向模型暴露工具列表，模型依据插件的 `description` / `displayDescription` 判断是否触发主动授权卡引导用户完成连接后再继续任务；因此须在 [`plugin.json`](../package/plugin-json.md#根字段) 中写清插件能力范围与触发场景。
+- **未授权打开页面与工具级增量授权**：适用于 Fullscreen App、Inline App、工作台 Home 及 Sidebar（Global Fullscreen App）页面。当用户插件**已安装且已启用但未完成授权**时，宿主支持直接渲染页面中不依赖授权的内容，缺失权限的模块由开发者展示连接引导；用户触发需授权的操作调用工具时，由 MCP 服务端按所需 Scope 返回未授权/缺权限要求，宿主弹出增量授权弹窗，授权成功后自动重新加载原页面并重新取数（用户取消、授权失败或过期仅影响相关模块，普通加载错误不触发授权弹窗）。
+- **Sidebar 入口披露模式**：支持两种模式——① **免授权披露**（无须授权、部分工具需授权或全部工具需授权均可按需在侧栏展示入口，打开后再按工具级授权按需连接）；② **授权后披露**（完成授权后由服务端按用户身份动态返回可见的侧栏入口）。
 
 ## 文件位置与最小示例
 
@@ -14,7 +31,7 @@
 ```json
 {
   "credentials": [
-    { "id": "apiKey", "label": "API Key", "secret": true }
+    { "id": "apiKey", "label": "API Key", "secret": true, "source": 2 }
   ],
   "injections": [
     { "target": "header", "name": "Authorization", "value": "Bearer ${apiKey}" }
@@ -22,7 +39,7 @@
 }
 ```
 
-包内只声明输入项和模板；真实凭据由用户输入、宿主管理，不写入文件。
+用户在宿主填写自己的 API Key。包内只声明输入项和注入模板。
 
 ## 字段定义
 
@@ -30,6 +47,7 @@
 | --- | --- | --- | --- |
 | `credentials` | object[] | 是 | 非空凭据列表 |
 | `credentials[].id` | string | 是 | 同文件唯一；以字母开头，仅字母、数字、下划线 |
+| `credentials[].source` | integer | 否 | `2`（默认）由用户填写，`1` 需平台开通并预置密钥，包内不填写 `platform_value` |
 | `credentials[].label` | string | 是 | 非空，展示给用户的输入项名称 |
 | `credentials[].description` | string | 否 | 获取或填写说明，最多 300 字符 |
 | `credentials[].required` | boolean | 否 | 默认 `true` |
@@ -67,8 +85,9 @@
 | 失败环节 | 核对内容 |
 | --- | --- |
 | 服务连接与初始化 | 实际 endpoint、传输、网络可达性及服务是否就绪；网页可打开不能证明 MCP 可用 |
-| OAuth 发现或授权 | 原响应的状态、授权挑战与元数据、客户端实际提供的授权入口、所需 scope；使用原服务的真实授权流程。若报 `authorization server supports neither client metadata document nor dynamic registration`，说明目标授权服务不支持 DCR（例如 GitHub OAuth）：企业自建插件可改用 `com.doubao/auth/<服务键>.json` 静态凭据让用户填写个人访问令牌，商店插件无法直接接入不支持 DCR 的 OAuth 服务 |
-| 静态凭据注入 | 服务键、声明文件、用户是否已填写、注入 Header 和源站；不在日志或回复中输出秘密 |
+| OAuth 发现或授权 | 核对原响应、授权挑战、元数据、授权入口和 scope。服务不支持动态客户端注册（DCR）或客户端元数据文档时，先确认服务和[发布域](#mcp-静态令牌支持对照表)都支持静态令牌再切换 |
+| `UNSUPPORTED_PLATFORM_CREDENTIAL` | 当前环境未开通平台凭据。联系管理员，或在服务允许用户自备令牌时改用 `source: 2` |
+| 静态凭据注入 | 核对[发布域](#mcp-静态令牌支持对照表)、服务键、声明文件、凭据来源与配置状态、注入 Header 和源站。在目标宿主验证业务调用，不输出秘密 |
 | 工具业务权限 | 当前业务身份、资源可见范围、scope 和工具返回的业务错误；OAuth 完成不代表所有业务操作获准 |
 
 单个 401 或 403 不足以确定认证方案；先看原响应和服务契约，不盲目添加 Bearer/API Key、不改成免鉴权，也不重建服务碰运气。需要用户操作时交接真实入口及缺少的权限，保留当前工程和任务目标。

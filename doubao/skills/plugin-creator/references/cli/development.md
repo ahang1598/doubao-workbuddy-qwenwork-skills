@@ -3,7 +3,7 @@
 各调试命令的参数、枚举、默认目标与平台限制见 `dbx dev --help`、`dbx preview --help` 和 `dbx inspect --help`。
 
 - **`dbx dev`（本地持续开发 / watch）**：工作台统一走纯本地预览（不上传测试版），`takeover` 开发与 Agent 自测默认优先走本地模拟器（免 `resourceId`，无需先 `dbx upload`；工作台包在 `workbench/` 子目录时可直接在外层目录运行）；仅在需要 `overlay` 原生组件、真实宿主权限/上下文、排查客户端真机问题或用户明确要求时，再使用 `dbx dev --client`（见[桌面客户端本地预览](#桌面客户端本地预览)）。标准协议插件（商店/企业）持续 watch 同步开发包；豆包小程序插件用 `dbx dev --app` 本地调试。
-- **`dbx preview`（单次上传测试版）**：仅适用于商店/企业工程，向当前账号安装临时测试版（客户端名称带测试版后缀，Skill 使用服务端派生的隔离名称，不创建平台草稿或正式版本）。个人工程交付试用运行 `dbx upload`（见[个人资源](release.md#个人资源)）；保存可提审草稿/正式版本或在端内安装豆包小程序插件也须运行 `dbx upload`（仅缺 `id` 且选中豆包小程序插件调试目标时，会顺带上传草稿获取 AppID，见[上传与预览](release.md#上传与预览)）。
+- **`dbx preview`（单次上传测试版）** 仅用于商店或企业的标准协议插件和工作台。测试版安装到当前账号，客户端名称带测试版后缀，Skill 使用服务端派生的隔离名称，不创建平台草稿或正式版本。[保存个人版](release.md#个人资源)、[试用豆包小程序插件](release.md#上传与预览)或保存可提审版本时用 `dbx upload`。
 
 ## 选择调试目标
 
@@ -12,13 +12,14 @@
 | 本地模拟器预览工作台（`takeover` 默认优先，免 `resourceId`，含 `/__dbx/diagnostics`） | `dbx dev`（反代前端开发服务加 `--url`） |
 | 桌面客户端实时预览工作台（`overlay`、需真宿主权限或用户要求真机时） | `dbx dev --client` |
 | 持续监听并同步标准协议插件的 Skill / MCP（商店/企业） | `dbx dev --plugin` |
-| 单次上传并安装商店/企业测试版到当前账号 | `dbx preview` |
+| 单次安装商店或企业的标准协议插件、工作台测试版 | `dbx preview` |
+| 在豆包工作会话试用豆包小程序插件或用手机扫码预览 | [`dbx upload`](release.md#上传与预览)，等待云构建成功 |
 | 本地编译豆包小程序插件，在 Web 模拟器中调试 | `dbx dev --app` |
 | Agent / 脚本调试豆包小程序插件，供设备指令连接 | `dbx dev --app --agent --dev-id <id> --cwd <project>` |
 | 只读排查客户端里已上线/运行中的工作台前端报错与网络异常（免源码） | [`dbx inspect --client`](#客户端只读诊断) |
 | 单独检查 MCP Server 或 MCP Apps | [`dbx inspect --mcp-server <endpoint>`](#单独调试-mcp-server) |
 
-**调试选型原则**：① 排查**线上/客户端运行中工作台**报错、白屏或接口失败，优先用 [`dbx inspect --client`](#客户端只读诊断)（不要用 `browser_use` 盲开网页）；② 修改**本地 `takeover` UI** 优先用 `dbx dev`（本地模拟器）；③ 需要 `overlay` 原生组件、真宿主权限或用户要求真机联调时用 `dbx dev --client`；④ 验证服务端配置变更（新增 MCP、Skill、模型、权限）时经用户授权走 `dbx preview`（商店/企业）或 `dbx upload`（个人）。
+**调试选型原则**：① 排查**线上/客户端运行中工作台**报错、白屏或接口失败，优先用 [`dbx inspect --client`](#客户端只读诊断)（不要用 `browser_use` 盲开网页）；② 修改**本地 `takeover` UI** 优先用 `dbx dev`（本地模拟器）；③ 需要 `overlay` 原生组件、真宿主权限或用户要求真机联调时用 `dbx dev --client`；④ 验证服务端配置变更（新增 MCP、Skill、模型、权限）时按[两档授权规则](../../SKILL.md#开发前确认)走 `dbx preview`（商店/企业）或 `dbx upload`（个人）。
 
 豆包小程序插件工程在交互终端选择小程序插件调试后，会同时启动 Skill / MCP 同步；显式传 `--app` 仅启动豆包小程序插件。
 
@@ -38,7 +39,7 @@ Agent 操作豆包小程序插件真机时，保持 `dev --app --agent` 运行�
 
 ### 同步测试版与修改后的更新
 
-- 商店或企业工程单次上传并安装测试版到当前账号时，运行 `dbx preview`（参数见 `dbx preview --help`），检查本次同步结果。
+- 商店或企业的标准协议插件和工作台单次上传并安装测试版到当前账号时，运行 `dbx preview`（参数见 `dbx preview --help`），检查本次同步结果。
 - 标准协议插件持续修改时，保持 `dbx dev --plugin`（watch 模式）监听；已有会话显示本次改动「已同步」后，在测试版验证改动。同步失败后，修改[监听范围](#配置变更的同步边界)内的文件可触发重试。若只恢复了网络或登录，重启调试命令。
 
 直接读取执行会话输出，或完整保存 stdout/stderr 后查看。常驻命令接 `head` 可能一直等待输出。
@@ -47,11 +48,11 @@ Agent 操作豆包小程序插件真机时，保持 `dev --app --agent` 运行�
 
 ### 桌面客户端本地预览
 
-> **预览方式选择**：`takeover` 工作台在 Agent 自主自测阶段优先使用本地模拟器（`dbx dev`，已自动接入 `mcp.json` 远程服务、`startupCalls`、`com.doubao/auth/*.json` 及 `doubao/context` / `doubao/home.sug` 模拟）。当用户主动要求「调试 / 预览一下」且未指定方式时，按是否依赖真实宿主能力给出推荐并让用户二选一：**本地模拟器**（`takeover` 界面及标准 MCP 服务联调默认推荐，免 `resourceId` 与调试开关）或**桌面客户端真机预览**（`dbx dev --client`，涉及 `overlay` 原生组件、真实对话流 / 完整 OAuth 授权链路或真机排查时推荐，首次需确认客户端远程调试授权）。
+> **预览方式选择**：`takeover` 工作台在 Agent 自主自测阶段优先使用本地模拟器（`dbx dev`，已自动接入 `mcp.json` 远程服务、`startupCalls`、`com.doubao/auth/*.json` 及 `doubao/context` / `doubao/home.sug` 模拟）。当用户主动要求「调试 / 预览一下」且未指定方式时，按是否依赖真实宿主能力给出推荐并让用户二选一：**本地模拟器**（`takeover` 界面及标准 MCP 服务联调默认推荐，无需 `resourceId`）或**桌面客户端真机预览**（`dbx dev --client`，涉及 `overlay` 原生组件、真实对话流 / 完整 OAuth 授权链路或真机排查时推荐，首次需确认客户端远程调试授权）。
 
 命令参数、客户端枚举与自动探测规则见 `dbx dev --help`。客户端真机预览仅支持 macOS 与 Windows：个人工作台需已关联 `resourceId`（交互终端可一键保存个人壳，非交互须先 `dbx upload` 或 `dbx pull`）；商店/企业工作台复用当前账号通过 `dbx preview` 安装的测试版（交互终端未安装时可一键安装，非交互须先 `dbx preview` 或显式传 `--id <id>`）。已有壳时只替换当前页面资源，不上传测试版，沿用宿主的工作台身份和业务权限。
 
-- **`overlay` 边界**：通过 CDP 拦截 `/workbench/plugin/get` 响应，仅在 `plugin_id` 一致时替换 `home`、`nav.rail` 和 `settings.more-menu`，不上传或修改服务端配置。本地图标相对 `com.doubao/workbench/`，由 CLI 内联为 `data:image/...;base64`（Manifest ≤ 1 MiB，配置加图片 ≤ 10 MiB）。推荐引用、MCP 工具权限与新增服务仍须先正常更新版本。
+- **`overlay` 边界**：通过 CDP 拦截 `/workbench/plugin/get` 响应，仅在 `plugin_id` 一致时替换 `home`、`nav.rail` 和 `settings.more-menu`，不上传或修改服务端配置。本地图标相对 `com.doubao/workbench/`，由 CLI 内联为 `data:image/...;base64`（Manifest ≤ 1 MiB，配置加图片 ≤ 10 MiB）。输入框上方推荐位（`reconfig.recommendations`）、新增预装引用、MCP 工具权限与新增服务的修改不会在本地预览中生效，验证这些变更请运行 `dbx preview`（商店/企业）或 `dbx upload`（个人）。
 - **`takeover` 边界**：通过 CDP 读取当前首页 React props 中的 `workbench.id`（读不到时明确报错，不按标题猜测），匹配后替换 MCP App HTML。相对 JS、CSS、图片与模块从本地映射并保留原 sandbox/CSP 限制；已打开宿主工作台须允许随包资源的 HTTPS base/CSP，否则使用内联 HTML 或先打开含随包资源的版本。静态监听模式不支持站点根路径 `/assets/...`、框架 HMR 或 URL 模式工作台（使用 Vite/Rsbuild 等开发服务时传 `--url` 反代）。
 - **窗口匹配与待命**：按解析出的预览目标 ID（个人工程取 `resourceId`，商店/企业工程取 `dbx preview` 安装的测试版，或通过 `--id <id>` 指定）筛选客户端 `*-chat` 聊天页面（不选 `*-launcher` 悬浮窗），优先复用已打开的同 ID 工作台或在现有会话页内导航（最多等待 30 秒）；多窗口无法自动判定时交互终端选择，非交互须只保留一个目标窗口。离开目标工作台时自动待命不退出，切回同一工作台自动恢复。
 - **远程调试开关与诊断**：首次连接桌面客户端前先向用户确认是否允许开启远程调试；命令会通过系统协议处理器打开 `{client}://inspect/#remote-debugging`（不查找安装路径、不需 macOS 辅助功能权限、不支持自定义客户端数据目录），未开启时请用户在 Remote debugging 区域手动勾选 `Allow remote debugging for this browser instance` 并确认连接授权（CLI 等待最多 60 秒自动连接）。连接后同步提供本机 `/__dbx/diagnostics` 诊断服务与 `~/.dbx/diagnostics/session-*.jsonl` 日志（查询方式见[本地预览](../guides/workbench-ui.md#本地预览)）。

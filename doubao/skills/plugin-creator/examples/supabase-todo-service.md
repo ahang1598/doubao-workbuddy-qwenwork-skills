@@ -2,7 +2,7 @@
 
 用火山 Supabase（PostgreSQL RLS + Deno Edge Function）实现个人待办 Streamable HTTP MCP 服务，沿用 [待办插件的业务契约](todo-plugin.md#业务契约)。CLI 安装、平台登录与排障见 [火山 Supabase 托管 MCP 服务](../references/platforms/volcengine-supabase/mcp-service.md)。
 
-本例面向标准协议插件或工作台；豆包小程序插件接入豆包账号登录见 [豆包账号登录示例](supabase-app-auth/doubao-account-auth/README.md)。
+本例使用每位用户自己的 Bearer JWT，仅适用于支持[静态凭据](../references/protocols/doubao/mcp/auth.md)的商店或企业自建标准协议插件。豆包小程序插件见[豆包账号登录示例](supabase-app-auth/doubao-account-auth/README.md)。
 
 ## 1. 建表与 RLS
 
@@ -55,6 +55,5 @@ byted-supabase-cli endpoints list \
 
    用专用测试账号的短期令牌在 [Inspector](../references/cli/development.md#单独调试-mcp-server) 连接同一 HTTPS 端点。运行 `todo_list({ limit: 2 })`，检查卡片新增、刷新与翻页，确认第 1 页首位及刷新后都能看到新增记录的 ID，且能翻页查看更早记录。
 2. 切换账号 B 的用户 JWT 重新验证（替换 `Authorization` 请求头中的令牌），调用 `todo_list({})` 并按返回的 `nextOffset` 逐页翻查至末页（`nextOffset: null`），确认所有分页结果中均不包含 `idA`；另以有效参数匿名调用受保护工具（不带 `Authorization` 头），确认返回 HTTP `401`。
-3. 将正式端点填入目标工程的 `mcp.json`，并配置 [MCP 鉴权](../references/protocols/doubao/mcp/auth.md)（本示例函数只消费已有 Bearer JWT；`com.doubao/auth/todo.json` 静态凭据注入 `Authorization: Bearer ${token}` 仅适合个人自测或企业自建场景，标准协议插件面向商店多用户生产交付须另行提供支持 DCR 的标准 MCP OAuth 发现与令牌服务，或由豆包小程序插件使用原生豆包账号登录）。随后按工程类型验收：
-   - **标准协议插件**：按 [TODO 插件示例](todo-plugin.md#调试与验证) 保存个人版本或用 `dbx preview --plugin` 上传测试版并验收。
-   - **工作台**：个人工作台运行 `dbx upload` 保存，商店或企业工作台运行 `dbx preview --workbench` 上传测试版，再按 [工作台 PC 验收](../references/guides/workbench-ui.md#pc-验收) 验证。
+3. 将正式端点写入 `mcp.json`。在 `com.doubao/auth/todo.json` 声明用户令牌（`id` 为 `token`，`source` 为 `2`），注入 `Authorization: Bearer ${token}`。
+4. 用 `dbx preview --plugin` 安装测试版，分别用两个账号各自的令牌验证新增、查回和数据隔离。工作台可[预装已发布且可见的插件](../references/protocols/doubao/workbench/configuration.md#预装资源声明)。

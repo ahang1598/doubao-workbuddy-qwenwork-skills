@@ -4,9 +4,9 @@
 
 ## 能力边界与配置要点
 
-当前 SDK 的工作台 Manifest 定义了 `home`、`nav.rail`、`composer.model-menu`、`settings.more-menu`。推荐问题的首位展示和曝光次数属于宿主策略，作者清单只填写已定义的字段。[工作台作者配置](../protocols/doubao/workbench/configuration.md#工作台作者配置)
+当前 SDK 的工作台 Manifest 定义了 `home`、`recommendations`、`nav.rail`、`composer.model-menu`、`settings.more-menu`。推荐问题的首位展示和曝光次数属于宿主策略，作者清单只填写已定义的字段。[工作台作者配置](../protocols/doubao/workbench/configuration.md#工作台作者配置)
 
-- **配置与交互注意点**：Overlay 推荐问题应写成具体任务并关联预装插件或 Skill（点选后用 `prompt` 预填输入框，省略时用 `text`；沿用宿主推荐时可省略自定义推荐）；预装插件和声明左侧导航入口是两项独立配置；头像菜单中业务设置可打开业务工具页面，帮助可打开 HTTPS 链接。Takeover 随包页面仅绘制首页主区（侧栏、顶部工具栏和底部输入框由宿主绘制），须按可用宽度排版并为底部浮动输入框预留空间，可用[宿主主题变量](../protocols/specs/mcp-apps.mdx#theming)衔接主区与豆包外框的颜色和字体；若展示豆包推荐，将它与常驻业务入口分别渲染，宿主未提供推荐时常驻入口仍可用，收到 `sug: null` 时清空旧推荐。[随包 HTML 示例](../../examples/workbench-custom-home.md) · [首页加载与上下文](../protocols/doubao/workbench/runtime.md#首页加载与上下文)
+- **配置与交互注意点**：新接入推荐入口优先使用与 `home` 同级的 [`reconfig.recommendations`](../protocols/doubao/workbench/configuration.md#输入框上方推荐位)（`overlay` 与 `takeover` 均支持，可按 `persistent` / `homeOnly` / `conversationOnly` 分别控制首页与会话页展示，支持技能/插件激活及 HTTPS 或 `/chat/extension?` 链接跳转，且与旧版 `home.suggestions` 互斥）；预装插件和声明左侧导航入口是两项独立配置；头像菜单中业务设置可打开业务工具页面，帮助可打开 HTTPS 链接。Takeover 随包页面仅绘制首页主区（侧栏、顶部工具栏和底部输入框由宿主绘制），须按可用宽度排版并为底部浮动输入框预留空间，可用[宿主主题变量](../protocols/specs/mcp-apps.mdx#theming)衔接主区与豆包外框的颜色和字体；若展示豆包推荐，将它与常驻业务入口分别渲染，宿主未提供推荐时常驻入口仍可用，收到 `sug: null` 时清空旧推荐。[随包 HTML 示例](../../examples/workbench-custom-home.md) · [首页加载与上下文](../protocols/doubao/workbench/runtime.md#首页加载与上下文)
 - **当前工作台协议不支持**：输入框快捷按钮、右栏接管、全局主色、安装时强制授权/引导、按用户持久保存配置（`additionalContext` 为所有安装者共用的静态文本）。模型选单需按[选择工作台模型](../protocols/doubao/workbench/configuration.md#选择工作台模型)核对企业是否开放。
 - **降级须如实交代**：遇不支持需求时不得用首页弹窗冒充授权、用推荐静默顶替快捷按钮或虚报动态能力；交付须单列「未按原样实现项」（原要求、原因、替代做法），并核实说明中的“自动”“记住”“授权”“立即生效”均对应真实实现。
 
@@ -35,7 +35,7 @@
 
 > **调试优先级**：非必要或未经用户明确要求真机预览时，自定义首页（`takeover`）的开发与 Agent 自测优先使用本地模拟器（`dbx dev`，参数见 `dbx dev --help`）。
 
-自定义首页（`takeover`）运行 `dbx dev` 后，打开终端输出的本地预览地址；保持运行并保存 HTML 即自动刷新（使用开发服务可用 `--url` 反代）。本地模拟器支持宿主握手与 `ping` 心跳校验、接入工程 `mcp.json`（含 `doubao/callServerTool`、单服务 `tools/call` 与 `serverResources`、`startupCalls` / `doubao/claimStartup` 及 `com.doubao/auth/` 凭据），并在右上角「设置」抽屉提供 `platform`、`doubao/context`、`doubao/home.sug` 与 `doubao/pageVisibility` 模拟；同时校验随包资源、沙箱存储/路由及 RPC 协议规则，验收前须清零诊断错误。点击「调试」可按级别筛选日志，按 Ctrl-C 结束预览。商店或企业工程经用户授权上传安装测试版时运行 `dbx preview`。
+自定义首页（`takeover`）运行 `dbx dev` 后，打开终端输出的本地预览地址；保持运行并保存 HTML 即自动刷新（使用开发服务可用 `--url` 反代）。本地模拟器支持宿主握手与 `ping` 心跳校验、接入工程 `mcp.json`（含 `doubao/callServerTool`、单服务 `tools/call` 与 `serverResources`、`startupCalls` / `doubao/claimStartup` 及 `com.doubao/auth/` 凭据），并在右上角「设置」抽屉提供 `platform`、`doubao/context`、`doubao/home.sug` 与 `doubao/pageVisibility` 模拟；同时校验随包资源、沙箱存储/路由及 RPC 协议规则，验收前须清零诊断错误。点击「调试」可按级别筛选日志，按 Ctrl-C 结束预览。商店或企业工程按[两档授权规则](../../SKILL.md#开发前确认)上传安装测试版时运行 `dbx preview`。
 
 **Takeover 首页本地验收**。刷新预览，确认本次加载完成了握手且诊断错误已清零，再执行一次核心操作。示例在 `app.connect()` 成功后记录「工作台宿主握手完成」，可在调试面板、本地 `.jsonl` 日志或下方诊断接口中搜索。若超时未显屏或缺少该日志，检查首页是否加载了随包脚本，以及 `app.connect()` 是否报错。实现见[宿主初始化握手](../protocols/doubao/workbench/configuration.md#宿主初始化握手必填)。
 

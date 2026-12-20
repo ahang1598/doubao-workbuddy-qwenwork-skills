@@ -7,7 +7,7 @@
 | 任务 | 阅读位置 |
 | --- | --- |
 | Takeover 首页初始化握手（含纯静态页，必填） | [首页加载与上下文](#首页加载与上下文)、[宿主初始化握手](configuration.md#宿主初始化握手必填) |
-| 在页面中打开另一个应用 | [导航请求](#导航请求) |
+| 在页面中打开另一个应用或使用豆包 Deep Link | [导航请求](#导航请求)、[标准化三段式 Scheme（豆包 Deep Link）](#标准化三段式-scheme豆包-deep-link) |
 | 领取启动数据或刷新业务数据 | [能力协商](#能力协商)、[Workbench 调用](#workbench-调用) |
 | 读取首页推荐、加载随包资源 | [首页加载与上下文](#首页加载与上下文) |
 | 监听常驻页面切走/切回与窗口显隐 | [页面显隐扩展](../mcp/apps/runtime.md#页面显隐扩展) |
@@ -84,6 +84,23 @@ Host Context 的 `openai/deepLink` / `doubao/deepLink` 是 `{url:string}` 的应
 ```
 
 `instanceId` 是返回信息，不能再作为导航请求的目标参数；App 内部路径快照通过 Host Context 的 deepLink 命名空间更新。
+
+### 标准化三段式 Scheme（豆包 Deep Link）
+
+端内页面跳转与端外唤起统一使用三段式 `<scheme>://<domain>/<business>/<module>`。协议头支持 `sslocal://`（端内通用）、`doubao://`（豆包）、`dola://`（Dola）及 `doubaowork://`（仅 PC 豆包工作）；页面内经 `doubao/deepLink` 调用前须先检查 `hostCapabilities.experimental["doubao/deepLink"].sslocal.versions`。
+
+| 目标页面 | 标准 Scheme | 关键参数与说明 |
+| --- | --- | --- |
+| 聊天页 | `sslocal://flow/chat/chat_page` | 可选 `conversation_id`（与 `open_new_conversation=1` 互斥）、`model_item_key`；`doubao/deepLink` V1 拒绝 `artifact_info` |
+| 插件/工作台/技能商店详情 | `sslocal://flow/agent/skill_store` | 必填 `detail_type`（`plugin` / `workbench` / `skill`）与 `resource_id`；`skill` 须传 `skill_type`、`plugin` 须传 `plugin_type`（`1` 个人、`2` 系统、`3` 企业、`5` 商店），`plugin` 可选 `plugin_version`；`workbench` 不传类型参数 |
+| 使用工作台（可选续开应用） | `sslocal://flow/agent/workbench` | 必填 `workbench_action=use`、`workbench_plugin_id`，可选 `version`；续开应用时须同时传 `connector_id` 与 `tool_name`，可选 `plugin_id`、`deep_link`（整段内部路径编码一次）、`entrypoint`（`global` / `thread`）、`placement`（`page` / `right_sidebar`） |
+| 插件应用直达 | `sslocal://flow/agent/plugin_extension` | 必填 `connector_id`、`tool_name`；可选 `plugin_id`、`entrypoint`（默认 `global`，`thread` 绑定会话）、`placement`（`global` 对应 `page`，`thread` 对应 `right_sidebar`）、`deep_link`、`client_session_id`（`thread` 用）、`entry_id`、`preferred_sidebar_width`、`plugin_type`（仅 `global/page` 且带 `plugin_id` 时用于状态预检） |
+
+`chat_page`、`workbench` 与 `plugin_extension`（全页）还可附加输入框子组件参数（参数名与类型须严格匹配，重复参数或非法 JSON 会导致整次输入框参数被忽略）：
+
+- `input_text`（预填正文，与 `auto_send_text` 互斥）与 `selected_text`（须为 `input_text` 内的连续原文子串）；
+- `auto_send_text`（请求自动发送；**注意：PC 端当前尚未支持、Web 暂不支持外链、移动端组合输入仅预填不自动发送**）；
+- `inline_skills`（JSON 数组：`[{ name, skill_id, skill_type, display_name? }]`）、`inline_plugins`（`[{ plugin_id, plugin_type, plugin_version? }]`）、`inline_workmates`（`[{ agent_uid, name }]`）与 `model_item_key`；按「伙伴 → 插件 → Skill → 正文」顺序写入。
 
 ### Workbench 调用
 

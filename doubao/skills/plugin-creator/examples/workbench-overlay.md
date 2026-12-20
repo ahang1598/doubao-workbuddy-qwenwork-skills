@@ -53,7 +53,7 @@ team-project-workbench/
 
 ### com.doubao/workbench/preinstall-resources.json
 
-需要预装时，用 `dbx workbench resource search` 查找已有插件或 Skill，将返回的 `type`、`id` 和 `source` 写入预装清单。这里的 `id` 用于预装，`dbx pull` 使用工程 ID。可用来源见[资源来源枚举](../references/protocols/doubao/workbench/configuration.md#资源来源枚举)。无预装项时可省略此文件，或将文件内容设为 `{"preinstallResources":[]}`，并同步移除下方 `manifest.json` 中的 `home.suggestions` 推荐项（避免服务端报 `suggestion.unreferenced`）。
+需要预装时，用 `dbx workbench resource search` 查找已有插件或 Skill，将返回的 `type`、`id` 和 `source` 写入预装清单。这里的 `id` 用于预装，`dbx pull` 使用工程 ID。可用来源见[资源来源枚举](../references/protocols/doubao/workbench/configuration.md#资源来源枚举)。无预装项时可省略此文件，或将文件内容设为 `{"preinstallResources":[]}`，并同步移除下方 `manifest.json` 中引用该预装资源的 `recommendations` 入口（避免服务端校验失败）。
 
 ```json
 {
@@ -68,23 +68,43 @@ team-project-workbench/
 ```json
 {
   "schemaVersion": "1.0",
-  "additionalContext": "你是团队项目助手，优先依据项目看板和周报数据回答，不编造进度。",
+  "additionalContext": "按项目看板和周报回答，不编造进度。缺少必需参数先问，不按定位猜测。缺文件或路径无效时请用户补充，不扫描目录或跨设备查找。服务未授权时引导授权，不改用本机命令行。",
   "reconfig": {
     "home": {
       "mode": "overlay",
       "welcome": {
-        "title": "团队项目工作台",
+        "title": "今天想推进哪个项目的进度？",
         "icon": "assets/welcome.png"
-      },
-      "suggestions": [
+      }
+    },
+    "recommendations": {
+      "persistent": [
         {
-          "target": { "type": "plugin", "id": "example-resource-id" },
+          "id": "project-progress",
+          "text": "项目进展",
+          "action": {
+            "type": "select-resource",
+            "target": { "type": "plugin", "id": "example-resource-id" }
+          },
           "items": [
             {
               "text": "本周项目有什么进展？",
-              "prompt": "汇总本周各项目里程碑进展和阻塞项"
+              "action": {
+                "type": "prefill",
+                "target": { "type": "prompt", "content": "汇总本周各项目里程碑进展和阻塞项" }
+              }
             }
           ]
+        }
+      ],
+      "homeOnly": [
+        {
+          "id": "project-handbook",
+          "text": "项目规范",
+          "action": {
+            "type": "open-link",
+            "target": { "type": "link", "url": "https://example.com/handbook" }
+          }
         }
       ]
     },
@@ -92,6 +112,7 @@ team-project-workbench/
       "mode": "overlay",
       "items": [
         {
+          "id": "project-board",
           "text": "项目看板",
           "entrypoint": {
             "type": "global",
@@ -123,7 +144,7 @@ team-project-workbench/
 填写要点：
 
 - `nav.rail`、`composer.model-menu`、`settings.more-menu` 均为 `reconfig` 第一层的完整 JSON 键，不可拆成嵌套对象。
-- `suggestions[].target` 的 `type + id` 必须已在 `preinstall-resources.json` 声明，同一 `type + id` 只声明一组。
+- `recommendations` 的 `select-resource` 目标（外部预装按 `type + id`，随包 Skill 按 `type: "skill"` + `name`）须与 `preinstall-resources.json` 或 `skills/<name>/SKILL.md` 对应，且不能与旧版 `home.suggestions` 同时声明；详见 [输入框上方推荐位](../references/protocols/doubao/workbench/configuration.md#输入框上方推荐位)。
 - 图标路径（如 `assets/welcome.png`）相对 `com.doubao/workbench/`；未准备图标时省略 `icon` 字段，回退到工作台图标。
 - 需要限制可选模型或指定默认模型时，通过 `dbx workbench models list --json` 和 `dbx workbench models config --input ../models.json` 写入 `reconfig["composer.model-menu"]`，见 [选择工作台模型](../references/protocols/doubao/workbench/configuration.md#选择工作台模型)。
 

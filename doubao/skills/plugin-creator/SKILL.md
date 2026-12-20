@@ -10,6 +10,7 @@ metadata:
 # 插件与工作台开发
 
 - **创建技能** 独立技能用宿主的技能创建能力（如 `skill-creator`）；插件内技能写入目标插件工程。归属不清时问一句“单独作为一个技能直接使用，还是打包到插件里一起分发？”
+- **模糊的工作台诉求** 用户仅表示想要或寻找某个工作台（如“我要教师工作台”）且未明确要求新建或修改时，不直接装 `dbx` 或走创建：直接引导用户到**豆包工作客户端**的「工作台」（也可打开[工作台列表](https://www.doubao.com/chat/skills/workbench)）中搜索查看，附上[工作台查找示意图](assets/workbench-search-guide.png)（回复时写成 Markdown 图片行并替换为当前 Skill 安装目录中的绝对路径；仅在用户明确只要文字或已确认当前会话无法展示图片时省略），并浅追问是想找现成的还是自己新建定制；仅当用户明确要查自己已创建/最近用过的工作台时再查 `dbx workbench recent --json` / `dbx list --source personal --type workbench --json` 并给直达链接 `sslocal://flow/agent/workbench?workbench_action=use&workbench_plugin_id=<id>`，确认新建再进入创建流程。
 
 ## 红线约束
 
@@ -20,20 +21,26 @@ metadata:
 - **直接执行**：[查状态/审核](references/cli/release.md#查询与撤回审核)、[线上/客户端工作台排障](references/cli/development.md#客户端只读诊断)、单独测 MCP、只要配置片段。
 - **续改工程**：沿用原发布范围、首页和服务；仅在新增外部服务时确认新增部分。
 - **缺材料先问用户**：缺少任务所需的输入文件、压缩包或业务素材时，先向用户索取，禁止自行翻找 `~/Downloads` 等无关本机目录拿旧文件替代。
+- **接入远程 MCP**。先核对[鉴权方式与发布域](references/protocols/doubao/mcp/auth.md)。个人插件不注入静态凭据。
+- **写入运行时约束**。把[缺文件、缺参数和未授权的处理规则](references/protocols/doubao/package/business-skills.md#文件级与关联约束)写入业务 Skill。无随包 Skill 的工作台使用 `additionalContext`。
 
-新建工程时，仅对下表未明项用业务语言**同轮合问**（依赖上轮结果的问题后问）并标注推荐项，不暴露 `overlay`、`takeover`、`personal/store/enterprise` 等术语：
+新建工程时，用户明确免确认或委托代选的常规选项按推荐方案处理。缺少必需输入时仍须询问。其余未明项用业务语言**同轮合问**（有依赖的后问），标注推荐项，不暴露 `overlay`、`takeover`、`personal/store/enterprise` 等术语。
 
 | 触发条件 | 怎么问与怎么分流 |
 | --- | --- |
-| **使用范围未明**（“团队工作台”不算已明；豆包小程序插件默认商店且可先自测，仅同时要求个人/企业时问优先项） | 问“准备给谁用？”：**仅自己用**（免提审）/ **给公司同事用**（企业专属，可先自测）。标准协议插件也可选择**公开上架**（商店）。详规见[确定发布类型](references/cli/project.md#确定发布类型)。 |
+| **使用范围未明**（“团队工作台”不算已明；豆包小程序插件默认商店，可先装到本人账号试用。仅在明确要求个人或企业发布域时问优先项） | 问“准备给谁用？”：**仅自己用**（免提审）/ **给公司同事用**（企业专属，可先自测）。标准协议插件也可选择**公开上架**（商店）。详规见[确定发布类型](references/cli/project.md#确定发布类型)。 |
 | **新建工作台首屏未明**（已明确要先看业务页面或以对话为主时不复问） | 问“打开工作台希望先看到什么？”：**以业务页面为主**（推荐，自定义首页，结合主题举例，底部仍保留输入框）/ **以对话为主**（豆包对话首页，业务页放左侧栏）。 |
 | **不确定是否连外部服务，或确需新建 MCP 且平台未定**（纯提示词/纯静态/仅预装/纯内存交互跳过；已有 MCP 复用；仅有 REST 确认是否托管适配） | 不确定时先问“先做轻量版，还是连外部系统/保存数据？”，不提前铺平台表；已明确需新建后端时，按[MCP 服务托管](#mcp-服务托管)合并确认平台并给单一推荐。 |
 
-以上仅覆盖开发前确认，不豁免高副作用操作的单独授权：`dbx upload`、`dbx preview`、`dbx dev --plugin`（安装/持续同步开发包）、缺 ID 调试豆包小程序插件、`dbx uninstall`、`dbx pull --force` / `--rebind`、新建或变更云端资源与配置、提审/撤审及客户端实测。
+- **仅本人试用**。用户明确免确认或要求装到自己账号时直接执行，未明确委托时先确认。仅授权本地操作时不上传。
+  - 个人版用 `dbx upload` 保存。
+  - 商店或企业的标准协议插件和工作台用 `dbx preview` 安装测试版，标准协议插件持续调试用 `dbx dev --plugin`。
+  - 豆包小程序插件用 `dbx upload` 保存仅本人可见的商店草稿，云构建成功后即可在豆包工作会话试用。缺 ID 时，`dbx dev --app` 创建草稿也沿用该授权。
+- **单独授权**。提审、撤审、向他人发布、删除或卸载、强制覆盖或切换绑定、新建或变更托管服务等云资源、调整费用或配额、开启客户端远程调试及客户端实测均须单独授权。已有草稿先核对归属和可见范围，涉及他人或范围不明时先确认。
 
 ## 选择能力
 
-- **制作插件** 默认创建**标准协议插件**。用户明确指定，或需要 MCP Apps 无法提供的客户端能力时，选择**豆包小程序插件（Doubao MiniApp）**，见 [豆包小程序插件开发指南](references/app/app-development.md)（空白目录先确认范围再 `dbx init <name> --app`；已有豆包小程序插件工程缺指引时运行 `dbx skills` 后从 `.agents/skills/doubao-plugin-app/` 读取）。
+- **制作插件** 默认创建**标准协议插件**。用户明确指定，或需要 MCP Apps 无法提供的客户端能力时，选择**豆包小程序插件（Doubao MiniApp）**，见 [豆包小程序插件开发指南](references/app/app-development.md)（空白目录运行 `dbx init <name> --app`，已有工程缺少本地开发指引时用 `dbx skills` 恢复）。
 - **编写或修改界面前先读设计规范**：新建或修改 MCP Apps（Inline/Fullscreen）或工作台（Overlay/Takeover）的页面、布局、样式与图标前，**必须先读取**工程根目录的 `DESIGN.md`（若尚未建工程或工程中无 `DESIGN.md`，先读取[豆包设计指南](references/guides/ui-design.md)）；确定项目版心、标题样式或自有品牌强调色后，同步记录在工程根目录 `DESIGN.md` 中。
 - **定制工作台** 调整首页、推荐或导航时，先按[豆包设计指南](references/guides/ui-design.md)确认选型、布局与视觉标准，再按[工作台工程约束与验收](references/guides/workbench-ui.md)和[工作台作者配置](references/protocols/doubao/workbench/configuration.md#工作台作者配置)落地。
 
@@ -53,9 +60,9 @@ metadata:
 | MCP Apps vs 工作台选型、豆包 UI 布局/颜色/字体/圆角/图标规范 | [豆包设计指南](references/guides/ui-design.md)（已有工程同时遵循根目录 `DESIGN.md`） |
 | 开发 MCP Apps 卡片与页面、CSP 域名、运行时消息、对话联动与验收 | [豆包设计指南](references/guides/ui-design.md) · [插件界面交互与验收](references/guides/mcp-apps-ui.md) · [MCP Apps 接入](references/protocols/doubao/mcp/apps/integration.md#接通工具与界面) · [MCP Apps 运行时](references/protocols/doubao/mcp/apps/runtime.md) |
 | 主动触达、定时提醒、MCP Events 与 Webhook 订阅 | [主动触达能力边界](references/protocols/doubao/mcp/events.md#主动触达能力边界) · [MCP 事件](references/protocols/doubao/mcp/events.md) |
-| 定制工作台首页/导航/预装/模型、沙箱限制、本地预览、PC 验收 | [豆包设计指南](references/guides/ui-design.md) · [工作台工程约束与验收](references/guides/workbench-ui.md) · [本地预览](references/guides/workbench-ui.md#本地预览) · [工作台包协议](references/protocols/doubao/workbench/configuration.md#工作台作者配置) · [工作台模型](references/protocols/doubao/workbench/configuration.md#选择工作台模型) · [工作台运行时](references/protocols/doubao/workbench/runtime.md) |
+| 定制工作台首页/推荐位/导航/预装/模型、豆包 Deep Link、沙箱限制、本地预览、PC 验收 | [豆包设计指南](references/guides/ui-design.md) · [工作台工程约束与验收](references/guides/workbench-ui.md) · [本地预览](references/guides/workbench-ui.md#本地预览) · [工作台包协议](references/protocols/doubao/workbench/configuration.md#工作台作者配置) · [输入框上方推荐位](references/protocols/doubao/workbench/configuration.md#输入框上方推荐位) · [工作台模型](references/protocols/doubao/workbench/configuration.md#选择工作台模型) · [工作台运行时与 Deep Link](references/protocols/doubao/workbench/runtime.md) |
 | 排查线上/客户端工作台报错、白屏、接口失败（免源码只读诊断） | [客户端只读诊断（`dbx inspect --client`）](references/cli/development.md#客户端只读诊断) |
-| 个人工程保存、同步与冲突合并 | [经用户同意用 `dbx upload` 保存并试用](references/cli/release.md#保存与状态查询) · [拉取与同步](references/cli/release.md#拉取与同步) · [冲突合并](references/cli/release.md#冲突与合并) |
+| 个人工程保存、同步与冲突合并 | [用 `dbx upload` 保存并试用](references/cli/release.md#保存与状态查询) · [拉取与同步](references/cli/release.md#拉取与同步) · [冲突合并](references/cli/release.md#冲突与合并) |
 | 商店与企业工程调试、单独调试 MCP Server、业务验证 | [选择调试目标](references/cli/development.md#选择调试目标) · [单独调试 MCP Server](references/cli/development.md#单独调试-mcp-server) · [业务验证](references/cli/development.md#业务验证) |
 | 豆包小程序插件前端开发与 Agent 真机调试 | [豆包小程序插件开发指南](references/app/app-development.md) · [Agent 真机调试](references/app/app-development.md#agent-真机调试) |
 | 商店与企业工程保存版本、提审（需用户明确要求）、查状态 | [上传与预览](references/cli/release.md#上传与预览) · [提审当前草稿](references/cli/release.md#提审当前草稿) · 各类工程均可用 `dbx status`，[商店与企业工程另可用 `dbx versions`](references/cli/release.md#查询与撤回审核) |
@@ -80,7 +87,7 @@ metadata:
 | 用户选项 | 适用场景（向用户说明） | 选定后怎么做 |
 | --- | --- | --- |
 | 妙搭 | 内置飞书用户 OAuth，适合快速托管全栈服务、飞书生态应用及标准协议插件/工作台带用户隔离的 MCP 服务 | [部署到妙搭](references/platforms/miaoda/development.md) |
-| 火山 Supabase | 适合需要独立数据库、PostgreSQL RLS 和轻量云函数的后端（豆包小程序插件可用原生豆包账号免登；标准协议插件/工作台做多用户隔离需另配标准 MCP OAuth 或静态凭据） | [托管 MCP 服务或 MCP Apps](references/platforms/volcengine-supabase/mcp-service.md) · [为豆包小程序插件接入豆包登录](references/platforms/volcengine-supabase/app-plugin-login.md) |
+| 火山 Supabase | 适合需要独立数据库、PostgreSQL RLS 和轻量云函数的后端（豆包小程序插件可用原生豆包账号免登；标准协议插件和工作台需按[发布域](references/protocols/doubao/mcp/auth.md#mcp-静态令牌支持对照表)选择用户鉴权方式） | [托管 MCP 服务或 MCP Apps](references/platforms/volcengine-supabase/mcp-service.md) · [为豆包小程序插件接入豆包登录](references/platforms/volcengine-supabase/app-plugin-login.md) |
 | 部署到自己的服务器 | 适合已有现成后端与运维环境 | 与用户确认部署环境，取得真实 HTTPS MCP 地址。 |
 
 交付使用真实 HTTPS MCP 端点，禁止使用本地、占位或内网穿透/临时隧道地址。

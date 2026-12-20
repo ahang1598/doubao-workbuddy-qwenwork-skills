@@ -108,11 +108,11 @@ dbx workbench recent --json             # 查询最近使用的工作台
 
 | 发布域（`--source`） | 使用对象与核心限制 | 调试、保存与拉取 | 提审、查版本与卸载 |
 | --- | --- | --- | --- |
-| **个人自用**（`personal`） | 仅本人账号可用，保存即生效、免审核；**后续不能直接分享或转为企业/商店工程** | 工作台优先用 `dbx dev` 本地模拟器预览（不支持 `dbx preview` 测试版），经用户授权后用 `dbx upload` 保存并试用；支持 `dbx pull`（不支持 `--draft`） | 支持 `dbx status`；不支持 `preview`、`audit`、`cancel-audit`、`versions`、`uninstall` |
+| **个人自用**（`personal`） | 仅本人账号可用，保存即生效、免审核；**后续不能直接分享或转为企业/商店工程** | 工作台优先用 `dbx dev` 本地模拟器预览（不支持 `dbx preview` 测试版），按[两档授权规则](../../SKILL.md#开发前确认)用 `dbx upload` 保存并试用；支持 `dbx pull`（不支持 `--draft`） | 支持 `dbx status`；不支持 `preview`、`audit`、`cancel-audit`、`versions`、`uninstall` |
 | **企业专属**（`enterprise`） | 本企业内按指定范围使用；可先自己调试试用，再按需开放给同事 | `dbx dev` 本地调试、`dbx preview` 上传测试版、`dbx upload` 保存草稿和版本；空目录支持首次 `dbx pull`（可加 `--draft`） | 支持 `status`、`versions`、`audit`、`cancel-audit`、`uninstall` |
 | **商店发布**（`store`） | 提审上架后供所有豆包用户获取；豆包小程序插件仅支持此项，不支持新建工作台 | `dbx dev` 本地调试、`dbx preview` 上传测试版、`dbx upload` 保存草稿和版本；空目录支持首次 `dbx pull`（可加 `--draft`） | 支持 `status`、`versions`、`audit`、`cancel-audit`、`uninstall` |
 
-- **豆包小程序插件的发布范围冲突**：用户要求将豆包小程序插件用于个人或企业专属场景时，确认优先保留豆包小程序插件形态还是使用范围。若优先保留使用范围，可采用标准协议插件和 MCP Apps 界面。
+- **豆包小程序插件**。本人试用可直接使用商店测试草稿。若明确要求个人或企业发布域，确认优先保留插件形态还是发布范围。优先保留范围时可改用标准协议插件和 MCP Apps。
 - **账号与权限**：用 `dbx auth status` 核对账号。未登录也可在本地创建个人或商店工程；企业账号有创建权限或受租户发布管控时，可初始化企业专属标准协议插件或工作台并在自己的账号调试。CLI 拒绝创建时转达原因，保留用户选定的范围。工作台可预装的企业资源见[资源来源](../protocols/doubao/workbench/configuration.md#资源来源枚举)。
 - **已有工程**：用 `dbx config list` 查看本地配置，后续命令均沿用已有发布域（覆盖已有目录拉取须先获用户明确同意再加 `--force`）。无法确认发布域时，交互终端按提示选择，脚本显式传入确认的 `--source`。已绑定的商店和企业工程须与平台主体类型一致。
 

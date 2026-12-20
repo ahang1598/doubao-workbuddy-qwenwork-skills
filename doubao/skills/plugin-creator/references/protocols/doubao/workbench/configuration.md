@@ -5,7 +5,7 @@
 | 任务 | 本页章节 |
 | --- | --- |
 | 了解目录布局与能力边界 | [工程结构](#工程结构) |
-| 配置欢迎区、推荐、侧栏或头像菜单 | [工作台作者配置](#工作台作者配置)、[默认首页与侧栏入口](#默认首页与侧栏入口) |
+| 配置欢迎区、推荐、侧栏或头像菜单 | [工作台作者配置](#工作台作者配置)、[输入框上方推荐位](#输入框上方推荐位)、[默认首页与侧栏入口](#默认首页与侧栏入口) |
 | 为工作台接入 MCP 服务 | [工作台的 MCP 服务](#工作台的-mcp-服务) |
 | 配置可选模型与默认模型 | [选择工作台模型](#选择工作台模型) |
 | 预装已有 Skill 或插件 | [预装资源声明](#预装资源声明) |
@@ -43,7 +43,7 @@ my-workbench/
 | 字段 | 类型 | 必填 | 约束与缺省行为 |
 | --- | --- | --- | --- |
 | `schemaVersion` | string | 是 | 固定为 `"1.0"` |
-| `additionalContext` | string | 否 | 工作台启用时供模型理解业务背景、术语和回答要求，缺省或空字符串时不提供 |
+| `additionalContext` | string | 否 | 供模型理解业务背景、术语和回答要求。无随包 Skill 的工作台涉及文件、必需参数或连接器时，须写入对应的[运行时执行边界](../package/business-skills.md#文件级与关联约束)。其他场景可省略 |
 | `reconfig` | object | 否 | 按区域配置界面，缺省区域使用宿主界面 |
 
 工具调用仍按使用者授权及服务端规则校验。`additionalContext` 不得作为工具授权或业务校验的依据。
@@ -60,7 +60,8 @@ Manifest 的 `entrypoint.type` 枚举：
 
 | 区域 | 模式与目标 |
 | --- | --- |
-| `home` | `overlay` 配置欢迎区和推荐。`takeover` 使用 `entrypoint.target.type: "html"` 加载随包首页，并支持可选 `conversationOpenMode` 配置发起会话的打开方式（见[自定义首页会话打开方式](#自定义首页会话打开方式)）；两种模式的字段分开填写 |
+| `home` | `overlay` 配置欢迎区和旧版推荐 `suggestions`。`takeover` 使用 `entrypoint.target.type: "html"` 加载随包首页，并支持可选 `conversationOpenMode` 配置发起会话的打开方式（见[自定义首页会话打开方式](#自定义首页会话打开方式)）；两种模式的字段分开填写 |
+| `recommendations` | 无需 `mode`；在 `overlay` 与 `takeover` 首页及会话页的输入框上方展示技能、插件或链接入口，与旧版 `home.suggestions` 互斥，见[输入框上方推荐位](#输入框上方推荐位) |
 | `nav.rail` | `overlay` 追加导航入口，入口目标为 `mcp-tool` |
 | `composer.model-menu` | 配置启用模型和默认模型，见[选择工作台模型](#选择工作台模型) |
 | `settings.more-menu` | `overlay` 在头像菜单中追加选项。每项通过 `entrypoint` 打开 `mcp-tool` 页面，或通过 `action` 的 `open-link` 动作打开 HTTPS 链接 |
@@ -69,12 +70,12 @@ Manifest 的 `entrypoint.type` 枚举：
 
 | 配置项 | 要求与缺省行为 |
 | --- | --- |
-| 欢迎区 `welcome` | 标题、图标（`icon` 或分主题 `icons`）可省略，分别回退到宿主问候语和工作台图标；可选配置 `avatarAnimation` 欢迎头像动效，见[欢迎头像动效](#欢迎头像动效) |
-| 推荐 `suggestions` | 豆包默认首页省略此字段时展示默认推荐。自定义推荐按目标资源分组：外部预装资源按 `type + id` 声明，随包 Skill 按 `type: "skill"` + `name` 声明（`name` 取本包 `skills/<name>/SKILL.md` 的 `name`，与 `id` 不可同填）。同一目标只声明一组；每项 `text` 必须非空白，`prompt` 缺省或为空时用 `text` 预填输入框 |
-| 导航项 | `id` 为区域内唯一非空白稳定标识（按主协议必填；配置 `id` 或 `defaultPosition` 时须全部显式填写，1～4096 字符，禁止首尾空白与控制字符）；`text` 缺省时使用工具名，`icon` / `icons` 缺省时使用宿主图标；可选 `defaultPosition` 指定默认落位（`above` 位于「新工作任务/新对话」入口组上方、`below` 位于入口组下方，缺省、`more` 位于侧栏「更多」末尾） |
+| 欢迎区 `welcome` | `welcome.title` 填问候语或引导语，如“今天想修改论文的哪一部分？”，不要填“毕业论文工作台”。工作台名称填在 `plugin.json` 的 [`extensions["com.doubao"].displayName`](../package/plugin-json.md#展示字段)。标题、图标（`icon` 或分主题 `icons`）可省略，分别回退到宿主问候语和工作台图标。可选配置 `avatarAnimation`，见[欢迎头像动效](#欢迎头像动效) |
+| 推荐 `suggestions`（旧版兼容） | 仅用于 `overlay` 首页，新接入优先使用与 `home` 同级的 [`reconfig.recommendations`](#输入框上方推荐位)（二者互斥，不可同时声明）。自定义推荐按目标资源分组：外部预装资源按 `type + id` 声明，随包 Skill 按 `type: "skill"` + `name` 声明（`name` 取本包 `skills/<name>/SKILL.md` 的 `name`，与 `id` 不可同填）。同一目标只声明一组；每项 `text` 必须非空白，`prompt` 缺省或为空时用 `text` 预填输入框 |
+| 导航项 | `id` 为区域内唯一非空白稳定标识（按主协议必填；配置 `id` 或 `defaultPosition` 时须全部显式填写，1～4096 字符，禁止首尾空白与控制字符）；`text` 缺省时使用工具名，`icon` / `icons` 缺省时使用宿主图标；可选 `defaultPosition` 指定默认落位（`above` 位于「新工作任务/新对话」入口组上方、`below` 位于入口组下方，缺省、`more` 位于侧栏「更多」末尾）。用户手动拖拽或置顶的优先级高于开发者默认位置（电脑组与手机组分端保存）；默认外显区最多展示 6+1 项（含原生菜单），单工作台导航外显区与「更多」区合计最多展示 20 个插件菜单 |
 | 菜单项 | `id` 在区域内唯一且稳定，`text` 必须非空白，`icon` / `icons` 可省略。见[头像菜单链接示例](#头像菜单链接) |
 
-各区域的图标路径相对 `com.doubao/workbench/`，例如 `assets/welcome.png`。`welcome`、`nav.rail` 和 `settings.more-menu` 还支持通过 `icons` 数组配置浅/深色分主题图标（`[{ "src": "assets/icon-light.png", "theme": "light" }, { "src": "assets/icon-dark.png", "theme": "dark" }]`，省略 `theme` 表示通用）。插件列表图标与工作台详情页预览图（`banner.images`）写在根 `plugin.json` 中，见 [展示字段](../package/plugin-json.md#展示字段) 和 [工作台详情页预览图](../package/plugin-json.md#工作台详情页预览图)。
+各区域的图标路径相对 `com.doubao/workbench/`，例如 `assets/welcome.png`。`welcome`、`nav.rail` 和 `settings.more-menu` 还支持通过 `icons` 数组配置 1～3 项明暗主题图标（`[{ "src": "assets/icon-light.png", "theme": "light" }, { "src": "assets/icon-dark.png", "theme": "dark" }]`，浅色、深色和通用图标各最多一项；通用图标须省略 `theme`，填写空字符串或 `"default"` 会校验失败）。选图顺序为「当前明暗模式匹配的图标 → 未指定 `theme` 的通用图标 → 原有 `icon` → 该位置默认图标」（若 `icons` 仅有一项且指定了 `theme`，Web 端会在两种模式下复用该图，需按模式回退时请补充通用图标）。以上配置不包含工作台自身主图标；插件列表图标与工作台详情页预览图（`banner.images`）写在根 `plugin.json` 中，见 [展示字段](../package/plugin-json.md#展示字段) 和 [工作台详情页预览图](../package/plugin-json.md#工作台详情页预览图)。
 
 ### 欢迎头像动效
 
@@ -93,7 +94,7 @@ Manifest 的 `entrypoint.type` 枚举：
     "home": {
       "mode": "overlay",
       "welcome": {
-        "title": "医生工作台",
+        "title": "想查看哪位患者的资料？",
         "icon": "assets/doctor.png",
         "avatarAnimation": {
           "intro": "assets/avatar/intro.webm",
@@ -135,6 +136,87 @@ Manifest 的 `entrypoint.type` 枚举：
 }
 ```
 
+### 输入框上方推荐位
+
+在 `manifest.json` 的 `reconfig.recommendations` 中声明位于输入框上方的技能、插件和链接入口。该对象与 `home` 同级，无需设置 `mode`，同时适用于 `overlay` 和 `takeover` 两种首页及会话页（均由宿主绘制）。
+
+```json
+{
+  "schemaVersion": "1.0",
+  "reconfig": {
+    "home": { "mode": "overlay" },
+    "recommendations": {
+      "persistent": [
+        {
+          "id": "review",
+          "text": "合同审查",
+          "icon": "assets/contract.png",
+          "action": {
+            "type": "select-resource",
+            "target": { "type": "skill", "id": "350026767106" }
+          },
+          "items": [
+            { "text": "提取合同要点", "action": { "type": "prefill" } },
+            {
+              "text": "检查付款条款",
+              "action": {
+                "type": "prefill",
+                "target": { "type": "prompt", "content": "检查合同中的付款节点、金额和逾期责任。" }
+              }
+            }
+          ]
+        }
+      ],
+      "homeOnly": [
+        {
+          "id": "templates",
+          "text": "合同模板",
+          "action": {
+            "type": "open-link",
+            "target": { "type": "link", "url": "https://example.com/legal/templates" }
+          }
+        }
+      ],
+      "conversationOnly": [
+        {
+          "id": "signing",
+          "text": "查询签署进度",
+          "action": {
+            "type": "select-resource",
+            "target": { "type": "plugin", "id": "353061777002" }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+三个分组字段均为可选对象数组，组内按数组顺序排列，三组合计最多声明 **50 个**一级入口，PC / Web 超出展示宽度时自动收进「更多」：
+
+| 分组字段 | Overlay / Takeover 首页 | 会话页 |
+| --- | --- | --- |
+| `persistent` | 优先展示 | 优先展示 |
+| `homeOnly` | 紧随 `persistent` 之后 | 不展示 |
+| `conversationOnly` | 不展示 | 紧随 `persistent` 之后 |
+
+同一页内的技能或插件不可重复：已放入 `persistent` 的资源不得再出现在 `homeOnly` 或 `conversationOnly`；`homeOnly` 与 `conversationOnly` 可分别引用同一资源，但须使用不同的入口 `id`。链接入口不受资源去重限制。
+
+一级入口字段与动作约束：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `id` | string | 是 | 非空白字符串，三组中所有一级入口 `id` 互不重复 |
+| `text` | string | 链接必填 | 入口展示名；资源入口省略时沿用资源名，填写时不可仅含空白 |
+| `icon` | string | 否 | 相对 `com.doubao/workbench/` 的包内图片路径（如 `assets/contract.png`），不支持外部 URL；资源入口省略时沿用资源图标 |
+| `action` | object | 是 | 仅支持 `select-resource`（选资源，不自动发送）与 `open-link`（打开链接），均必填 `target` |
+| `items` | object[] | 否 | 仅 `select-resource` 可配子问题，链接入口不可声明。子项必填非空白 `text` 与 `action: { type: "prefill" }`；需预填不同文案时加 `action.target: { type: "prompt", content: "<非空白文案>" }` |
+
+- **`select-resource` 目标**：`action.target.type` 为 `skill` 或 `plugin`。引用外部预装资源时填 `id`（须与 `preinstall-resources.json` 的 `type + id` 匹配）；引用工作台随包 Skill 时填 `name`（仅 `skill` 可用，与 `id` 互斥）。
+- **`open-link` 目标**：`action.target.type` 固定为 `link`，`action.target.url` 支持带主机名的 HTTPS 网页地址，或以 `/chat/extension?` 开头且包含非空 `connectorId` 与 `toolName`（不含 `#` 片段）的平台应用链接。
+- **与旧版 `home.suggestions` 互斥**：`reconfig.home.suggestions` 与 `reconfig.recommendations` 只能声明一个；同时声明（即使值为 `[]` 或 `{}`）会导致上传校验失败。从旧版迁移时，将各资源组移入 `homeOnly`、为每个入口分配唯一 `id`、把子项 `prompt` 转为 `action: { type: "prefill", target: { type: "prompt", content } }`，并删除 `home.suggestions`。
+- **预览边界**：`reconfig.recommendations` 的修改不会在 `dbx dev --client` 本地预览中实时生效；如需查看推荐位修改效果，请运行 `dbx preview`（商店/企业）或 `dbx upload`（个人）。
+
 ### 头像菜单链接
 
 头像菜单的链接项设置 `action.type` 为 `"open-link"`、`action.target.type` 为 `"link"`，并将实际的 HTTPS 地址填入 `action.target.url`。一个菜单项通过 `action` 打开链接，或通过 `entrypoint` 打开业务工具页面，二者只填其一。
@@ -162,6 +244,8 @@ Manifest 的 `entrypoint.type` 枚举：
 
 ### 工作台的 MCP 服务
 
+个人工作台和 `dbx preview --workbench` 测试版不支持随包静态凭据。服务依赖静态令牌时，优先[预装已配置鉴权的插件](#预装资源声明)。接入前核对 [MCP 鉴权](../mcp/auth.md)。
+
 `mcp-tool` 目标通过两个字段定位工具：
 
 - `server`：当前包 `mcp.json` 中的服务键。
@@ -179,7 +263,7 @@ Manifest 的 `entrypoint.type` 枚举：
 
 工作台可省略服务展示信息。要显示服务名称或简介，在根 `plugin.json` 的 `extensions["com.doubao"].mcpServers.projects` 中填写对应字段。
 
-侧栏或菜单的 `mcp-tool` 目标工具接受 `{}`，声明 `global` 入口并关联支持 `fullscreen` 的 UI Resource，具体字段见 [静态入口与 UI 来源](../mcp/apps/integration.md#静态入口与-ui-来源)。`html` 目标由宿主直接加载随包页面，初始化后可按权限调用业务工具。
+侧栏或菜单的 `mcp-tool` 目标工具接受 `{}`，声明 `global` 入口并关联支持 `fullscreen` 的 UI Resource，具体字段见 [静态入口与 UI 来源](../mcp/apps/integration.md#静态入口与-ui-来源)。`html` 目标由宿主直接加载随包页面，初始化后可按权限调用业务工具。工作台 Home 与侧栏页面支持工具级授权：用户已安装启用但未授权时可直接打开并渲染不依赖授权的内容，触发需授权工具缺 Scope 时由宿主弹出增量授权并在完成后刷新原页，见 [对话内主动授权与工具级增量授权](../mcp/auth.md#对话内主动授权与工具级增量授权)。
 
 ## 选择工作台模型
 
@@ -223,7 +307,7 @@ DBX_PC_VERSION="$pc_version" dbx workbench models config --input ../models.json
 
 个人工作台按当前账号可用范围配置预装，保存或安装时由平台校验资源权限。
 
-同一 `type + id` 必须唯一。首页 `suggestions[].target` 引用外部预装资源时按 `type + id` 匹配预装声明，`source` 由预装声明提供；引用随包 Skill 时填写 `{ "type": "skill", "name": "<skill-name>" }`（须与包内目录及 `SKILL.md` 的 `name` 一致，`name` 与 `id` 不可同时填写）。
+同一 `type + id` 必须唯一。`reconfig.recommendations` 的 `select-resource` 与旧版 `home.suggestions[].target` 引用外部预装资源时均按 `type + id` 匹配预装声明，`source` 由预装声明提供；引用随包 Skill 时填写 `{ "type": "skill", "name": "<skill-name>" }`（须与包内目录及 `SKILL.md` 的 `name` 一致，`name` 与 `id` 不可同时填写）。
 
 旧工程如使用 `com.doubao/references.json`，将预装项按上表写入 `com.doubao/workbench/preinstall-resources.json`。
 
@@ -249,7 +333,7 @@ DBX_PC_VERSION="$pc_version" dbx workbench models config --input ../models.json
   "reconfig": {
     "home": {
       "mode": "overlay",
-      "welcome": { "title": "团队项目工作台" },
+      "welcome": { "title": "今天想推进哪个项目的进度？" },
       "suggestions": [
         {
           "target": { "type": "plugin", "id": "example-resource-id" },
@@ -285,6 +369,7 @@ DBX_PC_VERSION="$pc_version" dbx workbench models config --input ../models.json
 ```json
 {
   "schemaVersion": "1.0",
+  "additionalContext": "项目服务未授权时引导用户授权，不改用本机命令行。",
   "reconfig": {
     "home": {
       "mode": "takeover",
@@ -379,6 +464,7 @@ app
 - **禁止依赖浏览器持久化存储、`history.pushState` 与原生弹窗**：`localStorage` / `sessionStorage` 仅内存有效（不持久化），`document.cookie` 恒为空，`indexedDB` 与跨路径 `pushState` 抛 `SecurityError`，原生弹窗静默失效，见[沙箱运行时限制](#沙箱运行时限制)。
 - **工作台不支持内置 App、CLI 或 Hooks**：工作台专用 Skill 可随包放入 `skills/<name>/SKILL.md`；复用已有能力优先通过 `preinstall-resources.json` 预装，或通过 `mcp.json` 直连远程 MCP，见[工程结构](#工程结构)。
 - **`nav.rail`、`composer.model-menu`、`settings.more-menu` 是完整 JSON 键**：直接写在 `reconfig` 第一层，不要拆成嵌套对象，见[工作台作者配置](#工作台作者配置)。
-- **预装 `id` 仅用于工作台预装引用，不能用于 `dbx pull`**：预装填写 `dbx workbench resource search` 返回的 `id`，外部预装推荐的 `suggestions[].target` 按 `type + id` 匹配 `preinstall-resources.json`；随包 Skill 推荐按 `type: "skill"` + `name` 匹配 `skills/<name>/SKILL.md`，`name` 与 `id` 不可同填；拉取源码请使用 `dbx list` 获取工程 ID，见[预装资源声明](#预装资源声明)。
+- **预装 `id` 仅用于工作台预装引用，不能用于 `dbx pull`**：预装填写 `dbx workbench resource search` 返回的 `id`，`reconfig.recommendations` 与旧版 `suggestions[].target` 引用外部预装资源时按 `type + id` 匹配 `preinstall-resources.json`；随包 Skill 按 `type: "skill"` + `name` 匹配 `skills/<name>/SKILL.md`，`name` 与 `id` 不可同填；拉取源码请使用 `dbx list` 获取工程 ID，见[预装资源声明](#预装资源声明)。
+- **`reconfig.recommendations` 与 `reconfig.home.suggestions` 互斥**：两者不能同时声明（即使其一为 `[]` 或 `{}`），否则上传校验与本地预览均会失败；新接入优先使用 `reconfig.recommendations`，见[输入框上方推荐位](#输入框上方推荐位)。
 - **工作台图标与详情页预览图路径基准不同**：`com.doubao/workbench/manifest.json` 内图标路径相对 `com.doubao/workbench/`（如 `assets/welcome.png`），不要写 `./`；根 `plugin.json` 中的 `icon`、`chatIcon` 和 `banner.images` 路径均须以 `./` 开头并相对插件根目录（如 `./com.doubao/assets/home.png`），见[工作台作者配置](#工作台作者配置)和[工作台详情页预览图](../package/plugin-json.md#工作台详情页预览图)。
 - **预装插件与声明侧栏导航是两项独立配置**：侧栏 `mcp-tool` 目标工具还须接受 `{}`、声明 `global` 入口并关联支持 `fullscreen` 的 UI Resource，见[工作台的 MCP 服务](#工作台的-mcp-服务)。

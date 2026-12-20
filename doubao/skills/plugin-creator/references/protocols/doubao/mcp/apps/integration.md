@@ -25,7 +25,7 @@ MCP Server 的能力协商与 HTML App 的 `ui/initialize` 是两条链路；静
 
 ## 声明位置
 
-连接、展示和授权分别沿用 [MCP 配置](../../package/mcp-json.md)、[根清单](../../package/plugin-json.md#展示字段)和 [MCP 鉴权](../auth.md)。工具与入口声明放在 MCP 服务端的工具元数据；HTML 及安全属性由资源响应或声明的 URL 提供。
+连接、展示和授权分别沿用 [MCP 配置](../../package/mcp-json.md)、[根清单](../../package/plugin-json.md#展示字段)和 [MCP 鉴权](../auth.md)（Fullscreen App、Inline App、工作台 Home 及 Sidebar 页面支持未授权时直接渲染不依赖授权的内容，并在工具调用缺 Scope 时触发[工具级增量授权](../auth.md#对话内主动授权与工具级增量授权)）。工具与入口声明放在 MCP 服务端的工具元数据；HTML 及安全属性由资源响应或声明的 URL 提供。
 
 普通 MCP Apps 无需包内 UI 清单、小程序 Manifest 或 Kit。HTML 通过工具关联的资源或 URL 加载。同一插件可同时提供 MCP Apps 和豆包小程序插件界面，但豆包小程序插件的 Widget 和 Page 不能嵌入 MCP Apps 的 HTML。
 
@@ -65,23 +65,29 @@ MCP Server 的能力协商与 HTML App 的 `ui/initialize` 是两条链路；静
 | `Tool._meta.ui.visibility` | `model` / `app` 可见性；静态入口发现独立于 model visibility |
 | `Tool._meta["openai/ui"].entrypoints` | 静态入口数组；接受 `doubao/ui.entrypoints` 同义字段 |
 | global / thread 入口 | 启动工具参数为 `{}`；分别绑定全局或目标会话 |
-| file 入口 | 声明 `extensions`，元素以 `.` 开头；可信文件授权校验后传入 `{file:{filename,resourceUri}}`。声明不会授予文件权限，也不承诺产品自动文件关联 |
+| `file` 入口 | 协议预留 `extensions`（元素以 `.` 开头）；**当前豆包宿主暂未对外开放 `file` 入口**，新项目请勿依赖 |
+| `Tool._meta["doubao/entrypoint-platforms"]` | 与 `doubao/ui` 同级的可选字符串数组，控制同一工具的 `global` / `thread` 入口在电脑端（`desktop`，含桌面客户端与桌面 Web）和手机端（`mobile`，含移动客户端与移动 Web）的展示：省略或非数组默认双端；`["desktop"]` 仅电脑；`["mobile"]` 仅手机；`["desktop", "mobile"]` 双端。按集合匹配并忽略未知项，空数组或全未知项两类入口均隐藏。旧宿主自动忽略该键，可共用同一份 `tools/list` 回包 |
 | `preferredModelDisplayMode` | 位于 `openai/ui` 或其豆包别名，值为 `inline` / `fullscreen`；它是模型调用的展示偏好 |
 | `Tool._meta["doubao/ui"].url` | URL 入口使用此字段声明不含凭据的 HTTP(S) 地址。旧 `ui.url` 的兼容性取决于目标宿主 |
 | `doubao/ui.permissions` / 显示模式 | URL source 从工具的 `_meta["doubao/ui"]` 读取 `permissions`（Host 批准 `clipboardWrite` 后委派给 Proxy 与外链 iframe）、`availableDisplayModes`、`preferredDisplayMode`、`inlineExpansion` 与 `preferredSidebarWidth`；不写入 `openai/ui`。`doubao/ui.csp` 保留声明和解析，外链文档的 CSP 由外部服务通过 HTTP `Content-Security-Policy` 响应头控制 |
 | `Tool._meta["doubao/presentation"]` | 与 `_meta["doubao/ui"]` 同级的工具展示声明（不放 `doubao/ui`、资源元数据或 `openai` 命名空间）：`chatInput: { hide: boolean }` 设为 `true` 时请求宿主在全局全屏应用中隐藏官方输入框（可配合 `doubao/createConversationWithMessage` 提交首条消息/草稿）；`inline: { border: { show: boolean } }` 设为 `true` 时显示 Inline 外框（省略或 `false` 默认隐藏，与资源 `ui.prefersBorder` 独立配置） |
-| 入口标题和图标 | 标题按 `Tool.title` → `annotations.title` → `name`；保留 `Tool.icons` |
+| 入口标题和图标 | 标题按 `Tool.title` → `annotations.title` → `name`；工具顶层 `Tool.icons` 数组支持为 `global` / `thread` / `inline` 入口分别配置浅/深色模式图标（`[{ src, theme: "light" \| "dark" }]`，对应 `registerAppTool` / `registerTool`）：未上传用兜底图标；仅上传 1 份时浅/深色共用该图；上传 2 份时宿主按当前明暗模式切换 |
 
-下面的工具提供一个全局入口：
+下面的工具提供一个仅在电脑端展示、带明暗主题图标的全局入口：
 
 ```json
 {
   "name": "open_workspace",
   "title": "工作区",
+  "icons": [
+    { "src": "https://example.com/icons/workspace-light.svg", "theme": "light" },
+    { "src": "https://example.com/icons/workspace-dark.svg", "theme": "dark" }
+  ],
   "inputSchema": { "type": "object" },
   "_meta": {
     "ui": { "resourceUri": "ui://workspace/main" },
-    "openai/ui": { "entrypoints": [{ "type": "global" }] }
+    "doubao/ui": { "entrypoints": [{ "type": "global" }] },
+    "doubao/entrypoint-platforms": ["desktop"]
   }
 }
 ```
@@ -101,7 +107,7 @@ UI HTML 非空，豆包扩展的总上限为 10 MiB，inline 上限为 5 MiB。
 | `contents[i]._meta["doubao/ui"].inlineExpansion` | `sidebar` / `fullscreen`，决定 Host 展开控件的容器；两者 wire displayMode 都是 `fullscreen` |
 | `contents[i]._meta["doubao/ui"].preferredSidebarWidth` | 正安全整数，CSS px；Host 布局和用户尺寸记忆优先 |
 
-inline 高度使用官方 `ui/notifications/size-changed` 或 SDK 默认 autoResize。豆包初始内容高度 497px，有效高度向上取整并限制为 100～1600px，最大内容宽度 1000px；标题栏和边框另计。sidebar/fullscreen 按 Host 布局，不随 App 内容高度拉伸。App 使用实际 `containerDimensions`，不依赖 Host 内部附带的非标准 `minHeight`。
+inline 高度通过标准 `ui/notifications/size-changed` 或 SDK 默认 `autoResize`（手动控高时传入正整数 `Math.ceil(h)`，避免在 Inline 模式给根容器写 `height: 100vh`）动态上报。豆包各端内容区默认初始高与最小高为：Web / PC 初始 497px、最小 100px（最大内容宽度 1000px）；iOS / Android 初始 240pt/dp、最小 120pt/dp（客户端已大幅放宽最大高上限，若需兼容尚未升级的历史旧版移动端建议核心首屏控制在 120～497 内；标题栏 40px/pt/dp 另计）。Inline 卡片宜聚焦单一摘要、确认或轻表单任务，内容过长或交互复杂时引导切换 `fullscreen` 展开。sidebar/fullscreen 按 Host 布局，不随 App 内容高度拉伸。App 应优先读取 `containerDimensions`，不依赖 Host 内部附带的非标准字段。
 
 显示模式请求以返回的 `mode` 为准。豆包扩展不提供 PiP；sidebar、page、rightSidebar 是其他层次的容器概念，不新增对应 wire displayMode。
 
@@ -189,7 +195,7 @@ CSP 的四组字段来自 [MCP Apps 标准](../../../specs/mcp-apps.mdx#ui-resou
 
 ## 调试与验收
 
-按 MCP / Web 工程自身命令启动服务。使用 [Inspector](../../../../cli/development.md#单独调试-mcp-server) 单独检查工具、资源和 HTML 界面。需要在支持 MCP Apps 的宿主验证时，个人工程经用户授权运行 `dbx upload` 保存版本，商店和企业工程经用户授权按[选择调试目标](../../../../cli/development.md#选择调试目标)上传测试版（标准协议插件用 `dbx preview --plugin`，工作台用 `dbx preview --workbench`）。
+按 MCP / Web 工程自身命令启动服务。使用 [Inspector](../../../../cli/development.md#单独调试-mcp-server) 单独检查工具、资源和 HTML 界面。需要在支持 MCP Apps 的宿主验证时，按[两档授权规则](../../../../../SKILL.md#开发前确认)处理：个人工程运行 `dbx upload` 保存版本，商店和企业工程按[选择调试目标](../../../../cli/development.md#选择调试目标)上传测试版（标准协议插件用 `dbx preview --plugin`，工作台用 `dbx preview --workbench`）。
 
 - 工具：真实调用成功，文字或结构化结果独立可读；业务 Skill 中的参数与 tools/list schema 一致。
 - 界面：读取到关联 URI 的 HTML，工具结果进入 UI；筛选、详情或修改操作调用真实工具并更新界面。

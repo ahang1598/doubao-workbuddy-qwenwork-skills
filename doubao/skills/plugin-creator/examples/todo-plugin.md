@@ -90,12 +90,13 @@ metadata:
 - 查看待办：调用 `todo_list({})`，空列表为 `items: []`。
 - 新增待办：调用 `todo_create({ "title": "用户提供的标题" })`，标题去除首尾空白后不能为空，ID 由服务生成。
 - 按工具结果回复。创建超时后查询未完成待办，按 `nextOffset` 翻页核对，避免重复添加。
+- 缺标题先问，不擅自补填。缺文件或路径无效时告知用户，不扫描目录或跨设备查找。服务未授权时引导授权，不改用本机命令行。
 ```
 
 ## 调试与验证
 
 1. 用实际 HTTPS MCP 端点替换占位地址，按服务配置[鉴权](../references/protocols/doubao/mcp/auth.md)。用 `dbx inspect --mcp-server <HTTPS MCP 地址> --no-open` 连接远程服务并检查两个工具。无浏览器环境可直接发 JSON-RPC，见[单独调试 MCP Server](../references/cli/development.md#单独调试-mcp-server)。
-2. 在插件工程根目录，个人工程用 `dbx upload` [保存版本](../references/cli/release.md#个人资源)，商店和企业工程用 `dbx preview --plugin` [安装测试版](../references/cli/development.md)。
+2. 个人工程用 `dbx upload` [保存版本](../references/cli/release.md#个人资源)，商店和企业工程用 `dbx preview --plugin` [安装测试版](../references/cli/development.md)。上面的 Supabase 静态令牌示例仅适用于商店或企业插件。
 3. 在豆包里说“帮我记一条待办：整理本周计划”，再开新会话说“查看我的待办”，核对记录 ID 与标题。使用另一测试账号时，列表应只包含该账号的记录。
 4. 提供 MCP Apps 界面时，用已有 20 条待办的账号再添加一条，核对新增提示中的标题和 ID，刷新列表后查回同一条记录，并验证翻页。采用最新优先排序时，新记录应出现在第 1 页首位。
 

@@ -7,8 +7,8 @@
 - 平台目录：`doubao/`
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：284
-- 当前索引文件数：4531
-- 最近变更：[2026-12-19-180003](doubao/change-logs/2026-12-19-180003.md) - Doubao 本次同步新增 22 个文件、修改 39 个文件、删除 1 个文件。 新增条目：skills/doubao-visualization, skills/douyin-content-analysis。 受影响范围：skills/doubao-cron-scheduler, skills/doubao-map-moa, skills/doub...
+- 当前索引文件数：4533
+- 最近变更：[2026-12-20-180002](doubao/change-logs/2026-12-20-180002.md) - Doubao 本次同步新增 2 个文件、修改 24 个文件、删除 0 个文件。 受影响范围：skills/doubao-creative-video, skills/plugin-creator, skills/workbench-creator。
 
 ## 数据来源
 
@@ -246,7 +246,7 @@
 | photo-abstract-editorial | `doubao/skills/photo-abstract-editorial` | skill | 18 | Create a clean, vertical editorial artwork that preserves an uploaded photograph as the original image and pairs it with a restrained, photo-derived abstract memory panel and poetic English title. Use when asked to tr... |
 | pipeline-outbound-account-growth | `doubao/skills/pipeline-outbound-account-growth` | skill | 15 | 对CRM锚定或用户给定的账户/线索集合完成公司研究与字段补全、账户信号、可解释优先级、拓客草稿、管道健康、确定性forecast及扩建保有，输出管道拓客与账户增长经营包。CRM和Sales Intelligence连接器只负责真值读取、字段来源、映射与受控动作，不作为业务Skill。 |
 | plan-course-registration-cn | `doubao/skills/plan-course-registration-cn` | skill | 10 | 帮助中国大陆高校学生比较本校具体课程或教学班并制定可复核的选课、换课与退补选方案。用于核对培养方案、先修条件、时间冲突、学分归属或操作风险；单独做成绩统计、教师评价、课堂笔记或院校职业规划时不使用。 |
-| plugin-creator | `doubao/skills/plugin-creator` | skill | 66 | 当用户想创建或修改豆包插件、增加或调整插件功能、调试或提审插件时使用，例如“帮我做个插件”“给这个插件增加一个功能”。也用于查询插件版本或审核状态。 |
+| plugin-creator | `doubao/skills/plugin-creator` | skill | 67 | 当用户想创建或修改豆包插件、增加或调整插件功能、调试或提审插件时使用，例如“帮我做个插件”“给这个插件增加一个功能”。也用于查询插件版本或审核状态。 |
 | ppt | `doubao/skills/ppt` | skill | 400 | 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。 |
 | ppt-framework-planning | `doubao/skills/ppt-framework-planning` | skill | 1 | Use when the user needs to plan, review, restructure, or optimize a reporting PPT framework from meeting minutes, drafts, existing slides, 申报材料, 评分标准, 新增要求, or feedback; trigger keywords include “PPT框架”, “汇报逻辑”, “会议纪要... |
 | presentation-change-control | `doubao/skills/presentation-change-control` | skill | 4 | 用于已有 PPT 或飞书幻灯片需要局部新增、删除、重排、替换或样式继承，且必须保护页序、关键数字和交付质量的场景。新建整份演示或简单读取不使用。 |
@@ -307,7 +307,7 @@
 | weekly-review | `doubao/skills/weekly-review` | skill | 9 | 结构化复盘一周工作进展、完成事项、未完成原因、下周重点与风险，输出可直接粘贴到周报的总结。 |
 | word | `doubao/skills/word` | skill | 88 | Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。 |
 | word-document-processing | `doubao/skills/word-document-processing` | skill | 3 | 用于本地 Word DOC、DOCX 或 WPS 文件需要读取、转换、OCR、版式敏感编辑或交付前结构复核，且通用 lark-doc 流程需要 Office Word 专项规则的场景。在线文档、纯内容写作或简单摘要不使用。 |
-| workbench-creator | `doubao/skills/workbench-creator` | skill | 3 | 当用户需要创建、定制或修改豆包工作台，以及调试、提审或查询版本与审核状态时使用。支持根据业务需求搭建工作台，调整已有工作台的页面、模块、内容、布局和交互，配置推荐、导航、预装插件与技能，并接入业务服务。例如“帮我做个团队工作台”“定制一个销售工作台”“调整一下工作台的导航栏”“帮我发布工作台”。 |
+| workbench-creator | `doubao/skills/workbench-creator` | skill | 4 | 当用户需要查询工作台相关信息，或创建、定制、修改工作台，以及调试、提审或查询版本与审核状态时使用。支持根据业务需求搭建工作台，调整已有工作台的页面、模块、内容、布局和交互，配置推荐、导航、预装插件与技能，并接入业务服务。例如“帮我做个团队工作台”“定制一个销售工作台”“调整一下工作台的导航栏”“帮我发布工作台”。 |
 | workflow-automation | `doubao/skills/workflow-automation` | skill | 2 | Workflow creation, execution, and template management with agent coordination. Use when automating processes or orchestrating reusable multi-step tasks. Skip simple single-step tasks. |
 | xyq-toolkit | `doubao/skills/xyq-toolkit` | skill | 22 | 使用小云雀 pippit-tool-cli 上传本地素材或通过 URL 导入素材，生成或编辑图片、生成视频、超分和擦字幕，查询结果并交付媒体；操作小云雀个人或团队 Canvas 画布、节点、布局、连线、角色/场景、生成提示词、3D 导演台与多轨草稿；查询积分及管理授权。用户提到小云雀、xyq 并需要这些操作时使用。 |
 
@@ -315,6 +315,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-20-180002 | [2026-12-20-180002](doubao/change-logs/2026-12-20-180002.md) | Doubao 本次同步新增 2 个文件、修改 24 个文件、删除 0 个文件。 受影响范围：skills/doubao-creative-video, skills/plugin-creator, skills/workbench-creator。 |
 | 2026-12-19-180003 | [2026-12-19-180003](doubao/change-logs/2026-12-19-180003.md) | Doubao 本次同步新增 22 个文件、修改 39 个文件、删除 1 个文件。 新增条目：skills/doubao-visualization, skills/douyin-content-analysis。 受影响范围：skills/doubao-cron-scheduler, skills/doubao-map-moa, skills/doub... |
 | 2026-12-18-180003 | [2026-12-18-180003](doubao/change-logs/2026-12-18-180003.md) | Doubao 本次同步新增 16 个文件、修改 27 个文件、删除 20 个文件。 受影响范围：skills/doubao-academic-researcher, skills/doubao-creative-drama, skills/doubao-cron-scheduler, skills/doubao-enterprise-search, s... |
 | 2026-12-17-180002 | [2026-12-17-180002](doubao/change-logs/2026-12-17-180002.md) | Doubao 本次同步新增 10 个文件、修改 58 个文件、删除 3 个文件。 新增条目：skills/activity-router。 受影响范围：skills/activity-router, skills/doubao-cross-border-growth-content, skills/doubao-enterprise-search, s... |
@@ -334,4 +335,3 @@
 | 2026-11-17-180001 | [2026-11-17-180001](doubao/change-logs/2026-11-17-180001.md) | Doubao 本次同步新增 1 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/doubao-map-moa。 受影响范围：skills/doubao-map-moa。 |
 | 2026-11-17-141159 | [2026-11-17-141159](doubao/change-logs/2026-11-17-141159.md) | Doubao 本次同步新增 345 个文件、修改 246 个文件、删除 469 个文件。 新增条目：skills/lark-meeting-realtime, skills/seedream-55。 移除条目已归档：skills/browser-record-replay, skills/byted-mediakit-audio, skills/byt... |
 | 2026-11-05-180009 | [2026-11-05-180009](doubao/change-logs/2026-11-05-180009.md) | Doubao 本次同步新增 2 个文件、修改 140 个文件、删除 235 个文件。 移除条目已归档：skills/artifact-preview, skills/doubao-visualization, skills/verifier-hub。 受影响范围：skills/artifact-preview, skills/doubao-record... |
-| 2026-11-04-180008 | [2026-11-04-180008](doubao/change-logs/2026-11-04-180008.md) | Doubao 本次同步新增 156 个文件、修改 262 个文件、删除 31 个文件。 受影响范围：skills/doubao-creative-video, skills/doubao-equity-research, skills/doubao-visualization, skills/douyin-live-inspect, skills/fu... |

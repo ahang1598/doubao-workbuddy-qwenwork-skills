@@ -24,7 +24,7 @@
 | `id` | string | 否 | 开放平台的 `ability_id`。商店和企业工程保存草稿后由 CLI 回填。ActionHub 的 PluginID 和应用的 `app_key` 各自独立 |
 | `publicationType` | string | 否 | 旧版 CLI 的发布类型字段。当前 CLI 优先读取工程根目录的 `project.json` |
 | `version` | string | 否 | 作者包版本，提供时须与发布提交一致。商店和企业工程可用 `dbx upload --version x.y.z` 覆盖上传包内的版本，本地字段保留原值；个人工程由平台分配版本，上传不传 `--version` |
-| `description` | string | 否 | 插件用途，最多 300 字符；与展示简介分开处理 |
+| `description` | string | 否 | 插件用途，最多 300 字符；与展示简介分开处理。关联需授权 MCP 服务时，未授权阶段模型依据插件描述判断是否触发[对话内主动授权](../mcp/auth.md#对话内主动授权与工具级增量授权)，须写清插件能做什么及何时使用 |
 | `extensions` | object | 按能力 | 每个扩展命名空间的值为对象；豆包字段放在 `extensions["com.doubao"]` |
 
 ## 工程 ID
@@ -48,7 +48,7 @@
 | 字段 | 类型 | 必填 | 约束与缺省行为 |
 | --- | --- | --- | --- |
 | `displayName` | 多语言对象 | 否 | 每值最多 128 字符；缺省使用根 `name` |
-| `displayDescription` | 多语言对象 | 否 | 每值最多 1024 字符；缺省使用根 `description`，根简介也缺失时不展示 |
+| `displayDescription` | 多语言对象 | 否 | 每值最多 1024 字符；缺省使用根 `description`，根简介也缺失时不展示。建议写清功能边界与典型场景，便于商店检索与未授权时的模型路由触发 |
 | `icon` | string | 豆包小程序插件有条件必填 | `./` 开头的相对包根路径，豆包小程序插件首次创建时必填；缺省使用客户端默认图标，格式、尺寸、大小及透明角规则见 [图标要求](../../../cli/release.md#上传物料与图标) |
 | `chatIcon` | string | 否 | 对话图标路径；缺省复用 `icon`，无可用主图标时使用客户端默认图标 |
 | `banner.images` | string[] | 否 | 商店与企业工作台详情页顶部预览图路径数组（`./` 开头、相对包根，PNG / JPEG），见[工作台详情页预览图](#工作台详情页预览图) |
