@@ -1,0 +1,45 @@
+{
+  "name": "video-tool",
+  "version": "0.3.6",
+  "description": "Understand an uploaded video's visual and spoken content through timestamped frames and audio.",
+  "publicationPolicy": "INTERNAL_ONLY",
+  "author": {
+    "name": "OpenAI"
+  },
+  "homepage": "https://github.com/openai/openai/tree/master/chatgpt/oai-maintained-plugins/plugins/video-tool",
+  "repository": "https://github.com/openai/openai/tree/master/chatgpt/oai-maintained-plugins/plugins/video-tool",
+  "license": "Proprietary",
+  "keywords": [
+    "video",
+    "video tool",
+    "video understanding",
+    "audio",
+    "screen recordings",
+    "timestamps"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Video Understanding",
+    "shortDescription": "Ask about anything you see or hear in a video",
+    "longDescription": "Ask about anything you see or hear in a video. Take a closer look at specific moments and discover details you might have missed. Explore how speech, music, and background sounds come together with what’s happening on screen.\n\nFor a closer look at fast motion, the model can request up to 60 frames per second. If it supports audio input, it can analyze picture and sound together.",
+    "developerName": "OpenAI",
+    "category": "Creativity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://openai.com/",
+    "supportURL": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support",
+    "privacyPolicyURL": "https://openai.com/policies/row-privacy-policy/",
+    "termsOfServiceURL": "https://openai.com/policies/row-terms-of-use/",
+    "defaultPrompt": [
+      "Summarize this video and give me timestamps for the key moments.",
+      "Something feels off in this animation. Find the moment that breaks the illusion and suggest a fix.",
+      "Watch my practice video like a coach. What am I doing well, and what should I work on?"
+    ],
+    "brandColor": "#7C3AED",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "screenshots": []
+  },
+  "apps": "./.app.json"
+}

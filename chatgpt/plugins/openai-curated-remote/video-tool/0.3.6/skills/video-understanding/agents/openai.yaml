@@ -1,0 +1,3 @@
+interface:
+  display_name: "Video Understanding"
+  short_description: "Analyze movement, timing, and sound in videos"

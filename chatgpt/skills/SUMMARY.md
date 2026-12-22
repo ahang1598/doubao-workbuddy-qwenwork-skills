@@ -7,8 +7,8 @@
 - 目录：`chatgpt/skills/`
 - 来源：`/mnt/c/Users/15805/.codex/skills/.system`
 - 条目数：7
-- 文件数：54
-- 最近同步：2026-12-12 14:30:39 +0800
+- 文件数：55
+- 最近同步：2026-12-22 18:00:08 +0800
 
 ## 场景导航（按用途）
 
@@ -33,7 +33,7 @@
 
 | 名称 | 目录 | 类型 | 关键词 | 文件数 | 说明 |
 | --- | --- | --- | --- | ---: | --- |
-| create-statusline | `chatgpt/skills/create-statusline` | 其他 | create-statusline | 4 | Build and enable a custom MCP statusline for the Codex CLI. Use when someone wants a provider that displays information in the terminal footer. |
+| create-statusline | `chatgpt/skills/create-statusline` | 其他 | create-statusline | 5 | Build and enable a custom MCP statusline for the Codex CLI. Use when someone wants a provider that displays information in the terminal footer. |
 | imagegen | `chatgpt/skills/imagegen` | 设计可视化 | imagegen | 12 | Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-n... |
 | match-settings-to-the-task | `chatgpt/skills/match-settings-to-the-task` | 其他 | match-settings-to-the-task | 2 | Adjust your own Codex settings to match the task. Use when the user asks for a settings change or their goals for depth, speed, cost, or parallel work may call for one. |
 | openai-docs | `chatgpt/skills/openai-docs` | 代码开发 | openai-docs | 17 | API first-timers, Codex/Work Q&A. If the user already has an OpenAI API integration, skip this skill for API questions and use the developer docs. Read this skill before answering how Codex or ChatGPT Work behaves, wh... |

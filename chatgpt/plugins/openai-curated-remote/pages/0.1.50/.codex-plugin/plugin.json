@@ -1,0 +1,38 @@
+{
+  "name": "pages",
+  "version": "0.1.50",
+  "description": "Create, read, and edit pages and spaces with ChatGPT Space.",
+  "author": {
+    "name": "OpenAI"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "pages",
+    "space",
+    "spaces",
+    "documents",
+    "workspaces"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "Pages",
+    "shortDescription": "Create and edit pages and spaces",
+    "longDescription": "Find, create, and edit pages and spaces in ChatGPT Space, within the workspaces you can access.",
+    "developerName": "OpenAI",
+    "websiteURL": "https://openai.com/",
+    "supportURL": "https://help.openai.com/",
+    "privacyPolicyURL": "https://openai.com/policies/row-privacy-policy/",
+    "termsOfServiceURL": "https://openai.com/policies/row-terms-of-use/",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#808080",
+    "logo": "./assets/logo.svg",
+    "logoDark": "./assets/logo-dark.svg",
+    "composerIcon": "./assets/composer.svg",
+    "screenshots": []
+  }
+}

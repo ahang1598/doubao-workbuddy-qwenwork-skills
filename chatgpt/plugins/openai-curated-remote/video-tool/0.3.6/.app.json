@@ -1,0 +1,9 @@
+{
+  "apps": {
+    "video_tool": {
+      "id": "connector_openai_video_tool",
+      "required": true,
+      "category": "Creativity"
+    }
+  }
+}

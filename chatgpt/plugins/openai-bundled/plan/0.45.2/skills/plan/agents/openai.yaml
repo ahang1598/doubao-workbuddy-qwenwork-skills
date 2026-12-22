@@ -1,0 +1,7 @@
+interface:
+  display_name: "Plan"
+  icon_small: "./assets/plan-lightbulb.svg"
+  short_description: "Think through tradeoffs and build a planning brief together."
+
+policy:
+  allow_implicit_invocation: false

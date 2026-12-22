@@ -1,0 +1,23 @@
+{
+  "name": "plan",
+  "version": "0.45.2",
+  "description": "/plan is now @Plan",
+  "author": {
+    "name": "OpenAI"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Plan",
+    "composerIcon": "./skills/plan/assets/plan-lightbulb.svg",
+    "shortDescription": "/plan is now @Plan",
+    "longDescription": "Think through your ideas with Codex, using focused questions, mockups, and diagrams to clarify scope and explore tradeoffs. Codex builds a brief alongside the conversation so you can edit or comment on the Page as decisions take shape.",
+    "developerName": "OpenAI",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Help me think through an idea.",
+      "Help me clarify the goal before we start building.",
+      "Let's explore the tradeoffs and choose a way forward."
+    ]
+  }
+}

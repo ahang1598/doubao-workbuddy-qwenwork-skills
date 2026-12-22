@@ -1,0 +1,9 @@
+{
+  "apps": {
+    "space": {
+      "id": "connector_openai_pages",
+      "required": true,
+      "category": "Productivity"
+    }
+  }
+}
