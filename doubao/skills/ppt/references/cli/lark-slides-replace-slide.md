@@ -12,7 +12,7 @@ Shortcut 会自动：
 
 ```bash
 # 大 JSON 推荐走 CWD 内文件
-lark-cli slides +replace-slide --no-lint \
+lark-cli slides +replace-slide \
   --presentation "$PID" --slide-id "$SID" \
   --parts "@./parts.json"
 ```
@@ -44,7 +44,7 @@ lark-cli slides +replace-slide --no-lint \
 | `--parts` | 是 | 1–200 条 JSON 数组；支持 `@file` / stdin `-` |
 | `--revision-id` | 否 | 默认最新；不存在的版本返回 `3350002` |
 | `--tid` | 否 | 多人长事务才用，一般留空 |
-| `--no-lint` | 否 | 本 Skill 页面写入默认传 |
+| `--no-lint` | 否 | 仅在 lint 拒绝且剩余报项均应保留时用于重提 |
 | `--dry-run` | 否 | 只预览请求 |
 
 仅支持两种 action：
@@ -69,7 +69,7 @@ lark-cli slides +replace-slide --no-lint \
 
 编辑前用 `+xml-get --slide-id "$SID"` 取得最新 `block_id`。成功时检查 `ok: true`，记录 `data.revision_id`；成功附带的 `issues` 不触发修复。
 
-失败时用 `failed_part_index` / `failed_reason` 定位 part。`3350001` 时重新回读确认 block ID 与 XML；`4000153` 表示整批未生效。按 [error-handling.md](../workflow/error-handling.md) 处理，不自动重试或进入 lint 清零循环。
+失败时用 `failed_part_index` / `failed_reason` 定位 part。`3350001` 时重新回读确认 block ID 与 XML；`4000153` 表示整批未生效。按 [error-handling.md](../workflow/error-handling.md) 处理。
 
 ## XML 语法速查
 

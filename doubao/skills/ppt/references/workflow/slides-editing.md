@@ -72,48 +72,43 @@ lark-cli drive +task_result --scenario import --ticket <TICKET>
 
 ```bash
 PRES="xml_presentation_id"
-if lark-cli slides +xml-get --presentation "$PRES" \
+if ! lark-cli slides +xml-get --presentation "$PRES" \
   --output "./source.xml" --json > "./source-response.json" \
   2> "./source-error.json"; then
-  python3 scripts/xml_inspect.py --input "./source.xml" --mode content --output "./source-content.txt" || exit 1
-else
   cat "./source-response.json" "./source-error.json"
   exit 1
 fi
 ```
 
-`source.xml` 保存写入前的完整结构，`source-content.txt` 保存全稿可见文字、数字、单位、表格/图表数据和结论，不包含演讲者备注；`source-response.json` 保存版本和读取范围。单页任务可用 `+xml-get --slide-id <目标页 ID>` 保存该页 XML，并用 XML 解析器直接读取完整对象；无需建立整稿快照。编辑对象以本轮最新原稿为依据。后续在线回读另存为 `current.xml`、`current-response.json` 等，需比较的不同批次分别命名。
+`source.xml` 保存写入前的完整结构，`source-response.json` 保存版本和读取范围。确认本次读取成功后继续。单页任务可用 `+xml-get --slide-id <目标页 ID>` 只保存该页 XML。后续在线回读另存为 `current.xml`、`current-response.json` 等。
 
-上例在同次调用中保存原稿与内容；确认本次读取成功后继续。响应附带的 lint 报告不作为基线，不分页阅读或比较。
-
-已取得本轮全文 XML 时，可从中读取目标页完整 raw XML：
+**按任务选用下列命令，无需依次执行。** content/raw 默认读取输入中的所有页，可用 `--slide-id ID...` 选页。三种模式均可用 `--output` 另存，输出路径不能指向输入文件。
 
 ```bash
-SID="slide_id"
-python3 scripts/xml_inspect.py --input "./source.xml" --slide-id "$SID" --mode raw
-```
-
-若目标页未指定、任务涉及多页或属于全局要求，先从 `source.xml` 读取 XML 内容与结构摘要以定位目标页，再读取相关页面的完整 raw XML：
-
-```bash
-# 1. 看页数、页序、slide_id、元素统计、正文预览；summary.warnings 是本地结构提示
+# 目标页不明，查全稿页序和候选页
 python3 scripts/xml_inspect.py --input "./source.xml" --mode summary
 
-# 2. 修改对象前，取目标页的完整 raw XML
-python3 scripts/xml_inspect.py --input "./source.xml" --mode raw --slide-id "<sid-1>" "<sid-2>"
+# 需要全稿内容，直接保存快照
+python3 scripts/xml_inspect.py --input "./source.xml" --mode content --output "./source-content.txt"
 
-# 3. raw 模式返回 JSON，XML 在 .slides[].raw_xml
-SID="<XML 内容与结构摘要中选定的 slide_id>"
+# 已知目标页，只读所需页面的内容
+python3 scripts/xml_inspect.py --input "./source.xml" --mode content --slide-id "<sid-1>" "<sid-2>"
+
+# 精确编辑前，提取目标页完整 XML
+SID="<目标页 slide_id>"
 python3 scripts/xml_inspect.py --input "./source.xml" --slide-id "$SID" --mode raw \
   | jq -r '.slides[0].raw_xml' > "./page-$SID.xml"
 ```
 
-用 `--mode summary|content|raw` 选模式（默认 summary）。summary 固定读全稿；content/raw 不选页读全稿，可加 `--slide-id ID...` 选页。三种模式均可用 `--output` 保存。XML 内容与结构摘要只用于导航，可能截断。`--mode content` 用纯文本保留页/块 ID、完整页面文字、表格行列/合并/显式颜色、图表字段名和值，并提示未展开的对象，可加 `--output content.txt` 落盘；它不输出演讲者备注，也不是可回写 XML。raw 太大时按目标块读取完整片段，不能只读前几千字符就重写整页。`tag_counts` 和 `embeds` 用于补查对象类型；图片或图标计数为 0 不代表没有 SVG 等图形。
+- **summary**（默认，`schema_version` 为 `2.0`）按全稿页序列出 `slide_id` 和非零计数。`blocks` 和 `text_blocks` 按顶层块计，图片、表格等类型计数包含组内成员。形状和线条只统计全稿总数。`text_preview` 最多 160 个字符，即使未截断也不能代表完整画面。`has_notes` 仅标记有无讲稿，预览不含讲稿。
+- **content** 保留页和块 ID、完整正文、列表、表格行列与合并信息、单元格显式颜色、图表字段名和值。组内对象逐个展开，无字装饰按类型汇总并保留 ID。用取整的 `[x,y,w,h]` 和实际文本用到的显式字号理解布局。列表用简化的项目符号或数字表示。动态字段优先显示降级文字，否则标记为 `[field:类型]`。独立的 `[note]` 区域存放讲稿，默认不得写入页面正文、在回复中展示或随快照对外分享。
+- **raw** 返回 JSON，页面 XML 在 `slides[].raw_xml` 中。content 只保留超链接的显示文字，核对目标地址时要读 raw 中的 `href`。精确编辑必须读原 XML，不能用 content 快照回写。输出过长时按目标块读取完整片段，不能只读前几千字符就重写整页。
 
+从根 `<presentation>` 记录真实 `width`、`height` 和方向。版本以同次 `+xml-get --json` 响应的 `data.revision_id` 为准，不从 XML 或摘要推断。
 
-从根 `<presentation>` 记录真实 `width`、`height` 和方向。XML 文件里没有 `revision_id`；它只在 `+xml-get --json` 响应或单页读取的 `data.revision_id` 中，所以 `xml_inspect` 的 XML 内容与结构摘要里的 `presentation.revision_id` 恒为 `null`。
+图片对象和图片填充分计为 `images` 和 `image_fills`。素材代号按输入文件中首次遇到的图片来源分配，同一文件选页时保持一致。`@A1 shared` 表示该来源跨页复用，可在 `summary.media_usage.shared_assets` 中查页码。每页仅出现一次且结构完全一致的跨页同 ID 图片记录在 `repeated_image_ids` 中，不能据此断定来自母版。
 
-保存同次读取的页序与 `slide_id` 对应关系。后续补充单页回读时，XML 根 `<slide>` 可能不带命名空间，不能直接交给当前 `xml_inspect.py`；可用 XML 解析器按实际结构读取，或从最新整稿 XML 提取。`+xml-get` 不支持重复 `--slide-id` 读取多页，需要逐页请求或整份读取后本地取页；补充回读不能覆盖原稿基线。
+保存同次读取的页序与 `slide_id` 对应关系。单页回读的 `<slide>` 即使不带命名空间，也可直接交给 `xml_inspect.py`。此时 `index` 为 1，整稿中的页码应按 `slide_id` 查原页序。`+xml-get` 不支持重复 `--slide-id` 读取多页，需要逐页请求或整份读取后本地取页。补充回读不能覆盖原稿基线。
 
 编辑对象出现以下情况时，按其可写入能力处理：
 - `<undefined>` 可能是图表、音视频或其它当前不可写回的对象；权限提示也不表示它可删除。原页含此块且用户未要求删除时，必须对支持的块做 `block_replace` / `block_insert`，让未知对象留在服务端。不能为写入而删块后整页覆盖；任务确实需要改该对象时，先说明限制并取得可用来源或明确取舍。
@@ -123,7 +118,11 @@ python3 scripts/xml_inspect.py --input "./source.xml" --slide-id "$SID" --mode r
 
 ### 1.4 按需理解原稿布局
 
-XML 内容与结构摘要用于定位页面，content 模式读取页面文字和数据，raw XML 确认对象结构。
+summary 的正文预览和 content 使用相同的阅读顺序。单栏正文从上到下排列，包括无填充矩形和圆角矩形中的文字。同一行从左到右读，字号较大的运算符也按横向位置排列。大号浅色文字与正文重叠时，可能会作为背景文字移到最后，原文仍保留。
+
+能确认一排分栏卡片时，从左到右逐栏阅读，跨过卡片上沿的编号按位置归入对应栏。遇到多行多列且栏界不清的布局，只将明显独立、横跨下方各栏的大标题提前，栏内文字保留 XML 原序。位置缺失、文字旋转或归属不明时保留 XML 原序。顺序由文本框和样式推断，修改前须用 raw XML 核对对象与位置。
+
+分栏页超出 160 个字符时，summary 优先保留主标题、各栏编号和标题，再分配正文空间。页码、来源和页脚可能省略。预览有时会在多个位置截断，也可能整块省略。以 `text_preview_truncated` 判断是否截断，在 content 查看全文。
 
 记录页数/页序、章节、主要文本和数据、图片/图表分布、字体/配色/对齐。内容保护任务保存文本与数据快照；视觉任务保留 `<p>`、`<note>`、表格单元格和图表数据的完整字符串，内容任务另列保护项及允许新增/改写的字段。保护项必须带语义锚点并保留完整表达、来源和结论，不能只存摘要或无上下文的数字。“更多/更少”任务记录修改前数量或覆盖页面。
 
@@ -159,7 +158,7 @@ slide_id/当前页序｜当前问题｜修改动作｜必须保留｜素材/来�
 ```
 
 - 用户指定页码时仍从实时回读核对页序，实际按 `slide_id` 操作；指定对象后取 raw XML 确认对象类型、`block_id`、坐标和邻居。`block_id` 是回读 XML 中块的 3 位 short id，如 `<shape id="bUn" ...>`。
-- 用户只描述内容目标时，先用 XML 内容与结构摘要中的 `text_preview` 找候选页，再用 content 模式读全内容、用 raw XML 确认是 `<chart>`、`<table>` 还是其它块，以及系列数、指标口径和单位；这些信息决定素材缺口和修改方式。
+- 用户只描述内容目标时，可用 `text_preview` 找候选页。需要全文检索或核对指标口径、单位时直接读 content。修改前用 raw XML 确认块类型、系列数和数据。
 - 视觉目标检查配色、层级、字体、对齐、留白、密度、重复版式、裁剪和跨页一致性。
 - 内容深化检查缺少依据/案例/解释的页面、重复内容、附件可补充信息和新增后的承载空间。
 - 图表目标扫描对比、占比、趋势、阶段、流程和树状结构需求；无真实数据不得制造假图表。需要使用到树状图时先查 `relation_help()`，正式 Slides 用 atomized 可编辑输出，不得把树状图主体做成 `<embed>`。
@@ -239,7 +238,7 @@ lark-cli api GET "/open-apis/drive/v1/medias/<file_token>/download" --output "<f
 
 编辑时只修改本轮授权的字段。其余内容沿用原稿，保留原值、单位、关联关系和完整含义；视觉任务保留原有文字与数据，授权新增内容不得覆盖原稿内容。
 
-**每个修改页默认带 `--no-lint` 提交。** 成功后记录 ID、版本并继续，不逐条读取附带的 lint 发现，也不比较原稿与新稿的 lint 报告。实际写入失败按 [`error-handling.md`](error-handling.md) 处理；服务端即使收到跳过请求也可能拒绝，不能把失败当作已完成。
+**每个修改页先正常提交。** 成功后记录 ID、版本并继续，不逐条读取附带的 lint 发现，也不比较原稿与新稿的 lint 报告。实际写入失败按 [`error-handling.md`](error-handling.md) 处理。
 
 原稿画布尺寸和已有内容继续按本轮读取的 XML 保留；不为消除 lint 报告而修改原稿或缩小元素。
 
@@ -251,7 +250,7 @@ lark-cli api GET "/open-apis/drive/v1/medias/<file_token>/download" --output "<f
 ### 6.3 块级替换与加图
 
 ```bash
-lark-cli slides +replace-slide --no-lint --presentation "$PRES" --slide-id "$SID" \
+lark-cli slides +replace-slide --presentation "$PRES" --slide-id "$SID" \
   --parts '[{"action":"block_replace","block_id":"bUn","replacement":"<shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p>新标题</p></content></shape>"}]'
 ```
 
@@ -262,7 +261,7 @@ CLI 会补 replacement 根 `id` 和缺失的 `<content/>`，不要手写。需�
 ```bash
 TOKEN=$(lark-cli slides +media-upload --file ./pic.png \
   --presentation "$PRES" --jq '.data.file_token')
-lark-cli slides +replace-slide --no-lint --presentation "$PRES" --slide-id "$SID" \
+lark-cli slides +replace-slide --presentation "$PRES" --slide-id "$SID" \
   --parts "$(jq -n --arg t "$TOKEN" \
     '[{action:"block_insert",insertion:("<img src=\""+$t+"\" topLeftX=\"500\" topLeftY=\"100\" width=\"200\" height=\"150\"/>")}]')"
 ```
@@ -273,13 +272,13 @@ lark-cli slides +replace-slide --no-lint --presentation "$PRES" --slide-id "$SID
 
 ```bash
 # page-01.xml 是这一页改好的完整 <slide>
-lark-cli slides +update-slide --no-lint --presentation "$PRES" --slide-id "$SID" --content @page-01.xml
+lark-cli slides +update-slide --presentation "$PRES" --slide-id "$SID" --content @page-01.xml
 ```
 
 **加页与删页**：`--before-slide-id` 指定插入位置，省掉就是追加到末尾。
 
 ```bash
-lark-cli slides +add-slide --no-lint \
+lark-cli slides +add-slide \
   --presentation "$PRES" \
   --slide @new-page.xml \
   --before-slide-id "$SID"

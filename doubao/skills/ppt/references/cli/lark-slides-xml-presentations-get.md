@@ -22,14 +22,14 @@ lark-cli slides +xml-get \
   --presentation "$PID" --slide-id "$SID" \
   --output ./slide.xml --json
 
-# 直接输出 XML；不能与 --output / --jq 共用，配合 --no-lint 跳过服务端 lint
+# 直接输出第 1 页 XML，--raw 不能与 --output 或 --jq 共用
 lark-cli slides +xml-get \
-  --presentation "$PID" --slide-number 1 --no-lint --raw
+  --presentation "$PID" --slide-number 1 --raw
 ```
 
 `--slide-id`、`--slide-number`、`--remove-attr-id` 互斥且都是单值。多页应逐页调用，或读取全文后本地解析。用于编辑时不要传 `--remove-attr-id`，否则无法精确关联原元素。
 
-单页 XML 可能不带 `xmlns` 和画布尺寸；需要使用要求 SML 命名空间的 `xml_inspect.py` 时，优先读取全文再提取目标页。
+`xml_inspect.py` 可直接读取不带 `xmlns` 的单页 `<slide>`，不会补写命名空间或推断画布尺寸。需要整稿页序、标题或画布尺寸时，读取全文。
 
 ## 参数
 

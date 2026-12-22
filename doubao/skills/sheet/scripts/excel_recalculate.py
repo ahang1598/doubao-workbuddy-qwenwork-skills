@@ -427,7 +427,7 @@ def main():
               "缺少 LibreOffice 只限制本地重算与格式转换，保存、导入和交付仍按原契约执行。\n"
               f"{MISSING_LIBREOFFICE_GUIDANCE}"
               "不把未重算的缓存值当作新结果，也不得声称已完成重算。\n"
-              "不反复重跑，不因缺少引擎改用 HTML / 图片替代表格交付。禁止使用其他引擎进行视觉校验。", file=sys.stderr)
+              "不反复重跑，不因缺少引擎而放弃表格交付。禁止使用其他引擎进行视觉校验。", file=sys.stderr)
         return 4
     if result["status"] != "recalculated":
         print("重算未完成，源文件未修改。按返回原因处理；没有可用引擎时说明无法取得计算值。", file=sys.stderr)

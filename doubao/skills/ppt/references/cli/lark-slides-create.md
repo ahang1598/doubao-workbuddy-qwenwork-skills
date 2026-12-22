@@ -30,7 +30,7 @@ lark-cli slides +create --title "项目汇报"
 | `--title` | 否 | 默认 `Untitled` |
 | `--slide` | 否 | 单页 XML，可重复，最多 10 页 |
 | `--slides` | 否 | 单页 XML 字符串数组，最多 10 页；支持 `@file` / stdin `-` |
-| `--no-lint` | 否 | 创建时同时写页才使用；本 Skill 页面写入默认传 |
+| `--no-lint` | 否 | 创建时同时写页才使用；仅在 lint 拒绝且剩余报项均应保留时用于重提 |
 | `--dry-run` | 否 | 只预览请求 |
 
 `--slide` 与 `--slides` 互斥。带页面创建时，CLI 仍是先建空文稿再逐页添加；中途失败会保留文稿和已成功页面，不要重建整份。
@@ -47,11 +47,11 @@ lark-cli slides +create --title "项目汇报"
 
 ```bash
 PID=$(lark-cli slides +create --title "项目汇报" --jq '.data.xml_presentation_id')
-lark-cli slides +add-slide --no-lint \
+lark-cli slides +add-slide \
   --presentation "$PID" --slide "@./page-01.xml"
 ```
 
-页面失败按 [error-handling.md](../workflow/error-handling.md) 处理。`4000153` 表示该页未写入，不进入 lint 清零循环。不要擅自转移 owner。
+页面失败按 [error-handling.md](../workflow/error-handling.md) 处理。`4000153` 表示该页未写入。不要擅自转移 owner。
 
 ## XML 语法速查
 

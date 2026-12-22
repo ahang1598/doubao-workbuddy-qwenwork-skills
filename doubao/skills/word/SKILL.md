@@ -2,7 +2,7 @@
 name: word
 description: Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。
 metadata:
-  version: v66
+  version: v67
   requires:
     bins: ["python"]
 ---
@@ -80,12 +80,12 @@ metadata:
 | 读取 Word | [二、读取 Word](#二读取-word) | 可以获取 Word 的内容和结构信息 |
 | 新建 Word | [三、新建 Word](#三新建-word) | 用户提供模板新建以及无模板新建 |
 | 图片转 Word | [`image-to-word.md`](references/workflows/image-to-word.md) | 将单张或多张图片中的内容转为 Word |
-| 修改 DOCX（附件模式） | [`docx-editing.md`](references/workflows/docx-editing.md) | 用户以附件的形式提供 DOCX 并要求修改 |
+| 修改 DOCX（附件模式） | [`docx-editing.md`](references/workflows/docx-editing.md) | 用户以附件的形式提供 DOCX 并要求修改，或多份 DOCX 附件合并/拆分交付 |
 | 修改 DOCX（代码模式） | [`local-docx-editing.md`](references/workflows/local-docx-editing.md) | 用户使用`本地电脑`要求修改所提供 DOCX，且判定处于代码模式 |
 | 修改 DOCX（Canvas模式） | [`canvas-doc.md`](references/workflows/canvas-doc.md) | 用户使用`本地电脑`要求修改所提供 DOCX，且判定处于 Canvas 模式 |
 
 环境判定与模式定义：
-- **本地云端判定**：用户可以在对话发起时自由切换执行环境，关注**最新**请求中 `<system-reminder>`（忽略更早的） 中关于 `Main project directory` 内容：若为 `/home/user/Doubao/...` 判为云电脑，`/Users/...`、`C:\...` 等判为本地电脑。若为本地电脑，可通过路径写法或者 `Computer OS` 的内容进一步判断执行电脑为 "Windows" 或者 "MacOS"。
+- **本地云端判定**：用户可以在对话发起时自由切换执行环境，关注**最新**请求中 `<system-reminder>`（忽略更早的） 中关于 `Main project directory` 或 `# Current environment` 的内容：若 `Main project directory` 为 `/home/user/Doubao/...`，或 `# Current environment` 的 `Environment ID` 为 `vm`，判为云电脑（不使用本地 Canvas CLI）；`/Users/...`、`C:\...` 等判为本地电脑。若为本地电脑，可通过路径写法或者 `Computer OS` 的内容进一步判断执行电脑为 "Windows" 或者 "MacOS"。
     - 特别的，如果判定发现用户使用`Windows`，`Windows` 上 `Python` `PowerShell` 的使用方式与 `Mac`, `Linux`存在显著差异，所以如果涉及到任何新建或修改的逻辑，都必须读取[`windows-compat.md`](references/workflows/windows-compat.md)
 - **模式定义**：如用户要求修改提供的 DOCX 时，关注当前轮次中 `<system-reminder>` `</system-reminder>`包含的内容：
     - 出现 "User-added attachments" 或者 "User-uploaded attachments" 相关内容，代表以附件形式传入文件，此时为`附件模式`；

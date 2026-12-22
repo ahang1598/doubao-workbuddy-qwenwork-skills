@@ -7,7 +7,7 @@
 ## 命令
 
 ```bash
-lark-cli slides +update-slide --no-lint \
+lark-cli slides +update-slide \
   --presentation "$PID" \
   --slide-id "$SID" \
   --content "@./page.xml"
@@ -24,7 +24,7 @@ lark-cli slides +update-slide --no-lint \
 | `--content` | 是 | 单个完整 `<slide>`；支持字面量、`@file`、stdin `-` |
 | `--revision-id` | 否 | 默认 `-1`；指定旧版本会以旧快照重建，不是乐观锁 |
 | `--tid` | 否 | 关联任务/事务，一般留空；不是并发前置条件 |
-| `--no-lint` | 否 | 本 Skill 页面写入默认传 |
+| `--no-lint` | 否 | 仅在 lint 拒绝且剩余报项均应保留时用于重提 |
 | `--dry-run` | 否 | 只预览请求 |
 
 `@file` 必须是 CWD 内相对路径。`--content` 的别名有 `--xml`、`--slide-xml`、`--slide-content`、`--content-xml`。
@@ -39,7 +39,7 @@ lark-cli slides +xml-get \
   --output ./page-source.xml --json
 
 # 复制为 page.xml 后编辑，保留原元素 id；新增元素不写 id。
-lark-cli slides +update-slide --no-lint \
+lark-cli slides +update-slide \
   --presentation "$PID" --slide-id "$SID" --content "@./page.xml"
 ```
 
@@ -55,7 +55,7 @@ lark-cli slides +update-slide --no-lint \
 - `<slide/>` 空页虽然能解析，但服务端会按 `blank_slide` 拒绝，本 Skill 不提交空页。
 - 原元素带原 ID 可更新；无 ID 元素会新增；遗漏元素会删除；遗漏 `<note>` 会清空备注。
 - 成功时检查 `ok: true`，记录 `data.slide_id`、`data.revision_id`；成功附带的 `issues` 不触发修复。
-- `3350001`：检查页面 ID、缺少 `<content/>` 的 shape、不支持的元素和超出 960×540 的坐标；`3350002`：版本不存在；`4000153`：页面维持原状。按 [error-handling.md](../workflow/error-handling.md) 处理，不自动重试或进入 lint 清零循环。
+- `3350001`：检查页面 ID、缺少 `<content/>` 的 shape、不支持的元素和超出 960×540 的坐标；`3350002`：版本不存在；`4000153`：页面维持原状。按 [error-handling.md](../workflow/error-handling.md) 处理。
 
 ## XML 语法速查
 

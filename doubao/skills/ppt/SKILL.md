@@ -1,6 +1,6 @@
 ---
 name: ppt
-version: 1.0.147
+version: 1.0.149
 description: 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。
 metadata:
   requires:
@@ -16,18 +16,18 @@ metadata:
 
 ## 权威经验
 
-1. **页面写入默认请求跳过 lint**：`+add-slide`、`+update-slide`、`+replace-slide` 均传 `--no-lint`；含图页的 `publish_slide()` 也采用此默认。成功后记录页面 ID 并继续。默认制作与交付不主动执行 lint、布局或视觉自检、成稿预览和写后内容验收，也不分页阅读报告、建立 lint 基线或进入清零修复循环。独立检查与审查工具仅在用户明确要求检查时调用。服务端仍可能拒绝写入，失败处理见 [`error-handling.md`](references/workflow/error-handling.md)。
-2. **开工通知与成稿交付分开**。新建稿按 Step 5 通知开工；成稿按 [Step 8](#step-8--交付) 用 `present_files` 交付。
-3. **按当前场景、需求和步骤选中的必读文档必须完整读完，尾部有重要信息，不要中途截断**。Read 工具单次返回有 token 上限，`limit` 单位为行数；大文件需用 `offset` + `limit` 分段续读，直到返回 `[End of file.]` 为止。
-4. 牢记幻灯片 URL 和关键 ID（`xml_presentation_id`、`slide_id`、`revision_id`、`file_token`、`block_id`、`obj_token`）。
-5. 牢记每一页幻灯片的真实完成状态，区分「已落本地 XML 文件」「已写入幻灯片」；以写入响应的 `ok` 和页面 ID 确认落库，不把请求跳过 lint 描述成通过校验。编辑任务保留原稿 XML 和内容快照，后续读取另存。素材同理，区分「已取到本地」「已去底色（或确认无需抠 / 已回退原图）」「已上传拿到 `file_token`」。
+1. **开工通知与成稿交付分开**。新建稿按 Step 5 通知开工；成稿按 [Step 8](#step-8--交付) 用 `present_files` 交付。
+2. **按当前场景、需求和步骤选中的必读文档必须完整读完，尾部有重要信息，不要中途截断**。Read 工具单次返回有 token 上限，`limit` 单位为行数；大文件需用 `offset` + `limit` 分段续读，直到返回 `[End of file.]` 为止。
+3. 牢记幻灯片 URL 和关键 ID（`xml_presentation_id`、`slide_id`、`revision_id`、`file_token`、`block_id`、`obj_token`）。
+4. 牢记每一页幻灯片的真实完成状态，区分「已落本地 XML 文件」「已写入幻灯片」；以写入响应的 `ok` 和页面 ID 确认落库，不把请求跳过 lint 描述成通过校验。编辑任务保留原稿 XML 和内容快照，后续读取另存。素材同理，区分「已取到本地」「已去底色（或确认无需抠 / 已回退原图）」「已上传拿到 `file_token`」。
+5. **新增或修改页面时，默认启用服务端 lint。** 若提交被 lint 拒绝，修复实际问题后重提。若报错问题为有意设计，或继承自模板、原稿且应保留，可对该页加 `--no-lint` 重提。详见[写入失败处理](references/workflow/error-handling.md#失败处理顺序)。lint 包含视觉效果检测，无需再截图校验。
 6. 用户指定的模板、品牌规范与视觉要求优先；按确定的设计方向制作，并遵守下文[通用设计要求](#通用设计要求)。各 style 可规定更大的字号与具体层级，不能降低正文可读性下限；字号统一用 px，多行正文默认双倍行距。
 7. **本地电脑模式背景补充**：运行环境只看最后一个含 `Main project directory` 的 `<system-reminder>`（忽略更早 SR）：`Computer OS` 为 `Windows` / `macOS` 判为本地电脑；无 `Computer OS` 时，`Main project directory` 为 `/home/user/Doubao/...` 判为云电脑，`/Users/...`、`C:\...` 等判为本地电脑。判为本地电脑时，**在阅读完本 SKILL后，必须完整 Read [`workflow/local-compat.md`](references/workflow/local-compat.md)，查看在本地电脑模式下执行命令所需要知道的背景，否则会出现大面积报错**。
 8. **Windows 平台差异**：按「本地电脑模式背景补充」中的规则判定当前环境为 Windows 时，**在阅读完 local-compat.md 后，必须完整 Read [`workflow/windows-compat.md`](references/workflow/windows-compat.md)，查看在 windows 平台上执行命令所必须要注意的问题，否则会出现大面积报错**。
 9. 跨轮编辑后的交付（强制）：只要本轮对用户可见的幻灯片发生了实际写入或更新，写入成功后必须在本轮再次调用 present_files 交付最新版本。即使该幻灯片链接已在前序轮次交付、URL 没有变化，也不得复用前轮产物卡片或只提示用户刷新。
 10. **Organizer 仅用于用户明确要求的审查或优化任务**：默认新建、编辑和模板制作在写入成功后直接交付。
 11. **模板专属规则**：模板任务的解析、读取频次、逐页制作、发布和复核，按 [workflow.md](references/template/workflow.md) 执行。
-12. **除了 chart 库生成的 svg 以外的 svg 图必须走 atomize**：手画的概念图/示意图/流程图/装饰图必须读 svg-writing-guide.md，用 drawing 库（`scripts/svg_lib/svg_drawing.py`，常用接口已列在指南第四节）画图，`to_slide` 输出可编辑原生元素。chart 库（`gen_svg_charts.py`）的数据图用 `chart_slide(...)` 放入页面，得到半可编辑结果（文字原生、同色色块可整体换色）。这两类结果直接按页用 `publish_slide()` 写入（默认请求跳过 lint）；图形按设计要求生成后直接转换并写入，默认不调用 `d.check()`、`d.review()` 或 `d.preview()`；本次新绘的按数值画长短的条形/点（如 ORR、比例对比）也属于数据图，使用 `chart_slide` 或所选 style 明确指定的 Exhibit 图表能力，不能用 rect 拼。商务场景的瀑布图与帕累托图按 [business-deck](references/style/business-deck.md) 使用 Exhibit，通过 `ex.to_slide(...)` 转换后交公共 `publish_slide()` 写入。本条只规定已选用 SVG 的转换与写入，图表选型按内容与确定的设计方向安排。
+12. **除了 chart 库生成的 svg 以外的 svg 图必须走 atomize**：手画的概念图/示意图/流程图/装饰图必须读 svg-writing-guide.md，用 drawing 库（`scripts/svg_lib/svg_drawing.py`，常用接口已列在指南第四节）画图，`to_slide` 输出可编辑原生元素。chart 库（`gen_svg_charts.py`）的数据图用 `chart_slide(...)` 放入页面，得到半可编辑结果（文字原生、同色色块可整体换色）。这两类结果直接按页用 `publish_slide()` 写入；图形按设计要求生成后直接转换并写入，默认不调用 `d.check()`、`d.review()` 或 `d.preview()`；本次新绘的按数值画长短的条形/点（如 ORR、比例对比）也属于数据图，使用 `chart_slide` 或所选 style 明确指定的 Exhibit 图表能力，不能用 rect 拼。商务场景的瀑布图与帕累托图按 [business-deck](references/style/business-deck.md) 使用 Exhibit，通过 `ex.to_slide(...)` 转换后交公共 `publish_slide()` 写入。本条只规定已选用 SVG 的转换与写入，图表选型按内容与确定的设计方向安排。
 13. **【非常重要】MUST RELOAD SKILL：对于 PPT 的任务而言，无论之前是否读过 SKILL.md 文档，当用户提出了新的指令时，你的第一个工具调用必须是重新 Read ppt skill 下的 SKILL.md 文档，在此之前禁止使用任何其他工具或执行 xml 相关指令；若用户新上传了附件需要下载或解析，解析完附件后也必须立即重新 Read ppt 下的 SKILL.md 再继续，不得跳过。**
 14. 不要使用 `artifact-preview` 或 `verifier-hub` 验证最终 PPT 产物，做完交付即可，速度优先。
 
@@ -169,7 +169,7 @@ present_files 提交的链接会变成一张可点击的产物卡片，你需要
 
 ### Step 7 · 逐页完成
 
-**按页完成：落 XML → 带 `--no-lint` 提交 → 确认写入结果**。写入成功后再做下一页，不要攒完整份再统一写入，禁止批量创建。
+**按页完成：落 XML → 提交 → 确认写入结果**。写入成功后再做下一页，不要攒完整份再统一写入，禁止批量创建。
 
 默认追加时，页序由成功写入的先后决定，与文件名编号无关。当前页写入失败或尚未确认时，不得跳过它继续追加后续页，否则稍后补写会落到末尾。
 
@@ -183,9 +183,9 @@ present_files 提交的链接会变成一张可点击的产物卡片，你需要
 
 5. **提交前核对引用**：读取本页已保存的作者 XML 和 `references.json`，从标题、正文、图注与讲稿的实际句子，反查编号对应的原文、定位及对象、时间、状态、确定程度和口径。**核对整句支撑，不只数编号；混合句拆开核，数字有依据不代表附带的能力或因果判断成立，预测不能改成已发生的实绩。**检查编号唯一对应记录、紧邻使用处，计算和推断有 `derivation`。支撑不足时补真实依据，或修改实际句子及引用；不能仅改注释、`kind` 或末页说明。修改后重读最新作者稿再提交。使用 `publish_slide` 时一并核对待传图形片段与数据，保留合页前的含注释作者稿，不手工拼页。这是提交前内容核对，不启动视觉 lint 或截图
 
-6.  **写入幻灯片（两步创建·第二步）**：每页用 `slides +add-slide` 写入（见 [`cli/lark-slides-add-slide.md`](references/cli/lark-slides-add-slide.md) 与本步末尾的示例）。**页面里有 SVG 数据图或示意图（`chart_slide` / `ex.to_slide` / `d.to_slide` 的片段）时改用 `publish_slide`**，写法见 svg-writing-guide.md「合页与写入：publish_slide」一节：它负责合页、文本框适配及带 `--no-lint` 写入；这类页不要自己拼 `<embed>` 塞 SVG，也不要把片段手动拼进 XML 再调 `+add-slide`。**某页写入失败时，先按失败原因处理当前页（不要先写后面的页）**；已写错位置时插到正确位置再删旧页。**默认追加到整份幻灯片的末尾；要插入到某页之前，必须传 `--before-slide-id <目标页的slide_id>`。** **记下返回的 `slide_id`**：它是这一页的唯一关联键，后续编辑与异常状态确认都按它定位。写入命令见本步末尾的示例。
+6.  **写入幻灯片（两步创建·第二步）**：每页用 `slides +add-slide` 写入（见 [`cli/lark-slides-add-slide.md`](references/cli/lark-slides-add-slide.md) 与本步末尾的示例）。**页面里有 SVG 数据图或示意图（`chart_slide` / `ex.to_slide` / `d.to_slide` 的片段）时改用 `publish_slide`**，写法见 svg-writing-guide.md「合页与写入：publish_slide」一节：它负责合页、文本框适配及写入；这类页不要自己拼 `<embed>` 塞 SVG，也不要把片段手动拼进 XML 再调 `+add-slide`。**某页写入失败时，先按失败原因处理当前页（不要先写后面的页）**；已写错位置时插到正确位置再删旧页。**默认追加到整份幻灯片的末尾；要插入到某页之前，必须传 `--before-slide-id <目标页的slide_id>`。** **记下返回的 `slide_id`**：它是这一页的唯一关联键，后续编辑与异常状态确认都按它定位。写入命令见本步末尾的示例。
 
-7. **处理写入结果**：成功时从 `data` 记录页面 ID 和版本并继续；成功响应附带的 `issues` / `slide_issues` 不触发 lint 报告阅读、修复或复检。`ok: false` 时该次写入未确认成功，按 [`error-handling.md`](references/workflow/error-handling.md) 处理。`4000153` 表示服务端仍拒绝了页面，即使传了 `--no-lint` 也不能标记已写入；保留失败状态，不自动重试或进入 lint 清零循环。
+7. **处理写入结果**：成功时从 `data` 记录页面 ID 和版本并继续；成功响应附带的 `issues` / `slide_issues` 不触发 lint 报告阅读、修复或复检。`ok: false` 时该次写入未确认成功，按 [`error-handling.md`](references/workflow/error-handling.md) 处理。
 
 8. **写入确认与失败排障**：写入后检查完整 CLI 响应，只有 `.ok == true` 且 `.data.slide_id` 非空，才能标记该页已写入，并记下页码与 ID 的对应关系。Shell 退出码为 0 不代表业务成功。遇到解析失败、ID 缺失、`invalid param`、创建失败、空白页或 3350001 等异常时，按 [`workflow/error-handling.md`](references/workflow/error-handling.md) 查看原始响应并回读确认实际状态，再决定修复或补写，不得假定成功或直接重试。补到非末尾位置前，先核实非空的插入锚点 ID，定位失败不得退化为末尾追加。
 
@@ -193,7 +193,7 @@ present_files 提交的链接会变成一张可点击的产物卡片，你需要
 
 ```bash
 cd "<本页XML所在目录>" &&
-lark-cli slides +add-slide --no-lint \
+lark-cli slides +add-slide \
   --presentation "<xml_presentation_id>" \
   --slide @slide-01.xml
 ```
@@ -270,7 +270,7 @@ lark-cli drive +export --token "$xml_presentation_id" --doc-type slides --file-e
 
 | 脚本                                                         | 用途                                                                                                                                                                                                                                                                                                                               |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`xml_inspect.py`](scripts/xml_inspect.py)                 | `--mode summary`（默认）输出摘要及其它模式用法提示；`--mode content` 输出不截断的页面文字/数据，不含演讲者备注；`--mode raw` 返回含完整 XML 的 JSON。summary 固定读全稿，不接受 `--slide-id`；content/raw 可加 `--slide-id ID...` 选页，不传则读全稿。精确编辑、模板继承必须读 raw XML                                                                                                                           |
+| [`xml_inspect.py`](scripts/xml_inspect.py)                 | 按需选模式。找页用 `--mode summary`（默认，全稿），读完整文字和数据直接用 `--mode content`，精确编辑或模板继承必须用 `--mode raw` 读取完整 XML。content/raw 可加 `--slide-id ID...` 选页。content 的 `[note]` 单列讲稿，默认不向用户展示或写入页面正文。 |
 | [`iconpark_tool.py`](scripts/iconpark_tool.py)             | IconPark 图标检索，最小用法 `python3 scripts/iconpark_tool.py search --query "<关键词>"`（再按需 `resolve`）                                                                                                                                                                                                                                      |
 | [`gen_svg_charts.py`](scripts/gen_svg_charts.py)           | SVG 图表生成：先写下每页数据图要回答的研究问题，按 `chart_help()` 的学科表选专业入口（文献已报告的汇总值即可作图）；类别柱状只用于没有更贴切问题的单值概览。`chart_slide(slug, x=, y=, width=, height=, **kwargs)` 返回半可编辑页面片段（`make_<slug>` 只返回 SVG）。**主入口**：`python3 -c "from scripts.gen_svg_charts import chart_help; print(chart_help())"` 获取数据条件与名称短索引；`chart_help('<slug>')` 按需获取签名、示例、变体和组合条件 |
 | [`svg_lib/svg_drawing.py`](scripts/svg_lib/svg_drawing.py) | 手写示意图的几何与排布助手：轮廓端口、连线避障、行/列/网格/环形排布、两列配对、端口分配、按文字定尺寸的节点框与自动标签。**主入口**：`python3 -c "from scripts.svg_lib.svg_drawing import drawing_help; print(drawing_help())"`，用法见 svg-writing-guide.md 第四节                                                                                                                                    |

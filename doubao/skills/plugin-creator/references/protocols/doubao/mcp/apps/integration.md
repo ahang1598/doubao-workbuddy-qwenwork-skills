@@ -63,13 +63,13 @@ MCP Server 的能力协商与 HTML App 的 `ui/initialize` 是两条链路；静
 | 位置 | 契约 |
 | --- | --- |
 | `Tool._meta.ui.visibility` | `model` / `app` 可见性；静态入口发现独立于 model visibility |
-| `Tool._meta["openai/ui"].entrypoints` | 静态入口数组；接受 `doubao/ui.entrypoints` 同义字段 |
+| `Tool._meta["doubao/ui"].entrypoints` | 静态入口数组（新项目统一使用 `doubao/ui`） |
 | global / thread 入口 | 启动工具参数为 `{}`；分别绑定全局或目标会话 |
 | `file` 入口 | 协议预留 `extensions`（元素以 `.` 开头）；**当前豆包宿主暂未对外开放 `file` 入口**，新项目请勿依赖 |
 | `Tool._meta["doubao/entrypoint-platforms"]` | 与 `doubao/ui` 同级的可选字符串数组，控制同一工具的 `global` / `thread` 入口在电脑端（`desktop`，含桌面客户端与桌面 Web）和手机端（`mobile`，含移动客户端与移动 Web）的展示：省略或非数组默认双端；`["desktop"]` 仅电脑；`["mobile"]` 仅手机；`["desktop", "mobile"]` 双端。按集合匹配并忽略未知项，空数组或全未知项两类入口均隐藏。旧宿主自动忽略该键，可共用同一份 `tools/list` 回包 |
-| `preferredModelDisplayMode` | 位于 `openai/ui` 或其豆包别名，值为 `inline` / `fullscreen`；它是模型调用的展示偏好 |
-| `Tool._meta["doubao/ui"].url` | URL 入口使用此字段声明不含凭据的 HTTP(S) 地址。旧 `ui.url` 的兼容性取决于目标宿主 |
-| `doubao/ui.permissions` / 显示模式 | URL source 从工具的 `_meta["doubao/ui"]` 读取 `permissions`（Host 批准 `clipboardWrite` 后委派给 Proxy 与外链 iframe）、`availableDisplayModes`、`preferredDisplayMode`、`inlineExpansion` 与 `preferredSidebarWidth`；不写入 `openai/ui`。`doubao/ui.csp` 保留声明和解析，外链文档的 CSP 由外部服务通过 HTTP `Content-Security-Policy` 响应头控制 |
+| `Tool._meta["doubao/ui"].preferredModelDisplayMode` | 值为 `inline` / `fullscreen`；它是模型调用的展示偏好 |
+| `Tool._meta["doubao/ui"].url` | URL 入口使用此字段声明不含凭据的 HTTP(S) 地址 |
+| `doubao/ui.permissions` / 显示模式 | URL source 从工具的 `_meta["doubao/ui"]` 读取 `permissions`（Host 批准 `clipboardWrite` 后委派给 Proxy 与外链 iframe）、`availableDisplayModes`、`preferredDisplayMode`、`inlineExpansion` 与 `preferredSidebarWidth`。`doubao/ui.csp` 保留声明和解析，外链文档的 CSP 由外部服务通过 HTTP `Content-Security-Policy` 响应头控制 |
 | `Tool._meta["doubao/presentation"]` | 与 `_meta["doubao/ui"]` 同级的工具展示声明（不放 `doubao/ui`、资源元数据或 `openai` 命名空间）：`chatInput: { hide: boolean }` 设为 `true` 时请求宿主在全局全屏应用中隐藏官方输入框（可配合 `doubao/createConversationWithMessage` 提交首条消息/草稿）；`inline: { border: { show: boolean } }` 设为 `true` 时显示 Inline 外框（省略或 `false` 默认隐藏，与资源 `ui.prefersBorder` 独立配置） |
 | 入口标题和图标 | 标题按 `Tool.title` → `annotations.title` → `name`；工具顶层 `Tool.icons` 数组支持为 `global` / `thread` / `inline` 入口分别配置浅/深色模式图标（`[{ src, theme: "light" \| "dark" }]`，对应 `registerAppTool` / `registerTool`）：未上传用兜底图标；仅上传 1 份时浅/深色共用该图；上传 2 份时宿主按当前明暗模式切换 |
 
@@ -92,7 +92,7 @@ MCP Server 的能力协商与 HTML App 的 `ui/initialize` 是两条链路；静
 }
 ```
 
-URL source 除 URL 外，还需要 Host 的可信 Proxy、origin、session 和实际 View origin 校验。网页可访问并不证明可以嵌入或进行 SDK 通信。
+URL source 除 URL 外，还需要 Host 的可信 Proxy、origin、session 和实际 View origin 校验。网页可访问并不证明可以嵌入或进行 SDK 通信。迁移存量 OpenAI Apps 生态 MCP 时，宿主静默兼容同义键 `openai/ui`（不得与 `doubao/ui` 同时填写冲突值）；新建豆包插件统一使用 `doubao/ui`。
 
 ## 资源、安全与显示模式
 
@@ -103,7 +103,7 @@ UI HTML 非空，豆包扩展的总上限为 10 MiB，inline 上限为 5 MiB。
 | `contents[i]._meta.ui.csp` | 按下文 [CSP 域名清单](#csp-域名清单)声明完整依赖；豆包每组最多 32 项，网络连接允许 HTTPS/WSS，其余三组限 HTTPS |
 | `contents[i]._meta.ui.permissions` | `camera`、`microphone`、`geolocation`、`clipboardWrite` 以 `{}` 申请；当前默认策略只允许 clipboardWrite，实际权限取申请与 Host 策略的交集 |
 | `contents[i]._meta.ui.domain` / `prefersBorder` | 专用来源标识和边框偏好；最终按容器策略渲染 |
-| `contents[i]._meta["openai/ui"]` 或 `doubao/ui` | `availableDisplayModes`、`preferredDisplayMode`；支持的模式为 `inline` / `fullscreen`，最终取 App、资源与 Host 支持的交集 |
+| `contents[i]._meta["doubao/ui"]` | `availableDisplayModes`、`preferredDisplayMode`；支持的模式为 `inline` / `fullscreen`，最终取 App、资源与 Host 支持的交集 |
 | `contents[i]._meta["doubao/ui"].inlineExpansion` | `sidebar` / `fullscreen`，决定 Host 展开控件的容器；两者 wire displayMode 都是 `fullscreen` |
 | `contents[i]._meta["doubao/ui"].preferredSidebarWidth` | 正安全整数，CSS px；Host 布局和用户尺寸记忆优先 |
 

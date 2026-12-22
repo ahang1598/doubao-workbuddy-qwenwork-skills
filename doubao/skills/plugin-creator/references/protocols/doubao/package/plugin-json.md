@@ -21,7 +21,7 @@
 | --- | --- | --- | --- |
 | `$schema` | string | 否 | 可引用 `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`；该通用 schema 不包含全部平台字段 |
 | `name` | string | 是 | 稳定包标识，1～64 字符；小写字母、数字、点号或连字符，首尾为字母或数字，不含连续 `--` 或 `..` |
-| `id` | string | 否 | 开放平台的 `ability_id`。商店和企业工程保存草稿后由 CLI 回填。ActionHub 的 PluginID 和应用的 `app_key` 各自独立 |
+| `id` | string | 否 | 开放平台的 `ability_id`。仅商店和企业工程保存草稿后由 CLI 回填。ActionHub 的 PluginID 和应用的 `app_key` 各自独立 |
 | `publicationType` | string | 否 | 旧版 CLI 的发布类型字段。当前 CLI 优先读取工程根目录的 `project.json` |
 | `version` | string | 否 | 作者包版本，提供时须与发布提交一致。商店和企业工程可用 `dbx upload --version x.y.z` 覆盖上传包内的版本，本地字段保留原值；个人工程由平台分配版本，上传不传 `--version` |
 | `description` | string | 否 | 插件用途，最多 300 字符；与展示简介分开处理。关联需授权 MCP 服务时，未授权阶段模型依据插件描述判断是否触发[对话内主动授权](../mcp/auth.md#对话内主动授权与工具级增量授权)，须写清插件能做什么及何时使用 |
@@ -29,17 +29,11 @@
 
 ## 工程 ID
 
-已关联工程可用 `dbx config list` 查看工程 ID。根目录的 `project.json.resourceId` 按工程类型取值。
+`dbx pull --id` 和 `dbx share --id` 都用 `dbx list` 返回的 `id`。
 
-| 工程类型 | `resourceId` 的来源 | 如何使用 `plugin.json.id` |
-| --- | --- | --- |
-| 个人插件 | 个人插件接口的 `plugin_id` | 保留已有值，拉取和上传使用个人插件 ID |
-| 个人工作台 | 个人工作台接口的 `workbench_id` | 保留已有值，拉取和上传使用个人工作台 ID |
-| 商店或企业工程 | 开放平台的 `ability_id` | 两个字段保存同一个值。旧工程只有 `plugin.json.id` 时，CLI 直接沿用，无需手工迁移 |
+用 `dbx config list --json` 查看默认发布域（`type`）与绑定 ID：个人版记在根目录 `project.json` 的 `resourceId`，个人工程关联的商店或企业工程记在 `bindings.<发布域>.abilityId`；个人工程上传平台时 CLI 只替换包内身份，不改写工作区 `plugin.json`。商店或企业工程同时维护 `project.json.resourceId` 与 `plugin.json.id`（草稿校验见[启动调试](../../../cli/development.md#启动调试)）。
 
-修改展示名称时保留 `name`。定位开放平台主体时，有 `id` 就优先按 ID 查找，否则按名称和发布类型查找。已有 ID 的商店和企业工程须与平台主体类型一致；若旧工作台缺少类型，按平台记录选择或用 `--source store|enterprise` 指定。各调试目标何时查询草稿见[启动调试](../../../cli/development.md#启动调试)。
-
-根清单不用于改写各能力的固定文件位置，也不自行增加协议未定义的顶层字段。
+修改展示名称时保留 `name`。根清单不用于改写各能力的固定文件位置，也不自行增加协议未定义的顶层字段。
 
 ## 展示字段
 

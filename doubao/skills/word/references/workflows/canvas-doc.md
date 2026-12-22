@@ -3,7 +3,7 @@
 明确本轮文件打开时，用客户端给的 `token` 读写。先读要改的内容，再修改、交付。
 
 - 局部读写按 [Canvas 读取说明](../protocol/canvas-doc-fetch.md)选择范围。
-- 已确定需要整份 DOCX 时，直接读[取回并修改](canvas-doc-ooxml.md)。
+- 按[编辑路线选择](#编辑路线选择)确定走整份 DOCX 时，一步直进[取回并修改](canvas-doc-ooxml.md)。
 - `path` 平时用来识别文件，明确需要读取已保存版本时见[读取失败的处理](canvas-doc-recovery.md)。
 
 本页只用于当前 Canvas。整篇重写或使用其他 Skill 辅助写作，都继续修改这份文档。
@@ -40,11 +40,11 @@
 
 ### 页数与页面
 
-用户明确要求读取页数、定位页面或核验分页时，优先用客户端能力：定位指定页用 `+local-fetch --scope page`，确认页数用 `--scope pdf`。
+定位指定页内容用 `+local-fetch --scope page`。`--scope pdf` 仅限以下两类场景使用，一般用 `--quality standard`：
 
-- 整篇页数取成功回执的 `document_page_count`，或省略起止页参数导出全文后读取 PDF 页数。
-- 一般用 `standard`；`high` 因分页不稳定失败时可改用 `standard`。
-- 修改后的页数以改动应用后的当前文档为准；替换字体或其他渲染器的结果只代表对应副本或渲染环境。
+- 用户明确要求**导出 PDF / 截取某页画面**；
+- **写前**用户明确给出硬性页数目标，必须先确认当前准确页数（优先取成功回执的 `document_page_count`，或省略起止页导出全文读取 PDF 页数）。
+- 写入完成后不再调用 `--scope pdf` 回检页数、做视觉校验或渲染预览；改动应用后按[交付](#交付)规则直接交付。
 
 参数见 [Canvas 读取说明](../protocol/canvas-doc-fetch.md)。
 
@@ -55,11 +55,25 @@
 - 已有读取结果够用就复用；模板在 Canvas 中且生效格式仍不清楚时，按实际块查询 [`block_styles`](../protocol/cli/block_styles.md)。
 - 样式名称或目录中未使用的定义，不能单独作为格式映射依据。
 
+## 编辑路线选择
+
+只读任务按需获取内容并回答，不做编辑分流。编辑任务在第一笔写入前，直接按**用户输入意图与改动类型**选择路线；**禁止估算 CLI 调用次数**，也不为路由额外扫描全文或查询全部 CLI 协议。
+
+| 场景 | 典型用户输入与改动特征 | 首选路线 | 硬约束 |
+| --- | --- | --- | --- |
+| **场景一 · 单点局部改** | 改几处字词/错别字/局部纠错（含附带清理少量分隔符或单格装饰框）、改 1–3 个指定段落、改局部表格单元格、少量批注/图片/选区微调 | 原生 `+local-update` | **锁定原生；仅满足下方单向回退例外时才允许切 `+ooxml-*`** |
+| **场景二 · 规则明确批量操作** | **单步原生可及**：全局纯文本替换（1 次 `str_replace` 不传 `--block-id`）、改样式表定义（`style_update`）、刷新目录（`table_of_contents`）<br>**多块/多表批量**：全篇或多章批量调字体/行距/缩进、批量统一多个表格样式、批量清表格框线/格式残留、全篇删空白页、按标题批量删多节 | 单步原生可及 → 原生 `+local-update`<br>多块/多表批量 → **一步直进 [OOXML](canvas-doc-ooxml.md)** | 写前择一，严禁原生逐块试写一半再切 OOXML |
+| **场景三 · 整篇重构 / 复杂批量规则** | 大幅精简或扩写全文、整体改文风/视角、大范围章节重组、上百条目去重或批量清批注、复杂域/底层 XML/全篇修订 | **一步直进 [OOXML](canvas-doc-ooxml.md)** | **严禁先跑正文 `+local-fetch`（`full/outline/section/range`）或先试 `+local-update` 折返** |
+| **场景四 · 多文件合并 / 一拆多 / 另建新稿** | 多份 DOCX 合并、按章节一拆多、基于当前稿另建新文档交付 | 遵循 [docx-editing.md](docx-editing.md) 结构与域保护规范，产出独立新文件 | 不覆盖原 Canvas；需参考当前打开稿时通过 `+ooxml-fetch` 取回只读底稿，编辑时遵守 [docx-editing.md](docx-editing.md) 第 2–3 步（保留 `<w:fldChar>` 等非文本边界对象），按用户要求的新文件名写入工作目录后直接通过 `present_files` 交付 |
+
+- **单向锁定与防折返**：写前选定路线后不混用两条写入链路；仅在原生命令明确报错不支持且无法用同类 Canvas 命令替代时，才允许在确认原写入结束后一次性切换至 [OOXML](canvas-doc-ooxml.md)，以当前版本为底稿保留已成功修改、只处理剩余目标。
+- 权限拒绝、只读模式、修订要求及原写入结果未知等限制仍按原协议执行，不因改选路线绕过。
+
 ## 在 Canvas 里改
 
 **Canvas 命令**：
 
-能用 Canvas 命令完成的改动，优先用 `+local-update`。
+按[编辑路线选择](#编辑路线选择)选中原生 Canvas 路线后，使用 `+local-update`。
 
 - 比如用 `str_replace` 统一称呼时，命令会替换搜索范围内的所有匹配。
 - 指定块 ID 时，搜索范围就是这个块。
@@ -67,7 +81,7 @@
 
 **整份 DOCX**：
 
-Canvas 命令做不了这项改动，或任务确实需要重组整份文档时，可以[取回 DOCX 改好再提交](canvas-doc-ooxml.md)。
+按[编辑路线选择](#编辑路线选择)选中 OOXML 路线，或触发其中允许的一次性回退例外时，走[整份 DOCX 路径](canvas-doc-ooxml.md)。
 
 **目录**：
 
@@ -77,7 +91,7 @@ Canvas 命令做不了这项改动，或任务确实需要重组整份文档时�
 
 写入成功且无相关报错或降级提示后，按回执直接交付，流程到此结束。
 
-**直接交付生成的 Word 内容，禁止做任何校验操作，如`回读原文` `soffice`  `verifier-hub` `artifact-preview` `docx2pdf` `libreoffice`等都绝对禁止使用**，即便用户有字数要求、页数要求等特殊要求，也可忽略检查直接交付。
+**写入完成后直接交付，严禁做任何渲染或回读校验（如`回读原文`、`+local-fetch --scope pdf` 写后校验、`render.py`、`soffice`、`verifier-hub`、`artifact-preview`、`docx2pdf`、`libreoffice` 等绝对禁止）**，即便用户有字数要求、页数要求等特殊要求，也可忽略检查直接交付。
 
 **交付方式**：
 
@@ -118,4 +132,4 @@ Windows 命令见[参数和路径写法](windows-compat.md)。
 | 改自动目录 | 增加、刷新、配置或删除目录 | [`table_of_contents`](../protocol/canvas-doc-toc.md) |
 | 处理已关闭的文件 | 读取保存的文件、修改原文件 | [关闭后的原文件](canvas-doc-close.md) |
 
-在 Canvas 里编辑前，先按[Canvas 读取说明](../protocol/canvas-doc-fetch.md)用 `+local-fetch` 获取任务相关内容，再读取[命令索引](../protocol/canvas-doc-protocol.md)，根据读取结果使用当前环境可用的 Python 3 执行 `scripts/canvas_help.py`，一次批量查询所需命令、XML 和依赖协议。
+**仅当判定走原生 `+local-update` 路线时**，在编辑前按[Canvas 读取说明](../protocol/canvas-doc-fetch.md)用 `+local-fetch` 获取任务相关内容，再读取[命令索引](../protocol/canvas-doc-protocol.md)，根据读取结果使用当前环境可用的 Python 3 执行 `scripts/canvas_help.py`，一次批量查询所需命令、XML 和依赖协议；**已判定直进 OOXML 路线时跳过此步，直接进入 [canvas-doc-ooxml.md](canvas-doc-ooxml.md)**。

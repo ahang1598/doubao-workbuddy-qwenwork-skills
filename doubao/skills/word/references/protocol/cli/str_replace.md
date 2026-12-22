@@ -12,6 +12,8 @@ keyword: str_replace
 
 匹配可跨同一文本块内的多个 span/run，不能跨文本块。范围外样式保留；新文本仅继承命中范围内严格共有且可安全继承的字符样式，存在无法继承的样式时返回 `COMPAT_STYLE_LOST`。需要保留区间内不同样式时，使用 `block_replace`。只改指定 block 的纯文本时优先传 `--block-id`，避免整块重写影响书签等非目标结构。空字符串删除匹配文本，保留范围外内容。命中行内对象，或只覆盖 Field run 的一部分会报参数错误。
 
+**参数与失败回退**：`--pattern` 仅接受直接纯文本字符串，**不支持 `@file` 或 `-`（stdin）**；Windows 含中文弯引号（`“”‘’`）时必须用 Python `subprocess.run(argv, shell=False)` 参数数组传参，禁止拼进 PowerShell 双引号。若报 `4000002`（`match count=0`，常见于跨文本块、行内对象隔断、页眉页脚范围外或标点/空白/转义失配），最多核对 1 次原文并确认传参无误；仍失配且已定位到单块时直接改用 `block_replace`。
+
 ```bash
 # 普通文本替换
 lark-cli docs +local-update --doc "<token>" \

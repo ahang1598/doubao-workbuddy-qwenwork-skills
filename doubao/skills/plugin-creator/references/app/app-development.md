@@ -54,7 +54,7 @@ export default {
 3. `useViewData<T>()` 的类型与工具返回的实体一致，数据尚未到达时显示空态。卡片 ID 与 Manifest 中的绑定保持一致。例如，`widgets/example/index` 对应 `example`，对象形式的入口取其 `id`。
 4. 满足[调试前提](#调试前提)后，按[本地调试](#本地调试)走一遍关键路径。工具驱动的卡片调用一次工具，用实际返回渲染。静态卡片直接查看。有 Page 时，从卡片打开页面并操作一次关键控件，核对导航参数、业务结果和返回行为。
 
-按钮用法见[交互控件](https://open.doubao.com/document/plugin-docs-center/reference/components/form/button.md)，页面滚动、安全区和按钮布局见[布局规则](https://open.doubao.com/document/plugin-docs-center/build/client-framework/styling.md)。在实际宿主尺寸下用长内容检查滚动、遮挡和可点击区域。
+按钮用法见[交互控件](https://open.doubao.com/document/plugin-docs-center/reference/components/form/button.md)，页面滚动、安全区和按钮布局见[开发规则](ui-design.md#信息与布局)与[Lynx 布局规则](https://open.doubao.com/document/plugin-docs-center/build/client-framework/styling.md)。在实际宿主尺寸下用长内容检查滚动、遮挡和可点击区域。
 
 卡片的空态、错误提示和交互按实际功能检查，见[界面设计与验收](ui-design.md)。页面、卡片和配置的完整示例见当前项目模板。
 
@@ -155,7 +155,7 @@ JSON 中的 `matchedCount` 是应用条数限制前的匹配数，`records` 是�
 | 内置组件的 props 和事件 | [组件索引](https://open.doubao.com/document/plugin-docs-center/reference/components/overview.md) |
 | 按钮及交互状态 | [交互控件](https://open.doubao.com/document/plugin-docs-center/reference/components/form/button.md) |
 | 输入与表单 | [表单组件](https://open.doubao.com/document/plugin-docs-center/reference/components/overview.md) |
-| Page 滚动、安全区和按钮布局 | [布局规则](https://open.doubao.com/document/plugin-docs-center/build/client-framework/styling.md) |
+| Page 滚动、安全区和按钮布局 | [开发规则](ui-design.md#信息与布局) · [Lynx 布局](https://open.doubao.com/document/plugin-docs-center/build/client-framework/styling.md) |
 | 网络、导航、位置等端能力 | [API 速查](https://open.doubao.com/document/plugin-docs-center/reference/js-api/overview.md) |
 | Hooks 与框架核心能力 | [Framework](https://open.doubao.com/document/plugin-docs-center/build/client-framework/api-reference.md) |
 | 布局、CSS、Lynx 与 Web 差异 | [Lynx 索引](https://open.doubao.com/document/plugin-docs-center/build/client-framework/styling.md) |

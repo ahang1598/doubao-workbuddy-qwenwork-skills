@@ -6,12 +6,12 @@
 
 ```bash
 # 推荐：XML 文件位于 CWD 内
-lark-cli slides +add-slide --no-lint \
+lark-cli slides +add-slide \
   --presentation "$PID" \
   --slide "@./page-03.xml"
 
 # 插页
-lark-cli slides +add-slide --no-lint \
+lark-cli slides +add-slide \
   --presentation "$PID" \
   --slide "@./cover.xml" \
   --before-slide-id "$SID"
@@ -27,7 +27,7 @@ lark-cli slides +add-slide --no-lint \
 | `--slide` | 是 | 单个完整 `<slide>...</slide>`；支持字面量、`@file`、stdin `-` |
 | `--before-slide-id` | 否 | 插到该页之前；省略则追加 |
 | `--revision-id` | 否 | 默认最新；不是严格并发锁 |
-| `--no-lint` | 否 | 本 Skill 页面写入默认传 |
+| `--no-lint` | 否 | 仅在 lint 拒绝且剩余报项均应保留时用于重提 |
 | `--dry-run` | 否 | 只预览请求 |
 
 `@file` 必须是 CWD 内相对路径。XML 中 `<img src="@./pic.png">` 可自动上传本地图片；图片路径按**命令执行时的 CWD**解析，不按 XML 文件目录解析。单次调用内会去重，多页复用图片时先 `+media-upload` 一次并写入 `file_token`，避免重复上传。
@@ -40,7 +40,7 @@ lark-cli slides +add-slide --no-lint \
 
 - 根必须是单个 `<slide>`，不能传 `<presentation>` 或多页。
 - `3350001`：检查 XML/转义及 `--before-slide-id`；优先改用 `@file`。
-- `4000153`：页面未写入，按 [error-handling.md](../workflow/error-handling.md) 处理；不要自动重试或进入 lint 清零循环。
+- `4000153`：页面未写入，按 [error-handling.md](../workflow/error-handling.md) 处理。
 - 权限失败：检查 Slides 编辑权限；wiki 还需读取节点权限，自动图片上传还需媒体上传权限。
 
 ## XML 语法速查

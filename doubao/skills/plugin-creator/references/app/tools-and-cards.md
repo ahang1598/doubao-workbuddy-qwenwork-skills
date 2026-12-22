@@ -90,7 +90,7 @@ handler 必须返回文本 `content` 数组；成功结果用 `structuredContent
 
 `manifest.yaml` 保留 `manifest_version: 2`、`permissions` 等基础配置，顶层为单个 YAML 对象，不允许重复键。`app_key` 可省略，由平台补齐。
 
-- **远端 MCP 出卡**：在 `mcp_server.end_point` 填写与 `mcp.json` 一致的 HTTPS 地址；将 `tools.<工具名>.output.kind` 设为 `entities`，同级 `entity_types` 列出实体类型；在 `entities.<实体类型>.schema` 中为顶层稳定业务 ID 字段标记 `is_entity_id: true`，并将 `tool_card_binding.<工具名>` 指向 `app.config.ts` 注册的 Widget ID。
+- **远端 MCP 出卡**：在 `mcp_server.end_point` 填写与 `mcp.json` 一致的 HTTPS 地址；将 `tools.<工具名>.output.kind` 设为 `entities`，同级 `entity_types` 列出实体类型；在 `entities.<实体类型>.schema` 中为顶层稳定业务 ID 字段标记 `is_entity_id: true`，并将 `entities.<实体类型>.tool_card_binding.<工具名>` 指向 `app.config.ts` 注册的 Widget ID。
 - **端工具出卡**：Kit 根据 `tools.json` 自动生成端工具、入参、实体 schema 与卡片绑定，不要在源 Manifest 中重复声明同名工具或实体，否则构建报错（构建不回写源 Manifest）。逐项核对：
   1. `tools.json` 中 `_meta.ui.widgetId` 与 `app.config.ts` 注册的 Widget ID 一致。
   2. `outputSchema` 使用对象数组，实体顶层恰有一个字段标记 `x-db-is-entity-id: true`，返回值稳定标识实体。

@@ -1,6 +1,6 @@
 # 项目配置与目录结构
 
-按[所选能力](../../SKILL.md#选择能力)创建所需文件。根目录的 `project.json` 记录发布类型、资源类型和已关联工程的 ID，打包时会排除该文件；`plugin.json` 是各类工程的根清单，声明插件身份、展示信息和扩展能力。
+按[所选能力](../../SKILL.md#选择能力)创建所需文件。根目录的 `project.json` 记录发布类型、资源类型及各发布域的绑定信息，打包时会排除该文件；`plugin.json` 是各类工程的根清单，声明插件身份、展示信息和扩展能力。
 
 ## 项目目录结构
 
@@ -8,7 +8,7 @@
 
 ```text
 my-plugin/
-├── project.json                     # 工程配置，关联后含 resourceId
+├── project.json                     # 工程配置，关联后记录各发布域的工程 ID
 ├── plugin.json                      # 必需：根清单
 ├── mcp.json                         # 可选：远程 MCP 连接
 ├── skills/                          # 可选：业务 Skill
@@ -71,16 +71,14 @@ dbx list --source personal --type workbench --json
 dbx workbench recent --json             # 查询最近使用的工作台
 ```
 
-> 仅个人工作台可直接使用最近列表中的 ID 拉取。商店和企业工作台须使用平台工程 ID，且当前账号须有开发权限。本人创建的工程可用 `dbx list --source store|enterprise --type workbench` 定位。
+> `dbx workbench recent` 返回运行时 ID，仅个人工作台可直接用它拉取。商店或企业工作台须有开发权限，并使用对应发布域的工程 ID，例如用 `dbx list --source enterprise --type workbench --json` 查询本人创建的企业工作台。
 
-拿到 ID 后，在空目录运行 `dbx pull`。拉取不依赖 Git，成功后会写入 `project.json`，将本地目录关联到原工程。
+首次拉取前核对工程 ID、形态和发布域，在**已有工程之外的空目录**运行 `dbx pull`，用法见 `dbx pull -h`。拉取不依赖 Git，成功后会写入 `project.json`，将本地目录关联到原工程。
 
 - **商店 / 企业工程**：交互终端支持选择版本，无已发布版本时可确认改用 `--draft` 重试。
-- **个人插件 / 个人工作台**：取 `plugin_id` / `workbench_id`，支持空目录拉取及后续增量同步。已关联工程可用 `dbx config list` 查看 `resourceId`。[工程 ID 的来源](../protocols/doubao/package/plugin-json.md#工程-id)
+- **个人插件 / 个人工作台**：取 `plugin_id` / `workbench_id`，支持空目录拉取及后续增量同步。已关联工程可用 `dbx config list --json` 查看绑定 ID，详见[工程 ID](../protocols/doubao/package/plugin-json.md#工程-id)。
 
-空目录允许仅有 `.git`、`README.md`、`project.json` 等常见 Git/系统/IDE 白名单项；CLI 默认拒绝含其他文件且未识别到工程的目录，遇到失败优先在**已有工程之外**另建空目录拉取副本。
-
-- 已有工程的子目录含白名单外文件或传 `--rebind` 时，CLI 向上作用于父工程根（仅首次拉取且无 `--rebind`、子目录仅含白名单项时留在子目录）。执行 `--force` 或 `--rebind` 前须核对实际目标目录、工程 ID 与下载权限，仅在用户明确同意覆盖该目录后才加 `--force`。
+强制覆盖或切换绑定前，核对工程根目录、发布域、资源形态、工程 ID 和下载权限，取得用户对本次操作的明确授权后在工程根目录执行。切换商店或企业工程、发布域或资源形态时，另选空目录拉取。
 
 拉取后的工程如需本地开发指引链接，在根目录运行 `dbx skills` 恢复 `.agents/skills/`。个人资源的后续同步、冲突合并与切换绑定见[个人资源](release.md#个人资源)。
 
@@ -96,25 +94,30 @@ dbx workbench recent --json             # 查询最近使用的工作台
 
 | 工程形态 | 创建命令 |
 | --- | --- |
-| 标准协议插件（含 MCP Apps） | `dbx init <name> --source <personal\|store\|enterprise>` |
-| 工作台 | [确认首页形态](../../SKILL.md#开发前确认)后运行 `dbx init <name> --workbench --source <personal\|enterprise>` |
+| 标准协议插件（含 MCP Apps） | `dbx init <name>` |
+| 工作台 | [确认首页形态](../../SKILL.md#开发前确认)后运行 `dbx init <name> --workbench` |
 | 豆包小程序插件 | `dbx init <name> --app` |
 
 在目标工程的父目录运行命令。中文展示名称写入[根清单](../protocols/doubao/package/plugin-json.md#展示字段)。交互终端可直接运行 `dbx init` 并按提示选择。
 
 ### 确定发布类型
 
-沿用用户已选的使用范围；向用户确认时用“仅自己用 / 给公司同事用 / 公开上架”等业务语言，不直接暴露 `--source` 参数名。“团队工作台”只描述用途，范围仍未定时先确认。新建工作台支持个人自用和企业专属。已有商店工作台沿用原发布域。
+标准协议插件和工作台默认创建个人工程，无需询问受众或登录。豆包小程序插件是独立工程且仅支持商店，需用 `dbx init <name> --app` 单独创建（不能复用个人工程的商店绑定）。
 
-| 发布域（`--source`） | 使用对象与核心限制 | 调试、保存与拉取 | 提审、查版本与卸载 |
-| --- | --- | --- | --- |
-| **个人自用**（`personal`） | 仅本人账号可用，保存即生效、免审核；**后续不能直接分享或转为企业/商店工程** | 工作台优先用 `dbx dev` 本地模拟器预览（不支持 `dbx preview` 测试版），按[两档授权规则](../../SKILL.md#开发前确认)用 `dbx upload` 保存并试用；支持 `dbx pull`（不支持 `--draft`） | 支持 `dbx status`；不支持 `preview`、`audit`、`cancel-audit`、`versions`、`uninstall` |
-| **企业专属**（`enterprise`） | 本企业内按指定范围使用；可先自己调试试用，再按需开放给同事 | `dbx dev` 本地调试、`dbx preview` 上传测试版、`dbx upload` 保存草稿和版本；空目录支持首次 `dbx pull`（可加 `--draft`） | 支持 `status`、`versions`、`audit`、`cancel-audit`、`uninstall` |
-| **商店发布**（`store`） | 提审上架后供所有豆包用户获取；豆包小程序插件仅支持此项，不支持新建工作台 | `dbx dev` 本地调试、`dbx preview` 上传测试版、`dbx upload` 保存草稿和版本；空目录支持首次 `dbx pull`（可加 `--draft`） | 支持 `status`、`versions`、`audit`、`cancel-audit`、`uninstall` |
+**上传时确定发布域**。按用户已授权的用途显式指定 `--source`。个人工程只说“上传”时默认个人试用，不沿用上次上传的发布域。上传、提审、扩大可见范围分开确认。
 
+**分享与协作**。同事各自试用或修改时，分享个人副本，副本改动不会回写原工程。需要统一使用同一版本时，分享已发布的企业版或商店版。尚未发布时先确认发布意图。“团队工作台”只描述用途，意图不明确时用业务语言确认。共同编辑需另行核实工程协作权限，分享链接或扩大可见范围不会授予编辑权。
+
+| 用途 | 上传命令 | 说明 |
+| --- | --- | --- |
+| 个人试用 | `dbx upload --source personal` | 保存即生效、免提审。用 `dbx status` 查状态、`dbx pull` 同步 |
+| 在公司内发布 | `dbx upload --source enterprise` | 保存企业草稿和版本（首次默认仅本人）；查状态/版本/提审/撤审须加 `--source enterprise` |
+| 公开上架 | `dbx upload --source store` | 保存商店草稿和版本（新建工作台不支持）；查状态/版本/提审/撤审须加 `--source store` |
+
+- **个人工程**可跳过个人试用，直接上传当前目录完整工程，各发布域独立保存版本，详见[上传与预览](release.md#上传与预览)。调试仍按个人工程规则，`dbx preview` 和 `dbx uninstall` 仅用于既有商店或企业工程（含历史商店工作台）。
 - **豆包小程序插件**。本人试用可直接使用商店测试草稿。若明确要求个人或企业发布域，确认优先保留插件形态还是发布范围。优先保留范围时可改用标准协议插件和 MCP Apps。
-- **账号与权限**：用 `dbx auth status` 核对账号。未登录也可在本地创建个人或商店工程；企业账号有创建权限或受租户发布管控时，可初始化企业专属标准协议插件或工作台并在自己的账号调试。CLI 拒绝创建时转达原因，保留用户选定的范围。工作台可预装的企业资源见[资源来源](../protocols/doubao/workbench/configuration.md#资源来源枚举)。
-- **已有工程**：用 `dbx config list` 查看本地配置，后续命令均沿用已有发布域（覆盖已有目录拉取须先获用户明确同意再加 `--force`）。无法确认发布域时，交互终端按提示选择，脚本显式传入确认的 `--source`。已绑定的商店和企业工程须与平台主体类型一致。
+- **已有工程**用 `dbx config list --json` 核对发布域和工程 ID；商店或企业工程只能上传到原发布域，来源不明的旧工程先核实原发布域，避免误建。
+- **权限与预装**：遇企业权限限制时用 `dbx auth status` 核对账号并转达平台提示，不擅自改用其他发布域；工作台可预装的企业资源见[资源来源](../protocols/doubao/workbench/configuration.md#资源来源枚举)。
 
 ### 本地开发指引
 

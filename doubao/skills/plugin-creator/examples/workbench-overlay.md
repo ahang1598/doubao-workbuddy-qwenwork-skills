@@ -144,11 +144,12 @@ team-project-workbench/
 填写要点：
 
 - `nav.rail`、`composer.model-menu`、`settings.more-menu` 均为 `reconfig` 第一层的完整 JSON 键，不可拆成嵌套对象。
-- `recommendations` 的 `select-resource` 目标（外部预装按 `type + id`，随包 Skill 按 `type: "skill"` + `name`）须与 `preinstall-resources.json` 或 `skills/<name>/SKILL.md` 对应，且不能与旧版 `home.suggestions` 同时声明；详见 [输入框上方推荐位](../references/protocols/doubao/workbench/configuration.md#输入框上方推荐位)。
+- `recommendations` 的 `select-resource` 目标（外部预装按 `type + id`，随包 Skill 按 `type: "skill"` + `name`）须与 `preinstall-resources.json` 或 `skills/<name>/SKILL.md` 对应；详见 [输入框上方推荐位](../references/protocols/doubao/workbench/configuration.md#输入框上方推荐位)。
 - 图标路径（如 `assets/welcome.png`）相对 `com.doubao/workbench/`；未准备图标时省略 `icon` 字段，回退到工作台图标。
 - 需要限制可选模型或指定默认模型时，通过 `dbx workbench models list --json` 和 `dbx workbench models config --input ../models.json` 写入 `reconfig["composer.model-menu"]`，见 [选择工作台模型](../references/protocols/doubao/workbench/configuration.md#选择工作台模型)。
+- 需要定制工作台主题色或代码块主题时，运行 `dbx workbench appearance --theme <theme> --code-theme <codeTheme>`（或交互执行 `dbx workbench appearance`），写入根对象（与 `reconfig` 同级）的 `appearance`，见 [工作台外观](../references/protocols/doubao/workbench/configuration.md#工作台外观)。
 
 ## 2. 调试与 PC 验收
 
-1. 用 `dbx dev --client` 在桌面客户端预览 `home`、`nav.rail` 与 `settings.more-menu`。新建的个人工程首次预览时，按终端提示确认保存个人工作台壳，取得 `resourceId`。非交互环境需先关联工作台，再用 `dbx dev --client <client>` 指定客户端，见[桌面客户端本地预览](../references/cli/development.md#桌面客户端本地预览)。涉及新增预装资源、MCP 或交付验收时，个人工作台运行 `dbx upload` [保存个人版本](../references/cli/release.md#个人资源)，商店或企业工作台运行 `dbx preview` [上传安装测试版](../references/cli/development.md#选择调试目标)。
+1. 用 `dbx dev --client` 在桌面客户端预览 `appearance`、`home`、`nav.rail` 与 `settings.more-menu`。新建的个人工程首次预览时，按终端提示确认保存个人工作台壳，取得 `resourceId`。非交互环境需先关联工作台，再用 `dbx dev --client <client>` 指定客户端，见[桌面客户端本地预览](../references/cli/development.md#桌面客户端本地预览)。涉及新增预装资源、MCP 或交付验收时，个人工作台运行 `dbx upload` [保存个人版本](../references/cli/release.md#个人资源)，商店或企业工作台运行 `dbx preview` [上传安装测试版](../references/cli/development.md#选择调试目标)。
 2. 经用户同意后，按 [工作台 PC 验收](../references/guides/workbench-ui.md#pc-验收) 核对欢迎语、首页推荐预填与预装可用性、侧栏业务页面和头像菜单链接。

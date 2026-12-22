@@ -268,9 +268,7 @@ for col in ['E', 'F', 'G', 'H', 'I']:
 - `Sources`，**重要**，历史值、外部数据、硬编码来源，包括用户提供的数据，必须在注释中标注：`Source: [来源], [日期], [页/表/字段]`。FY、CY、LTM、NTM、CAGR、YoY、QoQ 等缩写必须使用一致口径。**做财务推算时尤其重要**：每个外部取数与关键假设都要可追溯到来源
 - `Color convention`，颜色含义，注意解释颜色时依然要遵循注释内容的字体颜色风格，不许使用对应的颜色
 
-说明注释区不设总标题，不用"Notes"开头，直接开始写注释正文，通过字体颜色风格与表格正式内容区分
-
-使用`Methodology:`等选项名称作为对应内容的开头，每段内容是一段连续文本。
+注释区通过灰色斜体等字体样式与表格正式内容区分。
 
 用户明确要求各指标定义、公式或特定章节结论时逐项写齐；其余只写理解和复核模型所需的信息，不复述普通公式；注意，说明区是额外的说明解释，不能替代可编辑引用的 Assumptions 区域数据。
 
@@ -494,4 +492,4 @@ ws['E8'].font = black_bold
 - **飞书表格**：写值/公式按 `references/lark-sheets-write-cells.md`；样式、合并、列宽行高、冻结的任意组合**一次** `references/lark-sheets-styles-put.md` 交付，不要拆成写值后多轮刷样式；同一个写操作打多个区域用该命令自身的复数形态（`--ranges` / map 入参），只有跨类型、有顺序依赖的操作链才用 `references/lark-sheets-batch-update.md`；跨 sheet 公式按 `references/lark-sheets-formula-translation.md` 重写；颜色用带 `#` 的 RGB hex（如 `#0000FF`）。
 - 若先用 Python 生成 `.xlsx` 再导入飞书：在 `.xlsx` 阶段就把本规范全部落实；导入后按 `references/lark-sheets-workbook.md` 读取 `data.extra` 并处理不支持元素，成功后按交付规则交付。用户明确要求预览时，再按其范围提供预览。
 
-===== 全文完（共 497 行）=====
+===== 全文完（共 495 行）=====

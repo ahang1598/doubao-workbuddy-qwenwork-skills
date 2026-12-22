@@ -13,6 +13,7 @@
 - 不得使用 `head` `tail` `grep` `ls -la` `cat -n`等典型的与 `PowerShell` 不兼容的 `Bash` 指令
 - 不得使用 `python3` 作为 `Python` 执行的默认指令
 - 如果需要使用 `pip` 安装必要的模块时，必须使用 `python -m pip` 指令进行执行
+- **不要为了清理临时文件主动删除目录或文件**：辅助脚本和中间工作目录统一放在独立临时子目录，任务完成后无需主动清理；确需删除文件时使用正常命令并遵循宿主安全审批，严禁为绕过审批改用 Python（如 `os.remove`、`Path.unlink`、`shutil.rmtree`）静默删除。
 
 ## 执行与路径
 
@@ -26,7 +27,7 @@
 ## 内容与编码
 
 - XML、中文、多行文本和复杂 JSON 先写 UTF-8 无 BOM 文件。仅在参数明确支持时使用 `@文件`，PowerShell 中写为 `"@文件"`；不假设所有参数都支持 `@file`。
-- 不支持文件引用的参数用 Python 参数数组直接传递，不将 JSON、XML 或复杂文字嵌入 PowerShell 命令字符串。
+- 不支持文件引用的参数（如 `str_replace --pattern`）用 Python 参数数组直接传递，严禁将 JSON、XML 或含中文弯引号（`“”‘’`）的文本嵌入 PowerShell 双引号命令字符串。
 - 不用 shell 管道或重定向保存、转传 CLI JSON/XML。PowerShell 5.1 与 7 的文件和管道编码不同，Python 的 `text=True` 也不保证 UTF-8；须显式指定编码，不用 `errors="ignore"` 隐藏中文损坏。
 - 完整捕获结构化输出，再按命令返回格式解析，不先截断。JSON 输出用 `json.dump(..., ensure_ascii=False)`，文件指定 `encoding="utf-8"`。
 

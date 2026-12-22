@@ -42,7 +42,7 @@ lark-cli docs +local-fetch --doc "<token>" \
 # 导出当前 Word 的 PDF
 lark-cli docs +local-fetch --doc "<token>" \
   --scope pdf --start-page-index 1 --end-page-index 3 \
-  --quality high --output-file-name "preview.pdf" --timeout-ms 15000
+  --quality standard --output-file-name "preview.pdf" --timeout-ms 15000
 
 # 读取正文并附带样式引用上下文
 lark-cli docs +local-fetch --doc "<token>" \

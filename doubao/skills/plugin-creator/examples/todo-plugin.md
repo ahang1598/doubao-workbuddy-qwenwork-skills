@@ -31,7 +31,7 @@ todo-demo/
         └── SKILL.md
 ```
 
-新项目按已确认的发布范围运行 `dbx init <项目名> --source <personal|store|enterprise>` 创建骨架，再按字段合并以下配置；已有项目保留身份和其他能力配置。命名、必填字段及路径约束分别见 [根清单](../references/protocols/doubao/package/plugin-json.md)、[MCP 配置](../references/protocols/doubao/package/mcp-json.md)、[业务 Skill](../references/protocols/doubao/package/business-skills.md)。
+新项目运行 `dbx init <项目名>` 创建骨架，再按字段合并以下配置。已有项目保留各发布域的绑定信息和其他能力配置。命名、必填字段及路径约束分别见 [根清单](../references/protocols/doubao/package/plugin-json.md)、[MCP 配置](../references/protocols/doubao/package/mcp-json.md)、[业务 Skill](../references/protocols/doubao/package/business-skills.md)。
 
 ### plugin.json
 
