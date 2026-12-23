@@ -8,7 +8,7 @@
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：671
 - 当前索引文件数：18609
-- 最近变更：[2026-12-22-180008](workbuddy/change-logs/2026-12-22-180008.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 最近变更：[2026-12-23-180008](workbuddy/change-logs/2026-12-23-180008.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -739,6 +739,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-23-180008 | [2026-12-23-180008](workbuddy/change-logs/2026-12-23-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-22-180008 | [2026-12-22-180008](workbuddy/change-logs/2026-12-22-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-21-180002 | [2026-12-21-180002](workbuddy/change-logs/2026-12-21-180002.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-20-180002 | [2026-12-20-180002](workbuddy/change-logs/2026-12-20-180002.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -758,4 +759,3 @@
 | 2026-11-23-180005 | [2026-11-23-180005](workbuddy/change-logs/2026-11-23-180005.md) | WorkBuddy 本次同步新增 113 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/knowledge-video-expert, experts/paper-to-latex-diagram-generator, experts/research-paper, experts/teachable-figures-expe... |
 | 2026-11-22-203209 | [2026-11-22-203209](workbuddy/change-logs/2026-11-22-203209.md) | WorkBuddy 本次同步新增 102 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/remotion-video-generator, skills/arxiv-daily-digest。 受影响范围：experts/remotion-video-generator, skills/arxiv-daily-digest,... |
 | 2026-11-20-210502 | [2026-11-20-210502](workbuddy/change-logs/2026-11-20-210502.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-11-19-180005 | [2026-11-19-180005](workbuddy/change-logs/2026-11-19-180005.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
