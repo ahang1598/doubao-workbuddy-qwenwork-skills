@@ -28,7 +28,7 @@ lark-cli base +schema-context-get --base-token "<base_token>" --language zh --ta
 
 ## +data-sql-query：只读 SQL 查询
 
-需要 `base:record:read`。SQL 写进允许目录的文件用 `--sql @query.sql`；无单引号的短 SQL 才直接 `--sql '...'`（不在 shell 单引号里用 `\'` 转义）；`--sql -` 读 stdin。CLI 成功后再按 [响应解析协议](shared-cli-invocation.md#响应解析) 解析。
+需要 `base:record:read`。SQL 写进允许目录的文件用 `--sql @query.sql`；无单引号的短 SQL 才直接 `--sql '...'`（不在 shell 单引号里用 `\'` 转义）；`--sql -` 读 stdin。CLI 成功后再按 [响应解析约束](../SKILL.md#执行前的通用约束) 解析。
 
 ```bash
 lark-cli base +data-sql-query --base-token "<base_token>" --language zh --sql @query.sql

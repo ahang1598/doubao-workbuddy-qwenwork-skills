@@ -21,7 +21,7 @@
 | 操作需求 | 使用工具 | 说明 |
 |---------|---------|------|
 | 查看子表布局 | `+sheet-info` | 获取行高、列宽、隐藏行列、行列分组、合并单元格等信息 |
-| 变更子表结构 | `+dim-{insert|delete|hide|unhide|freeze|group|ungroup|move}` | 插入/删除/隐藏/取消隐藏/冻结/分组/移动行列 |
+| 变更子表结构 | `+dim-insert` / `+dim-delete` / `+dim-hide` / `+dim-unhide` / `+dim-freeze` / `+dim-group` / `+dim-ungroup` / `+dim-move` | 插入/删除/隐藏/取消隐藏/冻结/分组/移动行列 |
 
 注意：
 
@@ -46,7 +46,7 @@
 - **删除行列前先确认范围**：删除操作不可逆，执行前应确认 `--range` 精确无误。可先用 `+csv-get` 读取目标区域验证内容（`+csv-get` / `+cells-get` 见 `references/lark-sheets-read-data.md`）
 - **"在 D 列左侧新增一列"的正确写法**：`--position D --count 1`（新列插在 D 列之前）；要继承左侧列样式加 `--inherit-style before`。不要把 `--inherit-style after` 当成“插到 D 列右侧”，它不是插入方向参数。
 - **`+dim-move` 同维度约束**：`--source-range` 是行区间时 `--target` 必须是行号（数字），是列区间时 `--target` 必须是列字母——不可一行一列混用
-- **插入列按原分组维护多行表头**：基于已有合并信息定位标题组；新列属于同一标题组且合并仅覆盖空标题格时，才用 `+cells-{merge|unmerge}` 调整对应表头。新增结果列独立写表头，不因版式连续扩并原区或跨越已有值 / 公式；信息不足时用 `+sheet-info --include merges` 补读相关结构。
+- **插入列按原分组维护多行表头**：基于已有合并信息定位标题组；新列属于同一标题组且合并仅覆盖空标题格时，才用 `+cells-merge` / `+cells-unmerge` 调整对应表头。新增结果列独立写表头，不因版式连续扩并原区或跨越已有值 / 公式；信息不足时用 `+sheet-info --include merges` 补读相关结构。
 - **公式写入范围跳过表头行**：写入公式时从数据行开始（不是第 1 行）。先确认表头占几行（可能 1-3 行），公式的起始行 = 表头行数 + 1
 
 ## Shortcuts
@@ -152,7 +152,7 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+sheet-info`
 
-输出契约：返回子表的行高 / 列宽 / 隐藏 / 合并 / 分组等布局元信息；自动行高只判断模式，数值含义见 `references/lark-sheets-range-operations.md`「按需设置行高列宽」。
+输出契约：返回子表的行高 / 列宽 / 隐藏 / 合并 / 分组等布局元信息；自动行高只判断模式，数值含义见 `references/lark-sheets-range-operations.md`「按需设置行高列宽」。该命令不支持 `--output-path`，需存盘直接用 shell 重定向 `> file.json`。
 
 ### `+dim-insert`
 

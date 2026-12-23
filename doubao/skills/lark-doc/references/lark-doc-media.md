@@ -8,7 +8,8 @@
 
 - 用户明确说“下载素材”时，使用 `docs +media-download`
 - 用户只是想查看、预览图片或文件素材时，优先使用 [`docs +media-preview`](#lark-doc-media-preview)
-- 如果目标明确是画板 / whiteboard / 画板缩略图，继续使用 `docs +media-download --type whiteboard`；`+media-preview` 不支持画板
+- 查看画板或导出静态图时使用 `docs +media-download --type whiteboard` 获取缩略图。
+- 复制文档中已有的图片、附件或画板时，按 [XML 格式参考](lark-doc-xml.md) 用原资源的 `token` 写入对应标签，保留原有组件类型，无需下载再上传。
 
 ## 命令
 
@@ -167,7 +168,7 @@ lark-cli docs +media-insert --doc doxcnXXX --from-clipboard --width 800 --height
 
 - 用户说“看一下素材 / 图片 / 附件”“预览一下”时，优先使用 `docs +media-preview`
 - 用户明确说“下载”时，使用 [`docs +media-download`](#lark-doc-media-download)
-- 如果目标明确是画板 / whiteboard / 画板缩略图，不要使用 `+media-preview`，改用 `docs +media-download --type whiteboard`
+- 预览画板时使用 [`docs +media-download --type whiteboard`](#lark-doc-media-download) 获取缩略图。
 
 ## 命令
 

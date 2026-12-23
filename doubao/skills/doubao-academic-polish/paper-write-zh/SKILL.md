@@ -16,7 +16,7 @@ description: 中文学术论文正文写作。用于从想法、证据、材料�
 5. **Final 不留缺口**：Final 模式正文不得残留待补、待核验、mock、模拟数据、PLANNING DATA。
 6. **正文干净**：正文不得残留 `**` `__` 加粗、`_..._` 斜体、emoji、HTML 上下标、AI 提示词、过程说明、用户指令。
 7. **学科分流**：技术、医学、法学、人文社科实证、人文学科思辨、综述按各自结构写，禁止把文科论文套成理工实验结构。
-8. **不碰门禁**：不修改 `scripts/` 下任何检查脚本、不改阈值、不注释检查、不手动编造 `.workflow/` 下的检查报告让流程通过。检查失败就改正文，不是改检查。
+8. **先诊断再修复**：严禁改检查脚本、降阈值或伪造报告。区分正文错误、解析异常、证据缺口、环境故障。核对来源后仅修正真实错误，不为过检替换正确文献或改动研究事实。同一对象同一原因连续失败两次停止原样重试，保留有效成果并如实报告。
 9. **交付只报三态**：完成度以 `make status` 的结论为准，只报 `PASS` / `BLOCKED` / `DRAFT_ONLY`，不自我总结“已完成”。
 10. **不派子Agent**：语义写作由你自己完成，不委派其他代理代写正文。
 
@@ -51,6 +51,8 @@ make write MIN_CHARS=3000 MAX_CHARS=6000
 
 分阶段运行时不得依赖上一次命令行变量。没有明确篇幅要求时省略meta中的这两个可选字段，由`check_draft.py`以`task_scope`为主、`paper_type`为辅选择宽范围默认值。具体默认范围只能在脚本维护，文档与Makefile不得复制一套阈值形成双重来源。
 
+用户只规定整篇最低篇幅且无上限时，建议以最低值的 105%—110% 为写作目标。实际验收按用户原下限，不提高硬门槛。篇幅不足优先补充新证据、比较、机制和边界条件，避免重复摘要、局限或未来方向。明确上限或学校口径优先。
+
 ## 三阶段与产物
 
 状态即文件。没有 handoff.json，没有你手动维护的 state.json。
@@ -77,7 +79,7 @@ make write MIN_CHARS=3000 MAX_CHARS=6000
 }
 ```
 
-**`output_target` 默认 `markdown_only`**：终稿写到本地 `paper_final.md` 即交付完成，不自动建飞书。只有用户明确要飞书文档链接、需要分享/多人协作、或论文特别长（>8000 字）时才设为 `markdown_and_lark`。
+默认 `markdown_only`。仅在用户明确要求写入飞书时选择 `markdown_and_lark`，分享意图和篇幅不构成授权。Word/PDF 等文件按 `shared/document-delivery.md` 导出并单独验收。正文任务可以单独复制本目录，保留目录内的 scripts、shared 和各写作指南。切勿复制其他任务的 .workflow。
 
 注意：`output_target` 只决定输出形式，不影响内容深度和篇幅要求。无论选择哪种交付方式，正文都必须按 `task_scope` 和 `paper_type` 的要求写够深度、写够章节结构——只是最后是输出到本地 Markdown 还是飞书文档的区别。
 
@@ -94,7 +96,7 @@ make write MIN_CHARS=3000 MAX_CHARS=6000
 }
 ```
 
-脚本自动保护原稿中的编号、括号引用、数字及`preserve`字面锚点。任何含受保护引用、数字或preserve锚点的完整行只要发生改写，都必须把完整原行和完整新行写入`approved_changes`并记录理由与用户授权；片段、跨行拼接或不存在的上下文不能授权。该门禁只证明确定性字面信息及其所在行未被静默改写，不证明引用支持关系、因果、机制或方法解释正确，语言收尾后仍须按`paper-shape/references/polish.md`做语义保真复读。
+脚本自动保护原稿中的编号、括号引用、数字及`preserve`字面锚点。任何含受保护引用、数字或preserve锚点的完整行只要发生改写，都必须把完整原行和完整新行写入`approved_changes`并记录理由与用户授权；片段、跨行拼接或不存在的上下文不能授权。该门禁只证明确定性字面信息及其所在行未被静默改写，不证明引用支持关系、因果、机制或方法解释正确，语言收尾后仍须按`shared/polish.md`做语义保真复读。
 
 - 模式：用户说写一篇、初稿、先出完整稿 → `draft`；说终稿、投稿前、可提交、最终版 → `final`，但缺材料时降级为 `draft` 或阻塞。
 - 学科分支：technical 工程计算机等；medical 医学生物临床；law 法条案例裁判；hss_empirical 政治经济管理社会教育传播的实证研究；hss_humanities 文史哲艺术马理论的思辨研究；review 综述述评。
@@ -115,9 +117,9 @@ make write MIN_CHARS=3000 MAX_CHARS=6000
 
 先在脑子里定结构再落笔，把正文写入 `.workflow/paper_draft.md`（单文件，含标题、摘要关键词若需要、正文各章节、表格、图占位、参考文献）。
 
-写完整论文、章节或实质性续写前，读取 `../paper-shape/references/structure.md`，按其中工作流把研究问题、材料、方法、主张和结论关系理清，再落正文。正文完成后读取 `../paper-shape/references/polish.md` 做中文语言收尾，检查段落思路、句子节奏和信息保真；不借收尾新增材料或改写研究结论。独立提纲和已有文本的单纯润色不进入本 Makefile，交给同级 `paper-shape`。
+写完整论文、章节或实质性续写前，读取 `shared/structure.md`，按其中工作流把研究问题、材料、方法、主张和结论关系理清，再落正文。正文完成后读取 `shared/polish.md` 做中文语言收尾，检查段落思路、句子节奏和信息保真；不借收尾新增材料或改写研究结论。独立提纲和已有文本的单纯润色不进入本 Makefile，交给同级 `paper-shape`。
 
-下列内容是各学科常见的**功能清单**，不是必须照搬的目录。章节顺序、合并和省略先服从 `../paper-shape/references/structure.md` 推导的论证路径，再服从用户、学校或期刊模板。
+下列内容是各学科常见的**功能清单**，不是必须照搬的目录。章节顺序、合并和省略优先满足用户、学校和期刊明确模板，在其范围内按论证依赖安排。
 
 - technical：题目、摘要、关键词、引言、相关工作、方法、实验与结果、讨论、结论、参考文献。方法章有数据流与本文决策，实验章有指标基线数据与结果边界。
 - medical：按研究类型选 IMRaD 或对应报告规范（CONSORT/STROBE/PRISMA/STARD/CARE/ARRIVE），列出伦理注册样本统计。
@@ -138,6 +140,8 @@ make write MIN_CHARS=3000 MAX_CHARS=6000
 
 飞书创建、权限设置/查询、读回或`check_lark.py`失败时，必须生成`status=fail`的`lark_check.json`并立即调用`status.py`输出三态，不能让Shell错误成为唯一结果。若飞书权限或登录阻塞，终稿`paper_final.md`仍在，但只能如实报告`BLOCKED`或`DRAFT_ONLY`，不得宣称最终完成。
 
+Markdown 的 PASS 只表示源稿通过。飞书失败时先读失败步骤和文档链接，写入结果不明时只重新读取已有文档，不另建或自动覆盖。不得沿用其他论文的工作目录。
+
 ## 三态交付口径
 
 最终回答的完成状态由 `make status` 给出，你只如实转述：
@@ -157,6 +161,6 @@ make write MIN_CHARS=3000 MAX_CHARS=6000
 
 ## 深入参考（按任务读取）
 
-主入口写作阶段已经指定的`../paper-shape/references/structure.md`与`../paper-shape/references/polish.md`分别在规划和语言收尾时必读。其余文件按当前任务读取：中文正文语言和章节落笔的专门细则看`references/writing-core/SKILL.md`、`references/writing-chapters/SKILL.md`、`references/evidence-driven-writing/SKILL.md`；学科范式看`references/stem/SKILL.md`或`references/hss/SKILL.md`，HSS任务再按需读取`references/hss/section-templates.md`、`references/hss/citation-policy-examples.md`、`references/hss/formatting-output.md`、`references/hss/journal-formats.md`、`references/hss/review-question-framing.md`、`references/hss/submission-checklist.md`；来源检索和综述合成看`references/literature-search/SKILL.md`与`references/literature-review/SKILL.md`。
+主入口写作阶段已经指定的`shared/structure.md`与`shared/polish.md`分别在规划和语言收尾时必读。其余文件按当前任务读取：中文正文语言和章节落笔的专门细则看`references/writing-core/SKILL.md`、`references/writing-chapters/SKILL.md`、`references/evidence-driven-writing/SKILL.md`；学科范式看`references/stem/SKILL.md`或`references/hss/SKILL.md`，HSS任务再按需读取`references/hss/section-templates.md`、`references/hss/citation-policy-examples.md`、`references/hss/formatting-output.md`、`references/hss/journal-formats.md`、`references/hss/review-question-framing.md`、`references/hss/submission-checklist.md`；来源检索和综述合成看`references/literature-search/SKILL.md`与`references/literature-review/SKILL.md`。
 
 基于用户已有或prepare阶段已核验来源撰写论文内文献综述、related work或review article属于本线；需要独立执行系统检索、纳排、去重、质量评价和证据综合时转`/doubao-literature-research`。

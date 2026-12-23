@@ -1,0 +1,53 @@
+{
+  "topic": "Mamba（选择性状态空间模型）方向的论文全景与 2025—2026 最新技术突破",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "搜下 Mamba 的相关论文（系统检索并核验，形成文献全景）",
+      "priority": "main",
+      "in_scope": "yes",
+      "carrier": "二、研究范围与方法；三、文献多维地图；六、主题章节；十一、参考文献",
+      "resolution": "已按六个检索视角检索并核验 45 篇（R1—R45），全部到标题/第一作者/发表处/摘要层，Mamba-3 与 Nemotron 3 读到方法与结果；地图按 A—F 六主题给出支持数、代表文献、争议与空白；参考文献 45 条逐条附链接"
+    },
+    {
+      "id": "R2",
+      "requirement": "梳理最新技术突破（重点 2025—2026：Mamba-3、混合架构规模化、系统与硬件）",
+      "priority": "main",
+      "in_scope": "yes",
+      "carrier": "一、核心结论；六、主题章节（一）（三）（五）",
+      "resolution": "已给出三条最新突破线：Mamba-3 的三项算子改动与 1.5B 数字（+2.2/+1.9/+1.8、状态 64≈128、解码 FLOPs 4×）；Nemotron 3 全系混合配方与 3.3× 吞吐、1M RULER 54.19、NVFP4 25T tokens；Mamba-3 kernel、Mamba-Shedder 剪枝、专用 GPU 核"
+    },
+    {
+      "id": "R3",
+      "requirement": "回答 Mamba 与 Transformer 的关系：能否替代、代价与边界",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "六、主题章节（二）（三）；七、争议与开放问题",
+      "resolution": "已给出可追溯判断：纯 SSM 受 TC0 状态追踪、复制容量、状态过载三类结构性上界约束，不可替代；现实答案是混合——少量注意力承担精确检索、线性层承担长程压缩；争议节列出'可补/不可补'的条件性结论"
+    },
+    {
+      "id": "R4",
+      "requirement": "覆盖应用版图（视觉/多模态、基因组、时序、强化学习等）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "六、主题章节（四）（六）",
+      "resolution": "已按证据强度分层：基因组最强（Caduceus/HybriDNA/JanusDNA）；视觉与视频在密集预测有条件优势（Vim/VMamba/VideoMamba），但 MambaOut/Demystify 给出反证；时序与离线 RL 为条件性收益（S-Mamba 系、Dai 等）"
+    },
+    {
+      "id": "R5",
+      "requirement": "给出可跟进的研究方向（供选题/立项使用）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "八、可研究的方向",
+      "resolution": "已给 5 个方向，每条含题目、缺口依据（回指章节）、方法思路与难点：混合比例可预测性、复数状态与 TC0 上界、1M 上下文有效利用、视觉扫描顺序学习、低精度 SSM 稳定性"
+    },
+    {
+      "id": "R6",
+      "requirement": "若要求写成可直接提交的整篇论文/代写论文段落，则不承接",
+      "priority": "secondary",
+      "in_scope": "no",
+      "carrier": "按 IRON RULE 6 说明边界，仅交付文献综述格式参考稿",
+      "resolution": "用户未提出该要求；交付十条为格式参考稿（5 段、约 2200 字，附固定提示段），未产出 IMRaD 整篇"
+    }
+  ]
+}

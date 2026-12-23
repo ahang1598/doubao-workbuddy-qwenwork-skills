@@ -2,31 +2,32 @@
 
 ## Sheet 结构变更保守化（编辑类任务必做）
 
-`+sheet-{create|delete|rename|move|copy|hide|unhide|set-tab-color}` 会改变原表的物理结构，是高副作用动作。执行前必须遵守：
+`+sheet-create` / `+sheet-delete` / `+sheet-rename` / `+sheet-move` / `+sheet-copy` / `+sheet-hide` / `+sheet-unhide` / `+sheet-set-tab-color` 会改变原表的物理结构，是高副作用动作。执行前必须遵守：
 
-1. **删除 / 重命名 / 隐藏 / 移动原 Sheet 需用户明示**：除非用户明示要这些操作，**禁止**擅自对**已存在**的 Sheet 执行 delete / rename / hide / move。新建 Sheet 是允许的（用于承载中间结果或透视表 / 图表对象），但应优先在原表右侧加列；只有当中间结果数量较大或会与原数据混淆时，才新建空白 Sheet（同 R1）。
-2. **Sheet 级操作前先列清单**：调用 `+sheet-{create|delete|rename|move|copy|hide|unhide|set-tab-color}` 之前，必须先调用 `+workbook-info`，把"当前所有 Sheet 名 + 可见性 + 行列数"列出来，再决定是否操作。禁止跳过列清单直接 create / delete / rename。
+1. **删除 / 重命名 / 隐藏 / 移动原 Sheet 需用户明示**：除非用户明示要这些操作，**禁止**擅自对**已存在**的 Sheet 执行 delete / rename / hide / move。新建 Sheet 是允许的（用于承载中间结果或透视表 / 图表对象），但应优先在原表右侧加列；只有当中间结果数量较大或会与原数据混淆时，才新建空白 Sheet。
+2. **Sheet 级操作前先列清单**：调用 `+sheet-create` / `+sheet-delete` / `+sheet-rename` / `+sheet-move` / `+sheet-copy` / `+sheet-hide` / `+sheet-unhide` / `+sheet-set-tab-color` 之前，必须先调用 `+workbook-info`，把"当前所有 Sheet 名 + 可见性 + 行列数"列出来，再决定是否操作。禁止跳过列清单直接 create / delete / rename。
 3. **删除 / 重命名前向用户确认**：删除是不可逆的，重命名会让其他公式 / 透视表 / 图表的数据源失效——执行前必须在回复里确认"将删除 / 改名 X，影响 Y 个引用"。
 
 ## 使用场景
 
-读写。管理工作簿结构。本 reference 覆盖 14 个 shortcut：
+读写。管理工作簿结构。本 reference 覆盖 17 个 shortcut：
 
 | 操作需求 | 使用工具 | 说明 |
 |---------|---------|------|
 | 查询 / 设置用户指定的字体 | `+font-list --output-path ./fonts.json` | 先按名称、本地化名称或别名匹配目标样式，再写入其 `styles[].write_value`（原名与之一致时原样保留，含中文） |
-| 查看工作簿结构 | `+workbook-info` | 获取子表列表、名称、行列数、冻结位置等元数据。已通过产物交付工具交付的表格，在回复中用产物名称指代，不再追加 URL 引用。引用其他来源表的信息时，保留工具结果 `citations` 字段中 `<url>...</url>` 内的原始 URL，并紧随对应表述以 `<RichMediaReference>["url"]</RichMediaReference>` 格式标注。 |
+| 查看工作簿结构 | `+workbook-info` | 获取子表列表、名称、行列数、合并与对象计数等元数据。已通过产物交付工具交付的表格，在回复中用产物名称指代，不再追加 URL 引用。引用其他来源表的信息时，保留工具结果 `citations` 字段中 `<url>...</url>` 内的原始 URL，并紧随对应表述以 `<RichMediaReference>["url"]</RichMediaReference>` 格式标注。 |
+| 仅列出工作表清单 | `+sheet-list` | 仅返回工作簿的子表元数据列表（与 `+workbook-info` 同源、保留各子表已有元数据字段，只省略工作簿顶层字段） |
 | 获取当前 revision | `+revision-get` | 获取当前文档 revision（版本号），可作为 recover / undo / changeset 复核的版本锚点 |
 | 新建工作簿（可预填数据） | `+workbook-create` | 从内存数据建一张新表（`--values` / `--sheets` typed） |
 | 导入本地文件为新表 | `+workbook-import` | 把本地 `.xlsx` / `.xls` / `.csv` 导入为新的飞书电子表格 |
 | 导出工作簿到本地 | `+workbook-export` | 导出为本地 `.xlsx`（整簿）或单子表 `.csv` |
-| 变更工作簿结构 | `+sheet-{create|delete|rename|move|copy|hide|unhide|set-tab-color}` | 新建/删除/移动/重命名/复制/隐藏子表、修改标签颜色 |
+| 变更工作簿结构 | `+sheet-create` / `+sheet-delete` / `+sheet-rename` / `+sheet-move` / `+sheet-copy` / `+sheet-hide` / `+sheet-unhide` / `+sheet-set-tab-color` | 新建/删除/移动/重命名/复制/隐藏子表、修改标签颜色 |
 | 切换子表网格线显隐 | `+sheet-show-gridline` / `+sheet-hide-gridline` | 显示 / 隐藏单个子表的网格线 |
 
 注意：
 
 - 如果用户请求包含多个动作，例如"先重命名，再新建工作表"，请按顺序发起多次调用，覆盖全部动作
-- `create` 时若用户指定了工作表名称，应显式传入 `sheet_name`；不要省略后依赖默认命名
+- `+sheet-create` 时若用户指定了工作表名称，应显式传入 `--title`；不要省略后依赖默认命名
 - 若 `+workbook-info` 返回包含 `warning_message`，说明部分 `sheet_id` 已失效（被删除/改名或输入错误），应停止复用这些 id，重新不带 `sheet_ids` 全量获取结构后再继续操作
 
 **常见配置错误（必须注意）**：
@@ -231,7 +232,7 @@ _一个或多个子表的 typed 数据，每个数组元素写入一张子表；
 > **子表类型 `resource_type`**：`sheet`（普通网格子表）/ `bitable`（内嵌的多维表格子表）/ `#UNSUPPORTED_TYPE`（其它暂不支持的嵌入子表）。
 > - 网格类操作（读写单元格 / 区域 / 样式 / CSV / 筛选 / 透视 / 图表等）**仅适用于 `sheet`**。对 `bitable` / `#UNSUPPORTED_TYPE` 子表执行网格操作会被直接拒绝并返回明确报错，不再静默出错。
 > - 要操作 `bitable` 子表里的数据：该子表条目会附带 `bitable_app_token` + `bitable_table_id` 两个字段，直接用多维表格命令操作，例如 `lark-cli base +record-list --base-token <bitable_app_token> --table-id <bitable_table_id>`（记录增删改查、字段、视图等整套 `lark-cli base` 命令均可用）。不要走 sheets 网格命令。
-> - `bitable` / `#UNSUPPORTED_TYPE` 子表条目**只含** `sheet_id` / `sheet_name` / `index` / `resource_type`（bitable 另加上述两个 token）以及 `is_hidden` / `tab_color`；**不输出** `row_count` / `column_count` / `merged_cells_count` / `chart_count` / `pivot_table_count` / `float_image_count` / `frozen_*` 等网格指标（对非网格子表无意义）。
+> - `bitable` / `#UNSUPPORTED_TYPE` 子表条目**只含** `sheet_id` / `title`（旧 payload 用 `sheet_name`）/ `index` / `resource_type`（bitable 另加上述两个 token）以及 `is_hidden` / `tab_color`；**不输出** `row_count` / `column_count` / `merged_cells_count` / `chart_count` / `pivot_table_count` / `float_image_count` / `frozen_*` 等网格指标（对非网格子表无意义）。
 > - tab 管理类操作（`+sheet-rename` / `+sheet-move` / `+sheet-delete` / `+sheet-hide` 等）对任意 `resource_type` 的子表都合法，不受此限制。
 
 ### `+revision-get`
@@ -263,6 +264,8 @@ lark-cli sheets +workbook-create --title "交易" --sheets '{
 ```
 
 `--sheets` 协议与 `+table-put` 完全同构（字段含义见 lark-sheets-write-cells 的 `+table-put`，大 payload 走 stdin / `@file`）。关键差异：**新建工作簿的默认子表会被复用为第一个子表**（重命名后承载数据），不会残留空 `Sheet1`；其余子表按需新建。它把 `+table-put` 单独做不到的"建表 + typed 写入"合到一条命令，是「pandas 算完直接落地一张带真日期的新表」的首选。读取 typed 数据可用 `+table-get`（与 `--sheets` 同构）。
+
+> 从零新建表时带的 `--styles` 用 `scripts/lark_theme_styles.py --sheet <子表> --table <区域> --cols ...` 生成，颜色和版式与组件一致（默认仅限从零新建表；编辑既有表除非用户明确要求调整样式/版式，否则禁止调用该脚本或套用 A 列留白与页头合并）；下面示例里的颜色只演示字段写法。
 
 > 💡 pandas DataFrame 走 `--sheets` 时直接 `from lark_sheets_df import df_to_sheet`（[`scripts/lark_sheets_df.py`](../scripts/lark_sheets_df.py)，与 `+table-put` 共用同一份 helper），多子表场景 helper 优势更明显：
 > ```python
@@ -352,36 +355,32 @@ lark-cli sheets +workbook-import --file ./data.xlsx
 lark-cli sheets +workbook-import --file ./report.csv --folder-token <FOLDER_TOKEN> --name "月度报表"
 ```
 
-- **不接受任何 spreadsheet / sheet 定位 flag**（它是新建，不操作已有表）：只有 `--file`（必填）/ `--folder-token` / `--name`。
-- **`--file` 只接受当前工作目录内的相对路径**：先 `cd` 到文件所在目录（或 workspace），再传 `./file.xlsx` / `data/file.xlsx`；传 `/home/.../file.xlsx`、`C:\...\file.xlsx` 这类绝对路径会被判定 `unsafe file path` 拒绝。
-- **多硬链接拒绝按实际错误恢复**：仅当回执明确为 `file has multiple hard links` 时，保留源文件，用当前环境的文件复制工具在工作目录创建一个新的普通副本（不创建符号链接 / 硬链接），再对该副本执行 `+workbook-import`；不修改 CLI 路径保护，也不在未报错时预先复制。复制失败先处理错误，不将旧副本当作本轮产物。
-- **纯文件导入的完成路径**：按要求复制 / 改文件名 → 用文件路径执行导入 → 等待回执 `ready=true`、`job_status=0` 并处理 `data.extra` → 交付返回的 URL。后续无表内操作时，不追加 `+workbook-info`、全表 `+csv-get` 或本地逐格比对。用户明确要求比对，或已有回执 / 读数显示具体异常时，才针对相关内容读取；说明仅限实际执行与回执可支持的结论。
-- **输出缺失时恢复原请求，不重导**：进程退出 0 但没有完整 JSON / URL，只表示回执未取得，不能断言导入失败或完成。先读取本次宿主任务输出、已有 stdout / stderr 文件；有 `ticket` / `next_command` 时续查原任务。仍缺定位信息时，通过 `lark-drive` 的只读搜索按本次标题、创建时间与目标目录查找，确认真实产物后继续；无法确认则说明导入状态未核实，保留完整本地文件。不要改用示例地址查表、重复导入或改用 `+workbook-create` 新建来找回 URL。
-- 导入后读取本次回执，按下述规则处理已报告的兼容性提示；完成用户要求的全部操作后，通过宿主提供的产物交付工具交付最终链接或完整 Excel，并确认调用成功；只写进回复正文不算交付。工具是 `present_files`；工具交付时，调用前后的回复文本均不输出产物 URL（含裸链接与 Markdown 超链接），用产物名称指代。宿主未提供该能力或调用明确报工具不存在时，在正文给出最终 URL / 路径。
-- 本地表格文件 → 飞书电子表格一律用本命令，**不要**用 `drive +import` 导电子表格——它是 sheets 之外的通用导入、还需额外指定 `--type`，绕路且更易错。只有要把本地表格导入成**多维表格**（bitable）时，才改用 `lark-cli drive +import --type bitable`。
-- 返回 `token` / `url` / `ticket` / `ready` / `job_status`，`data.extra` 会列出本次导入的不支持元素提示。只有 `ready=true` 且 `job_status=0` 才算导入完成；兼容性提示按下述 `data.extra` 分支处理；`timed_out=true` 时按 `next_command` 续查，不能交付为成功。
-- **导入完成后按回执继续**：`ready=true`、`job_status=0` 且 `data.extra` 已处理后，完成剩余用户操作并交付；用户未要求核验、后续操作无需表结构且无已知异常时，不另调 `+workbook-info` 或导出回读来证明成功。后续确需子表定位时从该命令返回的 `sheets[].sheet_name` / `sheet_id` 取值，不猜 `title` 字段。
-- **按导入回执处理兼容性**：读取本次回执中的 `data.extra`；例如 `data.extra=["NotSupport:shape"]` 表示形状不受支持，本次导入有损。逐项结合源 Excel 判断对内容、计算、交互和版式要求的影响，不能因 `ok=true` 或单元格数据正确而忽略。
-- **兼容替代按对象所在引擎完成**：创建 / 修改文件时优先采用飞书支持的实现；收到提示后，可参考下方示例选择满足需求、改动成本合理的方案，不把替换作为交付前置条件。已导入表格能局部补齐的原生对象或格式直接用对应 CLI 修改，不为此重新生成 Excel / 重导。确需修改源文件重新导入时，先保留全部已完成内容与在线修改，再执行 `lark-cli sheets +workbook-import --file ./output.xlsx`，读取新回执并用最终 URL 交付。不能删掉必需元素来清空提示，也不要原样重复导入期待提示消失。
-- **完整 Excel 是可接受的交付方案**：没有满足需求的方案、替代不适合本任务或需保留原元素时，可保留这些元素并在 Excel 中完成本轮全部操作，交付该文件，无需反复尝试替换；也可同时交飞书表格，明确 Excel 是完整产物，并说明在线版缺失哪些元素及其影响。此分支允许只交 Excel 或双交，无需用户先拒绝在线表格或要求双交；在线版不能作为完整产物单独交付，也不能从有损在线版导出文件冒充完整 Excel。
-- **保真文件须承接本轮变更**：运行环境允许本地编辑且已选择完整Excel方案时，以包含此前已完成修改的可信完整版本为base，再应用本轮授权变更。仅有初始附件时，还须恢复需要保留的既有修改，不能把旧附件当完成品。区分原附件→导入与本轮改前→改后的差异；已存在的转换损失不能靠重刷全表样式掩盖，也不能把有损导出件当保真基准。仅改原布局内单元格的内容且布局 / 样式不变时，可用 `python3 scripts/excel_apply_edits.py --source ./baseline.xlsx --output ./complete.xlsx --changes ./edits.json --scope '明细!B2'`（JSON与限制见 `references/guide-execution-flow.md`）。
-- **导入仍可能改变版式**：值、公式、数字格式、合并区、冻结、下拉规则、行高列宽、边框、主题色填充（`fgColor theme=N`）、以及**跟随工作簿默认字体的格**（源表默认字体是中文字体时，这类格会回落到系统默认）也可能变化。选择在线交付且要求保留原版式时，按源文件的值用 `+rows-resize` / `+cols-resize` 回写尺寸（飞书用像素、Excel 行高用磅，换算约 `px ≈ pt × 4/3`）；无法修复或不适合调整时可保留完整 Excel，交付说明写明差异。
-- **保真附件不替代明确的原位编辑**：用户要求更新原在线表时，可完成的变更仍按原URL执行；额外交付完整Excel不代表原在线表已经更新。原位部分无法完成时明确说明，不以新文件冒充。
-- **按变化阶段定位保真差异**：排查时区分源 Excel、导入后改前状态与本轮改后状态；小数字号被取整、尺寸或对象变化可能发生在转换阶段。“本轮没有刷样式”不能证明源格式未变。已确认导入或导出使用户要求保留的格式 / 功能发生变化时，同样按此分支处理，不以 `data.extra` 是否列出为条件；复用已取得的回读证据，不为此默认增加整表导出。
-- 轮询是命令自己做的：本命令与其它异步 shortcut 都内置轮询，返回时状态已是最新，`next_command` 直接重跑即可，不必也不要加 `sleep` 等待。
+- **不接受 spreadsheet / sheet 定位 flag**（新建表）：仅 `--file`（必填，须为当前工作目录相对路径，先 `cd` 后传 `./file.xlsx`；绝对路径会报 `unsafe file path`）/ `--folder-token` / `--name`。
+- **多硬链接恢复**：仅当报错 `file has multiple hard links` 时，在工作目录新建普通副本（非符号/硬链接）后再导入，未报错不预复制；复制失败不把旧副本当本轮产物。
+- **回执判定与续查**：返回 `token` / `url` / `ticket` / `ready` / `job_status` / `data.extra`。`ready=true` 且 `job_status=0` 才算完成；命令内置轮询，`timed_out=true` 直接重跑 `next_command`（不加 `sleep`）。输出缺失（退出 0 但无完整 JSON/URL）时，先查宿主任务输出、已有 stdout/stderr 或用 `ticket`/`next_command` 续查；仍缺则用 `lark-drive` 按标题/时间/目录只读查找，无法确认则说明未核实并保留本地文件，不重导、不用示例地址或 `+workbook-create` 替代。
+- **纯文件导入与完成路径**：按要求复制/改名 → 导入 → 等待 `ready=true, job_status=0` 并处理 `data.extra` → 仅经 `present_files` 交付在线表格（URL只填参数，回复正文只用产物名、不输出URL；改名/复制的本地文件是导入中间文件，除非用户明确要求同时返回本地文件，否则不附带交付）。后续无表内操作时不追加 `+workbook-info`、`+csv-get` 或逐格比对；后续需子表定位时优先取 `sheets[].title`（缺失回退 `sheet_name`）与 `sheet_id`。
+- **导入后交付**：默认只经 `present_files` 交付可用且允许交付的在线表格（传非空 `artifacts`，只写正文URL不算），不附带导入源本地文件；URL只填 `present_files` 参数，回复正文只用产物名、不输出URL（仅当宿主未提供工具时才在正文给真实URL/路径）。仅在用户明确要求下载/打印/本地原件，或确有飞书无法在线替代的实质性原生能力/保真损失且用户未限制单载体时，才追加本轮完整Excel双交并标明版本与差异；在线修改后的旧本地快照不能当最新成果，不为双交额外导出或校验。
+- 本地表格转飞书电子表格一律用本命令，不用 `drive +import`；仅转**多维表格**才用 `lark-cli drive +import --type bitable`。
+- **兼容性处理**：读取 `data.extra`（如 `["NotSupport:shape"]`）及已知转换损失（含值、公式、数字格式、合并、冻结、下拉、尺寸、边框、主题色与默认字体变化），结合需求判断影响，不因 `ok=true` 忽略。能用在线 CLI 局部补齐的直接在线修（如要求保留原版式时用 `+rows-resize`/`+cols-resize` 按约 `px ≈ pt × 4/3` 回写），不为此重导；确需重导时保留已有在线修改并执行 `lark-cli sheets +workbook-import --file ./output.xlsx`，不删必需元素消提示、不原样重导。
+- **兼容兜底**：若能在线补齐或无实质损失，仍只经 `present_files` 交付在线表格（正文不输出URL）。确有无法在线替代的核心损失时，在包含此前修改的可信完整本地文件上完成本轮变更（仅改原布局内容可用 `python3 scripts/excel_apply_edits.py --source ./baseline.xlsx --output ./complete.xlsx --changes ./edits.json --scope '明细!B2'`），在线版仍可用则双交并说明缺失与影响；在线不可用、上传受限或用户只要本地时才仅交完整Excel。用户明确只要在线时不附本地，如实说明未完成项；不从有损在线版导出冒充完整Excel，兼容提示本身不代表在线版不可用。
+- **原位编辑与阶段区分**：要求更新原在线表时仍按原URL执行，附带完整Excel不代表原在线表已更新；排查差异时区分源 Excel、导入后改前与本轮改后，复用已有回读证据，不为此默认整表导出。
 
 #### 不支持元素的替代参考
 
-所有不支持元素采用同一原则：结合用户要求和源 Excel 判断影响，有能满足需求且改动合理的方案时尽量替代；无法满足需求或不适合替代时，接受完整 Excel 交付，不强制替换。导入不支持不等于飞书不能原生重建，元素类型也不能决定它是否只是装饰。
+所有不支持元素采用同一原则：结合用户要求和源 Excel 判断影响，有能满足需求且改动合理的方案时尽量替代；不适合替代时保留完整 Excel，并按上方兼容兜底规则保留有用的在线版，不强制替换。导入不支持不等于飞书不能原生重建，元素类型也不能决定它是否只是装饰。
 
 下表仅给出部分示例，无类型优先级，也不是必做清单；采用某个方案时再读对应 reference 的参数与执行说明。
 
 | 不支持元素（示例） | 可考虑的方案 | 需核对的差异与限制 |
 | --- | --- | --- |
+| 单元格富文本在转换中丢失 | 保留完整 Excel；仅在任务不要求分段样式且允许简化时，为在线版保留全文改用普通文本 | 富文本内容可能在成功回执后仍丢失；不全局关闭富文本加载，也不把空白在线格当源数据为空 |
 | `shape` / `diagram` | 单元格文字与样式保留说明和关系；布局按 `references/lark-sheets-visual-standards.md` | 不按类型忽略内容；要求分别编辑原生节点、形状或连线时，文字 / 图片不等价 |
-| `text_rotation` / `fill_pattern` | 按 `references/lark-sheets-visual-standards.md` 调整换行、列宽或文字状态标签 | 要求固定旋转角度、图案纹理时不等价；黑白打印的区分不能只改成颜色 |
+| `text_rotation` | 按 `references/lark-sheets-visual-standards.md` 调整换行、列宽或文字状态标签 | 要求固定旋转角度时不等价 |
+| `fill_pattern` | 源图案在支持范围内且需保留原样式时，按 `references/lark-sheets-write-cells.md` 用 `+cells-set --cells` 写入 `cell_styles.fill_pattern_type` 与显式 `cell_styles.fill_pattern_color` 重建；否则按 `references/lark-sheets-visual-standards.md` 调整样式或文字状态标签 | `+cells-set-style --style` / `+styles-put --styles` 不支持图案填充；超出支持枚举或黑白打印需严格保留原纹理时保留完整 Excel |
 | `sparkline` | 按 `references/lark-sheets-sparkline.md` 用 `+sparkline-create` 重建在线迷你图 | 核对数据引用、类型与更新行为，图片不能替代随数据更新的对象 |
 | `table` | 普通数据区加原生筛选与汇总公式，读 `references/lark-sheets-filter.md`、`references/lark-sheets-write-cells.md` | Excel 原生 Table 身份、结构化引用、自动扩展不能默认由普通区域保留 |
+| 敏感性分析 Data Table（`dataTable`，非普通 Table） | 已知转换不保留时，保留原生对象的完整 Excel；用户允许替代时，按输入格与情景轴构建可联动公式矩阵 | 固定结果或 `=常数` 不保留输入引用与重算语义；不要在已退化的在线副本上继续加工后导出冒充完整源模型 |
+| 外部工作簿链接公式（如 `'[1]...'`） | 保留原公式完整的本地 Excel；仅在任务允许脱离外链时转为约定数值或同簿引用 | 导入飞书时外部链接公式可能被自动包裹 `IFERROR` 或改写，勿以导入再导出副本替代要求保留原公式的源文件 |
 | `pie3D_chart` 等不支持的图表、`trend_line` / `error_bar` | 先读 `references/lark-sheets-chart.md` 查同功能原生配置；仅在需求允许时改用可支持的图型 / 数据展示 | 指定三维、统计或误差表达时不能静默简化；没有等价实现则保留完整 Excel |
 | `custom_data_validation` | 辅助判断列与条件格式，示例见 `references/lark-sheets-conditional-format.md` | 可提示非法值，不阻止录入；按实际规则、范围和空值策略判断是否满足需求 |
 
@@ -476,6 +475,12 @@ lark-cli sheets +sheet-hide-gridline --url "..." --sheet-id "$SID"
 - `Validate`：XOR 公共四件套；`+sheet-create` 校验 `--title` 非空、`--row-count` ≤ 50000、`--col-count` ≤ 200；`+sheet-delete` 必须 `--yes` 或 `--dry-run`；`+workbook-create` 的 `--sheets` 与 `--values` **互斥**，给了 `--sheets` 则按 typed 协议校验 payload（其余约束同 `+table-put`）。
 - `DryRun`：`+sheet-*` 写操作输出"将要 PATCH 的 sheet metadata"；`--sheet-name` 在 dry-run 输出里生成为 `<resolve:Sheet1>` 占位符，不实际解析为 sheet-id。
 
+### 导出后的工作簿内导航
+
+源 Excel 使用原生 `hyperlink.location` 构建的同文件导航，随 `+workbook-import` 保留内部定位语义，导入后不批量改写为普通富文本网址链接。需要导出后仍在 Excel 文件内部跳转时，使用这种内部位置链接；完整在线位置网址指向在线表，不能替代文件内定位。外部资料和跨文件链接保留真实网址。
+
+数值、日期或公式兼作导航入口且经在线导入时，将计算值与导航文字分开保存。固定入口采用含义明确的非纯数字文字标签，动态日期或公式格旁配独立文字入口，相关计算引用保留类型的数据格。
+
 ### `+font-list`
 
 用户指定字体时，先查目录再设置：
@@ -489,4 +494,4 @@ lark-cli sheets +font-list --url '<spreadsheet-url>' --output-path ./fonts.json
 - 候选有歧义先询问；未命中或查询失败只说明未确认，不断言不支持。
 - 字体 warning 如实告知，不因此拒写、重试或换字体。
 
-===== 全文完（共 492 行）=====
+===== 全文完（共 497 行）=====

@@ -26,7 +26,7 @@ App命令为 `lark-cli base +app-* / +workspace-*`，参数/枚举/基础示例�
 | 组件 | 响应字段 `widget_id`/`block_id`；命令定位统一用 flag `--block-id`（不是 `--widget-id`） |
 | 图表计算结果 | 用返回的 `chart_token`；get-data 优先写 `--chart-token`，兼容 `--block-id` 同样接收 chart token |
 
-核退出码/ok=true后解析未投影路径；JSON/投影/Record NDJSON区别按 [调用契约](../shared-cli-invocation.md#响应解析)。
+核退出码/ok=true后解析未投影路径；JSON/投影/Record NDJSON区别按 [主入口通用约束](../../SKILL.md#执行前的通用约束)。
 
 | 命令 | 成功返回路径 | 使用 |
 | --- | --- | --- |

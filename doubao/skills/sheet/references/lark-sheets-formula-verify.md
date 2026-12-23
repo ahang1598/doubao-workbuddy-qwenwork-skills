@@ -2,19 +2,7 @@
 
 用户明确要求诊断公式时使用。公式写法见 `references/lark-sheets-formula-translation.md`。
 
-## 调用契约
-
-最小调用形态：
-
-| 入参 | 含义 |
-|---|---|
-| `--url` / `--spreadsheet-token` | 表格定位（XOR 二选一，必填） |
-| `--sheet-id` / `--sheet-name` | 限定子表（mutually exclusive；省略则扫全部可见子表） |
-| `--range` | 限定 A1 范围；省略则用各 sheet 的 `current_region` |
-| `--max-locations` | 每类错误样本上限，默认 20 |
-| `--exit-on-error` | `status='errors_found'` 时返回非 0 退出码；`partial` 仍需调用方检查 status 并拆分续扫 |
-
-返回核心字段：
+## 返回核心字段
 
 - `status` ∈ `success` / `errors_found` / `partial`——**唯一可机读的健康度判据**。
 - `total_errors` / `total_formulas` / `scanned_cells`——本次扫描规模指标。
@@ -42,4 +30,30 @@
 | 把 `partial` 当全量健康 | `partial` 仅表示**已扫描部分**无错误，剩余区域未知；缩小 ranges 或按 sheet 拆分，直到本次普通公式范围全部 success。 |
 | 编译失败 vs 运行时错误 | 同一份报告里 `compile_errors[]` 与 `error_summary` 并存。语义层先解决 `compile_errors[]`、再定位运行时错误。 |
 
-===== 全文完（共 45 行）=====
+## Shortcuts
+
+| Shortcut | Risk | 分组 |
+| --- | --- | --- |
+| `+formula-verify` | read | 工作簿 |
+
+## Flags
+
+### `+formula-verify`
+
+_公共四件套_
+
+| Flag | Type | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `--range` | string_slice | optional | A1 范围 |
+| `--max-locations` | int | optional | 每类错误最多返回 location 数 |
+| `--exit-on-error` | bool | optional | 发现错误时返回非 0 退出码 |
+
+## Examples
+
+```bash
+# 诊断指定子表的普通公式（省略 --sheet-id/--sheet-name 时扫描全部可见子表）
+lark-cli sheets +formula-verify --url "https://example.feishu.cn/sheets/shtXXX" \
+  --sheet-name "汇总" --range "A1:Z200"
+```
+
+===== 全文完（共 59 行）=====

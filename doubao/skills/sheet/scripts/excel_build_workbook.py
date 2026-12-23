@@ -3,9 +3,11 @@
 
 python3 scripts/excel_build_workbook.py --spec ./book.json --output ./report.xlsx
 仅重建本次生成的文件时可加 --overwrite。数据路径相对 spec 文件所在目录。
-退出码 0 为构建成功，2 为输入或保存失败；不调用 LibreOffice、渲染或导入。
+默认仅构建；允许上传且本地加工完成时加 --publish-state 与 --name 保存后导入。
+退出码 0 为所选步骤完成，2 为输入或保存失败，4 为已保存但导入未完成；不重算或渲染。
 """
 import argparse
+import codecs
 from datetime import date
 import json
 import math
@@ -15,7 +17,7 @@ import re
 import sys
 
 try:
-    from openpyxl import Workbook
+    from openpyxl import LXML, Workbook
     from openpyxl.compat import safe_string
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -23,6 +25,11 @@ except ImportError as exc:
     OPENPYXL_IMPORT_ERROR = exc
 else:
     OPENPYXL_IMPORT_ERROR = None
+
+try:
+    from openpyxl.cell.rich_text import CellRichText
+except ImportError:
+    CellRichText = None
 
 
 class BuildError(ValueError):
@@ -130,7 +137,7 @@ def read_spec(path):
                 raise BuildError("{} 列字段重复：{}".format(name, key))
             keys.add(key)
             column["title"] = text(column.get("title", key), name + ".column.title")
-            column["width"] = dimension(column.get("width", 18), name + ".column.width", 255)
+            column["width"] = dimension(column.get("width", 15), name + ".column.width", 255)
             if "number_format" in column:
                 text(column["number_format"], name + ".column.number_format")
             if "align" in column and column["align"] not in ("left", "center", "right"):
@@ -221,8 +228,16 @@ def assign(cell, value, where):
         if XSTRING_ESCAPE.search(value):
             raise BuildError("{} 含 OOXML 特殊转义形态文本，当前编辑加载器不支持；"
                              "请保留原文并选择可保真处理该文本的路径，不自动转义或删改".format(where))
-        cell.value = value
-        cell.data_type = "s"  # = 开头的外部文本不能隐式变成公式；编号保持文本。
+        if value == "":
+            if CellRichText is None:
+                raise BuildError(
+                    "{} 含显式空字符串，需要 openpyxl >= 3.1（提供 openpyxl.cell.rich_text.CellRichText）"
+                    "以无损区分空字符串与空单元格；请升级 openpyxl 或改用 null 表示空单元格".format(where)
+                )
+            cell.value = CellRichText()
+        else:
+            cell.value = value
+            cell.data_type = "s"  # = 开头的外部文本不能隐式变成公式；编号保持文本。
     elif value is None or isinstance(value, (bool, int, float)):
         if type(value) is int:
             validate_integer(value, where)
@@ -342,16 +357,16 @@ def build(spec_path, output, overwrite=False):
         for sheet in spec["sheets"]:
             ws = wb.create_sheet(sheet["name"])
             columns = sheet["columns"]
-            header_font = Font(name="微软雅黑", size=11, bold=True, color="FFFFFF")
-            body_font = Font(name="微软雅黑", size=11)
+            header_font = Font(name="微软雅黑", size=10, bold=True, color="245076")
+            body_font = Font(name="微软雅黑", size=10, color="191B1D")
             for j, column in enumerate(columns, 1):
                 cell = ws.cell(sheet['header_row'], j)
                 assign(cell, column["title"], "{} 子表 {} 表头字段 {}".format(
                     spec_path, sheet["name"], column["key"]))
                 cell.font = header_font
-                cell.fill = PatternFill("solid", fgColor="3370FF")
+                cell.fill = PatternFill("solid", fgColor="D7E9F8")
                 cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-                cell.border = Border(bottom=Side(style="thin", color="B8C7D9"))
+                cell.border = Border(bottom=Side(style="thin", color="CCD3D8"))
                 ws.column_dimensions[get_column_letter(j)].width = column["width"]
             ws.row_dimensions[sheet['header_row']].height = 30
             count = 0
@@ -369,12 +384,39 @@ def build(spec_path, output, overwrite=False):
                               "omitted_keys": sheet.get("omit_keys", [])})
         destination.parent.mkdir(parents=True, exist_ok=True)
         with output_file(destination, mode=0o600) as output:
-            wb.save(output[0])
+            if LXML:
+                wb.save(output[0])
+            else:
+                from zipfile import ZIP_DEFLATED
+                from openpyxl.writer.excel import ExcelWriter
+                from _excel_text_writer import WorksheetArchive
+                with WorksheetArchive(output[0], 'w', ZIP_DEFLATED) as archive:
+                    ExcelWriter(wb, archive).save()
             publish_workbook(output, destination, overwrite)
         return {"status": "built", "output": str(destination), "sheets": summaries,
                 "formula_cells": formulas, "formula_results_calculated": False}
     finally:
         wb.close()
+
+
+def _dumps_stdout_json(payload, stream=None):
+    """UTF-8 stdout 输出可读中文 JSON，非 UTF-8 编码自动回退 ASCII-safe JSON。"""
+    target = sys.stdout if stream is None else stream
+    encoding = getattr(target, 'encoding', None)
+    use_utf8 = encoding is None
+    if not use_utf8:
+        try:
+            use_utf8 = codecs.lookup(encoding).name in ('utf-8', 'utf-8-sig')
+        except LookupError:
+            use_utf8 = False
+    if use_utf8:
+        text = json.dumps(payload, ensure_ascii=False)
+        try:
+            text.encode('utf-8')
+            return text
+        except UnicodeEncodeError:
+            pass
+    return json.dumps(payload, ensure_ascii=True)
 
 
 def main():
@@ -383,22 +425,56 @@ def main():
     parser.add_argument("--spec", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--overwrite", action="store_true", help="仅重建本次生成的工作簿，不用于编辑用户原件")
+    parser.add_argument("--publish-state", type=Path, help="显式选择保存后导入，使用新的持久回执JSON；省略时不上传")
+    parser.add_argument("--name", help="在线表格标题，与--publish-state一起使用")
     args = parser.parse_args()
     try:
+        if args.publish_state is not None:
+            if args.overwrite or not args.name or not args.name.strip():
+                parser.error("--publish-state requires a non-empty --name and cannot be combined with --overwrite")
+            state = args.publish_state
+            lock = state.with_name(state.name + '.lock')
+            _, inputs = read_spec(args.spec)
+            if (state.exists() or state.is_symlink() or lock.exists() or lock.is_symlink()
+                    or not state.parent.is_dir()
+                    or {state.resolve(), lock.resolve()} & (inputs | {args.output.resolve()})):
+                parser.error("--publish-state and its lock must be new separate files in an existing directory; "
+                             "resume an existing import with excel_publish.py instead")
+        elif args.name is not None:
+            parser.error("--name requires explicit --publish-state; local-only builds do not upload")
         result = build(args.spec, args.output, args.overwrite)
     except InputNotFoundError as exc:
-        print(json.dumps({"status": "error", "error_code": "input_not_found",
-                          "error": str(exc), "missing_path": exc.path}, ensure_ascii=False))
+        print(_dumps_stdout_json({"status": "error", "error_code": "input_not_found",
+                                  "error": str(exc), "missing_path": exc.path}))
         print("先核对工作目录与 missing_path，只恢复缺失的配置或数据块；"
               "保留其余输入与已有输出，不整份重写或连续换目录试写。"
               "恢复后同一输入仍不可用时，不重复同一恢复过程并说明限制。", file=sys.stderr)
         return 2
     except (OSError, ValueError, TypeError, OverflowError, ImportError) as exc:
-        print(json.dumps({"status": "error", "error": str(exc)}, ensure_ascii=False))
+        print(_dumps_stdout_json({"status": "error", "error": str(exc)}))
         print("构建未完成。修复指定数据块或配置后重跑，已有输出不因输入错误被覆盖。"
               "缺少 openpyxl 时在同一 Python 环境安装；用户原件或模板请走原有编辑流程。", file=sys.stderr)
         return 2
-    print(json.dumps(result, ensure_ascii=False))
+    if args.publish_state is not None:
+        try:
+            from excel_publish import publish
+            delivery = publish(result['output'], args.publish_state, name=args.name)
+        except Exception as exc:
+            delivery = dict(status='publish_unknown', error=str(exc), state=str(args.publish_state.absolute()))
+        result = dict(status='built_and_imported' if delivery.get('status') == 'imported' else 'saved_publish_incomplete',
+                      saved=result, delivery=delivery)
+        print(_dumps_stdout_json(result))
+        if result['status'] == 'saved_publish_incomplete':
+            if delivery.get('status') == 'import_not_started' and delivery.get('import_started') is False:
+                action_text = delivery.get('action') or '本次尚未启动导入，请按 delivery 处理。'
+                print('文件已保存，不重建或覆盖；保留 saved.output 与 delivery 回执。{}'.format(action_text),
+                      file=sys.stderr)
+                return 4
+            print('文件已保存，不重建或覆盖；保留 saved.output 与 delivery 回执，'
+                  '按导入状态恢复原任务，不换状态文件重导。', file=sys.stderr)
+            return 4
+        return 0
+    print(_dumps_stdout_json(result))
     return 0
 
 

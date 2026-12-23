@@ -12,6 +12,7 @@ import re
 import sys
 import time
 import uuid
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,7 +25,7 @@ from urllib.request import Request, urlopen
 TOOL_VERSION = "1.0.0"
 DEFAULT_TIMEOUT = 20
 USER_AGENT = "doubao-academic-polish/1.0 (mailto:literature-verification@example.invalid)"
-REVERIFY_FLAGS = {"MISSING_URL", "METADATA_ONLY", "NO_AUTHORITY_CREDENTIAL", "DOI_MISMATCH"}
+REVERIFY_FLAGS = {"MISSING_URL", "METADATA_ONLY", "NO_AUTHORITY_CREDENTIAL", "DOI_MISMATCH", "YEAR_MISMATCH", "TITLE_MISMATCH", "AUTHOR_MISMATCH", "QUOTE_UNVERIFIED"}
 
 
 def now_iso() -> str:
@@ -38,7 +39,7 @@ def normalize_space(value: str) -> str:
 def normalize_text(value: str) -> str:
     value = html.unescape(value or "")
     value = re.sub(r"<[^>]+>", " ", value)
-    value = normalize_space(value).casefold()
+    value = unicodedata.normalize("NFC", normalize_space(value)).casefold()
     value = re.sub(r"[\W_]+", " ", value)
     return normalize_space(value)
 
@@ -84,7 +85,7 @@ def institutional_author_name(name: str) -> str:
     return re.sub(r"^the\s+", "", normalized) if set(normalized.split()) & markers else ""
 
 
-def first_author_matches(expected: str, candidates: Iterable[str]) -> Tuple[bool, Optional[str]]:
+def first_author_matches(expected: str, candidates: Iterable[str], family: str = "") -> Tuple[bool, Optional[str]]:
     candidate_list = list(candidates)
     if not candidate_list:
         return False, None
@@ -97,6 +98,12 @@ def first_author_matches(expected: str, candidates: Iterable[str]) -> Tuple[bool
             and expected_institution == candidate_institution,
             first_candidate,
         )
+    if family:
+        # Use the complete publisher-supplied surname when available.
+        given_name_order = normalize_text(expected.split(",", 1)[0])
+        surname = normalize_text(family)
+        return bool(surname and (given_name_order == surname or
+                    ("," not in expected and given_name_order.endswith(" " + surname)))), first_candidate
     expected_norm = family_name(expected)
     if not expected_norm:
         return False, None
@@ -272,6 +279,7 @@ def crossref_authors(item: Dict[str, Any]) -> List[str]:
     authors = []
     for author in item.get("author") or []:
         name = normalize_space(" ".join(part for part in [author.get("given", ""), author.get("family", "")] if part))
+        name = name or normalize_space(author.get("name", ""))
         if name:
             authors.append(name)
     return authors
@@ -367,6 +375,9 @@ def collect_metadata(ref: Dict[str, Any], client: HttpClient, contact_email: str
         })
 
     search_terms = [title] + [frag for frag in ref.get("key_fragments") or [] if frag]
+    # Skip broad keyword searches when a DOI lookup already resolved identity.
+    if doi and any(verify_authenticity(ref, x)["status"] == "verified" for x in candidates):
+        search_terms = []
     for term in search_terms[:3]:
         for item in crossref_search(client, term, first_author, contact_email):
             candidates.append({
@@ -410,7 +421,22 @@ def collect_metadata(ref: Dict[str, Any], client: HttpClient, contact_email: str
                 "raw": item,
             })
 
+    for record in candidates:
+        data = record.get("raw") or {}
+        if record["provider"].startswith("crossref"):
+            people = data.get("author") or []
+            if len(people) != len(record.get("authors", [])):
+                record["authors_incomplete"] = True
+            else:
+                record["author_families"] = [p.get("family", "") for p in people]
+            record.update(volume=data.get("volume"), issue=data.get("issue"), pages=data.get("page"))
+        if data.get("is_authors_truncated"):
+            record["authors_incomplete"] = True
     best = choose_best_candidate(ref, candidates)
+    if best and best.get("doi"):
+        # Only borrow citation counts for the same exact DOI.
+        same = [x for x in candidates if x.get("doi") == best["doi"]]
+        best["citations"] = max_int([x.get("citations") for x in same])
     return {"candidates": strip_raw(candidates), "best": strip_raw_one(best) if best else None, "best_raw": best}
 
 
@@ -422,7 +448,7 @@ def choose_best_candidate(ref: Dict[str, Any], candidates: List[Dict[str, Any]])
 
     def score(candidate: Dict[str, Any]) -> float:
         title_score = title_similarity(expected_title, candidate.get("title", "")) * 60
-        author_ok, _ = first_author_matches(expected_author, candidate.get("authors") or [])
+        author_ok, _ = first_author_matches(expected_author, candidate.get("authors") or [], (candidate.get("author_families") or [""])[0])
         author_score = 25 if author_ok else 0
         doi_score = 15 if expected_doi and normalize_doi(candidate.get("doi", "")) == expected_doi else 0
         candidate_year = safe_int(candidate.get("year"))
@@ -438,7 +464,8 @@ def choose_best_candidate(ref: Dict[str, Any], candidates: List[Dict[str, Any]])
 
     if not candidates:
         return None
-    return max(candidates, key=score)
+    exact = [c for c in candidates if expected_doi and normalize_doi(c.get("doi", "")) == expected_doi]
+    return max(exact or candidates, key=score)
 
 
 def strip_raw(candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -470,7 +497,7 @@ def verify_authenticity(ref: Dict[str, Any], best: Optional[Dict[str, Any]]) -> 
     if sim < 0.88:
         flags.append("TITLE_MISMATCH")
 
-    author_ok, matched_author = first_author_matches(expected_author, best.get("authors") or [])
+    author_ok, matched_author = first_author_matches(expected_author, best.get("authors") or [], (best.get("author_families") or [""])[0])
     checks.append({"name": "first_author_match", "status": "passed" if author_ok else "failed", "expected": expected_author, "matched": matched_author})
     if expected_author and not author_ok:
         flags.append("AUTHOR_MISMATCH")
@@ -656,14 +683,17 @@ def normalize_issn(value: str) -> str:
 def match_venue(name: str, issns: set, venues: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     norm_name = normalize_text(name)
     for venue in venues:
-        venue_issns = set(normalize_issn(v) for v in venue.get("issn") or [])
-        if issns and venue_issns and issns.intersection(venue_issns):
+        codes = {normalize_issn(v) for v in venue.get("issn", [])} - {""}
+        if codes & issns:
             return venue
+    if not norm_name:
+        return None
+    for venue in venues:
+        if issns and venue.get("issn"):
+            continue
         names = [venue.get("name", "")] + list(venue.get("aliases") or [])
-        for candidate in names:
-            candidate_norm = normalize_text(candidate)
-            if candidate_norm and (candidate_norm == norm_name or candidate_norm in norm_name or norm_name in candidate_norm):
-                return venue
+        if any(normalize_text(n) == norm_name for n in names):
+            return venue
     return None
 
 
@@ -709,7 +739,7 @@ def build_reverification(auth: Dict[str, Any], quotes: Dict[str, Any], quality: 
         "required": bool(triggers),
         "triggers": triggers,
         "all_flags": sorted(flags),
-        "rule": "重新走验真流程：缺 URL、仅 metadata、无权威凭据、DOI 不匹配任一出现即触发。"
+        "rule": "按 triggers 区分身份、引文与质量凭据缺口。未登记的期刊需补凭据，不据此否定文献存在。"
     }
 
 
@@ -839,6 +869,15 @@ def core_literature_entry(item: Dict[str, Any]) -> Dict[str, Any]:
         "id": item.get("id", ""),
         "title": matched.get("title") or item_input.get("title", ""),
         "first_author": first_author,
+        "authors": matched_authors,
+        "author_count": None if matched.get("authors_incomplete") else len(matched_authors) or None,
+        "author_families": matched.get("author_families") or [],
+        "first_author_family": (matched.get("author_families") or [""])[0] or "",
+        "volume": matched.get("volume"),
+        "issue": matched.get("issue"),
+        "pages": matched.get("pages"),
+        "quality_status": quality.get("status", "unknown"),
+        "verification_flags": reverification.get("all_flags", []),
         "year": matched.get("year"),
         "doi": doi,
         "url": url,
@@ -862,6 +901,7 @@ def accepted_for_scout(entry: Dict[str, Any]) -> bool:
         and entry.get("source_quality") in {"A", "B"}
         and entry.get("authority_signal")
         and entry.get("quality_basis")
+        and entry.get("authenticity_status") == "verified"
         and entry.get("doi_match") != "fail"
         and entry.get("title_author_match") == "pass"
         and entry.get("reverification_required") == "no"
@@ -997,6 +1037,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Verify literature authenticity, quote accuracy, and quality credentials.")
     parser.add_argument("input_json", help="JSON file containing a top-level 'references' array.")
     parser.add_argument("--out", default="literature-verification-report.json", help="Path for JSON report.")
+    parser.add_argument("--checkpoint", default="", help="逐条保存已完成结果供分批核验恢复")
     parser.add_argument("--markdown", default="", help="Optional Markdown report path.")
     parser.add_argument("--handoff", default="", help="Optional .workflow/scout_handoff.json path.")
     parser.add_argument("--workflow-stage", default="literature-scout", help="Stage name written into the handoff.")
@@ -1027,6 +1068,9 @@ def main() -> int:
         if not isinstance(ref, dict):
             continue
         results.append(verify_reference(ref, index, client, registry, args.contact_email, args.current_year, trace))
+        if args.checkpoint:
+            with Path(args.checkpoint).open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(results[-1], ensure_ascii=False) + "\n")
         time.sleep(0.2)
 
     report = {

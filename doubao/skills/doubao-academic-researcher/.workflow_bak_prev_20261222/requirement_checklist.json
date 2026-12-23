@@ -1,0 +1,61 @@
+{
+  "topic": "神经网络/机器学习与高分子科学交叉的前沿研究调研：所用模型、建模思路、创新点、优势与不足",
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "总结目前神经网络与高分子科学结合的前沿研究（整体图景与研究现状）",
+      "priority": "main",
+      "in_scope": "yes",
+      "carrier": "一、核心结论 + 六、主题章节（按任务范式分主题）",
+      "resolution": ""
+    },
+    {
+      "id": "R2",
+      "requirement": "说明这些研究用了哪些模型（模型族/网络结构/代表性方法）",
+      "priority": "main",
+      "in_scope": "yes",
+      "carrier": "六、主题章节各节内的模型梳理 + 模型-任务对照表",
+      "resolution": ""
+    },
+    {
+      "id": "R3",
+      "requirement": "说明研究思路（如何把高分子问题转成学习问题：表征、数据来源、训练与验证策略）",
+      "priority": "main",
+      "in_scope": "yes",
+      "carrier": "六、主题章节各节内的建模思路分析 + 四、研究视角与本文结构导航段",
+      "resolution": ""
+    },
+    {
+      "id": "R4",
+      "requirement": "提炼创新点（相较传统高分子建模范式的实质推进）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "六、主题章节小结 + 七、争议与开放问题中的推进脉络",
+      "resolution": ""
+    },
+    {
+      "id": "R5",
+      "requirement": "说明优势（为什么值得用、在哪些指标/场景上更优）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "六、主题章节各节对比表（caption 含结论）+ 小结",
+      "resolution": ""
+    },
+    {
+      "id": "R6",
+      "requirement": "说明不足（数据、泛化、可解释性、物理一致性等局限）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "七、争议与开放问题 + 九、局限性",
+      "resolution": ""
+    },
+    {
+      "id": "R7",
+      "requirement": "给出可研究方向（调研增值项，轻量给出）",
+      "priority": "secondary",
+      "in_scope": "yes",
+      "carrier": "八、可研究的方向",
+      "resolution": ""
+    }
+  ]
+}

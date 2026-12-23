@@ -2,13 +2,15 @@
 """Apply sparse value/formula edits to an original xlsx, retaining its formatting.
 
 Only for content edits with unchanged workbook geometry. The default saves a
-new local file without evaluating formulas or uploading it. Explicit
---publish-state and --name also import the saved original, optionally returning
-requested calculated values. Source files are never modified.
+new local file without evaluating formulas or uploading it. --read-range returns
+explicitly requested calculated values from a separate copy after saving.
+--publish-state and --name also import the saved original. Source files are never modified.
+Repeat --changes for JSON arrays or JSONL chunks; all edits share one save.
 """
 from __future__ import annotations
 
 import argparse
+import gc
 import hashlib
 from bisect import bisect_right
 import json
@@ -16,6 +18,7 @@ import math
 import os
 import re
 import sys
+import traceback
 import warnings
 import zipfile
 import posixpath
@@ -30,8 +33,8 @@ from openpyxl.cell.cell import MergedCell
 from openpyxl.utils.cell import coordinate_to_tuple, range_boundaries
 
 from _edit_scope import _in_scope, parse_scope
+from _lo_reuse import digest_file, dumps_stdout_json, output_file, publish_output
 from _xml_bytes import PatchXml
-from _lo_reuse import output_file, publish_output
 from sheet_data import check_cell_capacity, extract_span
 
 MAX_EDITS = 200000
@@ -80,13 +83,24 @@ def read_source(path, preserve_literal=False):
         validate_legacy_comments(package, names)
     if blocked:
         raise ValueError("源文件包含本工具不能保证保留的元素：" + ", ".join(blocked[:5]))
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        if preserve_literal:
-            from excel_load_workbook import load_workbook as load_literal_workbook
-            wb = load_literal_workbook(path)
-        else:
-            wb = load_workbook(path, data_only=False, keep_links=True, rich_text=True)
+    try:
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", UserWarning)
+            if preserve_literal:
+                from excel_load_workbook import load_workbook as load_literal_workbook
+                wb = load_literal_workbook(path)
+            else:
+                with open(path, 'rb') as source:
+                    wb = load_workbook(source, data_only=False, keep_links=True, rich_text=True)
+    except TypeError as exc:
+        if "'ref'" in str(exc) and (
+            'DataTableFormula' in str(exc)
+            or any('DataTableFormula' in line for line in traceback.format_tb(exc.__traceback__))
+        ):
+            raise ValueError('Data Table 缺少 ref，无法确定安全编辑范围；源文件未修改') from exc
+        raise
+    from excel_load_workbook import _BENIGN_OPENPYXL_WARNINGS
+    caught = [warning for warning in caught if str(warning.message).strip() not in _BENIGN_OPENPYXL_WARNINGS]
     if caught:
         wb.close()
         raise ValueError("读取源文件产生兼容性警告，拒绝有损保存：" + str(caught[0].message))
@@ -96,8 +110,12 @@ def read_source(path, preserve_literal=False):
 def special_formula_ranges(wb):
     result = {}
     for ws in wb:
-        result[ws.title] = [range_boundaries(c.value.ref) for c in ws._cells.values()
-                            if type(c.value).__name__ in ("DataTableFormula", "ArrayFormula")]
+        ranges = []
+        for c in ws._cells.values():
+            if type(c.value).__name__ in ("DataTableFormula", "ArrayFormula"):
+                ref = getattr(c.value, "ref", None)
+                ranges.append(range_boundaries(ref) if ref else (c.column, c.row, c.column, c.row))
+        result[ws.title] = ranges
     return result
 
 
@@ -214,11 +232,20 @@ def _tag_end(xml, start):
     raise ValueError("不完整的XML标签")
 
 
-def _cell_spans(xml, include_grid=False, include_children=True):
+def _cell_spans(xml, include_grid=False, include_children=True, target_addresses=None):
     """定位真实cell字节区间；只替换目标cell，其余XML逐字节保留。"""
     parser = expat.ParserCreate(namespace_separator="}")
     stack, cells, active = [], {}, []
     grid = {"rows": [], "columns": [], "data": None}
+    selected = set(target_addresses) if target_addresses is not None else None
+    seen = set() if selected is not None else cells
+    pending_columns = {}
+    previous_column = 0
+    if selected is not None:
+        for address in selected:
+            row, column = coordinate_to_tuple(address)
+            pending_columns.setdefault(row, set()).add(column)
+        pending_columns = {row: [sorted(columns), 0] for row, columns in pending_columns.items()}
 
     def span(attrs):
         begin = parser.CurrentByteIndex
@@ -232,7 +259,33 @@ def _cell_spans(xml, include_grid=False, include_children=True):
         record["end"] = (record["opening_end"] if record["self_closing"]
                          else _tag_end(xml, parser.CurrentByteIndex))
 
+    def select_cell(address):
+        nonlocal previous_column
+        if selected is None:
+            return True
+        seen.add(address)
+        row, column = coordinate_to_tuple(address)
+        if include_grid:
+            if row != int(grid["rows"][-1]["attrs"].get("r", "0")):
+                grid["insertion_error"] = "源XML单元格与所属行不一致"
+            elif column <= previous_column:
+                grid["insertion_error"] = "源XML列顺序异常，不能建立目标格"
+            previous_column = column
+        pending = pending_columns.get(row)
+        keep = address in selected
+        if include_grid and pending is not None:
+            columns, index = pending
+            while index < len(columns) and columns[index] < column:
+                keep = True
+                index += 1
+            if index < len(columns) and columns[index] == column:
+                keep = True
+                index += 1
+            pending[1] = index
+        return keep
+
     def start(name, attrs):
+        nonlocal previous_column
         local = name.rsplit('}', 1)[-1]
         if include_grid and local == "col" and attrs.get("style") is not None:
             grid["columns"].append(attrs)
@@ -242,10 +295,14 @@ def _cell_spans(xml, include_grid=False, include_children=True):
             grid["data"] = span(attrs)
         elif include_grid and local == "row" and stack == ["worksheet", "sheetData"]:
             grid["rows"].append(span(attrs))
+            previous_column = 0
         if local == "c" and stack[-2:] == ["sheetData", "row"]:
             addr = attrs.get("r", "").upper()
-            if not addr or addr in cells:
+            if not addr or addr in seen:
                 raise ValueError("源XML单元格坐标缺失或重复")
+            if not select_cell(addr):
+                stack.append(local)
+                return
             begin = parser.CurrentByteIndex
             end = _tag_end(xml, begin)
             tag = re.match(br"<([^\s/>]+)", xml[begin:end]).group(1)
@@ -291,9 +348,34 @@ def _cell_spans(xml, include_grid=False, include_children=True):
     return (cells, grid) if include_grid else cells
 
 
-def _insert_blank_cells(xml, addresses, default_styles, parsed=None):
-    """只在原布局内建立稀疏空格的XML节点，保留已有格和行属性。"""
+def _xml_element(prefix, name, text):
+    tag = prefix + name
+    return b"<" + tag + b">" + escape(text, {"\r": "&#13;"}).encode("utf-8") + b"</" + tag + b">"
+
+
+def _cell_payload(prefix, address, mode, value, style=0):
+    attributes = b' s="'+str(style).encode('ascii')+b'"' if style else b''
+    if mode == "formula":
+        payload = _xml_element(prefix, b"f", value[1:])
+    elif value is None:
+        payload = b""
+    elif isinstance(value, str):
+        attributes += b' t="inlineStr"'
+        encoded = XSTRING_LITERAL_PREFIX_RE.sub("_x005F_", value)
+        encoded = XML_INVALID_CHAR_RE.sub(lambda match: "_x{:04X}_".format(ord(match.group())), encoded)
+        text = escape(encoded, {"\r":"&#13;"}).encode("utf-8")
+        payload = b"<"+prefix+b'is><'+prefix+b't xml:space="preserve">'+text+b"</"+prefix+b"t></"+prefix+b"is>"
+    else:
+        attributes += b' t="b"' if isinstance(value, bool) else b' t="n"'
+        payload = b"<"+prefix+b"v>"+(b"1" if value is True else b"0" if value is False else str(value).encode("utf-8"))+b"</"+prefix+b"v>"
+    return b"<"+prefix+b'c r="'+address.encode("ascii")+b'"'+attributes+b">"+payload+b"</"+prefix+b"c>"
+
+
+def _cell_insertions(xml, changes, default_styles, parsed):
+    """生成基于原XML字节位置的完整cell插入片段，不先改变后续offset。"""
     cells, grid = parsed if parsed is not None else _cell_spans(xml, include_grid=True, include_children=False)
+    if grid.get("insertion_error"):
+        raise ValueError(grid["insertion_error"])
     data = grid["data"]
     if data is None:
         raise ValueError("工作表缺少sheetData，不能建立目标格")
@@ -316,19 +398,20 @@ def _insert_blank_cells(xml, addresses, default_styles, parsed=None):
     row_numbers = list(rows)
     column_numbers = {row: [col for col,_ in cs] for row,cs in row_cells.items()}
     needed = {}
-    for address in addresses:
+    for change in changes:
+        address = change[1]
         row, col = coordinate_to_tuple(address)
-        needed.setdefault(row, []).append((col, address))
+        needed.setdefault(row, []).append((col, change))
     insertions, replacements = {}, []
     for row, targets in sorted(needed.items()):
         record = rows.get(row)
         tag = record["tag"] if record else data["tag"]
         prefix = tag.rsplit(b":", 1)[0]+b":" if b":" in tag else b""
         payloads = []
-        for col, address in sorted(targets):
+        for col, change in sorted(targets):
+            address, mode, value = change[1:]
             style = default_styles.get(address, 0)
-            style_attr = b' s="'+str(style).encode('ascii')+b'"' if style else b''
-            payloads.append((col,b'<'+prefix+b'c r="'+address.encode('ascii')+b'"'+style_attr+b'/>'))
+            payloads.append((col, _cell_payload(prefix, address, mode, value, style)))
         if record and not record["self_closing"]:
             for col, payload in payloads:
                 index = bisect_right(column_numbers[row], col)
@@ -356,21 +439,21 @@ def _insert_blank_cells(xml, addresses, default_styles, parsed=None):
         replacements.append((data["start"], data["end"], opening[:-2]+b">"+payload+b"</"+data["tag"]+b">"))
     else:
         replacements.extend((at,at,b"".join(parts)) for at,parts in insertions.items())
-    chunks, cursor = [], 0
-    for begin, end, payload in sorted(replacements):
-        chunks.extend((xml[cursor:begin], payload))
-        cursor = end
-    chunks.append(xml[cursor:])
-    return b"".join(chunks)
+    return replacements
 
 
 def _patch_cells(xml, edits, default_styles=None, parsed=None):
-    spans = parsed[0] if parsed is not None else _cell_spans(xml, include_children=False)
+    targets = {address for _sheet, address, _mode, _value in edits}
+    spans = parsed[0] if parsed is not None else _cell_spans(
+        xml, include_children=False, target_addresses=targets)
     missing = [address for _sheet,address,_mode,_value in edits if address not in spans]
+    insertions = []
     if missing:
-        xml = _insert_blank_cells(xml, missing, default_styles or {}, parsed=parsed)
-        spans = _cell_spans(xml, include_children=False)
-    replacements = []
+        missing_set = set(missing)
+        insertions = _cell_insertions(xml, [edit for edit in edits if edit[1] in missing_set],
+                                      default_styles or {}, parsed)
+        edits = [edit for edit in edits if edit[1] not in missing_set]
+    replacements = list(insertions)
     for _sheet, addr, mode, value in edits:
         record = spans[addr]
         if record["unsupported"]:
@@ -380,11 +463,8 @@ def _patch_cells(xml, edits, default_styles=None, parsed=None):
         opening = xml[record["start"]:record["opening_end"]]
         opening = opening[:-2] if opening.endswith(b"/>") else opening[:-1]
         opening = re.sub(br'''\s+t\s*=\s*(["']).*?\1''', b"", opening)
-        def element(name, text):
-            name = prefix+name
-            return b"<"+name+b">"+escape(text, {"\r":"&#13;"}).encode("utf-8")+b"</"+name+b">"
         if mode == "formula":
-            payload = element(b"f", value[1:])
+            payload = _xml_element(prefix, b"f", value[1:])
         elif value is None:
             payload = b""
         elif isinstance(value, str):
@@ -397,7 +477,7 @@ def _patch_cells(xml, edits, default_styles=None, parsed=None):
             payload = b"<"+prefix+b'is><'+prefix+b't xml:space="preserve">'+text+b"</"+prefix+b"t></"+prefix+b"is>"
         else:
             opening += b' t="b"' if isinstance(value, bool) else b' t="n"'
-            payload = element(b"v", ("1" if value else "0") if isinstance(value, bool) else str(value))
+            payload = _xml_element(prefix, b"v", ("1" if value else "0") if isinstance(value, bool) else str(value))
         replacement = opening+b">"+payload+b"</"+tag+b">"
         replacements.append((record["start"], record["end"], replacement))
     chunks, cursor = [], 0
@@ -410,25 +490,95 @@ def _patch_cells(xml, edits, default_styles=None, parsed=None):
 
 def _invalidate_formula_caches(xml):
     """不猜依赖关系：清除各公式及数组 / Data Table 结果区的旧值，保留公式与格式。"""
-    cells = _cell_spans(xml)
+    parser = expat.ParserCreate(namespace_separator="}")
+    stack = []
     formula_cells, regions = set(), []
-    for addr, record in cells.items():
-        for child in record["children"]:
-            if child["name"] == "f":
-                formula_cells.add(addr)
-                attrs = child["attrs"]
-                if attrs.get("t") in ("array", "dataTable"):
-                    regions.append(range_boundaries(attrs["ref"]))
+    seen = set()
+    address = None
+
+    def start(name, attrs):
+        nonlocal address
+        local = name.rsplit('}', 1)[-1]
+        if local == "c" and stack[-2:] == ["sheetData", "row"]:
+            address = attrs.get("r", "").upper()
+            if not address or address in seen:
+                raise ValueError("源XML单元格坐标缺失或重复")
+            seen.add(address)
+        elif local == "f" and stack[-3:] == ["sheetData", "row", "c"]:
+            formula_cells.add(address)
+            if attrs.get("t") in ("array", "dataTable"):
+                ref = attrs.get("ref")
+                if ref:
+                    regions.append(range_boundaries(ref))
+        stack.append(local)
+
+    def end(name):
+        nonlocal address
+        if stack[-3:] == ["sheetData", "row", "c"]:
+            address = None
+        stack.pop()
+
+    def reject_doctype(*args):
+        raise ValueError("不接受含DTD的工作表XML")
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    parser.StartDoctypeDeclHandler = reject_doctype
+    parser.Parse(xml, True)
+    seen.clear()
     removals, cleared = [], set()
-    for addr, record in cells.items():
-        row, col = coordinate_to_tuple(addr)
-        if addr not in formula_cells and not any(
-                c1 <= col <= c2 and r1 <= row <= r2 for c1, r1, c2, r2 in regions):
-            continue
-        for child in record["children"]:
-            if child["name"] in ("v", "is"):
-                removals.append((child["start"], child["end"]))
-                cleared.add(addr)
+    parser = expat.ParserCreate(namespace_separator="}")
+    cache = None
+    clear_cell = False
+    cell_type_span = None
+    cell_cache_removed = False
+    cache_type_pattern = re.compile(rb'\s+t\s*=\s*(?:"e"|\'e\')')
+
+    def start_cache(name, attrs):
+        nonlocal address, cache, clear_cell, cell_type_span, cell_cache_removed
+        local = name.rsplit('}', 1)[-1]
+        if local == "c" and stack[-2:] == ["sheetData", "row"]:
+            address = attrs.get("r", "").upper()
+            clear_cell = address in formula_cells
+            if regions and not clear_cell:
+                row, col = coordinate_to_tuple(address)
+                clear_cell = any(c1 <= col <= c2 and r1 <= row <= r2
+                                 for c1, r1, c2, r2 in regions)
+            cell_type_span = None
+            cell_cache_removed = False
+            if clear_cell and attrs.get("t") == "e":
+                c_begin = parser.CurrentByteIndex
+                c_end = _tag_end(xml, c_begin)
+                match = cache_type_pattern.search(xml[c_begin:c_end])
+                if match is not None:
+                    cell_type_span = (c_begin + match.start(), c_begin + match.end())
+        elif clear_cell and local in ("v", "is") and stack[-3:] == ["sheetData", "row", "c"]:
+            begin = parser.CurrentByteIndex
+            cache = (begin, _tag_end(xml, begin), len(stack) + 1)
+        stack.append(local)
+
+    def end_cache(name):
+        nonlocal cache, clear_cell, cell_type_span, cell_cache_removed
+        if cache is not None and len(stack) == cache[2]:
+            begin, opening_end, _depth = cache
+            end_at = (opening_end if xml[opening_end - 2:opening_end] == b"/>"
+                      else _tag_end(xml, parser.CurrentByteIndex))
+            removals.append((begin, end_at))
+            cleared.add(address)
+            cell_cache_removed = True
+            cache = None
+        if stack[-3:] == ["sheetData", "row", "c"]:
+            if clear_cell and cell_type_span is not None and cell_cache_removed:
+                removals.append(cell_type_span)
+            clear_cell = False
+            cell_type_span = None
+            cell_cache_removed = False
+        stack.pop()
+
+    parser.StartElementHandler = start_cache
+    parser.EndElementHandler = end_cache
+    parser.StartDoctypeDeclHandler = reject_doctype
+    parser.Parse(xml, True)
     chunks, cursor = [], 0
     for begin, end in sorted(removals):
         chunks.append(xml[cursor:begin])
@@ -533,7 +683,9 @@ def _default_cell_styles(xml, missing, grid, style_count):
 
 def _patch_sheet_contents(xml, changes, style_count):
     """Parse the original grid once and apply the sparse content patches."""
-    parsed = _cell_spans(xml, include_grid=True, include_children=False)
+    targets = {address for _sheet, address, _mode, _value in changes}
+    parsed = _cell_spans(xml, include_grid=True, include_children=False,
+                         target_addresses=targets)
     spans, grid = parsed
     missing = [address for _sheet, address, _mode, _value in changes if address not in spans]
     default_styles = _default_cell_styles(xml, missing, grid, style_count)
@@ -578,7 +730,7 @@ def apply_edits(source, output, items, scope_items, lookup_spec=None):
         raise ValueError("output必须是不同于源文件且尚不存在的新文件")
     if not output.parent.is_dir():
         raise ValueError("output父目录不存在")
-    source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+    source_hash = digest_file(source)
     reads_original_text = lookup_spec is not None or (
         isinstance(items, list) and any(isinstance(item, dict) and 'extract' in item for item in items))
     wb = read_source(source, preserve_literal=True) if reads_original_text else read_source(source)
@@ -601,21 +753,61 @@ def apply_edits(source, output, items, scope_items, lookup_spec=None):
         edits = validate_edits(wb, items, scope_items)
         recalc_required = (any(c.data_type == "f" for ws in wb for c in ws._cells.values())
                            or any(mode == "formula" for _s, _a, mode, _v in edits))
+        style_count = len(wb._cell_styles)
+        wb.close()
+        wb = None
+        gc.collect()
         with output_file(output, mode=0o600) as (stream, directory):
-            cleared_caches = write_package(source, stream, edits, recalc_required, len(wb._cell_styles))
-            if hashlib.sha256(source.read_bytes()).hexdigest() != source_hash:
+            cleared_caches = write_package(source, stream, edits, recalc_required, style_count)
+            if digest_file(source) != source_hash:
                 raise ValueError("执行期间源文件发生变化，未生成交付文件")
             publish_output(stream, directory, output)
         result = {"status": "applied", "output": str(output), "edits": len(edits),
                   "source_sha256": source_hash,
                   "cleared_formula_cache_cells": len(cleared_caches),
                   "formula_cache": "invalidated" if recalc_required else "not_applicable",
-                  "calculated_values": "not_requested"}
+                  "calculated_values": "not_requested",
+                  "action": "编辑已保存，未修改区域直接继承原件；未要求核验时不新增逐格回读，按原交付契约继续。"}
         if lookup_counts is not None:
             result['lookup'] = lookup_counts
         return result
     finally:
-        wb.close()
+        if wb is not None:
+            wb.close()
+
+
+def read_change_files(files):
+    from excel_build_workbook import parse_json
+    items, seen = [], set()
+    for filename in files:
+        path = Path(filename)
+        resolved = path.resolve()
+        if resolved in seen:
+            raise ValueError('重复changes文件：{}'.format(path))
+        seen.add(resolved)
+        start_count = len(items)
+        with path.open(encoding='utf-8-sig') as stream:
+            if path.suffix.lower() == '.jsonl':
+                for line_number, line in enumerate(stream, 1):
+                    if not line.strip():
+                        continue
+                    location = '{}:{}'.format(path, line_number)
+                    item = parse_json(line, location)
+                    if not isinstance(item, dict):
+                        raise ValueError('{}：JSONL每行必须是一个编辑对象'.format(location))
+                    items.append(item)
+                    if len(items) > MAX_EDITS:
+                        raise ValueError('{}：changes合计超过{}项，未生成输出'.format(location, MAX_EDITS))
+            else:
+                chunk = parse_json(stream.read(), str(path))
+                if not isinstance(chunk, list) or any(not isinstance(item, dict) for item in chunk):
+                    raise ValueError('{}：changes必须是编辑对象的JSON数组'.format(path))
+                if len(items) + len(chunk) > MAX_EDITS:
+                    raise ValueError('{}：changes合计超过{}项，未生成输出'.format(path, MAX_EDITS))
+                items.extend(chunk)
+        if len(items) == start_count:
+            raise ValueError('{}：changes数据块为空，只补齐该块，不忽略或重写其余块'.format(path))
+    return items
 
 
 def main():
@@ -627,46 +819,70 @@ def main():
                'value保留JSON类型；formula才写公式。目标必须在原布局范围内；可补稀疏空格，'
                '未定义格继承无冲突的行/列默认样式。传统批注原样保留，控件VML不支持。'
                'output必须为新文件；默认只保存，公式缓存交由打开或导入引擎计算。'
-               '本次编辑后直接在线交付时，加--publish-state与--name；需要回复计算值才加--read-range。')
+               '需要计算值时同次追加全部--read-range，本地取值不上传；'
+               '本次编辑后直接在线交付时，加--publish-state与--name。')
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", required=True)
     inputs = parser.add_mutually_exclusive_group(required=True)
-    inputs.add_argument("--changes", help="JSON数组文件路径（不加@）；每项sheet/cell加value、formula或extract（源cell/start/end，同表同行原文，0起且end不含）")
+    inputs.add_argument("--changes", action="append", help="JSON数组或.jsonl文件路径（不加@），可重复，合并后只保存一次；每项sheet/cell加value、formula或extract")
     inputs.add_argument("--lookup", help="精确关联JSON规格；目标/来源范围、keys、columns、unique或all及明确overrides，一次关联并只写内容")
     parser.add_argument("--scope", action="append", required=True, help="允许改动范围，如'明细!B2'；可重复")
     parser.add_argument("--publish-state", help="显式选择保存后导入在线表格，持久回执JSON路径；省略时不上传")
     parser.add_argument("--name", help="本次在线表格标题，与--publish-state一起使用")
-    parser.add_argument("--read-range", action="append", dest="read_ranges", help="在线交付时一起返回所需计算值，如'汇总!B2:B3'；可重复")
+    parser.add_argument("--read-range", action="append", dest="read_ranges", help="保存后返回所需计算值，如'汇总!B2:B3'；可重复，合计最多16区/1000格，不隐式上传")
     args = parser.parse_args()
+    input_paths = args.changes or [args.lookup]
     if args.publish_state:
         if not args.name or not args.name.strip():
             parser.error("--publish-state requires a non-empty --name")
         state = Path(args.publish_state)
-        if (state.exists() or state.is_symlink() or not state.parent.is_dir()
-                or state.resolve() in {Path(path).resolve() for path in (args.source, args.output, args.changes or args.lookup)}):
+        lock = state.with_name(state.name + '.lock')
+        protected = {Path(path).resolve() for path in [args.source, args.output] + input_paths}
+        if (state.exists() or state.is_symlink() or lock.is_symlink()
+                or not state.parent.is_dir() or {state.resolve(), lock.resolve()} & protected):
             parser.error("--publish-state must be a new separate file in an existing directory; resume an existing import with excel_publish.py instead")
-        if args.read_ranges:
-            from excel_recalculate import _parse_read_ranges
-            try:
-                _parse_read_ranges(args.read_ranges)
-            except (ValueError, ImportError) as exc:
-                parser.error(str(exc))
-    elif args.name is not None or args.read_ranges:
-        parser.error("--name and --read-range require explicit --publish-state; local-only edits do not upload")
+    elif args.name is not None:
+        parser.error("--name requires explicit --publish-state; local-only edits do not upload")
+    if args.read_ranges:
+        from _excel_ranges import parse_read_ranges
+        try:
+            parse_read_ranges(args.read_ranges)
+        except (ValueError, ImportError) as exc:
+            parser.error(str(exc))
     try:
         if args.lookup:
             from excel_build_workbook import parse_json
-            spec = parse_json(Path(args.lookup).read_text(encoding='utf-8'), args.lookup)
+            spec = parse_json(Path(args.lookup).read_text(encoding='utf-8-sig'), args.lookup)
             result = apply_edits(args.source, args.output, None, args.scope, lookup_spec=spec)
         else:
-            items = json.loads(Path(args.changes).read_text(encoding="utf-8"))
+            items = read_change_files(args.changes)
             result = apply_edits(args.source, args.output, items, args.scope)
     except Exception as exc:
-        print(json.dumps({"status": "not_applied", "error": str(exc)}, ensure_ascii=False))
-        print("未生成交付文件，源文件未修改。按错误修正坐标/类型；兼容性或结构变更任务改用对应引擎，不重建源表或忽略警告。", file=sys.stderr)
+        action = ("未生成交付文件，源文件未修改。坐标或类型错误只修正本次输入；"
+                  "兼容性或结构不支持时，保留原件与changes/lookup，改用支持所需内容的已授权引擎；"
+                  "没有可用引擎时说明未完成部分，不反复重跑。不要删除源对象、改补丁器、"
+                  "忽略警告或另写ZIP/XML补丁绕过拒绝，也不重建源表。")
+        print(dumps_stdout_json({"status": "not_applied", "error": str(exc), "action": action}))
+        print(action, file=sys.stderr)
         return 3
+    if args.read_ranges and (not args.publish_state or result['status'] == 'unchanged'):
+        try:
+            from excel_recalculate import recalculate
+            calculation = recalculate(result.get('output') or result['source'], read_ranges=args.read_ranges)
+        except Exception as exc:
+            calculation = dict(status='failed', error=str(exc))
+        values_read = calculation.get('status') == 'recalculated' and calculation.get('read_status') == 'read'
+        response = dict(status='calculated' if values_read else 'calculation_incomplete',
+                        saved=result, calculation=calculation)
+        print(dumps_stdout_json(response))
+        if not values_read:
+            print('编辑阶段已结束，保留saved与calculation回执，不重做编辑。取值失败且已重算时只读calculation.output；'
+                  '缺少LibreOffice时不下载或安装引擎，不反复重跑，不另建预览替代链，按原契约交付并说明取值未完成。',
+                  file=sys.stderr)
+            return 4
+        return 0
     if result['status'] == 'unchanged':
-        print(json.dumps(result, ensure_ascii=False))
+        print(dumps_stdout_json(result))
         print('没有可写内容，未生成或导入文件；沿用已有原件，缺失来源按任务要求处理。', file=sys.stderr)
         return 0
     if args.publish_state:
@@ -677,8 +893,12 @@ def main():
             delivery = dict(status='publish_unknown', error=str(exc), state=str(Path(args.publish_state).absolute()))
         result = dict(status='edited_and_imported' if delivery.get('status') == 'imported' else 'saved_publish_incomplete',
                       saved=result, delivery=delivery)
-        print(json.dumps(result, ensure_ascii=False))
+        print(dumps_stdout_json(result))
         if result['status'] != 'edited_and_imported':
+            if delivery.get('status') == 'import_not_started' and delivery.get('import_started') is False:
+                action_text = delivery.get('action') or '本次尚未启动导入，请按 delivery 处理。'
+                print(f'编辑文件已保存，源文件未修改。{action_text}不重做编辑，保留输出与旧回执。', file=sys.stderr)
+                return 4
             guidance = '按delivery恢复取值或原导入任务；保留输出和状态文件'
             if (delivery.get('status') == 'values_unavailable'
                     and delivery.get('calculation', {}).get('status') == 'skipped_no_libreoffice'):
@@ -686,7 +906,7 @@ def main():
             print(f'编辑文件已保存，源文件未修改。{guidance}，不重做编辑或另建状态文件重导。', file=sys.stderr)
             return 4
         return 0
-    print(json.dumps(result, ensure_ascii=False))
+    print(dumps_stdout_json(result))
     print("已按源格式保存新文件；默认不上传、不取计算值，按所选交付形态使用output。", file=sys.stderr)
     return 0
 

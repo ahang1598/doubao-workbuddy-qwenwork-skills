@@ -164,7 +164,7 @@ def main() -> None:
                 "stage": "write",
                 "reason": "正文存在但未通过写作检查，只是未验收草稿，不能称完成。",
                 "failures": (draft_report or {}).get("failures", ["未运行 make write 检查"]),
-                "next": "按 failures 修正 paper_draft.md，重跑 make write。",
+                "next": "区分正文错误、解析异常和环境错误。只改确有错误的内容，同一错误重复两次先停止重试。",
             },
             1,
         )
@@ -253,8 +253,8 @@ def main() -> None:
             {
                 "status": "PASS",
                 "stage": "deliver",
-                "reason": "写作检查通过，终稿已生成，用户已跳过飞书交付。",
-                "lark": "skipped_by_user",
+                "reason": "写作检查通过，终稿已生成，本状态只确认 Markdown，外部导出的文件需另验。",
+                "lark": "not_requested",
             },
             0,
         )

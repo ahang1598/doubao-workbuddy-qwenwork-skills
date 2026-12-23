@@ -73,7 +73,7 @@ EMPTY_VERIFICATION_EVIDENCE = {
     "-",
     "—",
     "无",
-    "未知",
+    "未知", "网络检索", "已确认", "已核验",
     "待补",
     "待核验",
     "n/a",
@@ -245,6 +245,7 @@ def check_source_pool(path: Path, min_sources: int, require_url: bool) -> list[s
     incomplete: list[int] = []
     no_url: list[int] = []
     valid_rows: list[list[str]] = []
+    seen_ids, seen_sources = set(), set()
     if not missing_headers:
         for row_number, cells in enumerate(data_rows, start=1):
             values = {
@@ -277,6 +278,14 @@ def check_source_pool(path: Path, min_sources: int, require_url: bool) -> list[s
                 and evidence not in EMPTY_VERIFICATION_EVIDENCE
                 and (not require_url or row_number not in no_url)
             ):
+                source_id = values["ID"].casefold()
+                doi = re.search(r"10\.\d{4,9}/[-._;()/:A-Z0-9+]+", values["来源"]+" "+values["URL"], re.I)
+                identity = doi[0].rstrip(".").casefold() if doi else re.sub(r"\s+", "", values["来源"]).casefold()
+                if source_id in seen_ids or identity in seen_sources:
+                    failures.append(f"来源池第{row_number}行重复 ID、DOI 或题录，合并证据后再统计。")
+                    continue
+                seen_ids.add(source_id)
+                seen_sources.add(identity)
                 valid_rows.append(cells)
 
     if invalid_statuses:

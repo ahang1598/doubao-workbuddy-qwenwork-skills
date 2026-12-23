@@ -16,7 +16,7 @@ description: 英文学术论文正文写作。用于从想法、证据、材料�
 5. **文内引用 + References**：正文文献性判断必须挂文内引用（作者-年份或编号），文末必须有 References，按体例（默认 APA 7）。
 6. **正文连贯论述**：英文正文不用有序/无序列表；类别、变量、步骤改用表格。
 7. **正文干净**：正文不得残留验真中间字段（scout_handoff、code_trace、authority_signal 等）、占位符、AI 过程说明。
-8. **不碰门禁**：不修改 `scripts/` 下检查脚本、不改阈值、不注释检查、不手改 `.workflow/` 检查报告让流程通过。检查失败就改正文。
+8. **先诊断再修复**：严禁改检查脚本、降阈值或伪造报告。区分正文错误、解析异常、证据缺口、环境故障。核对来源后仅修正真实错误，不为过检替换正确文献或改动研究事实。同一对象同一原因连续失败两次停止原样重试，保留有效成果并如实报告。
 9. **交付只报三态**：完成度以 `make status` 结论为准，只报 PASS / BLOCKED / DRAFT_ONLY，不自我总结“已完成”。
 10. **不派子 Agent**：语义写作自己完成。
 
@@ -30,7 +30,7 @@ description: 英文学术论文正文写作。用于从想法、证据、材料�
 make
 ```
 
-`make` 默认等于 `make deliver`，沿依赖链自动检查：准备（含文献验真）→ 正文 → 交付飞书。**停在哪一步就按它打印的提示做那一步**，做完再运行一次 `make`。
+`make` 默认等于 `make deliver`，沿依赖链自动检查：准备（含文献验真）→ 正文 → 按目标交付。**停在哪一步就按它打印的提示做那一步**，做完再运行一次 `make`。
 
 单独运行某阶段：
 
@@ -44,6 +44,8 @@ make status    # 打印 PASS / BLOCKED / DRAFT_ONLY
 `OFFLINE=1`只适用于`needs_citation=no`的无引用任务。需要引用时必须完成联网验真，离线或联网降级会阻断prepare。交付目标只读取`.workflow/meta.json`中的`output_target`；不要用环境变量覆盖它。用户不要飞书时必须在prepare前把`output_target`设为`markdown_only`。
 
 用户、学校或期刊给出明确篇幅时，把`min_words`和`max_words`写入`.workflow/meta.json`，使后续`make deliver`和`make status`沿用同一合同。`MIN_WORDS`和`MAX_WORDS`只用于同一次make调用的临时覆盖，不作为跨命令状态。未设置时，由`check_draft.py`按`task_scope`和`paper_type`选择宽范围的完整性门槛；不得把摘要、单节、期刊论文和学位论文统一套同一上限。
+
+用户只规定整篇最低篇幅且无上限时，建议以最低值的 105%—110% 为写作目标。实际验收按用户原下限，不提高硬门槛。篇幅不足优先补充新证据、比较、机制和边界条件，避免重复摘要、局限或未来方向。明确上限或学校口径优先。
 
 ## 三阶段与产物
 
@@ -70,7 +72,7 @@ make status    # 打印 PASS / BLOCKED / DRAFT_ONLY
 }
 ```
 
-**`output_target` defaults to `markdown_only`**: the final draft is written to local `paper_final.md` and delivery is complete; no Feishu doc is created automatically. Only set `lark` when the user explicitly asks for a Feishu doc link, needs sharing/collaboration, or the paper is very long (>8000 words).
+默认 `markdown_only`。仅在用户明确要求写入飞书时选择 `lark`，分享意图和篇幅不构成授权。Word/PDF 等文件按 `shared/document-delivery.md` 导出并单独验收。正文任务可以单独复制本目录，保留目录内的 scripts、shared 和各写作指南。切勿复制其他任务的 .workflow。
 
 有明确篇幅要求时再增加数值字段，例如`"min_words": 4000`和
 `"max_words": 8000`；没有明确要求时省略。
@@ -90,16 +92,18 @@ make status    # 打印 PASS / BLOCKED / DRAFT_ONLY
 }
 ```
 
-脚本自动保护原稿中的编号、括号引用、数字及`preserve`字面锚点。任何含受保护引用、数字或preserve锚点的完整行只要发生改写，都必须把完整原行和完整新行写入`approved_changes`并记录理由与用户授权；片段、跨行拼接或不存在的上下文不能授权。该门禁只证明确定性字面信息及其所在行未被静默改写，不证明引用支持关系、因果、机制或方法解释正确，语言收尾后仍须按`paper-shape/references/polish.md`做语义保真复读。已有文本只改语法、行文或学术表达时，不进入本流程，转同级`paper-shape`。
+脚本自动保护原稿中的编号、括号引用、数字及`preserve`字面锚点。任何含受保护引用、数字或preserve锚点的完整行只要发生改写，都必须把完整原行和完整新行写入`approved_changes`并记录理由与用户授权；片段、跨行拼接或不存在的上下文不能授权。该门禁只证明确定性字面信息及其所在行未被静默改写，不证明引用支持关系、因果、机制或方法解释正确，语言收尾后仍须按`shared/polish.md`做语义保真复读。已有文本只改语法、行文或学术表达时，不进入本流程，转同级`paper-shape`。
 
 2. 需要引用时，在运行 `make prepare` 前先按 `subskill/literature-review-guide.md` 的范围、检索和筛选规则建立候选池，只完成候选选择，不写综述正文。把候选文献写入 `.workflow/candidates.json`（结构见 `scripts/references.sample.json`），每条至少含 title、first_author、url，尽量含 doi、container_title、year。`make prepare` 会调 verify_literature 联网核验真实性与质量凭据，只有 A/B 级进入 `verified_refs.json` 的 core_literature；正文综合在prepare通过后进行。核验方法见 `subskill/verification-guide.md`。
+
+英文候选按每批最多 5 条处理。相同候选与相同核验规则下复用当前工作目录内 7 天有效的已验真结果。核验前合并重复 DOI 的引文，保留原始题名。超时后先诊断，已完成的有效条目可复用。连续两次中断的条目作为批首重试时会暂停 60 秒。不要手工编辑缓存或检查报告。
 
 ### 写作阶段
 
 按需读取 subskill 各 guide 写英文正文到 `.workflow/paper_draft.md`：
 
-- 写完整论文、章节或实质性改写前，读取 `../paper-shape/references/structure.md`，先形成与材料和证据一致的论证骨架；不把内部骨架打印进正式正文。
-- 完整论文常见功能清单（不是固定顺序）：Title、Abstract、Keywords、Introduction、Literature Review、Theoretical/Conceptual Framework、Methodology、Analysis/Results/Findings、Discussion、Conclusion、References。实际顺序、合并和省略先服从 `structure.md` 推导的论证依赖，再服从目标期刊或用户模板。
+- 写完整论文、章节或实质性改写前，读取 `shared/structure.md`，先形成与材料和证据一致的论证骨架；不把内部骨架打印进正式正文。
+- 完整论文常见功能清单（不是固定顺序）：Title、Abstract、Keywords、Introduction、Literature Review、Theoretical/Conceptual Framework、Methodology、Analysis/Results/Findings、Discussion、Conclusion、References。实际顺序、合并和省略优先满足用户、学校和期刊明确模板，在其范围内按论证依赖安排。
 - 文献选择/综述：`subskill/literature-review-guide.md`
 - 理论框架：`subskill/theoretical-framework-guide.md`
 - 方法：`subskill/methodology-guide.md`
@@ -107,7 +111,7 @@ make status    # 打印 PASS / BLOCKED / DRAFT_ONLY
 - 结论：`subskill/conclusion-guide.md`
 - 摘要、关键词与全篇整合审查、语言收尾：`subskill/integration-review-guide.md`
 - 格式、标题、非英语术语、References、表格图：`subskill/format-guide.md`、`reference/*.md`
-- 正文完成后读取 `../paper-shape/references/polish.md` 做英文语言收尾，只修表达和段落节奏，不借收尾新增证据、结论或贡献。
+- 正文完成后读取 `shared/polish.md` 做英文语言收尾，只修表达和段落节奏，不借收尾新增证据、结论或贡献。
 
 写作硬约束（脚本会查）：只用 verified_refs 里的文献；章节顺序符合功能序；正文连贯不用列表；默认 APA 7，不得用编号脚注/Id./Ibid.；不残留验真中间字段。
 
@@ -127,6 +131,8 @@ make status    # 打印 PASS / BLOCKED / DRAFT_ONLY
 不得假设新建文档默认私有。未授权公开时，make不执行高风险权限写入，只用`lark-cli drive +permission-get-setting`读取`.workflow/lark_permission.json`；仅当`external_access=false`且`link_share_entity=closed`时继续，否则写失败`lark_check.json`并BLOCKED，等待用户针对该文档确认后另行收紧。只有用户已明确授权本次交付文档采用`anyone_readable`公网档位时，才可在本次make命令行显式传入`PUBLIC_LARK=1`；继承自环境的同名变量无效。该路径执行公开patch并再次读回验证。飞书文档保持学术风格，禁callout、彩色块、折叠块、emoji和装饰卡片。
 
 创建、权限读取、公开patch、正文fetch或check_lark失败时，make会先写可被`status.py`识别的失败`lark_check.json`，再输出`BLOCKED`，不得把原始shell错误当作交付结论。权限快照路径和解析后的`data.permission_public`会保留在成功报告中，供后续校验脚本接管。
+
+Markdown 的 PASS 只表示源稿通过。飞书失败时先读失败步骤和文档链接，写入结果不明时只重新读取已有文档，不另建或自动覆盖。不得沿用其他论文的工作目录。
 
 ## 三态交付口径
 

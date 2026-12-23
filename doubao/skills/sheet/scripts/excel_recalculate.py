@@ -8,10 +8,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-from datetime import date, time as datetime_time, timedelta
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -20,7 +18,7 @@ import time
 import uuid
 from pathlib import Path
 from typing import Tuple
-from _lo_reuse import OutputReuse, digest_file, publish_new_output, reuse_result
+from _lo_reuse import OutputReuse, digest_file, dumps_stdout_json, publish_new_output, reuse_result
 
 from excel_lo_runtime import (LO_START_FAILURE_MARKERS, get_soffice_env, profile_arg,
                               run_managed_process, soffice_detail, sweep_stale_profiles)
@@ -35,7 +33,12 @@ FAILURE_TIMEOUT = "timeout"
 FAILURE_MACRO = "macro_setup_failed"
 FAILURE_UNKNOWN = "recalc_failed"
 PROFILE_PREFIX = "excel-recalculate-profile-"
-MISSING_LIBREOFFICE_GUIDANCE = "后续步骤依赖计算值时，若本地工作簿因缺少 LibreOffice 无法重算，直接说明该部分未完成。禁止使用其他引擎进行计算校验。"
+MISSING_LIBREOFFICE_GUIDANCE = (
+    "后续步骤依赖计算值时，若本地工作簿因缺少 LibreOffice 无法重算，直接说明该部分未完成。禁止使用其他引擎进行计算校验。"
+    "严禁改用 Excel App、Excel COM / win32com / pywin32 / xlwings / "
+    "New-Object -ComObject Excel.Application、WPS、Numbers / AppleScript、"
+    "Python 公式计算库（formulas/xlcalculator/pycel）等替代计算或校验。"
+)
 
 RECALCULATE_MACRO = """<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
@@ -194,118 +197,20 @@ def _run_recalculation(target: Path, timeout: int) -> dict:
 def _parse_read_ranges(items):
     if items is None:
         return []
-    if not isinstance(items, (list, tuple)) or not 1 <= len(items) <= 16:
-        raise ValueError('read_ranges must contain 1 to 16 explicit sheet!A1:B2 ranges')
-    from openpyxl.utils.cell import range_boundaries
-    selections, count = [], 0
-    pattern = r"('(?:[^']|'')+'|[^'!]+)!(\$?[A-Za-z]{1,3}\$?[1-9][0-9]*(?::\$?[A-Za-z]{1,3}\$?[1-9][0-9]*)?)"
-    for item in items:
-        match = re.fullmatch(pattern, item) if isinstance(item, str) else None
-        if not match:
-            raise ValueError('read range must include a sheet and bounded A1 cells: {!r}'.format(item))
-        sheet, address = match.groups()
-        sheet = sheet[1:-1].replace("''", "'") if sheet.startswith("'") else sheet
-        address = address.replace('$', '').upper()
-        first_column, first_row, last_column, last_row = range_boundaries(address)
-        if not (1 <= first_column <= last_column <= 16384 and 1 <= first_row <= last_row <= 1048576):
-            raise ValueError('read range is reversed or exceeds Excel bounds: ' + item)
-        count += (last_column - first_column + 1) * (last_row - first_row + 1)
-        if count > 1000:
-            raise ValueError('read ranges exceed 1000 cells; request only the values needed next')
-        selections.append((sheet, address, (first_column, first_row, last_column, last_row)))
-    return selections
-
-
-def _range_read_groups(selections):
-    groups = []
-    for index, (sheet, _, bounds) in enumerate(selections):
-        for group in groups:
-            if group['sheet'] != sheet:
-                continue
-            previous = group['bounds']
-            merged = (min(previous[0], bounds[0]), min(previous[1], bounds[1]),
-                      max(previous[2], bounds[2]), max(previous[3], bounds[3]))
-            if (merged[2] - merged[0] + 1) * (merged[3] - merged[1] + 1) <= 1000:
-                group['bounds'] = merged
-                group['indices'].append(index)
-                break
-        else:
-            groups.append(dict(sheet=sheet, bounds=bounds, indices=[index]))
-    return groups
+    from _excel_ranges import parse_read_ranges
+    return parse_read_ranges(items)
 
 
 def _load_calculated_workbook(output):
-    """Load cached values lazily without modifying shared-string text."""
-    from openpyxl.cell.text import Text
-    from openpyxl.reader.excel import ExcelReader
-    from openpyxl.xml.constants import SHARED_STRINGS, SHEET_MAIN_NS
-    from openpyxl.xml.functions import iterparse
-
-    class CachedTextReader(ExcelReader):
-        def read_strings(self):
-            """Keep the serialized text for one-pass decoding when a cell is read."""
-            part = self.package.find(SHARED_STRINGS)
-            if part is None:
-                return
-            with self.archive.open(part.PartName.lstrip('/')) as source:
-                for _, node in iterparse(source):
-                    if node.tag == '{' + SHEET_MAIN_NS + '}si':
-                        self.shared_strings.append(Text.from_tree(node).content)
-                        node.clear()
-
-    reader = CachedTextReader(output, read_only=True, data_only=True, keep_links=False)
-    try:
-        reader.read()
-    except Exception:
-        reader.archive.close()
-        raise
-    return reader.wb
-
-
-def _decode_cached_text(value):
-    """Decode OOXML escapes once, preserving escaped literals and surrogate pairs."""
-    decoded = re.sub(r'_x([0-9A-Fa-f]{4})_', lambda match: chr(int(match.group(1), 16)), value)
-    return decoded.encode('utf-16-le', errors='surrogatepass').decode('utf-16-le')
+    from _excel_ranges import load_range_workbook
+    return load_range_workbook(output, data_only=True)
 
 
 def _read_calculated_ranges(output, selections):
+    from _excel_ranges import read_workbook_ranges
     workbook = _load_calculated_workbook(output)
     try:
-        missing = [sheet for sheet, _, _ in selections if sheet not in workbook.sheetnames]
-        if missing:
-            raise ValueError('requested sheet not found: ' + ', '.join(missing))
-        result = []
-        for sheet, address, bounds in selections:
-            first_column, first_row, last_column, last_row = bounds
-            result.append(dict(sheet=sheet, range=address, error_cells=[],
-                               values=[[None] * (last_column - first_column + 1)
-                                       for _ in range(last_row - first_row + 1)]))
-        for group in _range_read_groups(selections):
-            worksheet = workbook[group['sheet']]
-            worksheet.reset_dimensions()
-            first_column, first_row, last_column, last_row = group['bounds']
-            rows = worksheet.iter_rows(min_row=first_row, max_row=last_row,
-                                       min_col=first_column, max_col=last_column)
-            for row_number, row in enumerate(rows, first_row):
-                row_values = []
-                for cell in row:
-                    value = cell.value
-                    if isinstance(value, (date, datetime_time)):
-                        value = value.isoformat()
-                    elif isinstance(value, timedelta):
-                        value = dict(type='duration', seconds=value.total_seconds())
-                    elif isinstance(value, str) and cell.data_type == 's':
-                        value = _decode_cached_text(value)
-                    row_values.append(value)
-                for index in group['indices']:
-                    left, top, right, bottom = selections[index][2]
-                    if top <= row_number <= bottom:
-                        start, stop = left - first_column, right - first_column + 1
-                        result[index]['values'][row_number - top] = row_values[start:stop]
-                        result[index]['error_cells'].extend(
-                            dict(cell=cell.coordinate, value=cell.value)
-                            for cell in row[start:stop] if cell.data_type == 'e')
-        return result
+        return read_workbook_ranges(workbook, selections)
     finally:
         workbook.close()
 
@@ -315,7 +220,7 @@ def recalculate(filename, output=None, timeout=30, reuse=True, read_ranges=None)
     try:
         selections = _parse_read_ranges(read_ranges)
     except (ValueError, ImportError) as exc:
-        return reuse_result(dict(status='invalid_input', error=str(exc), output=None), reason='invalid_request')
+        return _recalculation_receipt(reuse_result(dict(status='invalid_input', error=str(exc), output=None), reason='invalid_request'))
     result = _recalculate(filename, output, timeout, reuse)
     if result.get('status') == 'recalculated':
         result.update(source=str(Path(filename).resolve()), output_role='values_only')
@@ -328,7 +233,39 @@ def recalculate(filename, output=None, timeout=30, reuse=True, read_ranges=None)
                 result.update(read_status='failed', read_error=str(exc))
             result['values_read_ms'] = round((time.monotonic() - read_started) * 1000, 3)
     result['elapsed_ms'] = round((time.monotonic() - started) * 1000, 3)
-    return result
+    return _recalculation_receipt(result)
+
+
+def _recalculation_receipt(result):
+    receipt = dict(result)
+    if receipt['status'] == 'recalculated':
+        if receipt.get('read_status') == 'failed':
+            receipt.update(exit_code=5, retry_without_change=False,
+                           action='重算已完成，但指定范围读取失败。保留并读取回执output副本，不重复重算；只恢复需要的读取，源文件未修改。')
+        else:
+            receipt.update(
+                exit_code=0,
+                action=(
+                    '直接复用ranges中的计算值；缺少其他必需值时只读output副本，不重复重算。'
+                    'output仅供取值，后续编辑仍使用source；交付载体由调用方按任务类型和用户授权决定。'
+                    '重算不新增上传授权或导入步骤，已完成导入时继续操作现有在线对象；纯版式微调无需重跑重算。'
+                ),
+            )
+    elif receipt['status'] == 'skipped_no_libreoffice':
+        receipt.update(exit_code=4, output=None, retry_without_change=False,
+                       action='本机缺少LibreOffice，本次重算未执行；不下载或安装引擎。'
+                              '可选预览跳过，不另建HTML镜像或浏览器截图链路。'
+                              + MISSING_LIBREOFFICE_GUIDANCE +
+                              '保存、导入和交付仍按原契约执行，不反复重跑、不用缓存冒充新结果。')
+    elif receipt.get('failure_kind') == FAILURE_TIMEOUT:
+        receipt.update(exit_code=3, output=None, retry_without_change=False,
+                       action='本次重算超时，源文件未修改；停止依赖该计算值的步骤并说明未完成。'
+                              '不因换输出路径、删缓存或加长超时重复重算；输入或相关运行条件实际变化后才恢复。'
+                              '保留本轮文件，未依赖这些值的操作按原契约继续。')
+    else:
+        receipt.update(exit_code=3, output=None, retry_without_change=False,
+                       action='重算未完成，源文件未修改。按返回原因处理；输入、参数或相关环境未修正时不重跑，保留本轮已完成文件。')
+    return receipt
 
 
 def _recalculate(filename, output, timeout, reuse):
@@ -421,21 +358,18 @@ def main():
     parser.set_defaults(reuse=True)
     args = parser.parse_args()
     result = recalculate(args.file, args.output, args.timeout, reuse=args.reuse, read_ranges=args.read_ranges)
-    print(json.dumps(result, ensure_ascii=False))
+    result = _recalculation_receipt(result)
     if result["status"] == "skipped_no_libreoffice":
         print("本机缺少 LibreOffice，本次公式重算未执行，源文件未修改。\n"
+              "不下载或安装引擎；可选预览直接跳过，不另建 HTML 镜像或浏览器截图链路。\n"
               "缺少 LibreOffice 只限制本地重算与格式转换，保存、导入和交付仍按原契约执行。\n"
               f"{MISSING_LIBREOFFICE_GUIDANCE}"
               "不把未重算的缓存值当作新结果，也不得声称已完成重算。\n"
-              "不反复重跑，不因缺少引擎而放弃表格交付。禁止使用其他引擎进行视觉校验。", file=sys.stderr)
-        return 4
-    if result["status"] != "recalculated":
-        print("重算未完成，源文件未修改。按返回原因处理；没有可用引擎时说明无法取得计算值。", file=sys.stderr)
-        return 3
-    if result.get('read_status') == 'failed':
-        print('重算已完成，但指定范围读取失败。保留并读取回执output副本，不重复重算。', file=sys.stderr)
-        return 5
-    return 0
+              "不反复重跑，不因缺少引擎改用 HTML / 图片替代表格交付。禁止使用其他引擎进行视觉校验。", file=sys.stderr, flush=True)
+    elif result['exit_code']:
+        print(result['action'], file=sys.stderr, flush=True)
+    print(dumps_stdout_json(result), flush=True)
+    return result['exit_code']
 
 
 if __name__ == "__main__":

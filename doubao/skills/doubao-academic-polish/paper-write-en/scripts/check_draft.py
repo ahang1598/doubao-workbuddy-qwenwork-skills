@@ -17,14 +17,17 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
-SHARED_SKILL_DIR = Path(__file__).resolve().parents[2] / "paper-shape"
-if str(SHARED_SKILL_DIR) not in sys.path:
-    sys.path.insert(0, str(SHARED_SKILL_DIR))
 
-from revision_guard import validate_revision
+def validate_revision(text: str, original: Path, contract: Path) -> tuple[list[str], dict[str, Any]]:
+    """普通引用检查不依赖修订模块。实质性修订缺少依赖时明确阻断。"""
+    if not (Path(__file__).resolve().with_name("revision_guard.py")).is_file():
+        return ["实质性修订缺少本目录的 scripts/revision_guard.py，请恢复完整目录后重试。"], {}
+    from revision_guard import validate_revision as check_revision
+    return check_revision(text, original, contract)
 
 
 # 验真中间字段，不得出现在正式论文正文/References 里。
@@ -51,7 +54,7 @@ PLACEHOLDER_PATTERNS = (
 
 YEAR_PATTERN = r"(?:(?:19|20)\d{2}[a-z]?|\bn\.?\s*d\.?)"
 REFERENCE_HEADING_PATTERN = (
-    r"(?im)^#{1,3}\s*(references|works cited|bibliography|reference list)\s*$"
+    r"(?im)^[ \t]*(?:#{1,3}[ \t]*)?(references|works cited|bibliography|reference list)[ \t]*$"
 )
 
 
@@ -79,14 +82,36 @@ def load_json_optional(path: str | None) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
+# S378: normalize for comparison only. Never rewrite author names in the paper.
+_NAME_PUNCT = str.maketrans({"‑": "-", "‐": "-", "–": "-", "’": "'", "‘": "'", "ʼ": "'"})
+_LETTER = r"[^\W\d_]"
+_NAME_WORD = rf"{_LETTER}(?:{_LETTER}|[-'’‘ʼ‐‑–])*"
+_PARTICLES = {"van", "von", "der", "den", "de", "da", "do", "dos", "das", "di",
+              "del", "della", "des", "du", "la", "le", "los", "las", "zu", "zur", "ter"}
+_CONNECTORS = {"and", "&", "for", "of", "the", "on", "in", "to"}
+
+
 def normalize_bibliographic_text(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+    # Keep Unicode letters and combining marks. Punctuation in titles is still a separator.
+    value = unicodedata.normalize("NFC", value).casefold()
+    return " ".join("".join(ch if ch.isalnum() or unicodedata.category(ch).startswith("M")
+                            else " " for ch in value).split())
+
+
+def _name_key(value: str) -> str:
+    value = unicodedata.normalize("NFC", value).translate(_NAME_PUNCT).casefold()
+    # A name-internal hyphen/apostrophe carries information, unlike title punctuation.
+    return " ".join("".join(ch if ch.isalnum() or ch in "-'" or unicodedata.category(ch).startswith("M")
+                            else " " for ch in value).split())
 
 
 def normalize_doi(value: str) -> str:
     value = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", value.strip(), flags=re.I)
     value = re.sub(r"^doi:\s*", "", value, flags=re.I)
-    return value.rstrip(".,;").casefold()
+    value = value.rstrip(".,;")
+    while value.endswith(")") and value.count(")") > value.count("("):
+        value = value[:-1]
+    return value.casefold()
 
 
 def normalize_year(value: str) -> str:
@@ -117,40 +142,67 @@ def extract_reference_entries(text: str, style: str) -> list[str]:
     return entries
 
 
-def extract_author_year_citations(text: str, style: str) -> list[tuple[str, str, str]]:
-    citations: list[tuple[str, str, str]] = []
-    group_pattern = rf"[\(（]([^()（）]*?{YEAR_PATTERN}[^()（）]*)[\)）]"
-    for group_match in re.finditer(group_pattern, text, flags=re.I):
-        raw_group = group_match.group(1)
-        for segment in re.split(r"\s*;\s*", raw_group):
-            if style == "apa7":
-                match = re.match(
-                    rf"\s*([A-Z][A-Za-z'& .-]+?(?:\s*\[[A-Z][A-Z0-9.-]+\])?),\s*({YEAR_PATTERN})",
-                    segment,
-                    flags=re.I,
-                )
-            else:
-                match = re.match(
-                    rf"\s*([A-Z][A-Za-z'& .-]+?)\s+({YEAR_PATTERN})",
-                    segment,
-                    flags=re.I,
-                )
-            if match:
-                citations.append((match.group(1).strip(), match.group(2), group_match.group(0)))
+def _narrative_author(prefix: str) -> tuple[str, int] | None:
+    """Read the name immediately before (year), stopping at prose or punctuation."""
+    prefix = re.sub(r"(?:\s*\[[^\[\]\n]{1,16}\])?(?:\s+et\s+al\.?)?$", "", prefix.rstrip(), flags=re.I)
+    tokens = list(re.finditer(r"[^\s,;:()（）]+", prefix))
+    if not tokens or tokens[-1].end() != len(prefix):
+        return None
+    selected: list[re.Match[str]] = []
+    for token in reversed(tokens[-12:]):
+        if selected and not prefix[token.end():selected[-1].start()].isspace():
+            break
+        word = token.group()
+        if word in _PARTICLES or word in _CONNECTORS:
+            if not selected:
+                return None
+        elif not (re.fullmatch(_NAME_WORD, word) and (
+            word[0].isupper() or word[0].lower() == word[0].upper()
+            or re.match(r"^[dl]['’]", word, flags=re.I)
+        )):
+            break
+        selected.append(token)
+    selected.reverse()
+    while len(selected) > 1 and selected[0].group().casefold() in (
+        _CONNECTORS | {"see", "as", "according", "by", "from", "unlike", "compare", "following", "also"}
+    ):
+        selected.pop(0)
+    if not selected or selected[0].group().casefold() in _CONNECTORS:
+        return None
+    start = selected[0].start()
+    return prefix[start:], start
 
-    narrative = re.compile(
-        r"\b([A-Z][A-Za-z'&.-]+"
-        r"(?:\s+(?:[A-Z][A-Za-z'&.-]+|and|for|of|the|on|in|to)){0,11})"
-        rf"(?:\s*\[[A-Z][A-Z0-9.-]+\])?(?:\s+et al\.?)?\s*[\(（]({YEAR_PATTERN})[\)）]",
-    )
-    for match in narrative.finditer(text):
-        item = (match.group(1).strip(), match.group(2), match.group(0))
-        if item not in citations:
-            citations.append(item)
+
+def extract_author_year_citations(text: str, style: str) -> list[tuple[str, str, str]]:
+    text = unicodedata.normalize("NFC", text)
+    citations: list[tuple[str, str, str]] = []
+    separator = r"\s*,\s*" if style == "apa7" else r"\s+"
+    name = rf"{_LETTER}[\w'’‘ʼ‐‑–& .\t\n-]*?(?:\s*\[[\w.-]+\])?"
+    parenthetical = re.compile(rf"\s*({name}){separator}({YEAR_PATTERN})(?!\w)", re.I)
+    for group in re.finditer(r"[（(]([^()（）]*)[）)]", text):
+        inner = group.group(1).strip()
+        if re.fullmatch(YEAR_PATTERN, inner, flags=re.I):
+            # Bounded look-behind avoids traversing the whole paper for every year.
+            offset = max(0, group.start() - 256)
+            # A preceding title or heading cannot be part of the next author's name.
+            prefix = text[offset:group.start()]
+            for boundary in re.finditer(r"(?m)^#{1,6}[ \t]+[^\n]*\n|\n[ \t\r]*\n", prefix):
+                last = boundary.end()
+                offset = group.start() - len(prefix) + last
+            found = _narrative_author(text[offset:group.start()])
+            if found:
+                author, start = found
+                citations.append((author, inner, text[offset + start:group.end()]))
+            continue
+        for segment in re.split(r"[;；]", inner):
+            match = parenthetical.match(segment)
+            if match:
+                citations.append((match.group(1).strip(), match.group(2), group.group(0)))
     return citations
 
 
 def extract_mla_citations(text: str) -> list[tuple[str, str]]:
+    text = unicodedata.normalize("NFC", text)
     citations: list[tuple[str, str]] = []
     for match in re.finditer(r"[\(（]([^()（）]{1,180})[\)）]", text):
         inner = match.group(1).strip()
@@ -171,11 +223,11 @@ def extract_mla_citations(text: str) -> list[tuple[str, str]]:
             continue
         has_locator = bool(re.search(r"\d+\s*$", inner))
         is_qtd = bool(re.match(r"^qtd\.\s+in\s+", inner, flags=re.I))
-        if quoted or has_locator or is_qtd or re.fullmatch(r"[A-Z][A-Za-z'-]+", key):
+        if quoted or has_locator or is_qtd or (re.fullmatch(_NAME_WORD, key) and key[0].isupper()):
             citations.append((key, match.group(0)))
             continue
         parts = key.split()
-        connectors = {"and", "for", "of", "the", "on", "in", "to"}
+        connectors = _CONNECTORS | _PARTICLES
         if len(parts) >= 2 and all(
             part.casefold() in connectors or part[:1].isupper()
             for part in parts
@@ -220,42 +272,47 @@ def is_institutional_author(author: str) -> bool:
 
 
 def author_family_name(author: str) -> str:
-    normalized = normalize_bibliographic_text(author)
-    if not normalized:
-        return ""
+    """Prefer inverted names. For display names keep hyphens and surname particles."""
     if "," in author:
-        return normalize_bibliographic_text(author.split(",", 1)[0]).split()[-1]
-    return normalized.split()[-1]
+        return _name_key(author.split(",", 1)[0])
+    words = _name_key(author).split()
+    if not words:
+        return ""
+    i = len(words) - 1
+    while i and words[i - 1] in _PARTICLES:
+        i -= 1
+    return " ".join(words[i:])
 
 
-def author_matches_reference(expected_author: str, entry: str) -> bool:
-    expected_norm = re.sub(
-        r"^the\s+",
-        "",
-        normalize_bibliographic_text(expected_author),
-    )
-    if not expected_norm:
+def _leading_surname(entry: str) -> str:
+    # In APA/Chicago/MLA the first author is inverted. The comma supplies
+    # a surname boundary even for multiword surnames without particles.
+    raw = re.sub(r"^(?:\[\d+\]|\d+[.)])\s*", "", entry.strip())
+    first = re.split(r"\s*[（(]|\.\s+|,", raw, maxsplit=1)[0]
+    return _name_key(re.split(r"\s+(?:and|&)\s+", first, maxsplit=1, flags=re.I)[0])
+
+
+def author_matches_reference(expected_author: str, entry: str, family: str = "") -> bool:
+    if not _name_key(expected_author):
         return False
-    raw_entry = re.sub(
-        r"^(?:\[\d+\]|\d+[.)])\s*",
-        "",
-        entry.strip(),
-    )
-    entry_norm = normalize_bibliographic_text(raw_entry)
-    entry_norm = re.sub(r"^the\s+", "", entry_norm)
     if is_institutional_author(expected_author):
-        return bool(
-            re.match(rf"^{re.escape(expected_norm)}(?:\b|[,.])", entry_norm)
-        )
-    family = author_family_name(expected_author)
-    if not family:
+        expected = re.sub(r"^the ", "", normalize_bibliographic_text(expected_author))
+        raw = re.sub(r"^(?:\[\d+\]|\d+[.)])\s*", "", entry.strip())
+        leading = re.sub(r"^the ", "", normalize_bibliographic_text(re.split(
+            r"\s*[（(]|\.\s+|,", raw, maxsplit=1)[0]))
+        return leading == expected
+    leading = _leading_surname(entry)
+    if not leading:
         return False
-    leading_author = normalize_bibliographic_text(
-        raw_entry.split(",", 1)[0]
-        if "," in raw_entry
-        else raw_entry.split(" ", 1)[0]
-    )
-    return leading_author == family or leading_author.endswith(f" {family}")
+    if family or "," in expected_author:
+        return leading == (_name_key(family) or author_family_name(expected_author))
+    # Full display names do not mark the boundary between given and family
+    # names. Accept a complete suffix from the inverted reference, never
+    # a fragment of a hyphenated or particle-prefixed surname.
+    display = _name_key(expected_author)
+    inferred = author_family_name(expected_author)
+    return (leading == inferred or leading == display or
+            (display.endswith(" " + leading) and leading.endswith(" " + inferred)))
 
 
 def reference_year(entry: str) -> str:
@@ -263,8 +320,19 @@ def reference_year(entry: str) -> str:
     return normalize_year(match.group(0)) if match else ""
 
 
-def reference_title(entry: str) -> str:
+def reference_title(entry: str, style: str = "apa7") -> str:
     without_url = re.sub(r"https?://\S+", "", entry)
+    if style == "mla9":
+        # MLA places the article/book title before publisher and date.
+        quoted = re.search(r'["“]([^"”]+)["”]', without_url)
+        if quoted:
+            return normalize_bibliographic_text(quoted.group(1))
+        book = re.search(r"\*([^*]+)\*", without_url)
+        if book:
+            return normalize_bibliographic_text(book.group(1))
+        parts = re.split(r"\.\s+", without_url, maxsplit=2)
+        if len(parts) >= 2:
+            return normalize_bibliographic_text(parts[1])
     year_match = re.search(YEAR_PATTERN, without_url, flags=re.I)
     if year_match:
         tail = without_url[year_match.end():].lstrip(" ).,")
@@ -273,71 +341,91 @@ def reference_title(entry: str) -> str:
     return normalize_bibliographic_text(parts[1]) if len(parts) > 1 else ""
 
 
-def reference_matches_verified(entry: str, item: dict[str, Any]) -> bool:
-    title_norm = normalize_bibliographic_text(str(item.get("title") or ""))
-    author = str(item.get("first_author") or "").strip()
-    expected_year = normalize_year(str(item.get("year") or "n.d."))
-    expected_doi = normalize_doi(str(item.get("doi") or ""))
+def _entry_dois(entry: str) -> set[str]:
+    return {normalize_doi(v) for v in re.findall(r"10\.\d{4,9}/[-._;()/:A-Z0-9+]+", entry, re.I)}
 
-    if not title_norm or reference_title(entry) != title_norm:
+
+def _matches_title(entry: str, item: dict[str, Any], style: str) -> bool:
+    # Compare against the WHOLE verified title. A period inside it is not a delimiter.
+    expected = normalize_bibliographic_text(str(item.get("title") or ""))
+    if not expected:
         return False
-    if not author_matches_reference(author, entry):
-        return False
-    actual_year = reference_year(entry)
-    if not actual_year or actual_year[:4] != expected_year[:4]:
-        return False
-    if expected_doi:
-        dois = {
-            normalize_doi(value)
-            for value in re.findall(r"10\.\d{4,9}/[-._;()/:A-Z0-9]+", entry, flags=re.I)
-        }
-        if expected_doi not in dois:
+    if style == "mla9":
+        if reference_title(entry, style) == expected:
+            return True
+        tail = re.split(r"\.\s+", entry, maxsplit=1)[-1]
+    else:
+        match = re.search(YEAR_PATTERN, entry, re.I)
+        if not match:
             return False
-    return True
+        tail = entry[match.end():].lstrip(" ).,")
+    # Require an actual title boundary, never a partial-word or arbitrary substring hit.
+    for end in re.finditer(r"""[.!?](?:["'”’*]+)?(?=\s|$)|$""", tail):
+        candidate = normalize_bibliographic_text(tail[:end.start()])
+        if candidate == expected:
+            return True
+        if len(candidate) > len(expected):
+            break
+    return False
 
 
-def citation_author_matches(citation_author: str, expected_author: str) -> bool:
-    citation_norm = normalize_bibliographic_text(
-        re.sub(r"\bet\s+al\.?", "", citation_author, flags=re.I)
-    )
-    citation_norm = re.sub(r"^the\s+", "", citation_norm)
-    expected_norm = re.sub(
-        r"^the\s+",
-        "",
-        normalize_bibliographic_text(expected_author),
-    )
-    if citation_norm == expected_norm:
-        return True
-    if is_institutional_author(expected_author):
+def reference_matches_verified(entry: str, item: dict[str, Any], style: str = "apa7") -> bool:
+    doi = normalize_doi(str(item.get("doi") or ""))
+    if _entry_dois(entry) != ({doi} if doi else set()):
         return False
-    family = author_family_name(expected_author)
-    first_cited_author = re.split(r"\s+(?:and|&)\s+|,", citation_norm, maxsplit=1)[0].strip()
-    return bool(
-        family
-        and (
-            first_cited_author == family
-            or first_cited_author.split(" ", 1)[0] == family
-        )
-    )
+    actual = reference_year(entry)
+    year = normalize_year(str(item.get("year") or "n.d."))
+    return bool(actual and actual[:4] == year[:4]
+                and _matches_title(entry, item, style)
+                and author_matches_reference(str(item.get("first_author") or ""), entry,
+                                             str(item.get("first_author_family") or "")))
+
+
+def _apa_issue(raw: str, author: str, year: str, item: dict[str, Any], family: str) -> str:
+    """Only enforce known authorship. Suppress uncertain inferences for incomplete metadata."""
+    n = item.get("author_count")
+    if not isinstance(n, int) or n < 1 or is_institutional_author(str(item.get("first_author") or "")):
+        return ""
+    narrative = not raw.startswith(("(", "（"))
+    head = raw.rsplit("(", 1)[0].rsplit("（", 1)[0].strip() if narrative else author
+    short = bool(re.search(r"\bet\s+al\.?(?:\s|$)", head, re.I))
+    names = re.split(r"\s+and\s+|\s*&\s*|,\s*", head, flags=re.I)
+    if n >= 3 and not short:
+        return f"{family} ({year}) 有 {n} 位作者，APA 7 文内引用应包含 et al."
+    if n < 3 and short:
+        return f"{family} ({year}) 仅有 {n} 位作者，不能使用 et al."
+    if n == 1 and len(names) > 1:
+        return f"{family} ({year}) 单作者引文出现额外作者。"
+    if n == 2:
+        if len(names) != 2 or (narrative and "&" in head) or (not narrative and "&" not in head):
+            return f"{family} ({year}) 需列出两位作者，叙述式用 and，括号式用 &。"
+        families = item.get("author_families") or []
+        if len(families) == 2 and families[1] and _name_key(names[1]) != _name_key(families[1]):
+            return f"{family} ({year}) 第二作者与已核验题录不符。"
+    return ""
+
+
+def citation_author_matches(citation_author: str, expected_author: str, family: str = "") -> bool:
+    # Split before normalization: '&' and 'et al.' must not become part of the surname.
+    raw = re.sub(r"\s+et\s+al\.?\s*$", "", citation_author.strip(), flags=re.I)
+    if not _name_key(raw) or not _name_key(expected_author):
+        return False
+    if is_institutional_author(expected_author):
+        return (re.sub(r"^the ", "", normalize_bibliographic_text(raw)) ==
+                re.sub(r"^the ", "", normalize_bibliographic_text(expected_author)))
+    first = re.split(r"\s+and\s+|&|,", raw, maxsplit=1, flags=re.I)[0]
+    cited = _name_key(first)
+    if family:
+        return cited == _name_key(family)
+    return cited in {_name_key(expected_author), author_family_name(expected_author)}
 
 
 def mla_key_matches_record(key: str, record: dict[str, Any]) -> bool:
     item = record["item"]
     key_norm = normalize_bibliographic_text(key)
-    expected_author = str(item.get("first_author") or "")
-    expected_author_norm = re.sub(
-        r"^the\s+",
-        "",
-        normalize_bibliographic_text(expected_author),
-    )
     title_norm = normalize_bibliographic_text(str(item.get("title") or ""))
-    if key_norm == expected_author_norm:
-        return True
-    if not is_institutional_author(expected_author):
-        family = author_family_name(expected_author)
-        if key_norm.split(" ", 1)[0] == family:
-            return True
-    return len(key_norm) >= 4 and key_norm in title_norm
+    return (citation_author_matches(key, str(item.get("first_author") or ""), record.get("family", ""))
+            or (len(key_norm) >= 4 and key_norm in title_norm))
 
 
 def check_reference_traceability(
@@ -358,19 +446,29 @@ def check_reference_traceability(
 
     records: list[dict[str, Any]] = []
     unmatched: list[str] = []
+    by_doi: dict[str, list[dict]] = {}
+    for item in core:
+        if isinstance(item, dict):
+            by_doi.setdefault(normalize_doi(str(item.get("doi") or "")), []).append(item)
     for entry in entries:
+        keys = _entry_dois(entry)
+        pool = by_doi.get(next(iter(keys), ""), []) if len(keys) <= 1 else []
         matches = [
-            item for item in core
-            if isinstance(item, dict) and reference_matches_verified(entry, item)
+            item for item in pool
+            if isinstance(item, dict) and reference_matches_verified(entry, item, style)
         ]
         if len(matches) != 1:
-            unmatched.append(entry[:160])
+            detail = "DOI 缺失或冲突" if not pool else "作者、年份或完整题名需复核"
+            if keys and len(pool) == 1 and not _matches_title(entry, pool[0], style):
+                detail = "DOI 已定位，题名可能有差异或解析失败，保留原文复核"
+            unmatched.append(detail + " " + entry[:160])
             continue
         records.append(
             {
                 "entry": entry,
                 "item": matches[0],
                 "citation_year": reference_year(entry),
+                "family": _leading_surname(entry),
             }
         )
     if unmatched:
@@ -385,19 +483,23 @@ def check_reference_traceability(
     cited_record_ids: set[int] = set()
     if style in {"apa7", "chicago18_author_date"}:
         for author_value, year_value, raw in extract_author_year_citations(body, style):
-            author = normalize_bibliographic_text(re.sub(r"\s*\[[^\]]+\]", "", author_value))
-            author = institutional_aliases.get(author, author)
-            author = re.sub(r"^the\s+", "", author)
+            author = re.sub(r"\s*\[[^\]]+\]", "", author_value)
+            author = institutional_aliases.get(normalize_bibliographic_text(author), author)
             year = normalize_year(year_value)
             matches = [
                 index for index, record in enumerate(records)
                 if record["citation_year"] == year
-                and citation_author_matches(author, str(record["item"].get("first_author") or ""))
+                and citation_author_matches(author, str(record["item"].get("first_author") or ""), record["family"])
             ]
             if len(matches) != 1:
                 missing_in_bibliography.append(raw)
             else:
                 cited_record_ids.add(matches[0])
+                record = records[matches[0]]
+                if style == "apa7":
+                    issue = _apa_issue(raw, author, year, record["item"], record["family"])
+                    if issue and issue not in failures:
+                        failures.append(issue)
     elif style == "mla9":
         for key, raw in extract_mla_citations(body):
             matches = [
@@ -420,7 +522,7 @@ def check_reference_traceability(
     ]
     if uncited_entries:
         failures.append(
-            "References 含未被正文引用的条目："
+            "未能在正文中匹配以下条目，请复核姓名、年份和解析结果，勿仅为通过检查而替换文献："
             + " | ".join(uncited_entries[:5])
         )
 
@@ -545,9 +647,36 @@ def check_no_lists(text: str, failures: list[str]) -> None:
         )
 
 
-def count_words(text: str) -> int:
-    body = re.split(r"(?im)^#{1,3}\s*references\s*$", text)[0]
-    return len(re.findall(r"[A-Za-z][A-Za-z'-]*", body))
+def _words(text: str) -> int:
+    return len(re.findall(r"[^\W\d_]+(?:[’'‑-][^\W\d_]+)*", unicodedata.normalize("NFC", text)))
+
+
+def count_words(text: str, scope: str = "full_paper") -> int:
+    """Count prose in the Markdown source. Abstract-only and table-only tasks are separate."""
+    body = re.split(REFERENCE_HEADING_PATTERN, text)[0]
+    if scope != "full_paper":
+        return _words(body)
+    kept = []
+    skip = False
+    for line in body.splitlines():
+        clean = line.strip().strip("*").strip()
+        heading = re.match(r"^#{1,6}\s+(.+)", clean)
+        label = (heading[1] if heading else clean).strip("* ").casefold()
+        if re.fullmatch(r"(?:appendix|appendices)(?:\s+.*)?", label) and (heading or len(label)<14):
+            break
+        if label in {"contents", "table of contents", "abstract"}:
+            skip = True
+            continue
+        if re.match(r"^(?:key\s*words|abstract)\s*[*:—]", label):
+            skip = False
+            continue
+        if heading or re.fullmatch(r"(?:1[. ]+)?introduction", label):
+            skip = False
+            continue
+        if skip or clean.startswith(("|", "[^", "![")) or re.match(r"^(?:Table|Figure)\s+\d+\b", clean):
+            continue
+        kept.append(line)
+    return _words("\n".join(kept))
 
 
 def resolve_word_limits(
@@ -587,6 +716,10 @@ def resolve_word_limits(
         )
     else:
         maximum = explicit_max if explicit_max is not None else default_max
+    if meta_min in (None, "") and explicit_min is None and maximum < minimum:
+        minimum = 1
+    if meta_max in (None, "") and explicit_max is None and maximum < minimum:
+        maximum = max(minimum * 2, default_max)
     if minimum < 0 or maximum < 1 or minimum > maximum:
         raise ValueError(f"invalid word limits: min={minimum}, max={maximum}")
     return minimum, maximum
@@ -629,7 +762,7 @@ def validate(
         )
 
     lines = nonempty_lines(text)
-    word_count = count_words(text)
+    word_count = count_words(text, norm(meta.get("task_scope", "full_paper")))
     if word_count < min_words:
         failures.append(f"正文词数 {word_count}，低于下限 {min_words}；还需补约 {min_words - word_count} 词的实质内容")
     if word_count > max_words:
@@ -659,10 +792,13 @@ def validate(
             )
             failures.extend(revision_failures)
 
+    if not needs_citation and (re.search(REFERENCE_HEADING_PATTERN, text)
+                               or (style != "mla9" and has_in_text_citation(text, style))):
+        failures.append("检测到引用或文献表，需核对 needs_citation 并完成来源核验，勿删除正确引用。")
     if needs_citation:
         has_ref_section = any(strip_markdown_heading(l).lower() in
                               {"references", "works cited", "bibliography", "notes", "reference list"} for l in lines)
-        has_in_text = has_in_text_citation(text, style)
+        has_in_text = has_in_text_citation(re.split(REFERENCE_HEADING_PATTERN, text)[0], style)
         if not has_ref_section:
             failures.append("需要引用但正文缺少 References 段。")
         if not has_in_text:
@@ -674,6 +810,8 @@ def validate(
         "mode": mode,
         "citation_style": style,
         "word_count": word_count,
+        "body_word_count": word_count,
+        "total_word_count": _words(text),
         "min_words": min_words,
         "max_words": max_words,
         "headings": extract_headings(text)[:20],
@@ -690,7 +828,10 @@ def validate(
         "result": result,
     }
     if failures:
-        payload["fix"] = "按 failures 修正 .workflow/paper_draft.md，再重跑 make write。"
+        payload["fix"] = "按 failures 核对实际错误后再运行 make write。"
+        if any("引用" in issue or "References" in issue or "匹配" in issue for issue in failures):
+            payload["fix"] += ("引用匹配失败时核对原文、题录和已核验来源，只改确有错误的内容。"
+                               "若原引用正确，保留原文并报告解析异常，不要反复换文献。")
     return payload
 
 

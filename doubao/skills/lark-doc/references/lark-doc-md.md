@@ -70,9 +70,20 @@ Markdown 格式支持通过 URL 插入网络图片，图片将自动从 HTTP 下
 
 目前不支持将 Base64 Data URI（如 `data:image/png;base64,...`）直接作为 Markdown 图片地址传入；如仅有 Base64 数据，请先解码为本地图片文件，再使用上述 `@./...` 路径上传。
 
-## Markdown 不支持的 Block 类型
+## 什么时候需要读 XML 规范
 
-非原生 Markdown 语法的内容（如下划线、高亮框(Callout)、勾选框、多维表格、画板、思维导图、电子表格、网格布局、引用(@文档/@人)、按钮、日期提醒、行内文件、文字颜色/背景色、同步块等）采用 XML 语法表示，详见 [`lark-doc-xml.md`](lark-doc-xml.md)。
+原生 Markdown 能完整表达所需内容时，直接使用 Markdown。需要创建或保留以下组件时，先读 [XML 语法规范](lark-doc-xml.md) 的对应章节，**保持 `--doc-format markdown`，只在正文对应位置嵌入 XML 标签**。
+
+| 需要实现或保留的效果 | 对应的 XML 标签 |
+| --- | --- |
+| 复杂表格，需合并单元格、指定列宽或嵌入组件 | `<table>`、`<colgroup>`、`<col>`、`<th>`、`<td>` |
+| 分栏排版或调整栏宽 | `<grid>`、`<column>` |
+| 新建或复制可编辑画板 | `<whiteboard>`，新建用 `type`，复制用原画板的 `token` |
+| 新建或复制电子表格（Sheet） | `<sheet>` |
+| 嵌入交互式 HTML 内容块 | `<html5-block>` |
+
+改写原文时，禁止为了使用 Markdown 而简化原有组件或丢弃样式。
+
 > **⚠️ XML 标签会被解析并生效**：即使在 `--doc-format markdown` 下，`<b>`、`<u>`、`<img>` 等 XML 标签也会被识别为对应的富文本节点，**不会**按字面量显示。如需字面量输出尖括号包裹的文本（例如示例中的 `<tag>`），必须转义左尖括号：`\<b>`、`\<img>`。
 
 ## 参考

@@ -2,7 +2,7 @@
 
 ## 真对象硬约束
 
-当用户要求"迷你图 / 趋势线 / 单元格内图表"时，**必须**通过 `+sparkline-{create|update|delete}` 创建真实的迷你图对象。**禁止**用文本字符（如 `▁▂▃▅▇`）拼接在单元格里、或用 `SPARKLINE()` 公式函数（已禁用）代替。
+当用户要求"迷你图 / 趋势线 / 单元格内图表"时，**必须**通过 `+sparkline-create` 创建真实的迷你图对象。**禁止**用文本字符（如 `▁▂▃▅▇`）拼接在单元格里、或用 `SPARKLINE()` 公式函数（已禁用）代替。
 
 ## 使用场景
 
@@ -11,13 +11,13 @@
 | 操作需求 | 使用工具 | 说明 |
 |---------|---------|------|
 | 查看已有迷你图 | `+sparkline-list` | 获取迷你图的类型、数据源和样式配置 |
-| 创建/更新/删除迷你图 | `+sparkline-{create|update|delete}` | 对迷你图执行写入操作 |
+| 创建/更新/删除迷你图 | `+sparkline-create` / `+sparkline-update` / `+sparkline-delete` | 对迷你图执行写入操作 |
 
 典型工作流：先读取现有迷你图了解配置 → 执行创建/更新/删除。
 
 **常见配置错误（必须注意）**：
 - **数据源范围要精确**：迷你图的数据源范围必须与实际数据行列精确对应，范围偏移会导致图形展示错误。创建或更新时，`source` 和 `source_range.range` 可传裸 A1 范围或带同表前缀的范围。跨表或有歧义的引用会返回参数错误。
-- **不要与 SPARKLINE() 公式混淆**：飞书表格的 `SPARKLINE()` 公式函数已被禁用，迷你图只能通过 `+sparkline-{create|update|delete}` 的对象方式创建
+- **不要与 SPARKLINE() 公式混淆**：飞书表格的 `SPARKLINE()` 公式函数已被禁用，迷你图只能通过 `+sparkline-create` 的对象方式创建
 - **胜负 / count 迷你图原生支持**：`config.type="win_loss"`——别因速查表没列就判"不支持"绕路
 
 ## Shortcuts
@@ -140,7 +140,7 @@ lark-cli sheets +sparkline-delete --url "..." --sheet-id "$SID" --group-id "grpA
 ### Validate / DryRun / Execute 约束
 
 - `Validate`：
-  - XOR 公共四件套；`+sparkline-{update,delete}` 必须 `--group-id`。
+  - XOR 公共四件套；`+sparkline-update` / `+sparkline-delete` 必须 `--group-id`。
   - **`+sparkline-update`**：当 `properties.sparklines` 非空时，每一项必须含 `sparkline_id`（CLI 预检，错误信息会指回 `+sparkline-list`，避免命中服务端的不可读拒绝）；只传 `properties.config`（config-only update）合法、不触发 sparkline_id 检查。
   - **`+sparkline-delete`**：只接 `--group-id`（整组删除），**没有** `--properties`，无法删组内单项。
   - `--properties`（仅 `+sparkline-create` / `+sparkline-update`）顶层只接 `config`（同组共享样式）和 `sparklines`（迷你图项数组）；`+sparkline-create` 要求每个 `sparklines[i]` 含 `position` 与 `source`（或 `source_range`，二选一）。

@@ -1,2 +1,21 @@
-import{readFile as t,writeFile as i}from"node:fs/promises";import{build as r}from"esbuild";let[{text:e}]=(await r({absWorkingDir:import.meta.dirname,entryPoints:["app.js"],bundle:!0,minify:!0,write:!1})).outputFiles,o=(await t(new URL("./index.html",import.meta.url),"utf8")).replace("\x3c!-- script --\x3e",()=>`<script>${e.replace(/<\/script/gi,"<\\/script")}<\/script>`);await i(new URL("./supabase/functions/todo-mcp/ui-html.ts",import.meta.url),`export const todoUiHtml = ${JSON.stringify(o)};
-`);
+import { readFile, writeFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+
+const [{ text: script }] = (
+  await build({
+    absWorkingDir: import.meta.dirname,
+    entryPoints: ['app.js'],
+    bundle: true,
+    minify: true,
+    write: false
+  })
+).outputFiles;
+const template = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+const html = template.replace(
+  '<!-- script -->',
+  () => `<script>${script.replace(/<\/script/gi, '<\\/script')}</script>`
+);
+await writeFile(
+  new URL('./supabase/functions/todo-mcp/ui-html.ts', import.meta.url),
+  `export const todoUiHtml = ${JSON.stringify(html)};\n`
+);

@@ -1,77 +1,10 @@
 {
-  "topic": "Mamba（选择性状态空间模型）研究全景：架构演进、跨模态应用与能力边界",
+  "topic": "LLM Agent Experience Learning 最新研究进展：agent 如何从交互经验中学习并持续改进",
   "requirements": [
-    {
-      "id": "R1",
-      "requirement": "梳理 Mamba 及状态空间模型的理论谱系与核心机制（S4→Mamba→Mamba-2）",
-      "priority": "main",
-      "in_scope": "yes",
-      "carrier": "六、主题章节（一），并对应三、文献多维地图 A 行",
-      "resolution": "六（一）已展开 S4→Mamba→Mamba-2 的机制谱系，并在三中列为 A 行"
-    },
-    {
-      "id": "R2",
-      "requirement": "覆盖 Mamba 在语言模型与混合架构中的表现与证据",
-      "priority": "main",
-      "in_scope": "yes",
-      "carrier": "六、主题章节（二）",
-      "resolution": "六（二）已用 8B 受控对比、Jamba、蒸馏与 Nemotron-H 证据展开"
-    },
-    {
-      "id": "R3",
-      "requirement": "覆盖视觉骨干、视频与多模态应用",
-      "priority": "main",
-      "in_scope": "yes",
-      "carrier": "六、主题章节（三）（四）",
-      "resolution": "六（三）（四）已分别覆盖视觉骨干、视频与多模态"
-    },
-    {
-      "id": "R4",
-      "requirement": "覆盖医学影像与时间序列等长序列应用",
-      "priority": "secondary",
-      "in_scope": "yes",
-      "carrier": "六、主题章节（五）",
-      "resolution": "六（五）已覆盖 U-Mamba、SegMamba、医学 SSM 综述、3D 分析、S-Mamba、FMamba"
-    },
-    {
-      "id": "R5",
-      "requirement": "梳理效率、硬件与部署层面的证据",
-      "priority": "secondary",
-      "in_scope": "yes",
-      "carrier": "六、主题章节（六）",
-      "resolution": "六（六）已覆盖 Mamba-2、MARCA、GPU 训练刻画与效率综述"
-    },
-    {
-      "id": "R6",
-      "requirement": "呈现批评、反证与能力边界（copying、state tracking、视觉必要性）",
-      "priority": "main",
-      "in_scope": "yes",
-      "carrier": "六、主题章节（七）与七、争议与开放问题",
-      "resolution": "六（七）与第七节已呈现 TC0、copying、recency 与视觉必要性反证"
-    },
-    {
-      "id": "R7",
-      "requirement": "给出可研究方向与代表性论文清单（不少于30篇，含近三年）",
-      "priority": "secondary",
-      "in_scope": "yes",
-      "carrier": "八、可研究的方向与十一、参考文献",
-      "resolution": "第八节给出 5 条可研究方向，第十一节列出 42 篇含链接文献"
-    },
-    {
-      "id": "R8",
-      "requirement": "产出3-6段连续文献综述示例正文",
-      "priority": "secondary",
-      "in_scope": "yes",
-      "carrier": "十、完整文献综述参考稿",
-      "resolution": "第十节已给出 5 段、约 2150 字的连续综述示例"
-    },
-    {
-      "id": "R9",
-      "requirement": "中文撰写，正文作者-年份夹注，文末参考文献逐条附链接",
-      "priority": "secondary",
-      "in_scope": "yes",
-      "carrier": "全篇格式",
-      "resolution": "全篇中文，正文作者-年份夹注，文末 42 条均附原文链接"
-    }
+    {"id": "R1", "requirement": "调研 LLM Agent Experience Learning 的最新研究论文，梳理整体研究脉络", "priority": "main", "in_scope": "yes", "carrier": "四、研究视角与本文结构 + 六、主题章节", "resolution": "以“经验生命周期五环节”为分类轴，主题章节按提炼/内化/载体/治理/测量五节展开"},
+    {"id": "R2", "requirement": "区分并对比“非参数（外部记忆）”与“参数化（强化学习/自编辑）”两条经验学习路线", "priority": "main", "in_scope": "yes", "carrier": "六（一）（二）（三）+ 对比表", "resolution": "（一）提炼层与（二）内化层分别对应两条路线，（三）给出载体与检索层的第三条路，并附对比表"},
+    {"id": "R3", "requirement": "聚焦最新进展（以 2025–2026 年工作为主）", "priority": "secondary", "in_scope": "yes", "carrier": "二、研究范围与方法；各主题的“最新进展”段", "resolution": "纳入 ICLR 2026、ACL 2026、EMNLP 2026 与 arXiv 2025–2026 工作，占比过半"},
+    {"id": "R4", "requirement": "给出可查阅的论文清单（标题、发表处、年份、链接）", "priority": "secondary", "in_scope": "yes", "carrier": "十一、参考文献", "resolution": "每条文献列作者、标题、会议/期刊、年份并附可点击链接"},
+    {"id": "R5", "requirement": "指出争议、研究空白与可下手的选题", "priority": "secondary", "in_scope": "yes", "carrier": "七、争议与开放问题；八、可研究的方向", "resolution": "争议 4 条、开放问题 4 条、可研究方向 5 条，均回指具体文献"}
   ]
 }

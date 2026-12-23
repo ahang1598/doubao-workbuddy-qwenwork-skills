@@ -1,0 +1,31 @@
+{
+  "stage": "review-writing",
+  "read_gate": "pass",
+  "self_gate": "pass",
+  "draft_shape_checked": "pass",
+  "ready_for_final": "yes",
+  "draft_path": ".workflow_mamba1222/review_draft.md",
+  "check_report": ".workflow_mamba1222/review_draft_check.json",
+  "paragraph_count": 5,
+  "visible_length": 2200,
+  "author_year_citations": 22,
+  "numbered_citations": 0,
+  "claims_supported": [
+    "谱系四代与取舍结构",
+    "Mamba-3 三项改动与 1.5B 数字",
+    "TC0/复制/状态过载三类上界",
+    "混合收敛到 Nemotron 3",
+    "3.3× 吞吐与 1M RULER、NVFP4",
+    "视觉条件性收益",
+    "部署层与应用证据强度"
+  ],
+  "calibration": "厂商自评数字标注来源并提示打折；小规模负结果不外推；中文文献缺口已披露",
+  "style_checks": {
+    "no_headings": true,
+    "no_abstract": true,
+    "no_tables": true,
+    "no_section_lit_marker": true,
+    "fullwidth_parens": true,
+    "two_author_rule": "Dao and Gu / Yu and Wang 使用 and"
+  }
+}

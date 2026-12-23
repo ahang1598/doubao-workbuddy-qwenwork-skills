@@ -1,10 +1,14 @@
-> ⚠️ **强制前置条件**：本文档共 592 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
+> ⚠️ **强制前置条件**：本文档共 656 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
 
 # Lark Sheet Chart
 
 ## 真对象硬约束
 
 当用户要求"画个图 / 数据可视化 / 趋势图 / 对比图 / 占比图"且产物交飞书表格时，**必须**通过图表创建命令创建真实的图表对象。**禁止**用本地脚本调 matplotlib / seaborn 生成图片再插入到表格代替——静态图片无法随源数据更新，且失去交互能力。必须保留飞书不支持的图表能力时，按 `references/lark-sheets-workbook.md` 的兼容性分支交付完整 Excel，在文件中保留真实图表对象。
+
+**图片替换为图表**：从已有图片定位与数据范围建立对应关系，按原位置/尺寸/配色创建真实图表；创建回执成功后仅移除明确被替换的图片，创建失败时保留原图并说明未完成。图片ID与图表ID不混用，不因图表列表为空推断不存在图片；删除仍遵守授权要求，不提前清空整表图片。
+
+横向类别数据同时包含类别行与数值行并用 `--data-direction row`；分离表头时 `--header-range` 覆盖全部维度，不能少算类别维度。每表统计/多组图表从同一已聚合结果批量写入并创建，不把图表创建失败扩大为重做全部数据。用户只要工作簿内图表时，不因可选缩略图失败反复转换或改成静态图片交付。
 
 ## 使用场景
 
@@ -18,7 +22,7 @@
 | 修正已有图表的数据范围或方向 | `+chart-data-update` | CLI 读取当前快照并只回写 data patch，保留其它配置 |
 | 批量创建多个独立图表 | `+batch-chart-create` | 保留成功图表，并逐项返回失败原因；只重试失败项 |
 | 批量更新多个独立图表 | `+batch-chart-update` | 逐图读取当前快照并生成 partial properties |
-| 高级创建/更新、删除图表 | `+chart-{create\|update\|delete}` | 按系列/数据点精细设置等高级需求才使用原始 properties；更新只提交必要的局部 properties |
+| 高级创建/更新、删除图表 | `+chart-create` / `+chart-update` / `+chart-delete` | 按系列/数据点精细设置等高级需求才使用原始 properties；更新只提交必要的局部 properties |
 
 ## 统一决策顺序
 
@@ -34,7 +38,9 @@
 
 普通创建、数据源修正和常用配置更新不要构造原始 snapshot。
 
-典型工作流：先确认表头、精确数据范围和图表配置，运行 `python3 scripts/lark_chart_size_advisor.py` 取得建议尺寸，再将返回的 `data.create_flags.width` / `height` 原样传给 `+chart-create-basic`；创建时尽量在同次调用中带上已知标题/轴/标签内容要求，标签位置只有用户明确指定时才传。已有图表的数据范围或方向错误时用 `+chart-data-update`，常用配置修正用 `+chart-config-update`。需要修改尺寸、逐系列标签、数据点或高级引擎字段且语义参数无法表达时，才按需读取现有 snapshot 并调 `+chart-update --properties`；只改尺寸无需携带 snapshot。不要为了常用配置先输出整份 schema，也不要删除重建已经创建成功的图表。
+尺寸助手接受 `--x-axis-title` / `--y-axis-title` 并预留轴标题空间；这些标题仍须随图表创建命令传入，尺寸助手不创建或修改图表。
+
+典型工作流：先确认表头、精确数据范围和图表配置，运行 `python3 scripts/lark_chart_size_advisor.py` 取得建议尺寸，再将返回的 `data.create_flags.width` / `height` 原样传给 `+chart-create-basic`；**首次创建即一次性传齐已知标题、轴标题、图例、数据标签与建议尺寸**（减少创建后再调 `+chart-update` 返工），标签位置只有用户明确指定时才传。已有图表的数据范围或方向错误时用 `+chart-data-update`，常用配置修正用 `+chart-config-update`。需要修改尺寸、逐系列标签、数据点或高级引擎字段且语义参数无法表达时，才按需读取现有 snapshot 并调 `+chart-update --properties`；只改尺寸无需携带 snapshot。不要为了常用配置先输出整份 schema，也不要删除重建已经创建成功的图表。
 
 **多图表工作流**：先完成所有辅助数据和表头，列出每张目标图的类型、精确数据范围、标题和落点；确认清单后，用一次 `+batch-chart-create` 批量创建。它的每个 operation 直接填写 `+chart-create-basic` flags，CLI 内部固定按 `+chart-create-basic` 执行，不要再套 `shortcut` / `input`。图表之间独立时允许部分成功：按返回的逐项结果定位失败图表，只重试失败项。批量 create 的逐项结果不返回完整 snapshot；已经成功创建的图表有数据源或配置差异时，用 `+batch-chart-update` 批量执行对应的语义更新，不要删除重建。
 
@@ -49,7 +55,7 @@
 
 **图片图表 → 真图表迁移（“把截图 / 贴图换成真图表”类任务）**：
 1. 先用 `+float-image-list` 读取待替换浮动图片的 ID、位置、尺寸和数量，并确认每张图片与目标真图表的对应关系；不得把 logo、说明图或无法确认对应关系的图片当成待替换图表。
-2. 用户要求“配色 / 样式与原图一致”时，必须先使用可用的图像理解能力视觉检查原图，确认图表类型、标题、系列配色、图例、标签、堆叠方式、位置和尺寸；`+float-image-list` 只用于获取对象信息，不能代替视觉检查。对无法确认的样式不得凭空猜测。
+2. 用户要求“配色 / 样式与原图一致”时，必须先使用宿主提供的图像理解能力视觉检查原图，确认图表类型、标题、系列配色、图例、标签、堆叠方式、位置和尺寸；`+float-image-list` 只用于获取对象信息，不能代替视觉检查。对无法确认的样式不得凭空猜测；当前环境无图像理解能力时，先向用户确认样式或按数据源创建真图表并如实说明未复刻原图视觉样式。
 3. 优先用 `+chart-create-basic` / `+batch-chart-create` 的语义参数复刻已确认的类型、标题、配色、图例、标签和堆叠方式，并尽量按原图位置与尺寸落图。普通整图配色使用 `--colors` / `--color-palette`；只有原图明确包含语义 shortcut 无法表达的单系列或单数据点样式时，才使用原始 `properties`。
 4. 真图表创建成功后，按 [Lark Sheet Float Image](./lark-sheets-float-image.md) 的高风险删除流程用 `+float-image-delete` 删除与其一一对应的原浮动图片。
 
@@ -73,7 +79,7 @@ python3 scripts/lark_chart_size_advisor.py "<表格 URL 或 spreadsheet token>" 
 
 **横向类别行配方**：当日期/月份等类别横向排列在一行、目标数值在另一行时，把“类别行 + 数值行”一起放进 `--data-range` 并传 `--data-direction row`，例如 `--data-range "'Sheet1'!A1:M1,'Sheet1'!A3:M3" --data-direction row`。此时类别行属于数据映射，**不要**传给 `--header-range`。`--header-range` 仅表示与纯数据分离的“维度/系列名称”：column 方向必须是一行，row 方向必须是一列。row 方向却传入多列表头，通常说明把类别行误当成了分离表头。
 
-**新建图表默认使用 tool 主题色**：用户未指定配色时，省略 `--colors` / `--color-palette`，不为套用视觉规范而显式传色，默认色序见下方「色板」。用户明确指定配色或要求复刻原图时，先确认颜色，再用 `--colors` / `--color-palette`；已有图使用 `+chart-config-update`，未要求改色时保留原配色。`--color-palette` 用于用户需要的预设主题（brand/rainbow/contrast、正负用 diverging、单色用 mono-<色>），并非新建时的必填默认。`--colors` 会循环复用，明确逐系列配色时颜色数须与系列数一致。同一指标跨图保持同色；颜色过多难以区分时优先 Top-N 或拆图。单系列/数据点配色才使用原始 snapshot。
+**新建图表默认使用 tool 主题色**：用户未指定配色时，省略 `--colors` / `--color-palette`，不为套用视觉规范而显式传色，默认色序见下方「色板」。用户明确指定配色或要求复刻原图时，先确认颜色，再用 `--colors` / `--color-palette`；已有图使用 `+chart-config-update`，未要求改色时保留原配色。`--color-palette` 用于用户需要的预设主题（brand/rainbow/contrast、正负用 diverging、单色用 mono-<色>），并非新建时的必填默认。`--colors` 会循环复用，明确逐系列配色时颜色数须与系列数一致。同一指标跨图保持同色；颜色过多难以区分时优先 Top-N 或拆图。单系列柱/条形图明确要求各分类颜色区分或需按单数据点配色时，再使用原始 snapshot 的逐点配色。
 
 ## 需求→图表类型映射（创建前必查）
 
@@ -143,7 +149,7 @@ python3 scripts/lark_chart_size_advisor.py "<表格 URL 或 spreadsheet token>" 
    - **优先**放数据下方空区：`position = {row: data_end_row + 2, col: "A"}`；
    - 否则先调 `+dim-insert`（`references/lark-sheets-sheet-structure.md`）扩行/列，再 create。
 
-⚠️ **图表落点禁止压在已有数据矩形内**——必须落在数据区**右侧或下方的空白**，否则图表浮层会遮挡原始数据被判失败（反例：折线图落在数据区中间，遮挡了下方原始数据）。
+⚠️ **图表落点禁止压在已有数据矩形内**——必须落在数据区**右侧或下方的空白**，否则图表浮层会遮挡原始数据、导致数据不可见（反例：折线图落在数据区中间，遮挡了下方原始数据）。
 
 **示例**：21 列 sheet 放 600×400 图 → `needCols=6, needRows=15`
 - ❌ `{row: 0, col: "W"}` — col=22 越界
@@ -224,6 +230,8 @@ python3 scripts/lark_chart_size_advisor.py "<表格 URL 或 spreadsheet token>" 
 | 饼图 | `720 × 440` |
 - 同一工作表中的同级图表应保持相同宽高。
 
+新建图表区先确定图表尺寸，再按实际行高/列宽反算正文预留范围；每侧留白默认8–16px，通常4–24px。缩小图表时同步收紧真实占位区并上移后续正文，不只修改规划数据，也不为填满空白而放大图体。在线几何按像素计算，导入后不能把 Excel 的 pt 行高直接当 px；图表锚点、offset 与预留区一起安排，避免覆盖正文。
+
 ## 按需查看图表预览
 
 用户明确要求查看图表预览，或需定位已知具体视觉异常时，将 `+chart-list --only-thumbnail` 的响应传给解码器，或直接运行：
@@ -240,6 +248,12 @@ python3 scripts/lark_chart_thumbnail_decode.py --url "$URL" --sheet-id "$SID" \
 - **横轴标签保持水平**：标签倾斜时，先扩宽图表并按需增加高度，通过 `+chart-update --properties` 调整 `size.width` / `size.height`，再用 `+chart-config-update --x-axis-label-angle 0` 恢复水平；调整后的标签应水平摆放、显示完整且不互相重叠。
 - **折线整系列标签默认关闭**：折线图及组合图中的折线系列默认关闭整系列的逐点标签，仅用户明确要求时开启；末点、峰值、关键点等单点标签可按展示需要单独设置。需关闭已有折线图的全局标签时用 `+chart-config-update --data-labels none`。已有系列级标签的折线图或组合图需调整标签时，先回读当前 snapshot，用 `+chart-update --properties` 完整回写 `snapshot.plotArea.plot.series` 数组，移除折线条目的 `labels`，保留按需设置的单点标签；若已有全局 `snapshot.plotArea.plot.labels`，先把需保留的标签内容转为对应系列的 `labels`，再用全局 `labels: null` 清除，避免折线继续继承全局标签。仅当用户明确要求隐藏全部数据标签时，同时清理对应折线的 `series[].points.point[].labels`，以及普通折线图的 `plot.points.point[].labels`；保留点索引、标记大小和其它样式。
 
+## 成本与总量构成
+
+涉及可相加成本或总量构成时，飞书在线 `+chart-create-basic` 优先使用饼图（`pie`）表达占比（在线基础图表暂不支持环形图）。多个对象分别创建各自的饼图，同类项目保持同色；需要比较多个对象的金额或结构差异时，再增加堆叠图，不能用一张堆叠图替代每个对象的构成图。默认只显示百分比标签并保留底部图例，避免类别名、系列名和值同时堆在标签上；类别过多时按业务意义归并“其他”或改用条形图。
+
+金额与占比使用同期间、同口径合计，总计不作为扇区；无有效正总额或负成本口径未明确时，说明限制并选择适用的表达。归并“其他”时保留完整明细，不改变分母口径。
+
 ## Shortcuts
 
 | Shortcut | Risk | 分组 |
@@ -251,6 +265,8 @@ python3 scripts/lark_chart_thumbnail_decode.py --url "$URL" --sheet-id "$SID" \
 | `+chart-create` | write | 对象 |
 | `+chart-update` | write | 对象 |
 | `+chart-delete` | high-risk-write | 对象 |
+| `+batch-chart-create` | write | 批量 |
+| `+batch-chart-update` | write | 批量 |
 
 ## Flags
 
@@ -382,6 +398,24 @@ _公共四件套 · 系统：`--yes`、`--dry-run`_
 | --- | --- | --- | --- |
 | `--chart-id` | string | required | 目标图表 reference_id |
 
+### `+batch-chart-create`
+
+_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+
+| Flag | Type | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `--operations` | string + File + Stdin（复合 JSON） | required | 图表创建操作 JSON 数组；每项直接填写 `+chart-create-basic` 的 flag 和目标 sheet 定位，不要再套 `shortcut` / `input`。CLI 内部固定使用 `+chart-create-basic`。默认允许部分失败，成功图表保留，只重试失败项 |
+| `--continue-on-error` | bool | optional | 单个图表失败后是否继续；默认 true |
+
+### `+batch-chart-update`
+
+_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+
+| Flag | Type | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `--operations` | string + File + Stdin（复合 JSON） | required | 图表更新操作 JSON 数组；每项使用 `+chart-config-update` 或 `+chart-data-update`，input 传对应命令的 flag 集合和目标 sheet 定位。CLI 会先读取各图表当前快照，再生成 partial properties；默认允许部分失败 |
+| `--continue-on-error` | bool | optional | 单个图表失败后是否继续；默认 true |
+
 ## Schemas
 
 > 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
@@ -396,13 +430,43 @@ _创建/更新的图表属性_
 - `size` (object?) — 必填 { width: number, height: number }
 - `snapshot` (oneOf?) — 图表快照配置
 
+### `+batch-chart-create` `--operations`
+
+
+**数组项**（类型 object）：
+- `sheet_id` (string?) — 目标子表 ID；与 sheet_name 二选一
+- `sheet_name` (string?) — 目标子表名；与 sheet_id 二选一
+- `chart_type` (enum) [column / bar / line / area / pie / scatter / combo / radar / bubble / waterfall / pareto]
+- `data_range` (string)
+- `header_range` (string?)
+- `data_direction` (enum?) [row / column]
+- `dim1_index` (integer?)
+- `dim2_indexes` (oneOf?)
+- `series_types` (oneOf?)
+- `series_y_axes` (oneOf?)
+- `series_data_labels` (oneOf?)
+- `key_index` (integer?) — 气泡图标识/名称维度的 1-based 索引；默认 1
+- `x_index` (integer?) — 气泡图 X 值维度的 1-based 索引；与 y_index 同时提供
+- `y_index` (integer?) — 气泡图 Y 值维度的 1-based 索引；与 x_index 同时提供
+- `group_index` (integer?) — 气泡图可选分组维度的 1-based 索引
+- `size_index` (integer?) — 气泡图可选气泡大小维度的 1-based 索引
+- `title` (string?)
+- `anchor_cell` (string?)
+
+### `+batch-chart-update` `--operations`
+
+
+**数组项**（类型 object）：
+- `shortcut` (enum) [+chart-config-update / +chart-data-update]
+- `input` (object) — 对应图表更新 shortcut 的 flag 集合；包含 sheet_id 或 sheet_name，不包含 spreadsheet token/url
+
 ## Examples
 
 公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR 规则同 `+csv-get`）。
 
 ### `+chart-list`
 
-输出契约：默认返回按工作表分组的图表列表，每个图表含 `chart_id` / `position` / `details.snapshot` 等；传 `--only-thumbnail` 时返回渲染缩略图。
+输出契约：默认返回按工作表分组的图表列表，每个图表含 `chart_id` / `position` / `details.snapshot` 等；传 `--only-thumbnail` 时返回渲染缩略图。该命令不支持 `--output-path`，需存盘直接用 shell 重定向 `> file.json`。
 
 ### `+chart-create-basic`
 
@@ -589,4 +653,4 @@ lark-cli sheets +chart-delete --url "https://example.feishu.cn/sheets/shtXXX" --
 
 > `+chart-create` / `+chart-update` 是 write 级别，按需可用 `--dry-run` 预览，不要求 `--yes`。只有 `+chart-delete`（high-risk-write）必须 `--yes`。
 
-===== 全文完（共 592 行）=====
+===== 全文完（共 656 行）=====

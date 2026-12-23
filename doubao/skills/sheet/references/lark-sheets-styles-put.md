@@ -2,7 +2,7 @@
 
 > **本文定位**：对**已有**表格做美化收尾的默认入口——样式 / 边框 / 合并 / 行高列宽 / 冻结写成一份声明式规格，一次调用交付。样式**取什么值**（配色 / 字号 / 对齐 / 数字格式标准）以 `references/lark-sheets-visual-standards.md` 为唯一权威，本文只讲**怎么落地**。
 >
-> **边界（三分流判定，按操作组合选入口）**：目标是**样式 / 合并 / 行高列宽 / 冻结**的任意组合 → 本命令；**同一个写操作**打多个区域（如多区域清除、批量下拉）→ 用该命令自身的复数形态（`--ranges` / map 入参）；操作链**跨类型且有顺序依赖**（如插列 → 写表头 → 回填数据）→ `+batch-update`。美化收尾不需要也不应该拼 `--operations` 子操作数组。
+> **边界（三分流判定，按操作组合选入口）**：目标是**样式 / 合并 / 行高列宽 / 冻结**的任意组合 → 本命令；按数值阈值、重复值或异常条件动态标色高亮 → 条件格式（`+cond-format-create`，见 `references/lark-sheets-conditional-format.md`），不以静态填充或字体色替代条件规则；**同一个写操作**打多个区域（如多区域清除、批量下拉）→ 用该命令自身的复数形态（`--ranges` / map 入参）；操作链**跨类型且有顺序依赖**（如插列 → 写表头 → 回填数据）→ `+batch-update`。美化收尾不需要也不应该拼 `--operations` 子操作数组。
 
 ## 使用场景
 
@@ -17,9 +17,9 @@
 - 顶层 `{styles:[...]}`，每项对应一个目标子表，`name` 必须是真实子表名（不确定先 `+workbook-info` 查，禁止猜 `Sheet1`）。
 - **用户指定字体时先查再设**：先按 `references/lark-sheets-workbook.md` 的 `+font-list` 按名称或别名匹配目标样式，再取其 `styles[].write_value` 写入 `font_family`（不把检索别名直接写入；用户原名与 `write_value` 一致时原样保留，含中文，不擅自换字体）。
 - 每个子表项按固定顺序执行：`cell_merges` → `cell_styles` → `row_sizes` → `col_sizes` → `freeze`；样式盖章允许覆盖含合并区的区域（合并区限制只针对值写入，样式不受限）。
-- `row_sizes` / `col_sizes` 只需 `{range, size}`（px，即像素尺寸；`standard` / 行的 `auto` 才需显式 `type`）。尺寸键统一是 `size`。
-- 加边框用 `border` 简写：`{"style":"solid","color":"#DDDDDD"}` 应用到四边；只有分侧不同样式才用 `border_styles` 完整形态。
-- `freeze` 用 `{rows:N, cols:N}` 冻结前 N 行 / 列，0 或省略表示该维度不冻结；freeze 是整份状态覆盖，全 0（如 `{"rows":0}`）= 两轴全部解冻，与 `+dim-freeze --rows 0 --cols 0` 等价（仅 `+workbook-create` 建新表时全 0 无意义、会被校验拒绝）。
+- `row_sizes` / `col_sizes` 只需 `{range, size}`（px，即像素尺寸；`standard` / 行的 `auto` 才需显式 `type`）。尺寸键统一是 `size`；自动换行长表头与正文长文本数据列按预计折行数（含显式 `\n`）留足行高（2 行 ≥ 36px/28pt，3 行 ≥ 50px/38pt），不沿用单行默认行高导致截断。
+- 加边框用 `border` 简写：`{"style":"solid","color":"#DDDDDD"}` 应用到四边，同一矩形区域（含合并区全部覆盖格）按完整起止坐标一次覆盖，不拆成零散单格拼边；只有分侧不同样式才用 `border_styles` 完整形态。新建汇总或分析页同批配齐表头加粗底色、数据列 `number_format`（不留 `General` 裸露浮点）与按实际表头末行/左侧固定标识列设置的冻结窗格。
+- `freeze` 用 `{rows:N, cols:N}` 冻结实际表头末行与左侧全部固定标识列（如表头占前 3 行、标识列为 A:C 则 `{rows:3, cols:3}`，不机械写 `{rows:1}`），0 或省略表示该维度不冻结；freeze 是整份状态覆盖，全 0（如 `{"rows":0}`）= 两轴全部解冻，与 `+dim-freeze --rows 0 --cols 0` 等价（仅 `+workbook-create` 建新表时全 0 无意义、会被校验拒绝）。
 
 只有逐区域样式时，也接受 `--sheet-name "明细" --styles '{"ranges":[{"range":"A1:D1","style":{"font_weight":"bold"}}]}'`：每项自带范围和样式，沿用同一套字段校验；外层只能有 `ranges`。同时调整行高列宽、合并或冻结时用上面的 `{styles:[...]}`，避免混用外层结构。
 
@@ -59,7 +59,7 @@ _公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
 
 ### `+styles-put`
 
-表头美化 + 按组合并 + 列宽 + 冻结首行，一次交付：
+表头美化 + 按组合并 + 列宽 + 冻结首行，一次交付（示例色取自晴空明蓝；`scripts/lark_theme_styles.py` 及 A 列留白 / 页头合并默认仅限从零新建表，编辑既有表除非用户明确要求调整样式/版式，否则**禁止调用**，见 `references/lark-sheets-visual-standards.md` 第 5 节）：
 
 ```bash
 lark-cli sheets +styles-put --url "https://example.feishu.cn/sheets/shtXXX" --styles - <<'JSON'
@@ -67,8 +67,8 @@ lark-cli sheets +styles-put --url "https://example.feishu.cn/sheets/shtXXX" --st
   "name": "Sheet1",
   "cell_merges": [{"range":"A5:A8"},{"range":"A9:A12"}],
   "cell_styles": [
-    {"range":"A1:F1","font_weight":"bold","background_color":"#1E5BC6","font_color":"#FFFFFF","horizontal_alignment":"center"},
-    {"range":"A2:F30","border":{"style":"solid","color":"#DDDDDD"}}
+    {"range":"A1:F1","font_weight":"bold","background_color":"#D7E9F8","font_color":"#182937","horizontal_alignment":"center"},
+    {"range":"A2:F30","border_styles":{"bottom":{"style":"solid","weight":"thin","color":"#DFE4E8"}}}
   ],
   "row_sizes":  [{"range":"1:1","size":36}],
   "col_sizes":  [{"range":"A:C","size":120}],
@@ -91,6 +91,14 @@ JSON
 ### Validate / DryRun / Execute 约束
 
 - `Validate`：`--styles` 必须是合法 JSON、`styles` 非空数组；每项 `name` 必填、至少给 `cell_merges` / `cell_styles` / `row_sizes` / `col_sizes` / `freeze` 之一；`cell_styles` 每项至少一个样式字段；展开后受子操作数（100）与总格数预算约束，超限报错给拆分建议。
-- `DryRun`：输出展开后每个子操作的请求模板，不发起调用。
+- `DryRun`：输出展开后每个子操作的请求模板，不发起调用（不为证明完成新增预演）。确需 `--dry-run` 且展开较大时（`+styles-put` 不支持 `--output-path`），保存为 `preview_styles.py` 执行以完整落盘 stdout 并保留 stderr 与非零退出码；失败时不将残缺文件当作成功预演：
 
-===== 全文完（共 96 行）=====
+```python
+import subprocess
+
+with open('./styles-preview.json', 'xb') as output:
+    subprocess.run(['lark-cli', 'sheets', '+styles-put', '--url', 'https://example.feishu.cn/sheets/shtXXX',
+                    '--styles', '@./styles.json', '--dry-run'], stdout=output, check=True)
+```
+
+===== 全文完（共 104 行）=====

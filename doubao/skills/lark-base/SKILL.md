@@ -1,6 +1,6 @@
 ---
 name: lark-base
-version: 1.5.10
+version: 1.5.11
 description: 多维表格：可视化表格数据库与业务系统，可搭建台账/进度/项目/订单/客户/排班等业务场景，具备多表联动、多视图、表单问卷、仪表盘、自动化工作流、行列权限；遇到 /record/ 记录分享链接时使用
 metadata:
   requires:
@@ -12,7 +12,10 @@ metadata:
 
 ## 概述
 
-按交付目标选主责 Scene，由它组织依赖、执行和交付。**第一条 `lark-cli base` 命令前读 [CLI 调用契约](references/shared-cli-invocation.md)及其[命令写法速查](references/shared-cli-invocation.md#命令写法速查)**，参数名、JSON 顶层键、返回键以它为准，不凭记忆拼。SKILL 管边界与分流，Scene 管业务决策与完成条件，Reference 管命令、协议与恢复。
+按交付目标选主责 Scene，由它组织依赖、执行和交付。SKILL 管边界与分流，Scene 管业务决策与完成条件，Reference 管命令、协议与恢复。
+
+- **只读单表原始记录**：直接按[读记录快路径](#读记录快路径)执行，跳过 CLI 调用契约。
+- **其他任务**：执行第一条 `lark-cli base` 命令前，先读 [CLI 调用契约](references/shared-cli-invocation.md)及其[命令写法速查](references/shared-cli-invocation.md#命令写法速查)。参数名、JSON 顶层键和返回键以契约为准。
 
 ## 使用场景与能力边界
 
@@ -101,6 +104,11 @@ Query、Mock、计算字段也可承接独立目标；用到依赖能力不改�
 
 | 约束 | 内容 |
 |---|---|
+| 写法与返回键 | 具体命令的参数写法、JSON 顶层键、返回键不确定时**先查**[命令写法速查](references/shared-cli-invocation.md#命令写法速查)和[返回键速查](references/shared-cli-invocation.md#返回键速查)：速查表里的写法已验证，只替换其中的 ID 和值即可，不必再探测 |
+| 命令确认 | 速查表没有这条命令，或语法、版本仍不确定、调用返回未知命令或 flag 时，**才**读精确子命令 `--help`，确认 Usage 指向该命令（父级帮助退出 0 不证明子命令存在）；已确认且仍有效的参数信息复用，不反复探测。帮助或 dry-run 只验证本地调用，不证明 API 支持；遇到明确的未知字段或能力错误，保留错误并按对应 Reference 核对支持条件；不猜命令、不移植其他命令的参数、不删减业务约束 |
+| ID 来源 | Base、表、字段、选项及各类 ID 取自本次任务的可信返回。未确认目标先按 [Base 定位与读取](#base-定位与读取)定位。跨命令传递 ID 时直接提取原值，避免手工转抄。批量组装请求时可用 jq 或 Python 从已有返回提取并核对目标 ID，要求全量覆盖时检查有无遗漏、重复或多余项。报 ID 不存在或归属不符时，先核对上级对象和 ID 差异，已有信息不足再查询 |
+| 换行 | 裸字符串 flag（如 `--description`）传真实换行：`$'第一行\n第二行'`，`'...'`、`"..."` 中的 `\n` 会原样落库；JSON 参数（如 `--json`、`--questions`）必须传 `\n` 转义，传真实换行会解析失败。提交前按参数类型构造；出现字面 `\n` 的实际证据时再修正 |
+| 响应解析 | stdout、stderr、退出码分别保留；普通 JSON 先确认退出成功且 `ok=true`，`--jq` 投影结果按表达式解析，不要求原信封；Record NDJSON 的 stdout 是 manifest，不套 `data` 层，按[读取协议](references/record-read.md#解析返回与完整分页)检查 manifest 与完整分页。按命令实际层级读取，不盲读 `data`／`items`／`blocks`，不把失败当空数据；解析失败只修解析，不重放已成功的写入 |
 | 取输出 | 取值用 `--jq`；成功 JSON 在 stdout，`Tip:` 和失败 JSON 在 stderr；不用 `2>&1 \| python3 -c 'json.load(...)'` |
 | `--jq` 写法 | `+record-list` 配 `--jq` 必须带 `--format json`，此时 `--limit` 为 1～200；jq 对象键写 `{"日期":.[0]}`（加双引号）或英文键，`{日期:.[0]}` 这类裸中文键会被拒；按字段名取列用 `(.data.fields\|index("字段名")) as $i \| .data.data[] \| .[$i]`。`--jq` 报 `cannot iterate over: null` 时：只读命令去掉 `--jq` 重跑一次看真实错误；创建、更新类命令不重跑写入，先用对应的 list 命令查是否已写入，再按返回键速查改取值路径 |
 | 写入结果不明 | 解析失败（含 python `JSONDecodeError`／`KeyError`）或超时时写命令多半已成功：先用对应 list／get 回查再决定是否补写，不重发同一批写入 |
@@ -126,6 +134,21 @@ Query、Mock、计算字段也可承接独立目标；用到依赖能力不改�
 3. “最高／最多／占比”结论用同一次查询结果核对，“多”按绝对量排序；小结、建议里的合计、占比、缺口、约数也取自本轮查询，写“最／唯一／同时”前用 `ORDER BY` 前两行核对。
 
 “金额最大的 10 条订单”是记录排序，“销售额最高的 10 个客户”是聚合分析。搭建中的辅助计算走对象 Scene，SQL 不代替对象写操作；分析要持久产物时由 Analyze-data 交接产物模块并保持结论一致。
+
+## 读记录快路径
+
+适用：只读某张表的原始记录（查看、筛选、排序、取前 N 条）。命中时直接执行，不必先读 Record 场景。
+不适用：计数、求和、排名、占比、跨表 → [Analyze-data](scenes/analyze-data.md)；要写入 → [Record](scenes/record.md)。
+
+1. 坐标：给了链接先 `+url-resolve --url`（wiki、分享链接同样走它，不从链接里截 token）；上下文已有 base_token 直接用。
+2. 表和字段传名字或 ID 都行。表名来自用户原话或上文返回就直接传；不知道是哪张表才 `+table-list`。
+3. 字段名来自用户原话或上文返回才用于 `--field-id`。不确定时先不带投影预览一次（`--format json --limit 5`），返回的 `data.fields` 就是真实字段名；要按单选筛选且不知道选项时用 `+field-list`。
+4. 两种固定搭配，不混用：
+   - 少量 / 预览：`--format json --limit <1~200>`，可加 `--jq`。返回是矩阵：`data.fields` 是列名，`data.data` 每行是数组，行内没有 record_id（在 `data.record_id_list`，同序）。按列名取值：`(.data.fields|index("字段名")) as $i | .data.data[] | .[$i]`；jq 对象键用英文或加双引号。
+   - 全量 / 要本地处理：`--format ndjson --output ./x.ndjson`，文件名必须以 `.ndjson` 结尾，不加 `--jq`，不要把 stdout 重定向成 `x.manifest.json`。stdout 是摘要，`has_more=true` 时用 `--offset <next_offset>` 续读到另一个文件。
+5. 筛选：`--filter-json '{"logic":"and","conditions":[["状态","intersects",["进行中"]],["金额",">=",100]]}'`；排序：`--sort-json '[{"field":"日期","desc":true}]'`。
+6. 没有 `--page-size`、`--page-all`、`--output-path`、`--fields`；翻页只用 `--limit` + `--offset`。
+7. 返回里有 `ignored_fields` 说明字段名写错了，不是没有数据；改正后重读。
 
 ## 核心流程：执行与交付
 
@@ -162,7 +185,7 @@ Query、Mock、计算字段也可承接独立目标；用到依赖能力不改�
 
 ## 异常恢复与停止条件
 
-- 命令确认、响应解析、参数错误按 [调用与恢复协议](references/shared-cli-invocation.md)处理；对象与业务异常进所属 Scene，恢复后回原任务。
+- 命令报错按[通用恢复](references/shared-cli-invocation.md#通用恢复)和[专项错误索引](references/shared-cli-invocation.md#专项错误索引)按错误类型处理；对象与业务异常进所属 Scene，恢复后回原任务。
 - 写入结果未知或部分成功：按「写入结果不明」回查，只续做未成功项；异步操作按协议生效条件核验。
 - **同一原因只做一次定向修正并检查结果**；仍失败报告具体未完成项，继续不依赖它的工作。切换 Scene、Reference 或工具不重置预算；恢复沿用原交付清单，不删业务条件换成功。
 - 恢复后对照原要求：自动更新退为通知、专用输入退为普通文本等降级，原能力仍未完成，不移出清单或标 `verified`。

@@ -1,5 +1,4 @@
 """Compile exact workbook associations into content-only sparse edits."""
-import hashlib
 from pathlib import Path
 import re
 
@@ -8,6 +7,7 @@ from openpyxl.utils.cell import column_index_from_string, range_boundaries
 
 from _edit_scope import _in_scope
 from sheet_data import Match, UniqueLookup
+from _lo_reuse import digest_file
 
 
 class _WorkbookLookup(UniqueLookup):
@@ -103,7 +103,7 @@ def compile_lookup(workbook, spec, source, load_reference, scope, index_special_
                 raise ValueError('reference.file必须为文件路径')
             reference_path = Path(reference['file']).resolve()
             if reference_path != Path(source).resolve():
-                reference_hash = hashlib.sha256(reference_path.read_bytes()).hexdigest()
+                reference_hash = digest_file(reference_path)
                 external = load_reference(reference_path)
                 reference_book = external
         ref_sheet, ref_bounds = _selection(reference_book, {key:value for key,value in reference.items() if key != 'file'}, 'reference')
@@ -173,7 +173,7 @@ def compile_lookup(workbook, spec, source, load_reference, scope, index_special_
             counts['overridden_cells'] += sum(target in active for target in override)
             edits.extend(dict(sheet=target_sheet.title, cell=target+str(row), value=value) for target,value in values.items())
         if reference_hash is not None:
-            if hashlib.sha256(reference_path.read_bytes()).hexdigest() != reference_hash:
+            if digest_file(reference_path) != reference_hash:
                 raise ValueError('关联期间来源文件变化，未生成输出')
         return edits, counts, reference_path
     finally:

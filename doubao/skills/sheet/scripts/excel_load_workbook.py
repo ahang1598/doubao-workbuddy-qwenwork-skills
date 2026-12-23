@@ -2,15 +2,17 @@
 
 openpyxl 3.1.5 removes x005F_ unconditionally in its rich-text reader.
 Read shared strings without that replacement, and restore affected inline
-strings from the same source snapshot before returning the workbook. This
+strings from the same open source file before returning the workbook. This
 does not extend openpyxl's support for other workbook features.
 """
+import os
+from copy import deepcopy
 from datetime import datetime, timezone
-from io import BytesIO
 from pathlib import Path
 from types import MethodType
 import re
-from zipfile import ZIP64_LIMIT, ZIP_DEFLATED, ZipFile
+import warnings
+from zipfile import ZIP_DEFLATED
 
 from openpyxl import LXML, Workbook
 from openpyxl.cell.cell import Cell
@@ -22,6 +24,13 @@ from openpyxl.worksheet._reader import WorkSheetParser
 from openpyxl.writer.excel import ExcelWriter
 from openpyxl.xml.constants import SHARED_STRINGS, SHEET_MAIN_NS
 from openpyxl.xml.functions import iterparse
+
+try:
+    from ._excel_text_writer import WorksheetArchive as _WorksheetArchive
+    from ._xlsx_compat import CompatibilityLimitError, normalize_inline_rich_text_to_shared_strings
+except ImportError:
+    from _excel_text_writer import WorksheetArchive as _WorksheetArchive
+    from _xlsx_compat import CompatibilityLimitError, normalize_inline_rich_text_to_shared_strings
 
 NS = "{" + SHEET_MAIN_NS + "}"
 XSTRING_ESCAPE = re.compile(r"_[xX][0-9A-Fa-f]{4}_")
@@ -39,6 +48,9 @@ def _check_text(node):
 def _read_text(node):
     """Retain the source XML text and run properties; do not strip substrings."""
     _check_text(node)
+    plain = node.find(NS + "t")
+    if plain is not None:
+        return plain.text or ""
     text = Text.from_tree(node)
     if text.t is not None:
         return text.t
@@ -52,6 +64,18 @@ def _read_text(node):
 
 
 class _InlineTextParser(WorkSheetParser):
+    def parse(self):
+        for _, element in iterparse(self.source):
+            if element.tag == NS + "row":
+                if any(cell.get("t") == "inlineStr" and cell.find(NS + "is") is not None
+                       for cell in element):
+                    row = self.parse_row(element)
+                    self.row_dimensions.clear()
+                    yield row
+                else:
+                    self.row_counter = int(float(element.get("r", self.row_counter + 1)))
+                element.clear()
+
     def parse_cell(self, element):
         """Locate affected inline text without interpreting formulas or numbers."""
         # Reuse parse_row's row/cell counter semantics, including omitted r.
@@ -90,6 +114,9 @@ class _LiteralTextReader(ExcelReader):
             if not rel.Type.endswith("/worksheet"):
                 continue
             ws = self.wb[sheet.name]
+            for cell in ws._cells.values():
+                if isinstance(cell.value, CellRichText):
+                    cell._value = deepcopy(cell.value)
             with self.archive.open(rel.target) as source:
                 parser = _InlineTextParser(source, self.shared_strings)
                 for _, cells in parser.parse():
@@ -102,19 +129,6 @@ class _LiteralTextReader(ExcelReader):
                             raise RuntimeError("无法无损恢复源单元格文本：{}!{}:{}".format(sheet.name, row, column))
                         # Avoid Cell.value's formula/error inference and truncation.
                         cell._value = value
-
-
-class _WorksheetArchive(ZipFile):
-    def write(self, filename, arcname=None, compress_type=None, compresslevel=None):
-        if arcname and arcname.startswith("xl/worksheets/") and arcname.endswith(".xml"):
-            # The standard library writer emits raw CR in XML text, which XML readers normalize.
-            replacement = b"&#13;"
-            needs_zip64 = Path(filename).stat().st_size * len(replacement) > ZIP64_LIMIT
-            with open(filename, "rb") as source, self.open(arcname, "w", force_zip64=needs_zip64) as output:
-                for chunk in iter(lambda: source.read(64 * 1024), b""):
-                    output.write(chunk.replace(b"\r", replacement))
-        else:
-            super().write(filename, arcname, compress_type, compresslevel)
 
 
 def _save_preserving_text(workbook, filename):
@@ -134,12 +148,24 @@ def _save_preserving_text(workbook, filename):
             with _WorksheetArchive(filename, "w", ZIP_DEFLATED) as archive:
                 workbook.properties.modified = datetime.now(timezone.utc).replace(tzinfo=None)
                 ExcelWriter(workbook, archive).save()
+        if isinstance(filename, (str, os.PathLike)):
+            try:
+                normalize_inline_rich_text_to_shared_strings(filename)
+            except CompatibilityLimitError:
+                pass
     finally:
         for cell, value in empty_cells:
             cell._value = value
 
 
-def load_workbook(filename):
+_BENIGN_OPENPYXL_WARNINGS = frozenset({
+    "Workbook contains no default style, apply openpyxl's default",
+    "Workbook contains no stylesheet, using openpyxl's defaults",
+})
+
+
+def load_workbook(filename, *, read_only=False, keep_vba=False, data_only=False,
+                  keep_links=True, rich_text=True):
     """Load an editable .xlsx with formulas, links, rich text and literal text.
 
     OOXML _xHHHH_ escape sequences are rejected before returning any workbook;
@@ -152,15 +178,40 @@ def load_workbook(filename):
         wb['明细'].column_dimensions['A'].width = 20
         wb.save('./edited.xlsx')
     """
+    if read_only:
+        raise ValueError("此加载器仅用于可编辑保存，不支持 read_only=True；"
+                         "只读流式扫描请用 openpyxl.load_workbook(path, read_only=True, data_only=False)")
+    if data_only:
+        raise ValueError("此加载器仅用于可编辑保存，不支持 data_only=True；"
+                         "仅读公式缓存请用 openpyxl.load_workbook(path, read_only=True, data_only=True) 且不要保存")
+    if keep_vba:
+        raise ValueError("此加载器不支持 keep_vba=True；含宏工作簿请保留源文件并说明限制")
+    if not rich_text:
+        raise ValueError("此加载器固定保留富文本，不支持 rich_text=False 降级加载")
     path = Path(filename)
     if path.suffix.lower() != ".xlsx":
         raise ValueError("此加载器只支持 .xlsx；.xls 请先完整转换为 .xlsx")
-    # Both passes read the same bytes, even if the source path changes meanwhile.
-    with BytesIO(path.read_bytes()) as snapshot:
-        reader = _LiteralTextReader(snapshot, read_only=False, keep_vba=False,
-                                    data_only=False, keep_links=True, rich_text=True)
+    with path.open("rb") as source_file:
+        before = os.fstat(source_file.fileno())
+        reader = _LiteralTextReader(source_file, read_only=False, keep_vba=False,
+                                    data_only=False, keep_links=bool(keep_links), rich_text=True)
         try:
-            reader.read()
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter('always', UserWarning)
+                reader.read()
+            after = os.fstat(source_file.fileno())
+            fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+            if any(getattr(before, field) != getattr(after, field) for field in fields):
+                reader.wb.close()
+                raise RuntimeError('读取期间源文件发生变化，未返回可编辑对象；等待写入完成后再读取。')
+            compat_warnings = [
+                w for w in caught
+                if str(w.message).strip() not in _BENIGN_OPENPYXL_WARNINGS
+            ]
+            if compat_warnings:
+                reader.wb.close()
+                raise RuntimeError('读取源文件产生兼容性警告，未返回可编辑对象：' + str(compat_warnings[0].message)
+                                   + '；保留源文件，选择可保真路径，不忽略警告或重建原表。')
             reader.wb.save = MethodType(_save_preserving_text, reader.wb)
             return reader.wb
         finally:

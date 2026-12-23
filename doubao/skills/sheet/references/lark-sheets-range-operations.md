@@ -15,13 +15,13 @@
 | 操作需求 | 使用工具 | 说明 |
 |---------|---------|------|
 | 清除内容/格式 | `+cells-clear` | "清空"、"删除内容"、"去掉格式" |
-| 合并/取消合并单元格 | `+cells-{merge|unmerge}` | "合并单元格"、"取消合并" |
+| 合并/取消合并单元格 | `+cells-merge` / `+cells-unmerge` | "合并单元格"、"取消合并" |
 | 调整行高/列宽 | `+rows-resize / +cols-resize` | "加宽列"、"调整行高"、"自适应列宽" |
-| 移动/复制/填充/排序 | `+range-{move|copy|fill|sort}` | "移动数据"、"复制到"、"自动填充"、"按某列排序" |
+| 移动/复制/填充/排序 | `+range-move` / `+range-copy` / `+range-fill` / `+range-sort` | "移动数据"、"复制到"、"自动填充"、"按某列排序" |
 
 注意：
 
-- **`--range` 两种语法别混**：`+cells-clear` / `+cells-{merge|unmerge}` / `+range-*` 用单元格 A1 矩形（如 `A2:A10`）；`+rows-resize` / `+cols-resize` 用纯行 / 列区间（行 `2:10`、列 `A:C`），不要给 resize 传 `A2:A10`
+- **`--range` 两种语法别混**：`+cells-clear` / `+cells-merge` / `+cells-unmerge` / `+range-*` 用单元格 A1 矩形（如 `A2:A10`）；`+rows-resize` / `+cols-resize` 用纯行 / 列区间（行 `2:10`、列 `A:C`），不要给 resize 传 `A2:A10`
 - 用户说"这行 / 整行 / 首行"时，优先使用整行范围如 `1:1`；"这列 / 整列"时使用 `J:J`。不要截断为局部矩形
 - 合并后只保留左上角单元格的内容，其余清除。写入合并区域用 `+cells-set` 对左上角单元格操作
 - 调整行高列宽时，先读取相邻行列尺寸再决定像素值，不要随意猜测
@@ -37,7 +37,7 @@
 - **自动行高只判断模式**：`+sheet-info --include row_heights` 返回 `type=auto` 时省略 `height`，实际高度由内容布局决定；固定行高返回数值。旧服务在 auto 模式返回的默认值没有实际显示高度的参考意义。
 - **尺寸单位与调用**：飞书行高列宽使用像素，不能直接传 Excel 字符宽度或行高磅值。确需按内容估宽时，可参考 `max(表头字符数, 代表性内容字符数) × 8 + 16` 像素（汉字按 2 字符），这是估算方法，不是验收阈值。多列 / 多行用 `+cols-resize --widths` / `+rows-resize --heights` 一次设置；样式、合并和尺寸组合用 `+styles-put`。
 
-**⚠️ 合并单元格安全操作规则**（`+cells-{merge|unmerge}` 必读）：
+**⚠️ 合并单元格安全操作规则**（`+cells-merge` / `+cells-unmerge` 必读）：
 
 1. **先读后写**：操作前必须用 `+sheet-info --include merges` 或 `+cells-get` 识别已有合并区域（特征：多个连续单元格中只有左上角有值，其余为空）。
 2. **不要对已合并区域重复 merge**：对已合并的区域再次调用 merge 会报错或产生不可预期结果。

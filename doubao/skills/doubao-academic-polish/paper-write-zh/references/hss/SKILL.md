@@ -83,7 +83,7 @@ description: paper-write-zh内部的人文社科与法学正文写作参考，�
 
 ### 3.3 专用结构
 
-以下是可选功能清单，不是默认目录。实际结构先服从`paper-shape/references/structure.md`
+以下是可选功能清单，不是默认目录。实际结构先服从`../../shared/structure.md`
 推导的论证依赖，再服从当前已核实的用户、学校或期刊模板：
 
 | 类型 | 推荐结构 |

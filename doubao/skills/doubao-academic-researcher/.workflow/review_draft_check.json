@@ -2,10 +2,10 @@
   "status": "pass",
   "failures": [],
   "result": {
-    "paragraph_count": 5,
-    "visible_length": 2153,
+    "paragraph_count": 6,
+    "visible_length": 2098,
     "numbered_citations": 0,
-    "author_year_citations": 14,
+    "author_year_citations": 17,
     "status": "pass"
   }
 }

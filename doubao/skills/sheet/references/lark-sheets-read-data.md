@@ -1,3 +1,5 @@
+> ⚠️ **强制前置条件**：本文档共 374 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
+
 # Lark Sheet Read Data
 
 ## 目标与范围明确时直接读取
@@ -34,20 +36,19 @@ lark-cli sheets +cells-get --url "https://.../sheets/shtXXX?sheet=A" --sheet-nam
 
 ## 使用场景
 
-读取。从飞书表格中读取单元格数据。本 reference 覆盖 4 个 shortcut，按读取目的选择：
+读取。从飞书表格中读取单元格数据。本 reference 覆盖 3 个 shortcut（下拉配置读取 `+dropdown-get` 见 `references/lark-sheets-dropdown.md`），按读取目的选择：
 
 | 读取目的 | 用这个 shortcut | 数据去向 | 说明 |
 |---------|----------------|---------|------|
 | 快速查看纯值数据、批量处理 | `+csv-get` | 对话上下文 | 返回标准 CSV（`csv` 字段，可直接喂 csv.reader）；**不传 `--max-chars` 即读全量**，大表由 CLI 内部分批取回拼接。要按字面行号逐行定位时加 `--include-row-prefix` 拿回 `[row=N]` 版本。已通过产物交付工具交付的表格，在回复中用产物名称指代，不再追加 URL 引用。引用其他来源表的信息时，保留工具结果 `citations` 字段中 `<url>...</url>` 内的原始 URL，并紧随对应表述以 `<RichMediaReference>["url"]</RichMediaReference>` 格式标注。 |
 | 按列类型结构化读出（喂 DataFrame / round-trip 回 `+table-put`） | `+table-get` | 对话上下文 | 返回 typed 协议（`columns:[列名]` + `data` + `dtypes`/`formats` + `range`），输出形状对齐 pandas split；可一行 `pd.DataFrame(sheet["data"], columns=sheet["columns"]).astype(sheet["dtypes"])` 还原 DataFrame，或直接 round-trip 回 `+table-put`。不带 `--range` 时读**完整 used range**（跨过表中部空行 / 空列），每个子表回传读取范围 `range`；used range 超 20 万格时会被拒绝并给出替代命令——每格是一个对象，体积约为 `+csv-get` 的 17 倍，整表读走 `+workbook-export --file-extension csv --output-path` 或 `+csv-get`；不传 `--max-chars` 时读全量；显式给了才会截断，此时该子表带 `truncated: true` 与 `truncation_warning`。回执的 `complete` 是读全判据，`complete:false` 必定伴随非零退出码。注意这与下文 `current_region` "遇表中部空行截断"不矛盾：`+table-get` 读的是子表物理 used range（飞书记录的已用矩形，含中间空行），局部读取的 `current_region` 从请求范围向外扩展，可能在整行空行处停止 |
-| 查看原始标量、公式、样式、批注、数据验证 | `+cells-get` | 对话上下文 | 原值显式传 `--value-render-option raw_value`，公式传 `--include formula`；默认值仍是显示文本，token 开销较大 |
-| 查看某区域的下拉框（数据验证）配置 | `+dropdown-get` | 对话上下文 | 返回该 A1 范围的下拉选项、多选开关和胶囊配色 |
+| 查看原始标量、公式、样式、批注、数据验证 | `+cells-get` | 对话上下文 | 原值显式传 `--value-render-option raw_value`，公式传 `--include formula`；默认值仍是显示文本；字段未请求或未返回不代表公式已变成静态值 |
 
 **选择原则**：
 - 只看值或做数据处理 → `+csv-get`；默认读全量，结果超出 stdout 阈值时自动落盘、路径写在回执里
 - 要按列类型结构化读出（喂 DataFrame / round-trip 回 `+table-put`）→ `+table-get`
 - 需要公式/样式/批注 → `+cells-get`
-- 查看某区域下拉框的选项、多选开关或胶囊配色 → `+dropdown-get`
+- 查看某区域下拉框的选项、多选开关或胶囊配色 → 读 `references/lark-sheets-dropdown.md`（`+dropdown-get`）
 
 ## 读表理解脚本（Agent 优先入口）
 
@@ -128,12 +129,34 @@ detect 最多确认 10 个跨窗口合并锚点；超限会在 `warnings` 中说
 
 > **`complete` 是唯一读全判据**——内联结果与落盘回执都带这个字段（没有单独的 `truncated` 标志，那是同一事实的第二个名字；要做什么看 `note`）。别拿 `warning_message` 的文字当判据：它是上游文案、随语言变化。`--output-path` 只决定落点，不影响读多少。内部分批有任一批重试耗尽时命令以非零码退出，回执 `complete:false` 并给出已完成边界；多子表读取还会用 `unread_sheets` 列出没读到的子表。**不要用文件行数或 `wc -l` 判断读全**——多行文本单元格会让物理行数虚高于逻辑行数。
 
-**`+csv-get` 返回值核心设计**：
+**`+csv-get` / `+cells-get` / `+table-get` 返回值与落盘解析约定**：
+
+内联 stdout 是 `{ok, data: ...}` 回执（解析前先判 `resp.get('ok')`，失败回执不含 `data` 键，勿直接 `resp['data']` 触发 `KeyError`）；而 `--output-path` 或超阈值自动落盘保存的文件**直接是数据载荷本身，不含外层 `data` 键**。注意：用 `> out.json` 重定向 stdout 时，若响应超阈值，`out.json` 里仍是落盘回执 `{"ok": true, "data": {"output_path": "...", "complete": true}}`，直接取 `d['ranges']` / `d['csv']` 会触发 `KeyError`。Python 统一按两步解包（同时兼容内联、直读 `--output-path` 文件与重定向自动落盘回执）：`raw = json.load(open(path, encoding='utf-8')); d = raw.get('data', raw); d = json.load(open(d['output_path'], encoding='utf-8')) if 'output_path' in d else d`，再按命令取数：`+csv-get` 取 `d['csv']`、`+cells-get` 取 `d['ranges']`、`+table-get` 取 `d['sheets']`（或直接传 `--output-path ./out.json` 避免多一层回执）。随包 `lark_sheet_read_cli.run_sheets()` 已兼容落盘，可复用。
 - `csv` — **CSV 数据入口**，标准 RFC4180，可直接喂 csv.reader / pandas。
-- `annotated_csv` — 每一逻辑行前加 `[row=N] ` 前缀（N = 真实表格行号）的同一份数据，**仅在 `--include-row-prefix` 时返回**。需要把行号填进下游工具参数时加这个 flag，读前缀比按序推算可靠。
+- `annotated_csv` — 每一逻辑行前加 `[row=N] ` 前缀（N = 真实表格行号）的同一份数据，**仅在显式传 `--include-row-prefix` 时返回**；未传该 flag 时响应不含此键（直接取 `payload['annotated_csv']` 会报 `KeyError`，行号请直接读 `row_indices`）。需要把行号填进下游工具参数时加这个 flag，读前缀比按序推算可靠。
 - `col_indices` — **定位列字母唯一入口**。在表头中找到目标字段是第 j 个（0-based），用 `col_indices[j]` 取列字母。**禁止手数逗号**——列数超过 10 时极易 off-by-one（例如把 W 误判为 X）。
-- `row_indices` — 与 `csv` 数据行一一对应的真实行号数组。不开 `--include-row-prefix` 时行号从这里取；按下标取值即可，不要自己从 `actual_range` 心算累加。
+- `row_indices` — 与 `csv` 逻辑行一一对应的真实行号数组，返回内容中的表头行也有自己的行号。排除表头只排除对应记录，不从其余行号或已知A1末行再减表头数；数据条数不等于末行行号。不开 `--include-row-prefix` 时行号从这里取，不从 `actual_range` 心算累加。
 - `current_region` — 从请求范围向外扩展到空行 / 空列边界的连续区域，可能遗漏后续数据，不能单独作为整表扫描上界，即使未传 `--range`。空表结合返回数据判断；已有业务范围直接复用，边界不明时按下方流程定位，实际读取覆盖仍以 `actual_range` 为准。
+
+### 应用范围沿用实际记录行号
+
+已取得任务所需完整数据时，把记录与返回的 `row_indices` 一起处理，写入、样式或条件格式沿用这些绝对行号；已知末行不因表头层数再次缩短。只有连续且允许覆盖的记录才能合成连续A1范围，隐藏/筛选形成的行号缺口不能用最小包围范围补上。CSV含单元格内换行时用 `csv.reader` 解析逻辑记录，再与行号对应，不用文本行数定位。
+
+下面从现有有序 `row_indices` 构造范围；`excluded_rows` 是同次处理已定位的表头、汇总等非目标行，`first_column` / `last_column` 取实际目标列。条件格式使用全部适用记录，不按当前命中的少数行缩小范围；不为此另读表：
+
+```python
+from itertools import groupby
+
+record_rows = (row_number for row_number in row_indices if row_number not in excluded_rows)
+application_ranges = []
+for offset, group in groupby(enumerate(record_rows), key=lambda item: item[1] - item[0]):
+    start_row = end_row = next(group)[1]
+    for position, row_number in group:
+        end_row = row_number
+    application_ranges.append(f"{first_column}{start_row}:{last_column}{end_row}")
+```
+
+`application_ranges` 可直接作为支持多范围操作的范围参数，或在既有写入循环中分段使用；空列表表示没有适用记录，不创建规则、不猜造范围。仅改变范围构造，不增加写后回读或核验。
 
 注意：
 
@@ -176,7 +199,6 @@ detect 最多确认 10 个跨窗口合并锚点；超限会在 `warnings` 中说
 | Shortcut | Risk | 分组 |
 | --- | --- | --- |
 | `+cells-get` | read | 单元格 |
-| `+dropdown-get` | read | 对象 |
 | `+csv-get` | read | 单元格 |
 | `+table-get` | read | 单元格 |
 
@@ -194,14 +216,6 @@ _公共四件套 · 系统：`--dry-run`_
 | `--output-path` | string | optional | 把完整读取结果写入本地路径（如 `./out.json`），文件内容为 data 载荷的 JSON；stdout 只回含 `output_path` / 字节数 / `complete` 的确认信息。读取本身默认就是全量（CLI 内部自动分页拼接），本 flag 只决定落点，不再影响字符上限。结果超出 stdout 阈值时即使不传本 flag 也会自动落盘，路径见回执。 |
 | `--skip-hidden` | bool | optional | 跳过隐藏行列，默认 `false` |
 | `--value-render-option` | string | optional | 值渲染方式：raw_value 取原始标量，formatted_value 取显示文本，formula 取公式；显式设置优先于 --include formula（可选值：`raw_value` / `formatted_value` / `formula`） |
-
-### `+dropdown-get`
-
-_公共四件套 · 系统：`--dry-run`_
-
-| Flag | Type | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `--range` | string | required | A1 范围，如 `A2:A100`（不带 sheet 前缀；用 `--sheet-id` / `--sheet-name` 指定 sheet） |
 
 ### `+csv-get`
 
@@ -257,9 +271,13 @@ lark-cli sheets +csv-get --spreadsheet-token shtXXX --sheet-name "销售明细"
 - `row_count` / `col_count` — **本次返回的行 / 列数**（= `actual_range` 的尺寸，随 `--range` 变），**不是整表物理总行列数**；整表物理尺寸取 `+workbook-info`
 - `has_more` — 仅在显式给了 `--max-chars` 时才可能为 true，表示本次按你要求截断了；不传 `--max-chars` 时恒为 `false`（已读全量）。它不反映整表边界——覆盖到哪里一律看 `actual_range`
 
+> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
+
 > 要按列类型结构化读出（喂 DataFrame、或 round-trip 回 `+table-put`）用 `+table-get`（见下）；`+csv-get` 给的是带 `[row=N]` 前缀的纯值快照，下游需要行号/列坐标时直接从前缀与 `col_indices` 取。
 
 ### `+cells-get`
+
+`+cells-get` 的 `--range` **必填**（不能像 `+csv-get` / `+table-get` 那样省略 `--range` 读整表）；不确定范围时先用 `+csv-get` 或 `+table-get` 确定边界后再传 `--range`。
 
 示例：
 
@@ -269,7 +287,7 @@ lark-cli sheets +cells-get --url "https://example.feishu.cn/sheets/shtXXX" --she
   --range "A1:F10" --include formula,style
 ```
 
-> ⚠️ 调用方在 `cells[i][j]` 中**不能**用下标推真实行列：必须读 `ranges[n].row_indices[i]` / `ranges[n].col_indices[j]`。
+> ⚠️ 调用方在 `cells[i][j]` 中**不能**用下标推真实行列：必须读 `ranges[n].row_indices[i]` / `ranges[n].col_indices[j]`。若传了 `--output-path` 或用 `>` 重定向触发自动落盘，按两步解包兼容读取：`raw = json.load(open(path, encoding="utf-8")); d = raw.get("data", raw); d = json.load(open(d["output_path"], encoding="utf-8")) if "output_path" in d else d; rng = d["ranges"][0]`。
 
 ### `+table-get`（飞书 → DataFrame，类型保真读出）
 
@@ -294,11 +312,14 @@ lark-cli sheets +table-get --url "<表URL>" --sheet-name "销售"
 import sys; sys.path.insert(0, "scripts")  # cwd 不在 skill 根时改成 scripts/ 的实际路径
 from lark_sheets_df import sheet_to_df
 
-# 单 sheet
-df = sheet_to_df(out["data"]["sheets"][0])
+# 单 sheet（兼容内联、--output-path 与超阈值自动落盘回执）
+d = out.get("data", out)
+if "output_path" in d:
+    d = json.load(open(d["output_path"], encoding="utf-8"))
+df = sheet_to_df(d["sheets"][0])
 
 # 多 sheet——按名字取
-sheets = {s["name"]: sheet_to_df(s) for s in out["data"]["sheets"]}
+sheets = {s["name"]: sheet_to_df(s) for s in d["sheets"]}
 df_sales = sheets["销售"]
 ```
 
@@ -317,24 +338,27 @@ columns = table.fields
 rows = iter(table)  # 只消费一次；输出仍按原CLI路径写入，派生计算用公式
 ```
 
-`sheet_to_df` 和 `df_to_sheet` 一对镜像 helper（[`scripts/lark_sheets_df.py`](../scripts/lark_sheets_df.py)）让 round-trip 三段读 / 改 / 写各一行：
+`sheet_to_df` 和 `df_to_sheet` 一对镜像 helper（[`scripts/lark_sheets_df.py`](../scripts/lark_sheets_df.py)）让 round-trip 三段读 / 改 / 写各一行（整表回写或写新子表；若仅局部改数且需保留原逐格样式/公式，改用不带 `cell_styles` 的 `+cells-set --writes`）：
 
 ```python
 import json, subprocess
 import sys; sys.path.insert(0, "scripts")  # cwd 不在 skill 根时改成 scripts/ 的实际路径
 from lark_sheets_df import df_to_sheet, sheet_to_df
 
-# 1. 读
+# 1. 读（兼容内联、--output-path 与超阈值自动落盘回执）
 out = json.loads(subprocess.check_output(
     ["lark-cli","sheets","+table-get","--url",URL,"--sheet-name","销售"]))
-sheet = out["data"]["sheets"][0]
+d = out.get("data", out)
+if "output_path" in d:
+    d = json.load(open(d["output_path"], encoding="utf-8"))
+sheet = d["sheets"][0]
 df = sheet_to_df(sheet)
 
 # 2. 改（pandas 操作）
 df["营收"] = df["营收"] * 1.1
 
-# 3. 写回（formats 是飞书侧显示格式，pandas 不消费，透传保留显示）
-payload = {"sheets": [df_to_sheet(df, sheet["name"], formats=sheet.get("formats"))]}
+# 3. 写入新结果子表（formats 是飞书侧显示格式，pandas 不消费，透传保留显示；已有表需保原样式时改用 +cells-set）
+payload = {"sheets": [df_to_sheet(df, "销售_调整", formats=sheet.get("formats"))]}
 subprocess.run(["lark-cli","sheets","+table-put","--url",URL,"--sheets","-"],
                input=json.dumps(payload).encode(), check=True)
 ```
@@ -347,4 +371,4 @@ subprocess.run(["lark-cli","sheets","+table-put","--url",URL,"--sheets","-"],
 - `DryRun` 输出请求模板：显式 `--sheet-name` 保留为 `sheet_name`；配套新版 CLI 的 URL-only 读取可输出链接中的 `sheet_id`，不联网查询唯一可见表。
 - `Execute` 阶段才进行 sheet-name → sheet-id 解析与 API 调用。
 
-===== 全文完（共 350 行）=====
+===== 全文完（共 374 行）=====

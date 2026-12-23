@@ -184,6 +184,13 @@ def recommend_chart_size(
     data_labels: str = "none",
     legend_position: str = "bottom",
     title: str = "",
+    subtitle: str = "",
+    x_axis_title: str = "",
+    y_axis_title: str = "",
+    secondary_y_axis_title: str = "",
+    x_axis_label_angle: int | None = None,
+    y_axis_label_angle: int | None = None,
+    stack: str = "none",
     values: list[float] | None = None,
     aggregate_categories: bool | None = None,
     series_types: list[str] | None = None,
@@ -193,6 +200,9 @@ def recommend_chart_size(
     chart_type = str(chart_type).lower()
     if chart_type not in SUPPORTED_CHART_TYPES:
         raise ValueError(f"unsupported chart type: {chart_type}")
+    stack_mode = str(stack or "none").lower()
+    if stack_mode not in {"none", "normal", "percent"}:
+        raise ValueError(f"unsupported stack mode: {stack}")
     if aggregate_categories is None:
         aggregate_categories = chart_type in {"bubble", "pareto"}
     category_text = effective_category_labels(
@@ -263,14 +273,19 @@ def recommend_chart_size(
         base_slot = 44 if chart_type in {"line", "area"} or line_dominant_combo else 52
         text_slot = 20 + p75_units * 7 * 0.72
         slot = max(base_slot, min(180, text_slot))
-        if column_series_count <= 1 and category_count >= 10:
+        effective_column_slots = (
+            1 if stack_mode != "none" and column_series_count > 1 else column_series_count
+        )
+        if effective_column_slots <= 1 and category_count >= 10:
             # With many categories, Sheet rotates X-axis labels. Reserving each
             # label's full horizontal text width makes single-series charts
             # disproportionately wide; density checks below still expand when
             # data labels would actually collide.
             slot = min(slot, 68)
-        if column_series_count > 1:
-            slot = max(slot, 44 + 12 * min(column_series_count - 1, 4))
+        if effective_column_slots > 1:
+            slot = max(slot, 44 + 12 * min(effective_column_slots - 1, 4))
+        if stack_mode != "none":
+            reasons.append("stacked")
         if chart_type == "combo" and line_like_series_count > 1:
             slot += min(12, 4 * (line_like_series_count - 1))
         if labels_enabled:
@@ -289,6 +304,22 @@ def recommend_chart_size(
         if size_alone_is_insufficient:
             advice.extend(["prefer_bar_or_top_n", "split_chart"])
 
+    if chart_type != "pie":
+        if x_axis_title:
+            height += 28
+            reasons.append("x_axis_title")
+        if y_axis_title:
+            width += 28
+            reasons.append("y_axis_title")
+        if secondary_y_axis_title:
+            width += 28
+            reasons.append("secondary_y_axis_title")
+        if x_axis_label_angle not in (None, 0):
+            height += 24
+            reasons.append("rotated_x_axis_labels")
+        if y_axis_label_angle not in (None, 0):
+            height += 24
+            reasons.append("rotated_y_axis_labels")
     width = min(MAX_CHART_WIDTH, _round_up(width))
     aspect_width_limit = max(minimum["width"], _round_down(height * MAX_ASPECT_RATIO))
     if width > aspect_width_limit:
@@ -304,6 +335,9 @@ def recommend_chart_size(
 
     if title:
         reasons.append("chart_title")
+    if subtitle:
+        height += 24
+        reasons.append("chart_subtitle")
 
     height = min(MAX_CHART_HEIGHT, _round_up(height))
     if size_alone_is_insufficient:

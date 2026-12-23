@@ -3,6 +3,7 @@
 Receipts live beside outputs; no global workbook cache. A receipt describes only
 one unchanged source, request, engine and output. Failures are never cached.
 """
+import codecs
 from contextlib import contextmanager, nullcontext
 import errno
 import hashlib
@@ -13,6 +14,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 import uuid
@@ -458,3 +460,23 @@ class OutputReuse:
                 publish_output(stream, directory, self.receipt, overwrite=True)
         except (OSError, ValueError, TypeError, RuntimeError):
             pass  # Reuse metadata is optional; successful conversion remains usable.
+
+
+def dumps_stdout_json(payload, stream=None):
+    """Serialize single-line JSON: readable UTF-8 on UTF-8 stdout, ASCII-safe otherwise."""
+    target = sys.stdout if stream is None else stream
+    encoding = getattr(target, 'encoding', None)
+    use_utf8 = encoding is None
+    if not use_utf8:
+        try:
+            use_utf8 = codecs.lookup(encoding).name in ('utf-8', 'utf-8-sig')
+        except LookupError:
+            use_utf8 = False
+    if use_utf8:
+        text = json.dumps(payload, ensure_ascii=False)
+        try:
+            text.encode('utf-8')
+            return text
+        except UnicodeEncodeError:
+            pass
+    return json.dumps(payload, ensure_ascii=True)

@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from typing import Any
 
 from lark_chart_size_rules import DATA_LABEL_MODES, SUPPORTED_CHART_TYPES, recommend_chart_size
@@ -325,6 +326,37 @@ def _series_data_labels_argument(value: str) -> list[str]:
     return values
 
 
+def _normalize_inline_bool_flags(
+    parser: argparse.ArgumentParser,
+    argv: list[str],
+    flag_names: tuple[str, ...],
+) -> list[str]:
+    normalized: list[str] = []
+    stop_flags = False
+    for token in argv:
+        if stop_flags:
+            normalized.append(token)
+            continue
+        if token == "--":
+            stop_flags = True
+            normalized.append(token)
+            continue
+        matched = False
+        for name in flag_names:
+            prefix = name + "="
+            if token.startswith(prefix):
+                try:
+                    flag_value = _boolean_argument(token[len(prefix):])
+                except argparse.ArgumentTypeError as exc:
+                    parser.error(f"argument {name}: {exc}")
+                normalized.append(name if flag_value else "--no-" + name[2:])
+                matched = True
+                break
+        if not matched:
+            normalized.append(token)
+    return normalized
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Recommend chart width and height before +chart-create-basic")
     parser.add_argument("target", help="Spreadsheet URL or spreadsheet token")
@@ -341,11 +373,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--series-y-axes", type=_series_y_axes_argument)
     parser.add_argument("--series-data-labels", type=_series_data_labels_argument)
     parser.add_argument("--data-labels")
+    parser.add_argument("--data-label-position", default=None)
     parser.add_argument("--aggregate-categories", type=_boolean_argument)
     parser.add_argument("--legend-position", default="bottom")
     parser.add_argument("--title", default="")
+    parser.add_argument("--subtitle", default="")
+    parser.add_argument("--x-axis-title", default="")
+    parser.add_argument("--y-axis-title", default="")
+    parser.add_argument("--secondary-y-axis-title", default="")
+    parser.add_argument("--x-axis-label-angle", type=int, default=None)
+    parser.add_argument("--y-axis-label-angle", type=int, default=None)
+    parser.add_argument("--stack", choices=("none", "normal", "percent"), default="none")
+    parser.add_argument("--stacked", dest="stacked", action="store_true", default=False)
+    parser.add_argument("--no-stacked", dest="stacked", action="store_false", help=argparse.SUPPRESS)
+    parser.add_argument("--smooth", dest="smooth", action="store_true", default=False)
+    parser.add_argument("--no-smooth", dest="smooth", action="store_false", help=argparse.SUPPRESS)
+    parser.add_argument("--x-axis-numbers-as", choices=("categories", "values"), default=None)
     parser.add_argument("--timeout", type=int, default=60)
-    return parser.parse_args(argv)
+    raw_args = sys.argv[1:] if argv is None else list(argv)
+    return parser.parse_args(_normalize_inline_bool_flags(parser, raw_args, ("--stacked", "--smooth")))
 
 
 def main() -> None:
@@ -398,6 +444,7 @@ def main() -> None:
             dim2_indexes=args.dim2_indexes,
             detached_headers=headers,
         )
+        effective_stack = "normal" if args.stacked and args.stack == "none" else args.stack
         result = recommend_chart_size(
             chart_type=args.chart_type,
             categories=profile["categories"],
@@ -405,6 +452,13 @@ def main() -> None:
             data_labels=args.data_labels or "none",
             legend_position=args.legend_position,
             title=args.title,
+            subtitle=args.subtitle,
+            x_axis_title=args.x_axis_title,
+            y_axis_title=args.y_axis_title,
+            secondary_y_axis_title=args.secondary_y_axis_title,
+            x_axis_label_angle=args.x_axis_label_angle,
+            y_axis_label_angle=args.y_axis_label_angle,
+            stack=effective_stack,
             values=profile["values"],
             aggregate_categories=args.aggregate_categories,
             series_types=args.series_types,

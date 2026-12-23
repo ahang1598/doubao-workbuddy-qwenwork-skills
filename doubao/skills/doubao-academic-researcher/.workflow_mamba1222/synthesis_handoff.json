@@ -1,0 +1,47 @@
+{
+  "stage": "research-synthesis",
+  "read_gate": "pass",
+  "gate_status": "clear",
+  "ready_for_review": "yes",
+  "angle": "Mamba 的真正进展不是替代 Transformer，而是把线性时序层变成可组合组件：表达力缺口由离散化/状态结构（Mamba-3）在算子内补一部分，剩余部分由少量注意力（Nemotron 3 式混合）在架构层补，效率优势最终由 kernel/数值/硬件兑现。",
+  "taxonomy_axis": "按被替代的对象（序列混合算子 / 纯注意力堆叠 / 任务专用主干）+ 两条横切线（能力边界、部署）",
+  "claims": [
+    {"id": "C1", "claim": "Mamba 是一条在效率与表达力之间反复取衡的谱系（S4→Mamba→Mamba-2→Mamba-3），而非单调增强", "evidence": ["R1", "R2", "R3", "R4"]},
+    {"id": "C2", "claim": "2026 最硬的突破是 Mamba-3：梯形离散化去掉短卷积、复数状态等价数据依赖 RoPE、MIMO 提升解码算术强度；1.5B 上 +2.2/Transformer、+1.9/Mamba-2、+1.8/GDN，状态 64≈Mamba-2 的 128", "evidence": ["R4"]},
+    {"id": "C3", "claim": "纯 SSM 的上限是结构性的：TC0 状态追踪上界、固定状态复制容量、过大状态导致无法遗忘、合成结构任务困难", "evidence": ["R9", "R10", "R11", "R12", "R13", "R14"]},
+    {"id": "C4", "claim": "混合架构从工程权宜变成默认配方并出现比例收敛（层间 1:7、头内并行、序列级切换、蒸馏改造），系统对照显示纯线性随规模退化", "evidence": ["R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26"]},
+    {"id": "C5", "claim": "规模化证据已到产品级：Nemotron 3 全系 Mamba-2+少量 GQA+MoE，Nano 30B-A3B 达 3.3× 吞吐、1M 上下文，NVFP4 训练 25T tokens", "evidence": ["R21", "R22"]},
+    {"id": "C6", "claim": "视觉/多模态收益有条件：高分辨率、密集预测、长视频占优；普通分类不需要 SSM；增益主要来自宏观结构而非 SSM 标签", "evidence": ["R27", "R28", "R31", "R32", "R33", "R36"]},
+    {"id": "C7", "claim": "竞争重心转向部署层（kernel/量化/剪枝/专用硬件），应用证据强度与'序列长度×精确检索依赖'相关，基因组最强", "evidence": ["R38", "R39", "R40", "R41", "R42", "R43", "R44", "R45"]}
+  ],
+  "claim_pool": ["C1", "C2", "C3", "C4", "C5", "C6", "C7"],
+  "citation_pool": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29", "R30", "R31", "R32", "R33", "R34", "R35", "R36", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "R44", "R45"],
+  "tension_pool": [
+    {"id": "T1", "tension": "纯 SSM vs 混合：Mamba-3 用复数状态把合成状态追踪从 10% 拉到近满分，但复制类容量上界未变（R4 vs R10）", "resolution": "区分算法式状态追踪（可补）与逐字记忆（不可补）"},
+    {"id": "T2", "tension": "混合粒度之争：层间（R17/R22）、头内（R19/R20）、序列级（R25）各报优势，缺同预算对照", "resolution": "承认证据不足，列为开放问题"},
+    {"id": "T3", "tension": "视觉必要性：MambaOut 称分类不需要（R31），VMamba/Vim 称密集预测占优（R27/R28）", "resolution": "条件差异在任务类型与序列长度"},
+    {"id": "T4", "tension": "厂商自评 vs 独立复现：3.3× 吞吐、RULER 54.19 均来自官方白皮书（R22）", "resolution": "方向可信，倍数打折"},
+    {"id": "T5", "tension": "Mamba-3 vs Gated DeltaNet：Mamba-3 领先 0.6—1.8 点，但 GDN 仍在迭代（R4 vs R5）", "resolution": "视为并行前沿，未定胜负"}
+  ],
+  "gap_pool": [
+    {"id": "G1", "gap": "混合比例缺少理论最优解，只有 1:7、1:3 等经验值"},
+    {"id": "G2", "gap": "1M 上下文的'有效利用'评测缺失，RULER 偏检索"},
+    {"id": "G3", "gap": "SSM 与 MoE 路由的交互几乎无研究"},
+    {"id": "G4", "gap": "低精度下 Mamba 输出投影大量溢出为零的机制未解释"},
+    {"id": "G5", "gap": "视觉扫描顺序仍靠手工设计，缺可学习方法"},
+    {"id": "G6", "gap": "端侧、中文与非英文任务证据稀薄"}
+  ],
+  "quality_gates": {
+    "angle": "CLEAR",
+    "coverage": "CLEAR",
+    "citation": "CLEAR",
+    "taxonomy": "CLEAR",
+    "calibration": "CLEAR",
+    "weaving": "CLEAR"
+  },
+  "self_adversarial": [
+    "反方最强论点：Mamba-3 的作者包含 Gu/Dao/Kolter，与 Mamba/Mamba-2 同一阵营，自评基线可能有利；已在正文标注厂商自评，并把 Gated DeltaNet 作为独立基线保留。",
+    "覆盖盲区：中文文献未检回可核验条目；已在局限性说明。",
+    "过度外推风险：把小规模'无明确赢家'的结论用于大模型，已在第五节与第九节标注条件。"
+  ]
+}

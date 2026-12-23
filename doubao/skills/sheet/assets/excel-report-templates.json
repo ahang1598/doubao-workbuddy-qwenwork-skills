@@ -1,0 +1,29 @@
+{
+  "finance-dcf": {
+    "theme": "financial",
+    "title": "DCF 估值报告",
+    "analysis_sheets": ["假设与估值", "敏感性分析"],
+    "detail_sheets": ["来源数据"],
+    "required_inputs": ["期间与币种", "预测现金流", "WACC", "永续增长率", "净债务", "股数"],
+    "core_chart_question": "预测期现金流如何变化，或企业价值由哪些部分构成？",
+    "update_mode": "公式与原生图表随假设重算；业务假设须由用户确认"
+  },
+  "stats-churn": {
+    "theme": "晴空明蓝",
+    "title": "用户流失统计分析",
+    "analysis_sheets": ["流失分析", "模型诊断"],
+    "detail_sheets": ["清洗后数据"],
+    "required_inputs": ["样本和用户标识", "流失定义", "观察窗口", "缺失处理", "特征与模型设定"],
+    "core_chart_question": "流失率随时间或用户分组如何变化？",
+    "update_mode": "汇总公式可刷新；统计模型和静态图需用同口径输入重新计算"
+  },
+  "growth-policy-review": {
+    "theme": "墨蓝灰",
+    "title": "扶持计划效果复盘",
+    "analysis_sheets": ["趋势与群体", "效果与稳健性"],
+    "detail_sheets": ["分析明细"],
+    "required_inputs": ["分析对象", "处理与对照分组", "政策窗口", "结果指标", "匹配与识别假设"],
+    "core_chart_question": "处理组与对照组在政策前后的指标变化是否不同？",
+    "update_mode": "描述性汇总可刷新；匹配、回归与静态区间图需重新运行分析"
+  }
+}

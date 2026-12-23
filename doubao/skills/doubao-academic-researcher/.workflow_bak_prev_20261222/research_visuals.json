@@ -1,0 +1,25 @@
+{
+  "logic_title": "self-instruct 系数据训练小模型：三条改造路线与一条反证",
+  "core_question": "2023 年以来，自生成指令数据要怎样改造才能在 1B–13B 小模型上真正换来 benchmark 提升？",
+  "nodes": [
+    {"id": "M1", "label": "规模与多样性优先（LaMini-LM）", "evidence": ["R1", "R2"]},
+    {"id": "M2", "label": "改指令生成器（Evol-Instruct / Ada-Instruct）", "evidence": ["R3", "R4", "R7"]},
+    {"id": "M3", "label": "换种子来源（OSS-Instruct / Magpie）", "evidence": ["R5", "R6"]},
+    {"id": "M4", "label": "配比与规模边界（Tülu / Ensemble-Instruct）", "evidence": ["R8", "R9"]},
+    {"id": "M5", "label": "人类指令不可替代（反证）", "evidence": ["R10"]}
+  ],
+  "edges": [
+    {"source": "core", "target": "M1", "relation": "引出"},
+    {"source": "core", "target": "M2", "relation": "引出"},
+    {"source": "core", "target": "M3", "relation": "引出"},
+    {"source": "core", "target": "M4", "relation": "引出"},
+    {"source": "core", "target": "M5", "relation": "引出"},
+    {"source": "M4", "target": "M1", "relation": "限定"},
+    {"source": "M4", "target": "M2", "relation": "限定"},
+    {"source": "M1", "target": "M3", "relation": "扩展"},
+    {"source": "M2", "target": "M3", "relation": "分化"},
+    {"source": "M3", "target": "M2", "relation": "补充"},
+    {"source": "M5", "target": "M1", "relation": "反驳"},
+    {"source": "M5", "target": "M3", "relation": "限定"}
+  ]
+}

@@ -1,0 +1,42 @@
+<whiteboard type="mermaid">
+%%{init: {'theme': 'base', 'themeVariables': {
+  'fontFamily': 'Inter, Arial, Microsoft YaHei, sans-serif',
+  'background': '#FAF9F6',
+  'primaryColor': '#E8EEF6',
+  'primaryTextColor': '#1F2933',
+  'primaryBorderColor': '#2F5D8C',
+  'lineColor': '#627D98',
+  'secondaryColor': '#E6F0EA',
+  'tertiaryColor': '#F4EFE6'
+}}}%%
+flowchart TD
+    Title["核心逻辑"]
+    Core["Mamba 的论文谱系是怎样的、2025—2026 的技术突破落在哪一层"]
+    Title --> Core
+    classDef title fill:#F4EFE6,stroke:#9A7B4F,color:#1F2933,stroke-width:1px
+    classDef core fill:#E8EEF6,stroke:#2F5D8C,color:#102A43,stroke-width:1.5px
+    classDef theme fill:#E6F0EA,stroke:#3B7C6E,color:#1F2933,stroke-width:1px
+    class Title title
+    class Core core
+    N1[["算子谱系：S4→Mamba→Mamba-2→Mamba-3 的约束置换 (R1 R2 R3 R4)"]]
+    class N1 theme
+    N2[["能力边界：TC0 状态追踪、复制容量、状态过载 (R9 R10 R11 R12 R13 R14)"]]
+    class N2 theme
+    N3[["混合配方：Jamba→Nemotron 3 的层间/头内/序列级收敛 (R17 R19 R21 R22 R26)"]]
+    class N3 theme
+    N4[["视觉与多模态：收益来自结构而非 SSM 标签 (R27 R28 R31 R32 R36)"]]
+    class N4 theme
+    N5[["部署层：kernel、低精度、剪枝与专用硬件 (R38 R39 R40 R4)"]]
+    class N5 theme
+    N6[["应用版图：基因组最强，时序/RL/多模态条件性 (R41 R42 R43 R44 R45)"]]
+    class N6 theme
+    Core -->|引出| N1
+    N1 -->|限定| N2
+    N2 -->|引出| N3
+    N1 -->|扩展| N3
+    N1 -->|沿用| N4
+    N4 -->|补充| N2
+    N1 -->|分化| N5
+    N5 -->|支持| N3
+    N3 -->|融合| N6
+</whiteboard>

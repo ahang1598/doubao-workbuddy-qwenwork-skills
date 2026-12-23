@@ -1,0 +1,23 @@
+{
+  "logic_title": "核心逻辑",
+  "core_question": "Mamba 的论文谱系是怎样的、2025—2026 的技术突破落在哪一层",
+  "nodes": [
+    {"id": "M1", "label": "算子谱系：S4→Mamba→Mamba-2→Mamba-3 的约束置换", "evidence": ["R1", "R2", "R3", "R4"]},
+    {"id": "M2", "label": "能力边界：TC0 状态追踪、复制容量、状态过载", "evidence": ["R9", "R10", "R11", "R12", "R13", "R14"]},
+    {"id": "M3", "label": "混合配方：Jamba→Nemotron 3 的层间/头内/序列级收敛", "evidence": ["R17", "R19", "R21", "R22", "R26"]},
+    {"id": "M4", "label": "视觉与多模态：收益来自结构而非 SSM 标签", "evidence": ["R27", "R28", "R31", "R32", "R36"]},
+    {"id": "M5", "label": "部署层：kernel、低精度、剪枝与专用硬件", "evidence": ["R38", "R39", "R40", "R4"]},
+    {"id": "M6", "label": "应用版图：基因组最强，时序/RL/多模态条件性", "evidence": ["R41", "R42", "R43", "R44", "R45"]}
+  ],
+  "edges": [
+    {"source": "core", "target": "M1", "relation": "引出"},
+    {"source": "M1", "target": "M2", "relation": "限定"},
+    {"source": "M2", "target": "M3", "relation": "引出"},
+    {"source": "M1", "target": "M3", "relation": "扩展"},
+    {"source": "M1", "target": "M4", "relation": "沿用"},
+    {"source": "M4", "target": "M2", "relation": "补充"},
+    {"source": "M1", "target": "M5", "relation": "分化"},
+    {"source": "M5", "target": "M3", "relation": "支持"},
+    {"source": "M3", "target": "M6", "relation": "融合"}
+  ]
+}

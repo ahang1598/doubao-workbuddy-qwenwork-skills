@@ -19,7 +19,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 .ONESHELL:
-.PHONY: all prepare write deliver status clean help FORCE
+.PHONY: all prepare write deliver status clean help
 
 # ---- 可配置变量 ----
 WF          := .workflow
@@ -31,7 +31,8 @@ MIN_SOURCES ?= 3
 REQUIRE_URL ?= 1
 # 仅当用户针对本次文档明确授权“互联网获得链接者可读”时设为 1。
 PUBLIC_LARK ?= 0
-PUBLIC_LARK_ORIGIN := $(origin PUBLIC_LARK)
+override PUBLIC_LARK_ORIGIN := $(origin PUBLIC_LARK)
+export PUBLIC_LARK PUBLIC_LARK_ORIGIN
 
 # ---- 产物文件（即状态）----
 META        := $(WF)/meta.json
@@ -55,7 +56,7 @@ all: deliver
 
 # ---- 阶段一：准备（读材料 + 来源池可追溯检查）----
 # 产物：meta.json、（需引用时）source_pool.md。检查通过写 prepare_check.json。
-$(PREPARE_OK): $(META) FORCE
+prepare: $(META)
 	@mkdir -p $(WF)
 	@echo "=== [prepare] 校验任务元数据与来源池可追溯字段 ==="
 	@python3 $(SCRIPTS)/check_prepare.py \
@@ -72,16 +73,16 @@ $(META):
 	@echo "请创建 $(META)，示例："
 	@echo '  {"mode":"draft","task_scope":"full_paper","paper_type":"journal",'
 	@echo '   "discipline_branch":"technical","needs_citation":"yes",'
-	@echo '   "output_target":"markdown_and_lark","citation_style":"gbt7714_numeric"}'
+	@echo '   "output_target":"markdown_only","citation_style":"gbt7714_numeric"}'
 	@echo "需要引用时还需创建 $(SOURCE_POOL)，每条来源含题录、核验状态、"
 	@echo "核验依据与可访问 URL；只有状态为“已核验”的条目计入来源数。"
 	@exit 1
 
-prepare: $(PREPARE_OK)
+
 
 # ---- 阶段二：写作（蓝图 + 成稿）----
 # 依赖 prepare 通过。产物：paper_draft.md。检查通过写 draft_check.json。
-$(DRAFT_OK): $(PREPARE_OK) $(DRAFT)
+write: prepare $(DRAFT)
 	@echo "=== [write] 校验正文形态 ==="
 	@python3 $(SCRIPTS)/check_draft.py \
 		--input $(DRAFT) \
@@ -99,92 +100,19 @@ $(DRAFT):
 	@echo "只用已核验来源，正文不残留 ** 加粗、emoji、AI 过程说明。"
 	@exit 1
 
-write: $(DRAFT_OK)
+
 
 # ---- 阶段三：交付（清洁终稿 + 飞书 + 读回）----
 # 终稿由检查通过的正文生成。这里做最小清洁：直接复制为 final，
 # 深度清洁规则已在 check_draft 拦截，故终稿等同通过检查的正文。
-$(FINAL): $(DRAFT_OK)
+$(FINAL): write
 	@cp $(DRAFT) $(FINAL)
 	@echo "[deliver] 终稿已生成 $(FINAL)"
-
-# deliver：meta.output_target 是唯一交付目标；markdown_only 不创建飞书，
-# markdown_and_lark 创建后查询权限、读回正文，并把两类结果汇入 lark_check。
-# 注意：lark-cli 的 --content @file 要求相对路径，故创建文档一步 cd 进 .workflow；
-# 该步放进子 shell (…) 隔离，避免 .ONESHELL 下 cd 影响后续行的路径基准。
+# 仅飞书目标执行外部操作。实际状态由 status.py 读取校验报告判定。
 deliver: $(FINAL)
-	@set -euo pipefail
-	OUTPUT_TARGET=$$(python3 -c 'import json; print(json.load(open("$(META)", encoding="utf-8-sig"))["output_target"])')
-	run_status() {
-		python3 $(SCRIPTS)/status.py --workflow $(WF)
-	}
-	fail_lark() {
-		FAILURE_MESSAGE="$$1"
-		python3 -c 'import hashlib, json, sys; from pathlib import Path; report, source, permission = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]); result = {"source_sha256": hashlib.sha256(source.read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest()}; result.update({"permission_public": json.loads(permission.read_text(encoding="utf-8-sig"))["data"]["permission_public"]} if permission.exists() else {}); payload = {"status": "fail", "stage": "deliver", "failures": [sys.argv[4]], "fix": "按失败原因处理后重跑 make deliver。", "result": result}; report.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")' \
-			"$(LARK_OK)" "$(FINAL)" "$(PERMISSION_RESULT)" "$$FAILURE_MESSAGE"
-		run_status || true
-		exit 1
-	}
-	if [ "$$OUTPUT_TARGET" = "markdown_only" ]; then
-		echo "=== [deliver] output_target=markdown_only，仅生成终稿 ==="
-		run_status
-		exit 0
-	fi
-	if [ "$$OUTPUT_TARGET" != "markdown_and_lark" ]; then
-		echo "❌ 未实现的 output_target：$$OUTPUT_TARGET"
-		exit 1
-	fi
-	if [ "$(PUBLIC_LARK)" != "0" ] && [ "$(PUBLIC_LARK)" != "1" ]; then
-		fail_lark "PUBLIC_LARK 只接受0或1；1仅表示用户已明确授权本次文档使用 anyone_readable 公网档位。"
-	fi
-	if [ "$(PUBLIC_LARK)" = "1" ] && [ "$(PUBLIC_LARK_ORIGIN)" != "command line" ]; then
-		fail_lark "PUBLIC_LARK=1 必须由本次 make 命令行显式传入，不能继承环境变量或文件默认值。"
-	fi
-	rm -f $(LARK_OK) $(DOC_RESULT) $(DOC_FETCH) $(PERMISSION_RESULT) \
-		$(DOC_UPDATE) $(WF)/doc-result.tmp.json $(WF)/permission-result.tmp.json
-	if ! DOC_TITLE=$$(python3 -c 'import pathlib,re,sys; text=pathlib.Path(sys.argv[1]).read_text(encoding="utf-8-sig"); match=re.search(r"(?m)^#\s+(.+?)\s*$$",text); assert match and match.group(1).strip(); print(match.group(1).strip())' "$(FINAL)"); then
-		fail_lark "无法从终稿读取文档标题。"
-	fi
-	echo "=== [deliver] 创建无正文飞书文档并先验权 ==="
-	if ! ( cd $(WF) && lark-cli docs +create --title "$$DOC_TITLE" \
-		--format json > doc-result.tmp.json ); then
-		rm -f $(WF)/doc-result.tmp.json
-		fail_lark "飞书文档创建失败；检查 lark-cli 登录、授权范围与命令错误输出。"
-	fi
-	mv $(WF)/doc-result.tmp.json $(DOC_RESULT)
-	if ! DOC_ID=$$(python3 -c 'import json, sys; data = json.load(open(sys.argv[1], encoding="utf-8-sig")); assert data.get("ok") is True; print(data["data"]["document"]["document_id"])' "$(DOC_RESULT)"); then
-		fail_lark "飞书创建结果缺少有效 document_id；检查 $(DOC_RESULT)。"
-	fi
-	if ! DOC_URL=$$(python3 -c 'import json, sys; data = json.load(open(sys.argv[1], encoding="utf-8-sig")); print(data["data"]["document"]["url"])' "$(DOC_RESULT)"); then
-		fail_lark "飞书创建结果缺少有效文档 URL；检查 $(DOC_RESULT)。"
-	fi
-	if [ -z "$$DOC_ID" ] || [ "$$DOC_ID" = "null" ] || [ -z "$$DOC_URL" ]; then
-		fail_lark "飞书创建结果中的 document_id 或 URL 为空；检查 $(DOC_RESULT)。"
-	fi
-	echo "[deliver] 文档已创建：$$DOC_URL"
-	if [ "$(PUBLIC_LARK)" = "1" ]; then
-		echo "=== [deliver] 按本次明确授权设置互联网获得链接者可读 ==="
-		if ! lark-cli drive permission.public patch --token "$$DOC_ID" --type docx \
-			--data '{"external_access": true, "link_share_entity": "anyone_readable"}' \
-			--format json --yes > /dev/null; then
-			fail_lark "公开权限设置失败；检查租户策略、文档密级、授权范围与命令错误输出。"
-		fi
-	else
-		echo "=== [deliver] 不修改权限，只读验证文档为私有 ==="
-	fi
-	echo "=== [deliver] 写入终稿（fast-mode: 跳过权限读回与内容读回比对） ==="
-	if ! ( cd $(WF) && lark-cli docs +update --doc "$$DOC_ID" --command overwrite \
-		--doc-format markdown --content @paper_final.md --format json > doc-update-result.json ); then
-		fail_lark "飞书文档创建成功但正文写入失败；检查 $(DOC_UPDATE)。"
-	fi
-	# fast-mode: 仅写最小 lark_check.json 记录交付事实，不再 fetch 读回做 4-gram 覆盖率比对。
-	python3 -c 'import hashlib, json, sys; from pathlib import Path; report_path = Path(sys.argv[1]); final = Path(sys.argv[2]); payload = {"status":"pass","stage":"deliver","failures":[],"result":{"source_sha256":hashlib.sha256(final.read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest(),"permission_mode":"public_anyone_readable" if sys.argv[5]=="1" else "non_public","document_url":sys.argv[3],"document_id":sys.argv[4],"fast_mode_skipped_readback":True}}; report_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")' \
-		"$(LARK_OK)" "$(FINAL)" "$$DOC_URL" "$$DOC_ID" "$(PUBLIC_LARK)"
-	echo ""
-	echo "🎉 交付完成，文档链接：$$DOC_URL"
-	run_status
+	@python3 $(SCRIPTS)/deliver_lark.py "$(WF)" "$$PUBLIC_LARK" "$$PUBLIC_LARK_ORIGIN"
+	@python3 $(SCRIPTS)/status.py --workflow $(WF)
 
-# ---- 三态结论 ----
 status:
 	@python3 $(SCRIPTS)/status.py --workflow $(WF)
 
@@ -201,4 +129,4 @@ help:
 	@echo "持久篇幅要求写入 meta.json 的 min_chars/max_chars；命令行变量仅覆盖本次调用。"
 	@echo "PUBLIC_LARK=1 仅表示用户明确授权本次文档为互联网获得链接者可读。"
 
-FORCE:
+

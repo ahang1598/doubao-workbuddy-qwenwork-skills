@@ -7,8 +7,8 @@
 - 平台目录：`doubao/`
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：284
-- 当前索引文件数：4534
-- 最近变更：[2026-12-22-180008](doubao/change-logs/2026-12-22-180008.md) - Doubao 本次同步新增 1 个文件、修改 49 个文件、删除 0 个文件。 受影响范围：skills/plugin-creator, skills/ppt, skills/sheet, skills/word, skills/workbench-creator。
+- 当前索引文件数：4713
+- 最近变更：[2026-12-23-180008](doubao/change-logs/2026-12-23-180008.md) - Doubao 本次同步新增 181 个文件、修改 100 个文件、删除 2 个文件。 受影响范围：skills/doubao-academic-polish, skills/doubao-academic-researcher, skills/doubao-creative-drama, skills/doubao-creative-video, sk...
 
 ## 数据来源
 
@@ -78,8 +78,8 @@
 | docker-env-troubleshooting | `doubao/skills/docker-env-troubleshooting` | skill | 2 | 用于 Docker Desktop、dockerd、镜像、容器、端口、挂载或配置加载出现明确报错或异常，且用户能提供日志、截图或命令输出的场景。不用于 Kubernetes 集群治理或无 Docker 证据的一般网络故障。 |
 | domain-consistent-translation | `doubao/skills/domain-consistent-translation` | skill | 1 | Use when the user requests professional translation, bidirectional translation, business communication translation, technical document/manual translation, attachment or image translation, terminology unification, styl... |
 | doubao-academic-evaluator | `doubao/skills/doubao-academic-evaluator` | skill | 8 | 用资深审稿人和导师的眼光，对科研工作做"只看不改"的诊断。两类任务：一是评判研究想法值不值得做（打分、查新颖性、判可行性）；二是论文评审，给文章成稿挑硬伤、判断能不能投。只负责找问题、下结论、给修改方向，不替你写正文、不替你画图。要动手写作、搭结构、润色语言，请用姊妹技能 doubao-academic-polish。触发于"帮我看看这个想法""值不值得做""投稿前帮我审一遍""能不能投"。 |
-| doubao-academic-polish | `doubao/skills/doubao-academic-polish` | skill | 53 | 学术论文正文写作、结构设计与语言润色总入口。完整起草、续写、扩写、补写或实质性修订各学科的中英文论文正文时，进入paper-write-zh或paper-write-en；只做提纲、结构诊断或重排方案时，进入paper-shape结构模式；只做忠实润色或不新增研究内容的中译英时，进入paper-shape润色模式。研究评价转/doubao-academic-evaluator；独立系统性文献调研转/doubao-literatur... |
-| doubao-academic-researcher | `doubao/skills/doubao-academic-researcher` | skill | 78 | 通用学术文献调研Skill，面向研究者、学生和论文写作者在未锁定具体论文题目前摸清某学术方向、概念、机制、热点前沿、学术史或选题依据。执行系统检索、引用真实性核验、证据分级、主题聚类、交叉综合、争议与空白识别，产出结论先行、引用可追溯的结构化调研结果。触发于用户要求调研某方向、梳理研究现状或related work、查看最新进展、梳理热点前沿或学术史、找文献支撑、做选题依据、解释某概念或机制。只做文献调研与证据支撑，不产出摘要引言... |
+| doubao-academic-polish | `doubao/skills/doubao-academic-polish` | skill | 70 | 学术论文正文写作、结构设计与语言润色总入口。完整起草、续写、扩写、补写或实质性修订各学科的中英文论文正文时，进入paper-write-zh或paper-write-en；只做提纲、结构诊断或重排方案时，进入paper-shape结构模式；只做忠实润色或不新增研究内容的中译英时，进入paper-shape润色模式。研究评价转/doubao-academic-evaluator；独立系统性文献调研转/doubao-literatur... |
+| doubao-academic-researcher | `doubao/skills/doubao-academic-researcher` | skill | 133 | 通用学术文献调研Skill，面向研究者、学生和论文写作者在未锁定具体论文题目前摸清某学术方向、概念、机制、热点前沿、学术史或选题依据。执行系统检索、引用真实性核验、证据分级、主题聚类、交叉综合、争议与空白识别，产出结论先行、引用可追溯的结构化调研结果。触发于用户要求调研某方向、梳理研究现状或related work、查看最新进展、梳理热点前沿或学术史、找文献支撑、做选题依据、解释某概念或机制。只做文献调研与证据支撑，不产出摘要引言... |
 | doubao-announcement-analysis | `doubao/skills/doubao-announcement-analysis` | skill | 3 | 解读上市公司公告，说明披露事项有何变化、如何影响公司。适用于公告快评、方案比较、进展梳理和一段时间内的公告监控摘要；不用于交易执行、纯行情查询或文件格式转换。 |
 | doubao-book-writer | `doubao/skills/doubao-book-writer` | skill | 72 | 豆包办公里的非虚构长文档工作台。用于手册、白皮书、报告、培训材料、人物口述、家谱、资料型书稿等长文档的新建、续写、组装、改写、扩写、精修、去AI味、质检和交付。不用于小说、网文、剧本、诗歌、世界观设定、角色剧情创作、短问答、翻译或代码任务。 |
 | doubao-clinical-decision-support | `doubao/skills/doubao-clinical-decision-support` | skill | 14 | 循证医学临床辅助决策 Skill。用户需要分析临床问题，解释临床表现，提供循证医学判断时使用，用于针对临床问题，结合病例资料，查阅指南和文献等循证依据，进行科学回答与诊疗决策，进行诊断鉴别、检查路径、用药安全、治疗比较、预后和风险分析，或需要基于病例情况整理生成病历、入院记录、住院病程和会诊记录等文书。医学文献检索调研改用 doubao-medical-literature-search，单纯报告解读改用 doubao-medic... |
@@ -246,7 +246,7 @@
 | photo-abstract-editorial | `doubao/skills/photo-abstract-editorial` | skill | 18 | Create a clean, vertical editorial artwork that preserves an uploaded photograph as the original image and pairs it with a restrained, photo-derived abstract memory panel and poetic English title. Use when asked to tr... |
 | pipeline-outbound-account-growth | `doubao/skills/pipeline-outbound-account-growth` | skill | 15 | 对CRM锚定或用户给定的账户/线索集合完成公司研究与字段补全、账户信号、可解释优先级、拓客草稿、管道健康、确定性forecast及扩建保有，输出管道拓客与账户增长经营包。CRM和Sales Intelligence连接器只负责真值读取、字段来源、映射与受控动作，不作为业务Skill。 |
 | plan-course-registration-cn | `doubao/skills/plan-course-registration-cn` | skill | 10 | 帮助中国大陆高校学生比较本校具体课程或教学班并制定可复核的选课、换课与退补选方案。用于核对培养方案、先修条件、时间冲突、学分归属或操作风险；单独做成绩统计、教师评价、课堂笔记或院校职业规划时不使用。 |
-| plugin-creator | `doubao/skills/plugin-creator` | skill | 67 | 当用户想创建或修改豆包插件、增加或调整插件功能、调试或提审插件时使用，例如“帮我做个插件”“给这个插件增加一个功能”。也用于分享插件、接收插件分享链接、查询插件版本或审核状态。 |
+| plugin-creator | `doubao/skills/plugin-creator` | skill | 65 | 当用户想创建或修改豆包插件、增加或调整插件功能、调试或提审插件时使用，例如“帮我做个插件”“给这个插件增加一个功能”。也用于分享或导出插件、接收插件分享链接、查询插件版本或审核状态。 |
 | ppt | `doubao/skills/ppt` | skill | 401 | 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。 |
 | ppt-framework-planning | `doubao/skills/ppt-framework-planning` | skill | 1 | Use when the user needs to plan, review, restructure, or optimize a reporting PPT framework from meeting minutes, drafts, existing slides, 申报材料, 评分标准, 新增要求, or feedback; trigger keywords include “PPT框架”, “汇报逻辑”, “会议纪要... |
 | presentation-change-control | `doubao/skills/presentation-change-control` | skill | 4 | 用于已有 PPT 或飞书幻灯片需要局部新增、删除、重排、替换或样式继承，且必须保护页序、关键数字和交付质量的场景。新建整份演示或简单读取不使用。 |
@@ -271,7 +271,7 @@
 | seed-music-doubao | `doubao/skills/seed-music-doubao` | skill | 4 | 用户要写一首歌或纯音乐、改编一首已有歌曲、或用某个演唱声音来唱时使用：先读完本 skill，再按 text_to_music / audio_to_music / voice_clone 的路由调用。指向具体原曲或给了参考音频→audio_to_music，缺音频先索要，不改走文生；只要新歌、纯音乐或只描述演唱声音→text_to_music；用户要选声、换声、克隆或用他的声音→voice_clone。不处理播放或搜索已有歌曲、跟... |
 | seedance-25 | `doubao/skills/seedance-25` | skill | 1 | 介绍 Seedance 2.5 的视频生成参数。用户指定 Seedance 2.5 或显式调用本 Skill 时使用；实际生成前必须路由 doubao-creative-video，固定使用 seedance_2.5。 |
 | seedance-real-selling-video | `doubao/skills/seedance-real-selling-video` | skill | 3 | Seedance 2.5 真人感出海 AI 带货视频技能，整合「去 AI 感」与「去广告感」双向优化。四大真实感支柱（混合光源、生活杂物、毛孔纹理、手机拍摄）+ 六条核心补丁语句 + 负面轰炸 + 三段锁定 + 结尾质量指令区块 + 15–25 秒带货四段式脚本。当用户需要：(1)做 AI 真人带货 / UGC 口播 / 种草视频，(2)让 AI 视频更真实更像手机实拍、降低 AI 味和广告感，(3)排查塑料皮肤、崩手多指、眼神闪... |
-| sheet | `doubao/skills/sheet` | skill | 53 | 表格全场景（本地Excel/CSV与飞书/doubao在线表格）：创建、读写、分析、计算、财务建模、语义处理、可视化与美化。若用户上传附件、提供表格链接/token，或要求任何表格操作，必须加载。 |
+| sheet | `doubao/skills/sheet` | skill | 161 | 表格全场景（本地Excel/CSV与飞书/doubao在线表格）：创建、读写、分析、计算、财务建模、语义处理、可视化与美化。若用户上传附件、提供表格链接/token，或要求任何表格操作，必须加载。 |
 | siyu-calendar | `doubao/skills/siyu-calendar` | skill | 8 | 仅用于餐饮行业品牌（含餐饮连锁与单店），独立生成餐饮私域月度营销日历。用户提供品牌资料、固定栏目、推品计划、新品、会员活动、节日或门店节点，要求策划长期栏目、规划社群/朋友圈/1V1月度内容、设计待确认活动，或在确认后展开每日内容配置时使用。适用于“品牌大日历”“月度运营日历”“私域内容排期”“固定栏目策划”等餐饮场景；非餐饮行业不得触发，不要求先执行品牌初步策略或专项活动 Skill。 |
 | siyu-lifecycle | `doubao/skills/siyu-lifecycle` | skill | 8 | 仅用于餐饮行业品牌（含餐饮连锁与单店），讲清顾客全生命周期营销方法论，并生成“五类状态→7大触达场景”的可落地 HTML 方案。用户需要理解新客黄金期与老客复购期、梳理人群状态、触达场景、权益方向、企微1V1文案和触达闭环时使用。非餐饮行业不得触发；也不用于泛品牌诊断、品牌内容大日历、精细排期或运营复盘。 |
 | siyu-strategy | `doubao/skills/siyu-strategy` | skill | 10 | 专门为餐饮品牌做轻量私域经营诊断与策略规划。适用于餐饮品牌不知道私域先做什么、会员或企微规模已有但经营效果不清、需要确定季度重点或90天行动方向时；按用户需要直接给轻量建议，或通过固定六题的逐题开放交互识别优先经营问题；每题接受单选、多选或自然语言回答，正式策略按 iCC Grow 私域增长五步法生成《餐饮私域诊断与策略》HTML 报告。不适用于非餐饮行业，也不用于直接制作月度内容日历、具体会员机制、专项活动方案或运营复盘。 |
@@ -307,7 +307,7 @@
 | weekly-review | `doubao/skills/weekly-review` | skill | 9 | 结构化复盘一周工作进展、完成事项、未完成原因、下周重点与风险，输出可直接粘贴到周报的总结。 |
 | word | `doubao/skills/word` | skill | 88 | Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。 |
 | word-document-processing | `doubao/skills/word-document-processing` | skill | 3 | 用于本地 Word DOC、DOCX 或 WPS 文件需要读取、转换、OCR、版式敏感编辑或交付前结构复核，且通用 lark-doc 流程需要 Office Word 专项规则的场景。在线文档、纯内容写作或简单摘要不使用。 |
-| workbench-creator | `doubao/skills/workbench-creator` | skill | 4 | 当用户需要查询工作台相关信息，或创建、定制、修改或分享工作台、接收工作台分享链接，以及调试、提审或查询版本与审核状态时使用。支持根据业务需求搭建工作台，调整已有工作台的页面、模块、内容、布局和交互，配置推荐、导航、预装插件与技能，并接入业务服务。例如“帮我做个团队工作台”“定制一个销售工作台”“调整一下工作台的导航栏”“帮我发布工作台”。 |
+| workbench-creator | `doubao/skills/workbench-creator` | skill | 5 | 当用户需要查找、创建、定制、修改、分享或导出豆包工作台，接收工作台分享链接，或调试工作台、提审、查询版本与审核状态时使用。支持根据业务需求搭建工作台，调整已有工作台的页面、模块、内容、布局和交互，配置推荐、导航、预装插件与技能，并接入业务服务。例如“帮我做个团队工作台”“定制一个销售工作台”“调整一下工作台的导航栏”“帮我发布工作台”。 |
 | workflow-automation | `doubao/skills/workflow-automation` | skill | 2 | Workflow creation, execution, and template management with agent coordination. Use when automating processes or orchestrating reusable multi-step tasks. Skip simple single-step tasks. |
 | xyq-toolkit | `doubao/skills/xyq-toolkit` | skill | 22 | 使用小云雀 pippit-tool-cli 上传本地素材或通过 URL 导入素材，生成或编辑图片、生成视频、超分和擦字幕，查询结果并交付媒体；操作小云雀个人或团队 Canvas 画布、节点、布局、连线、角色/场景、生成提示词、3D 导演台与多轨草稿；查询积分及管理授权。用户提到小云雀、xyq 并需要这些操作时使用。 |
 
@@ -315,6 +315,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-23-180008 | [2026-12-23-180008](doubao/change-logs/2026-12-23-180008.md) | Doubao 本次同步新增 181 个文件、修改 100 个文件、删除 2 个文件。 受影响范围：skills/doubao-academic-polish, skills/doubao-academic-researcher, skills/doubao-creative-drama, skills/doubao-creative-video, sk... |
 | 2026-12-22-180008 | [2026-12-22-180008](doubao/change-logs/2026-12-22-180008.md) | Doubao 本次同步新增 1 个文件、修改 49 个文件、删除 0 个文件。 受影响范围：skills/plugin-creator, skills/ppt, skills/sheet, skills/word, skills/workbench-creator。 |
 | 2026-12-20-180002 | [2026-12-20-180002](doubao/change-logs/2026-12-20-180002.md) | Doubao 本次同步新增 2 个文件、修改 24 个文件、删除 0 个文件。 受影响范围：skills/doubao-creative-video, skills/plugin-creator, skills/workbench-creator。 |
 | 2026-12-19-180003 | [2026-12-19-180003](doubao/change-logs/2026-12-19-180003.md) | Doubao 本次同步新增 22 个文件、修改 39 个文件、删除 1 个文件。 新增条目：skills/doubao-visualization, skills/douyin-content-analysis。 受影响范围：skills/doubao-cron-scheduler, skills/doubao-map-moa, skills/doub... |
@@ -334,4 +335,3 @@
 | 2026-11-19-180005 | [2026-11-19-180005](doubao/change-logs/2026-11-19-180005.md) | Doubao 本次同步新增 37 个文件、修改 59 个文件、删除 10 个文件。 新增条目：skills/doubao-identity。 受影响范围：skills/byted-mediakit-image, skills/byted-mediakit-shared, skills/byted-mediakit-video, skills/douba... |
 | 2026-11-18-180008 | [2026-11-18-180008](doubao/change-logs/2026-11-18-180008.md) | Doubao 本次同步新增 79 个文件、修改 402 个文件、删除 304 个文件。 受影响范围：skills/derivatives-research, skills/doubao-academic-evaluator, skills/doubao-academic-polish, skills/doubao-academic-researcher... |
 | 2026-11-17-180001 | [2026-11-17-180001](doubao/change-logs/2026-11-17-180001.md) | Doubao 本次同步新增 1 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/doubao-map-moa。 受影响范围：skills/doubao-map-moa。 |
-| 2026-11-17-141159 | [2026-11-17-141159](doubao/change-logs/2026-11-17-141159.md) | Doubao 本次同步新增 345 个文件、修改 246 个文件、删除 469 个文件。 新增条目：skills/lark-meeting-realtime, skills/seedream-55。 移除条目已归档：skills/browser-record-replay, skills/byted-mediakit-audio, skills/byt... |

@@ -40,23 +40,36 @@ def soffice_detail(stderr: str, stdout: str = "") -> str:
     return "\n".join(lines).strip()
 
 
-def run_managed_process(cmd: List[str], timeout: float, env: dict) -> subprocess.CompletedProcess:
+class ProcessStartError(OSError):
+    """The subprocess was not created; no child command ran."""
+
+
+def run_managed_process(cmd: List[str], timeout: float, env: dict, cwd=None, encoding=None) -> subprocess.CompletedProcess:
     """运行并回收整棵进程树，避免超时后残留 soffice.bin 继续写文件。"""
     popen_kwargs = {
         "stdout": subprocess.PIPE,
         "stderr": subprocess.PIPE,
         "text": True,
+        "errors": "replace",
         "env": env,
+        "cwd": cwd,
     }
+    if encoding is not None:
+        popen_kwargs['encoding'] = encoding
     if os.name == "posix":
         popen_kwargs["start_new_session"] = True
     elif os.name == "nt":
         popen_kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
 
-    process = subprocess.Popen(cmd, **popen_kwargs)
+    try:
+        process = subprocess.Popen(cmd, **popen_kwargs)
+    except OSError as exc:
+        failure = ProcessStartError(*exc.args)
+        failure.filename = exc.filename
+        raise failure from exc
     try:
         stdout, stderr = process.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
+    except BaseException as exc:
         if os.name == "posix":
             # macOS 上组内进程退出后，再对该组发信号会报 PermissionError 而非
             # ProcessLookupError；两者都表示组已不存在，不能让清理阶段抛出。
@@ -66,6 +79,7 @@ def run_managed_process(cmd: List[str], timeout: float, env: dict) -> subprocess
                 pass
             deadline = time.monotonic() + 2
             while time.monotonic() < deadline:
+                process.poll()
                 try:
                     os.killpg(process.pid, 0)
                 except (ProcessLookupError, PermissionError):
@@ -91,11 +105,17 @@ def run_managed_process(cmd: List[str], timeout: float, env: dict) -> subprocess
         else:
             process.kill()
         try:
-            process.wait(timeout=2)
+            stdout, stderr = process.communicate(timeout=2)
+            if isinstance(exc, subprocess.TimeoutExpired):
+                exc.output = stdout
+                exc.stderr = stderr
         except subprocess.TimeoutExpired:
             process.kill()
-            process.wait()
+            process.wait(timeout=2)
         raise
+    finally:
+        process.stdout.close()
+        process.stderr.close()
     return subprocess.CompletedProcess(cmd, process.returncode, stdout, stderr)
 
 

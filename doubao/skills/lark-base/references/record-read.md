@@ -72,7 +72,7 @@ lark-cli base +record-search --base-token "<base_token>" --table-id "<table_id>"
 
 ## 解析返回与完整分页
 
-按已确定范围读取。程序化处理优先用 NDJSON；先按[通用调用与恢复](shared-cli-invocation.md)确认成功，再解析实际格式。
+按已确定范围读取。程序化处理优先用 NDJSON；先按[主入口通用约束](../SKILL.md#执行前的通用约束)确认成功，再解析实际格式。
 全量必须完整分页；`+record-list` 串行调用，分页参数以精确命令帮助为准。`has_more=true` 或返回行数等于 page size 均表示可能尚有数据。
 
 ### NDJSON：默认格式，文件记录与 manifest

@@ -21,10 +21,6 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-SHARED_SKILL_DIR = Path(__file__).resolve().parents[2] / "paper-shape"
-if str(SHARED_SKILL_DIR) not in sys.path:
-    sys.path.insert(0, str(SHARED_SKILL_DIR))
-
 from revision_guard import validate_revision
 
 
@@ -639,6 +635,8 @@ def resolve_char_range(
         if meta_max is not None
         else cli_max
     )
+    if meta_min is None and cli_min is None and effective_max is not None and effective_max < effective_min:
+        effective_min = 1
     if meta_min is not None or meta_max is not None:
         source = "meta+cli" if cli_min is not None or cli_max is not None else "meta"
     elif cli_min is not None or cli_max is not None:
@@ -833,6 +831,8 @@ def validate(
         "reference_keys": set(),
         "parse_errors": [],
     }
+    if not needs_citation and (references or re.search(r"\[\^?\d+(?:[-–,，]\d+)*\]|[\u4e00-\u9fffA-Za-z]（(?:19|20)\d{2}[a-z]?）", body)):
+        failures.append("存在疑似文献引用，核对 needs_citation 和来源，勿为通过检查而删除原文。")
     if needs_citation:
         if references:
             citation_binding = check_citation_binding(

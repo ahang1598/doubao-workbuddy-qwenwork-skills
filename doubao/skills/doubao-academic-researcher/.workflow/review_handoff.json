@@ -3,5 +3,9 @@
   "read_gate": "pass",
   "self_gate": "pass",
   "draft_shape_checked": "pass",
-  "ready_for_final": "yes"
+  "ready_for_final": "yes",
+  "draft_path": ".workflow/review_draft.md",
+  "paragraphs": 6,
+  "visible_length": 2098,
+  "two_layer_consistency": "same claims, same hedge strength as synthesis"
 }

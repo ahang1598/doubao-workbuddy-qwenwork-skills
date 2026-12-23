@@ -168,7 +168,7 @@ value 首元素为大小写敏感的关键字；写错校验失败。
 ## CLI 出参详情
 
 成功响应写 stdout，信封为 `{ok,identity,data}`。失败退出码非零；typed 错误写 stderr，信封为 `{ok:false,identity,error}`，`error` 在顶层。
-未结构化错误按实际 stderr 报告，不当作空结果。按 [响应解析协议](shared-cli-invocation.md#响应解析) 判断成功、隔离并解析输出。
+未结构化错误按实际 stderr 报告，不当作空结果。按 [响应解析约束](../SKILL.md#执行前的通用约束) 判断成功、隔离并解析输出。
 
 ```json
 {"ok":true,"identity":"user","data":{"main_data":[{"status":{"value":"Done"},"count":{"value":1}}]}}

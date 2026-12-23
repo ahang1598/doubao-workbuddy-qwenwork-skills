@@ -258,7 +258,7 @@
 - theory/framework
 - method/design
 - data/sample/corpus
-- key findings
+- key findings：对承担核心论证的研究保留地区、时段、基准、关键数值、单位及定位，注明可以支持的判断。定性证据保留案例细节、过程、反例和适用范围。只读到题录时不推断发现。已有可核实且有解释价值的数据时不要仅写变化方向，不强制量化。
 - strengths
 - limitations
 - relevance to current study

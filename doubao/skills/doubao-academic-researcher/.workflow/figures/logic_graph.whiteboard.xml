@@ -10,38 +10,34 @@
   'tertiaryColor': '#F4EFE6'
 }}}%%
 flowchart TD
-    Title["Mamba 研究脉络：从选择性 SSM 到跨模态应用与能力边界"]
-    Core["Mamba 能否以线性复杂度替代或补充 Transformer？"]
+    Title["LLM Agent 经验学习的研究脉络：从「提炼」到「内化」再到「治理与测量」"]
+    Core["LLM agent 如何从交互经验中学习并持续改进"]
     Title --> Core
     classDef title fill:#F4EFE6,stroke:#9A7B4F,color:#1F2933,stroke-width:1px
     classDef core fill:#E8EEF6,stroke:#2F5D8C,color:#102A43,stroke-width:1.5px
     classDef theme fill:#E6F0EA,stroke:#3B7C6E,color:#1F2933,stroke-width:1px
     class Title title
     class Core core
-    N1[["理论谱系：S4→Mamba→Mamba-2 (R1 R2 R3)"]]
+    N1[["经验提炼：轨迹→洞察/工作流/推理策略 R1 R3 R5 R4 (R1 R3 R5 R4)"]]
     class N1 theme
-    N2[["语言模型与混合架构 (R2 R6 R13)"]]
+    N2[["经验内化：经验→策略参数（RL/自编辑） R8 R10 R12 R13 (R8 R10 R12 R13)"]]
     class N2 theme
-    N3[["视觉骨干与扫描设计 (R9 R10 R7 R8)"]]
+    N3[["经验载体与检索：记忆作为可学习组件 R16 R17 R18 R19 (R16 R17 R18 R19)"]]
     class N3 theme
-    N4[["视频与多模态 (R10 R14)"]]
+    N4[["融合：记忆-策略共演化 R15 R16 (R15 R16)"]]
     class N4 theme
-    N5[["医学影像与科学时序 (R11 R12)"]]
+    N5[["经验治理：增删、负迁移与安全 R26 R27 R28 R29 (R26 R27 R28 R29)"]]
     class N5 theme
-    N6[["效率、内核与硬件 (R3 R10)"]]
+    N6[["经验测量：learning lift 与路径依赖 R22 R23 R24 (R22 R23 R24)"]]
     class N6 theme
-    N7[["能力边界与反证 (R4 R5 R7 R8)"]]
-    class N7 theme
     Core -->|引出| N1
-    N1 -->|扩展| N2
+    Core -->|引出| N2
+    N1 -->|分化| N2
     N1 -->|扩展| N3
-    N1 -->|扩展| N5
-    N2 -->|限定| N7
-    N3 -->|质疑| N7
-    N4 -->|沿用| N3
-    N5 -->|补充| N3
+    N3 -->|融合| N4
+    N2 -->|融合| N4
+    N5 -->|限定| N1
+    N5 -->|限定| N2
+    N6 -->|反驳| N1
     N6 -->|限定| N2
-    N7 -->|反驳| N2
-    N2 -->|分化| N4
-    N3 -->|融合| N5
 </whiteboard>

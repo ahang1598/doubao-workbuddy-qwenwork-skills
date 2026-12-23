@@ -1102,6 +1102,22 @@ def _run_cdp_view(
     w, h = viewport
     port = _pick_free_port()
     user_data_dir = tempfile.mkdtemp(prefix="shot_cdp_")
+    # 预置 Local State 跳过 Windows Chromium/Edge 153+ 新建配置时的空密码 LogonUser 探测，
+    # 防止本地密码账户累计产生 4625 登录失败事件触发 4740 账户锁定（crbug.com/541310282）
+    try:
+        win_epoch_us = str((int(time.time()) + 11644473600 + 86400) * 1_000_000)
+        with open(os.path.join(user_data_dir, "Local State"), "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "password_manager": {
+                        "os_password_blank": False,
+                        "os_password_last_changed": win_epoch_us,
+                    }
+                },
+                f,
+            )
+    except OSError:
+        pass
     # stderr 重定向到 DEVNULL，防止浏览器或包装脚本输出大量日志填满管道导致死锁
     proc = subprocess.Popen(
         [
@@ -1109,6 +1125,7 @@ def _run_cdp_view(
             "--headless=new",
             "--force-device-scale-factor=1",
             *_CONTAINER_SAFE_FLAGS,
+            "--disable-features=AutofillAiWalletPrivatePasses",
             f"--window-size={w},{h}",
             f"--remote-debugging-port={port}",
             f"--user-data-dir={user_data_dir}",

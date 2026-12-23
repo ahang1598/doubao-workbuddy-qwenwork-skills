@@ -1,21 +1,8 @@
 # Base 命令调用与恢复约定
 
-本页维护命令确认、输入输出与技术错误处理；授权、完成态、同因恢复预算见[主入口](../SKILL.md)，目标决策与业务完成条件见对应 Scene。
-## 命令确认
+本页维护按命令的返回键与写法速查，以及技术错误恢复；命令确认、参数与输出、响应解析的通用规则在[主入口通用约束](../SKILL.md#执行前的通用约束)，授权、完成态、同因恢复预算见[主入口](../SKILL.md)，目标决策与业务完成条件见对应 Scene。
 
-命令或参数不确定时，读取精确子命令 `--help`，确认 Usage 指向该命令；父级帮助退出 0 不证明子命令存在。复用本环境已确认且仍有效的参数信息，不反复探测。
-
-帮助或 dry-run 只验证本地调用，不证明 API 支持。遇到明确的未知字段或能力错误，保留错误并按对应 Reference 核对支持条件；不得猜命令、移植其他命令参数或删减业务约束。
-## 参数与输出
-
-Base、表、字段、选项、ID 必须来自本次任务的可信返回；未确认目标时先按 [Base Token 与 ID 解析](../SKILL.md#base-定位与读取)定位。
-裸字符串 flag（如 `--description`）传真实换行：`$'第一行\n第二行'`；`'...'`、`"..."` 中的 `\n` 会原样落库。JSON 参数（如 `--json`、`--questions`）必须传 `\n` 转义，传真实换行会解析失败。提交前按参数类型构造；出现字面 `\n` 的实际证据时再修正。
-### 响应解析
-
-分别保留 stdout、stderr、退出码，不用 2>&1 混入 JSON。普通 JSON 响应先确认退出成功且 ok=true；--jq 等投影结果按表达式解析，不要求原信封。Record NDJSON 按[读取协议](record-read.md#解析返回与完整分页)检查 manifest 与完整分页。
-按命令契约读取实际层级；不得盲读 data/items/blocks 或把失败当空数据。解析失败只修解析，不重放成功写入；写入结果未知时先按恢复规则确认实际状态。
-
-### 返回键速查
+## 返回键速查
 
 以下是成功输出的实测层级；表外命令按对应 Reference 读取。
 
@@ -36,7 +23,7 @@ Base、表、字段、选项、ID 必须来自本次任务的可信返回；未�
 | `+role-create` / `+role-get` / `+role-list` | `data.data` 是字符串化 JSON（jq 用 `fromjson`，Python 用 `json.loads`）；`+role-list` 解开后 `base_roles[]` 每项仍是 JSON 字符串，再 `fromjson` 一次 |
 | `+workflow-create` / `+workflow-list` / `+workflow-get` | `data.workflow_id` / `data.items[]` / `data.{workflow_id,title,status,steps}` |
 
-### 命令写法速查
+## 命令写法速查
 
 只替换以下成功写法中的 ID 和值；语法或版本不确定、调用返回未知命令或 flag 时再查精确子命令 `--help`。+record-batch-create、+view-create 均以 lark-cli base 开头，带 --base-token "$BASE_TOKEN" --table-id "$TABLE_ID" 与 --as user。
 
@@ -53,6 +40,7 @@ Base、表、字段、选项、ID 必须来自本次任务的可信返回；未�
 | +record-batch-update | --json '{"update_records":{"recxxx":{"状态":["完成"]}}}' |
 | +base-create | 新建业务 Base 同时传 --table-name 和 --fields 建第一张业务表，CLI 建好后自动删平台默认表（回包 default_table_deleted=true）；多表系统也这样建第一张，其余表用 +table-create，不要“先建空 Base 再逐张建表”。第一张选主档表（项目、客户、商品等），--fields 只放基础字段，不放指向尚未创建的表的 link（报 not_found），关联放在后建的表上指回它，或对端建好后 +field-create 补；--fields 首项就是主字段，放能标识记录的文本类字段，不放附件、人员；任一字段非法时整次失败，CLI 会删掉刚建的 Base，按报错改正后整条重发；只传 --table-name 只改名、保留默认的文本／单选／日期／附件字段；都不传会留下 0 条的默认「数据表」。default_table_deleted=false 时按 stderr 里的表 ID 用 +table-delete --yes 再删，失败重试，不当作可选清理；原话明确要空白或平台默认结构时除外。 |
 | +table-create / +base-create --fields | 每项 {"name","type"}，可选 style/options/link_table；无 property/formatter/default_value/date；双向关联必带 bidirectional_link_field_name；select 的 options 每项写 {"name":"选项"}，写成字符串数组会被拒。+table-create 必带 --name 和非空 --fields；--table-name 只属 +base-create。模板见[字段 JSON 模板](table-commands.md#字段-json-模板)。 |
+| +table-update | 只改表名：--base-token --table-id（tbl 开头的 ID，或直接传表名）--name "<新表名>"；无 --json、无 --yes、无 --fields。改字段走 +field-create / +field-update，删表走 +table-delete --yes。 |
 | +field-create | 只有 --json，一律传数组 '[{...}]'，单字段也包数组；无 --name/--type。formula、lookup 必带 --i-have-read-guide；formula 用 expression，数值结果可带 style:{"type":"number","precision":2,"percentage":true}（普通数值 precision 0..4（默认 2），percentage=true 时百分比 precision 仅接受 0 或 2。省略保留、null 恢复自动）；lookup 必带 where。类型与样式按[字段选型](../scenes/field.md)，表单题按 Form Scene。返回结构与取 ID 见上方返回键速查。示例见[创建字段](field-commands.md#调用示例)。 |
 | +field-update | --field-id --yes --json；JSON 是完整字段定义（覆盖写），必带 name 和 type，只传 style、options 或 multiple 会报 Invalid discriminator value；无 --name。 |
 | +view-create | --json `'{"name":"<视图名>","type":"kanban"}'`；type=grid/kanban/gallery/calendar/gantt；无 --name/--type，键不是 view_name/view_type。建完先把这个视图配完再建下一个：视图名和原话里的时间、人员、状态、分组词逐项 +view-set-*，不留“稍后处理”。kanban 回包 `_meta.group` 是平台默认字段（常是表里第一个人员字段），不算分组，必须 +view-set-group 指定字段。 |
@@ -82,7 +70,7 @@ Base、表、字段、选项、ID 必须来自本次任务的可信返回；未�
 | ReminderTrigger | data 必带 table_name、field_name（日期字段）、unit（MINUTE/HOUR/DAY/WEEK/MONTH）、offset、hour、minute；缺 unit 报 unit 'undefined'。 |
 | workflow 条件 | 条件和 filter_info 的 value 都是数组：[{"value_type":"option","value":{"name":"x"}}]。operator 只有 is/isNot/containsAny/doesNotContainAny/containsAll/isEmpty/isNotEmpty/isGreater/isGreaterEqual/isLess/isLessEqual。最小请求体见[创建示例](workflow-commands.md#最小请求体)。 |
 
-#### 固定列投影
+### 固定列投影
 
 ```bash
 lark-cli base +record-list --base-token "$BASE_TOKEN" --table-id "$TABLE_ID" --as user \
@@ -95,7 +83,7 @@ lark-cli base +record-list --base-token "$BASE_TOKEN" --table-id "$TABLE_ID" --a
 |---|---|
 | exit=127 / binary 不存在 | 暂停业务调用，只做一次路径和 `--version` 复验；仅用工具明确提供的机制恢复，不复制／替换 binary，不改 PATH／软链／加载器。仍失败则报告环境阻塞；恢复后只重试可确认未启动的单条请求。 |
 | 文件路径或输入方式被拒 | 使用允许任务目录内的一致 cwd 和相对路径；`@file` / stdin 以精确命令帮助为准；不得靠切目录、软链、复制受限文件绕过校验。 |
-| unknown flag / JSON、schema、枚举错误 | 按[命令确认](#命令确认)和对应 Reference，在主入口预算内修正；不得移植其他命令参数或删除用户要求。 |
+| unknown flag / JSON、schema、枚举错误 | 按[主入口通用约束](../SKILL.md#执行前的通用约束)的命令确认和对应 Reference，在主入口预算内修正；不得移植其他命令参数或删除用户要求。 |
 | 写入 timeout / 502 / 重名 | 先 get/list 核对原目标。已生效则复用；只有确认未生效才重试原请求；仍未知则报告受阻，不改名再建。 |
 | `800004135`（`... limited`） | 接口频控，不是字段类型或能力不支持；隔 1～2 秒重试原请求，不换字段、不改方案。 |
 | `1254291` | 并发写冲突；串行写入，按[主入口等待与重试规则](../SKILL.md#异常恢复与停止条件)处理，保持原目标并先确认已完成结果。 |

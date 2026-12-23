@@ -11,19 +11,7 @@
 `lark-cli docs +create` 建占位、也不要边写边 `append`——那会绕过 make 的门禁。
 写作阶段只把正文写进 `.workflow/paper_draft.md`，交付一步交给 `make deliver`。
 
-deliver 内部执行（见 Makefile，无需你手动敲）：
-
-```bash
-lark-cli docs +create --title "<TITLE>" --doc-format markdown --content @paper_final.md --json
-# 未授权公开时不执行权限写入，只读取并验证非公网状态：
-lark-cli drive +permission-get-setting --token "<doc_id>" --type docx --format json
-# 仅当 PUBLIC_LARK=1 确实代表用户对本次文档和 anyone_readable 档位的明确授权时执行：
-lark-cli drive permission.public patch --token "<doc_id>" --type docx \
-  --data '{"external_access": true, "link_share_entity": "anyone_readable"}' \
-  --yes --format json
-# 公开 patch 后仍须再次执行 +permission-get-setting 读回验证。
-lark-cli docs +fetch --api-version v2 --doc "<url>" --doc-format xml
-```
+只在用户明确要求飞书时启用。共享交付脚本先创建空文档，按授权核验权限后才写正文，然后读取 XML 交由 check_lark.py 校验。相同终稿复用本轮回执。已尝试写入时只重新读回，不自动覆盖。写入状态不明时保留链接并告知用户。
 
 权限读取结果原样保存到`.workflow/lark_permission.json`，校验对象是
 `data.permission_public`。未授权公开时，只有`external_access=false`且
@@ -34,7 +22,7 @@ lark-cli docs +fetch --api-version v2 --doc "<url>" --doc-format xml
 
 ## 交付原则
 
-1. 正式文件化交付至少产出 1 份飞书文档，链接由 deliver 打印。
+1. 选择飞书时交付 1 份飞书文档，链接由 deliver 打印。
 2. 单篇完整论文、单个章节、章节组合稿或同一篇论文的修改稿，只交付 1 份文档，不按章节拆多份。
 3. 交付目标只由`.workflow/meta.json`的`output_target`决定。用户明确指定Markdown终稿时，在prepare前设为`markdown_only`；不得用任何运行时变量覆盖meta。
 4. 环境无法调用`lark-cli`、拿不到`document.url`/`document_id`、权限无法证明合规、fetch失败或check失败时，deliver先写失败`lark_check.json`，再由`status.py`输出`BLOCKED`；如实告知失败步骤，不得声称已完成飞书交付。

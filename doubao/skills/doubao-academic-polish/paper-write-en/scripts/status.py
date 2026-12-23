@@ -124,6 +124,12 @@ def main() -> None:
                   "reason": "prepare_check.json 不属于当前 candidates.json。",
                   "next": "运行 make prepare 重新验真候选文献。"}, 1)
 
+    if prepare_report.get("needs_citation") == "yes" and (
+        not (wf/"verified_refs.json").is_file() or
+        prepare_result.get("verified_refs_sha256") != file_sha256(wf/"verified_refs.json")
+    ):
+        emit({"status": "BLOCKED", "stage": "prepare", "reason": "文献池与准备报告不符，重新运行 make prepare。"}, 1)
+
     if not draft_exists:
         emit({"status": "BLOCKED", "stage": "write",
               "reason": "正文 paper_draft.md 不存在或为空。",
@@ -133,7 +139,7 @@ def main() -> None:
         emit({"status": "DRAFT_ONLY", "stage": "write",
               "reason": "正文存在但未通过写作检查，只是未验收草稿，不能称完成。",
               "failures": (draft_report or {}).get("failures", ["未运行 make write 检查"]),
-              "next": "按 failures 修正 paper_draft.md，重跑 make write。"}, 1)
+              "next": "区分正文错误、解析异常和环境错误。只改确有错误的内容，同一错误重复两次先停止重试。"}, 1)
     draft_sha = file_sha256(wf / "paper_draft.md")
     draft_result = draft_report.get("result") or {}
     report_sha = str(draft_result.get("input_sha256") or "")
@@ -179,8 +185,8 @@ def main() -> None:
                   "reason": "paper_final.md 与当前已检查正文不一致。",
                   "next": "运行 make deliver 重新生成终稿。"}, 1)
         emit({"status": "PASS", "stage": "deliver",
-              "reason": "写作检查通过，终稿已生成，用户已跳过飞书交付。",
-              "lark": "skipped_by_user", "verification": note}, 0)
+              "reason": "写作检查通过，终稿已生成，本状态只确认 Markdown，外部导出的文件需另验。",
+              "lark": "not_requested", "verification": note}, 0)
 
     if not final_exists or lark_report is None:
         emit({"status": "DRAFT_ONLY", "stage": "deliver",

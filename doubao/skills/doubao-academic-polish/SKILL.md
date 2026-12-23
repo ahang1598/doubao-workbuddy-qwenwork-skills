@@ -49,10 +49,10 @@ shape 按任务读取自己的 `references/polish.md` 或 `references/structure.
 
 两条线都是 Makefile 驱动的三阶段 workflow，不靠模型自觉记流程：
 
-- **中文 write-zh**：`prepare`（读材料、判定学科范式、来源核验）→ `write`（按学科结构写 Markdown 源稿并过正文检查）→ `deliver`（生成终稿、创建飞书、读回校验）。规划正文时读取 `paper-shape/references/structure.md`，语言收尾时读取 `paper-shape/references/polish.md`。
-- **英文 write-en**：`prepare`（判定任务/引用体例，候选文献由 verify_literature 真实性验真）→ `write`（按 subskill 各 guide 写英文正文并整合审查）→ `deliver`（生成终稿、创建飞书、读回校验）。规划正文与语言收尾分别读取 `paper-shape` 的结构和润色方法。
+- **中文 write-zh**：`prepare`（读材料、判定学科范式、来源核验）→ `write`（按学科结构写 Markdown 源稿并过正文检查）→ `deliver`（生成终稿，获授权时写入飞书并读回校验）。规划正文时读取 `paper-shape/references/structure.md`，语言收尾时读取 `paper-shape/references/polish.md`。
+- **英文 write-en**：`prepare`（判定任务/引用体例，候选文献由 verify_literature 真实性验真）→ `write`（按 subskill 各 guide 写英文正文并整合审查）→ `deliver`（生成终稿，获授权时写入飞书并读回校验）。规划正文与语言收尾分别读取 `paper-shape` 的结构和润色方法。
 
-两条线的完成度都以子技能 `make status` 的三态结论（PASS / BLOCKED / DRAFT_ONLY）为准，不自我总结已完成。
+两条写作线的源稿及所选目标验收以子技能 `make status` 的三态结论（PASS / BLOCKED / DRAFT_ONLY）为准，不自我总结已完成。
 
 ```
 只要结构方案或语言润色 ─→ shape ────────────────────────→ 对话或经授权写入飞书
@@ -75,6 +75,13 @@ shape 按任务读取自己的 `references/polish.md` 或 `references/structure.
 
 一句话：**paper-shape负责结构方案和已有表达，paper-write-en/paper-write-zh负责正文写作，/doubao-academic-evaluator负责研究评估，/doubao-literature-research负责独立系统性文献调研。**
 
+## 写作与交付的共同规则
+
+- 使用独立于其他论文的工作目录，完整安装时保留三个同级目录。已确定语言的正文任务可单独复制对应写作目录，须保留其内部目录结构。已有同一任务可以续跑，不把其他任务的 .workflow、授权或文档回执带入本轮。
+- 检查失败时先区分正文错误、解析误报、证据不足和环境故障。对照已核验题录、原材料和用户要求，只修改有依据的错误。原引用正确时保留原文并报告异常。证据不足先定向复核，技术故障修复依赖或环境。禁止为通过检查换掉正确文献、删引用、改真实数据或伪造通过状态。
+- 同一对象同一原因连续失败两次，停止原样重试。仅在证据、输入或环境有实质变化时再检查受影响的部分。保留有效成果，不能消除的失败按实际状态说明。
+- 用户或模板指定的格式优先。Word/PDF 交付按 `paper-shape/references/document-delivery.md` 另验，飞书写入须明确授权。普通小论文未要求时省略目录。
+
 ## 自检规则
 
 无论走哪条线，以下几条是压倒一切的底线，交付前都要过一遍：
@@ -87,4 +94,4 @@ shape 按任务读取自己的 `references/polish.md` 或 `references/structure.
 
 **四、长文本与附件不打折。** 文本很长时认真对待，不因为长就只改前几段。以图片形式插入、读不到内容的公式，明确告诉作者需人工核对，不凭上下文猜。
 
-**五、完整写作以 make status 为准。** write-en 和 write-zh 不自行宣称完成；`make status` 返回 PASS 才是交付完成，BLOCKED/DRAFT_ONLY 都要如实说明卡点。shape 的独立任务按其成品与必要确认直接交付，不伪造 Makefile 状态。
+**五、完整写作以 make status 为准。** write-en 和 write-zh 不自行宣称完成；`make status` 返回 PASS 才表示所选目标通过，Word/PDF 等另行导出的成品需单独验收，BLOCKED/DRAFT_ONLY 都要如实说明卡点。shape 的独立任务按其成品与必要确认直接交付，不伪造 Makefile 状态。

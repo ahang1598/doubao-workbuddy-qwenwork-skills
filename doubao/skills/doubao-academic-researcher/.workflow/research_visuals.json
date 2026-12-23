@@ -1,25 +1,24 @@
 {
-  "logic_title": "self-instruct 系数据训练小模型：三条改造路线与一条反证",
-  "core_question": "2023 年以来，自生成指令数据要怎样改造才能在 1B–13B 小模型上真正换来 benchmark 提升？",
+  "logic_title": "LLM Agent 经验学习的研究脉络：从「提炼」到「内化」再到「治理与测量」",
+  "core_question": "LLM agent 如何从交互经验中学习并持续改进",
   "nodes": [
-    {"id": "M1", "label": "规模与多样性优先（LaMini-LM）", "evidence": ["R1", "R2"]},
-    {"id": "M2", "label": "改指令生成器（Evol-Instruct / Ada-Instruct）", "evidence": ["R3", "R4", "R7"]},
-    {"id": "M3", "label": "换种子来源（OSS-Instruct / Magpie）", "evidence": ["R5", "R6"]},
-    {"id": "M4", "label": "配比与规模边界（Tülu / Ensemble-Instruct）", "evidence": ["R8", "R9"]},
-    {"id": "M5", "label": "人类指令不可替代（反证）", "evidence": ["R10"]}
+    {"id": "M1", "label": "经验提炼：轨迹→洞察/工作流/推理策略 [R1 R3 R5 R4]", "evidence": ["R1", "R3", "R5", "R4"]},
+    {"id": "M2", "label": "经验内化：经验→策略参数（RL/自编辑）[R8 R10 R12 R13]", "evidence": ["R8", "R10", "R12", "R13"]},
+    {"id": "M3", "label": "经验载体与检索：记忆作为可学习组件 [R16 R17 R18 R19]", "evidence": ["R16", "R17", "R18", "R19"]},
+    {"id": "M4", "label": "融合：记忆-策略共演化 [R15 R16]", "evidence": ["R15", "R16"]},
+    {"id": "M5", "label": "经验治理：增删、负迁移与安全 [R26 R27 R28 R29]", "evidence": ["R26", "R27", "R28", "R29"]},
+    {"id": "M6", "label": "经验测量：learning lift 与路径依赖 [R22 R23 R24]", "evidence": ["R22", "R23", "R24"]}
   ],
   "edges": [
     {"source": "core", "target": "M1", "relation": "引出"},
     {"source": "core", "target": "M2", "relation": "引出"},
-    {"source": "core", "target": "M3", "relation": "引出"},
-    {"source": "core", "target": "M4", "relation": "引出"},
-    {"source": "core", "target": "M5", "relation": "引出"},
-    {"source": "M4", "target": "M1", "relation": "限定"},
-    {"source": "M4", "target": "M2", "relation": "限定"},
+    {"source": "M1", "target": "M2", "relation": "分化"},
     {"source": "M1", "target": "M3", "relation": "扩展"},
-    {"source": "M2", "target": "M3", "relation": "分化"},
-    {"source": "M3", "target": "M2", "relation": "补充"},
-    {"source": "M5", "target": "M1", "relation": "反驳"},
-    {"source": "M5", "target": "M3", "relation": "限定"}
+    {"source": "M3", "target": "M4", "relation": "融合"},
+    {"source": "M2", "target": "M4", "relation": "融合"},
+    {"source": "M5", "target": "M1", "relation": "限定"},
+    {"source": "M5", "target": "M2", "relation": "限定"},
+    {"source": "M6", "target": "M1", "relation": "反驳"},
+    {"source": "M6", "target": "M2", "relation": "限定"}
   ]
 }

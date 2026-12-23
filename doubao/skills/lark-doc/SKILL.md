@@ -2,7 +2,7 @@
 name: lark-doc
 description: 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档
 metadata:
-  version: v8
+  version: v9
   requires:
     bins: ["lark-cli"]
   cliHelp: "lark-cli docs --help;lark-cli mindnotes --help"
@@ -242,10 +242,12 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 
 ### 处理文档内嵌资源
 
+复制已有图片、附件或画板时，按 [XML 格式参考](references/lark-doc-xml.md) 使用原资源的 `token`。查看或下载资源时按下表处理。
+
 |返回内容|处理方式|
 |-|-|
 |`<img>`、`<source>`|有 `url` 时仅下载可信的公开 HTTPS URL：拒绝 userinfo 及解析到 private、loopback、link-local、multicast、unspecified 地址的 host，并逐次校验重定向；不满足时禁止请求。无 `url` 时提取 `token`，预览用 `docs +media-preview`，下载用 `docs +media-download`|
-|`<whiteboard>`|提取 `token`，使用 `docs +media-download`|
+|`<whiteboard>`|查看画板或导出静态图时用 `docs +media-download --type whiteboard` 获取缩略图|
 |`<sheet>`、`<cite file-type="sheets">`|提取 `token` 和 `sheet-id`，转到 [`sheet`](../sheet/SKILL.md)|
 |`<bitable>`、`<cite file-type="bitable">`|提取 `token` 和 `table-id`，转到 [`lark-base`](../lark-base/SKILL.md)|
 |`<vc-transcribe-tab>`|提取 `vc-node-id`，使用 [`lark-meeting`](../lark-meeting/SKILL.md) 的 `note +detail`|

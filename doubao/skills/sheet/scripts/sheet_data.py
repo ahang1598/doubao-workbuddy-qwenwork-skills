@@ -4,13 +4,69 @@ These helpers transform records during normal reads/writes. They neither open
 workbooks nor infer business fields, normalize identities or evaluate formulas.
 """
 from datetime import date, datetime, time, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from importlib import import_module
 from io import BytesIO
 import math
 from numbers import Integral, Real
 from operator import index
 import re
+from copy import copy
+
+
+def successor_pairs(records):
+    """Yield each ordered record and its immediate successor, including the last."""
+    iterator = iter(records)
+    try:
+        current = next(iterator)
+    except StopIteration:
+        return
+    for following in iterator:
+        yield current, following
+        current = following
+    yield current, None
+
+
+def exact_number(value, parse_text=False):
+    """Return a finite Decimal observation, or None without guessing a value.
+
+    Text conversion is opt-in and accepts only a complete decimal or scientific
+    literal. Select the data rows and numeric field before calling; units,
+    percentages, bounds, dates and identifiers need their own task semantics.
+    """
+    if type(parse_text) is not bool:
+        raise ValueError('parse_text must be a boolean')
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, Decimal):
+        return value if value.is_finite() else None
+    if isinstance(value, Integral):
+        try:
+            return Decimal(index(value))
+        except TypeError:
+            return None
+    if isinstance(value, Real):
+        try:
+            number = Decimal(str(value))
+        except InvalidOperation:
+            return None
+        return number if number.is_finite() else None
+    if isinstance(value, str) and parse_text:
+        text = value.strip()
+        if not re.fullmatch(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', text):
+            return None
+        try:
+            number = Decimal(text)
+        except InvalidOperation:
+            return None
+        return number if number.is_finite() else None
+    return None
+
+
+def copy_cell_style(source_cell, target_cell):
+    """Copy style components across workbooks without changing cell contents."""
+    for field in ('font', 'fill', 'border', 'alignment', 'number_format', 'protection'):
+        setattr(target_cell, field, copy(getattr(source_cell, field)))
 
 
 _INVALID_XML_CHARACTERS = re.compile(r'[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]')
@@ -108,7 +164,9 @@ def _check_native_formula_metadata(formula, kind):
         _check_xml_attribute(attribute)
 
 
-def _check_numeric_cell(value, safe_string, cell, number_formats):
+def _check_numeric_cell(value, safe_string, cell, number_format=None):
+    from openpyxl.styles.numbers import is_date_format, is_timedelta_format
+
     if isinstance(value, Decimal):
         if not value.is_finite():
             raise ValueError('nonfinite values must be handled by the task missing-value policy')
@@ -141,16 +199,17 @@ def _check_numeric_cell(value, safe_string, cell, number_formats):
         # openpyxl stores its registered NumPy booleans as numeric 0 and 1.
         if safe_string(value) != str(int(bool(value))):
             raise ValueError('numeric value cannot be stored exactly; use text to preserve the source value')
-    if not cell.has_style:
+    if number_format is None and not cell.has_style:
         return
-    number_format = cell.number_format
-    if number_formats.is_date_format(number_format) or number_formats.is_timedelta_format(number_format):
+    if number_format is None:
+        number_format = cell.number_format
+    if is_date_format(number_format) or is_timedelta_format(number_format):
         raise ValueError('{}: numeric value with date/time number format {!r} would reload as a temporal value; '
                          'choose an authorized numeric format or provide an actual date/time value'.format(
                              cell.coordinate, number_format))
 
 
-def _check_temporal_cell(value, cell):
+def _check_temporal_cell(value, cell, number_format=None):
     from openpyxl.cell.cell import get_time_format
     from openpyxl.compat import safe_string
     from openpyxl.styles.numbers import is_date_format, is_timedelta_format
@@ -160,17 +219,22 @@ def _check_temporal_cell(value, cell):
     if getattr(value, 'tzinfo', None) is not None:
         raise ValueError('Excel does not support timezones; use text to preserve the source value')
     workbook = cell.parent.parent
+    if number_format is None and cell.number_format != 'General' and not is_date_format(cell.number_format):
+        raise ValueError('existing number_format cannot preserve a date/time value; '
+                         'provide an explicit number_format to authorize the change')
     expected = value
     error = 'date/time value cannot be stored exactly; use text to preserve the source value'
     try:
         if workbook.iso_dates and not isinstance(value, timedelta):
             reloaded = from_ISO8601(to_ISO8601(value))
         else:
-            number_format = cell.number_format
-            if not is_date_format(number_format):
-                number_format = get_time_format(type(value))
+            if number_format is None:
+                number_format = cell.number_format
+                if not is_date_format(number_format):
+                    number_format = get_time_format(type(value))
             serial = _cast_number(safe_string(to_excel(value, workbook.epoch)))
-            reloaded = from_excel(serial, workbook.epoch, timedelta=is_timedelta_format(number_format))
+            reloaded = (from_excel(serial, workbook.epoch, timedelta=is_timedelta_format(number_format))
+                        if is_date_format(number_format) else serial)
             # Numeric date cells reload as a midnight datetime.
             if isinstance(value, date) and not isinstance(value, datetime):
                 expected = datetime.combine(value, time())
@@ -178,6 +242,56 @@ def _check_temporal_cell(value, cell):
         raise ValueError(error) from exc
     if reloaded != expected or getattr(reloaded, 'fold', 0) != getattr(expected, 'fold', 0):
         raise ValueError(error)
+
+
+def write_cell_value(cell, value, number_format=None):
+    """Write explicitly typed content using the writer's lossless value limits."""
+    from openpyxl import LXML
+    from openpyxl.cell.cell import TIME_TYPES
+    from openpyxl.cell.rich_text import CellRichText, TextBlock
+    from openpyxl.compat import NUMERIC_TYPES, safe_string
+    from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
+
+    if number_format is not None and (not isinstance(number_format, str) or not number_format):
+        raise ValueError('number_format must be a nonempty string')
+    if isinstance(value, dict):
+        if set(value) != {'formula'}:
+            raise ValueError(_FORMULA_DICT_ERROR)
+        formula = value['formula']
+        _check_formula_text(formula, LXML, _FORMULA_DICT_ERROR)
+        cell.value = formula
+        if number_format is not None:
+            cell.number_format = number_format
+        return
+    if isinstance(value, bytes):
+        value = str(value, cell.encoding)
+    if isinstance(value, str):
+        _check_cell_text(value, LXML)
+    elif isinstance(value, CellRichText):
+        _check_cell_text(str(value), LXML)
+        for run in value:
+            if not isinstance(run, (str, TextBlock)):
+                raise ValueError('rich text runs must contain text or styled text')
+            _check_literal_text(str(run), LXML)
+            if isinstance(run, TextBlock) and run.font.rFont is not None:
+                _check_xml_attribute(run.font.rFont)
+    elif isinstance(value, ArrayFormula):
+        _check_formula_text(value.text, LXML, 'array formula values require text in the form "=..."')
+        _check_native_formula_metadata(value, 'array')
+    elif isinstance(value, DataTableFormula):
+        _check_native_formula_metadata(value, 'dataTable')
+    elif isinstance(value, TIME_TYPES):
+        _check_temporal_cell(value, cell, number_format)
+    elif not isinstance(value, bool) and isinstance(value, NUMERIC_TYPES):
+        _check_numeric_cell(value, safe_string, cell, number_format)
+    if isinstance(value, str) and value == '':
+        cell.value = CellRichText()
+    else:
+        cell.value = value
+        if isinstance(value, str):
+            cell.data_type = 's'
+    if number_format is not None:
+        cell.number_format = number_format
 
 
 class MappedTable:
@@ -234,7 +348,15 @@ class MappedTable:
                     result[dst] = values[src]
                 yield result
 
-    def write_to(self, worksheet, header_row, start_column=1, key_fields=()):
+    def _formats(self, number_formats):
+        formats = {} if number_formats is None else number_formats
+        if not isinstance(formats, dict) or set(formats) - set(self.fields):
+            raise ValueError('number_formats must map output fields to format strings')
+        if any(not isinstance(value, str) or not value for value in formats.values()):
+            raise ValueError('number_formats values must be nonempty strings')
+        return formats
+
+    def write_to(self, worksheet, header_row, start_column=1, number_formats=None, key_fields=()):
         """Write headers and rows in mapped field order to the given worksheet.
 
         key_fields uses mapped field names and is empty by default: ordinary
@@ -242,73 +364,56 @@ class MappedTable:
         retain their types and values after saving and reloading. On failure,
         headers and earlier cells may be already written; this is not atomic.
         """
+        formats = self._formats(number_formats)
         if type(header_row) is not int or not 1 <= header_row < 1048576:
             raise ValueError('header_row must leave room for data within Excel rows')
         if type(start_column) is not int or not 1 <= start_column <= 16385 - len(self.fields):
             raise ValueError('mapped fields exceed Excel columns')
         from openpyxl import LXML
-        from openpyxl.cell.cell import TIME_TYPES
-        from openpyxl.cell.rich_text import CellRichText, TextBlock
-        from openpyxl.compat import NUMERIC_TYPES, safe_string
-        from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
 
         key_fields = _fields(key_fields, 'key_fields') if key_fields else ()
         if set(key_fields) - set(self.fields):
             raise ValueError('key_fields must refer to mapped fields')
-        number_formats = import_module('openpyxl.styles.numbers')
-        cast_number = import_module('openpyxl.worksheet._reader')._cast_number if key_fields else None
 
         for field in self.fields:
             _check_cell_text(field, preserves_carriage_returns=LXML)
         for column, field in enumerate(self.fields, start_column):
             cell = worksheet.cell(header_row, column)
             cell.value, cell.data_type = field, 's'
+        columns = range(start_column, start_column + len(self.fields))
+        return self._write_rows(worksheet, header_row + 1, columns, formats, key_fields)
+
+    def write_rows(self, worksheet, start_row, column_map, number_formats=None):
+        """Write records into explicitly mapped columns, without adding headers."""
+        formats = self._formats(number_formats)
+        if type(start_row) is not int or not 1 <= start_row <= 1048576:
+            raise ValueError('start_row must be within Excel rows')
+        if not isinstance(column_map, dict) or set(column_map) != set(self.fields):
+            raise ValueError('column_map must map every output field; do not omit or shift fields')
+        columns = [column_map[field] for field in self.fields]
+        if any(type(column) is not int or not 1 <= column <= 16384 for column in columns):
+            raise ValueError('column_map values must be integer Excel column positions')
+        if len(set(columns)) != len(columns):
+            raise ValueError('column_map must use distinct target columns; do not overwrite another field')
+        return self._write_rows(worksheet, start_row, columns, formats)
+
+    def _write_rows(self, worksheet, start_row, columns, formats, key_fields=()):
+        from openpyxl.compat import NUMERIC_TYPES, safe_string
+
+        cast_number = import_module('openpyxl.worksheet._reader')._cast_number if key_fields else None
         count = 0
-        for row_number, values in enumerate(self, header_row + 1):
+        for row_number, values in enumerate(self, start_row):
             if row_number > 1048576:
                 raise ValueError('mapped records exceed Excel rows')
-            for column, value in enumerate(values, start_column):
+            for field, column, value in zip(self.fields, columns, values):
                 cell = worksheet.cell(row_number, column)
-                if isinstance(value, dict):
-                    if set(value) != {'formula'}:
-                        raise ValueError(_FORMULA_DICT_ERROR)
-                    formula = value['formula']
-                    _check_formula_text(formula, LXML, _FORMULA_DICT_ERROR)
-                    cell.value = formula
-                else:
-                    if isinstance(value, bytes):
-                        value = str(value, cell.encoding)
-                    if isinstance(value, str):
-                        _check_cell_text(value, LXML)
-                    elif isinstance(value, CellRichText):
-                        _check_cell_text(str(value), LXML)
-                        for run in value:
-                            if not isinstance(run, (str, TextBlock)):
-                                raise ValueError('rich text runs must contain text or styled text')
-                            _check_literal_text(str(run), LXML)
-                            if isinstance(run, TextBlock) and run.font.rFont is not None:
-                                _check_xml_attribute(run.font.rFont)
-                    elif isinstance(value, ArrayFormula):
-                        _check_formula_text(value.text, LXML, 'array formula values require text in the form "=..."')
-                        _check_native_formula_metadata(value, 'array')
-                    elif isinstance(value, DataTableFormula):
-                        _check_native_formula_metadata(value, 'dataTable')
-                    elif isinstance(value, TIME_TYPES):
-                        _check_temporal_cell(value, cell)
-                    elif not isinstance(value, bool) and isinstance(value, NUMERIC_TYPES):
-                        _check_numeric_cell(value, safe_string, cell, number_formats)
-                        if self.fields[column - start_column] in key_fields:
-                            reloaded = cast_number(safe_string(value))
-                            if type(reloaded) is not type(value) or reloaded != value:
-                                raise ValueError('{}: numeric key type cannot be preserved; '
-                                                 'choose an explicit distinct text encoding'.format(cell.coordinate))
-                    if isinstance(value, str) and value == '':
-                        # Write an empty inline string element so the cell reloads as text.
-                        cell.value = CellRichText()
-                    else:
-                        cell.value = value
-                        if isinstance(value, str):
-                            cell.data_type = 's'
+                if field in key_fields and not isinstance(value, bool) and isinstance(value, NUMERIC_TYPES):
+                    _check_numeric_cell(value, safe_string, cell, formats.get(field))
+                    reloaded = cast_number(safe_string(value))
+                    if type(reloaded) is not type(value) or reloaded != value:
+                        raise ValueError('{}: numeric key type would change after reload; '
+                                         'use an explicit typed text encoding'.format(cell.coordinate))
+                write_cell_value(cell, value, number_format=formats.get(field))
             count += 1
         return count
 

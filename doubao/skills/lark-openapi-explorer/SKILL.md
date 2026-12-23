@@ -133,18 +133,3 @@ lark-cli api POST /open-apis/im/v1/chats/oc_xxx/members \
   --data '{"id_list":["ou_xxx","ou_yyy"]}' \
   --params '{"member_id_type":"open_id"}'
 ```
-
-### 场景 2：用户需要设置群公告
-
-```bash
-# Step 1: 确认 CLI 没有封装
-lark-cli im --help
-# → 没有 announcement 相关命令
-
-# Step 2-4: 挖掘文档
-# → PATCH /open-apis/im/v1/chats/:chat_id/announcement
-
-# Step 5: 调用
-lark-cli api PATCH /open-apis/im/v1/chats/oc_xxx/announcement \
-  --data '{"revision":"0","requests":["<html>公告内容</html>"]}'
-```
