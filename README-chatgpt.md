@@ -6,9 +6,9 @@
 
 - 平台目录：`chatgpt/`
 - 定时任务：`ChatgptSkillsDailySync`，每天 18:00 运行
-- 当前索引条目数：26
-- 当前索引文件数：769
-- 最近变更：[2026-12-22-180008](chatgpt/change-logs/2026-12-22-180008.md) - ChatGPT 本次同步新增 722 个文件、修改 7 个文件、删除 573 个文件。 新增条目：plugins/openai-bundled/browser/26.1215.61830, plugins/openai-bundled/codex-app-tools/26.1215.61830, plugins/openai-bundled/compu...
+- 当前索引条目数：27
+- 当前索引文件数：785
+- 最近变更：[2026-12-23-180008](chatgpt/change-logs/2026-12-23-180008.md) - ChatGPT 本次同步新增 322 个文件、修改 0 个文件、删除 305 个文件。 新增条目：plugins/openai-bundled/browser/26.1218.42203, plugins/openai-bundled/codex-app-tools/26.1218.42203, plugins/openai-bundled/compu...
 
 ## 数据来源
 
@@ -40,12 +40,13 @@
 
 | Name | Directory | Category | Files | Description |
 | --- | --- | --- | ---: | --- |
-| browser | `chatgpt/plugins/openai-bundled/browser/26.1215.61830` | openai-bundled | 54 | Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1215.61830. |
-| codex-app-tools | `chatgpt/plugins/openai-bundled/codex-app-tools/26.1215.61830` | openai-bundled | 5 | Provides Codex desktop app tools. Version: 26.1215.61830. |
-| computer-use | `chatgpt/plugins/openai-bundled/computer-use/26.1215.61830` | openai-bundled | 6 | Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1215.61830. |
+| browser | `chatgpt/plugins/openai-bundled/browser/26.1218.42203` | openai-bundled | 54 | Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.42203. |
+| codex-app-tools | `chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.42203` | openai-bundled | 5 | Provides Codex desktop app tools. Version: 26.1218.42203. |
+| computer-use | `chatgpt/plugins/openai-bundled/computer-use/26.1218.42203` | openai-bundled | 6 | Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.42203. |
 | plan | `chatgpt/plugins/openai-bundled/plan/0.45.2` | openai-bundled | 12 | /plan is now @Plan Version: 0.45.2. |
-| unified-computer-use | `chatgpt/plugins/openai-bundled/unified-computer-use/26.1215.61830` | openai-bundled | 2 | App-managed browser automation runtime. Version: 26.1215.61830. |
-| visualize | `chatgpt/plugins/openai-bundled/visualize/1.1.0` | openai-bundled | 51 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.0. |
+| unified-computer-use | `chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.42203` | openai-bundled | 2 | App-managed browser automation runtime. Version: 26.1218.42203. |
+| visualize | `chatgpt/plugins/openai-bundled/visualize/1.1.1` | openai-bundled | 51 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.1. |
+| audiogen | `chatgpt/plugins/openai-curated-remote/audiogen/1.0.20` | openai-curated-remote | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.20. |
 | github | `chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37` | openai-curated-remote | 6 | Inspect repositories, triage pull requests and issues, debug CI, and publish changes through a hybrid GitHub connector and CLI workflow. Version: 0.1.13-77c10e110b37. |
 | openai-templates | `chatgpt/plugins/openai-curated-remote/openai-templates/0.1.1` | openai-curated-remote | 106 | OpenAI default document, presentation, and spreadsheet templates. Version: 0.1.1. |
 | pages | `chatgpt/plugins/openai-curated-remote/pages/0.1.50` | openai-curated-remote | 25 | Create, read, and edit pages and spaces with ChatGPT Space. Version: 0.1.50. |
@@ -54,16 +55,17 @@
 | video-tool | `chatgpt/plugins/openai-curated-remote/video-tool/0.3.6` | openai-curated-remote | 9 | Understand an uploaded video's visual and spoken content through timestamped frames and audio. Version: 0.3.6. |
 | visualize | `chatgpt/plugins/openai-curated-remote/visualize/1.1.1` | openai-curated-remote | 52 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.1. |
 | work-pets | `chatgpt/plugins/openai-curated-remote/work-pets/0.1.10` | openai-curated-remote | 35 | Create and manage animated companion pets that appear inside ChatGPT Work mode. Version: 0.1.10. |
-| documents | `chatgpt/plugins/openai-primary-runtime/documents/26.1218.11356` | openai-primary-runtime | 88 | Create, edit, and review Word (.docx) documents in Codex. Version: 26.1218.11356. |
-| pdf | `chatgpt/plugins/openai-primary-runtime/pdf/26.1218.11356` | openai-primary-runtime | 7 | Read, create, inspect, render, and verify PDF files in Codex. Version: 26.1218.11356. |
-| presentations | `chatgpt/plugins/openai-primary-runtime/presentations/26.1218.11356` | openai-primary-runtime | 46 | Create, edit, and verify Spaces presentations, PowerPoint files, and Google Slides decks. Use when Codex needs to build or modify a deck, slidedeck, presentation deck, slide deck, slides, PowerPoint, Google Slides, PP... Version: 26.1218.11356. |
-| spreadsheets | `chatgpt/plugins/openai-primary-runtime/spreadsheets/26.1218.11356` | openai-primary-runtime | 37 | Create, edit, analyze, visualize, render, and export spreadsheets, Microsoft Excel or Google Sheets-ready workbooks in Codex. Version: 26.1218.11356. |
-| template-creator | `chatgpt/plugins/openai-primary-runtime/template-creator/26.1218.11356` | openai-primary-runtime | 9 | Create and update personal templates from files, Google Docs, Slides, and Sheets links, ImageGen or Product Design images, emails, Slack messages, and Site projects. Version: 26.1218.11356. |
+| documents | `chatgpt/plugins/openai-primary-runtime/documents/26.1221.11919` | openai-primary-runtime | 88 | Create, edit, and review Word (.docx) documents in Codex. Version: 26.1221.11919. |
+| pdf | `chatgpt/plugins/openai-primary-runtime/pdf/26.1221.11919` | openai-primary-runtime | 7 | Read, create, inspect, render, and verify PDF files in Codex. Version: 26.1221.11919. |
+| presentations | `chatgpt/plugins/openai-primary-runtime/presentations/26.1221.11919` | openai-primary-runtime | 46 | Create, edit, and verify Spaces presentations, PowerPoint files, and Google Slides decks. Use when Codex needs to build or modify a deck, slidedeck, presentation deck, slide deck, slides, PowerPoint, Google Slides, PP... Version: 26.1221.11919. |
+| spreadsheets | `chatgpt/plugins/openai-primary-runtime/spreadsheets/26.1221.11919` | openai-primary-runtime | 37 | Create, edit, analyze, visualize, render, and export spreadsheets, Microsoft Excel or Google Sheets-ready workbooks in Codex. Version: 26.1221.11919. |
+| template-creator | `chatgpt/plugins/openai-primary-runtime/template-creator/26.1221.11919` | openai-primary-runtime | 9 | Create and update personal templates from files, Google Docs, Slides, and Sheets links, ImageGen or Product Design images, emails, Slack messages, and Site projects. Version: 26.1221.11919. |
 
 ## 最近变更
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-23-180008 | [2026-12-23-180008](chatgpt/change-logs/2026-12-23-180008.md) | ChatGPT 本次同步新增 322 个文件、修改 0 个文件、删除 305 个文件。 新增条目：plugins/openai-bundled/browser/26.1218.42203, plugins/openai-bundled/codex-app-tools/26.1218.42203, plugins/openai-bundled/compu... |
 | 2026-12-22-180008 | [2026-12-22-180008](chatgpt/change-logs/2026-12-22-180008.md) | ChatGPT 本次同步新增 722 个文件、修改 7 个文件、删除 573 个文件。 新增条目：plugins/openai-bundled/browser/26.1215.61830, plugins/openai-bundled/codex-app-tools/26.1215.61830, plugins/openai-bundled/compu... |
 | 2026-12-12-143039 | [2026-12-12-143039](chatgpt/change-logs/2026-12-12-143039.md) | ChatGPT 本次同步新增 6 个文件、修改 7 个文件、删除 0 个文件。 新增条目：skills/create-statusline, skills/match-settings-to-the-task。 受影响范围：skills/.codex-system-skills.marker, skills/create-statusline, ski... |
 | 2026-11-18-180008 | [2026-11-18-180008](chatgpt/change-logs/2026-11-18-180008.md) | ChatGPT 本次同步新增 0 个文件、修改 6 个文件、删除 0 个文件。 受影响范围：skills/.codex-system-skills.marker, skills/openai-docs。 |

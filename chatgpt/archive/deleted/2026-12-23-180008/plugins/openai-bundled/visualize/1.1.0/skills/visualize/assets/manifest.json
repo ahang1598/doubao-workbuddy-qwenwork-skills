@@ -1,0 +1,78 @@
+{
+  "hostedRelease": "81ae78d57047e43244dc830bb37fb0308a18d6c70b9706627130f3038df1ad23",
+  "release": "0e18471ff907f74f47f6be94a0d31a3b38696ee9ee0ae83fb75c87970ac28058",
+  "chartVersion": "1.13.7",
+  "components": [
+    {
+      "name": "block",
+      "prompt": "`<dash-block id=\"sales\" heading=\"Sales\">` groups content.",
+      "guide": "# Editable block\n\n```html\n<dash-block\n  id=\"sales\"\n  heading=\"Monthly sales\"\n  sources=\"orders\"\n  data-inputs=\"monthly\"\n  row=\"0\"\n  span=\"12\"\n>\n  <div id=\"trend\" data-viz-container data-viz-plot></div>\n</dash-block>\n```\n\nPut the block directly inside `<dash-layout>`. Preserve the id across edits and list the real binding names in `sources`. Set `data-inputs` to the calculation used by the card. Keep local controls in `slot=\"header-actions\"` and mount the chart in the empty div.\n"
+    },
+    {
+      "name": "layout",
+      "prompt": "`<dash-layout>` arranges blocks.",
+      "guide": "# Editable layout\n\n```html\n<dash-layout id=\"grid\">\n  <dash-block id=\"notes\" variant=\"prose\" row=\"0\" span=\"12\"\n    ><p>Weekly review</p></dash-block\n  >\n</dash-layout>\n```\n\nKeep the starter\u2019s grid id. Number rows from zero. Set `span` in a 12-column grid, for example 6 for each of two peers. Leave room for the move and resize handles. Keep the same [block](block.md) ids as filters change.\n"
+    },
+    {
+      "name": "metrics",
+      "prompt": "`<dash-metric>` shows a KPI.",
+      "guide": "# Metrics\n\nInside a block with `variant=\"metric\"` and a visible heading, add `<dash-metric id=\"orders\"></dash-metric>`. Set numeric values from the current filter.\n\n```js\ndocument.getElementById(\"orders\").config = {\n  value: 42,\n  trendValues: [31, 36, 42],\n  trendLabel: \"Orders by week\",\n};\n```\n\nKeep missing periods as `null`. For a switchable chart, nest its host inside `<dash-metric-tabs>`, supply `{items, selectedId}` and redraw on `metric-change`. Derive each comparison from the same filtered history.\n"
+    },
+    {
+      "name": "table",
+      "prompt": "`<dash-table>` sorts rows.",
+      "guide": "# Sortable table\n\nAdd `<dash-table id=\"records\"></dash-table>` inside a [block](block.md). Assign distinct column fields and keep numeric cells numeric.\n\n```js\ndocument.getElementById(\"records\").config = {\n  columns: [\n    { field: \"region\", label: \"Region\" },\n    { field: \"orders\", label: \"Orders\" },\n  ],\n  rows: [\n    { region: \"East\", orders: 12 },\n    { region: \"West\", orders: 9 },\n  ],\n};\n```\n\nReplace rows after filtering. For a selectable worklist, set `rowKey` to a stable unique field, handle `row-select` and clear stale detail when the record leaves the selection.\n"
+    },
+    {
+      "name": "date_range",
+      "prompt": "`<dash-date-range default-range=\"14d\">` sets dates.",
+      "guide": "# Date range\n\n```html\n<div class=\"visualize-controls\">\n  <dash-date-range default-range=\"14d\"></dash-date-range>\n</div>\n<div id=\"trend\"></div>\n<script type=\"module\">\n  import * as Plot from \"visualize:plot\";\n  import \"visualize:controls\";\n  // Add the rows and change handler here.\n</script>\n```\n\nUse ISO dates for bounds. Read the committed range on change. Presets commit immediately. Manual dates wait for Apply.\n\n```js\nconst dates = document.querySelector(\"dash-date-range\");\ndates.bounds = { start: \"2026-04-01\", end: \"2026-04-21\" };\nfunction draw() {\n  const period = dates.value;\n  const visible = period\n    ? rows.filter((d) => period.start <= d.day && d.day <= period.end)\n    : [];\n  render(visible);\n}\ndates.addEventListener(\"change\", draw);\ndraw();\n```\n\nHere `render` is the composition's own draw function. Use the latest covered reporting day as the end of a rolling window. Manual dates stay fixed while covered. Update bounds when data changes. Assigning the dates back would turn a rolling choice into a fixed one. `dates.value = null` restores the configured default. Programmatic changes are silent, so redraw after setting them.\n"
+    },
+    {
+      "name": "filters",
+      "prompt": "`<dash-filters>` adds filter chips.",
+      "guide": "# Filter chips\n\nUse `<dash-filters id=\"scope\"></dash-filters>` in the controls row. List each affected block and build options from the full dataset. An absent selection leaves the dimension unrestricted.\n\n```js\nconst scope = document.getElementById(\"scope\");\nscope.items = [\n  {\n    id: \"region\",\n    label: \"Region\",\n    blockIds: [\"sales\"],\n    options: [\"East\", \"West\"].map((value) => ({ value, label: value })),\n  },\n];\nfunction draw() {\n  const { region } = scope.value;\n  render(rows.filter((row) => !region || row.region === region));\n}\nscope.addEventListener(\"change\", draw);\ndraw();\n```\n\nHere `render` updates the chart and its totals. Reset with `scope.value = {}` and redraw.\n"
+    },
+    {
+      "name": "labeled_select",
+      "prompt": "Nest `select.form-select` in `label.dashboard-dropdown`.",
+      "guide": "# Labeled select\n\nKeep the label visible. The module styles the selection and sizes it to its text.\n\n```html\n<label class=\"dashboard-dropdown\"\n  >Group by\n  <select class=\"form-select\" id=\"group\">\n    <option value=\"region\">Region</option>\n    <option value=\"team\">Team</option>\n  </select>\n</label>\n```\n\nListen for `change` on the select. Recompute groups from the original rows and call `view.update(options)`.\n"
+    },
+    {
+      "name": "tabs",
+      "prompt": "`<dash-tabs>` switches views.",
+      "guide": "# Tabs\n\nPlace `<dash-tabs id=\"views\" aria-label=\"Measure\"></dash-tabs>` above the content it controls. Keep values unique and stable.\n\n```js\nconst views = document.getElementById(\"views\");\nviews.items = [\n  { value: \"orders\", label: \"Orders\" },\n  { value: \"sales\", label: \"Sales\" },\n];\nviews.value = \"orders\";\nviews.addEventListener(\"change\", () => render(views.value));\nrender(views.value);\n```\n\nThe tabs handle keyboard navigation. Your `render` function changes the visible content. Setting `value` in code is silent. Use `variant=\"underline\"` for navigation.\n"
+    }
+  ],
+  "files": {
+    "controls.js": "048505da237f938ba765f95f20f1b5cfdecc868202e62cd254dfbc1adea2ceca",
+    "dashboard.js": "bc8057ecbc361f858fc9e4f5e4859563e940a1109c0fdab54f47964ba6f4ff47"
+  },
+  "widgets": [
+    {
+      "name": "box",
+      "prompt": "`Plot.box({East:[3,5,8],West:[2,4,9]})` includes caps, outliers and a grouped quartile tooltip.",
+      "guide": "# Plot.box\n\n```js\nPlot.mount(host, { marks: [Plot.box({ East: [3, 5, 8], West: [2, 4, 9] })] });\n```\n\n`Plot.box(rows, {x:\"region\", y:\"ms\", whiskers:\"minMax\", label:\"Latency (ms)\"})` groups observations by x. Use native `Plot.boxY` for a standard box. Choose this widget for a grouped readout or supplied summaries.\n\n- Pass observations as named arrays or use fields or accessors for `x` and `y`. The default `whiskers:\"tukey\"` uses 1.5 IQR. Alternatives are `\"minMax\"` and `{percentiles:[5,95]}` with endpoints in 0\u201325 and 75\u2013100.\n- For supplied summaries, specify `x`, omit `y` and `whiskers`, and include `minimum`, `lowerQuartile`, `median`, `upperQuartile` and `maximum` on each row.\n- `label` names the value axis. `color` styles the box and whiskers. Additional native bar options style the box body.\n\nOmit `tip` for a grouped readout. Use `tip:false` to disable it or set a custom `title` or tip configuration for native bar inspection.\n"
+    },
+    {
+      "name": "funnel",
+      "prompt": "`Plot.funnel({Visits:90,Paid:12})` shows counts, share of entrants, step conversion and drop-off on hover.",
+      "guide": "# Plot.funnel\n\n```js\nPlot.mount(host, { marks: [Plot.funnel({ Visits: 90, Paid: 12 })] });\n```\n\n`Plot.funnel(rows, {category:\"stage\", value:\"users\"})` shows stages in input order. Hover a stage to see its count and share of the first stage. From the second stage onward, the tooltip also shows conversion from the preceding stage and the drop-off or increase in count. Use named counts or rows. The two channels default to `\"name\"` and `\"value\"` and accept fields or accessors. Use finite nonnegative counts. A missing count leaves a gap. Supply at least one measured stage.\n"
+    },
+    {
+      "name": "pie",
+      "prompt": "`Plot.pie({Used:7,Free:3},{innerRadius:0})` fills the center. Omit innerRadius for a donut.",
+      "guide": "# Plot.pie\n\n```js\nPlot.mount(host, {\n  marks: [Plot.pie({ Used: 7, Free: 3 }, { innerRadius: 0 })],\n});\n```\n\n`Plot.pie(rows, {category:\"region\", value:\"sales\", innerRadius:0})` sums repeated labels. Supply nonnegative amounts with a positive total. Both forms accept a `palette` of colors in slice order and `format: value => \"$\" + value` for amounts in tips and accessible labels. The default is a donut. `innerRadius` is a fraction from zero inclusive to one exclusive.\n\n- For rows, `category` and `value` default to `\"name\"` and `\"value\"` and accept fields or accessors. An explicit plot color domain must include every slice.\n- For named values, use `Plot.pie({Used:7,Free:3}, {center:\"70%\", innerRadius:0.7})`. This form also accepts `startAngle` (90 degrees), `sweep` (\u2212360 degrees, nonzero and at most 360 in magnitude) and `center` (defaults to the total).\n"
+    },
+    {
+      "name": "sankey",
+      "prompt": "`Plot.sankey([{source:\"Web\",target:\"Paid\",value:8}],{linkStyle:\"ribbon\"})` traces flows.",
+      "guide": "# Plot.sankey\n\n```js\nPlot.mount(host, {\n  marks: [\n    Plot.sankey([{ source: \"Web\", target: \"Paid\", value: 8 }], {\n      linkStyle: \"ribbon\",\n    }),\n  ],\n});\n```\n\n`Plot.sankey(rows, {stages:[\"source\",\"via\",\"target\"], value:\"users\", linkStyle:\"ribbon\"})` traces flows across stages. The default stages are `[\"source\",\"target\"]` and the default weight field is `\"value\"`. Use at least two distinct fields or accessors. Each positive flow needs a label at every stage. Use finite nonnegative weights. Zero flows are skipped.\n\n`linkStyle` accepts `\"stroke\"` (default for rows) or `\"ribbon\"` (default for a matrix). For two stages, `Plot.sankey({labels:[\"Web\",\"Store\"],series:{Email:[4,6],Ads:[2,8]}})` gives each source one weight per distinct destination.\n\n```js\nconst paths = [\n  { source: \"Email\", target: \"Store\", value: 4 },\n  { source: \"Email\", target: \"Web\", value: 6 },\n  { source: \"Ads\", target: \"Store\", value: 2 },\n  { source: \"Ads\", target: \"Web\", value: 8 },\n];\nPlot.mount(host, {\n  marks: [\n    Plot.sankey(paths, { linkStyle: \"ribbon\" }),\n    Plot.text([\"Source\"], { frameAnchor: \"top-left\", dy: 12 }),\n  ],\n});\n```\n\nWithout the annotation, use `Plot.mount(host, {marks:[Plot.sankey(paths)]})`. For longer paths pass rows and `{stages:[\"from\",\"via\",\"to\"],value:\"count\"}`.\n"
+    },
+    {
+      "name": "waterfall",
+      "prompt": "`Plot.waterfall({Sales:8,Fees:-2},{beginning:10})` ends at 16. Sort independent drivers by signed change \u2193 regardless of listing order. Preserve explicit sequences, dates and causal steps.",
+      "guide": "# Plot.waterfall\n\n```js\nPlot.mount(host, {\n  y: { label: \"Revenue\", tickFormat: \"$~s\" },\n  marks: [\n    Plot.waterfall(\n      { \"New sales\": 12000, Upgrades: 7000, Rebates: -2000, Refunds: -4000 },\n      { beginning: 100000 },\n    ),\n  ],\n});\n```\n\nThe example ends at $113,000. Sort independent drivers by descending signed change even if the prompt lists them out of order. Put the largest gain first, then smaller gains, then losses from smallest magnitude to largest. Keep an explicit sequence, dates or causal steps. The mark keeps the supplied order.\n\nSet units on the plot. For dollars, `\"$~s\"` gives compact ticks such as $80k. For counts use `y:{label:\"Orders\"}`. Leave precision automatic so even a small change on a large balance has distinct ticks.\n\n`Plot.waterfall(rows, {x:\"event\", y:\"delta\", beginning:100})` accumulates ordered changes. Pass a named object of signed changes or rows with field names `x` (default `\"name\"`) and `y` (default `\"value\"`). Use finite numbers and unique labels. Reserve Beginning and Ending for the totals.\n\n`beginning` defaults to zero. Omit `ending` to compute the balance. An explicit ending overrides the displayed total. When balances stay on one side of zero and span less than a quarter of the zero-based scale, the outer labeled grid lines bound a closer view and the accessible description explains the omitted zero. Use `focus:false` to keep zero or `focus:true` to request detail when safe. Set the y scale on the plot. An explicit domain or zero setting takes precedence over automatic framing. Additional native bar options apply to the bars.\n\nOmit `tip` for a grouped readout. Use `tip:false` to disable it or set a custom `title` or tip configuration for native bar inspection.\n"
+    }
+  ]
+}
