@@ -8,7 +8,7 @@
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：284
 - 当前索引文件数：4713
-- 最近变更：[2026-12-23-180008](doubao/change-logs/2026-12-23-180008.md) - Doubao 本次同步新增 181 个文件、修改 100 个文件、删除 2 个文件。 受影响范围：skills/doubao-academic-polish, skills/doubao-academic-researcher, skills/doubao-creative-drama, skills/doubao-creative-video, sk...
+- 最近变更：[2026-12-24-180008](doubao/change-logs/2026-12-24-180008.md) - Doubao 本次同步新增 0 个文件、修改 6 个文件、删除 0 个文件。 受影响范围：skills/derivatives-research, skills/doubao-finance-sector, skills/fixed-income-research。
 
 ## 数据来源
 
@@ -315,6 +315,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-24-180008 | [2026-12-24-180008](doubao/change-logs/2026-12-24-180008.md) | Doubao 本次同步新增 0 个文件、修改 6 个文件、删除 0 个文件。 受影响范围：skills/derivatives-research, skills/doubao-finance-sector, skills/fixed-income-research。 |
 | 2026-12-23-180008 | [2026-12-23-180008](doubao/change-logs/2026-12-23-180008.md) | Doubao 本次同步新增 181 个文件、修改 100 个文件、删除 2 个文件。 受影响范围：skills/doubao-academic-polish, skills/doubao-academic-researcher, skills/doubao-creative-drama, skills/doubao-creative-video, sk... |
 | 2026-12-22-180008 | [2026-12-22-180008](doubao/change-logs/2026-12-22-180008.md) | Doubao 本次同步新增 1 个文件、修改 49 个文件、删除 0 个文件。 受影响范围：skills/plugin-creator, skills/ppt, skills/sheet, skills/word, skills/workbench-creator。 |
 | 2026-12-20-180002 | [2026-12-20-180002](doubao/change-logs/2026-12-20-180002.md) | Doubao 本次同步新增 2 个文件、修改 24 个文件、删除 0 个文件。 受影响范围：skills/doubao-creative-video, skills/plugin-creator, skills/workbench-creator。 |
@@ -334,4 +335,3 @@
 | 2026-11-20-210502 | [2026-11-20-210502](doubao/change-logs/2026-11-20-210502.md) | Doubao 本次同步新增 23 个文件、修改 32 个文件、删除 12 个文件。 新增条目：skills/doubao-interpretation。 受影响范围：skills/doubao-academic-researcher, skills/doubao-creative-design, skills/doubao-creative-video... |
 | 2026-11-19-180005 | [2026-11-19-180005](doubao/change-logs/2026-11-19-180005.md) | Doubao 本次同步新增 37 个文件、修改 59 个文件、删除 10 个文件。 新增条目：skills/doubao-identity。 受影响范围：skills/byted-mediakit-image, skills/byted-mediakit-shared, skills/byted-mediakit-video, skills/douba... |
 | 2026-11-18-180008 | [2026-11-18-180008](doubao/change-logs/2026-11-18-180008.md) | Doubao 本次同步新增 79 个文件、修改 402 个文件、删除 304 个文件。 受影响范围：skills/derivatives-research, skills/doubao-academic-evaluator, skills/doubao-academic-polish, skills/doubao-academic-researcher... |
-| 2026-11-17-180001 | [2026-11-17-180001](doubao/change-logs/2026-11-17-180001.md) | Doubao 本次同步新增 1 个文件、修改 0 个文件、删除 0 个文件。 新增条目：skills/doubao-map-moa。 受影响范围：skills/doubao-map-moa。 |
