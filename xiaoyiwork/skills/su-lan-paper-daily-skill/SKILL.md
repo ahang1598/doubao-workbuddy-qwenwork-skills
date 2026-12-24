@@ -1,5 +1,5 @@
 ---
-name: paper-daily
+name: su-lan-paper-daily-skill
 description: 搜索顶会顶刊最新论文，跟踪引用数变化，总结并上传 GitHub
 argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--update]"
 ---
@@ -18,6 +18,7 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 ### 输入参数
 
 参数格式: `$ARGUMENTS`
+
 - 关键词: 研究方向（如 "LLM agents"）
 - `--sort=date|relevance|citations`: 排序方式
 - `--count=N`: 论文数量
@@ -25,6 +26,7 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 - `--report`: 生成引用追踪报告
 
 示例:
+
 - `/paper-daily LLM agents` - 搜索新论文
 - `/paper-daily --update` - 更新所有已记录论文的引用数
 - `/paper-daily --report` - 生成引用增长报告
@@ -54,6 +56,7 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 使用 WebSearch 搜索，优先顶会顶刊：
 
 **搜索策略**:
+
 ```
 搜索查询 1: "{关键词} site:arxiv.org NeurIPS ICML ICLR 2025 2026"
 搜索查询 2: "{关键词} site:arxiv.org CVPR ACL EMNLP 2025 2026"
@@ -65,15 +68,21 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 对每篇论文:
 
 1. **使用 Semantic Scholar API 获取引用数**:
+   
    - WebFetch: `https://api.semanticscholar.org/graph/v1/paper/arXiv:{arxiv_id}?fields=title,authors,year,citationCount,venue,publicationDate`
+   
    - 提取 citationCount
 
 2. **判断是否为顶会论文**:
+   
    - 检查 venue 字段是否匹配 venues.json 中的会议
+   
    - 如果是 arXiv 预印本但标注了将发表于某顶会，也算
 
 3. **检查是否已记录**:
+   
    - 如果 arxiv_id 已存在于 papers.json，跳过（不重复记录）
+   
    - 但更新其引用数
 
 ### 第四步：筛选和排序
@@ -81,8 +90,11 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 1. **筛选**: 只保留符合 venue_filter 的论文
 2. **去重**: 排除已记录的论文
 3. **排序**:
+   
    - `relevance`: 按搜索相关性
+   
    - `date`: 按发布日期（最新优先）
+   
    - `citations`: 按引用数（最高优先）
 
 ### 第五步：更新论文记录
@@ -160,7 +172,9 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 
 1. 读取 `~/paper-daily/data/papers.json`
 2. 对每篇已记录的论文:
+   
    - WebFetch Semantic Scholar API 获取最新引用数
+   
    - 添加新的引用记录到 citation_history
 3. Write 更新 papers.json
 4. 输出更新摘要（引用数增长最多的论文）
@@ -174,8 +188,11 @@ argument-hint: "[关键词] [--sort=date|relevance|citations] [--count=N] [--upd
 
 1. 读取 papers.json
 2. 计算每篇论文的引用增长:
+   
    - 过去 7 天增长
+   
    - 过去 30 天增长
+   
    - 总引用数
 3. 生成报告 `~/paper-daily/reports/YYYY-MM-citation-report.md`:
 

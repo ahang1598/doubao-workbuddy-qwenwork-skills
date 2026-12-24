@@ -5,7 +5,7 @@ description: 为 Windows 小艺 Work 中已存在的 OOXML 文档与模板、UOF
 
 # AIGC Marker for 小艺 Work
 
-版本：1.2.1。文本元数据依据 TC260-PG-20258A（V1.0-202508）；条款、格式限制和只读校验见 [references/text-guide.md](references/text-guide.md)。
+版本：1.2.2。文本元数据依据 TC260-PG-20258A（V1.0-202508）；条款、格式限制和只读校验见 [references/text-guide.md](references/text-guide.md)。
 
 原地修改目标文件，为其添加 AIGC 标识。不要复制文件到 Skill 目录，不要在任务执行期间安装依赖。
 
@@ -29,7 +29,7 @@ description: 为 Windows 小艺 Work 中已存在的 OOXML 文档与模板、UOF
 | 音频 | `.wav`、`.mp3`、`.ogg`、`.flac`、`.m4a` | 末尾追加 AI 摩斯码节奏 |
 | 视频 | `.mp4`、`.flv`、`.mkv`、`.avi` | 全程右下角水印 |
 
-文本类格式的具体容器、元数据位置和兼容范围见 [references/text-formats.md](references/text-formats.md)。Office 模板保留原模板类型；UOF 支持旧版 XML 兼容标识，以及具有既有元素结构的 2009/2021 ZIP，XMind 支持 XML 与 JSON 包。
+文本类格式的具体容器、元数据位置和兼容范围见 [references/text-formats.md](references/text-formats.md)。Office 模板保留原模板类型；UOF 支持旧版 XML 兼容标识——打标时把 UOF1 单 XML 包装为 UOF 2021 ZIP 容器，使隐式标识落在 `_meta/meta.xml` 供指南检测——以及具有既有元素结构的 2009/2021 ZIP；XMind 支持 XML 与 JSON 包。
 
 传入 `--skip-visible` 可只写入隐式元数据；HTML/HTM 写入 `<meta name="AIGC" content="JSON">` 本地互操作扩展，该扩展不代表第三方平台支持 HTML 隐式标识检测。文本类格式先仅写隐式标识后再次运行默认命令，会补充显式标识；重复运行不会叠加已有水印。
 
@@ -94,7 +94,7 @@ fi
 
 `python "{baseDir}/scripts/main.py" --version` 显示实际运行的技能版本。
 
-`python "{baseDir}/scripts/main.py" "<绝对文件路径>" --verify` 只读校验指南所列的 18 种格式，不会添加标识。成功输出 `AIGC_METADATA_VERIFIED`。旧 UOF1 单 XML 返回 3 并标明不在指南 ZIP 存储范围。该校验不覆盖可见标识和第三方网站验收。
+`python "{baseDir}/scripts/main.py" "<绝对文件路径>" --verify` 只读校验指南所列的 18 种格式，不会添加标识。成功输出 `AIGC_METADATA_VERIFIED`。UOF1 单 XML 打标后包装为 UOF 2021 ZIP 容器，隐式标识位于 `_meta/meta.xml`，此类文件同样通过校验并输出。该校验不覆盖可见标识和第三方网站验收。
 
 对本指南的隐式标识任务可用 `--skip-visible`；默认命令为 POSM/POSF 同时写入显式和隐式标识。详细要求见 [references/text-guide.md](references/text-guide.md)。
 

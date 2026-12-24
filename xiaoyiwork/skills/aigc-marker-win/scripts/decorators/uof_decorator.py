@@ -342,22 +342,138 @@ class UofAigcDecorator:
             meta = ET.Element(_tag(UOF1["uof"], "元数据"))
             root.insert(0, meta)
         signature = _signature(meta, UOF1["uof"], 1) or get_aigc_signature(content)
-        changed = _metadata(meta, UOF1["uof"], 1, signature)
+        _metadata(meta, UOF1["uof"], 1, signature)
         if visible:
             if kind == "word":
-                changed |= _word_mark(root, 1)
+                _word_mark(root, 1)
             elif kind == "sheet":
-                changed |= _sheet_mark(root, 1)
+                _sheet_mark(root, 1)
             else:
                 graphics = root.find(_tag(UOF1["uof"], "对象集"))
                 if graphics is None:
                     graphics = ET.Element(_tag(UOF1["uof"], "对象集"))
                     root.insert(1, graphics)
-                changed |= _presentation_mark(root, graphics, 1)
-        if changed:
-            self._replace(path, lambda temp: Path(temp).write_bytes(_xml(tree)))
+                _presentation_mark(root, graphics, 1)
+        # A UOF 1 document is a single XML that cannot carry the guide 6.2 ZIP
+        # storage.  Package the marked document into a UOF 2021 ZIP container so
+        # the implicit identifier lives in _meta/meta.xml and is detectable by
+        # guide-compliant readers.  The original body is preserved byte for byte
+        # inside content.xml, with its native metadata retained for UOF 1 apps.
+        self._replace(path, lambda temp: self._wrap_uof1_package(temp, kind, _xml(tree), signature))
+
+    def _wrap_uof1_package(self, temp, kind, body_xml, signature):
+        """Write a UOF 2021 ZIP package exposing the guide AIGC record.
+
+        The marked UOF 1 body is preserved byte for byte as content.xml.  The
+        new _meta/meta.xml mirrors the guide 6.2 structure used by GCMark.
+        Companion parts use UOF 2021 namespaces for a well-formed package.
+        """
+        ns = UOF3
+        meta_root = ET.Element(_tag(ns["meta"], "元数据_5200"),
+                                nsmap={"meta": ns["meta"]})
+        _gcmark_metadata(meta_root, signature)
+        mime = {"word": "text", "sheet": "spreadsheet", "presentation": "presentation"}[kind]
+        manifest = ET.Element(_tag(ns["uof"], "UOF_0000"),
+                               nsmap={"uof": ns["uof"]},
+                               attrib={"mimetype_0001": "vnd.uof." + mime,
+                                       "language_0002": "cn", "version_0003": "3.0"})
+        entries = {
+            "uof.xml": _xml(ET.ElementTree(manifest)),
+            "content.xml": body_xml,
+            "_meta/meta.xml": _xml(ET.ElementTree(meta_root)),
+            "styles.xml": _xml(ET.ElementTree(ET.Element(
+                _tag("http://schemas.uof.org/cn/2009/styles", "式样集_990B"),
+                nsmap={"style": "http://schemas.uof.org/cn/2009/styles"}))),
+            "graphics.xml": _xml(ET.ElementTree(ET.Element(
+                _tag(ns["graphics"], "图形集_7C00"), nsmap={"graphics": ns["graphics"]}))),
+            "rules.xml": _xml(ET.ElementTree(ET.Element(
+                _tag(ns["rules"], "公用处理规则_B665"), nsmap={"rules": ns["rules"]}))),
+            "hyperlinks.xml": _xml(ET.ElementTree(ET.Element(
+                _tag("http://schemas.uof.org/cn/2009/hyperlinks", "超级链接集_AA0B")))),
+            "objectdata.xml": _xml(ET.ElementTree(ET.Element(
+                _tag("http://schemas.uof.org/cn/2009/objects", "对象数据集_D700")))),
+            "extend.xml": _xml(ET.ElementTree(ET.Element(
+                _tag("http://schemas.uof.org/cn/2009/extend", "扩展区_B200")))),
+            "theme.xml": _xml(ET.ElementTree(ET.Element(
+                _tag(ns["rules"], "配色方案集_6C11")))),
+        }
+        with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED) as package:
+            for name, value in entries.items():
+                package.writestr(name, value)
+
+    def _is_wrapped(self, path):
+        """True when content.xml holds a preserved UOF 1 ``UOF`` document."""
+        try:
+            with zipfile.ZipFile(path) as source:
+                lower = {name.lower(): name for name in source.namelist()}
+                if "content.xml" not in lower:
+                    return False
+                root = _parse(source.read(lower["content.xml"])).getroot()
+            return root.tag == _tag(UOF1["uof"], "UOF")
+        except Exception:
+            return False
+
+    def _wrapped_package(self, path, kind, content, visible):
+        """Refresh a package created from a UOF 1 body (_flat conversion).
+
+        The preserved UOF 1 body keeps its native metadata and visible mark.
+        This pass only re-syncs the guide record in _meta/meta.xml and, for an
+        upgrade from implicit-only, adds the visible mark to the preserved body.
+        """
+        with zipfile.ZipFile(path) as source:
+            names = source.namelist()
+            lower = {name.lower(): name for name in names}
+            meta_name = lower.get("_meta/meta.xml")
+            if meta_name is None:
+                raise ValueError("Legacy-wrapped UOF package is missing _meta/meta.xml")
+            meta_tree = _parse(source.read(meta_name))
+            meta = meta_tree.getroot()
+            signature = _package_signature(meta) or get_aigc_signature(content)
+            updates = {}
+            if _gcmark_metadata(meta, signature):
+                updates["_meta/meta.xml"] = _xml(meta_tree)
+            if visible:
+                body_name = lower["content.xml"]
+                body_tree = _parse(source.read(body_name))
+                root = body_tree.getroot()
+                if kind == "word":
+                    body_marked = _word_mark(root, 1)
+                elif kind == "sheet":
+                    body_marked = _sheet_mark(root, 1)
+                else:
+                    graphics = root.find(_tag(UOF1["uof"], "对象集"))
+                    if graphics is None:
+                        graphics = ET.Element(_tag(UOF1["uof"], "对象集"))
+                        root.insert(1, graphics)
+                    body_marked = _presentation_mark(root, graphics, 1)
+                if body_marked:
+                    updates[body_name] = _xml(body_tree)
+            if not updates:
+                return
+            records = []
+            for original_info in source.infolist():
+                info = copy.copy(original_info)
+                target = info.filename
+                if info.filename == meta_name:
+                    info.filename = "_meta/meta.xml"
+                    target = "_meta/meta.xml"
+                data = updates.pop(target, None)
+                records.append((info, data if data is not None else source.read(original_info)))
+            archive_comment = source.comment
+        # Close the source before replacement (required on Windows).
+        def write(temp):
+            with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED) as target:
+                target.comment = archive_comment
+                for info, data in records:
+                    target.writestr(info, data)
+                for name, data in updates.items():
+                    target.writestr(name, data)
+        self._replace(path, write)
 
     def _package(self, path, kind, content, visible):
+        if self._is_wrapped(path):
+            self._wrapped_package(path, kind, content, visible)
+            return
         with zipfile.ZipFile(path) as source:
             names = source.namelist()
             lower_names = _member_names(source)

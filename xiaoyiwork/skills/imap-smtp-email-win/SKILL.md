@@ -164,8 +164,6 @@ Options:
 - `--dir <path>`: Output directory (default: current directory)
 - `--file <filename>`: Download only the specified attachment (default: download all)
 
-在小艺 Work 中，当前任务工作空间会自动加入读写白名单。下载附件时优先使用 `--dir "$PWD/邮件附件"`；如需把工作空间产物作为邮件附件发送，也可直接使用其绝对路径。其它目录仍须由 `ALLOWED_READ_DIRS`/`ALLOWED_WRITE_DIRS` 显式授权。
-
 ### search
 
 Search emails with filters.
@@ -265,7 +263,9 @@ node scripts/smtp.js [--account <name>] test
 
 ## Dependencies
 
-Node.js dependencies are installed in the background by 小艺 Work from the root `package-lock.json`. Do not run `npm install` during a task. If dependencies are not ready, wait for installation to finish or retry from the skill page.
+```bash
+npm install
+```
 
 ## Security Notes
 

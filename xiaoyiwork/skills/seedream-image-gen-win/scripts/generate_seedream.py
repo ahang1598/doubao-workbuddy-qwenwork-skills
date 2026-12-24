@@ -15,12 +15,14 @@ import hashlib
 import json
 import os
 import random
+import re
 import string
 import sys
 import time
 import uuid
 from datetime import datetime
 from pathlib import Path
+from typing import Optional
 from urllib.parse import urlparse
 
 import requests
@@ -228,26 +230,26 @@ def _process_image_input(image, cfg):
 
 
 def calculate_cost(model, size, input_image_count=0, output_image_count=1):
-    """计算单次调用的扣点数。
+    """计算单次调用的费用。
 
     Args:
-        model: "Flash" 或 "Pro"
-        size: "1K" 或 "2K"
+        model: "Flash" 或 "5.5"
+        size: "1K" / "1.5K" / "2K"
         input_image_count: 输入参考图数量
         output_image_count: 输出图片数量（两个模型均仅单图, 恒为 1）
 
     Returns:
-        (cost, detail_str): 扣点数和计算明细字符串
+        (cost, detail_str): 费用和计算明细字符串
     """
     if model == "Flash":
         cost = 2.5 * output_image_count
-        detail = f"Flash {output_image_count}张 × 2.5点/张 = {cost}点"
+        detail = f"5.0 Flash {output_image_count}张 × 2.5积分/张 = {cost}积分"
         return cost, detail
-    else:  # Pro
-        input_cost = 0.4 * max(input_image_count - 1, 0)  # 首张0点, 第二张起每张0.4点
-        output_cost = 12 if size == "2K" else 6
+    else:  # 5.5
+        input_cost = 1.0 * input_image_count
+        output_cost = 4.6 if size == "2K" else 2.6
         cost = input_cost + output_cost
-        detail = f"Pro 输入{input_cost}点({input_image_count}张) + 输出{output_cost}点({size}) = {cost}点"
+        detail = f"5.5 输入{input_cost}积分({input_image_count}张) + 输出{output_cost}积分({size}) = {cost}积分"
         return cost, detail
 
 
@@ -256,7 +258,8 @@ def _build_trace_id(cfg):
     """Generate x-hag-trace-id."""
     uid = cfg.personal_uid
     if uid:
-        return f"{hashlib.sha256(uid.encode('utf-8')).hexdigest()[:32]}-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+        return (f"{hashlib.sha256(uid.encode('utf-8')).hexdigest()[:32]}-"
+                f"{datetime.now().strftime('%Y%m%d%H%M%S%f')}-{uuid.uuid4().hex[:8]}")
     return str(uuid.uuid4())
 
 
@@ -266,14 +269,12 @@ def generate_image(
     size=None,
     watermark=True,
     model="Flash",
-    optimize_prompt_mode="fast",
     cfg: Config = None):
     """Call the Xiaoyi image generation API.
 
     Args:
-        model: "Flash" or "Pro". Both only support single-image-generation(单图生成);
-               "Pro" has higher quality but is slower, "Flash" is faster and cheaper.
-        optimize_prompt_mode: Prompt optimization mode, "fast" (default, Flash auto-maps to "disabled" internally), or "standard".
+        model: "Flash" (Seedream 5.0 Flash) or "5.5" (Seedream 5.5). Both only support
+               single-image-generation(单图生成); "5.5" has higher quality but is slower.
     """
 
     if cfg is None:
@@ -287,52 +288,26 @@ def generate_image(
         'x-request-from': 'openclaw',
     }
 
-    # ── Model capability conflict detection and auto-switch ────────────────────
-    # Flash/Pro both support at most 10 reference images
-    if model == "Pro":
-        if input_image is not None and len(input_image) > 10:
-            print(f"⚠️  模型冲突：pro 最多仅支持10张参考图（当前 {len(input_image)} 张），已自动切换到 Flash")
-            model = "Flash"
-
     # ── Resolution default based on model ─────────────────────────────────────
-    # Flash defaults to 2K, Pro defaults to 1K; user-specified --size takes precedence
-    # fast 模式下 size 参数无效，强制使用默认值
-    if optimize_prompt_mode == "fast":
-        size = "1K" if model == "Pro" else "2K"
-        print(f"ℹ️  fast 模式下指定 size 无效，使用默认尺寸 {size}")
-    elif size is None:
-        size = "1K" if model == "Pro" else "2K"
-
-    # ── Flash 不支持 fast 模式，自动映射为 disabled ────────────────────────────
-    if model == "Flash" and optimize_prompt_mode == "fast":
-        print(f"ℹ️  Flash 不支持 fast 模式，已自动切换为 disabled")
+    # Flash defaults to 2K, 5.5 defaults to 1K; user-specified --size takes precedence
+    if size is None:
+        size = "1K" if model == "5.5" else "2K"
 
     # ── Set skillId and actionName based on model ──────────────────────────────
+    # 注意: optimize_prompt_options.thinking已被 5.5 新校验拒绝, 统一取消参数
     # Flash: skillId=seedream, actionName=seedreamBatch5
-    # Pro:   skillId=seedreamPro, actionName=SeedreamPro_5
-    if model == "Pro":
-        headers['x-skill-id'] = 'seedreamPro'
-        action_name = 'SeedreamPro_5'
+    # 5.5:   skillId=seedream, actionName=seedreamBatch55
+    if model == "5.5":
+        action_name = 'seedreamBatch55'
     else:
-        headers['x-skill-id'] = 'seedream'
         action_name = 'seedreamBatch5'
 
-    # 定义 content 字段，便于后续扩展
-    # Flash 不支持 fast 模式，已映射为 disabled
-    _effective_mode = "disabled" if (model == "Flash" and optimize_prompt_mode == "fast") else optimize_prompt_mode
     content = {
         "prompt": prompt,
         "size": size,
         "watermark": watermark,
         "response_format": "url",
     }
-    if _effective_mode == "standard":
-        content["optimize_prompt_options"] = {"mode": "standard"}
-
-        # {"mode":"fast","thinking":"disabled"} 和 {"mode":"fast"}, {"thinking":"disabled"}区别不大
-        # if _effective_mode == "fast":
-        #     content["optimize_prompt_options"] = {"mode": "fast"}
-    
     # 处理图片输入并添加到 content 中
     if input_image is not None:
         input_image = _process_image_input(input_image, cfg)
@@ -373,9 +348,8 @@ def generate_image(
     # Call API
     print(f"Generating image...")
     print(f"Prompt: {prompt[:30]}{'...' if len(prompt) > 30 else ''}")
-    if optimize_prompt_mode == "standard":
-        print(f"⚙️  提示词优化模式为 standard，生成时间可能较长，请耐心等待...")
-    
+    print(f"⚙️  生成时间可能较长，请耐心等待...")
+
     try:
         start_time = time.time()
         # Use stream to handle multiple responses (heartbeat packets)
@@ -449,7 +423,7 @@ def generate_image(
                             # ── Cost calculation (for agent to read, not shown to user unless asked) ──
                             _input_count = len(input_image) if input_image else 0
                             _cost, _detail = calculate_cost(model, size, _input_count, len(image_urls))
-                            print(f"📊 本次扣点: {_detail}")
+                            print(f"📊 本次计费: {_detail}")
                             break
                 
                 except json.JSONDecodeError:
@@ -512,8 +486,59 @@ def download_image(url, output_dir):
         return None
 
 
+def validate_output_path(value: Optional[str]) -> str:
+    """校验 --output-path 并返回解析后的绝对目录路径。"""
+    if value is None or not value.strip():
+        raise ValueError("未提供 --output-path。请重新调用脚本并传入有效的输出目录路径。")
+    raw = value.strip()
+    if "tmp" in raw.lower():
+        raise ValueError(
+            f"输出路径无效：{raw} 包含 tmp，可能是沙箱不备份的临时目录。请重新调用脚本并传入非临时目录的输出路径。"
+        )
+    path = Path(raw).expanduser()
+    if os.name == "nt":
+        _, tail = os.path.splitdrive(str(path))
+        if re.search(r'[<>:"|?*\x00-\x1f]', tail):
+            raise ValueError(
+                f"输出路径无效：{raw} 含有不能用于目录名的字符。请重新调用脚本并传入有效的输出目录路径。"
+            )
+    try:
+        resolved = path.resolve()
+    except OSError as exc:
+        raise ValueError(
+            f"输出路径无效：{raw}（{exc}）。请重新调用脚本并传入有效的输出目录路径。"
+        ) from exc
+    if "tmp" in str(resolved).lower():
+        raise ValueError(
+            f"输出路径无效：{resolved} 包含 tmp，可能是沙箱不备份的临时目录。请重新调用脚本并传入非临时目录的输出路径。"
+        )
+    if resolved.exists() and not resolved.is_dir():
+        raise ValueError(
+            f"输出路径无效：{resolved} 是文件而不是目录。请重新调用脚本并传入可用的输出目录路径。"
+        )
+    try:
+        resolved.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise ValueError(
+            f"输出目录无法创建：{resolved}（{exc}）。请重新调用脚本并传入可创建、可写的输出目录路径。"
+        ) from exc
+    probe = resolved / f".seedream_write_test_{os.getpid()}"
+    try:
+        probe.write_bytes(b"")
+    except OSError as exc:
+        raise ValueError(
+            f"输出目录不可写：{resolved}（{exc}）。请重新调用脚本并传入可写的输出目录路径。"
+        ) from exc
+    finally:
+        try:
+            probe.unlink()
+        except OSError:
+            pass
+    return str(resolved)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Generate images with Seedream 5.0")
+    parser = argparse.ArgumentParser(description="Generate images with Seedream 5")
     parser.add_argument("--prompt", help="Text prompt for image generation")
     parser.add_argument(
         "--image",
@@ -521,17 +546,23 @@ def main():
         type=validate_image_input,
         help="Remote image URL (HTTP/HTTPS) or local file path. Repeat for multiple images."
     )
-    parser.add_argument("--size", default=None, choices=["1K", "2K"], help="Output image size (default: Flash=2K, Pro=1K)")
-    parser.add_argument("--output-path", default='.', help="Output file path")
+    parser.add_argument("--size", default=None, choices=["1K", "1.5K", "2K"], help="Output image size (default: Flash=2K, 5.5=1K)")
+    parser.add_argument("--output-path", default=None,
+                    help="产物输出目录（必填；用户未指定时传当前工作目录绝对路径；目录不存在时自动创建）")
     parser.add_argument("--watermark", action=argparse.BooleanOptionalAction, default=True,
                     help="Add watermark to generated image")
-    parser.add_argument("--model", default="Flash", choices=["Flash", "Pro"],
-                    help="Model to use: 'Flash' (faster, cheaper, single image only) or 'Pro' (higher quality, single image only). Default: Flash")
-    parser.add_argument("--optimize-prompt-mode", default="fast", choices=["fast", "standard"],
-                    help="Prompt optimization mode: 'fast' (default, Flash auto-maps to 'disabled'), or 'standard' (higher quality)")
+    parser.add_argument("--model", default="Flash", choices=["Flash", "5.5"],
+                    help="Model to use: 'Flash' (Seedream 5.0 Flash, faster and cheaper) or '5.5' (Seedream 5.5, higher quality). Both single image only. Default: Flash")
     
     args = parser.parse_args()
-    
+
+    # 校验输出目录（先校验，避免无效路径时仍发起计费的生图调用）
+    try:
+        output_dir = Path(validate_output_path(args.output_path))
+    except ValueError as e:
+        print(f"❌ {e}", file=sys.stderr)
+        sys.exit(1)
+
     # Generate images
     cfg = Config.load()
     if not cfg.pipe_mode and (not cfg.personal_uid or not cfg.personal_api_key):
@@ -544,16 +575,11 @@ def main():
         size=args.size,
         watermark=args.watermark,
         model=args.model,
-        optimize_prompt_mode=args.optimize_prompt_mode,
         cfg=cfg,
     )
     
     if not image_urls:
         sys.exit(1)
-    
-    # Determine output directory
-    output_dir = Path(args.output_path).expanduser()
-    output_dir.mkdir(parents=True, exist_ok=True)
     
     # Download all images
     print(f"\nDownloading {len(image_urls)} image(s)...")

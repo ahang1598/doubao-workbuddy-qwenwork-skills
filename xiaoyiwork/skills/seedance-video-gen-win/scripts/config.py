@@ -125,6 +125,11 @@ class Config:
         # 未设置时默认 np://claw-skill（桌面管道代理）；旧沙箱经 .xiaoyienv 配 http(s) 地址
         cfg.service_url = os.getenv("SERVICE_URL", "") or DEFAULT_SERVICE_URL
         cfg.skill_token = os.getenv("CLAW_SKILL_TOKEN", "")
+        # 桌面形态（CLAW_SKILL_TOKEN 已由主进程注入）优先管道模式：
+        # 忽略 .xiaoyienv 遗留的旧沙箱直连地址（load_dotenv 不覆盖已有环境变量，
+        # 故真实环境变量显式设置的 SERVICE_URL 仍然生效）
+        if cfg.skill_token and cfg.service_url.lower().startswith("http"):
+            cfg.service_url = DEFAULT_SERVICE_URL
         cfg.personal_uid = os.getenv("PERSONAL_UID", "")
         cfg.personal_api_key = os.getenv("PERSONAL_API_KEY", "")
         return cfg

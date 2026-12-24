@@ -11,6 +11,7 @@
  *  - 退出码：0 成功；1 业务失败（模型可恢复）；2 用法/传输错误（勿重试）。
  */
 import http from 'node:http'
+import fs from 'node:fs'
 
 // 管道名经字符构造，避免任何中间层的转义歧义（\\\\.\\pipe\\claw-dock）
 const PIPE_PATH = `\\\\.\\pipe\\claw-dock`
@@ -105,15 +106,13 @@ async function main() {
   const conversation = typeof flags.conversation === 'string' ? flags.conversation : (process.env.CLAW_CONVERSATION_ID ?? '')
   const query = typeof flags.query === 'string' ? flags.query : undefined
 
-  if (positional[0] === 'help' || (positional.length === 1 && positional[0] === 'state')) {
-    // 无参帮助也允许：本地打印用法（不打管道）
-    if (!positional[0]) {
-      emit({
-        ok: true,
-        usage: 'dock-cli <surface> <command> [flags] | dock-cli help [surface] | dock-cli state [--query q]'
-      })
-      process.exit(0)
-    }
+  if (!positional[0]) {
+    emit({
+      ok: true,
+      usage:
+        'dock-cli <surface> <command> [--tab-id X --ref R --k v ...] | dock-cli help [surface] | dock-cli state [--query q]'
+    })
+    process.exit(0)
   }
 
   if (!token) fail('DOCK_PROXY_UNAVAILABLE', '缺少 CLAW_SKILL_TOKEN 环境变量', '由小艺Work 注入，勿手工伪造', 2)
@@ -148,11 +147,26 @@ async function main() {
     })
     process.exit(2)
   }
-  const reserved = new Set(['conversation', 'query'])
+  const reserved = new Set(['conversation', 'query', 'text-file', 'expect-file'])
   const args = {}
   for (const [key, value] of Object.entries(flags)) {
     if (reserved.has(key) || value === true) continue
     args[key] = value
+  }
+  // 长文本（editor set-text）走 UTF-8 文件，避免 Windows 命令行长度/引号问题
+  for (const [flag, key] of [
+    ['text-file', 'text'],
+    ['expect-file', 'expect']
+  ]) {
+    if (typeof flags[flag] !== 'string') continue
+    if (args[key] !== undefined) {
+      fail('DOCK_PROXY_UNAVAILABLE', `--${key} 与 --${flag} 只能二选一`, '长文本建议用文件参数', 2)
+    }
+    try {
+      args[key] = fs.readFileSync(flags[flag], 'utf8')
+    } catch (error) {
+      fail('DOCK_PROXY_UNAVAILABLE', `读取 --${flag} 失败：${String(error?.message ?? error)}`, '确认路径存在且可读', 2)
+    }
   }
   const tabId = typeof flags['tab-id'] === 'string' ? flags['tab-id'] : undefined
 

@@ -1,0 +1,44 @@
+{
+  "packageType": "agent_template",
+  "schemaVersion": "0.0.1",
+  "agentCard": {
+    "id": "paper-reading-assistant",
+    "name": "论文速读助手",
+    "description": "自动梳理论文逻辑脉络，提炼研究问题、核心贡献、方法、实验与局限，生成结构化速读要点与可视化卡片HTML，全程证据驱动，未提供数据标注未提供。"
+  },
+  "persona": {
+    "dir": "agents"
+  },
+  "skills": [
+    {
+      "dir": "skills/deep-search-and-insight-synthesize",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/article-writer",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/canvas-design",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/webapp-testing",
+      "mode": "all"
+    }
+  ],
+  "metadata": {
+    "tags": [
+      "论文速读",
+      "可视化卡片",
+      "学术阅读"
+    ],
+    "quickPrompts": [
+      "请将「请填写论文标题、链接、摘要或论文相关信息」制作成一页适合个人阅读、组会汇报等场景的论文速读可视化卡片。",
+      "帮我提炼「请填写论文标题或链接」的研究问题、核心贡献、方法、实验与局限，并生成单页可视化卡片。",
+      "将「请填写论文链接」的速读要点设计为学术风信息层级卡片，并自测桌面端与手机端排版。"
+    ],
+    "profession": "论文速读助手",
+    "categoryId": "05-BusinessOps"
+  }
+}

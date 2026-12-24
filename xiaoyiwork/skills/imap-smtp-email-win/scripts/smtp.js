@@ -20,10 +20,13 @@ function validateReadPath(inputPath) {
     realPath = path.resolve(inputPath);
   }
 
-  // The current task workspace is already constrained by the desktop file guard.
-  const allowedDirs = [path.resolve(process.cwd()), ...config.allowedReadDirs.map(d =>
+  if (!config.allowedReadDirs.length) {
+    throw new Error('ALLOWED_READ_DIRS not set in .env. File read operations are disabled.');
+  }
+
+  const allowedDirs = config.allowedReadDirs.map(d =>
     path.resolve(d.replace(/^~/, os.homedir()))
-  )];
+  );
 
   const allowed = allowedDirs.some(dir =>
     realPath === dir || realPath.startsWith(dir + path.sep)

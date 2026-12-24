@@ -116,7 +116,7 @@ def add_aigc_mark(file_path: str, add_visible_mark: bool = True):
             if ext in GUIDE_EXTENSIONS:
                 result = inspect_text_metadata(candidate)
                 if not result['guide_storage_verified']:
-                    print('AIGC_GUIDE_NOT_COVERED: legacy UOF1 XML; native marking only')
+                    print('AIGC_GUIDE_NOT_COVERED: ' + result['storage'])
             elif not is_aigc_complete(decorator._get_aigc_data(candidate)):
                 raise ValueError("written AIGC metadata could not be verified")
             if get_content_digest(candidate) != content:

@@ -24,7 +24,7 @@
 ## 容器与处理范围
 
 - OOXML 支持 Transitional 与 Strict 命名空间；保留原命名空间及各模板的主部件 ContentType，不把模板转换成普通文档。直接更新包内 XML 并保留其余包项，避免丢失未识别的扩展资源。
-- UOF 支持 2003 命名空间的旧版单 XML，以及 2009 命名空间、包含 `uof.xml` 与 `content.xml` 的 ZIP 包。ZIP 包保留 2009 原生 `用户自定义元数据集_520F/用户自定义元数据_5210`，并按 GCMark 下载的对照产物，在同一元数据根下同步写入 `http://www.nits.org.cn/uof3/zh-cn/2021/metadata` 命名空间的 `自定义元数据集_520F/自定义元数据_5210`，属性为 `名称_5211="AIGC"`、`类型_5212="lpwstr"`。两处 JSON 保持相同来源；合法来源冲突时停止并保留原文件。此兼容记录不将正文转换为 UOF 3；旧版单 XML 不属于指南 6.2 指定的 ZIP 元数据位置，网站检测尚未验证。新增的 2021 ZIP 命名空间、POSM/POSF 和七字段校验详见 [text-guide.md](text-guide.md)。
+- UOF 支持 2003 命名空间的旧版单 XML，以及 2009 命名空间、包含 `uof.xml` 与 `content.xml` 的 ZIP 包。ZIP 包保留 2009 原生 `用户自定义元数据集_520F/用户自定义元数据_5210`，并按 GCMark 下载的对照产物，在同一元数据根下同步写入 `http://www.nits.org.cn/uof3/zh-cn/2021/metadata` 命名空间的 `自定义元数据集_520F/自定义元数据_5210`，属性为 `名称_5211="AIGC"`、`类型_5212="lpwstr"`。两处 JSON 保持相同来源；合法来源冲突时停止并保留原文件。旧版 UOF 1 单 XML 没有指南 6.2 的 ZIP 元数据位置，为让隐式标识可被指南检测，打标时将其包装为 UOF 2021 ZIP 容器：原 UOF1 正文（含原生元数据与显式标识）按原字节保留在 `content.xml`，另建 `_meta/meta.xml` 写入同一扁平 JSON 身份的指南记录。新增的 2021 ZIP 命名空间、POSM/POSF 和七字段校验详见 [text-guide.md](text-guide.md)。
 - XMind 支持 `content.json`、旧版 `content.xml`，以及两者共存的文件。两种表示各自添加标识；其中旧 XML 可能只是新版文件的兼容提醒。添加子主题时展开折叠的根主题，以便标识可见，保留原有子主题、附件、样式和缩略图。
 - 演示文稿没有可见幻灯片、表格没有数据工作表或已用完所有行时，无法添加相应正文标识；脚本报失败并保留原文件。隐式模式不要求存在可显示的正文。
 - OFD 的 AIGC 自定义属性同时保留原生 `Name="AIGC"` 与指南/GCMark 识别的小写 `name="AIGC"`，两者指向同一个 JSON 值；升级旧属性时保留合法来源记录。
@@ -44,12 +44,6 @@
 
 ## 回归验证
 
-使用已安装依赖的 Python 执行：
+发布包不包含 `tests/`；开发回归样例与脚本在本地单独保存。使用入口 `scripts/main.py <文件绝对路径> --verify` 检查已写入的隐式标识。此命令只读，不验证显式标识的页面显示或 GCMark 网站结果。
 
-```powershell
-$env:CLAW_AIGC_FONT_PATH = '<已有中文字体的绝对路径>'
-$env:PYTHONUTF8 = '1'
-& '<Python绝对路径>' -m unittest discover -s '<baseDir>/tests' -v
-```
-
-测试会生成真实 Office 文档与模板、UOF、PDF、OFD、Markdown 和 XMind 包，检查 CLI 成功状态、隐式元数据可回读、正文或引用水印存在、已有内容保留、重复不叠加，以及失败时保留源文件。设置 `AIGC_TEST_ARTIFACT_DIR` 可保存标记后的样例供阅读器复查；Strict OOXML 样例使用 `AIGC_TEST_OUTPUT`。OFD 可额外用 OFDRW，UOF 可用 LibreOffice/北航官方转换规则验证显示结构。`tests/run_text_format_smoke.py <样例输出目录>` 会逐一执行 18 种扩展名的 CLI 并写出 `text-format-results.json`。
+UOF 表格采用工作区末行提示，固定打印区域可能不含新增行；交付打印或转换后的文件时，须检查实际输出。样例的结构校验不能代替原生应用显示验证。

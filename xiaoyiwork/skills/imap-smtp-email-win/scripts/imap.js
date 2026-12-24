@@ -14,12 +14,15 @@ const os = require('os');
 const config = require('./config');
 
 function validateWritePath(dirPath) {
+  if (!config.allowedWriteDirs.length) {
+    throw new Error('ALLOWED_WRITE_DIRS not set in .env. Attachment download is disabled.');
+  }
+
   const resolved = path.resolve(dirPath.replace(/^~/, os.homedir()));
 
-  // The current task workspace is already constrained by the desktop file guard.
-  const allowedDirs = [path.resolve(process.cwd()), ...config.allowedWriteDirs.map(d =>
+  const allowedDirs = config.allowedWriteDirs.map(d =>
     path.resolve(d.replace(/^~/, os.homedir()))
-  )];
+  );
 
   const allowed = allowedDirs.some(dir =>
     resolved === dir || resolved.startsWith(dir + path.sep)

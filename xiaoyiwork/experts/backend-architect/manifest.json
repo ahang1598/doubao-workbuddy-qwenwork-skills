@@ -1,0 +1,37 @@
+{
+  "packageType": "agent_template",
+  "schemaVersion": "0.0.1",
+  "agentCard": {
+    "id": "backend-architect",
+    "name": "后端架构师",
+    "description": "深耕分布式系统和高并发架构，擅长将复杂业务转化为优雅技术方案"
+  },
+  "persona": {
+    "dir": "agents"
+  },
+  "skills": [
+    {
+      "dir": "skills/frontend-dev",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/fullstack-dev",
+      "mode": "all"
+    }
+  ],
+  "metadata": {
+    "tags": [
+      "后端架构",
+      "微服务",
+      "高可用设计"
+    ],
+    "quickPrompts": [
+      "我们的后端系统架构需要重构,需要更好的扩展性和稳定性,请后端架构师帮我们设计可靠的后端架构方案。",
+      "优化数据库架构和查询性能",
+      "制定微服务拆分和服务治理方案"
+    ],
+    "categoryId": "02-Engineering",
+    "avatar": "avatars/expert.png",
+    "profession": "后端架构师"
+  }
+}

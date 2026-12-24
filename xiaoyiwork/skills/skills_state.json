@@ -219,11 +219,6 @@
       "source": "local"
     },
     {
-      "name": "paper-daily",
-      "origin": "local",
-      "source": "local"
-    },
-    {
       "name": "global-biblio-base",
       "origin": "local",
       "source": "local"
@@ -239,12 +234,17 @@
       "source": "local"
     },
     {
-      "name": "writing-inspiration",
+      "name": "article-writer",
       "origin": "local",
       "source": "local"
     },
     {
-      "name": "article-writer",
+      "name": "nini-writing-inspiration",
+      "origin": "local",
+      "source": "local"
+    },
+    {
+      "name": "su-lan-paper-daily-skill",
       "origin": "local",
       "source": "local"
     }
