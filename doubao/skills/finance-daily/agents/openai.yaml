@@ -1,0 +1,6 @@
+interface:
+  display_name: "金融日报"
+  short_description: "使用统一的报告视觉，按实际数据组织可交互的金融与产业日报"
+  default_prompt: "用 $finance-daily 做一份今天的半导体行业日报。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商机跟进优先级看板</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1f2937;--muted:#6b7280;--faint:#9ca3af;--line:#e5e7eb;--surface:#fff;--page:#f5f7fa;
+  --blue:#2167d4;--blue-soft:#edf4ff;--navy:#183b77;
+  --amber:#d97706;--amber-soft:#fffbeb;--red:#dc2626;--red-soft:#fef2f2;--green:#16a34a;--green-soft:#ecfdf5;
+  --shadow:0 4px 24px rgba(0,0,0,.04);--radius:18px;--radius-sm:12px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+body{background:var(--page);color:var(--ink);font-size:14px;padding:24px;line-height:1.65}
+.wrap{max-width:1280px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:27px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:20px}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-80px;top:-140px}
+.hero .h-wrap{position:relative;z-index:1}
+.hero header{color:#fff;margin-bottom:20px}
+.hero header h1{color:#fff}
+.hero .badge{color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+.hero .range{color:#cfe2ff}
+.hero .cards{margin:0}
+.hero .card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(4px);box-shadow:none}
+.hero .card .lbl{color:#e9f2ff}
+.hero .card .num{color:#fff}
+.hero .card .sub{color:#b9c8e2}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+header h1{font-size:20px;font-weight:700}
+.range{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:2px 10px;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card .lbl{font-size:12px;color:var(--muted);margin-bottom:4px}
+.card .num{font-size:24px;font-weight:600}
+.card .sub{font-size:12px;color:var(--faint);margin-top:2px}
+main{display:block}
+.panel{background:var(--surface);border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px}
+.panel h2{font-size:15px;font-weight:700;margin-bottom:4px}
+.panel .note{font-size:12px;color:var(--muted);margin-bottom:12px}
+.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.fbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:12px;color:var(--muted);cursor:pointer}
+.fbtn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+tr.opp-row{cursor:pointer}
+tr.opp-row:hover{background:#f9fafb}
+tr.opp-row.sel{background:var(--blue-soft)}
+.pill{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;font-weight:600;min-width:34px;text-align:center}
+.p0{background:var(--red-soft);color:var(--red)}
+.p1{background:var(--amber-soft);color:var(--amber)}
+.p2{background:var(--blue-soft);color:var(--blue)}
+.p3{background:#f3f4f6;color:var(--muted)}
+.amount{font-variant-numeric:tabular-nums}
+.overdue{color:var(--red);font-weight:600}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(2px);z-index:49;display:none;align-items:center;justify-content:center;padding:24px}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,.18);width:1100px;max-width:98vw;max-height:90vh;overflow-y:auto;padding:28px;position:relative;animation:modalIn .28s cubic-bezier(.16,1,.3,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal .close{position:absolute;top:16px;right:18px;font-size:20px;color:var(--faint);background:none;border:none;cursor:pointer;z-index:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.modal .close:hover{background:#f3f4f6}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.d-head h3{font-size:17px;font-weight:700}
+.d-opp{font-size:13px;color:var(--muted);margin-bottom:14px}
+.d-section{margin-bottom:18px}
+.d-section h4{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.bant{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bant-item{background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px}
+.bant-item .k{font-size:12px;color:var(--muted)}
+.bant-item .v{font-size:15px;font-weight:600}
+.bant-bar{height:5px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.bant-bar i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.bant-note{font-size:11px;color:var(--faint);margin-top:4px;line-height:1.5}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:#f9fafb;border:1px solid var(--line);color:var(--muted)}
+.tag.risk{background:var(--red-soft);color:var(--red);border-color:#fca5a5}
+.reason{font-size:13px;color:#374151;background:#f9fafb;border-radius:var(--radius-sm);padding:10px 12px}
+.tl{position:relative;padding-left:20px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:16px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-17px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl-item .d{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.tl-item .t{font-size:13px;color:#374151;background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;line-height:1.6}
+.d-summary{font-size:13px;color:#374151;background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;line-height:1.65}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d-grid .item{background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px}
+.d-grid .item .k{font-size:11px;color:var(--muted);margin-bottom:2px}
+.d-grid .item .v{font-size:13px;font-weight:600;color:var(--ink)}
+.d-callout{background:var(--red-soft);border-left:3px solid var(--red);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:#991b1b;line-height:1.6}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact-box{border-radius:var(--radius-sm);padding:12px}
+.fact-box.confirmed{background:var(--green-soft);border:1px solid #86efac}
+.fact-box.verify{background:var(--amber-soft);border:1px solid #fcd34d}
+.fact-box h5{font-size:13px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.fact-box h5::before{content:"";width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.fact-box.confirmed h5::before{background:var(--green)}
+.fact-box.verify h5::before{background:#f59e0b}
+.fact-box ul{margin:0;padding-left:16px;font-size:12px;color:#374151}
+.fact-box li{margin-bottom:4px}
+.fact-box li:last-child{margin-bottom:0}
+.script{font-size:13px;color:#1e3a8a;background:var(--blue-soft);border-radius:var(--radius-sm);padding:12px;border:1px solid #bcd7f5}
+.copy-btn{margin-top:8px;font-size:12px;color:#1d4ed8;background:var(--blue-soft);border:none;border-radius:6px;padding:5px 12px;cursor:pointer}
+.copy-btn:hover{background:#dbeafe}
+.empty{text-align:center;color:var(--faint);padding:30px;font-size:13px}
+.audit{background:#f8fafc;border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;margin-top:20px}
+.audit h2{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.audit ul{margin:0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero"><div class="h-wrap">
+<header>
+  <h1>商机跟进优先级看板<span class="badge" id="scopeLabel"></span></h1>
+  <div class="range" id="rangeText"></div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="lbl">区间内商机</div><div class="num" id="cTotal">-</div><div class="sub">进入该时间段的新商机/在跟进</div></div>
+  <div class="card"><div class="lbl">P0 / P1 重点跟进</div><div class="num" id="cHot" style="color:var(--red)">-</div><div class="sub">需本周内安排动作</div></div>
+  <div class="card"><div class="lbl">跟进超期（&gt;7天）</div><div class="num" id="cOver" style="color:var(--amber)">-</div><div class="sub">存在流失风险</div></div>
+  <div class="card"><div class="lbl">潜在金额合计</div><div class="num" id="cAmount">-</div><div class="sub">P0+P1 占 <span id="cHotPct">-</span></div></div>
+</div>
+</div></section>
+
+<main>
+  <div class="panel">
+    <h2>优先级排序表</h2>
+    <div class="note">点击行查看详情与话术 · 优先级=意向×风险象限（P0 高意向·低风险 → P1 高意向·高风险 → P2 培育 → P3 降级），同级按金额×超期天数排序 · BANT 四项各 25 分</div>
+    <div class="filters">
+      <button class="fbtn active" data-f="all">全部</button>
+      <button class="fbtn" data-f="P0">P0 立即跟进</button>
+      <button class="fbtn" data-f="P1">P1 重点攻坚</button>
+      <button class="fbtn" data-f="P2">P2 持续培育</button>
+      <button class="fbtn" data-f="P3">P3 降级评估</button>
+    </div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>优先级</th><th>客户 / 商机</th><th style="text-align:right">金额</th><th title="B=预算 A=决策权 N=需求 T=时间，四项总分满分 100；分项得分见客户详情">BANT 得分</th><th>优先级理由</th><th>最后跟进</th><th style="text-align:right">超期</th><th>建议下一步</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="audit">
+      <h2>数据审计说明</h2>
+      <ul id="auditList"></ul>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="drawer">
+    <button class="close" id="closeBtn" aria-label="关闭">&times;</button>
+    <div id="detail"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  scope: "<应用名> · 2026 新商机盘点",   // 示例占位，AI 整体替换
+  range: "2026-01-01 至 2026-08-20 · 按销售机会产生时间",
+  today: new Date(2026, 7, 20),
+  opps: [
+   {
+    "id": 1,
+    "name": "澜越动力电池",
+    "opp": "2026新增模组PACK产线",
+    "amt": 385.8,
+    "b": 22,
+    "a": 18,
+    "n": 22,
+    "t": 20,
+    "intent": 82,
+    "risk": 35,
+    "prio": "P0",
+    "last": "2026-02-15",
+    "reason": "已成交大额订单（385.8万），但备注为2026新订单而实际成交日早于产生时间，数据一致性待核实，优先确认交付与回款。",
+    "profile": "动力电池客户，设备部长周泽恺对接，年度有新增产线与备件复购需求。",
+    "oppStatus": "成交（实际成交 2026-02-15，备注：2026新订单）",
+    "keyScene": "模组PACK产线新增与年度备件",
+    "maxRisk": "实际成交日期早于销售机会产生时间，数据口径冲突，需核实是否重复/拆单或时间录错。",
+    "confirmed": [
+     "销售阶段=成交",
+     "预计金额 3,858,000 元（约385.8万）",
+     "关联客户：澜越动力电池"
+    ],
+    "verify": [
+     "实际成交日早于产生时间的成因",
+     "该笔订单的交付与回款进度",
+     "是否与其他商机存在拆单/重复"
+    ],
+    "bd": [
+     "B：已成交金额较大，预算已落，待核实回款",
+     "A：对接人为设备部长，决策链待核实",
+     "N：新增产线需求明确",
+     "T：实际成交日2026-02-15，时间字段异常待核实"
+    ],
+    "suggest": "联系设备部长周泽恺，于8月27日前确认该笔385.8万订单的交付节点与回款计划，并核对产生/成交日期口径。",
+    "script": "周部长您好，澜越2026模组PACK产线这笔订单我们已经在系统标记为成交，想和您对齐一下当前交付排期和回款节点，方便我这边同步内部进度，您看本周四前能否给个初步时间？",
+    "tl": [],
+    "owner": "派派"
+   },
+   {
+    "id": 2,
+    "name": "璞智锂电科技",
+    "opp": "新工厂全套自动化",
+    "amt": 99.36,
+    "b": 20,
+    "a": 15,
+    "n": 22,
+    "t": 18,
+    "intent": 85,
+    "risk": 48,
+    "prio": "P0",
+    "last": "2026-02-13",
+    "reason": "招投标阶段、金额最高（99.36万）且预计成交日2026-05-15已逾期，严重停滞，需立即激活决策与预算确认。",
+    "profile": "锂电客户，技术总监吴宇航对接；有新工厂全套自动化与年度服务续签两类机会。",
+    "oppStatus": "招投标（预计成交 2026-05-15，已逾期）",
+    "keyScene": "新工厂全套自动化产线",
+    "maxRisk": "预计成交日已逾期3个月，招投标阶段长期无推进，疑决策或预算阻塞。",
+    "confirmed": [
+     "销售阶段=招投标",
+     "预计金额 993,600 元（约99.36万）",
+     "预计成交日 2026-05-15 已逾期"
+    ],
+    "verify": [
+     "招投标当前状态与决策人",
+     "预算审批进展",
+     "是否仍在有效窗口内"
+    ],
+    "bd": [
+     "B：招投标阶段，预算口径待核实",
+     "A：仅对接技术总监，最终决策人待确认",
+     "N：新工厂自动化需求明确",
+     "T：预计成交日已逾期（证据：2026-05-15）"
+    ],
+    "suggest": "联系技术总监吴宇航，于8月27日前重启招投标沟通，确认决策人与预算窗口，重排成交时间。",
+    "script": "吴总您好，璞智新工厂全套自动化这个项目我们之前进入招投标阶段，想确认下目前决策和预算这边的最新进展，方便我们重新对齐一个落地时间，您看本周能否安排一次半小时的沟通？",
+    "tl": [],
+    "owner": "派派"
+   },
+   {
+    "id": 3,
+    "name": "和悦乳业",
+    "opp": "包装AOI检测",
+    "amt": 71.5,
+    "b": 22,
+    "a": 20,
+    "n": 22,
+    "t": 18,
+    "intent": 80,
+    "risk": 30,
+    "prio": "P1",
+    "last": "2026-03-14",
+    "reason": "已成交、金额71.5万且实际成交日2026-05-15晚于产生时间，备注年度采购续签，需补齐交付/回款凭证。",
+    "profile": "乳业客户，生产总监梁雨泽对接，年度采购续签场景。",
+    "oppStatus": "成交（实际成交 2026-05-15，备注：年度采购续签）",
+    "keyScene": "包装 AOI 视觉检测",
+    "maxRisk": "成交但缺少交付与回款明细，续签口径需确认。",
+    "confirmed": [
+     "销售阶段=成交",
+     "预计金额 715,040 元（约71.5万）",
+     "实际成交日 2026-05-15"
+    ],
+    "verify": [
+     "交付与回款进度",
+     "年度续签范围是否含新增"
+    ],
+    "bd": [
+     "B：成交金额明确，回款待核实",
+     "A：对接生产总监，决策链基本清晰",
+     "N：包装检测需求明确",
+     "T：实际成交日2026-05-15"
+    ],
+    "suggest": "联系生产总监梁雨泽，于8月29日前确认71.5万订单交付完成度与回款节点。",
+    "script": "梁总您好，和悦包装AOI检测这笔年度续签我们已经标记成交，想和您核对一下交付和回款的最新进度，便于我同步给财务，您看本周内方便给个节点吗？",
+    "tl": [],
+    "owner": "霍昱林"
+   },
+   {
+    "id": 4,
+    "name": "蓝硕光伏科技",
+    "opp": "组件EL检测视觉升级",
+    "amt": 20.2,
+    "b": 20,
+    "a": 20,
+    "n": 22,
+    "t": 18,
+    "intent": 78,
+    "risk": 28,
+    "prio": "P1",
+    "last": "2026-06-19",
+    "reason": "解决方案阶段、实际成交日2026-02-10但预计成交日2026-08-21临近，沙龙转化首单待闭环。",
+    "profile": "光伏客户，副总徐睿哲对接；含视觉升级与Q1备件两类机会。",
+    "oppStatus": "解决方案（实际成交 2026-02-10，预计成交 2026-08-21）",
+    "keyScene": "组件 EL 检测视觉升级",
+    "maxRisk": "阶段仍处解决方案，预计成交日临近但里程碑不清晰。",
+    "confirmed": [
+     "销售阶段=解决方案",
+     "预计金额 202,000 元（约20.2万）",
+     "备注：沙龙转化首单"
+    ],
+    "verify": [
+     "实际成交日早于产生时间的成因",
+     "预计成交日2026-08-21的里程碑"
+    ],
+    "bd": [
+     "B：金额较小，预算压力低",
+     "A：副总对接，决策力较强",
+     "N：视觉升级需求明确",
+     "T：预计成交日2026-08-21临近"
+    ],
+    "suggest": "联系副总徐睿哲，于8月27日前推动解决方案转合同，锁定2026-08-21成交节点。",
+    "script": "徐总您好，蓝硕组件EL检测视觉升级这边我们方案已经磨得差不多了，想赶在8月21号那个节点前把合同落下来，您看这两天能否确认一下采购流程？",
+    "tl": [],
+    "owner": "派派"
+   },
+   {
+    "id": 5,
+    "name": "正翊汽车部件",
+    "opp": "泵体装配视觉定位",
+    "amt": 13.84,
+    "b": 18,
+    "a": 16,
+    "n": 20,
+    "t": 14,
+    "intent": 70,
+    "risk": 55,
+    "prio": "P1",
+    "last": "2026-06-19",
+    "reason": "解决方案阶段但最后更新2026-06-19、备注已卡45天，停滞预警，需重燃推进。",
+    "profile": "汽车部件客户，副总韩雨泽对接。",
+    "oppStatus": "解决方案（备注：已卡45天）",
+    "keyScene": "泵体装配视觉定位",
+    "maxRisk": "备注明确「已卡45天」，停滞预警，疑需求/预算或决策阻塞。",
+    "confirmed": [
+     "销售阶段=解决方案",
+     "预计金额 138,400 元（约13.84万）",
+     "备注：已卡45天（最后更新 2026-06-19）"
+    ],
+    "verify": [
+     "卡点具体成因（需求/预算/决策）",
+     "下一步是否已有明确承诺"
+    ],
+    "bd": [
+     "B：金额中等，预算待核实",
+     "A：副总对接，决策链基本清晰",
+     "N：视觉定位需求明确但推进卡顿",
+     "T：最后更新2026-06-19，停滞预警"
+    ],
+    "suggest": "联系副总韩雨泽，于8月27日前重启沟通，明确卡点与下一步承诺时间。",
+    "script": "韩总您好，正翊泵体装配视觉定位这个项目我们之前聊到方案阶段，中间断了一阵，想和您确认下目前卡在需求、预算还是决策环节，我们好针对性推进，您看本周能否碰一下？",
+    "tl": [],
+    "owner": "邓婕"
+   },
+   {
+    "id": 6,
+    "name": "蓝硕光伏科技",
+    "opp": "2026 Q1 备件包",
+    "amt": 10.1,
+    "b": 22,
+    "a": 20,
+    "n": 22,
+    "t": 20,
+    "intent": 82,
+    "risk": 20,
+    "prio": "P1",
+    "last": "2026-06-18",
+    "reason": "已成交、金额10.1万、实际成交日2026-02-09，小单闭环清晰，保留复购培育。",
+    "profile": "光伏客户，副总徐睿哲对接。",
+    "oppStatus": "成交（实际成交 2026-02-09，备注：Q1备件包含定制备件+实施+服务）",
+    "keyScene": "Q1 备件包（定制备件+实施+服务）",
+    "maxRisk": "金额较小，风险低；关注后续复购节奏。",
+    "confirmed": [
+     "销售阶段=成交",
+     "预计金额 101,000 元（约10.1万）",
+     "实际成交日 2026-02-09"
+    ],
+    "verify": [
+     "备件包交付与满意度"
+    ],
+    "bd": [
+     "B：成交金额明确",
+     "A：副总对接",
+     "N：备件包需求明确",
+     "T：实际成交日2026-02-09"
+    ],
+    "suggest": "维护好副总徐睿哲关系，于9月内评估Q2/Q3备件复购窗口。",
+    "script": "徐总，蓝硕Q1备件包用得还顺手吧？如果有新的备件或实施需求，您随时和我说，我这边提前帮您排期。",
+    "tl": [],
+    "owner": "派派"
+   },
+   {
+    "id": 7,
+    "name": "恒锂动力",
+    "opp": "2026年度备件年单",
+    "amt": 8.8,
+    "b": 20,
+    "a": 18,
+    "n": 22,
+    "t": 18,
+    "intent": 75,
+    "risk": 25,
+    "prio": "P1",
+    "last": "2026-06-18",
+    "reason": "已成交、金额8.8万、实际成交日2026-02-06，年度备件复购预案清晰。",
+    "profile": "锂电客户，技术总监胡俊豪对接。",
+    "oppStatus": "成交（实际成交 2026-02-06，备注：年度备件复购预案）",
+    "keyScene": "年度备件年单",
+    "maxRisk": "金额较小，关注年单履约与续签。",
+    "confirmed": [
+     "销售阶段=成交",
+     "预计金额 88,000 元（约8.8万）",
+     "实际成交日 2026-02-06"
+    ],
+    "verify": [
+     "年单履约进度"
+    ],
+    "bd": [
+     "B：成交金额明确",
+     "A：技术总监对接",
+     "N：年度备件需求明确",
+     "T：实际成交日2026-02-06"
+    ],
+    "suggest": "联系技术总监胡俊豪，于9月内确认年单履约并铺垫明年续签。",
+    "script": "胡总，恒锂2026年度备件年单这边履约还顺利吧？年底复盘时咱们可以一起看看明年续签的方案。",
+    "tl": [],
+    "owner": "派派"
+   },
+   {
+    "id": 8,
+    "name": "澜越动力电池",
+    "opp": "2026备件包",
+    "amt": 7.3,
+    "b": 20,
+    "a": 18,
+    "n": 22,
+    "t": 18,
+    "intent": 75,
+    "risk": 22,
+    "prio": "P1",
+    "last": "2026-06-13",
+    "reason": "已成交、金额7.3万、实际成交日2026-02-06，备件复购闭环。",
+    "profile": "动力电池客户，设备部长周泽恺对接。",
+    "oppStatus": "成交（实际成交 2026-02-06，备注：备件复购）",
+    "keyScene": "年度备件包",
+    "maxRisk": "金额较小，关注复购节奏。",
+    "confirmed": [
+     "销售阶段=成交",
+     "预计金额 73,000 元（约7.3万）",
+     "实际成交日 2026-02-06"
+    ],
+    "verify": [
+     "备件交付与复购窗口"
+    ],
+    "bd": [
+     "B：成交金额明确",
+     "A：设备部长对接",
+     "N：备件需求明确",
+     "T：实际成交日2026-02-06"
+    ],
+    "suggest": "维护设备部长周泽恺，于9月内评估下一轮备件复购。",
+    "script": "周部长，澜越2026备件包这边交付没问题吧？后续有新的备件需求您提前和我说。",
+    "tl": [],
+    "owner": "派派"
+   },
+   {
+    "id": 9,
+    "name": "曙翔精密机械",
+    "opp": "阀门PLC升级",
+    "amt": 12.76,
+    "b": 20,
+    "a": 18,
+    "n": 22,
+    "t": 18,
+    "intent": 75,
+    "risk": 24,
+    "prio": "P1",
+    "last": "2026-06-13",
+    "reason": "已成交、金额12.76万、实际成交日2026-02-06，小单阀门产线闭环。",
+    "profile": "精密机械客户，工艺工程师韩翊宸对接。",
+    "oppStatus": "成交（实际成交 2026-02-06，备注：小单·阀门加工产线）",
+    "keyScene": "阀门 PLC 升级",
+    "maxRisk": "金额较小，对接人为工艺工程师，决策链待核实。",
+    "confirmed": [
+     "销售阶段=成交",
+     "预计金额 127,600 元（约12.76万）",
+     "实际成交日 2026-02-06"
+    ],
+    "verify": [
+     "对接人是否为决策人",
+     "交付与回款"
+    ],
+    "bd": [
+     "B：成交金额明确",
+     "A：对接工艺工程师，决策链待核实",
+     "N：阀门产线需求明确",
+     "T：实际成交日2026-02-06"
+    ],
+    "suggest": "联系韩翊宸并上探决策人，于9月内确认交付与扩量可能。",
+    "script": "韩工您好，曙翔阀门PLC升级这笔已经成交了，用得还顺吧？后续如果产线有扩量或类似改造，您方便引荐一下负责人吗？",
+    "tl": [],
+    "owner": "邓婕"
+   },
+   {
+    "id": 10,
+    "name": "睿驰智能驱动",
+    "opp": "2026年度服务+备件",
+    "amt": 8.44,
+    "b": 14,
+    "a": 14,
+    "n": 18,
+    "t": 12,
+    "intent": 55,
+    "risk": 60,
+    "prio": "P2",
+    "last": "2026-02-08",
+    "reason": "发现需求阶段、金额8.44万且预计成交日2026-03-21已逾期，长期停滞，需培育或激活。",
+    "profile": "智能驱动客户，副总于建国对接，总监亲带年度服务场景。",
+    "oppStatus": "发现需求（预计成交 2026-03-21 已逾期）",
+    "keyScene": "年度服务+备件",
+    "maxRisk": "发现需求阶段、预计成交日逾期且最后更新早，推进动力不足。",
+    "confirmed": [
+     "销售阶段=发现需求",
+     "预计金额 84,400 元（约8.44万）",
+     "预计成交日 2026-03-21 已逾期"
+    ],
+    "verify": [
+     "需求是否仍有效",
+     "预算与服务范围"
+    ],
+    "bd": [
+     "B：金额待核实",
+     "A：副总对接但阶段仍早",
+     "N：年度服务需求初步",
+     "T：预计成交日已逾期"
+    ],
+    "suggest": "联系副总于建国，于9月内确认年度服务需求是否仍有效，重排时间或降级。",
+    "script": "于总您好，睿驰2026年度服务+备件这块之前还在需求探讨阶段，想确认下咱们今年是否还有这个计划，方便的话我们重新排个时间聊聊？",
+    "tl": [],
+    "owner": "邓婕"
+   },
+   {
+    "id": 11,
+    "name": "璞智锂电科技",
+    "opp": "2026 Q1 服务续签",
+    "amt": 4.48,
+    "b": 14,
+    "a": 14,
+    "n": 18,
+    "t": 12,
+    "intent": 55,
+    "risk": 58,
+    "prio": "P2",
+    "last": "2026-02-07",
+    "reason": "发现需求阶段、金额4.48万且预计成交日2026-03-18已逾期，长期停滞，需培育或激活。",
+    "profile": "锂电客户，技术总监吴宇航对接。",
+    "oppStatus": "发现需求（预计成交 2026-03-18 已逾期）",
+    "keyScene": "年度技术服务+备件+培训续签",
+    "maxRisk": "发现需求阶段、预计成交日逾期，与同客户招投标商机资源可能冲突。",
+    "confirmed": [
+     "销售阶段=发现需求",
+     "预计金额 44,800 元（约4.48万）",
+     "预计成交日 2026-03-18 已逾期"
+    ],
+    "verify": [
+     "续签需求是否仍有效",
+     "与「新工厂全套自动化」商机优先级"
+    ],
+    "bd": [
+     "B：金额待核实",
+     "A：技术总监对接但阶段早",
+     "N：服务续签需求初步",
+     "T：预计成交日已逾期"
+    ],
+    "suggest": "联系技术总监吴宇航，于9月内合并评估续签与新建项目优先级。",
+    "script": "吴总，璞智2026 Q1服务续签这块之前还在需求阶段，想和您对齐下今年服务续签是否还按计划走，还是优先推新工厂项目？",
+    "tl": [],
+    "owner": "派派"
+   }
+  ],
+  audit: [
+    "数据来源：氚云 <应用名> 应用，业务表单 <SchemaCode>（销售机会）。",
+    "范围口径：按「销售机会产生时间 SalesOpportunityTime」落在 2026-01-01 至 2026-08-20（含）筛选今年新产生商机。",
+    "金额单位：潜力金额单位为「万元」（CNY），由原始金额 ÷ 10000 换算，仅含可解析数值。",
+    "优先级：意向 × 风险象限法（P0 高意向·低风险 → P3 降级），BANT 四项各 25 分，同级按 金额×超期 排序。",
+    "跟进脉络：本轮仅取主表与跟进记录，缺失历史时统一标注「待补跟进记录」，不把缺失解释为负面事实。",
+    "负责人：由拥有者/创建人 ObjectId 经 h3yun 解析为脱敏名称（派派 / 邓婕 / 霍昱林）。"
+  ]
+};
+const TODAY = DATA.today;
+const COLORS = {P0:{c:"#dc2626",f:"#fef2f2"},P1:{c:"#d97706",f:"#fffbeb"},P2:{c:"#2167d4",f:"#edf4ff"},P3:{c:"#6b7280",f:"#f3f4f6"}};
+const OPP = Array.isArray(DATA.opps)?DATA.opps:[];
+
+function overdue(last){
+  if(!last) return 0;
+  const parts=String(last).split("-").map(Number);
+  if(parts.length!==3) return 0;
+  const t=new Date(parts[0],parts[1]-1,parts[2]);
+  return Math.max(0,Math.round((TODAY-t)/86400000));
+}
+function bantSum(o){return o.b+o.a+o.n+o.t;}
+function sortOpps(){return [...OPP].sort((x,y)=>{
+  const po={P0:0,P1:1,P2:2,P3:3};
+  if(po[x.prio]!==po[y.prio])return po[x.prio]-po[y.prio];
+  return (y.amt*overdue(y.last))-(x.amt*overdue(x.last));
+});}
+
+function fmtAmt(v){
+  if(v===null||v===undefined||isNaN(v)) return "待核实";
+  return "¥"+Number(v).toLocaleString()+"万";
+}
+
+function renderCards(rows){
+  const all=sortOpps();
+  document.getElementById("cTotal").textContent=all.length;
+  const hot=all.filter(o=>o.prio==="P0"||o.prio==="P1");
+  document.getElementById("cHot").textContent=hot.length;
+  document.getElementById("cOver").textContent=all.filter(o=>overdue(o.last)>7).length;
+  const known=all.filter(o=>!(o.amt===null||o.amt===undefined||isNaN(o.amt)));
+  const sum=known.reduce((s,o)=>s+o.amt,0);
+  document.getElementById("cAmount").textContent=fmtAmt(sum);
+  document.getElementById("cHotPct").textContent=sum>0?Math.round(hot.filter(o=>!(o.amt===null||isNaN(o.amt))).reduce((s,o)=>s+o.amt,0)/sum*100)+"%":"-";
+}
+
+let currentFilter="all", currentId=null;
+
+function renderTable(){
+  const rows=sortOpps().filter(o=>currentFilter==="all"||o.prio===currentFilter);
+  const tb=document.getElementById("tbody");
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8"><div class="empty">当前筛选下暂无商机</div></td></tr>';return;}
+  tb.innerHTML=rows.map(o=>{
+    const ov=overdue(o.last), c=COLORS[o.prio];
+    return `<tr class="opp-row ${currentId===o.id?"sel":""}" data-id="${o.id}">
+      <td><span class="pill ${o.prio.toLowerCase()}" style="background:${c.f};color:${c.c}">${o.prio}</span></td>
+      <td><b>${o.name}</b> · ${o.opp}</td>
+      <td style="text-align:right" class="amount">${fmtAmt(o.amt)}</td>
+      <td style="font-size:12px;color:var(--muted)">${bantSum(o)}<span style="color:var(--faint)">/100</span></td>
+      <td style="font-size:12px;color:#374151;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${o.reason}">${o.reason}</td>
+      <td>${o.last||"-"}</td>
+      <td style="text-align:right" class="${ov>7?"overdue":""}">${ov}天</td>
+      <td style="font-size:12px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${o.suggest}">${o.suggest}</td>
+    </tr>`;
+  }).join("");
+  tb.querySelectorAll(".opp-row").forEach(tr=>tr.addEventListener("click",()=>openDetail(+tr.dataset.id)));
+}
+
+function openDetail(id){
+  currentId=id;
+  const o=OPP.find(x=>x.id===id), c=COLORS[o.prio], ov=overdue(o.last);
+  const score=bantSum(o);
+  document.getElementById("detail").innerHTML=`
+    <div class="d-head">
+      <div>
+        <h3>${o.name}</h3>
+        <div class="d-opp">${o.opp} · ${fmtAmt(o.amt)}${o.owner?(" · 负责人："+o.owner):""}</div>
+      </div>
+      <span class="pill ${o.prio.toLowerCase()}" style="background:${c.f};color:${c.c}">${o.prio}</span>
+    </div>
+    <div class="d-section">
+      <h4>BANT 评估（${score}/100）</h4>
+      <div class="bant">
+        ${[["B 预算",o.b],["A 决策权",o.a],["N 需求",o.n],["T 时间",o.t]].map(([k,v],i)=>
+          `<div class="bant-item"><div class="k">${k}</div><div class="v">${v}<span style="font-size:12px;color:var(--faint)">/25</span></div>
+           <div class="bant-bar"><i style="width:${v/25*100}%"></i></div>
+           <div class="bant-note">${o.bd[i]||""}</div></div>`).join("")}
+      </div>
+    </div>
+    <div class="d-section">
+      <h4>客户概况</h4>
+      <div class="d-summary">${o.profile||"待核实"}</div>
+    </div>
+    <div class="d-section">
+      <div class="d-grid">
+        <div class="item"><div class="k">当前商机状态</div><div class="v">${o.oppStatus||"待核实"}</div></div>
+        <div class="item"><div class="k">关键业务场景</div><div class="v">${o.keyScene||"待核实"}</div></div>
+      </div>
+    </div>
+    <div class="d-section">
+      <h4>排序理由</h4>
+      <div class="reason">${o.reason||"待核实"}</div>
+    </div>
+    <div class="d-section">
+      <h4>最大风险或不确定性</h4>
+      <div class="d-callout">${o.maxRisk||"待核实"}</div>
+    </div>
+    <div class="d-section">
+      <h4>已确认事实与待验证事项</h4>
+      <div class="facts">
+        <div class="fact-box confirmed"><h5>已确认事实</h5><ul>${(o.confirmed||[]).map(t=>`<li>${t}</li>`).join("")}</ul></div>
+        <div class="fact-box verify"><h5>待验证事项</h5><ul>${(o.verify||[]).map(t=>`<li>${t}</li>`).join("")}</ul></div>
+      </div>
+    </div>
+    <div class="d-section">
+      <h4>建议下一步</h4>
+      <div class="reason">${o.suggest||"待核实"}</div>
+    </div>
+    <div class="d-section">
+      <h4>推荐话术（可复制）</h4>
+      <div class="script" id="scriptText">${o.script||"待核实"}</div>
+      <button class="copy-btn" id="copyBtn">复制话术</button>
+    </div>
+    <div class="d-section">
+      <h4>历史跟进脉络</h4>
+      <div class="tl">${(o.tl||[]).map(([d,t])=>`<div class="tl-item"><div class="d">${d}</div><div class="t">${t}</div></div>`).join("")||"<div class='empty'>暂无跟进记录</div>"}</div>
+    </div>`;
+  document.getElementById("copyBtn").addEventListener("click",()=>{
+    const t=document.getElementById("scriptText").innerText;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}
+    else{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+    document.getElementById("copyBtn").textContent="已复制 ✓";
+    setTimeout(()=>document.getElementById("copyBtn").textContent="复制话术",1500);
+  });
+  document.getElementById("overlay").classList.add("open");
+  renderTable();
+}
+
+document.getElementById("closeBtn").addEventListener("click",()=>{document.getElementById("overlay").classList.remove("open");currentId=null;renderTable();});
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay"){document.getElementById("overlay").classList.remove("open");currentId=null;renderTable();}});
+document.querySelectorAll(".fbtn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  currentFilter=b.dataset.f;
+  renderTable();
+}));
+
+document.getElementById("scopeLabel").textContent=DATA.scope;
+document.getElementById("rangeText").textContent=DATA.range;
+document.getElementById("auditList").innerHTML=(Array.isArray(DATA.audit)?DATA.audit:[]).map(x=>`<li>${x}</li>`).join("");
+renderCards();renderTable();
+
+// 模板版本与完整性自检（技能内置，AI 勿删）
+const TEMPLATE_VERSION = "1.1.0";
+const MISSING=[];
+if(!DATA.scope)MISSING.push('scope');
+if(!DATA.range)MISSING.push('range');
+if(!DATA.today)MISSING.push('today');
+if(!Array.isArray(DATA.opps))MISSING.push('opps');
+if(!Array.isArray(DATA.audit)||!DATA.audit.length)MISSING.push('audit');
+if(MISSING.length){
+  const w=document.createElement('div');
+  w.style.cssText='background:var(--red-soft);border-left:3px solid var(--red);border-radius:8px;padding:10px 12px;font-size:13px;color:#991b1b;margin-bottom:14px';
+  w.innerHTML='<b>数据完整性警告：</b>缺失区块：'+MISSING.join('、')+'。请按 SKILL.md 11.2 数据契约补齐后重新生成。';
+  document.querySelector('main').prepend(w);
+}
+const foot=document.createElement('div');
+foot.style.cssText='text-align:right;font-size:11px;color:var(--faint);margin-top:12px';
+foot.textContent='模板 v'+TEMPLATE_VERSION+' · '+DATA.range;
+document.querySelector('.wrap').appendChild(foot);
+</script>
+</body>
+</html>

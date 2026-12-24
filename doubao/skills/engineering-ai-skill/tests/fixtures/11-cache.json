@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "length",
+      "value": "5.1",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "length"
+      }
+    },
+    {
+      "id": "width",
+      "value": "0.8",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "width"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "area",
+      "expression": "length*width",
+      "unit": "m2",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "area",
+        "role": "area"
+      },
+      "requires": {
+        "width": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "width"
+        },
+        "length": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "length"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "I1",
+      "name": "Synthetic component I1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "area",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "I1",
+        "revision": "R-A"
+      }
+    }
+  ]
+}

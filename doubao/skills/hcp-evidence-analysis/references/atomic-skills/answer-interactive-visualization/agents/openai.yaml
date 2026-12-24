@@ -1,0 +1,3 @@
+interface:
+  display_name: "回答正文HTML可视化"
+  short_description: "静态或交互HTML renderer直接呈现在回答里，正式附件保持父任务格式。"

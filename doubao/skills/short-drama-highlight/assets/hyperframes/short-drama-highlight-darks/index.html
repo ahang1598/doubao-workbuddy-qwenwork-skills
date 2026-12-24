@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<script>window.__HF_RENDER_PARAMETERS__ = {"properties":{"title":{"type":"string","default":"《剧名占位》","maxLength":40},"titleOffsetY":{"type":"number","default":0,"minimum":-35,"maximum":15},"titleDurationMs":{"type":"integer","default":-1,"minimum":-1},"badgeDurationMs":{"type":"integer","default":-1,"minimum":-1},"disclaimerDurationMs":{"type":"integer","default":-1,"minimum":-1},"duration":{"default":30000,"minimum":1,"type":"integer"},"width":{"type":"integer","minimum":2,"maximum":4096,"default":720},"height":{"type":"integer","minimum":2,"maximum":4096,"default":1280}}};</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短剧高光</title>
+<style>
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-display: block;
+  src: url('./assets/NotoSansSC-Regular.ttf') format('truetype');
+}
+
+/* montserrat-cyrillic-ext-wght-normal */
+/* montserrat-cyrillic-wght-normal */
+/* montserrat-vietnamese-wght-normal */
+/* montserrat-latin-ext-wght-normal */
+/* montserrat-latin-wght-normal */
+/* noto-sans-sc-[4]-wght-normal */
+/* noto-sans-sc-[5]-wght-normal */
+/* noto-sans-sc-[6]-wght-normal */
+/* noto-sans-sc-[21]-wght-normal */
+/* noto-sans-sc-[22]-wght-normal */
+/* noto-sans-sc-[23]-wght-normal */
+/* noto-sans-sc-[24]-wght-normal */
+/* noto-sans-sc-[25]-wght-normal */
+/* noto-sans-sc-[26]-wght-normal */
+/* noto-sans-sc-[27]-wght-normal */
+/* noto-sans-sc-[28]-wght-normal */
+/* noto-sans-sc-[29]-wght-normal */
+/* noto-sans-sc-[30]-wght-normal */
+/* noto-sans-sc-[31]-wght-normal */
+/* noto-sans-sc-[32]-wght-normal */
+/* noto-sans-sc-[33]-wght-normal */
+/* noto-sans-sc-[34]-wght-normal */
+/* noto-sans-sc-[35]-wght-normal */
+/* noto-sans-sc-[36]-wght-normal */
+/* noto-sans-sc-[37]-wght-normal */
+/* noto-sans-sc-[38]-wght-normal */
+/* noto-sans-sc-[39]-wght-normal */
+/* noto-sans-sc-[40]-wght-normal */
+/* noto-sans-sc-[41]-wght-normal */
+/* noto-sans-sc-[42]-wght-normal */
+/* noto-sans-sc-[43]-wght-normal */
+/* noto-sans-sc-[44]-wght-normal */
+/* noto-sans-sc-[45]-wght-normal */
+/* noto-sans-sc-[46]-wght-normal */
+/* noto-sans-sc-[47]-wght-normal */
+/* noto-sans-sc-[48]-wght-normal */
+/* noto-sans-sc-[49]-wght-normal */
+/* noto-sans-sc-[50]-wght-normal */
+/* noto-sans-sc-[51]-wght-normal */
+/* noto-sans-sc-[52]-wght-normal */
+/* noto-sans-sc-[53]-wght-normal */
+/* noto-sans-sc-[54]-wght-normal */
+/* noto-sans-sc-[55]-wght-normal */
+/* noto-sans-sc-[56]-wght-normal */
+/* noto-sans-sc-[57]-wght-normal */
+/* noto-sans-sc-[58]-wght-normal */
+/* noto-sans-sc-[59]-wght-normal */
+/* noto-sans-sc-[60]-wght-normal */
+/* noto-sans-sc-[61]-wght-normal */
+/* noto-sans-sc-[62]-wght-normal */
+/* noto-sans-sc-[63]-wght-normal */
+/* noto-sans-sc-[64]-wght-normal */
+/* noto-sans-sc-[65]-wght-normal */
+/* noto-sans-sc-[66]-wght-normal */
+/* noto-sans-sc-[67]-wght-normal */
+/* noto-sans-sc-[68]-wght-normal */
+/* noto-sans-sc-[69]-wght-normal */
+/* noto-sans-sc-[70]-wght-normal */
+/* noto-sans-sc-[71]-wght-normal */
+/* noto-sans-sc-[72]-wght-normal */
+/* noto-sans-sc-[73]-wght-normal */
+/* noto-sans-sc-[74]-wght-normal */
+/* noto-sans-sc-[75]-wght-normal */
+/* noto-sans-sc-[76]-wght-normal */
+/* noto-sans-sc-[77]-wght-normal */
+/* noto-sans-sc-[78]-wght-normal */
+/* noto-sans-sc-[79]-wght-normal */
+/* noto-sans-sc-[80]-wght-normal */
+/* noto-sans-sc-[81]-wght-normal */
+/* noto-sans-sc-[82]-wght-normal */
+/* noto-sans-sc-[83]-wght-normal */
+/* noto-sans-sc-[84]-wght-normal */
+/* noto-sans-sc-[85]-wght-normal */
+/* noto-sans-sc-[86]-wght-normal */
+/* noto-sans-sc-[87]-wght-normal */
+/* noto-sans-sc-[88]-wght-normal */
+/* noto-sans-sc-[89]-wght-normal */
+/* noto-sans-sc-[90]-wght-normal */
+/* noto-sans-sc-[91]-wght-normal */
+/* noto-sans-sc-[97]-wght-normal */
+/* noto-sans-sc-[98]-wght-normal */
+/* noto-sans-sc-[99]-wght-normal */
+/* noto-sans-sc-[100]-wght-normal */
+/* noto-sans-sc-[101]-wght-normal */
+/* noto-sans-sc-[102]-wght-normal */
+/* noto-sans-sc-[103]-wght-normal */
+/* noto-sans-sc-[104]-wght-normal */
+/* noto-sans-sc-[105]-wght-normal */
+/* noto-sans-sc-[106]-wght-normal */
+/* noto-sans-sc-[107]-wght-normal */
+/* noto-sans-sc-[108]-wght-normal */
+/* noto-sans-sc-[109]-wght-normal */
+/* noto-sans-sc-[110]-wght-normal */
+/* noto-sans-sc-[111]-wght-normal */
+/* noto-sans-sc-[112]-wght-normal */
+/* noto-sans-sc-[113]-wght-normal */
+/* noto-sans-sc-[114]-wght-normal */
+/* noto-sans-sc-[115]-wght-normal */
+/* noto-sans-sc-[116]-wght-normal */
+/* noto-sans-sc-[117]-wght-normal */
+/* noto-sans-sc-[118]-wght-normal */
+/* noto-sans-sc-[119]-wght-normal */
+/* noto-sans-sc-cyrillic-wght-normal */
+/* noto-sans-sc-vietnamese-wght-normal */
+/* noto-sans-sc-latin-ext-wght-normal */
+/* noto-sans-sc-latin-wght-normal */
+</style><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}.composition{position:relative;width:720px;height:1280px;overflow:hidden;background:transparent;font-family:"Noto Sans SC Variable",serif;transform-origin:0 0}.badge{position:absolute;display:flex;align-items:center;isolation:isolate;filter:drop-shadow(0 6px 10px #26030baa)}.badge .edge-fire{position:absolute;left:-12%;top:-67%;width:124%;height:77%;z-index:-2;pointer-events:none}.badge .plate{position:absolute;inset:0;background:linear-gradient(105deg,#3a0611 0%,#8e1428 43%,#4c0715 100%);clip-path:polygon(0 18%,8% 18%,13% 0,94% 0,100% 50%,94% 100%,13% 100%,8% 82%,0 82%,5% 50%);border:1px solid #f0c76f;box-shadow:inset 0 0 0 2px #6b0a1d,inset 0 0 18px #f23b3655;z-index:-1}.badge .plate:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 64% 28% at 70% 0%,#ffc376ad,#ff703a3f 55%,transparent 100%),linear-gradient(180deg,#ffbb6f73 0%,#ff7a3427 14%,transparent 34%);opacity:var(--fire-reflection,.8);mix-blend-mode:screen}
+.badge .plate:after{content:"";position:absolute;inset:4px 7px;border-top:1px solid #ffe3a3aa;border-bottom:1px solid #b57933aa;clip-path:inherit}.badge .hot{position:absolute;left:10%;top:-36%;padding:3px 10px;color:#3a0710;background:linear-gradient(#fff2b0,#eea83e);font:900 12px/1 "Arial Black",sans-serif;letter-spacing:.16em;transform:skewX(-12deg) rotate(-2deg);box-shadow:0 2px 8px #ff5d28aa}.badge .flare{position:absolute;left:-8%;top:10%;width:38%;height:80%;background:radial-gradient(ellipse at center,#fff3bddd 0 8%,#ff8a28aa 10% 24%,transparent 60%);mix-blend-mode:screen}.badge span{color:#fff8e7;font-family:"Noto Sans SC Variable",sans-serif;font-weight:1000;letter-spacing:.11em;text-shadow:0 2px 0 #4d0714,0 0 8px #ffb347;padding-left:.11em;white-space:nowrap}.fiction{position:absolute;color:#fff;font-family:"Noto Sans SC Variable",sans-serif;font-weight:700;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.13em;line-height:1.25;-webkit-text-stroke:.45px #251117;text-shadow:0 1px 2px #000,0 0 3px #000c}.title-wrap{position:absolute;display:flex;align-items:center;justify-content:center;isolation:isolate}.title-kicker{position:absolute;top:4%;left:50%;transform:translateX(-50%);padding:4px 15px 5px;color:#fff4cf;background:linear-gradient(90deg,transparent,#761528 18%,#761528 82%,transparent);font-family:"Noto Sans SC Variable",sans-serif;font-weight:900;letter-spacing:.32em;text-indent:.32em;text-shadow:0 1px 2px #27030a;white-space:nowrap}.title{position:relative;text-align:center;font-family:"Noto Sans SC Variable",serif;font-weight:1000;line-height:1.03;letter-spacing:.02em;color:#f9d878;background:linear-gradient(180deg,#fff5bf 0%,#f4cc68 42%,#c9872e 82%,#ffe19a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:5px #641022;paint-order:stroke fill;filter:drop-shadow(0 7px 2px #180208cc) drop-shadow(0 0 7px #ffcc6644);white-space:pre-line;transform:skewX(-3deg)}.title:before{content:attr(data-text);position:absolute;inset:0;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.2px #fff1b5;opacity:.9;pointer-events:none}.title:after{content:attr(data-text);position:absolute;inset:5px -2px -5px 2px;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #3e0714;opacity:.7;pointer-events:none}.shine{position:absolute;top:15%;bottom:2%;width:12%;background:linear-gradient(90deg,transparent,#fff9d8ee 44%,#fff 52%,#fff1aacc 60%,transparent);filter:blur(2px);mix-blend-mode:screen;transform:skewX(-18deg);opacity:0}.orn{position:absolute;height:3px;background:linear-gradient(90deg,transparent,#b87526 12%,#ffe19b 50%,#b87526 88%,transparent);box-shadow:0 0 7px #f6c76888;opacity:.9}.orn:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffe4a0;font-size:12px;text-shadow:0 0 7px #ffb736}.spark{position:absolute;width:11px;height:11px;background:#fff4ba;transform:rotate(45deg);box-shadow:0 0 10px #ffd97e,0 0 26px #fff0aa}.particles{position:absolute;inset:0;pointer-events:none}.particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffd577;box-shadow:0 0 8px #ffb02e,0 0 16px #ffdc75}.particle:nth-child(3n){width:4px;height:12px;border-radius:1px;transform:rotate(45deg);background:#fff2b0}.particle:nth-child(4n){background:#8f1b2d;box-shadow:0 0 7px #ff5b39}.slash{position:absolute;width:23%;height:4px;background:linear-gradient(90deg,transparent,#fff0ad,#d39131,transparent);transform:rotate(-14deg);opacity:.75;filter:drop-shadow(0 0 5px #ffc34d)}
+</style><style>
+  #stage {
+    min-width: 720px !important;
+    max-width: 720px !important;
+    min-height: 1280px !important;
+    max-height: 1280px !important;
+  }
+</style>
+</head>
+<body><div id="stage" class="composition" data-composition-id="short-drama-highlight" data-start="0" data-fps="30" data-composition-src="./props.html"></div>
+<template id="hf-original-artwork">
+<div id="badge" class="badge"><canvas class="edge-fire" width="240" height="74" aria-hidden="true"></canvas><i class="plate"></i><i class="flare"></i><b class="hot">HOT</b><span>热门短剧</span></div><div id="fiction" class="fiction">剧情纯属虚构，请勿当真。</div>
+<div id="titleWrap" class="title-wrap"><div id="ornA" class="orn"></div><div id="ornB" class="orn"></div><i class="slash" style="left:4%;top:37%"></i><i class="slash" style="right:4%;bottom:25%;transform:rotate(-14deg) scaleX(-1)"></i><div id="title" class="title" data-text="《剧名占位》">《剧名占位》</div><div id="shine" class="shine"></div><div id="spark" class="spark"></div><div class="particles"><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i><i class="particle"></i></div></div></template>
+
+<script src="./assets/read-props-html.js"></script>
+<script data-hf-prop-sizing>
+(() => {
+  const { base, mode, selector, padding, legacy, rules } = {"base":[720,1280],"mode":"contain","selector":null,"padding":0,"legacy":{"width":{"type":"number","title":"宽度","default":720,"minimum":360,"maximum":2160},"height":{"type":"number","title":"高度","default":1280,"minimum":640,"maximum":3840},"duration":{"type":"number","title":"时长（秒）","default":30,"minimum":0.001}},"rules":{"width":{"title":"宽度","type":"integer","minimum":0,"maximum":4096,"default":0,"description":"Output width in pixels. With both set to 0, the positioned overlays use their original 720×1280 canvas. Set only width to infer height proportionally. Setting both fixes the canvas size and scales the whole effect uniformly to fit inside it without stretching."},"height":{"title":"高度","type":"integer","minimum":0,"maximum":4096,"default":0,"description":"Output height in pixels. With both set to 0, the positioned overlays use their original 720×1280 canvas. Set only height to infer width proportionally. Setting both fixes the canvas size and scales the whole effect uniformly to fit inside it without stretching."},"duration":{"title":"总时长（ms）","default":30000,"minimum":1,"type":"integer","description":"合成总时长（毫秒）。默认 30000 ms，可按成片长度填写任意正整数毫秒。"}}};
+  const defaults = Object.fromEntries(
+    Object.entries(rules).map(([key, rule]) => [key, rule.default])
+  );
+  const copy = value => structuredClone(value);
+
+  function resolveRequest(values) {
+    const result = { ...defaults, ...values };
+    for (const [key, rule] of Object.entries(rules)) {
+      const value = result[key];
+      if (!Number.isInteger(value) || value < rule.minimum || value > rule.maximum ||
+          (rule.const !== undefined && value !== rule.const) ||
+          (rule.enum && !rule.enum.includes(value))) {
+        throw new RangeError(`Invalid template parameter ${key}: ${value}`);
+      }
+    }
+    return result;
+  }
+
+  function runtimeProps(values) {
+    const result = resolveRequest(values);
+    return { ...result, width: base[0], height: base[1], duration: result.duration / 1000 };
+  }
+
+  let requested = resolveRequest(window.MG_PROPS);
+  window.MG_PROPS = runtimeProps(window.MG_PROPS);
+  Object.assign(window.__HF_RENDER_PARAMETERS__.properties, legacy);
+
+  function visualBounds(root, timeline, duration, fps) {
+    const content = root.querySelector(selector);
+    if (!content) throw new Error('Missing artwork container ' + selector);
+    const candidates = [content, ...content.querySelectorAll('*')].filter(element =>
+      !element.closest('defs, clipPath, mask, template') &&
+      !/(?:sweep|specular|measurement|measure)(?:$|-)/i.test(element.id)
+    );
+    const [width, height] = base;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const origin = root.getBoundingClientRect();
+    const visibleColor = value => value !== 'none' && value !== 'transparent' && value !== 'rgba(0, 0, 0, 0)';
+    function add(rect, outset = 0) {
+      if ((!rect.width || !rect.height) && outset === 0) return;
+      if (rect.right + outset < origin.left || rect.bottom + outset < origin.top ||
+          rect.left - outset > origin.left + width || rect.top - outset > origin.top + height) return;
+      x0 = Math.min(x0, Math.max(0, rect.left - origin.left - outset));
+      y0 = Math.min(y0, Math.max(0, rect.top - origin.top - outset));
+      x1 = Math.max(x1, Math.min(width, rect.right - origin.left + outset));
+      y1 = Math.max(y1, Math.min(height, rect.bottom - origin.top + outset));
+    }
+    const time = timeline.time(), paused = timeline.paused(), repeats = timeline.repeat();
+    timeline.pause().repeat(0);
+    const end = Math.max(0, duration - 1 / fps);
+    const samples = Math.min(240, Math.max(2, Math.ceil(end * fps)));
+    try {
+      for (let step = 0; step <= samples; step++) {
+        timeline.seek(end * step / samples, false);
+        for (const element of candidates) {
+          if (!element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+          const css = getComputedStyle(element);
+          const tag = element.localName.toLowerCase();
+          if (element instanceof SVGElement) {
+            if (!['use','path','rect','circle','ellipse','line','polygon','polyline','text','image','foreignobject'].includes(tag)) continue;
+            if (tag === 'text' && !element.textContent.trim()) continue;
+            const matrix = element.getScreenCTM?.();
+            const stroke = visibleColor(css.stroke) ? (parseFloat(css.strokeWidth) || 0) : 0;
+            const outset = matrix ? 0.5 * stroke * Math.max(Math.hypot(matrix.a, matrix.b), Math.hypot(matrix.c, matrix.d)) : 0;
+            add(element.getBoundingClientRect(), outset);
+            continue;
+          }
+          if (['img','canvas','video'].includes(tag) || visibleColor(css.backgroundColor) ||
+              css.backgroundImage !== 'none' || css.boxShadow !== 'none' ||
+              ['Top', 'Right', 'Bottom', 'Left'].some(side =>
+                parseFloat(css['border' + side + 'Width']) > 0 && visibleColor(css['border' + side + 'Color']))) {
+            add(element.getBoundingClientRect());
+          }
+          for (const node of element.childNodes) {
+            if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects()) add(rect);
+          }
+        }
+      }
+    } finally {
+      timeline.seek(time, false).repeat(repeats);
+      if (!paused) timeline.play();
+    }
+    if (!(x1 > x0 && y1 > y0)) return [0, 0, width, height];
+    return [x0 - padding, y0 - padding, x1 - x0 + 2 * padding, y1 - y0 + 2 * padding];
+  }
+
+  function fit(root, values) {
+    const timeline = MG.getTimeline();
+    const duration = values.duration / 1000;
+    const fps = Number(root.dataset.fps) || 30;
+    root.style.setProperty('width', base[0] + 'px', 'important');
+    root.style.setProperty('height', base[1] + 'px', 'important');
+    root.style.setProperty('transform', 'none', 'important');
+    for (const node of [document.documentElement, document.body]) {
+      node.style.setProperty('width', base[0] + 'px', 'important');
+      node.style.setProperty('height', base[1] + 'px', 'important');
+    }
+    const [x, y, sceneWidth, sceneHeight] = mode === 'tight'
+      ? visualBounds(root, timeline, duration, fps)
+      : [0, 0, ...base];
+    const autoLimit = Math.min(rules.width.maximum, rules.height.maximum);
+    const even = value => Math.min(autoLimit, Math.max(2, 2 * Math.ceil(value / 2)));
+    const naturalScale = Math.min(1, autoLimit / sceneWidth, autoLimit / sceneHeight);
+    let width = values.width, height = values.height;
+    if (!width && !height) {
+      width = even(sceneWidth * naturalScale);
+      height = even(sceneHeight * naturalScale);
+    } else if (!width) {
+      width = even(height * sceneWidth / sceneHeight);
+    } else if (!height) {
+      height = even(width * sceneHeight / sceneWidth);
+    }
+    const scale = (mode === 'cover' ? Math.max : Math.min)(width / sceneWidth, height / sceneHeight);
+    const left = (width - sceneWidth * scale) / 2 - x * scale;
+    const top = (height - sceneHeight * scale) / 2 - y * scale;
+    root.style.setProperty('transform-origin', '0 0', 'important');
+    root.style.setProperty('transform', `translate(${left}px,${top}px) scale(${scale})`, 'important');
+    Object.assign(root.dataset, { width: String(width), height: String(height), duration: String(duration) });
+    for (const node of [document.documentElement, document.body]) {
+      node.style.setProperty('width', width + 'px', 'important');
+      node.style.setProperty('height', height + 'px', 'important');
+      node.style.setProperty('overflow', 'hidden', 'important');
+    }
+    window.__HF_RENDER_SIZE__ = Object.freeze({ width, height, duration, scale, mode });
+  }
+
+  window.__HF_FINISH_SIZING__ = () => {
+    const ready = window.__MG_READY__;
+    if (!ready) throw new Error('Template did not register its readiness promise');
+    const root = document.querySelector('[data-composition-id]');
+    const publicProps = props => ({ ...props, ...Object.fromEntries(
+      Object.keys(rules).map(key => [key, requested[key]])
+    ) });
+    const publishProps = props => {
+      const result = publicProps(props);
+      window.__MG_RESOLVED_PROPS__ = Object.freeze(copy(result));
+      return result;
+    };
+    window.__MG_READY__ = Promise.resolve(ready).then(async result => {
+      await document.fonts.ready;
+      const update = MG.updateProps.bind(MG), get = MG.getProps.bind(MG);
+      fit(root, requested);
+      const props = publishProps(get());
+      let queue = Promise.resolve();
+      MG.getProps = () => publicProps(get());
+      MG.updateProps = (patch, options = {}) => {
+        const input = copy(patch), settings = copy(options);
+        const job = queue.then(async () => {
+          if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+            throw new TypeError('Props must be an object');
+          }
+          const next = resolveRequest(settings.replace ? input : { ...requested, ...input });
+          const result = await update(runtimeProps(next), settings);
+          requested = next;
+          fit(root, requested);
+          return { ...result, props: publishProps(get()) };
+        });
+        queue = job.catch(() => {});
+        return job;
+      };
+      return { ...result, props };
+    });
+  };
+})();
+</script>
+<script src="./assets/gsap.min.js"></script><script src="./assets/mg-runtime.js"></script>
+<script>
+function layout(p){const s=document.getElementById('stage'),w=p.width,h=p.height,u=Math.min(w/720,h/1280),safe=Math.max(24*u,w*.045);s.style.width=w+'px';s.style.height=h+'px';s.dataset.width=w;s.dataset.height=h;s.dataset.duration=p.duration;s.dataset.canvasDuration=p.duration;const badge=document.getElementById('badge');Object.assign(badge.style,{visibility:'hidden',left:safe+'px',top:(safe*1.15+h*.03)+'px',width:(198*u)+'px',height:(68*u)+'px',padding:'0 '+(12*u)+'px'});const badgeText=badge.querySelector('span');badgeText.style.fontSize=(29*u)+'px';badgeText.style.position='absolute';badgeText.style.left='50%';badgeText.style.transform='translateX(-50%)';badgeText.style.paddingLeft='0';badgeText.style.textAlign='center';badge.querySelector('.hot').style.fontSize=(12*u)+'px';const f=document.getElementById('fiction');Object.assign(f.style,{visibility:'hidden',right:(safe*.58)+'px',top:(h*.28)+'px',fontSize:(18*u)+'px',maxHeight:(h*.47)+'px',webkitTextStrokeWidth:(.45*u)+'px'});const wrap=document.getElementById('titleWrap');Object.assign(wrap.style,{visibility:'hidden',left:(w*.065)+'px',width:(w*.87)+'px',top:(h*(.56+p.titleOffsetY/100))+'px',height:(h*.245)+'px'});let text=(p.title||'').trim()||'《剧名占位》';const chars=[...text];let display=text,size=82;if(chars.length>13){const cut=Math.ceil(chars.length/2);display=chars.slice(0,cut).join('')+'\n'+chars.slice(cut).join('');size=Math.max(47,70-(chars.length-14)*1.45)}else if(chars.length>9)size=74-(chars.length-9)*2.1;const title=document.getElementById('title');title.textContent=display;title.dataset.text=display;title.style.fontSize=(size*u)+'px';title.style.maxWidth=(w*.79)+'px';document.querySelectorAll('.orn').forEach((e,i)=>Object.assign(e.style,{width:(w*.43)+'px',left:(w*.22)+'px',top:(i?h*.82:h*.17)+'px'}));const pts=[[-2,29],[8,71],[18,17],[28,88],[39,12],[52,91],[64,13],[76,86],[88,21],[98,63],[14,48],[83,52]];document.querySelectorAll('.particle').forEach((e,i)=>{e.style.left=pts[i][0]+'%';e.style.top=pts[i][1]+'%';e.style.transform='scale('+(u*.9)+') rotate(45deg)'})}
+const fireAtlas = new Image();
+fireAtlas.crossOrigin = 'anonymous';
+fireAtlas.src = './assets/short-drama-badge-fire.webp';
+const fireAtlasReady = fireAtlas.decode().catch(() => { fireAtlas.removeAttribute('src'); });
+
+function createBadgeFire(canvas) {
+  const context = canvas.getContext('2d', {willReadFrequently:true});
+  const {width,height} = canvas;
+  const plate = canvas.parentElement.querySelector('.plate');
+  const columns = 12;
+  const frameCount = 144;
+  let seconds = 0;
+  let frame = -1;
+  function paint(at) {
+    const next = Math.floor(Math.round(at*1000)*24/1000)%frameCount;
+    if (next === frame) return;
+    frame = next;
+    const reflection = .83 + .10*Math.sin(next*.32) + .06*Math.sin(next*.57);
+    plate.style.setProperty('--fire-reflection',reflection.toFixed(3));
+    context.clearRect(0,0,width,height);
+    if (!fireAtlas.naturalWidth) return;
+    context.drawImage(fireAtlas,frame%columns*width,Math.floor(frame/columns)*height,
+      width,height,0,0,width,height);
+  }
+  paint(0);
+  return {
+    get seconds() { return seconds; },
+    set seconds(value) { seconds=value; paint(value); },
+  };
+}
+
+function showFor(tl, target, start, durationMs, compositionDuration) {
+  if (durationMs === 0) return;
+  tl.set(target, {visibility:'visible'}, start);
+  const end = start + durationMs / 1000;
+  if (durationMs > 0 && end < compositionDuration) {
+    tl.set(target, {visibility:'hidden'}, end);
+  }
+}
+function timeline(p){
+  const duration=p.duration;
+  const introScale=Math.min(1,duration/2);
+  const d=duration/introScale,inT=Math.min(.78,d*.17),badgeStart=0,disclaimerStart=.12,titleStart=.18;const t=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});t.set(['#badge','#fiction','#titleWrap'],{opacity:1}).fromTo('#badge',{x:-110,opacity:0,rotation:-5,scale:.82},{x:0,opacity:1,rotation:0,scale:1,duration:inT,ease:'back.out(1.8)'},badgeStart).fromTo('.badge .hot',{y:-16,opacity:0,scale:1.4},{y:0,opacity:1,scale:1,duration:.35,ease:'back.out(2)'},.28).fromTo('.badge .flare',{scale:.2,opacity:0},{scale:1.3,opacity:1,duration:.32},.18).to('.badge .flare',{opacity:.35,scale:1,duration:.24},.5).fromTo('#fiction',{x:24,opacity:0},{x:0,opacity:1,duration:inT*.9},disclaimerStart).fromTo('#title',{scale:1.22,opacity:0,y:28,rotation:-2},{scale:1,opacity:1,y:0,rotation:0,duration:inT*.85,ease:'back.out(1.35)'},titleStart).fromTo('.orn',{scaleX:0,opacity:0},{scaleX:1,opacity:.9,duration:.5,stagger:.06},.3).fromTo('.slash',{scaleX:0,opacity:0},{scaleX:1,opacity:.75,duration:.38,stagger:.05},.34).set('#shine',{left:'-14%',opacity:0},.2).to('#shine',{opacity:1,duration:.08},.24).to('#shine',{left:'104%',duration:.62,ease:'power2.inOut'},.24).to('#shine',{opacity:0,duration:.08},.8).fromTo('#spark',{left:'7%',top:'47%',scale:0,opacity:0},{scale:1.2,opacity:1,duration:.14},.25).to('#spark',{left:'92%',rotation:180,duration:.6,ease:'power2.inOut'},.28).to('#spark',{scale:0,opacity:0,duration:.13},.82).fromTo('.particle',{x:0,y:0,scale:0,opacity:0},{x:(i)=>((i%2)?1:-1)*(18+(i%4)*9),y:(i)=>-18-(i%3)*16,scale:(i)=>.65+(i%3)*.3,opacity:1,duration:.42,stagger:.018,ease:'back.out(1.7)'},.32).to('.particle',{y:'-=16',opacity:.28,duration:Math.min(1.1,d-1.07),stagger:.03,ease:'sine.out'},.74);
+  // Compress only the entrance choreography. Display durations and fire follow the output clock.
+  const result = introScale < 1 ? gsap.timeline({paused:true}).add(t,0) : t;
+  if (result !== t) t.timeScale(1 / introScale).paused(false);
+  showFor(result,'#badge',badgeStart*introScale,p.badgeDurationMs,duration);
+  showFor(result,'#fiction',disclaimerStart*introScale,p.disclaimerDurationMs,duration);
+  showFor(result,'#titleWrap',titleStart*introScale,p.titleDurationMs,duration);
+  const fireClock=createBadgeFire(document.querySelector('.badge .edge-fire'));
+  // The property setter runs on seeks that suppress timeline callbacks.
+  result.to(fireClock,{seconds:duration,duration,ease:'none'},0);
+  window.__timelines=window.__timelines||{};
+  window.__timelines['short-drama-highlight']=result;
+  return {timeline:result};
+}
+window.__MG_READY__=window.MG.initialize({prepare:()=>Promise.all([document.fonts.ready,fireAtlasReady]),apply:layout},timeline);
+</script><script>
+(() => {
+  if (new URLSearchParams(location.search).get('preview') !== '1') return;
+  async function startPreview() {
+    try {
+      await window.__MG_READY__;
+      const timeline = window.MG.getTimeline();
+      const transparent = [document.documentElement, document.body].every(
+        (node) => getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)'
+      );
+      if (transparent) document.documentElement.style.backgroundColor = '#0d1117';
+      if (timeline.repeat() !== -1 || timeline.paused()) timeline.repeat(-1).play(0);
+    } catch (error) {
+      window.__MG_ERROR__ ||= error?.message || String(error);
+    }
+  }
+  if (document.readyState === 'complete') void startPreview();
+  else window.addEventListener('load', startPreview, { once: true });
+})();
+</script>
+<script>window.__HF_FINISH_SIZING__();</script>
+</body></html>

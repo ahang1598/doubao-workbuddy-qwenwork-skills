@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索 WHO 体外诊断产品预认证"
+  short_description: "查询 WHO IVD 名录和公开报告，逐产品代码返回预认证事实。"

@@ -1,6 +1,6 @@
 # 电商短剧创作流程
 
-本页属于即梦短剧主 Skill。参考文件以本指南旁的 `ecommerce/` 为根目录；下文及参考文件中的 `<电商脚本目录>` 指主 Skill 内的 `scripts/ecommerce/`。
+按当前检查点读取下方链接。下文及参考文件中的 `<电商脚本目录>` 指 `<skill>/scripts/ecommerce/`。
 
 目标：先做出**快节奏、强冲突、画面兑现台词**的好看短剧，再让商品凭真实特点在关键节点**顺势破局、正面认清颜值与品牌标识、一句自然人话立住心智**；全程按**四个显式检查点**推进，对话文件/单图优先交付、画布防重叠排版，保证商品原图零变形重画。
 
@@ -27,7 +27,7 @@
 
 ## 四个显式检查点（Hard Checkpoints，严禁跨阶段偷跑）
 
-每轮先对齐 `README.md`、`story/setting.md` 与 `jimeng-novel node list`；**严格按当前检查点按需读 `ecommerce/`，严禁首轮读完全部文档直冲建画布和报价**：
+每轮先对齐 `README.md`、`story/setting.md` 与 `jimeng-novel node list`；**按当前检查点读取资料，严禁首轮读完全部文档直冲建画布和报价**：
 
 ### Checkpoint 1 — 看图质检 + 3 方向立项（首轮必停，1–2 分钟内回复）
 - **本轮只读**：[product-truth-and-assets.md](ecommerce/product-truth-and-assets.md)（第 1–2 节）+ [story-and-genre.md](ecommerce/story-and-genre.md)（按需读 [proof-and-category.md](ecommerce/proof-and-category.md) / [hook-and-style-fusion.md](ecommerce/hook-and-style-fusion.md)）。**禁止首轮 `init` 建画布、写剧本或写脚本硬裁图**。
@@ -63,22 +63,23 @@
 
 ## CLI：jimeng-novel 与授权规范
 
-- **初始化与画布**：一部剧多集共用一个画布。首次入画布前问新建还是接已有（`canvas list`），在 `<剧名>/` 下 `jimeng-novel init --title '<剧名>'`（接已有加 `--project-id <ID>`）并交付链接。
+- **初始化与画布**。一部剧多集共用一个画布。按检查点进入资产制作时，再按[建画布与续作](ops/cli-and-canvas.md)新建或绑定画布并交付链接。
 - **显式传参**：CLI 不继承网页偏好；建节点须按 `model list` / `model describe` 真实能力显式传 `--model`、`--param`（如 `ratio=9:16`、`resolution=720p`、`duration=15`）及 `--team-id`（团队空间按需）。
 - **常用命令**（`cd '<剧名>' &&`，路径/文字加单引号，解析加 `-j`）：
   - 账号/报价：`status`、`login`、`account get`、`promotion get -j`、`watermark`、`model list/describe`、`credit get/estimate`
   - 节点/素材：`resource upload --file <路径> --wait 30`、`node create/update/batch/list --config/get/run --wait 480 --out out/E01/result/reset/finalize`
   - 排版/审片：`python3 '<电商脚本目录>/canvas_layout.py' --project .`、`frames out/E01/ --every 1 --detect-subs`、`compose ... --out out/E01.mp4`、`transcribe`、`upscale`
-- 登录授权和打开画布时，遵循主 Skill 的[授权与页面打开](../SKILL.md#授权与页面打开)。
+- 登录授权和打开画布时，遵循主 Skill 的[授权与页面打开](ops/cli-and-canvas.md#3-授权与多宿主页面打开)。
 - 仅 `promotion get` 返回 `priceStatus=available` 且 `estimatedCredits=0` 才提示预计 0 积分；会员受限见 [membership-prompt.md](ecommerce/membership-prompt.md)。
 
-## 铁律与内容底线
+## 电商创作补充规则
 
-1. **费用确认**：每批 `node run` 前按目标节点 `credit estimate` 报价和余额，同意后提交。转写、超分须说明费用未知，获准后执行并告知实扣。余额或会员受限见 [membership-prompt.md](ecommerce/membership-prompt.md)。改模型、时长或重做须重新报价。
-2. **用户原文只读**：用户指定的台词、品牌宣传语、总时长、分段和镜头只读；锁定台词超载时给「延长时长保留」或「精简台词」二选一，不静默删改。
-3. **结果不明只查不重提，不覆盖产物**：超时/报错/状态不明时用 `node result` 查，严禁重复 `node run`。重写已交付 md 前先归档旧版，重跑依赖 CLI 自动移入 `old/`。
-4. **商品真实性与合规底线**：禁编造未证实参数、用量时机、限时价格口播、医疗化功效词（“治好了/专治/根治”）及手写纸条乱码道具；不做涉未成年人不当、色情暴力、涉政、侵权明星脸/IP、虚假认证；真人照/声音提示需本人授权；不抹除裁切平台「AI生成」标识。
-5. **面向用户零内部术语**：全程用用户会话语言沟通（成片对白用目标市场语言），称呼「商品原图」「女主角色卡」「第 1 集第 2 段」，不暴露内部文件名、nodeId、key 或枚举名。
+沿用主 Skill 的铁律、内容底线和交付规则，另注意以下事项。
+
+- 转写、超分须说明费用未知，获准后执行并告知实扣。余额或会员受限见 [membership-prompt.md](ecommerce/membership-prompt.md)。
+- 用户指定的品牌宣传语也按原文保留。锁定台词超载时，请用户选择延长时长或精简台词。
+- 保证商品信息真实。避免编造参数、用量时机、限时价格口播、医疗化功效词（如“治好了”“专治”“根治”）及手写纸条乱码道具。
+- 用用户的会话语言沟通，成片对白用目标市场语言。交付时称呼「商品原图」「女主角色卡」「第 1 集第 2 段」，不暴露内部文件名。
 
 ## 局部修改与续集路由
 

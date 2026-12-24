@@ -1,0 +1,15 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "pubmed": [
+      "search"
+    ],
+    "europe-pmc": [
+      "search"
+    ],
+    "pubtator3": [
+      "search"
+    ]
+  },
+  "parameter_limits": {}
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "回答中的生成式知识配图"
+  short_description: "为知识讲解规划并生成与正文对应的解释性配图。 保留真实工具和交付边界。"

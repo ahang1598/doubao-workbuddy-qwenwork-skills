@@ -1,0 +1,4 @@
+interface:
+  display_name: "doubao-explainer-video"
+  short_description: "六条代码视频路线，复用流场、水墨与三维运镜效果，讲解固定音色与同步字幕"
+  default_prompt: "使用 $doubao-explainer-video 按题材制作代码视频，复用按帧驱动的视觉效果，讲解保留固定参考旁白与同步字幕，完成真实视频导出。"

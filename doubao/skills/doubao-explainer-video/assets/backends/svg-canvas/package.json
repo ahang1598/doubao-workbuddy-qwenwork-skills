@@ -1,0 +1,11 @@
+{
+  "name": "code-video-svg-canvas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "codeVideoBackend": "svg-canvas",
+  "description": "Independent native SVG/Canvas frames; silent internal smoke scene.",
+  "scripts": {"render": "node scripts/render.mjs", "test": "node --test tests/*.test.mjs"},
+  "dependencies": {"esbuild": "0.28.1", "puppeteer-core": "24.0.0"},
+  "engines": {"node": ">=20"}
+}

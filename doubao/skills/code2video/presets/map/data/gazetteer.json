@@ -1,0 +1,420 @@
+{
+ "note": "skill 自带地名库：各片核对过的古地名坐标（十进制度），每条带出处。geocode.mjs 先查这里；做完片子用 --learn 把新地名并进来。古今对应只到城镇一级，同名地名看 sub 区分。；带 era（年代）和 warn（提醒）的是人工核对过的古今异地条目，--learn 不会覆盖",
+ "places": [
+  {
+   "name": "白帝城",
+   "sub": "永安 · 今重庆奉节东",
+   "lon": 109.5703,
+   "lat": 31.0432,
+   "src": "Wikipedia: Baidicheng",
+   "from": "yiling"
+  },
+  {
+   "name": "巫县",
+   "sub": "今重庆巫山",
+   "lon": 109.87454,
+   "lat": 31.07895,
+   "src": "zh.wikipedia: 巫山县",
+   "from": "yiling"
+  },
+  {
+   "name": "巫峡",
+   "sub": "",
+   "lon": 110.08333,
+   "lat": 31.025,
+   "src": "Wikipedia: Wu Gorge",
+   "from": "yiling"
+  },
+  {
+   "name": "秭归",
+   "sub": "今湖北秭归归州一带",
+   "lon": 110.71175,
+   "lat": 30.9825,
+   "src": "zh.wikipedia: 归州镇",
+   "from": "yiling"
+  },
+  {
+   "name": "夷陵",
+   "sub": "今湖北宜昌",
+   "lon": 111.287,
+   "lat": 30.692,
+   "src": "Wikipedia: Yichang",
+   "from": "yiling"
+  },
+  {
+   "name": "猇亭",
+   "sub": "今宜昌猇亭区",
+   "lon": 111.42306,
+   "lat": 30.53583,
+   "src": "Wikipedia: Xiaoting District",
+   "from": "yiling"
+  },
+  {
+   "name": "夷道",
+   "sub": "今湖北宜都",
+   "lon": 111.45,
+   "lat": 30.378,
+   "src": "Wikipedia: Yidu, Hubei",
+   "from": "yiling"
+  },
+  {
+   "name": "江陵",
+   "sub": "荆州治所 · 今湖北荆州",
+   "lon": 112.2414,
+   "lat": 30.3363,
+   "src": "Wikipedia: Jingzhou",
+   "from": "yiling"
+  },
+  {
+   "name": "阳都",
+   "sub": "琅琊郡 · 今山东沂南",
+   "lon": 118.4652,
+   "lat": 35.55,
+   "src": "Wikipedia: Yinan County",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "豫章",
+   "sub": "今江西南昌",
+   "lon": 115.858,
+   "lat": 28.683,
+   "src": "Wikipedia: Nanchang",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "隆中",
+   "sub": "南阳郡邓县 · 今湖北襄阳",
+   "lon": 112.027,
+   "lat": 31.99408,
+   "src": "zh.wikipedia: 隆中",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "长坂",
+   "sub": "今湖北当阳",
+   "lon": 111.789,
+   "lat": 30.821,
+   "src": "Wikipedia: Dangyang",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "夏口",
+   "sub": "今湖北武汉",
+   "lon": 114.2975,
+   "lat": 30.595,
+   "src": "Wikipedia: Wuhan",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "柴桑",
+   "sub": "今江西九江一带",
+   "lon": 115.954,
+   "lat": 29.661,
+   "src": "Wikipedia: Jiujiang",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "赤壁",
+   "sub": "今湖北赤壁市（一说）",
+   "lon": 113.61984,
+   "lat": 29.88451,
+   "src": "OpenStreetMap: 赤壁之战古战场（赤壁镇）",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "江陵",
+   "sub": "今湖北荆州",
+   "lon": 112.2414,
+   "lat": 30.3363,
+   "src": "Wikipedia: Jingzhou",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "长沙",
+   "sub": "今湖南长沙",
+   "lon": 112.939,
+   "lat": 28.228,
+   "src": "Wikipedia: Changsha",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "零陵",
+   "sub": "今湖南永州",
+   "lon": 111.613,
+   "lat": 26.42,
+   "src": "Wikipedia: Yongzhou",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "桂阳",
+   "sub": "今湖南郴州",
+   "lon": 113.016,
+   "lat": 25.77,
+   "src": "Wikipedia: Chenzhou",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "永安",
+   "sub": "白帝城 · 今重庆奉节",
+   "lon": 109.5703,
+   "lat": 31.0432,
+   "src": "Wikipedia: Baidicheng",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "成都",
+   "sub": "今四川成都",
+   "lon": 104.06333,
+   "lat": 30.66,
+   "src": "Wikipedia: Chengdu",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "越嶲",
+   "sub": "今四川西昌",
+   "lon": 102.26444,
+   "lat": 27.89444,
+   "src": "Wikipedia: Xichang",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "滇池",
+   "sub": "今云南昆明晋宁一带",
+   "lon": 102.59167,
+   "lat": 24.66667,
+   "src": "Wikipedia: Jinning District",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "汉中",
+   "sub": "今陕西汉中",
+   "lon": 107.0232,
+   "lat": 33.0664,
+   "src": "Wikipedia: Hanzhong",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "祁山",
+   "sub": "今甘肃礼县祁山堡",
+   "lon": 105.39413,
+   "lat": 34.23056,
+   "src": "OpenStreetMap: 祁山堡",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "街亭",
+   "sub": "今甘肃秦安陇城（一说）",
+   "lon": 105.9806,
+   "lat": 34.99874,
+   "src": "zh.wikipedia: 陇城镇 (秦安县)",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "陈仓",
+   "sub": "今陕西宝鸡",
+   "lon": 107.387,
+   "lat": 34.3061,
+   "src": "Wikipedia: Chencang District",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "五丈原",
+   "sub": "今陕西岐山",
+   "lon": 107.62548,
+   "lat": 34.26191,
+   "src": "OpenStreetMap: 五丈原村",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "定军山",
+   "sub": "武侯墓 · 今陕西勉县",
+   "lon": 106.6483,
+   "lat": 33.12557,
+   "src": "OpenStreetMap: 武侯墓（勉县）",
+   "from": "zhuge-liang"
+  },
+  {
+   "name": "阳平关",
+   "sub": "今陕西勉县武侯镇一带",
+   "lon": 106.61663,
+   "lat": 33.1492,
+   "src": "zh.wikipedia: 阳平关（汉代古阳平关在今勉县白马河汇入汉水处，即今勉县武侯镇）；坐标取 Wikidata Q11123833 武侯镇",
+   "era": [
+    -206,
+    280
+   ],
+   "warn": "汉末三国的阳平关在今勉县武侯镇一带；维基数据和不少网页给的“阳平关”是今宁强县阳平关镇，在它西南约 55 公里，讲汉中之战、诸葛亮北伐、钟会伐蜀时不要用",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "下邳",
+   "sub": "今江苏睢宁县古邳镇",
+   "lon": 117.88194,
+   "lat": 34.116,
+   "src": "zh.wikipedia: 下邳（旧址在今睢宁县古邳镇，清代郯城大地震后才迁往今邳州市）；坐标取 Wikidata Q10913578 古邳镇",
+   "era": [
+    -300,
+    1668
+   ],
+   "warn": "秦汉三国的下邳在今睢宁县古邳镇；今邳州市是清代才迁过去的，不要用",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "江油关",
+   "sub": "今四川平武县江油关镇",
+   "lon": 104.83361,
+   "lat": 32.20299,
+   "src": "zh.wikipedia: 江油关镇（原南坝镇，为古江油关所在）；Wikidata Q10907186",
+   "warn": "古江油关在今平武县江油关镇（原南坝镇），不是今天的江油市（东南约 50 公里）",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "许都",
+   "sub": "今河南许昌市东南汉魏许都故城",
+   "lon": 114.01926,
+   "lat": 33.98937,
+   "src": "zh.wikipedia: 汉魏许都故城（许昌市中心东南 18 公里）；Wikidata Q15924011",
+   "era": [
+    196,
+    265
+   ],
+   "warn": "汉末许都在今许昌市区东南约 18 公里的汉魏许都故城，不是今许昌市区",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "许县",
+   "sub": "今河南许昌市东南汉魏许都故城",
+   "lon": 114.01926,
+   "lat": 33.98937,
+   "src": "zh.wikipedia: 汉魏许都故城（许昌市中心东南 18 公里）；Wikidata Q15924011",
+   "era": [
+    -206,
+    265
+   ],
+   "warn": "汉代许县、汉末许都在今许昌市区东南约 18 公里的汉魏许都故城，不是今许昌市区",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "许昌",
+   "sub": "今河南许昌市东南汉魏许都故城",
+   "lon": 114.01926,
+   "lat": 33.98937,
+   "src": "zh.wikipedia: 汉魏许都故城（许昌市中心东南 18 公里）；Wikidata Q15924011",
+   "era": [
+    196,
+    265
+   ],
+   "warn": "三国的许昌（汉末许都）在今许昌市区东南约 18 公里的汉魏许都故城，不是今许昌市区",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "邺城",
+   "sub": "今河北临漳县西南邺城遗址",
+   "lon": 114.4002,
+   "lat": 36.2748,
+   "src": "zh.wikipedia: 邺城遗址（临漳县西南 20 公里、漳河北岸）；Wikidata Q1274372",
+   "warn": "邺城在今临漳县西南的邺城遗址，不是今安阳市区（相距 18 公里以上），也不是临漳县城",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "邺",
+   "sub": "今河北临漳县西南邺城遗址",
+   "lon": 114.4002,
+   "lat": 36.2748,
+   "src": "zh.wikipedia: 邺城遗址（临漳县西南 20 公里、漳河北岸）；Wikidata Q1274372",
+   "warn": "邺城在今临漳县西南的邺城遗址，不是今安阳市区（相距 18 公里以上），也不是临漳县城",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "玉门关",
+   "sub": "今甘肃敦煌西北小方盘城",
+   "lon": 93.86383,
+   "lat": 40.35217,
+   "src": "Wikidata Q1324562 玉门关（甘肃敦煌古遗址）",
+   "era": [
+    -121,
+    580
+   ],
+   "warn": "汉代玉门关在敦煌西北的小方盘城；隋唐玉门关已东移到瓜州一带（具体位置有争议），讲玄奘、唐诗时不要用小方盘城",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "潼关",
+   "sub": "今陕西潼关县北部潼关故城",
+   "lon": 110.27387,
+   "lat": 34.60633,
+   "src": "Wikidata Q133306263 潼关故城",
+   "warn": "古潼关在潼关故城（今潼关县北部、黄河边）；今潼关县城是后来迁的新址，二者不在一处",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "沔阳",
+   "sub": "今陕西勉县一带",
+   "lon": 106.66667,
+   "lat": 33.15,
+   "src": "zh.wikipedia: 勉县（旧称沔县，汉沔阳县地）",
+   "era": [
+    -206,
+    600
+   ],
+   "warn": "汉、三国的沔阳县在今陕西勉县一带；湖北仙桃旧称沔阳，是另一个地方",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "函谷关",
+   "sub": "今河南灵宝市函谷关镇",
+   "lon": 110.92,
+   "lat": 34.63,
+   "src": "Wikidata Q848793 函谷关（灵宝）",
+   "era": [
+    -700,
+    -115
+   ],
+   "warn": "秦函谷关在今灵宝；汉武帝元鼎三年（前 114 年）东移到今新安县，叫汉函谷关，讲汉代以后的事不要用灵宝这一处",
+   "from": "人工核对（古今异地）"
+  },
+  {
+   "name": "乌林",
+   "sub": "今湖北洪湖东北（与赤壁隔江相对）",
+   "lon": 113.59572,
+   "lat": 29.91723,
+   "src": "Wikidata Q10878106 乌林镇",
+   "from": "chibi"
+  },
+  {
+   "name": "樊口",
+   "sub": "今湖北鄂州西北",
+   "lon": 114.813,
+   "lat": 30.41342,
+   "src": "Wikidata Q14098298 樊口街道",
+   "from": "chibi"
+  },
+  {
+   "name": "巴丘",
+   "sub": "今湖南岳阳",
+   "lon": 113.08834,
+   "lat": 29.38473,
+   "src": "Wikidata Q1195796 岳阳楼",
+   "from": "chibi",
+   "warn": "曹操南征所到的巴丘在今湖南岳阳；台湾、江西都有叫巴丘的地方，别选错（周瑜卒地巴丘另有一说在今江西峡江）"
+  },
+  {
+   "name": "华容",
+   "sub": "今湖北潜江西南（汉华容县，一说在监利北）",
+   "lon": 112.85,
+   "lat": 30.41667,
+   "src": "Wikidata Q71489 潜江市（汉华容县在其西南，取潜江作示意）",
+   "from": "chibi",
+   "warn": "汉代的华容县在今湖北潜江一带，不是今湖南华容县；位置只到示意"
+  },
+  {
+   "name": "云梦泽",
+   "sub": "今江汉平原湖沼一带",
+   "lon": 113.0,
+   "lat": 30.12,
+   "src": "手填示意：江汉平原湖沼区（潜江、监利、洪湖之间）的大致中部",
+   "from": "chibi",
+   "warn": "古云梦泽的范围历来有争议，这里只取示意位置：名单里类型写 feature，用作地形区域（terrain 的 marsh）的中心，不画点；云南、湖北云梦县都不是"
+  }
+ ]
+}

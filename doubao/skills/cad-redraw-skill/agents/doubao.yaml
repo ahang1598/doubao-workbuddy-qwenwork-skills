@@ -1,0 +1,7 @@
+interface:
+  display_name: "CAD复绘与证据核对"
+  short_description: "复绘二维底图，核对尺寸、原生对象与版本证据"
+  default_prompt: "使用 $cad-redraw-skill 帮我完成二维CAD复绘或图样证据核对。"
+
+policy:
+  allow_implicit_invocation: true

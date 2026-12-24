@@ -1,0 +1,3 @@
+interface:
+  display_name: "构造医学检索问题与检索式"
+  short_description: "将主题拆成可检索问题，扩展中英文同义词并锁定边界。"

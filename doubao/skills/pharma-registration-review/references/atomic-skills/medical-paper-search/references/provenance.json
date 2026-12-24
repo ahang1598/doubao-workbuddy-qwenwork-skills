@@ -1,0 +1,78 @@
+{
+  "catalog_id": "Q06",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "alias": "lit",
+      "title": "文献检索·豆包",
+      "file": "SKILL.md",
+      "line": 114,
+      "end_line": 114,
+      "quote": "- 研究论文优先使用 `general_search`、`scholar_search`；`scholar_search` 先通过 `tool_search` 发现并读取实际工具合同，再检索论文、系统综述、Meta 分析、RCT、队列、诊断研究、里程碑研究和最新高影响力研究。用户已安装且可用的 PubMed MCP 仅在需要补充较新论文题录时适度调用，参数以当前 MCP 合同为准；核对发表/更新日期、人群、统计口径和预印本状态。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/350229525506"
+    },
+    {
+      "skill": "xiaohe-medical-literature-search",
+      "alias": "xlit",
+      "title": "文献检索·小荷",
+      "file": "SKILL.md",
+      "line": 39,
+      "end_line": 40,
+      "quote": "- `scholar_search` 优先检索指南、共识、论文、系统综述、Meta 分析、RCT、队列、诊断研究、里程碑研究和最新高影响力研究。\n- `medical_search` 排在 `scholar_search` 之后，并且只能用于药品说明书检索；不涉及说明书时跳过，未找到说明书时用 `general_search` 补查官方入口。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/348848642562"
+    },
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "scripts/providers/evidence.py",
+      "line": 34,
+      "end_line": 38,
+      "quote": "\"pubmed\": {\n        \"hosts\": [\"eutils.ncbi.nlm.nih.gov\"],\n        \"operations\": {\n            \"search\": _operation(\n                \"Search PubMed and return citation metadata; abstracts/full text are not fetched.\",",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/core-workflow.md",
+      "line": 104,
+      "end_line": 116,
+      "sha256": "a353e1e4830201cf1746e9dedcaaeadf29add39fb127b21b4f362f8439b0b2f3"
+    },
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/evidence-sources-and-appraisal.md",
+      "line": 133,
+      "end_line": 140,
+      "sha256": "edff82554b1b70132638dd91ae92d2cf6e33c8c56764cdb1b23cd2afdc51e357"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "biomedical",
+    "sources": {
+      "pubmed": [
+        "search"
+      ],
+      "europe-pmc": [
+        "search"
+      ],
+      "pubtator3": [
+        "search"
+      ]
+    },
+    "parameter_limits": {}
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

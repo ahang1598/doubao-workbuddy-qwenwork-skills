@@ -1,0 +1,511 @@
+{
+ "_说明": "风格卡（film.json 的 look）。base 是地图、推导镜头用的基底主题；pal 是配色（bg 底、bg2 底的另一端、ink 正文、dim 次要字、gold 强调色、soft 淡底、chip 小卡底、line 线色、c1–c4 辅色）；font 是各处用哪种字体（字体栈见 kits/looks.js 的 FONTS，没有的字体自动退回思源黑体/宋体）；style 是积木的画法（flat 平涂细边 / paper 剪纸投影 / line 发光线框 / glow 光晕 / ink 墨线 / sketch 线描 / outline 同色描边淡填 / solid 纯色无边 / silhouette 剪影 / woodcut 刻线 / comic 粗描网点 / watercolor 水彩 / soft3d 软 3D）；kits 是这张卡要带上的积木；music 是配乐的路子。card 是风格报告里的编号（reports/code2video风格语法v1_抖音代码视频调研.md）。 tone 是一眼看上去的底色（浅/深、暖/冷），audience 是给谁看，avoid 是别用在哪；variants 是这张卡的另几套底色（film.json 写 { \"preset\": 卡, \"variant\": 名 } 或 \"卡:名\"；不写时按片名固定挑一套，同一片名每次一样）。filter 是整帧画风滤镜（pixel 像素、woodcut 版画、halftone 网点、cyanotype 蓝晒），sub 是字幕样式。",
+ "paper": {
+  "name": "米色纸本", "card": "E1", "base": "paper", "style": "flat", "music": "default",
+  "pal": { "bg": "#F2EBDD", "bg2": "#E9DFCC", "ink": "#23262F", "dim": "#585C68", "gold": "#B83D28", "soft": "rgba(35,38,47,0.08)", "chip": "#FFFFFF", "line": "#23262F", "c1": "#2E6E9E", "c2": "#3E8E5E", "c3": "#D9922E", "c4": "#7A5BA6" },
+  "font": { "title": "sans", "body": "sans", "num": "sans" },
+  "tone": "浅·暖米色",
+  "audience": "初中以上；课堂投影、公式和字多的讲解",
+  "avoid": "学前低幼（显得太素）",
+  "use": "通用讲解、数理推导、初中以上的知识点（默认）",
+  "variants": {
+   "mint": { "bg": "#E9F1EC", "bg2": "#DCE8E0", "gold": "#1F7A6C", "c1": "#2E6E9E", "c3": "#D9922E" },
+   "sky": { "bg": "#EAF0F7", "bg2": "#DCE5F0", "gold": "#2F5FA8", "c1": "#B83D28" }
+  }
+ },
+ "ink": {
+  "name": "宣纸水墨（留白）", "card": "B3", "base": "ink", "style": "ink", "music": "guqin", "kits": ["shanshui.js", "ink.js"],
+  "pal": { "bg": "#E7DCC3", "bg2": "#DED0B2", "ink": "#1E1913", "dim": "#4C443A", "gold": "#9C2A22", "soft": "rgba(30,25,19,0.08)", "chip": "#F4EDDC", "line": "#1E1913", "c1": "#5C6B5E", "c2": "#7A8B99", "c3": "#B08D3A", "c4": "#8C6A4F" },
+  "font": { "title": "serif", "body": "sans", "num": "serif" },
+  "tone": "浅·宣纸暖黄",
+  "audience": "中学以上；古诗文、文言课文、古代历史故事、书法、国风",
+  "avoid": "理科讲解、低幼",
+  "use": "古诗文、文言课文、古代历史故事（人物用 KIT.ink.figure）、国风、书法、山水意境",
+  "variants": {
+   "grey": { "bg": "#E4E2DC", "bg2": "#D5D2CA", "gold": "#A3332B" },
+   "silk": { "bg": "#EADFC8", "bg2": "#DCCDAE", "gold": "#8E2F28", "c1": "#3F5F57" },
+   "liubai": { "bg": "#EDE6D8", "bg2": "#E4DBC9", "ink": "#2B2B2B", "dim": "#726C63", "gold": "#B5302A", "chip": "#F5F0E6" }
+  }
+ },
+ "gold": {
+  "name": "暗金", "card": "A1", "base": "gold", "style": "glow", "music": "default",
+  "pal": { "bg": "#0A0A1E", "bg2": "#141432", "ink": "#EEE7D8", "dim": "#A9A7BD", "gold": "#E2BE6A", "soft": "rgba(226,190,106,0.10)", "chip": "#16162E", "line": "#E2BE6A", "c1": "#7FA7D9", "c2": "#D98C6A", "c3": "#9CC7A4", "c4": "#C9A0DC" },
+  "font": { "title": "sans", "body": "sans", "num": "didot" },
+  "tone": "深·近黑配金",
+  "audience": "中学以上、成人；数学史、科学史、大场面",
+  "avoid": "低幼、需要投影看清细节的推导",
+  "use": "数学史、科学史、大场面",
+  "variants": {
+   "wine": { "bg": "#160A10", "bg2": "#2A111C", "chip": "#2A1420", "c1": "#D98C9A" },
+   "forest": { "bg": "#08140F", "bg2": "#10261C", "chip": "#13261C", "c1": "#8FD3A8" }
+  }
+ },
+ "qinglv": {
+  "name": "青绿古舆图", "card": "B4", "base": "qinglv", "style": "ink", "music": "guqin",
+  "pal": { "bg": "#E6D9BA", "bg2": "#DCCBA6", "ink": "#2A251F", "dim": "#5B5246", "gold": "#B23A26", "soft": "rgba(46,95,120,0.08)", "chip": "#F0E7D0", "line": "#2E5F78", "c1": "#2E5F78", "c2": "#4F8A6B", "c3": "#B08D3A", "c4": "#8C6A4F" },
+  "font": { "title": "serif", "body": "sans", "num": "serif" },
+  "tone": "浅·绢黄青绿",
+  "audience": "小学高年级以上；古代史、古诗人行迹（有地图）",
+  "avoid": "现代题材",
+  "use": "古代史、古诗人行迹、地理人文（有地图时）",
+  "variants": {
+   "ochre": { "bg": "#E8D6B0", "bg2": "#D9C293", "gold": "#A8432A" }
+  }
+ },
+ "cinema": {
+  "name": "电影感暗场", "card": "A1", "base": "cinema", "style": "glow", "music": "default",
+  "pal": { "bg": "#0B0A0E", "bg2": "#16141C", "ink": "#F3EEE4", "dim": "#A39E94", "gold": "#E9C47C", "soft": "rgba(233,196,124,0.10)", "chip": "#1C1A22", "line": "#E9C47C", "glow": "rgba(233,196,124,0.55)", "c1": "#8FB2D9", "c2": "#D98C6A", "c3": "#9CC7A4", "c4": "#C9A0DC" },
+  "font": { "title": "serif", "body": "sans", "num": "didot" },
+  "tone": "深·暖黑",
+  "audience": "中学以上、成人；哲理、科学史、纪录片感",
+  "avoid": "低幼、轻松题材",
+  "use": "哲理、科学史、纪录片感、高年级大题目",
+  "variants": {
+   "teal": { "bg": "#071012", "bg2": "#0E1C20", "gold": "#7FD3C7", "line": "#7FD3C7", "glow": "rgba(127,211,199,0.5)" },
+   "rose": { "bg": "#120B0E", "bg2": "#21141A", "gold": "#E8A0A8", "line": "#E8A0A8", "glow": "rgba(232,160,168,0.5)" }
+  }
+ },
+ "papercut": {
+  "name": "剪纸绘本（童趣）", "card": "C1", "base": "paper", "style": "paper", "music": "musicbox", "kits": ["paper.js", "nature.js"],
+  "pal": { "bg": "#F7EEDC", "bg2": "#EEDDBF", "ink": "#3A3150", "dim": "#6F6585", "gold": "#E2574C", "soft": "rgba(58,49,80,0.08)", "chip": "#FFFDF6", "line": "#3A3150", "sky": "#CDE8F2", "grass": "#9CCB78", "c1": "#F4B942", "c2": "#6FBFAE", "c3": "#F2A7A0", "c4": "#8DB5E2", "skin": "#FBE1CC", "blush": "#F4A6A6" },
+  "font": { "title": "kid", "body": "round", "num": "round", "sub": "round" },
+  "tone": "浅·暖米剪纸",
+  "audience": "学前到小学中年级；故事、德育、安全、科学启蒙",
+  "avoid": "中学以上（显幼稚）、给家长和老师看的片",
+  "use": "学前、小学低中年级：故事、德育、安全、科学启蒙、低年级古诗（默认的童趣风格）",
+  "variants": {
+   "mint": { "bg": "#E6F2EA", "bg2": "#D2E7DA", "grass": "#86C79A", "c1": "#F2B544", "sky": "#D3ECF2" },
+   "peach": { "bg": "#FBEDE6", "bg2": "#F3D9CC", "grass": "#A9CF83", "c1": "#F6B26B", "gold": "#D9534F" }
+  }
+ },
+ "papercut-night": {
+  "name": "剪纸绘本·夜", "card": "C1", "base": "gold", "style": "paper", "music": "musicbox", "kits": ["paper.js", "nature.js"],
+  "pal": { "bg": "#2B2F4F", "bg2": "#1F2240", "ink": "#FBF3E4", "dim": "#C9C0D8", "gold": "#F6C99A", "soft": "rgba(246,201,154,0.10)", "chip": "#3A3F66", "line": "#F6C99A", "sky": "#2B2F4F", "grass": "#3E4A6B", "c1": "#F2D57E", "c2": "#9FD3C7", "c3": "#F4A6A6", "c4": "#8DB5E2", "skin": "#FBE3D3", "blush": "#F4A6A6" },
+  "font": { "title": "kid", "body": "round", "num": "round", "sub": "round" },
+  "tone": "深·夜蓝剪纸",
+  "audience": "学前到小学；睡前故事、夜晚的诗",
+  "avoid": "白天的场景",
+  "use": "睡前故事、夜晚的古诗（静夜思）、温柔抒情的低年级片",
+  "variants": {
+   "violet": { "bg": "#2F2550", "bg2": "#211A3E", "chip": "#3E3366", "grass": "#45406B" },
+   "teal": { "bg": "#173A40", "bg2": "#0F2A30", "chip": "#24505A", "grass": "#2E5560" }
+  }
+ },
+ "boxfolk": {
+  "name": "方块小人绘本", "card": "C3", "base": "gold", "style": "paper", "music": "musicbox", "kits": ["paper.js", "nature.js", "people.js"], "sub": "capsule",
+  "pal": { "bg": "#1E2742", "bg2": "#141A2E", "ink": "#F3EBDD", "dim": "#B8B3C6", "gold": "#F2C14E", "soft": "rgba(242,193,78,0.10)", "chip": "#2A3456", "line": "#F2C14E", "box": "#C9A27A", "c1": "#E86F5A", "c2": "#7FB7A4", "c3": "#F2C14E", "c4": "#8DB5E2", "skin": "#C9A27A" },
+  "font": { "title": "hand", "body": "hand", "num": "hand", "sub": "hand" },
+  "tone": "深·夜蓝暖灯（warm 配色是浅暖米）",
+  "audience": "小学中高年级到成人；寓言、成长、心理、家庭教育",
+  "avoid": "低幼认知类",
+  "use": "寓言、成长、心理、德育、小学中高年级到成人都能看的小故事（抖音 opus5.5 方块小人 12.4 万赞）",
+  "variants": {
+   "warm": { "bg": "#F3E7D3", "bg2": "#E8D6B8", "ink": "#3B3026", "dim": "#7A6B5A", "chip": "#FFF8EC", "line": "#C9783E", "gold": "#D9822B", "soft": "rgba(59,48,38,0.08)" },
+   "dusk": { "bg": "#3A2C4A", "bg2": "#2A1F36", "chip": "#4A3A5E" }
+  }
+ },
+ "glowline": {
+  "name": "课件发光线框", "card": "D5", "base": "gold", "style": "line", "music": "ambient",
+  "pal": { "bg": "#1A1440", "bg2": "#2A1F66", "ink": "#EEF0FF", "dim": "#A9AEDB", "gold": "#FF9F43", "soft": "rgba(107,140,255,0.10)", "chip": "#2B2470", "line": "#6B8CFF", "glow": "rgba(107,140,255,0.55)", "paper": "#F5EBD7", "c1": "#5CE1E6", "c2": "#FF6B9A", "c3": "#9BE77D", "c4": "#C59BFF" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "深·靛紫发光",
+  "audience": "初中以上；微观过程、生理过程、实验原理",
+  "avoid": "数学推导和公式多的片（投影看不清）、低幼",
+  "use": "初中以上理化生：实验推理、微观过程、生理过程、原理讲解（抖音《噬菌体侵染实验》）",
+  "variants": {
+   "ocean": { "bg": "#0A1E33", "bg2": "#123A5A", "chip": "#13344F", "line": "#4FD1C5", "glow": "rgba(79,209,197,0.55)", "soft": "rgba(79,209,197,0.10)" },
+   "forest": { "bg": "#0C1F17", "bg2": "#14382A", "chip": "#173A2C", "line": "#7BE3A1", "glow": "rgba(123,227,161,0.55)", "soft": "rgba(123,227,161,0.10)" }
+  }
+ },
+ "trailer": {
+  "name": "预告片", "card": "H3", "base": "gold", "style": "glow", "music": "pulse", "kits": ["fx.js", "type.js"], "sub": "quote",
+  "pal": { "bg": "#0A1A5C", "bg2": "#1E3FA8", "ink": "#F2F5FF", "dim": "#AFC0EE", "gold": "#F5C76B", "soft": "rgba(245,199,107,0.10)", "chip": "#14286E", "line": "#AFC0EE", "glow": "rgba(245,199,107,0.6)", "c1": "#7FD3FF", "c2": "#FF8FA3", "c3": "#9BE77D", "c4": "#FFFFFF" },
+  "font": { "title": "serif", "body": "sans", "num": "didot" },
+  "tone": "深·宝蓝渐变",
+  "audience": "全学段；片头、单元导入、课程预告、人物出场",
+  "avoid": "整片讲解（太满）",
+  "use": "单元导入、课程预告、片头、开场、比赛开幕、人物出场（抖音《摩羯座》预告）",
+  "variants": {
+   "crimson": { "bg": "#3A0A10", "bg2": "#7A1A22", "chip": "#4A1018", "line": "#F2B8B8" },
+   "violet": { "bg": "#1E0B3A", "bg2": "#4A2A8A", "chip": "#2A1450" }
+  }
+ },
+ "storm": {
+  "name": "程序化自然", "card": "A3", "base": "gold", "style": "glow", "music": "ambient", "kits": ["nature.js", "fx.js"],
+  "pal": { "bg": "#1B2230", "bg2": "#2E3A4C", "ink": "#E8F0FF", "dim": "#9FB0C8", "gold": "#8FB2FF", "soft": "rgba(143,178,255,0.10)", "chip": "#26303F", "line": "#8FB2FF", "glow": "rgba(143,178,255,0.55)", "c1": "#E8F0FF", "c2": "#F2C46B", "c3": "#7FD1B9", "c4": "#C9A0DC" },
+  "font": { "title": "light", "body": "light", "num": "light" },
+  "tone": "深·风暴蓝灰",
+  "audience": "中学以上；天气、天空、水循环、闪电极光",
+  "avoid": "地层剖面、实验原理（用线框或纸本）",
+  "use": "物理、地理、气象、自然现象（闪电、风暴、极光、水循环）（抖音《闪电其实是往天上劈的》25.4 万赞）",
+  "variants": {
+   "dawn": { "bg": "#2A2238", "bg2": "#5A4A60", "gold": "#F2B880", "line": "#F2B880" }
+  }
+ },
+ "punch": {
+  "name": "动态字撞色", "card": "E6", "base": "paper", "style": "flat", "music": "pulse", "kits": ["type.js"],
+  "pal": { "bg": "#F4F1EA", "bg2": "#EAE5DA", "ink": "#141414", "dim": "#5C5C5C", "gold": "#FF5A1F", "soft": "rgba(20,20,20,0.06)", "chip": "#FFFFFF", "line": "#141414", "c1": "#1F4BFF", "c2": "#FF5A1F", "c3": "#FFC93C", "c4": "#141414" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "浅·米白撞色",
+  "audience": "中学以上、成人；口号、概念辨析、英语单词、招生宣传",
+  "avoid": "抒情、古诗、低幼",
+  "use": "口号、概念辨析、规则要点、英语单词、招生宣传、课程宣传（抖音《蠢货》MV）",
+  "variants": {
+   "pinkgreen": { "gold": "#FF4F8B", "c1": "#00A86B", "c2": "#FF4F8B", "c3": "#FFD23F" },
+   "night": { "bg": "#111111", "bg2": "#1C1C1C", "ink": "#F4F1EA", "dim": "#A0A0A0", "chip": "#222222", "line": "#F4F1EA", "gold": "#FFD23F", "c1": "#4D7CFF", "c4": "#F4F1EA" }
+  }
+ },
+ "datamap": {
+  "name": "暗色数据地图", "card": "F1", "base": "ice", "style": "line", "music": "ambient", "kits": ["ui.js", "chart.js"],
+  "pal": { "bg": "#0A0F1C", "bg2": "#101B30", "ink": "#E8F3FF", "dim": "#8FA6C2", "gold": "#F6C453", "soft": "rgba(63,208,255,0.08)", "chip": "#13203A", "line": "#3FD0FF", "glow": "rgba(63,208,255,0.5)", "paper": "#E8F3FF", "c1": "#3FD0FF", "c2": "#FF5D5D", "c3": "#7BE3A1", "c4": "#B794F6" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "深·墨蓝发光",
+  "audience": "中学以上、成人；地理、疆域变迁、全球议题、人口和资源数据",
+  "avoid": "古代题材想要古朴感时（用青绿）",
+  "use": "地理、历史疆域、全球议题、数据地图（抖音暗色数据地图；地图镜头用冰蓝夜色底图）",
+  "variants": {
+   "amber": { "line": "#F6C453", "glow": "rgba(246,196,83,0.5)", "gold": "#3FD0FF", "c1": "#F6C453" },
+   "mint": { "line": "#5EF2B5", "glow": "rgba(94,242,181,0.45)", "c1": "#5EF2B5" }
+  }
+ },
+ "software": {
+  "name": "软件界面", "card": "D2", "base": "cinema", "style": "flat", "music": "pulse", "kits": ["ui.js"], "sub": "mono",
+  "pal": { "bg": "#1E1F24", "bg2": "#16171B", "ink": "#E6E6E6", "dim": "#9AA0AC", "gold": "#FFD600", "soft": "rgba(255,255,255,0.05)", "chip": "#2A2C33", "line": "#61AFEF", "paper": "#F5F5F5", "c1": "#61AFEF", "c2": "#E06C75", "c3": "#98C379", "c4": "#C678DD" },
+  "font": { "title": "sans", "body": "sans", "num": "mono", "sub": "mono" },
+  "tone": "深·编辑器灰（light 配色是浅色界面）",
+  "audience": "小学高年级以上；信息科技、编程、算法、软件操作、AI",
+  "avoid": "人文、抒情题材",
+  "use": "信息科技、编程、软件操作、算法演示：窗口、终端、代码、聊天、按钮都是现成积木（抖音软件界面拟态）",
+  "variants": {
+   "light": { "bg": "#F5F6F8", "bg2": "#E9EBEF", "ink": "#1F2328", "dim": "#57606A", "chip": "#FFFFFF", "soft": "rgba(0,0,0,0.05)", "gold": "#D97706" },
+   "monokai": { "bg": "#272822", "bg2": "#1E1F1A", "chip": "#3E3D32", "gold": "#E6DB74", "c1": "#66D9EF", "c2": "#F92672", "c3": "#A6E22E", "c4": "#AE81FF" }
+  }
+ },
+ "news": {
+  "name": "字幕新闻", "card": "D4", "base": "cinema", "style": "flat", "music": "pulse", "kits": ["ui.js"], "sub": "news",
+  "pal": { "bg": "#101418", "bg2": "#1A2128", "ink": "#FFFFFF", "dim": "#B8C0C8", "gold": "#FFD400", "soft": "rgba(255,212,0,0.08)", "chip": "#1F262E", "line": "#FFD400", "paper": "#FFFFFF", "c1": "#FFD400", "c2": "#E63946", "c3": "#4CC9F0", "c4": "#FFFFFF" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "深·新闻台黑灰配黄",
+  "audience": "中学以上、成人；时事科普、环保、社会话题（配授权照片效果最好）",
+  "avoid": "低幼、古代题材",
+  "use": "时事科普、环保、社会：大黄数字、新闻字幕条、滚动快讯（抖音字幕新闻；照片用读素材）",
+  "variants": {
+   "red": { "gold": "#FF3B3B", "line": "#FF3B3B", "c1": "#FF3B3B" },
+   "blue": { "bg": "#0C1626", "bg2": "#12223A", "chip": "#16263F", "gold": "#4FC3F7", "line": "#4FC3F7", "c1": "#4FC3F7" }
+  }
+ },
+ "score": {
+  "name": "乐谱时间轴", "card": "D3", "base": "paper", "style": "sketch", "music": "pulse", "kits": ["timeline.js", "music.js"],
+  "pal": { "bg": "#EFECE6", "bg2": "#E5E1D8", "ink": "#1D1D1D", "dim": "#6B6B6B", "gold": "#F05A28", "soft": "rgba(29,29,29,0.05)", "chip": "#FFFFFF", "line": "#1D1D1D", "paper": "#FFFFFF", "c1": "#F05A28", "c2": "#2E6E9E", "c3": "#1D1D1D", "c4": "#9A9A9A" },
+  "font": { "title": "num", "body": "sans", "num": "mono" },
+  "tone": "浅·乐谱纸白",
+  "audience": "全学段；音乐、节奏、物理周期、数列规律、按时间推进的知识",
+  "avoid": "需要大量画面情景的故事",
+  "use": "音乐、节奏、物理周期、数列：细线网格、超大等宽数字、橙色播放线卡在拍子上（抖音乐谱时间轴；全片写 bpm）",
+  "variants": {
+   "night": { "bg": "#141414", "bg2": "#1C1C1C", "ink": "#EFECE6", "dim": "#9A9A9A", "chip": "#222222", "line": "#EFECE6", "soft": "rgba(255,255,255,0.05)" },
+   "blue": { "bg": "#E8EEF5", "bg2": "#DCE4EE", "gold": "#2563EB", "c1": "#2563EB" }
+  }
+ },
+ "wordcard": {
+  "name": "深蓝词卡", "card": "G1", "base": "gold", "style": "flat", "music": "pulse", "kits": ["type.js"],
+  "pal": { "bg": "#13233F", "bg2": "#0F1C33", "ink": "#F2F5FA", "dim": "#9FB0C8", "gold": "#FFC845", "soft": "rgba(255,200,69,0.08)", "chip": "#1C3358", "line": "#FFC845", "paper": "#F2F5FA", "c1": "#5BD18A", "c2": "#FF8A65", "c3": "#64B5F6", "c4": "#FFC845" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "深·海军蓝配亮黄",
+  "audience": "小学到成人；英语词汇、汉字部首、构词、成语辨析",
+  "avoid": "抒情、古诗意境",
+  "use": "英语词汇、汉字部首和构词：词卡（vocab 字卡：单词、音标、词性、释义、例句、词根高亮）、词族网格（抖音深蓝扁平词卡）",
+  "variants": {
+   "teal": { "bg": "#0F3A3A", "bg2": "#0A2C2C", "chip": "#164A4A", "gold": "#FFD166", "line": "#FFD166" },
+   "plum": { "bg": "#2A1B3D", "bg2": "#1E132D", "chip": "#3A2754", "gold": "#FFB86B", "line": "#FFB86B" }
+  }
+ },
+ "datafy": {
+  "name": "数据实体化", "card": "J1", "base": "gold", "style": "glow", "music": "ambient", "kits": ["chart.js", "fx.js"],
+  "pal": { "bg": "#05070D", "bg2": "#0B1020", "ink": "#F0F6FF", "dim": "#8C9BB5", "gold": "#FFB547", "soft": "rgba(92,200,255,0.08)", "chip": "#121A2E", "line": "#5CC8FF", "glow": "rgba(92,200,255,0.5)", "paper": "#F0F6FF", "c1": "#5CC8FF", "c2": "#FF6B6B", "c3": "#7CF29C", "c4": "#C39BFF" },
+  "font": { "title": "light", "body": "sans", "num": "num" },
+  "tone": "深·纯黑光柱",
+  "audience": "中学以上、成人；降水、人口、排放、资源这类“数字太大没感觉”的数据",
+  "avoid": "没有数据的故事",
+  "use": "地理（降水、人口）、环保、统计：数据变成发光的柱子和粒子雨，地面发光、侧边玻璃面板（抖音数据实体化）",
+  "variants": {
+   "green": { "line": "#4ADE80", "c1": "#4ADE80", "glow": "rgba(74,222,128,0.5)" },
+   "amber": { "line": "#FFB547", "c1": "#FFB547", "gold": "#5CC8FF", "glow": "rgba(255,181,71,0.5)" }
+  }
+ },
+ "lyric": {
+  "name": "歌词动态字", "card": "E7", "base": "paper", "style": "flat", "music": "pulse", "kits": ["type.js"], "sub": "lyric",
+  "pal": { "bg": "#F5F5F0", "bg2": "#EAEAE2", "ink": "#111111", "dim": "#6A6A6A", "gold": "#FFC800", "soft": "rgba(17,17,17,0.05)", "chip": "#FFFFFF", "line": "#111111", "paper": "#FFFFFF", "c1": "#111111", "c2": "#FFC800", "c3": "#FF4D4D", "c4": "#3D7BFF" },
+  "font": { "title": "sans", "body": "sans", "num": "num", "sub": "sans" },
+  "tone": "浅·黑白粗字（night 配色反过来）",
+  "audience": "全学段；歌谣、口诀、英语句子、朗诵、口号",
+  "avoid": "需要大量画面情景的讲解",
+  "use": "歌谣、口诀、英语、朗诵：粗黑字逐词跟着拍子跳，字幕像卡拉 OK 一样随读音变色，角上一个跟着拍子晃的黄脸（抖音歌词动态字）",
+  "variants": {
+   "night": { "bg": "#0F0F0F", "bg2": "#1A1A1A", "ink": "#F5F5F0", "dim": "#A0A0A0", "chip": "#1E1E1E", "line": "#F5F5F0", "soft": "rgba(255,255,255,0.05)", "c1": "#F5F5F0" },
+   "pop": { "bg": "#FFE14D", "bg2": "#FFD31A", "gold": "#FF4D8D", "c2": "#FF4D8D", "chip": "#FFF6C2" }
+  }
+ },
+ "scrapbook": {
+  "name": "手账拼贴", "card": "C2", "base": "paper", "style": "paper", "music": "musicbox", "kits": ["paper.js", "type.js"], "sub": "tape",
+  "pal": { "bg": "#ECEAE5", "bg2": "#E2DFD8", "ink": "#3B3A3F", "dim": "#77747C", "gold": "#E86A75", "soft": "rgba(59,58,63,0.06)", "chip": "#FFFDF8", "line": "#3B3A3F", "paper": "#FFFDF8", "c1": "#F7C6C7", "c2": "#BFE3D0", "c3": "#C9D7F2", "c4": "#FBE7A1", "skin": "#FBE1CC", "blush": "#F4A6A6", "grass": "#BFE3D0", "sky": "#C9D7F2" },
+  "font": { "title": "hand", "body": "round", "num": "hand", "sub": "round" },
+  "tone": "浅·灰白点阵纸配粉彩",
+  "audience": "小学到初中；故事、诗歌、成长日记、读书分享、手工步骤",
+  "avoid": "严肃的理科推导",
+  "use": "低中年级故事、诗歌、成长、读书分享：点阵纸底、纸胶带、拍立得框、剪报拼字（抖音手账拼贴绘本）",
+  "variants": {
+   "mint": { "bg": "#E6EFEA", "bg2": "#DAE6DF", "gold": "#3E9C7E" },
+   "blush": { "bg": "#F3E7E5", "bg2": "#EADBD8", "gold": "#C8566A" }
+  }
+ },
+ "pixel": {
+  "name": "像素 RPG", "card": "D1", "base": "gold", "style": "flat", "music": "chiptune", "kits": ["pixel.js"], "sub": "rpg", "filter": "pixel",
+  "pal": { "bg": "#1A1C2C", "bg2": "#29366F", "ink": "#F4F4F4", "dim": "#94B0C2", "gold": "#FFCD75", "soft": "rgba(244,244,244,0.06)", "chip": "#333C57", "line": "#F4F4F4", "paper": "#F4F4F4", "c1": "#41A6F6", "c2": "#B13E53", "c3": "#38B764", "c4": "#EF7D57", "skin": "#F4C9A0", "grass": "#38B764", "sky": "#41A6F6" },
+  "font": { "title": "mono", "body": "mono", "num": "mono", "sub": "mono" },
+  "tone": "深·16 色像素",
+  "audience": "小学到初中；闯关复习、单元总结、规则讲解、成长故事、信息科技",
+  "avoid": "古诗意境、需要细节看清的图表（像素会把细线吃掉）",
+  "use": "闯关复习、成长故事、规则讲解：整帧像素滤镜、16 色、RPG 对话框字幕、血条和经验条、8-bit 配乐（抖音像素 RPG）",
+  "variants": {
+   "gameboy": { "bg": "#0F380F", "bg2": "#306230", "ink": "#E0F8D0", "dim": "#8BAC0F", "chip": "#306230", "gold": "#9BBC0F", "c1": "#8BAC0F", "c2": "#306230", "c3": "#9BBC0F", "c4": "#E0F8D0", "line": "#E0F8D0" },
+   "dusk": { "bg": "#2B1B3A", "bg2": "#5D275D", "chip": "#3E2A55", "gold": "#FFCD75" }
+  }
+ },
+ "toy3d": {
+  "name": "3D 卡通", "card": "C7", "base": "paper", "style": "soft3d", "music": "musicbox", "kits": ["paper.js"],
+  "pal": { "bg": "#FBEFE3", "bg2": "#F6DDC9", "ink": "#3A3150", "dim": "#7A6F8E", "gold": "#FF7A59", "soft": "rgba(58,49,80,0.06)", "chip": "#FFFFFF", "line": "#3A3150", "paper": "#FFFFFF", "c1": "#FFB13B", "c2": "#4FC3F7", "c3": "#7ED67A", "c4": "#B98CF0", "skin": "#FFD9C2", "blush": "#FF9EA6", "grass": "#7ED67A", "sky": "#BDE6FA" },
+  "font": { "title": "round", "body": "round", "num": "round", "sub": "round" },
+  "tone": "浅·奶油底配糖果色立体",
+  "audience": "学前到小学；科学启蒙、生活常识、动物、交通、安全",
+  "avoid": "历史、古诗、成人话题",
+  "use": "低年级科学和生活常识：积木和人物都画成带高光、软投影的圆润立体小件，像黏土或玩具（抖音 3D 卡通、黏土定格的 2D 做法）",
+  "variants": {
+   "mint": { "bg": "#E8F6EE", "bg2": "#D4EEDF", "gold": "#FF7A59" },
+   "lilac": { "bg": "#F1ECFB", "bg2": "#E3DBF6", "gold": "#FF6FA3" }
+  }
+ },
+ "flat": {
+  "name": "扁平矢量", "card": "E1", "base": "paper", "style": "solid", "music": "default",
+  "pal": { "bg": "#F4F1EA", "bg2": "#E9E4D8", "ink": "#1F2433", "dim": "#5A6072", "gold": "#2D5BFF", "soft": "rgba(31,36,51,0.07)", "chip": "#FFFFFF", "line": "#1F2433", "c1": "#2D5BFF", "c2": "#FF5A4E", "c3": "#FFC93C", "c4": "#21B07A" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "浅·米白撞色块",
+  "audience": "小学高年级到成人；通用讲解、生活常识、产品和机器原理",
+  "avoid": "古诗词、历史氛围片（太现代）",
+  "use": "扁平矢量（扁平 MG）：无描边圆角色块、蓝红黄三原色撞色、图标和图表全平涂",
+  "variants": {
+   "sky": { "bg": "#E8EEFF", "bg2": "#D8E2FF", "gold": "#FF5A4E", "c1": "#FF5A4E", "c2": "#2D5BFF" },
+   "sun": { "bg": "#FFF4DC", "bg2": "#FBE7BC", "gold": "#FF5A4E", "c1": "#21B07A" },
+   "mint": { "bg": "#E3F4EC", "bg2": "#D0EBDF", "gold": "#2D5BFF" }
+  }
+ },
+ "photo": {
+  "name": "图片纪录片", "card": "H6", "base": "cinema", "style": "flat", "music": "piano",
+  "pal": { "bg": "#141414", "bg2": "#1F1C19", "ink": "#F2EEE6", "dim": "#A8A29A", "gold": "#D0432F", "soft": "rgba(242,238,230,0.06)", "chip": "#24211E", "line": "#F2EEE6", "c1": "#D9B26F", "c2": "#D0432F", "c3": "#8FA3B8", "c4": "#BFA58A" },
+  "font": { "title": "serif", "body": "sans", "num": "didot" },
+  "tone": "深·炭黑底红色强调",
+  "audience": "初中以上；文物、历史人物、自然纪录（要有授权图片或自己拍的照片）",
+  "avoid": "没有图片素材时（满屏字卡会很空）",
+  "use": "图片纪录片：实物照片缓推（image 字卡 kb）、巨大年份、红色强调、引文卡；有图片才用",
+  "variants": {
+   "sepia": { "bg": "#1A1612", "bg2": "#241E18", "gold": "#C8913E", "c2": "#C8913E" },
+   "slate": { "bg": "#12161B", "bg2": "#1A2028", "gold": "#E0563F" }
+  }
+ },
+ "tech": {
+  "name": "科技", "card": "需求·科技", "base": "gold", "style": "glow", "music": "pulse", "kits": ["fx.js"],
+  "pal": { "bg": "#06121F", "bg2": "#0B2238", "ink": "#E6F4FF", "dim": "#7FA3C0", "gold": "#00E5FF", "soft": "rgba(0,229,255,0.08)", "chip": "#0E2A44", "line": "#38D4FF", "c1": "#00E5FF", "c2": "#FF4D8D", "c3": "#7CFFB2", "c4": "#9B7BFF" },
+  "font": { "title": "sans", "body": "sans", "num": "mono" },
+  "tone": "深·蓝黑电路青光",
+  "audience": "初中以上；芯片、AI、航天、新能源、科技新闻",
+  "avoid": "小学低年级（冷）、人文历史、诗词",
+  "use": "科技：电路走线、六边形网格、扫描线、青色发光、HUD 角框；鼓点配乐",
+  "variants": {
+   "violet": { "bg": "#0D0820", "bg2": "#1B1040", "gold": "#B57BFF", "line": "#B57BFF", "c1": "#B57BFF", "chip": "#1E1340" },
+   "green": { "bg": "#04140F", "bg2": "#0A271D", "gold": "#3DFFA2", "line": "#3DFFA2", "c1": "#3DFFA2", "chip": "#0C2A20" }
+  }
+ },
+ "woodcut": {
+  "name": "红色木刻", "card": "B5", "base": "paper", "style": "woodcut", "music": "epic", "filter": "woodcut",
+  "pal": { "bg": "#EFE3CC", "bg2": "#E4D3B4", "ink": "#1A0E0A", "dim": "#5A3A2A", "gold": "#C8381E", "soft": "rgba(26,14,10,0.08)", "chip": "#F6EBD6", "line": "#1A0E0A", "c1": "#C8381E", "c2": "#1A0E0A", "c3": "#D98E2B", "c4": "#7A2A1A" },
+  "font": { "title": "brush", "body": "serif", "num": "serif" },
+  "tone": "浅·朱红刻线黑",
+  "audience": "初中以上；红色经典诗词、革命历史、长征、版画欣赏",
+  "avoid": "轻松科普、低幼、需要很多颜色区分的图表（整帧压成两三色）",
+  "use": "红色木刻：朱红和刻线黑两色、同心圆太阳、波纹山、刻线人像，整帧版画滤镜；硬切、鼓和号",
+  "variants": {
+   "ochre": { "bg": "#EADBC0", "gold": "#B5502B", "c1": "#B5502B" }
+  }
+ },
+ "guofeng": {
+  "name": "国风插画", "card": "需求·国风", "base": "paper", "style": "flat", "music": "guqin", "kits": ["shanshui.js", "ink.js"],
+  "pal": { "bg": "#F3EAD8", "bg2": "#E8D9BC", "ink": "#2E2A26", "dim": "#6E6255", "gold": "#B83A2E", "soft": "rgba(46,42,38,0.07)", "chip": "#FBF5E8", "line": "#2E2A26", "c1": "#3F7F8C", "c2": "#B83A2E", "c3": "#E0A43A", "c4": "#6C8F5A" },
+  "font": { "title": "kai", "body": "sans", "num": "serif" },
+  "tone": "浅·绢色朱砂石青",
+  "audience": "小学到初中；传统节日、民俗、神话传说、古诗配图、古代人物故事（KIT.ink.figure 给 color 着色）",
+  "avoid": "数理推导、现代科技",
+  "use": "国风插画：绢色底、祥云、月洞门、朱砂石青藤黄平涂、楷书标题；古琴",
+  "variants": {
+   "peach": { "bg": "#F4ECE4", "bg2": "#EADCCF", "gold": "#C9546B", "c2": "#C9546B" },
+   "night": { "bg": "#1F2A3A", "bg2": "#18212F", "ink": "#F3EAD8", "dim": "#B9AE98", "chip": "#2A3850", "line": "#F3EAD8", "soft": "rgba(243,234,216,0.07)", "gold": "#E0A43A" }
+  }
+ },
+ "watercolor": {
+  "name": "水彩", "card": "需求·水彩", "base": "paper", "style": "watercolor", "music": "piano",
+  "pal": { "bg": "#FBF8F2", "bg2": "#F1ECE2", "ink": "#3A3A44", "dim": "#7A7A86", "gold": "#E07A5F", "soft": "rgba(58,58,68,0.06)", "chip": "#FFFFFF", "line": "#5A5A66", "c1": "#81B29A", "c2": "#E07A5F", "c3": "#F2CC8F", "c4": "#7FA7C9" },
+  "font": { "title": "hand", "body": "round", "num": "round" },
+  "tone": "浅·白纸淡彩",
+  "audience": "学前到小学；自然观察、植物动物、绘本故事、二十四节气",
+  "avoid": "数据图表、细线示意（晕染吃掉细节）",
+  "use": "水彩：白纸冷压纹、颜色晕开带水痕、边缘不规整；钢琴",
+  "variants": {
+   "spring": { "gold": "#D96C8A", "c2": "#D96C8A", "c1": "#8CC084" },
+   "sea": { "bg": "#F6FAFB", "bg2": "#E8F1F4", "gold": "#3E7CB1", "c2": "#3E7CB1" }
+  }
+ },
+ "sketch": {
+  "name": "白描线稿", "card": "H7", "base": "cinema", "style": "sketch", "music": "piano",
+  "pal": { "bg": "#1E1E1E", "bg2": "#252525", "ink": "#EDEDED", "dim": "#9A9A9A", "gold": "#FF8A3D", "soft": "rgba(237,237,237,0.06)", "chip": "#262626", "line": "#EDEDED", "c1": "#EDEDED", "c2": "#FF8A3D", "c3": "#BDBDBD", "c4": "#7D7D7D" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "深·炭黑白线一点橙",
+  "audience": "高中到成人；经济、统计、社会、长讲解",
+  "avoid": "低幼（太素）、需要很多颜色区分的内容",
+  "use": "白描线稿：炭黑底白色细线、整片只有一种橙色强调、慢节奏长讲解",
+  "variants": {
+   "paper": { "bg": "#F2EEE6", "bg2": "#E8E2D6", "ink": "#1E1E1E", "dim": "#6A6A6A", "line": "#1E1E1E", "chip": "#FFFFFF", "soft": "rgba(30,30,30,0.06)", "c1": "#1E1E1E", "c3": "#555555" }
+  }
+ },
+ "silhouette-dusk": {
+  "name": "剪影夕照", "card": "B1", "base": "gold", "style": "silhouette", "music": "epic", "kits": ["silhouette.js"],
+  "pal": { "bg": "#2A160D", "bg2": "#F2B35E", "ink": "#FBEBD0", "dim": "#EBCB9E", "gold": "#FFD98A", "soft": "rgba(251,235,208,0.07)", "chip": "#3A2216", "line": "#2A1A12", "sky": "#2A160D", "horizon": "#F2B35E", "c1": "#FFD98A", "c2": "#B3261E", "c3": "#E08A3C", "c4": "#8C5A3A" },
+  "font": { "title": "brush", "body": "sans", "num": "serif" },
+  "tone": "深·夕照金橙剪影",
+  "audience": "初中以上；历史人物、战役、边塞诗（和地图片搭）",
+  "avoid": "低幼、理科推导",
+  "use": "剪影夕照：金橙渐变天、远山三到五层越远越淡、人马剪影、朱印、书法标题；慢推、鼓和埙",
+  "variants": {
+   "crimson": { "bg": "#2A0E0E", "bg2": "#E8774A", "horizon": "#E8774A", "sky": "#2A0E0E", "gold": "#FFC27A" }
+  }
+ },
+ "silhouette-night": {
+  "name": "夜蓝剪影", "card": "B2", "base": "gold", "style": "silhouette", "music": "guqin", "kits": ["silhouette.js"],
+  "pal": { "bg": "#0E1B33", "bg2": "#1E2F55", "ink": "#F4EBD0", "dim": "#A9B4C8", "gold": "#F0B45A", "soft": "rgba(244,235,208,0.07)", "chip": "#1A2A4A", "line": "#070D1A", "sky": "#0E1B33", "horizon": "#2A3F6E", "moon": "#F4EBD0", "c1": "#F4EBD0", "c2": "#F0B45A", "c3": "#7FA7D9", "c4": "#B3261E" },
+  "font": { "title": "serif", "body": "sans", "num": "serif" },
+  "tone": "深·夜蓝月白窗灯",
+  "audience": "小学高年级到高中；古诗词（月、夜、思乡）、语文意境",
+  "avoid": "白天场景、数理",
+  "use": "夜蓝剪影：夜空渐变、月晕、屋檐和树的剪影、窗灯暖黄、衬线诗句；古琴",
+  "variants": {
+   "teal": { "bg": "#0B2129", "bg2": "#163A44", "sky": "#0B2129", "horizon": "#22505C", "chip": "#12313B" }
+  }
+ },
+ "healing": {
+  "name": "治愈黄昏", "card": "A5", "base": "gold", "style": "silhouette", "music": "piano", "kits": ["silhouette.js", "nature.js"],
+  "pal": { "bg": "#5E4A8E", "bg2": "#F6B26B", "ink": "#FFF8EE", "dim": "#F1DDD0", "gold": "#FFE3A3", "soft": "rgba(255,248,238,0.08)", "chip": "#6E579E", "line": "#2E2140", "sky": "#5E4A8E", "horizon": "#F6B26B", "c1": "#FFE3A3", "c2": "#F28C7E", "c3": "#9ED9C6", "c4": "#C9B6E4" },
+  "font": { "title": "serif", "body": "round", "num": "serif" },
+  "tone": "中·紫到橙的黄昏",
+  "audience": "小学高年级到成人；成长、心理、德育、寓言",
+  "avoid": "知识点密的讲解（画面情绪重）",
+  "use": "治愈黄昏：紫到橙的黄昏渐变、草地随风摆、剪影人物、萤火、结尾衬线大字；钢琴",
+  "variants": {
+   "rose": { "bg": "#4E3A6E", "sky": "#4E3A6E", "bg2": "#F59A8B", "horizon": "#F59A8B" }
+  }
+ },
+ "noir": {
+  "name": "暗调叙事", "card": "A4", "base": "cinema", "style": "silhouette", "music": "piano", "kits": ["silhouette.js"],
+  "pal": { "bg": "#121212", "bg2": "#1C1A19", "ink": "#EDE6DA", "dim": "#9A9187", "gold": "#E0A458", "soft": "rgba(237,230,218,0.06)", "chip": "#1E1C1B", "line": "#050505", "c1": "#E0A458", "c2": "#8C1C2B", "c3": "#7A8C99", "c4": "#C9B79C" },
+  "font": { "title": "serif", "body": "sans", "num": "didot" },
+  "tone": "深·炭灰聚光暖橙",
+  "audience": "高中到成人；心理、社会、悬疑类讲解",
+  "avoid": "低幼、需要明亮的教学场景",
+  "use": "暗调叙事：炭灰底、顶上一束聚光、剪影人物、暖橙和酒红点缀、衬线字；慢推、钢琴",
+  "variants": {
+   "wine": { "gold": "#C2414F", "c1": "#C2414F" }
+  }
+ },
+ "manim": {
+  "name": "Manim 作图", "card": "F3", "base": "gold", "style": "outline", "music": "ambient", "kits": ["construct.js"],
+  "pal": { "bg": "#0B0B0D", "bg2": "#141418", "ink": "#FFFFFF", "dim": "#A8A8B0", "gold": "#F5D547", "soft": "rgba(255,255,255,0.06)", "chip": "#1A1A20", "line": "#58C4DD", "c1": "#58C4DD", "c2": "#FC6255", "c3": "#83C167", "c4": "#9A72AC" },
+  "font": { "title": "serif", "body": "sans", "num": "serif" },
+  "tone": "深·纯黑黄蓝细线",
+  "audience": "初中以上；几何作图、函数、证明、数学文化",
+  "avoid": "低幼、人文故事",
+  "use": "Manim 作图：纯黑底、黄蓝白细线、尺规作图逐步、函数图像一笔笔画出来；fourier 配色是傅里叶写字（J2 深蓝金线）",
+  "variants": {
+   "fourier": { "bg": "#0A1630", "bg2": "#0F2148", "gold": "#E8C46A", "line": "#E8C46A", "c1": "#E8C46A", "chip": "#13244A" },
+   "grey": { "bg": "#1C1C1C", "bg2": "#232323", "chip": "#262626" }
+  }
+ },
+ "chalk": {
+  "name": "黑板板书", "card": "讲题", "base": "gold", "style": "sketch", "music": "default",
+  "pal": { "bg": "#24392F", "bg2": "#1C2D25", "ink": "#F2F1EA", "dim": "#BFC8BD", "gold": "#F4D35E", "soft": "rgba(242,241,234,0.08)", "chip": "#2C4438", "line": "#F2F1EA", "c1": "#8ECAE6", "c2": "#F28482", "c3": "#A7D676", "c4": "#F4A261" },
+  "font": { "title": "hand", "body": "sans", "num": "hand" },
+  "tone": "深·黑板绿粉笔字",
+  "audience": "小学到高中；讲题、例题、错题讲解、公式推导",
+  "avoid": "故事片、情绪片、需要大面积彩色画面的内容",
+  "use": "讲题：黑板绿底、粉笔白字、彩色粉笔标重点，原题卡、竖式、线段图、推导都像在黑板上写（爱学讲题本身就是黑板授课）",
+  "variants": {
+   "black": { "bg": "#26292B", "bg2": "#1E2022", "chip": "#303437" },
+   "white": { "bg": "#F6F7F3", "bg2": "#ECEEE8", "ink": "#1F2A44", "dim": "#5A6478", "line": "#1F2A44", "chip": "#FFFFFF", "soft": "rgba(31,42,68,0.07)", "gold": "#E63946", "c1": "#2F6BFF", "c2": "#E63946", "c3": "#2A9D8F", "c4": "#F4A261" }
+  }
+ },
+ "comic": {
+  "name": "漫画分镜", "card": "D6", "base": "paper", "style": "comic", "music": "pulse", "kits": ["comic.js", "type.js"],
+  "pal": { "bg": "#FAFAF7", "bg2": "#EDEDE8", "ink": "#111111", "dim": "#555555", "gold": "#FF4F3A", "soft": "rgba(17,17,17,0.06)", "chip": "#FFFFFF", "line": "#111111", "c1": "#2F6BFF", "c2": "#FF4F3A", "c3": "#FFCC00", "c4": "#3DBE6B" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "浅·纸白网点一撞色",
+  "audience": "小学到初中；现代课文故事、成语、科学家故事（古代题材用 ink 或 guofeng，人物用 KIT.ink.figure）",
+  "avoid": "诗词意境、数据图表、古代人物（这张卡的人物是现代 Q 版小孩）",
+  "use": "漫画分镜：一页三到六格、粗黑框、网点灰、集中线、拟声大字、对话气泡，格子依次出现",
+  "variants": {
+   "blue": { "gold": "#2F6BFF", "c1": "#FF4F3A", "c2": "#2F6BFF" },
+   "yellow": { "gold": "#F2A900", "c3": "#FF4F3A" }
+  }
+ },
+ "iso": {
+  "name": "等轴 2.5D", "card": "E2", "base": "paper", "style": "solid", "music": "default", "kits": ["iso.js"],
+  "pal": { "bg": "#E6F2EC", "bg2": "#D5E8DE", "ink": "#22332C", "dim": "#5C7068", "gold": "#FF7A59", "soft": "rgba(34,51,44,0.07)", "chip": "#FFFFFF", "line": "#22332C", "c1": "#7FB8A4", "c2": "#FF7A59", "c3": "#F2C14E", "c4": "#6C8EBF" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "浅·薄荷等轴方块",
+  "audience": "小学高年级到高中；地理（地上河、城市）、工程、生产流程；sand 配色是游戏灰盒场景当教具（I1）",
+  "avoid": "人物故事、诗词",
+  "use": "等轴 2.5D：薄荷底、白和灰绿方块、30° 等轴、统一投影；sand 配色做游戏灰盒场景（透视、方位、角度）",
+  "variants": {
+   "sand": { "bg": "#EFE6D2", "bg2": "#E2D5BA", "c1": "#C9B48A", "gold": "#E5483A", "c2": "#E5483A" },
+   "night": { "bg": "#1E2433", "bg2": "#171C28", "ink": "#EEF2F7", "dim": "#9AA6B8", "chip": "#2A3245", "line": "#EEF2F7", "soft": "rgba(238,242,247,0.07)" }
+  }
+ },
+ "checkin": {
+  "name": "打卡地图", "card": "I4", "base": "gold", "style": "glow", "music": "pulse", "kits": ["ui.js"],
+  "pal": { "bg": "#0F1424", "bg2": "#1A2238", "ink": "#F5EBD0", "dim": "#A99F86", "gold": "#F2C14E", "soft": "rgba(242,193,78,0.08)", "chip": "#1E2740", "line": "#F2C14E", "c1": "#F2C14E", "c2": "#E5533D", "c3": "#5FD3A6", "c4": "#7FA7FF" },
+  "font": { "title": "sans", "body": "sans", "num": "num" },
+  "tone": "深·夜蓝金色点阵",
+  "audience": "小学到高中；历史复习、地理复习、单元总结、研学路线",
+  "avoid": "单一知识点的细讲",
+  "use": "打卡地图：深色底金色点阵、顶部打卡进度（一站站点亮）、徽章；配地图镜头最好",
+  "variants": {
+   "jade": { "gold": "#5FD3A6", "line": "#5FD3A6", "c1": "#5FD3A6", "c3": "#F2C14E" }
+  }
+ },
+ "cobalt": {
+  "name": "钴蓝白线", "card": "C6", "base": "gold", "style": "sketch", "music": "piano", "filter": "cyanotype",
+  "pal": { "bg": "#1E3FBF", "bg2": "#16309A", "ink": "#FFFFFF", "dim": "#C8D3FF", "gold": "#FFE08A", "soft": "rgba(255,255,255,0.08)", "chip": "#2A4CD0", "line": "#FFFFFF", "c1": "#FFFFFF", "c2": "#9FB4FF", "c3": "#DCE4FF", "c4": "#6F8CFF" },
+  "font": { "title": "serif", "body": "sans", "num": "serif" },
+  "tone": "中·钴蓝白线",
+  "audience": "初中以上；寓言、哲思短片、植物（蓝晒）",
+  "avoid": "需要颜色区分的图表（整帧压成蓝白）",
+  "use": "钴蓝白线：钴蓝底、白色细线描、雨丝，整帧蓝晒；钢琴"
+ },
+ "blueprint": {
+  "name": "蓝图工程图", "card": "F4", "base": "gold", "style": "sketch", "music": "ambient", "kits": ["annot.js"],
+  "pal": { "bg": "#1F4E8C", "bg2": "#173E72", "ink": "#F2F7FF", "dim": "#A9C3E6", "gold": "#FFD166", "soft": "rgba(242,247,255,0.07)", "chip": "#245A9E", "line": "#F2F7FF", "c1": "#F2F7FF", "c2": "#FFD166", "c3": "#8FD3FF", "c4": "#FF8A65" },
+  "font": { "title": "sans", "body": "sans", "num": "mono" },
+  "tone": "中·蓝底白线网格",
+  "audience": "初中以上；工程、器械、发明史、物理结构",
+  "avoid": "人文、低幼",
+  "use": "蓝图：蓝底白线、细网格、剖面和尺寸线、图签框",
+  "variants": {
+   "white": { "bg": "#F4F7FB", "bg2": "#E6EDF6", "ink": "#1F4E8C", "dim": "#5A7AA6", "line": "#1F4E8C", "chip": "#FFFFFF", "soft": "rgba(31,78,140,0.07)", "c1": "#1F4E8C" }
+  }
+ }
+}

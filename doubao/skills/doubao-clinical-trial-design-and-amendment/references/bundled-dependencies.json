@@ -1,0 +1,1082 @@
+{
+  "schemaVersion": 1,
+  "baseVersion": "0.2.1-evidence-gates",
+  "baseZipSha256": "bb0bd1058f57df6e6643ee495399c5b34d4f2db59948fea7df7d627dd5077c98",
+  "mode": "readable-local-snapshots",
+  "previousVersion": "0.5.0-eligibility-sap.20261117",
+  "parent": "doubao-clinical-trial-design-and-amendment",
+  "version": "0.5.1-task-visualization.20261117",
+  "dependencyCount": 17,
+  "dependencies": [
+    {
+      "name": "medical-query-plan",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/medical-query-plan",
+      "entrypoint": "references/atomic-skills/medical-query-plan/SKILL.md",
+      "trigger": "新增检索前确定问题、概念簇与边界",
+      "expected_output": "检索问题、检索式、纳排边界",
+      "replaces": "supporting-tasks.md：设计证据整理中的检索规划",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4521,
+          "sha256": "41cb28b093dff2c62f740d33906bd1626d95debff043a7eb8232ca824f9549e3"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 165,
+          "sha256": "aa2419f751016d2c689208b04c0a512129e8a35588ba1629422ef8f053dc73dd"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 2758,
+          "sha256": "09bacebe72524fe2d15675372c4a80915ab263d86e2a3e535cda5423cc59a74f"
+        },
+        {
+          "path": "references/rule-01-core-workflow.md",
+          "bytes": 1012,
+          "sha256": "edf84059c3d39c2d81d69db2dcf8843c5f71e27f39369d71742932d32f3da963"
+        },
+        {
+          "path": "references/rule-02-core-workflow.md",
+          "bytes": 1185,
+          "sha256": "b90d59851c75f641aaad3e133af4634b163bf7b0b29ed58b32b2652cb64784aa"
+        }
+      ]
+    },
+    {
+      "name": "medical-paper-search",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/medical-paper-search",
+      "entrypoint": "references/atomic-skills/medical-paper-search/SKILL.md",
+      "trigger": "需要发现论文候选",
+      "expected_output": "去重题录、原始链接、检索及摘要可得范围",
+      "replaces": "supporting-tasks.md：设计证据整理中的论文检索",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/result-contract.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5045,
+          "sha256": "3648a089c3eb376b1025093340fc282505fcc7209915b15217b1675284c243e2"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 213,
+          "sha256": "133c074194a1bae75e7c1f36794d07ec8bd8203190d75260b791e050277e073b"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 3408,
+          "sha256": "c3ac724e4021a2c028905beaa1c4e9ee79200601a1550280447fd68c5b8c06df"
+        },
+        {
+          "path": "references/query-contract.json",
+          "bytes": 1527,
+          "sha256": "9704919c312a91903b780dd6ce7326689ad5d73b504558c2bd8c8d257da78866"
+        },
+        {
+          "path": "references/result-contract.md",
+          "bytes": 1404,
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70"
+        },
+        {
+          "path": "references/rule-01-core-workflow.md",
+          "bytes": 1185,
+          "sha256": "b90d59851c75f641aaad3e133af4634b163bf7b0b29ed58b32b2652cb64784aa"
+        },
+        {
+          "path": "references/rule-02-evidence-sources-and-appraisal.md",
+          "bytes": 585,
+          "sha256": "cb85ae894d76ef312d341e9042f698177937e1c581137750439f9ab1efed18f2"
+        },
+        {
+          "path": "references/sources.json",
+          "bytes": 3313,
+          "sha256": "fe14f5f72e4e4094f4bac38faa6600b63f5904bf1cbeed290dfb84ce632629fa"
+        },
+        {
+          "path": "references/task-scope.json",
+          "bytes": 195,
+          "sha256": "7457e2b5e5cdb62f49490b0c0eb1844a08d6f6e76dd962718245238c76a9185f"
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "bytes": 121662,
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821"
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "bytes": 182281,
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84"
+        },
+        {
+          "path": "scripts/query.py",
+          "bytes": 47782,
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27"
+        },
+        {
+          "path": "scripts/runtime.py",
+          "bytes": 16144,
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44"
+        },
+        {
+          "path": "scripts/task_query.py",
+          "bytes": 4584,
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85"
+        }
+      ]
+    },
+    {
+      "name": "clinical-trial-search",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/clinical-trial-search",
+      "entrypoint": "references/atomic-skills/clinical-trial-search/SKILL.md",
+      "trigger": "需要试验登记记录或参考试验详情",
+      "expected_output": "研究标识、设计、人群、干预、入排、地点、状态与更新日",
+      "replaces": "supporting-tasks.md：设计证据整理中的试验登记检索",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/result-contract.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5145,
+          "sha256": "16b14fb0b9ab3bbb1821b2792d2a9569f8483fb4fc63bad0f5458b299eb42d7e"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 183,
+          "sha256": "f6f87a13885c6f1cbb96eeb5c2a49b1738d157bbab172c4762d3d22d309f045c"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 2781,
+          "sha256": "6c153676e888edcab5ba57a09437caf55b7493a712003d1bcb56b158f92b139b"
+        },
+        {
+          "path": "references/query-contract.json",
+          "bytes": 1453,
+          "sha256": "7164ad29e1491d04c40b95701d11dad308dbeb263636eaaff68a9bd2b7ae37c3"
+        },
+        {
+          "path": "references/result-contract.md",
+          "bytes": 1404,
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70"
+        },
+        {
+          "path": "references/rule-01-query-translation.md",
+          "bytes": 1070,
+          "sha256": "f2c293e0a719c209ffaaafa883edcdf976daa49068d1e32af040a9a0a97e5dae"
+        },
+        {
+          "path": "references/rule-02-tool-contract.md",
+          "bytes": 1214,
+          "sha256": "cf1ee312e55765264cd0a75691d3e91a25a74a9409418d56216f30a259357917"
+        },
+        {
+          "path": "references/sources.json",
+          "bytes": 1064,
+          "sha256": "6a8e8af9b1cf8fed9772ae40ac2fb7a119a5ec7545994d37021f2f477e2437c4"
+        },
+        {
+          "path": "references/task-scope.json",
+          "bytes": 137,
+          "sha256": "55f2f7f4fad06f2534dea9dcda92a3cf314a8366f5c7abb70196d0648c0bde5a"
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "bytes": 121662,
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821"
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "bytes": 182281,
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84"
+        },
+        {
+          "path": "scripts/query.py",
+          "bytes": 47782,
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27"
+        },
+        {
+          "path": "scripts/runtime.py",
+          "bytes": 16144,
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44"
+        },
+        {
+          "path": "scripts/task_query.py",
+          "bytes": 4584,
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85"
+        }
+      ]
+    },
+    {
+      "name": "clinical-guideline-search",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/clinical-guideline-search",
+      "entrypoint": "references/atomic-skills/clinical-guideline-search/SKILL.md",
+      "trigger": "需要疾病或场景对应的临床指南/共识",
+      "expected_output": "正式版本、推荐原文、原分级、条件与例外",
+      "replaces": "standards.md：疾病指南/共识的资料获取，不替换监管适用性判断",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4703,
+          "sha256": "be5200b78172733d416533c524d6065fb3ecbce6c6f404e71dd6bfe9de1f6a51"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 160,
+          "sha256": "7d3760189c24814750deeaee342fa693a04a9f6b3ec61539f99196a6a64902a5"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 4112,
+          "sha256": "5d5c9054f45962d4db4630826af859775cfc15874d657461a38e4d4c5ce098d6"
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "bytes": 2544,
+          "sha256": "bc30df75dfc5ba535ec5ea211bf6175b47321246f4a825f146d2c554f12c7c62"
+        }
+      ]
+    },
+    {
+      "name": "bibliographic-identity-verify",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/bibliographic-identity-verify",
+      "entrypoint": "references/atomic-skills/bibliographic-identity-verify/SKILL.md",
+      "trigger": "文献身份有歧义、标识需转换或正式引用需核验",
+      "expected_output": "核对后的题录、标识对应、冲突与未核项",
+      "replaces": "supporting-tasks.md：引用身份核对",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/result-contract.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4891,
+          "sha256": "8d2234393d33497c94333d6c5460f70840ad2144a6d6346fb64634e66dd369ae"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 165,
+          "sha256": "4797998a87fcab0326c74a3b43985a21d0c91923ae7815ce2f3d60b8ee30749d"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 2601,
+          "sha256": "cf806f4e7d5e9885b75191bda75973eafebf37956d57f247f24ffb29bdc527d1"
+        },
+        {
+          "path": "references/query-contract.json",
+          "bytes": 1545,
+          "sha256": "62db01cbb8d07cc989a6f9c02251d54056a1a6fcf0457caa9dcdff2137241a7f"
+        },
+        {
+          "path": "references/result-contract.md",
+          "bytes": 1404,
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70"
+        },
+        {
+          "path": "references/rule-01-tool-contract.md",
+          "bytes": 406,
+          "sha256": "08fadb9fb6865832f55e0df7f879cce945e7508c4e27c38afd5aebca326d61b5"
+        },
+        {
+          "path": "references/sources.json",
+          "bytes": 3321,
+          "sha256": "02a2353bf3851963d3e3b4f8623eb4bcfeb8527d2ce29446444722a27d662560"
+        },
+        {
+          "path": "references/task-scope.json",
+          "bytes": 204,
+          "sha256": "bcf4d6859897aa9c5e51fb6ce609c1ba726bbe2dc4155dec9c1bfec67b8736ec"
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "bytes": 121662,
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821"
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "bytes": 182281,
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84"
+        },
+        {
+          "path": "scripts/query.py",
+          "bytes": 47782,
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27"
+        },
+        {
+          "path": "scripts/runtime.py",
+          "bytes": 16144,
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44"
+        },
+        {
+          "path": "scripts/task_query.py",
+          "bytes": 4584,
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85"
+        }
+      ]
+    },
+    {
+      "name": "medical-fulltext-locate",
+      "source": "skills/medical-fulltext-locate",
+      "entrypoint": "references/atomic-skills/medical-fulltext-locate/SKILL.md",
+      "trigger": "现有资料只有题录、标识或不完整正文",
+      "expected_output": "实际同篇原文/原页素材、来源与页码、文件SHA及取得/核对状态",
+      "replaces": "quality-workflow.md：论文全文获取，不替换本地全量资料索引",
+      "source_files_byte_identical": true,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5678,
+          "sha256": "67ec5f8906212a1f348c974cc408c780427f2e1a610b34f414ea50ccbaa16579"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 170,
+          "sha256": "7789a51bb11eec977e6578928b7d9dd1282d2a60040ddee8c034320a3375753c"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 3235,
+          "sha256": "b75ef97d90ef5b1c6740a5a93580c0207c97d651a923421441bd64d1cf69358d"
+        },
+        {
+          "path": "references/query-contract.json",
+          "bytes": 1443,
+          "sha256": "4ed287d8a88ced1d81d60fc557e7b9c7633f279efa1339587f220bad9f6c0cb9"
+        },
+        {
+          "path": "references/result-contract.md",
+          "bytes": 1692,
+          "sha256": "c5a8e8dd04d64fa2f512dfd2357580f7de0eea1343498b57d4e4775b0e64e574"
+        },
+        {
+          "path": "references/rule-01-pdf-routing.md",
+          "bytes": 1286,
+          "sha256": "6ff0a1c5d678d85d7c292e56191e461b75de7fc8ea4d8b11c86d96b166cfcb92"
+        },
+        {
+          "path": "references/source-index-contract.md",
+          "bytes": 3907,
+          "sha256": "5ade42798f5cd442f24383c5e596bc56c90819a9187813ff9069c41c4aa2b28e"
+        },
+        {
+          "path": "references/source-page-assets.md",
+          "bytes": 2341,
+          "sha256": "d026742c39c2cd249b916f47d6b0f5f9e030ade536ab72e2774d1336b7d3c01b"
+        },
+        {
+          "path": "references/sources.json",
+          "bytes": 3286,
+          "sha256": "ea3b2c975124d49db4979fedcc26bfc53cb33704fb90bdf87a8c68d58a4a8da3"
+        },
+        {
+          "path": "references/task-scope.json",
+          "bytes": 206,
+          "sha256": "ca9a60d900461444a788248e681ded2134a5d710e85ee8fdf535fcd6be851f6b"
+        },
+        {
+          "path": "scripts/collect_source_pages.py",
+          "bytes": 7118,
+          "sha256": "6b2c9a093ca39e77f368bdd2922b3a2b0bdb5e18c659f914c8e3e3e2336cca5a"
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "bytes": 121662,
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821"
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "bytes": 182281,
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84"
+        },
+        {
+          "path": "scripts/query.py",
+          "bytes": 47782,
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27"
+        },
+        {
+          "path": "scripts/runtime.py",
+          "bytes": 16144,
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44"
+        },
+        {
+          "path": "scripts/task_query.py",
+          "bytes": 4584,
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85"
+        }
+      ],
+      "version": "0.1.3-evidence-assets.20261117",
+      "sourceReleaseId": "medical-fulltext-locate@0.1.3-evidence-assets.20261117"
+    },
+    {
+      "name": "medical-literature-screen",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/medical-literature-screen",
+      "entrypoint": "references/atomic-skills/medical-literature-screen/SKILL.md",
+      "trigger": "需要按范围筛选或存在多版本/重叠人群",
+      "expected_output": "纳排理由、重复及重叠关系、实际筛选范围",
+      "replaces": "supporting-tasks.md：文献筛选与证据去重",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4869,
+          "sha256": "8c8ed172e1bc21565986f95aa293fd0cae67d9b2abd40997b512fb077ecdc1fe"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 162,
+          "sha256": "034b239f03c6578a0298344a8e7bf2f4005f8915d2e6330e526e7f96498f6729"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 3822,
+          "sha256": "91b814e11fe8c5ae1b39b81c6ff1f8882ee0c995e6416355ef861ac7109a1fe8"
+        },
+        {
+          "path": "references/rule-01-evidence-sources-and-appraisal.md",
+          "bytes": 585,
+          "sha256": "cb85ae894d76ef312d341e9042f698177937e1c581137750439f9ab1efed18f2"
+        },
+        {
+          "path": "references/rule-02-article-type-playbooks.md",
+          "bytes": 2655,
+          "sha256": "a01036297185e10851127fe656f1ddf6f023fb45621871d56b06bbf414836783"
+        },
+        {
+          "path": "references/source-index-contract.md",
+          "bytes": 3907,
+          "sha256": "5ade42798f5cd442f24383c5e596bc56c90819a9187813ff9069c41c4aa2b28e"
+        }
+      ]
+    },
+    {
+      "name": "medical-evidence-extract",
+      "source": "skills/medical-evidence-extract",
+      "entrypoint": "references/atomic-skills/medical-evidence-extract/SKILL.md",
+      "trigger": "从实际可读论文或指南形成设计证据表",
+      "expected_output": "研究类型与数据性质、数值/分析集及表图归属、成品主张回读",
+      "replaces": "supporting-tasks.md：证据字段提取；quality-workflow.md：论文/指南提取",
+      "source_files_byte_identical": true,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 6248,
+          "sha256": "781274d9df67a497a02c299e76758a9afbbb4dc945a8ee494e688565a652efdc"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 171,
+          "sha256": "3a92916cd4e1c1311c085f28aff6555e5761924da93c560cb6bc2f48d8f45dc0"
+        },
+        {
+          "path": "references/claim-readback.md",
+          "bytes": 1710,
+          "sha256": "8a491d4bec47848fe76ab042faa187565948b5732861063af5a111c1cb457133"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 3893,
+          "sha256": "cd898934622f5b6d2a53cbf5d5219ee81d3161442f66e5205ccd99d41e4f1888"
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "bytes": 1328,
+          "sha256": "63665ca4022899caf5f55d9976d192ad38d7d4e4e03be35651158c62d55b3251"
+        },
+        {
+          "path": "references/rule-02-evidence-sources-and-appraisal.md",
+          "bytes": 870,
+          "sha256": "545af1f0204a478da176a5400cb22938e5ed1697b7b76f723ffce74f5b4a36ca"
+        },
+        {
+          "path": "references/source-index-contract.md",
+          "bytes": 4853,
+          "sha256": "ffc6874dc3b4fa290bcf1e716a0e75b8bee4c011fe5f2810585502ad734b3735"
+        },
+        {
+          "path": "references/study-asset-handoff.md",
+          "bytes": 1821,
+          "sha256": "f8c33764f26e46563c74ad88b25c5953d4b7e00514f2f8a9350d8d5c0fe5dbfa"
+        },
+        {
+          "path": "scripts/check_claim_trace.py",
+          "bytes": 5909,
+          "sha256": "68196e33878acf03628495783acc145f01e2b01d0eacfd1f96095a7bbf35f807"
+        }
+      ],
+      "version": "0.1.4-evidence-handoff.20261117",
+      "sourceReleaseId": "medical-evidence-extract@0.1.4-evidence-handoff.20261117"
+    },
+    {
+      "name": "medical-evidence-appraise",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/medical-evidence-appraise",
+      "entrypoint": "references/atomic-skills/medical-evidence-appraise/SKILL.md",
+      "trigger": "判断参考研究是否支持本项目的设计选择",
+      "expected_output": "方法问题、偏倚与精确性、适用范围及原体系等级",
+      "replaces": "supporting-tasks.md：参考证据质量与外推评价",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4541,
+          "sha256": "c708991c56a48d9adf34eae6186424d6a74b0e8006b642e3831c3cc8daff865a"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 222,
+          "sha256": "42a3e717f118951aa21952784e2ccdeb0d178991c6d822c42d5c1185d6467edb"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 3230,
+          "sha256": "9a1986ba0b37d54e7d5e21ea338ca03496d13e21de3b72ce7a2ea4fe73c4011f"
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "bytes": 17393,
+          "sha256": "db8f7b3509a211e774205a095113f17c67d68ec98c496657fef0be78c4b38df7"
+        },
+        {
+          "path": "references/rule-02-evidence-sources-and-appraisal.md",
+          "bytes": 5247,
+          "sha256": "01571cecc124ef5d570ee1090ca38281fbf6ab684e607faffdac1e959163cf19"
+        }
+      ]
+    },
+    {
+      "name": "medical-evidence-synthesis",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/medical-evidence-synthesis",
+      "entrypoint": "references/atomic-skills/medical-evidence-synthesis/SKILL.md",
+      "trigger": "需要综合多项已提取和评价的外部证据",
+      "expected_output": "可比维度、争议矩阵、条件化结论",
+      "replaces": "supporting-tasks.md：多来源设计证据综合",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4434,
+          "sha256": "d49e4eda1d24cf7c0d9bcb2dd93d1b4e1537e7a754fb1e90dbce9923dc70c4c4"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 213,
+          "sha256": "971c6448e6195602c1c66cbba49c83d57c8c012ed52a77e6fef11bc63dc71005"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 2833,
+          "sha256": "34525ae7386af7b11b68741fdfd084a179bcacf934495afa897c12e097befe1c"
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "bytes": 2659,
+          "sha256": "fc0713c3ad6f262b69101ad7a9714ca5384f1904649f11c31ea7f2f72fd7056f"
+        },
+        {
+          "path": "references/rule-02-synthesis-and-visualization.md",
+          "bytes": 616,
+          "sha256": "5176ebf5db13fbd015c9c87ed62082d3b6b78f4c9e65505a81c757774eaa2863"
+        }
+      ]
+    },
+    {
+      "name": "doubao-biostatistics",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/doubao_clinical_trial_design_and_amendment/references/atomic-skills/doubao-biostatistics",
+      "entrypoint": "references/atomic-skills/doubao-biostatistics/SKILL.md",
+      "trigger": "需要统计设计、样本量方法、SAP或统计部分审查修订",
+      "expected_output": "与方案匹配的统计内容、参数依据、实际计算与未决项",
+      "replaces": "design-checks.md：统计专业检查；drafting.md：统计部分；supporting-tasks.md：前期数据统计判断",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 8829,
+          "sha256": "00935664c9af6b9348077b4fe4baf920d56e358bd4e64a8e5448243dd230266a"
+        },
+        {
+          "path": "agents/doubao.yaml",
+          "bytes": 382,
+          "sha256": "f6869a3c9df0210cd9476fd7599285a28ae9dfdb42f891e1ff312c78c0ddd17a"
+        },
+        {
+          "path": "assets/analysis-record-template.md",
+          "bytes": 962,
+          "sha256": "e0a4c3133dcd7a511bdd0c4d545c5b897c217107e70351b740677838f6c3eb1c"
+        },
+        {
+          "path": "references/case-audit.md",
+          "bytes": 1598,
+          "sha256": "50cb0a348434d6d8884ffc0b48afccd9ef44d19e5f1ba55c524900f87ba4682f"
+        },
+        {
+          "path": "references/change-delivery.md",
+          "bytes": 2199,
+          "sha256": "057999731045bfd40de0f2cb0d453dd65e5781bb869ceebae8bd7bcb91f632e5"
+        },
+        {
+          "path": "references/checker.md",
+          "bytes": 1969,
+          "sha256": "52ae964c68c09ad65859657d7c5a681b66f1fec0a93a7f4202c7ff60165cab9a"
+        },
+        {
+          "path": "references/data-code.md",
+          "bytes": 2977,
+          "sha256": "f315d5a342375f61c25ef60041cd46cb73140acfcb6bbfd46222355c7c9a4702"
+        },
+        {
+          "path": "references/evaluation-cases.md",
+          "bytes": 5466,
+          "sha256": "8f038bdeed6f41bf330073fc2c8eb8415501b34f86dc71b80e68b1886a7d29db"
+        },
+        {
+          "path": "references/sap-workflows.md",
+          "bytes": 5656,
+          "sha256": "13dd9269d46c3b82e822b8ed702fd3f32d7c9cb755f46c90eab8bb339ad112fa"
+        },
+        {
+          "path": "references/single-formal-output.md",
+          "bytes": 1433,
+          "sha256": "a5863dd43d4642cb72156cdd2efe1cd543fed9e2566414b3bd132589b614da8e"
+        },
+        {
+          "path": "references/standards-and-acceptance.md",
+          "bytes": 10341,
+          "sha256": "09c7611bed28ec9c6444bc532fa0167cd5ee45e484ecfc09b9503d9a28fc60f4"
+        },
+        {
+          "path": "references/statistical-design.md",
+          "bytes": 3968,
+          "sha256": "fc529a75e28bc66d3f5ebe759f67d112a6991d2ec1324de9814820b338f692c0"
+        },
+        {
+          "path": "scripts/audit_checks.py",
+          "bytes": 7391,
+          "sha256": "83e56bf20408fbc7823055e91b526e454399c443f1db9a391bd57b0c1f47ad2d"
+        },
+        {
+          "path": "scripts/test_audit_checks.py",
+          "bytes": 2831,
+          "sha256": "a44d3d75608521e1eb3f1d4c64c2a8cdc039c8d68f52b72eaf9046e276e12034"
+        }
+      ]
+    },
+    {
+      "name": "research-protocol-review",
+      "source": "/Users/bytedance/Documents/ChatGPT/药企/skills/pharma-registration-review/references/atomic-skills/research-protocol-review",
+      "entrypoint": "references/atomic-skills/research-protocol-review/SKILL.md",
+      "trigger": "真实世界/观察性设计或方案一致性审查",
+      "expected_output": "可定位问题、偏倚、可行性与具体修订建议",
+      "replaces": "主流程重复维护的RWD设计核查细节",
+      "source_files_byte_identical": false,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [
+        "SKILL.md",
+        "references/provenance.json"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4517,
+          "sha256": "8b8c51f7e497358a538d71fcd267000074dd371d7b161dc63793172c322b27d5"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 168,
+          "sha256": "a36470dd823b24ea73318b36c65cac591e5638c5bc3deea5bf4411497a3daf5c"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 2135,
+          "sha256": "d65f49cb19fc1ff9cbf6cb83f00335c9d3ae1d650c75b735f403cd7ef67cf692"
+        },
+        {
+          "path": "references/rule-01-protocol-design-workflow.md",
+          "bytes": 3471,
+          "sha256": "0bc330aaf9629a9afdc41cae6290bf63f9ab87e3d741117d2bb597d2c57a45fa"
+        },
+        {
+          "path": "references/rule-02-observational-and-rwd-design.md",
+          "bytes": 1674,
+          "sha256": "7fd681b0a3d426e8afd59f10b568595da15fde2b4d23c602cc00a16a6264081b"
+        }
+      ]
+    },
+    {
+      "name": "guideline-compare",
+      "source": "/Users/bytedance/Documents/ChatGPT/skills 原子能力/子skills拆分-20261104/skills/guideline-compare",
+      "entrypoint": "references/atomic-skills/guideline-compare/SKILL.md",
+      "trigger": "外部指南版本或推荐确需对照",
+      "expected_output": "推荐变化、条件、原分级及不可比项",
+      "replaces": "临时手写指南对照",
+      "source_files_byte_identical": true,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4470,
+          "sha256": "63ef0cc44e63b5076de98a974d1ab1b671b602ec5ce1b1644a2a00a9c68b2c50"
+        },
+        {
+          "path": "agents/doubao.yaml",
+          "bytes": 210,
+          "sha256": "b773bac2c0e3f578f4c96a6978cc05ebe32887a6a14a841444a469e507dce144"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 2787,
+          "sha256": "85a9b2c5a1a987703e363868d687c6190e38592486aa74508e22e3ec2cd0f2fe"
+        },
+        {
+          "path": "references/rule-01-synthesis-and-visualization.md",
+          "bytes": 1281,
+          "sha256": "966a4b3c642e8eed54ff137be0a7111f07eab1f89bc38e29d60957de0e70f0b8"
+        },
+        {
+          "path": "references/rule-02-article-type-playbooks.md",
+          "bytes": 1557,
+          "sha256": "c627e575f55f6e8ba10b92f2097ce24b333def47dd9051037459341f01b40e13"
+        }
+      ]
+    },
+    {
+      "name": "medical-academic-edit",
+      "source": "/Users/bytedance/Documents/ChatGPT/skills 原子能力/子skills拆分-20261104/skills/medical-academic-edit",
+      "entrypoint": "references/atomic-skills/medical-academic-edit/SKILL.md",
+      "trigger": "需改进指定章节学术表达",
+      "expected_output": "不改事实与强度的语言/段落修改",
+      "replaces": "重写综述式章节",
+      "source_files_byte_identical": true,
+      "runtime_code_and_assets_byte_identical": true,
+      "citation_policy": "2026-11-10.2",
+      "citation_adapted_files": [],
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 4383,
+          "sha256": "c883991b5223a7f283bd1d68c0c96311e6cd72b47dbab6c671707be7182dbbb9"
+        },
+        {
+          "path": "agents/doubao.yaml",
+          "bytes": 219,
+          "sha256": "04a36b7d8cecca01749634cae5da6164be073d95ac67ccb6be8175bd02da3337"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 1973,
+          "sha256": "f505a78c69ac59969b4144179ebee8b17e300a199d06d66959615dde3bae940a"
+        },
+        {
+          "path": "references/rule-01-manuscript-language-and-style.md",
+          "bytes": 6533,
+          "sha256": "24de962abf0875233b07cfae1230c2f1c31997390db4d8ebcb5586184058e8aa"
+        }
+      ]
+    },
+    {
+      "name": "answer-interactive-visualization",
+      "source": "bundled-local-snapshot",
+      "entrypoint": "references/atomic-skills/answer-interactive-visualization/SKILL.md",
+      "version": "1.1.1-inline-renderer.20261112",
+      "trigger": "回答内比较、条件、流程、关系与重点分析的HTML renderer",
+      "expected_output": "实际最终回答内的renderer区块；正式附件仍由父任务决定",
+      "runtime_code_and_assets_byte_identical": false,
+      "source_files_byte_identical": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5130,
+          "sha256": "7336cbce1042bbb1bea17eb754e4c78c8c468a1366d96208a887ddc5c622a87f"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 170,
+          "sha256": "facae26d251738fa26e2c6409805fde1573b6072ba7b9d4b913e7ed15fe71e68"
+        },
+        {
+          "path": "references/delivery-contract.md",
+          "bytes": 938,
+          "sha256": "78b66c2c473007df64386bfa64bc8f317a259543331ba7b02d1ece31d2929c62"
+        },
+        {
+          "path": "references/html-integrity.md",
+          "bytes": 2495,
+          "sha256": "2f8147cc861ca902faa5599893b53c0332c3bda007f8e214fbb7d0561246f6fd"
+        },
+        {
+          "path": "references/mode-html-svg.md",
+          "bytes": 7285,
+          "sha256": "0740289767de9e6aa71de54c58e16de210a1bdbebcb7a8645711760570f777e5"
+        },
+        {
+          "path": "references/output-plan.md",
+          "bytes": 1134,
+          "sha256": "8fe80725bcb2f957487aeb3b767239cbaef50230e8fb2f41adcafedfd982d7b3"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 3502,
+          "sha256": "a222e0e5e9a7a42c5b1b8e8c3fc21232816a92e958f6d94548cf6c9dd9472812"
+        },
+        {
+          "path": "references/renderer-interaction-geometry.md",
+          "bytes": 3042,
+          "sha256": "b44e06697686c50997d0b1903490d6b8526d78a1b8ce1c49872316b3389bfd4b"
+        },
+        {
+          "path": "references/renderer-output-mobile.md",
+          "bytes": 1441,
+          "sha256": "8ef406b0354db3582ae10a9a36d7b99d259f4ac68782c9a728795d9317ead830"
+        },
+        {
+          "path": "references/renderer-stability-math.md",
+          "bytes": 4323,
+          "sha256": "c7192d52f6f21a3494ec00f8ce50fd67a8355b5b38e8bf0dfdda9cd9310398b1"
+        },
+        {
+          "path": "references/renderer-trigger-design.md",
+          "bytes": 3082,
+          "sha256": "88b7ab104f5c7f32bbb4e3e9e82be991ead6377758a7cd19a8a7a10036ee3fa0"
+        },
+        {
+          "path": "references/visual-value.md",
+          "bytes": 3666,
+          "sha256": "1f564ae33d1f83ddd7aaa7316fe56b7841bd92e53b3f55f548f6a1dfe42f5550"
+        },
+        {
+          "path": "scripts/check_output.py",
+          "bytes": 2043,
+          "sha256": "4ecb720080966d5200c38a6129d2ee95eef040584b527443e29a9ff8ef67e336"
+        },
+        {
+          "path": "scripts/check_renderer.py",
+          "bytes": 11331,
+          "sha256": "3c95a785661a7ad5b49a303ff4df53f5efe92b1f1578b70fb602b463f4f58035"
+        }
+      ]
+    },
+    {
+      "name": "clinical-eligibility-design",
+      "version": "0.1.1-task-visualization.20261117",
+      "sourceReleaseId": "clinical-eligibility-design@0.1.1-task-visualization.20261117",
+      "source": "skills/clinical-eligibility-design",
+      "entrypoint": "references/atomic-skills/clinical-eligibility-design/SKILL.md",
+      "trigger": "入排设计与招募可行性",
+      "expected_output": "当前范围内的入排条款与研究；按指令及需要选择呈现",
+      "source_files_byte_identical": true,
+      "runtime_code_and_assets_byte_identical": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3226,
+          "sha256": "ed114a5617acf094b314179ffd638271173a2aef7c5dc34c51164ad62e3f26d7"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 189,
+          "sha256": "2d5c7f56aeef75154e8db9347b5ff9e9284e741877ef0522889c8c97731ca0c6"
+        },
+        {
+          "path": "references/acceptance.md",
+          "bytes": 1625,
+          "sha256": "9c6ca814ad74f6ff445e42af0a7be5cb1754d49fa85dfe3fe59878fd3acef3ce"
+        },
+        {
+          "path": "references/criteria-and-delivery.md",
+          "bytes": 2639,
+          "sha256": "de69a34e82695247c6409e659dc47f5c01d2a5f4a27e4cfc2e4e22fe9589630f"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 788,
+          "sha256": "a4c9c8eabdf3738c7890e9ac9c2d2dd286df7f4216ba3c1b6f00fb213f995f9c"
+        },
+        {
+          "path": "references/research-and-decisions.md",
+          "bytes": 2247,
+          "sha256": "30c00de5dc52f955804b9954daf31b199d46a4f80433637cc0a1f0988f61a26d"
+        },
+        {
+          "path": "references/six-workstreams.md",
+          "bytes": 4279,
+          "sha256": "a66ff1e3fc1cdbe2d5f0f3d690f5696eec9259baddfef5e1bd425a449531deb1"
+        },
+        {
+          "path": "references/sources.md",
+          "bytes": 2595,
+          "sha256": "b7acbac0d84b9ccbc19d62310e71c95c5a375c82cb0a616586f84662b3b126cf"
+        },
+        {
+          "path": "references/tool-contract.md",
+          "bytes": 2068,
+          "sha256": "8029a4639a38f11832728ef88f3e3bd7a1605d189dc7833afdf72750be28a5ad"
+        },
+        {
+          "path": "references/visualization.md",
+          "bytes": 3071,
+          "sha256": "da56088209b7b61d63107cd5212de0e7fc9e155badd19f1a882c950548a9acff"
+        },
+        {
+          "path": "scripts/analyze_feasibility.py",
+          "bytes": 6030,
+          "sha256": "90ffe81a4fdd3fdae406815085e44d81e6a06872a002d2d08fe58d6db31eb321"
+        },
+        {
+          "path": "scripts/check_output.py",
+          "bytes": 2043,
+          "sha256": "4ecb720080966d5200c38a6129d2ee95eef040584b527443e29a9ff8ef67e336"
+        },
+        {
+          "path": "scripts/check_renderer.py",
+          "bytes": 11331,
+          "sha256": "3c95a785661a7ad5b49a303ff4df53f5efe92b1f1578b70fb602b463f4f58035"
+        }
+      ]
+    },
+    {
+      "name": "clinical-statistical-analysis-plan",
+      "version": "0.1.1-task-visualization.20261117",
+      "sourceReleaseId": "clinical-statistical-analysis-plan@0.1.1-task-visualization.20261117",
+      "source": "skills/clinical-statistical-analysis-plan",
+      "entrypoint": "references/atomic-skills/clinical-statistical-analysis-plan/SKILL.md",
+      "trigger": "方案统计章/SAP与实施规则",
+      "expected_output": "当前范围内的统计计划与实施；按指令及需要选择呈现",
+      "source_files_byte_identical": true,
+      "runtime_code_and_assets_byte_identical": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3279,
+          "sha256": "c9b8fcb597395e62cfaa36249e6a38cfde1f3c28e3c7988f4d3c37358720741b"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 177,
+          "sha256": "6d653fe083f87944beab33aaa00162b9d323f4ee7a2d7fc3138f32d1376af527"
+        },
+        {
+          "path": "references/acceptance.md",
+          "bytes": 1568,
+          "sha256": "d461fb69bc44cc534bcd86dfed91b5d01cfcb2f67c981557da6a014ec69e5654"
+        },
+        {
+          "path": "references/analysis-specification.md",
+          "bytes": 4012,
+          "sha256": "a6bb865ab5167ca2da82b19ecc482d3441215b8364d6bf4d7ee963e5592b011d"
+        },
+        {
+          "path": "references/design-branches.md",
+          "bytes": 2247,
+          "sha256": "3589d70948a1570cf4c4577d79ff9ff57b3b2968b21122acb8a84ee00fe62300"
+        },
+        {
+          "path": "references/events-and-missing.md",
+          "bytes": 2591,
+          "sha256": "218a17003e167c02d0624215de33429f7c8e611a3c1c3900e98f6a3e8e713b79"
+        },
+        {
+          "path": "references/industry-workflow.md",
+          "bytes": 3360,
+          "sha256": "a65dc16339b1e67957e6032654513625688183448670a8e3249301f096bca964"
+        },
+        {
+          "path": "references/provenance.json",
+          "bytes": 788,
+          "sha256": "a4c9c8eabdf3738c7890e9ac9c2d2dd286df7f4216ba3c1b6f00fb213f995f9c"
+        },
+        {
+          "path": "references/sources.md",
+          "bytes": 3717,
+          "sha256": "4bc2b2efb2488d072e8342de42abf7bd61c9624c6a1cbbf6c7c4c7e857c0792d"
+        },
+        {
+          "path": "references/tool-contract.md",
+          "bytes": 1903,
+          "sha256": "35f1bc5fc68a01947ac9c1cd05a5eef3b67847dbec629a1072b7e5e7fc53ebc7"
+        },
+        {
+          "path": "references/visualization.md",
+          "bytes": 3071,
+          "sha256": "da56088209b7b61d63107cd5212de0e7fc9e155badd19f1a882c950548a9acff"
+        },
+        {
+          "path": "scripts/check_output.py",
+          "bytes": 2043,
+          "sha256": "4ecb720080966d5200c38a6129d2ee95eef040584b527443e29a9ff8ef67e336"
+        },
+        {
+          "path": "scripts/check_plan_links.py",
+          "bytes": 4898,
+          "sha256": "330690f5a11fe785a56b3925bf5cfc4c1531f5b468e94ecd40a74bb8ad9b757c"
+        },
+        {
+          "path": "scripts/check_renderer.py",
+          "bytes": 11331,
+          "sha256": "3c95a785661a7ad5b49a303ff4df53f5efe92b1f1578b70fb602b463f4f58035"
+        }
+      ]
+    }
+  ]
+}

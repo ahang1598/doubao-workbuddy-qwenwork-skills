@@ -1,0 +1,10 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "clinicaltrials-gov": [
+      "search",
+      "get"
+    ]
+  },
+  "parameter_limits": {}
+}

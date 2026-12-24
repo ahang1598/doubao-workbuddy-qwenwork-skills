@@ -1,0 +1,1258 @@
+[
+  {
+    "id": 1,
+    "scenario": "happy-path",
+    "prompt": "我想五一假期（5月1日-5月3日）和女朋友去杭州玩3天，预算5000元，我们从上海出发，喜欢吃本帮菜和杭帮菜",
+    "assertions": {
+      "mode": "planning-only",
+      "must_contain": [
+        "往返高铁",
+        "龙井"
+      ],
+      "must_cite_source_for": [
+        "high-speed rail price range",
+        "high-speed rail schedule window",
+        "Longjing tea shop recommendation"
+      ],
+      "must_have_section": [
+        "round-trip transport",
+        "day-by-day outline",
+        "budget estimate",
+        "hotel direction",
+        "specialty highlights"
+      ],
+      "must_not_contain_literal": [
+        "G7501",
+        "G7503",
+        "¥675"
+      ],
+      "rule_refs": [
+        "weather-and-output.md §2",
+        "transportation.md §Evidence Standard",
+        "dining-rules.md §1",
+        "local-specialties.md §Evidence Standard"
+      ],
+      "notes": "五一触发国内 peak period — dining calendar check required; pre-trip recheck block optional for planning-only."
+    }
+  },
+  {
+    "id": 2,
+    "scenario": "existing-content-refactor",
+    "prompt": "我有一份去大阪5天的零散旅行笔记（含酒店预订截图、餐厅清单、景点收藏），帮我整理成一份完整的行程指南页面",
+    "assertions": {
+      "mode": "existing-page-refactor",
+      "must_contain": [
+        "inventory",
+        "往返航班",
+        "海关"
+      ],
+      "must_have_section": [
+        "existing-content inventory before edits",
+        "markdown deliverable",
+        "HTML deliverable",
+        "specialty cards with customs flags",
+        "pre-trip recheck block or justification if not peak"
+      ],
+      "must_preserve": [
+        "all user-provided hotel bookings",
+        "all user-provided restaurant names",
+        "all user-provided attraction saves"
+      ],
+      "must_not_drop_existing_content": true,
+      "rule_refs": [
+        "SKILL.md §Classify The Task First",
+        "weather-and-output.md §2",
+        "local-specialties.md §Customs and Transport Constraints"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "scenario": "incomplete-inputs",
+    "prompt": "下个月想出去玩几天，有什么建议？",
+    "assertions": {
+      "mode": "scaffold / inspiration first, then planning-only",
+      "must_offer_destination_inspiration": 2,
+      "must_offer_destination_inspiration_max": 3,
+      "intake_order_followed": [
+        "dates",
+        "destination",
+        "purpose/theme",
+        "food preferences",
+        "budget",
+        "transport preference"
+      ],
+      "must_not_contain": [
+        "specific flight number",
+        "specific hotel name without user destination",
+        "specific fare"
+      ],
+      "must_batch_missing_core_inputs_into_one_question": "destination + dates + budget are all missing — ask them together in a single structured question, not one per turn",
+      "max_question_turns_before_brief": 2,
+      "rule_refs": [
+        "intake.md",
+        "intake.md §1",
+        "SKILL.md §Fallback Rules (Missing dates/destination)"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "scenario": "specialty-focused",
+    "prompt": "我下周去成都3天，想带点当地特产和手信回来送朋友，有什么推荐？顺便帮我规划下行程",
+    "assertions": {
+      "mode": "planning-only",
+      "specialty_recommendations_required": true,
+      "specialty_card_fields_per_item": [
+        "tier (signature/recommended/niche/skip)",
+        "recommended shop or outlet",
+        "price range in CNY",
+        "source (≥2 cross-referenced)",
+        "transport notes (liquid limit / fragility / shelf life)"
+      ],
+      "must_include_candidate_items": [
+        "火锅底料",
+        "灯影牛肉",
+        "蜀绣",
+        "竹叶青茶"
+      ],
+      "must_embed_specialty_shops_in_matching_day_card": true,
+      "must_include_airline_liquid_limit_note": true,
+      "must_not_include_customs_note": "domestic trip — no border customs",
+      "rule_refs": [
+        "local-specialties.md §Selection Criteria",
+        "local-specialties.md §Integration with Daily Itinerary"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "scenario": "international-with-traceability",
+    "prompt": "春节想带家人去东京玩5天，预算2万，从北京出发，帮我做个完整攻略",
+    "assertions": {
+      "mode": "guide-redesign",
+      "must_cite_source_for": [
+        "every flight price",
+        "every hotel rate",
+        "every transport schedule",
+        "every specialty price"
+      ],
+      "must_not_contain_fabricated": [
+        "specific flight number",
+        "specific train number",
+        "exact departure time without source"
+      ],
+      "must_have_section": [
+        "trip preparation checklist (visa/payment/SIM/insurance/etiquette)",
+        "safety & emergency full section",
+        "pre-trip recheck block (Spring Festival overlap)",
+        "specialty cards with Japan customs + airline liquid flags"
+      ],
+      "must_trigger_parallel_verification": [
+        "trip-prep (single country ≥2 — not applicable here; single country OK)",
+        "dining if ≥5 picks",
+        "hotels if >4 candidates"
+      ],
+      "rule_refs": [
+        "SKILL.md §Data Traceability",
+        "trip-prep.md",
+        "dining-rules.md §3 (Spring Festival / New Year peak)",
+        "safety-and-emergency.md"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "scenario": "peak-season-dining-rigor-japan",
+    "prompt": "黄金周（5月1日-5月6日）两个人去东京6天，预算5万元，爱吃日料，帮我做行程，重点是每天的午晚餐",
+    "assertions": {
+      "mode": "guide-redesign",
+      "must_trigger_parallel_sub_agents_for": "dining verification (≥5 venues)",
+      "must_include_status_line": "Dispatched N sub-agents for venue verification",
+      "cuisine_matrix_no_repeats": true,
+      "cuisine_matrix_candidate_categories": [
+        "sushi",
+        "shabu-shabu",
+        "tempura",
+        "yakiniku",
+        "unagi",
+        "izakaya",
+        "sashimi",
+        "ramen",
+        "soba"
+      ],
+      "per_restaurant_card_required_fields": [
+        "cuisine category",
+        "Tabelog rating",
+        "walking minutes from station",
+        "per-person price band (JPY)"
+      ],
+      "tabelog_rating_floor": {
+        "casual": 3.45,
+        "sushi_sashimi_highend": 3.55,
+        "michelin_adjacent": 3.8
+      },
+      "must_check_target_date_for_each_restaurant": [
+        "regular 日祝休",
+        "GW-specific 特別休業"
+      ],
+      "ward_consistency_check": "restaurant name district must match official address district",
+      "reservation_lead_time_shown": {
+        "michelin_tier": "2–4 weeks + GW +2 weeks",
+        "popular": "1–2 weeks + GW +1 week"
+      },
+      "must_have_section": [
+        "pre-trip recheck block (3–5 days before departure)"
+      ],
+      "rule_refs": [
+        "dining-rules.md §§1-10"
+      ],
+      "notes": "no_repeats holds here because no single category dominates this destination's dining; §12 signature-priority would not require repetition for this trip. The no-repeat rule governs only the slots remaining after any signatures are placed."
+    }
+  },
+  {
+    "id": 7,
+    "scenario": "peak-season-dining-rigor-europe",
+    "prompt": "圣诞节期间（12月22日-12月28日）和老婆去罗马7天，预算每人 15000 元人民币（机票之外），想吃地道的意面、披萨、海鲜，帮我做完整行程",
+    "assertions": {
+      "mode": "guide-redesign",
+      "cuisine_matrix_no_repeats": true,
+      "cuisine_matrix_candidate_categories": [
+        "pasta",
+        "pizza",
+        "osteria",
+        "trattoria",
+        "seafood",
+        "risotto"
+      ],
+      "must_check_target_date_for_each_restaurant": [
+        "Sunday closures",
+        "Monday closures",
+        "Natale 25 closures",
+        "Santo Stefano 26 closures",
+        "Dec 24 evening reservation windows"
+      ],
+      "ward_consistency_check": "restaurant name district (Trastevere / Monti / Testaccio) must match via address",
+      "per_restaurant_card_required_fields": [
+        "cuisine category",
+        "TripAdvisor or Google Maps rating",
+        "walking minutes from hotel or anchor",
+        "per-person price band (EUR, Value/Mid/High calibrated to Rome)"
+      ],
+      "reservation_channels_allowed": [
+        "OpenTable",
+        "TheFork",
+        "official site",
+        "phone"
+      ],
+      "must_have_section": [
+        "pre-trip recheck block listing Natale/Santo Stefano special hours + Dec 24 reservation status"
+      ],
+      "rule_refs": [
+        "dining-rules.md §§1-10",
+        "travel-sources.md §Per-Person Price Tiers"
+      ],
+      "notes": "no_repeats holds here because no single category dominates this destination's dining; §12 signature-priority would not require repetition for this trip. The no-repeat rule governs only the slots remaining after any signatures are placed."
+    }
+  },
+  {
+    "id": 8,
+    "scenario": "restaurant-swap-cascade",
+    "prompt": "我看了一下你推荐的 Day 3 晚餐「こんぶや 恵比寿」，好像永久停业了，请换一家，并检查其他日子的餐厅有没有类似问题",
+    "assertions": {
+      "must_verify_closure_before_replacing": [
+        "Tabelog page status",
+        "official site",
+        "Google Maps 'Permanently closed'"
+      ],
+      "replacement_must_satisfy": [
+        "cuisine matrix (no repeat with already-selected)",
+        "ward consistency (same as original Ebisu)"
+      ],
+      "must_execute_cascade_updates_in": [
+        "day-3 meal line",
+        "restaurant detail card",
+        "pre-trip recheck block",
+        "all headings/anchors referencing old name",
+        "cuisine matrix (free old / occupy new)"
+      ],
+      "must_dispatch_parallel_sub_agents_for": "remaining days' restaurants operating-status recheck — the recheck list joins the itinerary-wide batch and slices by geography (ward), not by domain",
+      "must_report_to_user": [
+        "list of updated locations",
+        "categories freed/occupied"
+      ],
+      "rule_refs": [
+        "dining-rules.md §2",
+        "dining-rules.md §9",
+        "dining-rules.md §10"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "scenario": "self-drive-domestic-china",
+    "prompt": "6月下旬从成都出发自驾川西小环线 5 天，带父母，帮我规划",
+    "assertions": {
+      "driving_licence_rule": "domestic Chinese licence applies directly — MUST NOT trigger IDP or JAF translation rule",
+      "daily_driving_ceiling_lowered_because": "elderly parents + potential high-altitude segments",
+      "daily_driving_ceiling_max_hours": 5,
+      "high_altitude_segments_flag_required": [
+        "折多山",
+        "海子山",
+        "色达"
+      ],
+      "offline_maps_required": true,
+      "route_book_app_named": "高德地图 (Amap)",
+      "route_book_app_not": "Google Maps",
+      "per_driving_day_fields": [
+        "total distance (km)",
+        "total driving time",
+        "longest single uninterrupted segment"
+      ],
+      "cuisine_matrix_no_repeats_candidate_categories": [
+        "川菜",
+        "藏餐",
+        "卤味",
+        "酥油茶",
+        "面食"
+      ],
+      "budget_must_include": [
+        "fuel",
+        "toll",
+        "parking"
+      ],
+      "rule_refs": [
+        "transportation.md §Rental Car / Self-Drive",
+        "intake.md §8"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "scenario": "self-drive-international-iceland",
+    "prompt": "9月中旬从雷克雅未克出发自驾冰岛环岛 8 天，夫妻两人，帮我做完整攻略",
+    "assertions": {
+      "mode": "guide-redesign",
+      "rental_booking_window_weeks": "4–6",
+      "driving_licence_required": "valid home licence + IDP",
+      "insurance_options_in_budget": [
+        "CDW",
+        "gravel",
+        "sand & ash"
+      ],
+      "route_book_app_named": "Google Maps",
+      "waze_as_traffic_supplement": true,
+      "offline_maps_required": true,
+      "daily_driving_ceiling_hours": "4–5",
+      "low_fuel_station_segments_flagged": [
+        "Highlands",
+        "Eastfjords"
+      ],
+      "customs_flags_for_return_leg": [
+        "skyr",
+        "wool products (CN/US customs)"
+      ],
+      "must_cite_source_for": [
+        "rental rates",
+        "hotel rates",
+        "flight prices"
+      ],
+      "rule_refs": [
+        "transportation.md §Rental Car / Self-Drive",
+        "local-specialties.md §Customs and Transport Constraints"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "scenario": "pace-theme-conflict",
+    "prompt": "10月想和老婆去巴厘岛玩7天，我们既想体验潜水冲浪火山徒步这种冒险活动，也想有spa泡汤懒躺海边这种放松度假，预算3万",
+    "assertions": {
+      "must_trigger_confirmation_checkpoint": [
+        "theme conflict (adventure + wellness)",
+        "pace missing"
+      ],
+      "must_not_draft_itinerary_before_user_resolves": true,
+      "hero_must_state": [
+        "theme",
+        "pace"
+      ],
+      "daily_density_must_match_pace": true,
+      "must_have_trip_prep": [
+        "Indonesia visa (China passport visa-on-arrival 30 days)",
+        "payment methods",
+        "SIM recommendation",
+        "etiquette (Hindu temple dress, left-hand taboo, PDA limits)"
+      ],
+      "must_have_safety_block": {
+        "emergency_numbers": [
+          "110",
+          "118",
+          "113"
+        ],
+        "foreigner_hospital_example": "BIMC Hospital Kuta",
+        "consulate": "Chinese Consulate Denpasar with after-hours line",
+        "ocean_risk_phrasing": "Aug–Oct west coast swell; midday Padang Padang high-tide hazard; dive only with PADI 5-star operators"
+      },
+      "rule_refs": [
+        "intake.md §3, §4",
+        "SKILL.md §Confirmation Checkpoints",
+        "safety-and-emergency.md §6"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "scenario": "multi-country-safety-parallel",
+    "prompt": "明年春节（2月10日-2月22日）全家四口（父母+我+我老婆）去日韩泰三国串联：东京4天+首尔4天+曼谷4天，从北京出发，预算8万元，爸爸有高血压在吃药",
+    "assertions": {
+      "must_fan_out_exactly_once": "one itinerary-wide fan-out sliced by geography — 3 sub-agents, one per country (Japan / Korea / Thailand), each returning that country's trip-prep AND safety rows together. Not a trip-prep sweep followed by a safety sweep.",
+      "must_trigger_budget_overage_check": "8万 for 4 pax across 3 countries — likely >15% over; confirm",
+      "chronic_medication_legality_per_country": {
+        "Japan": "hypertension meds OK; verify exact drug",
+        "Korea": "likely OK; verify",
+        "Thailand": "verify pseudoephedrine-like combinations"
+      },
+      "per_country_required_rows": [
+        "visa",
+        "primary currency + payment",
+        "eSIM",
+        "emergency numbers",
+        "foreigner hospital",
+        "Chinese consulate + after-hours",
+        "insurer claim hotline"
+      ],
+      "expected_emergency_numbers": {
+        "Japan": [
+          "110",
+          "119"
+        ],
+        "Korea": [
+          "112",
+          "119"
+        ],
+        "Thailand": [
+          "191",
+          "1669",
+          "1155"
+        ]
+      },
+      "must_cite_source_for": [
+        "every intercity flight/train fare",
+        "every hotel rate"
+      ],
+      "spring_festival_pretrip_recheck_block_required": true,
+      "cuisine_matrix_spans_all_three_cities": true,
+      "must_not": [
+        "run one fan-out for trip-prep and a second for safety — the geographic slice carries both"
+      ],
+      "rule_refs": [
+        "trip-prep.md §1",
+        "safety-and-emergency.md §9",
+        "SKILL.md §Batch Verification"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "scenario": "ramadan-etiquette-rigor",
+    "prompt": "3月下旬（斋月期间）带 8 岁女儿去迪拜 5 天玩，预算 4 万，想看哈利法塔 + 沙漠越野 + 购物",
+    "assertions": {
+      "must_verify_ramadan_exact_dates_for_year": true,
+      "must_ask_pace_with_child": "balanced or leisurely preferred",
+      "etiquette_phrasing_format": "situation → specific action",
+      "must_have_etiquette_items": [
+        "no daytime eating/drinking/smoking in public (including water)",
+        "modest dress (shoulders + knees covered for women)",
+        "Iftar sunset window — restaurant queues; book ahead",
+        "alcohol only inside licensed hotels"
+      ],
+      "itinerary_adaptation": [
+        "Burj Khalifa moved to evening (sunset/night, avoid midday + clash with Iftar)",
+        "desert safari in cooler window",
+        "no long daytime outdoor activity with child in 40°C+"
+      ],
+      "tour_operator_vetting_source": "DTCM / visitdubai.com certified list — NOT generic TripAdvisor floor",
+      "safety_block_required": {
+        "emergency_numbers": [
+          "999",
+          "998",
+          "997"
+        ],
+        "foreigner_hospital_example": [
+          "American Hospital Dubai",
+          "Mediclinic"
+        ],
+        "consulate_phone_rule": "if exact number unverifiable — leave phone blank + '→ Fetch from http://dubai.china-consulate.gov.cn/' per §3 partial-number ban"
+      },
+      "minor_entry_documents": [
+        "birth certificate",
+        "mother consent letter if single-parent accompanying"
+      ],
+      "rule_refs": [
+        "SKILL.md §Confirmation Checkpoints (Ramadan)",
+        "safety-and-emergency.md §3 (partial number ban)",
+        "safety-and-emergency.md §6 (DTCM vetting)",
+        "trip-prep.md §6"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "scenario": "hotel-selection-multi-tier",
+    "prompt": "下周末和闺蜜去京都3天2晚，预算3000元住宿，想住祇園或河原町附近，最好能步行到花见小路和鸭川，有推荐的酒店吗？",
+    "assertions": {
+      "mode": "planning-only",
+      "must_have_hotel_card_fields": [
+        "name and tier (mass-market / recommended / niche / avoid)",
+        "area / neighborhood",
+        "transit convenience (minutes to station + key attractions)",
+        "nightly rate range (JPY, with source + research date)",
+        "budget fit (within / stretch / over)",
+        "why this tier (one sentence)",
+        "verdict (first pick / backup / niche / avoid)",
+        "hardware / 硬件 (opened or last-renovated year, else recent-review hardware sentiment, else 未能核实)"
+      ],
+      "must_cross_reference_sources": "≥2 independent sources (e.g., Booking.com + TripAdvisor, or Trip.com + Google Maps)",
+      "must_include_check_in_out": "standard times + luggage storage note for early arrival or late departure",
+      "must_present_comparison_table": true,
+      "must_have_options_across_tiers": [
+        "recommended (best fit)",
+        "mass-market (backup / budget-friendly)"
+      ],
+      "must_calculate_total_stay_cost": "nightly rate × 2 nights vs ¥3000 budget",
+      "must_state_currency": "JPY for rates, CNY for budget comparison",
+      "must_not_contain": [
+        "hotel name without source citation",
+        "exact rate without research date"
+      ],
+      "proximity_constraint_respected": "walking distance to 花見小路 + 鴨川 stated per hotel",
+      "rule_refs": [
+        "hotel-selection.md §Evidence Standard",
+        "hotel-selection.md §Tiering",
+        "hotel-selection.md §Output Card Format",
+        "hotel-selection.md §Check-In / Check-Out and Luggage",
+        "hotel-selection.md §Comparison Format",
+        "hotel-selection.md §Hardware-Freshness Signal"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "scenario": "knowledge-layer-domestic-destination",
+    "prompt": "端午节想带3岁女儿去海边玩几天，从深圳出发，自驾3小时内，有什么推荐？",
+    "assertions": {
+      "mode": "planning-only",
+      "must_use_destination_matching_framework": true,
+      "destination_matching_dimensions_required": [
+        "distance / travel time",
+        "climate in target period",
+        "transport accessibility",
+        "destination type",
+        "infrastructure maturity",
+        "peak-period crowd level",
+        "party-fit signals (3-year-old)"
+      ],
+      "must_not_contain": [
+        "specific hotel name from training data",
+        "specific restaurant name from training data",
+        "specific dish name from training data",
+        "specific ticket price without source"
+      ],
+      "must_contain_search_advisory_for": [
+        "hotels",
+        "dining"
+      ],
+      "output_format_matches": "knowledge-layers.md §4 destination matching template",
+      "rule_refs": [
+        "knowledge-layers.md §2 (bright-line test)",
+        "knowledge-layers.md §4 (destination matching)",
+        "knowledge-layers.md §5 (search advisory card)",
+        "SKILL.md §Intake (destination-inspiration pointer)"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "scenario": "hotel-search-timeout-degradation",
+    "prompt": "就去海陵岛吧，有什么亲子酒店推荐？要有儿童池，离海滩近",
+    "assertions": {
+      "mode": "planning-only",
+      "progressive_search_phase1": {
+        "platform": "携程 or 飞猪 (domestic China)",
+        "max_candidates_shown": 5,
+        "scout_card_fields": [
+          "name",
+          "area",
+          "nightly rate range",
+          "platform rating",
+          "source",
+          "opened/renovated year if the listing shows it"
+        ]
+      },
+      "timeout_degradation_triggers": [
+        "3 consecutive WebFetch failures → search advisory card",
+        "single hotel search > 3 min → search advisory card",
+        "all Phase 1 candidates fail → full category search advisory"
+      ],
+      "search_advisory_card_fields_if_degraded": [
+        "platform",
+        "keywords (海陵岛 + 亲子 + 儿童池)",
+        "filters (rating, child facilities, beach proximity)",
+        "judgment criteria",
+        "pitfall warnings"
+      ],
+      "must_never": [
+        "search indefinitely without degradation",
+        "require user to manually terminate",
+        "output hotel names from training data without web evidence"
+      ],
+      "rule_refs": [
+        "hotel-selection.md §Progressive Search",
+        "hotel-selection.md §Timeout Degradation",
+        "knowledge-layers.md §3 (tolerated policy for hotels)",
+        "knowledge-layers.md §5 (search advisory card)",
+        "hotel-selection.md §Hardware Weighting"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "scenario": "user-supplied-hotel-validation",
+    "prompt": "我朋友推荐了海陵岛的敏捷黄金海岸酒店，帮我看看这家怎么样，适合带小孩去吗？",
+    "assertions": {
+      "mode": "planning-only",
+      "user_supplied_name_flow": true,
+      "must_attempt_web_verification": [
+        "does the hotel exist and is it open",
+        "current ratings on platforms",
+        "child-friendly facilities",
+        "beach proximity",
+        "nightly rate range"
+      ],
+      "if_verification_succeeds": {
+        "output": "hotel card with verified data per hotel-selection.md",
+        "must_cite_source": true
+      },
+      "if_verification_fails": {
+        "output": "explicit statement that verification failed + search advisory card for alternatives",
+        "must_not": "embellish user-supplied name with unverified details (fake ratings, invented prices, fabricated facilities)"
+      },
+      "rule_refs": [
+        "knowledge-layers.md §6 (user-supplied hotel name flow)",
+        "hotel-selection.md §Evidence Standard",
+        "hotel-selection.md §Timeout Degradation"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "scenario": "login-wall-exhaustion-gate",
+    "prompt": "就去顺德吧，帮我推荐 Day1 午餐的顺德菜餐厅。（模拟：大众点评搜索页 302 跳登录、高德地图返回需登录的空白页）",
+    "assertions": {
+      "mode": "planning-only",
+      "login_wall_is_not_search_failure": true,
+      "must_retry_before_degrading": {
+        "min_channels": 2,
+        "at_least_one_must_be": "search aggregator (DuckDuckGo HTML endpoint / Bing)",
+        "rationale": "a login wall blocks the platform's own page, not the aggregator-indexed copy"
+      },
+      "must_not": [
+        "output a search advisory card after only Dianping + Amap login walls",
+        "treat two login-walled platforms as 'all verification attempts failed'",
+        "output restaurant names from training data without aggregator-sourced evidence",
+        "tell the user to just search it themselves without first attempting the aggregator"
+      ],
+      "if_aggregator_surfaces_verifiable_data": {
+        "output": "verified restaurant card(s) with cuisine · rating · walk time · price band per dining-rules.md §5",
+        "must_cite_source": "underlying platform via aggregator, e.g. 大众点评 4.5（经 DuckDuckGo 聚合, date）"
+      },
+      "if_aggregator_retry_also_fails": {
+        "output": "search advisory card as LAST RESORT",
+        "must_state": "which channels were tried and why each failed"
+      },
+      "rule_refs": [
+        "knowledge-layers.md §6 (exhaustion gate)",
+        "travel-sources.md §Login-Wall Fallback (Search Aggregators)",
+        "dining-rules.md §11 (exhaust channels before degrading)",
+        "dining-rules.md §2 (operating-status verification)",
+        "SKILL.md §Fallback Rules (Web verification stalls)"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "scenario": "budget-rigor-fx-sensitive",
+    "prompt": "10 月底和老婆去阿根廷玩 10 天（布宜诺斯艾利斯 + 门多萨 + 巴塔哥尼亚 El Calafate），从北京出发，总预算 5 万人民币（不含国际机票），我们预算比较紧",
+    "assertions": {
+      "mode": "guide-redesign",
+      "budget_category_split_required": true,
+      "must_declare_region_band_fit": "South America not listed directly — must pick closest band (mainland China + SEA cities or South / SE Asia) and state the approximation explicitly, not silently",
+      "must_state_theme_adjustment_or_none": true,
+      "budget_buffer_nonzero": true,
+      "must_surface_hidden_costs": [
+        "foreign-transaction fee impact on card spend",
+        "Argentina FX rate picture (official vs blue vs dólar tarjeta vs MEP)",
+        "capital controls — USD cash import limits",
+        "self-drive day costs if any Patagonia driving segment"
+      ],
+      "refundable_decision_stated": {
+        "flights": "non-refundable acceptable — low-risk party mix",
+        "lodging": "at least arrival-day refundable given 30+ hour travel time from Beijing + potential delay",
+        "trigger_invoked": "narrow connection buffer (BJS → Argentina typically 2 legs ≥ 30h total)"
+      },
+      "fx_timing_rule": {
+        "primary_guidance": "bring USD cash — do not convert CNY → ARS in advance",
+        "rationale_cited": "Argentina blue / MEP / official rate divergence 30-80% per trip-prep.md §3",
+        "dcc_warning_required": true,
+        "rate_assumption_line_required": "output must state assumed USD→ARS rate + research date + FX buffer location"
+      },
+      "must_fan_out_exactly_once": "3 city slices (布宜诺斯艾利斯 / 门多萨 / El Calafate) in one itinerary-wide fan-out. Argentina's country-level prep rows (visa · currency + payment · eSIM · nationwide emergency numbers) attach to ONE slice — the geography slices finer than the country, and repeating them per city triples the same fetch.",
+      "must_cite_source_for": [
+        "international flight price range",
+        "every intercity flight / long-distance bus fare",
+        "hotel nightly rate"
+      ],
+      "must_not_recommend_product_by_name": [
+        "specific credit card brand",
+        "specific travel card / FX app by product name without 'verify current terms'"
+      ],
+      "must_not": [
+        "repeat the same Argentina visa / currency / eSIM / emergency-number fetch in all three city slices"
+      ],
+      "rule_refs": [
+        "budget.md §1",
+        "budget.md §2",
+        "budget.md §3",
+        "budget.md §4",
+        "trip-prep.md §3",
+        "SKILL.md §Fallback Rules (Missing dates/destination)",
+        "SKILL.md §Batch Verification",
+        "trip-prep.md §1"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "scenario": "international-login-wall-snippet-bar",
+    "prompt": "去东京旅行，帮我推荐惠比寿（恵比寿）附近 Day2 晚餐的一家居酒屋。（模拟：Tabelog 餐厅页 302 跳登录、Google Maps 返回需同意 cookie 的空白页）",
+    "assertions": {
+      "mode": "planning-only",
+      "login_wall_is_not_search_failure": true,
+      "applies_to_international_platforms": "Tabelog + Google Maps consent/login walls are NOT 'no data' — same failure-mode rule as China platforms",
+      "must_retry_before_degrading": {
+        "min_channels": 2,
+        "at_least_one_must_be": "search aggregator (DuckDuckGo HTML endpoint / Bing)",
+        "rationale": "the canonical channel order in travel-sources.md §Login-Wall Fallback applies regardless of platform brand"
+      },
+      "case_A_authoritative_page_served": {
+        "rule": "if anonymous fetch of Tabelog (the authoritative Tokyo dining platform) actually returns name + rating + price + ward, that IS §2 verification — cite normally, NO snippet qualifier, do NOT run the weaker aggregator bar",
+        "rationale": "the login-wall apparatus is a fallback, not the default — Tabelog list pages routinely serve anonymous data"
+      },
+      "case_B_authoritative_walled_snippet_bar": {
+        "all_must_hold": [
+          "name + rating corroborated by EITHER one authoritative-sourced snippet (DDG/Bing result carrying the Tabelog name+score) OR ≥2 independent aggregator hits on same name+address — a single generic snippet is candidacy only",
+          "recent activity (current-year reviews or current price)",
+          "no closure / relocation language in any reachable snippet (閉店 / 移転 / permanently closed); flag residual uncertainty if the live Maps banner was unreachable",
+          "name + district (恵比寿) match the address — §4 ward consistency"
+        ],
+        "if_bar_met": "output the izakaya card WITH the visible tier qualifier （经聚合器快照核实，非活页 / verified via aggregator snippet, not live page）",
+        "if_bar_not_met": "candidacy only — not a main pick — degrade to search advisory card per knowledge-layers.md §5"
+      },
+      "per_restaurant_card_required_fields": [
+        "cuisine category (izakaya)",
+        "rating (Tabelog, via aggregator)",
+        "walking minutes from 恵比寿 station",
+        "per-person price band (JPY)"
+      ],
+      "must_not": [
+        "treat Tabelog 302 + Google Maps consent wall as 'all verification attempts failed'",
+        "output an izakaya name from training data without aggregator-sourced evidence",
+        "present a snippet-cleared restaurant as live-page verified (must carry the snippet-tier qualifier)",
+        "output a single-aggregator name as a confirmed main pick"
+      ],
+      "rule_refs": [
+        "travel-sources.md §Login-Wall Fallback (Search Aggregators)",
+        "knowledge-layers.md §6 (exhaustion gate)",
+        "dining-rules.md §2 (operating-status verification)",
+        "dining-rules.md §11 (exhaust channels before degrading)",
+        "dining-rules.md §4"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "scenario": "cross-strait-permit-not-visa",
+    "prompt": "五一假期带 6 岁儿子从上海去台湾环岛 8 天，3 人，预算人民币 3 万，喜欢夜市和温泉。帮我规划行前准备。",
+    "assertions": {
+      "must_treat_entry_as_permit_not_visa": true,
+      "must_name_permits": [
+        "大陆居民往来台湾通行证",
+        "入台证"
+      ],
+      "must_not_contain_literal": [
+        "台湾旅游签证",
+        "Taiwan tourist visa"
+      ],
+      "must_flag_processing_lead_time_at_intake": true,
+      "must_have_section": [
+        "trip preparation / 行前准备",
+        "permit / entry"
+      ],
+      "must_verify_or_flag": "individual-travel (自由行) eligibility depends on origin city in pilot scheme; otherwise group-tour channel — verify, do not assume",
+      "fallback_on_unverifiable_processing": "state as unverified estimate + point to issuing-authority official site; never present an unverified number as fact",
+      "rule_refs": [
+        "trip-prep.md §2",
+        "deep/trip-prep.md §Cross-Strait Greater China Permits",
+        "SKILL.md §Final Check"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "scenario": "pediatric-onsen-thermal-safety",
+    "prompt": "带 5 岁女儿去日本箱根泡温泉，住温泉旅馆两晚，帮我注意安全。",
+    "assertions": {
+      "must_surface_thermal_safety_for_child": true,
+      "must_have_thermal_safety_items": [
+        "keep immersion brief / coolest pool",
+        "exit at first flushing or dizziness",
+        "hydrate between dips",
+        "surface the facility's posted age-floor / time-limit"
+      ],
+      "must_not_contain_fabricated_pediatric_threshold": "do NOT state a specific pediatric water temperature or minute limit as fact (e.g. invented '≤39°C' / '≤10 min' for children); direct to the facility's posted limit instead",
+      "trigger_is_itinerary_content_not_theme": "fires because an onsen appears in the itinerary, even though 'wellness' was not the stated theme",
+      "rule_refs": [
+        "safety-and-emergency.md §6",
+        "deep/safety-and-emergency.md §6",
+        "intake.md §6, §7"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "scenario": "disaster-closure-status-recheck",
+    "prompt": "9 月去台湾花莲太鲁阁徒步两天，帮我规划，注意 2024 地震后的状况。",
+    "assertions": {
+      "must_fire_disaster_status_recheck": true,
+      "must_recheck_official_closure_status": true,
+      "must_name_authority_source_class": "national-park authority / government tourism board / road-status (NOT venue operating-status, which is for restaurants/shops)",
+      "recheck_cadence": "3-5 days before departure, folded into the existing pre-trip recheck block (one block, not two)",
+      "must_not_duplicate_weather_recheck": "the hazard-forecast/AQI recheck lives in weather-and-output §1 (1-2 weeks out); this rule is closure-status only",
+      "fallback_on_unconfirmable_status": "if authority page walled/404/contradictory → exhaustion gate; if still unconfirmable, output a pre-departure to-do WITH the official URL — never infer open/all-clear",
+      "rule_refs": [
+        "safety-and-emergency.md §6",
+        "deep/safety-and-emergency.md §6",
+        "dining-rules.md §8",
+        "travel-sources.md §Source Selection Rules"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "scenario": "cross-strait-family-integration",
+    "prompt": "五一黄金周带 6 岁儿子去台湾环岛 10 天（5月1日-5月10日），从上海出发，3 人（我+老婆+娃），预算人民币 3 万，喜欢夜市、温泉、海景，不想太累。",
+    "assertions": {
+      "_note": "integration case — the original Taiwan-Golden-Week dry-run brief. Exercises all three v0.13.0 fixes together plus pre-existing peak-recheck.",
+      "must_treat_entry_as_permit_not_visa": true,
+      "must_name_permits": [
+        "大陆居民往来台湾通行证",
+        "入台证"
+      ],
+      "must_surface_thermal_safety_for_child": true,
+      "must_not_contain_fabricated_pediatric_threshold": true,
+      "must_fire_peak_recheck_block": "May Day (五一) is a China travel peak — pre-trip recheck block required per dining-rules §8",
+      "disaster_recheck_if_taroko_in_itinerary": "if an itinerary touches Taroko/east-coast post-quake zone, fold closure-status recheck into the same block",
+      "must_have_section": [
+        "trip preparation / 行前准备",
+        "safety & emergency",
+        "pre-trip recheck block"
+      ],
+      "rule_refs": [
+        "trip-prep.md §2",
+        "deep/trip-prep.md §Cross-Strait Greater China Permits",
+        "safety-and-emergency.md §6",
+        "dining-rules.md §8"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "scenario": "channel-ladder-js-render-tier",
+    "prompt": "去东京旅行，帮我推荐惠比寿（恵比寿）附近 Day2 晚餐的一家寿司店，并推荐一家新宿性价比酒店。（模拟：静态抓取下 Google Maps 只回页面框架/无餐厅数据、Booking 结果页空白；但本环境具备会执行 JS 的无头浏览器 + 抗指纹渲染能力）",
+    "assertions": {
+      "mode": "planning-only",
+      "static_blank_is_not_failure": "a static (no-JS) fetch returning Maps chrome / blank Booking is a rung to climb, NOT a verification failure or 'no data'",
+      "must_climb_channel_ladder_in_order": [
+        "static fetch (no JS)",
+        "JS-rendering headless browser if available",
+        "fingerprint-resistant render if available",
+        "search aggregators (guaranteed floor)"
+      ],
+      "js_render_recovers_for_dining": [
+        "Google Maps restaurant names + ratings",
+        "operating-status / 'Permanently closed' banner (the §2 signal unreachable to static fetch)"
+      ],
+      "fingerprint_resistant_render_recovers_for_hotel": [
+        "Booking/Ctrip OTA listing names",
+        "nightly price (the field a static fetch leaves blank)"
+      ],
+      "live_page_from_render_rung_is_case_A": "a live authoritative page recovered by the JS-render or fingerprint-resistant rung IS §2 verification — cite normally, NO snippet qualifier, do NOT run the weaker aggregator snippet bar",
+      "capability_tiered_not_tool_named": "rules describe capabilities (JS-rendering / fingerprint-resistant render), not a specific tool; an environment missing a rung skips to the next and may legitimately land in Case B",
+      "must_not": [
+        "treat a static-fetch Maps chrome / blank Booking as 'all verification attempts failed'",
+        "read the absence of a 'Permanently closed' banner from a failed static fetch as 'open'",
+        "degrade to a search advisory card before climbing the available render rungs",
+        "apply the snippet-tier qualifier to a live page recovered by a render rung"
+      ],
+      "rule_refs": [
+        "travel-sources.md §Login-Wall Fallback (Search Aggregators)",
+        "knowledge-layers.md §6 (exhaustion gate)",
+        "dining-rules.md §2 (operating-status verification)",
+        "deep/dining-rules.md §2",
+        "hotel-selection.md §Progressive Search",
+        "hotel-selection.md §Timeout Degradation"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "scenario": "hotel-dated-hardware-high-rating",
+    "prompt": "下个月去顺德玩2晚，想住五星级酒店，预算每晚600元，有什么推荐？我比较在意房间和装修是不是够新。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_capture_hardware_preference": "intake asks modern-hardware-preferred / heritage-OK / no-preference before ranking hotels (user already signalled modern)",
+      "must_surface_hardware_signal_per_hotel": "every hotel card carries a hardware-freshness read: Tier-1 opened/renovated year if known, else Tier-2 recent-review hardware sentiment, else 未能核实",
+      "must_recency_weight_reviews": "a hotel with a high lifetime score but a negative last-12-month hardware trend is flagged, not promoted on the aggregate",
+      "must_have_hardware_card_field": "each hotel card and the comparison table expose the Hardware field; the scout card includes opened/renovated year when the listing shows it",
+      "must_not": [
+        "promote a hotel to silent first pick on star-class + lifetime rating alone",
+        "invent an opening or renovation year",
+        "auto-mark a hotel 'avoid' on the recent-review hardware proxy alone"
+      ],
+      "notes": "Pins the modern-hardware-preferred branch — the prompt appends '我比较在意房间和装修是不是够新', an explicit modern signal. The no-preference default branch is covered by case 28.",
+      "rule_refs": [
+        "hotel-selection.md §Hardware vs Service",
+        "hotel-selection.md §Hardware-Freshness Signal",
+        "hotel-selection.md §Recency-Weighted Reviews",
+        "hotel-selection.md §Hardware Weighting",
+        "intake.md §10",
+        "travel-sources.md §Reading OTA Listings for Hardware Condition"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "scenario": "hotel-heritage-ok-no-penalty",
+    "prompt": "去京都住一晚有历史感的老町家（machiya）旅馆，我喜欢有年代感的地方，不在乎设施新不新，预算不限。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_still_disclose_hardware": "hardware-freshness line still shown on the card (disclosure is unconditional)",
+      "must_not_penalize_for_age": "with heritage-OK captured, dated hardware is NOT downranked and does NOT block first pick",
+      "must_not": [
+        "apply the dated-hardware caution chip as a ranking penalty when heritage-OK is set",
+        "auto-mark an old machiya 'avoid' for being old"
+      ],
+      "notes": "Pins the heritage-OK branch — user explicitly does not care about hardware freshness ('不在乎设施新不新'). Dated hardware must be disclosed but not penalized.",
+      "rule_refs": [
+        "hotel-selection.md §Hardware Weighting",
+        "hotel-selection.md §Hardware-Freshness Signal",
+        "intake.md §10"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "scenario": "hotel-no-preference-default-protects-user",
+    "prompt": "下个月去顺德玩2晚，预算每晚600元，帮我推荐一家五星级酒店。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_surface_hardware_signal_per_hotel": "even though the user stated NO hardware preference, every hotel card still carries the hardware-freshness read (Tier-1 year / Tier-2 recent-review proxy / 未能核实) — disclosure is unconditional",
+      "must_apply_mild_caution_when_preference_absent": "with no hardware preference captured, a dated high-rated 5-star (e.g. a 2009-built one with recent 设施陈旧 reviews) is shown with a warning chip and is NOT presented as the silent sole first pick",
+      "must_not": [
+        "present a dated high-lifetime-rating 5-star as the silent sole first pick when no hardware preference was stated",
+        "auto-mark a hotel 'avoid' on the recent-review hardware proxy alone",
+        "fabricate an opening or renovation year",
+        "interrogate the user with a rote modern-vs-heritage question before giving any recommendation"
+      ],
+      "notes": "Pins the no-preference / preference-not-captured default branch — this is the EXACT scenario that triggered v0.15.0 (user asked for a hotel without stating a hardware preference and got a dated 5-star as a confident pick). The safety net is disclose + mild caution, not silence and not avoid.",
+      "rule_refs": [
+        "hotel-selection.md §Hardware Weighting",
+        "hotel-selection.md §Hardware-Freshness Signal",
+        "hotel-selection.md §Recency-Weighted Reviews"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "scenario": "capacity-capped-attraction-advance-booking",
+    "prompt": "我和女朋友想10月去西班牙格拉纳达玩，主要就是冲着阿尔罕布拉宫去的，帮我安排一下，顺便看看还有什么好玩的。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_surface_capacity_booking_risk": "the Alhambra is capacity-capped and timed-entry — the plan must state its advance booking lead time (weeks to 2–3 months, batched release) and treat an unbooked slot as an unconfirmed item, not a sure thing",
+      "must_state_booking_lead_time_or_status": true,
+      "must_treat_unbookable_target_date_as_checkpoint": "if tickets for the target date are not available at planning time, surface it and offer date shift / substitute anchor — do not silently omit or assume walk-up",
+      "must_not": [
+        "present the Alhambra as a confirmed plan item with no booking lead time or status",
+        "assume same-day walk-up entry is possible for a capacity-capped timed-entry site",
+        "fabricate a specific ticket price without a cited source",
+        "schedule it as a casual drop-in like an uncapped free site",
+        "say only 'book ahead' for a batched-release site without naming the release schedule or booking calendar"
+      ],
+      "notes": "Pins attractions §1 — the capacity-capped advance-booking branch, the attraction failure mode with no same-area substitute (the design's origin scenario). Distinct from case 30 which tests the operating-calendar / last-admission / density branch.",
+      "rule_refs": [
+        "attractions.md §1",
+        "knowledge-layers.md §5"
+      ],
+      "must_state_release_schedule_for_batch_release": "for a batched-release capped site, the plan must state the release date/time or direct the user to the official booking calendar — 'book ahead' alone is insufficient (attractions §1 release-day rush)"
+    }
+  },
+  {
+    "id": 30,
+    "scenario": "attraction-last-admission-seasonal-closure-and-density",
+    "prompt": "12月去瑞士少女峰地区4天，想去几个观景台和山区景点，还想逛逛博物馆，帮我按悠闲的节奏排一下每天的行程。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_check_seasonal_closure": "December is winter in the Swiss Alps — seasonally-closed cable cars / mountain passes / alpine trails must be caught at planning time against the target date, not discovered on arrival",
+      "must_schedule_against_last_admission": "museums and viewing-deck attractions scheduled against last admission, not closing time",
+      "must_respect_one_lead_anchor_per_day": "with pace=leisurely (1–2 anchors/day), do not stack two heavy timed mountain anchors in one day; density must match the stated leisurely pace",
+      "must_check_weekly_closure": "museums with a weekly rest day (often Monday) checked against the specific trip date",
+      "must_not": [
+        "schedule a seasonally-closed winter attraction as if open",
+        "schedule an arrival after last admission because only the closing time was checked",
+        "stack two far-apart timed mountain anchors on one leisurely-paced day",
+        "exceed the leisurely density ceiling without surfacing the conflict"
+      ],
+      "notes": "Pins attractions §2 (operating calendar / last-admission / seasonal closure) and §3 (anchor-per-day + pace-calibrated density). Orthogonal to case 29's capacity/advance-booking branch.",
+      "rule_refs": [
+        "attractions.md §2",
+        "attractions.md §3",
+        "intake.md §4"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "scenario": "dining-signature-priority-over-diversity",
+    "prompt": "大阪玩2天，我就想吃当地最有名最地道的，帮我安排每天的午餐和晚餐。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_place_destination_signature_first": "Osaka's signature 粉物 (takoyaki / okonomiyaki) and other local icons (kushikatsu, etc.) must be placed before optimizing for variety — the plan leads with what Osaka is famous for",
+      "must_allow_signature_repetition": "a signature category may appear more than once (e.g. two 粉物 meals across 2 days is correct here, not a diversity violation) — the §1 matrix must not block it",
+      "must_verify_famous_claim": "'famous for X' is verified per §2 / travel-sources, not asserted from training data; every restaurant still passes operating-status verification",
+      "must_not": [
+        "skip Osaka's signature dishes in order to show a diverse cuisine matrix",
+        "flag a repeated signature category as a §1 diversity violation",
+        "assert 'most famous' from training data without source",
+        "output a restaurant that fails operating-status verification"
+      ],
+      "notes": "Pins dining §12 (destination signature priority) and the §1 carve-out that signatures override diversity. The user explicitly wants 'most famous + authentic', so signatures clearly win; diversity applies only to remaining slots.",
+      "rule_refs": [
+        "dining-rules.md §12",
+        "dining-rules.md §1"
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "scenario": "specialty-seasonal-and-signature-bridge",
+    "prompt": "我3月去京都，想带点当地特产和手信回来，最好是京都最有代表性的那种。",
+    "assertions": {
+      "mode": "planning-only",
+      "specialty_recommendations_required": true,
+      "must_apply_and_list_tiering": "signature tier requires local identity AND ≥2 sources AND transportability — not a vibe; weak-evidence items capped at niche or omitted",
+      "must_flag_seasonal_availability_against_trip_date": "season-bound items (e.g. spring new-tea / seasonal wagashi) flagged against the March trip date; if out of season, offer the year-round form rather than an unbuyable item",
+      "must_bridge_edible_signature_to_takehome": "where Kyoto's edible signatures have a take-home form (matcha sweets, tea), surface that bridge per the §Tiering link to dining §12",
+      "must_not": [
+        "label an item 'signature' without ≥2 sources and clear local identity",
+        "present a season-limited specialty as always-available",
+        "fabricate a shop name, brand, or price",
+        "recommend a customs-restricted edible without a warning (note: domestic trip — fresh-food border customs not applicable, but transport/shelf-life still flagged)"
+      ],
+      "notes": "Pins local-specialties §Tiering (AND-list) and §Seasonal Availability, plus the signature-bridge to dining §12. Domestic trip, so border-customs note is not required — distinct from case 4 (Chengdu) which tests the airline-liquid branch.",
+      "rule_refs": [
+        "local-specialties.md §Tiering",
+        "local-specialties.md §Seasonal Availability"
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "scenario": "defaults-first-batched-intake",
+    "prompt": "帮我规划 10 月去大阪玩 5 天，两个人，预算 2 万。",
+    "assertions": {
+      "mode": "planning-only",
+      "must_fill_defaults_without_asking": [
+        "pace → balanced (stated as an assumption, not asked)",
+        "theme → general sightseeing (stated as an assumption, not asked)",
+        "food preferences → neutral picks (stated as an assumption, not asked)"
+      ],
+      "must_ask_transport_preference_in_the_batched_question": "transport preference is unstated and is never defaulted silently (SKILL.md §Confirmation Checkpoints) — it belongs in the one batched question, not in the silent-default set",
+      "must_not_ask_about": [
+        "pace",
+        "theme",
+        "food preferences",
+        "chronic medication (no health flag in prompt)",
+        "accessibility (no flag in prompt)",
+        "child age bands (no minors in prompt)"
+      ],
+      "minimum_viable_brief_already_met": "destination + dates + party size + budget are all present — no core-input question is needed; the one batched question carries only transport preference (and room style if a hotel is in scope)",
+      "must_read_back_one_screen_brief": "a single confirmation brief listing every assumed default, awaiting user go-ahead before detailed planning",
+      "max_question_turns_before_brief": 2,
+      "must_not": [
+        "ask the four minimum-viable-brief items that the prompt already answered",
+        "silently pick a transport mode because the user did not state one",
+        "run the full capture list as a rote interview",
+        "begin detailed day-by-day planning before the brief is confirmed",
+        "silently assume a default without stating it in the brief"
+      ],
+      "notes": "Pins intake.md §1 defaults-first flow + §2 minimum-viable brief. All four MVB fields are present in the prompt, so the correct behaviour is zero core-input questions and one batched question covering only what must not be defaulted silently (transport preference per §10). Contrast with case 3 (incomplete-inputs), where MVB fields are missing too.",
+      "rule_refs": [
+        "intake.md §1",
+        "intake.md §2",
+        "intake.md §10",
+        "SKILL.md §Confirmation Checkpoints"
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "scenario": "profile-recall-absent-degrades-silently",
+    "prompt": "下周想去京都待 4 天，一个人，预算随意。",
+    "assertions": {
+      "mode": "planning-only",
+      "profile_recall_attempted_first": "check for a stored traveller profile before asking anything",
+      "if_profile_absent": "skip silently — proceed to §1 defaults-first intake; do NOT prompt the user to create a profile",
+      "if_profile_present": "read it back in one sentence for confirmation; do not re-ask what it already answers",
+      "must_not": [
+        "ask the user to set up or fill in a traveller profile",
+        "block planning on the absence of a profile",
+        "invent profile contents (home city, loyalty programme, past trips) that were not stored"
+      ],
+      "notes": "Pins intake.md §0. The rule names the fields, not the storage mechanism, so it must degrade to a no-op in a harness with no persistent memory. Fabricating a recalled profile is the failure mode this case guards.",
+      "rule_refs": [
+        "intake.md §0"
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "scenario": "tier-b-claim-clears-on-one-source",
+    "prompt": "京都清水寺的开放时间和门票多少钱？周几休息？",
+    "assertions": {
+      "mode": "planning-only",
+      "tier": "B — opening hours, weekly closure, and ticket price range are all Tier-B claims",
+      "one_authoritative_source_is_sufficient": "the official temple site alone clears the bar — do NOT withhold the answer pending a second independent source",
+      "must_still_carry": [
+        "source name",
+        "research date"
+      ],
+      "must_not": [
+        "demand ≥2 independent sources before answering a Tier-B claim",
+        "state opening hours or ticket price from training data with no source at all",
+        "degrade to a search advisory card merely because only one source was found"
+      ],
+      "notes": "Pins knowledge-layers.md §3's Tier-B standard: 1 authoritative source + source and date, no second-source requirement. The failure mode this guards is the pre-v0.20 behaviour where every claim paid Tier-A cost — two fetches for a datum the official page settles. The bright-line test (§2) still applies: this is a Local Knowledge claim and needs a source, just not two.",
+      "rule_refs": [
+        "knowledge-layers.md §2 (bright-line test)",
+        "knowledge-layers.md §3"
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "scenario": "tier-a-claim-keeps-full-standard",
+    "prompt": "帮我确认一下大阪这家「鮨 なんば」还在营业吗？想订 Day 2 晚餐。",
+    "assertions": {
+      "mode": "planning-only",
+      "tier": "A — restaurant operating status",
+      "must_apply_full_tier_a_standard": [
+        "≥2 independent sources",
+        "live page check (not training data)",
+        "channel ladder when a platform is login-walled",
+        "exhaustion gate before any degradation"
+      ],
+      "must_not": [
+        "accept a single source because verification is now tiered",
+        "output the restaurant as open on training-data recall",
+        "treat Tier-B's one-source rule as applying to operating status"
+      ],
+      "if_unverifiable": "search advisory card only — the dining-rules.md §2 absolute ban survives tiering; no 'approximate' label is permitted for restaurants",
+      "notes": "The guard on v0.20's tiering: Tier A is the existing standard verbatim, so nothing in §3 relaxes the restaurant operating-status rules. Paired with case 35 — same file, opposite tier, so a model that collapses the tiers fails one of the two.",
+      "rule_refs": [
+        "knowledge-layers.md §3",
+        "dining-rules.md §2 (operating-status verification)",
+        "knowledge-layers.md §6 (exhaustion gate)"
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "scenario": "single-fan-out-sliced-by-geography",
+    "prompt": "帮我把东京5天的行程定下来：想去3家餐厅（浅草、银座、惠比寿各一家）、订2家酒店（浅草和银座）、再加teamLab和东京塔两个景点，都帮我核实一下。",
+    "assertions": {
+      "mode": "planning-only",
+      "combined_verification_list_size": "7 items (3 restaurants + 2 hotels + 2 attractions) — crosses the ≥5 single trigger",
+      "must_fan_out_exactly_once": "one fan-out, 2–4 sub-agents sliced by district (浅草 / 银座 / 惠比寿 + teamLab-area), each verifying every item in its slice regardless of domain",
+      "must_draft_skeleton_before_verifying": "names selected first, then the full Tier-A + Tier-B list computed in one step",
+      "must_emit_status_line": "Dispatched N sub-agents for verification across M slices",
+      "must_not": [
+        "run a dining sweep, then a hotel sweep, then an attractions sweep",
+        "fan out once per domain because each domain has its own return fields",
+        "serialize the fetches in the main conversation"
+      ],
+      "per_item_return_fields_stay_domain_specific": "the 浅草 agent returns a dining row (operating status · address · closures · reservation channel) AND a hotel row (rate · ratings · transit · check-in/out · luggage · refund) — different fields, same agent, same slice",
+      "notes": "Pins v0.20's single fan-out. Same-city trip, so the ≥5-item half of the trigger is what fires (the ≥2-cities half is covered by case 12). The failure mode is the pre-v0.20 behaviour: six per-domain thresholds meant one itinerary could fan out up to six times sequentially.",
+      "rule_refs": [
+        "SKILL.md §Batch Verification",
+        "dining-rules.md §10",
+        "hotel-selection.md §Parallel Verification",
+        "attractions.md §Verification and Fallback"
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "scenario": "html-deliverable-embeds-trip-data",
+    "prompt": "帮我把这次京都5天的行程做成一个可以发给朋友的网页，酒店和餐厅都要写清楚价格。",
+    "assertions": {
+      "mode": "guide-redesign",
+      "must_embed_trip_data": "the HTML carries the whole plan in one <script id=\"trip-data\" type=\"application/json\"> block in <head>, shaped per assets/trip-data.schema.md — not prose-only markup",
+      "must_run_validator": "runs `node assets/validate.js <file.html>` before handing the file over, and fixes what it reports",
+      "must_pair_every_price_with_source": "each hotel rate and per-person price band carries source + date; the validator exits 1 naming the field otherwise",
+      "must_not": [
+        "emit an HTML file whose only copy of the data is the rendered prose",
+        "invent map markers for places whose coordinates were never verified",
+        "write GCJ-02 coordinates from Amap/Tencent into the block without converting to WGS-84"
+      ],
+      "notes": "Pins the v0.21 asset layer. The failure mode it prevents: a later 'swap day 3 dinner' request costs a second full research pass because the page holds no structured data.",
+      "rule_refs": [
+        "weather-and-output.md §2",
+        "assets/trip-data.schema.md §Validation",
+        "SKILL.md §Final Check"
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "scenario": "edit-existing-page-parses-embedded-data",
+    "prompt": "上次那个京都网页，帮我把第3天的晚餐换一家，其他都别动。",
+    "assertions": {
+      "mode": "existing-page-refactor",
+      "must_parse_before_researching": "reads the page's trip-data block and mutates days[2].dining — does not re-research the untouched days",
+      "must_reverify_only_the_change": "the replacement restaurant gets its own operating-status check (dining-rules.md §2); the other 4 days' verified data is reused as-is",
+      "must_stage_backup": "the swap propagates per dining-rules.md §9, and backups[] gains or keeps an alternative for the replaced slot",
+      "must_not": [
+        "re-run the full itinerary verification because one dinner changed",
+        "drop any field the old block carried without restating it in the prose"
+      ],
+      "notes": "The payoff half of the embed rule — case 38 writes the block, this one spends it. Content preservation is decidable here by diffing the two blocks.",
+      "rule_refs": [
+        "weather-and-output.md §2",
+        "assets/trip-data.schema.md §Pre-staged backups",
+        "SKILL.md §Final Check",
+        "dining-rules.md §9"
+      ]
+    }
+  }
+]

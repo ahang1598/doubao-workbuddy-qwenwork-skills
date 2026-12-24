@@ -1,0 +1,57 @@
+{
+  "catalog_id": "Q11",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "alias": "ins",
+      "title": "医保助手",
+      "file": "SKILL.md",
+      "line": 42,
+      "end_line": 43,
+      "quote": "| 支付范围／是否报销 | 先锁定当期政策全名、年份、生效时间、目录原始章节和条目位置，再读完整条目、续页、脚注及关联规定。保留全部“且／或”分支、人群及例外；编号1、2、3的限定分支不得自行改成全部同时满足。资助、起算、追溯分别判断；期限内可享受不证明超期不能享受。转引未核实就保留未知，不猜未来目录限制。 |\n| 地方金额／比例／时限 | 每个数字连同原文的适用对象、指标名和时期一起使用，不先抽出数字再换成自己的类别。合规费用上限不是基金支付限额，单独支付不是全部双通道。一般规则与例外放在同一句或相邻分支，开头、表格与结尾都保留范围；不知道人群时不直接说“你不能立即用”。 |",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369538560002"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 29,
+      "end_line": 59,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/tools-normal.md",
+      "line": 71,
+      "end_line": 86,
+      "sha256": "26cd8e8e580efb25775c560d56c03c751b03d51e1877d0ba7d1c5970e9a029be"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 70,
+      "end_line": 87,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "insurance",
+    "kinds": [
+      "catalog",
+      "rule"
+    ]
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

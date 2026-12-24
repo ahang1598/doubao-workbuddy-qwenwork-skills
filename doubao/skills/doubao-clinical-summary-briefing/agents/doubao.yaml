@@ -1,0 +1,5 @@
+interface:
+  display_name: "临床总结与医学汇报"
+  short_description: "面向医护人员，生成病历分析总结、临床案例报告、护理、文献及工作汇报PPT或总结文档"
+  default_prompt: >-
+    使用 $doubao-clinical-summary-briefing 整理病例、教学、文献或工作资料：明确目标、受众与原始事实，按需补充证据，生成汇报PPT、总结文档或完整医学教案；教案先列大纲再用 Word 成稿，独立表格可用 Sheet。

@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索集采与公开采购中选信息"
+  short_description: "查询目标药械的公开采购、挂网、中选和执行信息。，保留事实来源、任务边界与必要待核信息。"

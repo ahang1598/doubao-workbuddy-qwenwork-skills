@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24
+  },
+  "audioMode": "silent",
+  "segments": [
+    {
+      "id": "first-generated-sequence",
+      "frames": 48,
+      "layers": [
+        {
+          "type": "sequence",
+          "pattern": "renders/first/frame-%06d.png",
+          "startNumber": 0,
+          "sourceStartFrame": 0,
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "id": "second-generated-sequence",
+      "frames": 48,
+      "layers": [
+        {
+          "type": "sequence",
+          "pattern": "renders/second/frame-%06d.png",
+          "startNumber": 0,
+          "sourceStartFrame": 0,
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "opacity": 1
+        }
+      ]
+    }
+  ],
+  "audio": [],
+  "renderProfile": {
+    "mode": "final"
+  }
+}

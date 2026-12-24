@@ -1,0 +1,61 @@
+{
+  "brand": "通用",
+  "language": "zh",
+  "segments": {
+    "min_seconds": 2.0,
+    "max_seconds": 3.0,
+    "one_selling_point_per_segment": true,
+    "keep_anchor_voice_only": true,
+    "drop_voiceover": true
+  },
+  "highlight_scoring": {
+    "min_confidence": 0.6,
+    "hook_keywords": ["吊牌价", "到手价", "原价", "折扣", "折后", "立减", "券后", "秒杀价", "特价", "便宜"],
+    "selling_point_keywords": ["面料", "材质", "版型", "工艺", "成分", "含绒量", "尺码", "穿搭", "百搭", "显瘦", "透气", "保暖", "加厚", "新款", "纯棉", "羊毛", "羽绒"],
+    "exclude_keywords": ["宝宝们", "左上角", "关注", "点赞", "扣公屏", "来了来了"],
+    "risk_keywords": ["全网最低", "穿十年", "绝对", "第一", "治疗", "抗癌", "减肥功效", "药妆", "医美级", "一次见效", "100%", "替代人工", "一键搞定", "保值增值"],
+    "notes": "关键词按品牌/类目替换；语义层（LLM）负责判断卖点是否完整、是否构成有效钩子；risk_keywords 命中的段标注不丢弃，确认节点由用户拍板"
+  },
+  "assembly": {
+    "total_max_seconds": 12.0,
+    "speed": 1.2,
+    "xfade_seconds": 0.2,
+    "cover_seconds": 0.5,
+    "ending_seconds": 0.5,
+    "structure": "hook_first（默认：封面0.5s(可选)+钩子3s+讲款8~9s+封底0.5s(可选)；素材无清晰价格钩子时用 selling_first 卖点前置，不强套钩子）"
+  },
+  "subtitles": {
+    "enabled": true,
+    "position": "bottom_center",
+    "font": "Noto Sans CJK SC",
+    "font_size": 16,
+    "primary_color": "&H00FFFFFF",
+    "outline_color": "&H00000000",
+    "highlight_color": "&H0000F0FF",
+    "highlight_scale": 1.15,
+    "avoid_covering_anchor": true,
+    "bottom_margin_ratio": 0.12
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "libx264",
+    "crf": 20,
+    "audio_codec": "aac",
+    "audio_bitrate": "128k"
+  },
+  "optional": {
+    "cover_image": null,
+    "ending_image": null,
+    "bgm_file": null,
+    "bgm_volume": 0.15,
+    "mosaic_regions": []
+  },
+  "platforms": {
+    "douyin": {"max_seconds": 12, "focus": "追热点，钩子前置，前3秒决定完播率"},
+    "shipinhao": {"max_seconds": 12, "focus": "引流直播间，价格钩子+品牌质感"},
+    "xiaohongshu": {"max_seconds": 30, "focus": "种草，卖点穿搭完整性优先，可放宽时长"},
+    "tmall": {"max_seconds": 15, "focus": "即买即走，价格与行动指令清晰"}
+  }
+}

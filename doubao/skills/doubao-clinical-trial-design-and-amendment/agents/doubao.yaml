@@ -1,0 +1,4 @@
+interface:
+  display_name: "临床实验设计与修订"
+  short_description: "复用已有检索、证据、统计和绘图Skill，整合并核验临床方案"
+  default_prompt: "使用 $doubao-clinical-trial-design-and-amendment，根据所附材料和本次任务范围交付临床方案或配套文书；按任务读取随包已有Skill，记录证据覆盖、核对适用标准和口径，复算并检查实际成品的一致性。"

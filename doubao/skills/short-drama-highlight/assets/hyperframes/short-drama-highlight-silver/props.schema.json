@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "短剧高光·亮银模板参数",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "剧名",
+      "default": "《剧名占位》",
+      "maxLength": 40
+    },
+    "titleOffsetY": {
+      "type": "number",
+      "title": "剧名上下偏移（%）",
+      "description": "按画布高度的百分比调整剧名位置。0 保持原位，负数上移，正数下移。",
+      "default": 0,
+      "minimum": -35,
+      "maximum": 15
+    },
+    "titleDurationMs": {
+      "type": "integer",
+      "title": "剧名显示时长（毫秒）",
+      "description": "-1 为入场后保持至合成结束，0 为全程隐藏，正整数为从剧名入场起计算的显示时长（毫秒）。",
+      "default": -1,
+      "minimum": -1
+    },
+    "badgeDurationMs": {
+      "type": "integer",
+      "title": "角标显示时长（毫秒）",
+      "description": "-1 为入场后显示到合成结束，0 为全程隐藏，正整数为从该元素入场起计算的显示时长（毫秒）。",
+      "default": -1,
+      "minimum": -1
+    },
+    "disclaimerDurationMs": {
+      "type": "integer",
+      "title": "提示语显示时长（毫秒）",
+      "description": "-1 为入场后显示到合成结束，0 为全程隐藏，正整数为从该元素入场起计算的显示时长（毫秒）。",
+      "default": -1,
+      "minimum": -1
+    },
+    "duration": {
+      "title": "总时长（ms）",
+      "default": 30000,
+      "minimum": 1,
+      "type": "integer",
+      "description": "合成总时长（毫秒）。默认 30000 ms，可按成片长度填写任意正整数毫秒。"
+    },
+    "width": {
+      "title": "宽度",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4096,
+      "default": 720,
+      "description": "Pixel width of the exported video. Set data-width in props.html."
+    },
+    "height": {
+      "title": "高度",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4096,
+      "default": 1280,
+      "description": "Pixel height of the exported video. Set data-height in props.html."
+    }
+  }
+}

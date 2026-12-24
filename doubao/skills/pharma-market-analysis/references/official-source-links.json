@@ -1,0 +1,132 @@
+{
+  "basis_date": "2026-11-09",
+  "source_sop": "药品与医疗器械市场调研SOP_20261109.docx",
+  "source_share": "https://chatgpt.com/s/cx_6af1ccfc7220819198e11e59ceb298ba",
+  "usage": "来源发现目录；不代表本环境已连通全部来源，也不支持产品级结论；运行时核现行覆盖与具体原文",
+  "links": [
+    {
+      "title": "CDE 官方栏目与平台入口",
+      "url": "https://www.cde.org.cn/"
+    },
+    {
+      "title": "药物临床试验登记与信息公示平台",
+      "url": "https://www.chinadrugtrials.org.cn/"
+    },
+    {
+      "title": "NMPA 政务服务窗口",
+      "url": "https://www.nmpa.gov.cn/zwfwqjd/index.html?type=pc"
+    },
+    {
+      "title": "CMDE 公开技术审评报告示例",
+      "url": "https://www.cmde.org.cn/directory/web/cmde/images/1672129333230094960.pdf"
+    },
+    {
+      "title": "NLM About ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/about-site/about-ctg"
+    },
+    {
+      "title": "ClinicalTrials.gov Glossary",
+      "url": "https://clinicaltrials.gov/study-basics/glossary"
+    },
+    {
+      "title": "ClinicalTrials.gov API 文档与版本接口",
+      "url": "https://clinicaltrials.gov/data-api/api"
+    },
+    {
+      "title": "WHO ICTRP Search Portal",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/the-ictrp-search-portal"
+    },
+    {
+      "title": "EMA Clinical Trials Information System",
+      "url": "https://www.ema.europa.eu/nl/node/70294"
+    },
+    {
+      "title": "EMA EudraCT 官方说明",
+      "url": "https://eudract.ema.europa.eu/index.html"
+    },
+    {
+      "title": "FDA About Drugs@FDA",
+      "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/about-drugsfda"
+    },
+    {
+      "title": "FDA Drugs@FDA Data Files",
+      "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files"
+    },
+    {
+      "title": "FDA Orange Book Data Files",
+      "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files"
+    },
+    {
+      "title": "FDA Purple Book",
+      "url": "https://purplebooksearch.fda.gov/"
+    },
+    {
+      "title": "FDA Medical Device Databases",
+      "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/medical-device-databases"
+    },
+    {
+      "title": "FDA 关于器械 Registered 与 Certified 的解释",
+      "url": "https://www.fda.gov/medical-devices/consumers-medical-devices/are-there-fda-registered-or-fda-certified-medical-devices-how-do-i-know-what-fda-approved"
+    },
+    {
+      "title": "FDA Premarket Approval",
+      "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-approval-pma"
+    },
+    {
+      "title": "FDA About MAUDE",
+      "url": "https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/about-manufacturer-and-user-facility-device-experience-maude-database"
+    },
+    {
+      "title": "European Commission EUDAMED Overview",
+      "url": "https://health.ec.europa.eu/medical-devices-eudamed/overview_en"
+    },
+    {
+      "title": "European Commission 药品法律框架",
+      "url": "https://health.ec.europa.eu/medicinal-products/legal-framework-governing-medicinal-products-human-use-eu_en"
+    },
+    {
+      "title": "国家医保局 药品目录管理规章",
+      "url": "https://www.nhsa.gov.cn/attach/0/bab0c20ab5604f69ab84ae22ab520274.pdf"
+    },
+    {
+      "title": "国家医保局 药品价格与招采政策",
+      "url": "https://www.nhsa.gov.cn/art/2026/4/14/art_53_20215.html"
+    },
+    {
+      "title": "市场监管总局 医疗器械注册与备案管理办法",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_568880e3ee344c45b38d073bba1c53ad.html"
+    },
+    {
+      "title": "中国政府采购网 成交公告入口",
+      "url": "https://www.ccgp.gov.cn/cggg/zygg/cjgg/index.htm"
+    },
+    {
+      "title": "IARC Global Cancer Observatory",
+      "url": "https://gco.iarc.who.int/today/en/dataviz/"
+    },
+    {
+      "title": "CNIPA 专利检索与审查系统官方说明",
+      "url": "https://www.cnipa.gov.cn/attach/0/369cd15a0593492388cd32ea7f1000c0.pdf"
+    },
+    {
+      "title": "SEC EDGAR Application Programming Interfaces",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "title": "NCBI Entrez Programming Utilities",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK25501/"
+    },
+    {
+      "title": "ClinicalTrials.gov API Version",
+      "url": "https://clinicaltrials.gov/api/v2/version"
+    },
+    {
+      "title": "FDA Approved Cellular and Gene Therapy Products",
+      "url": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products"
+    },
+    {
+      "title": "FDA Device Approvals and Clearances",
+      "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/device-approvals-and-clearances"
+    }
+  ]
+}

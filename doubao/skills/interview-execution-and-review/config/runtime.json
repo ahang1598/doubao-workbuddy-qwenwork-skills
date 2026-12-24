@@ -1,0 +1,124 @@
+{
+  "skill_id": "interview-execution-and-review",
+  "version": "1.1.0",
+  "contract_version": "4.2",
+  "primary_artifact": "InterviewExecutionPacket",
+  "modes": [
+    "outbound_intention",
+    "schedule_ops",
+    "prep_materials",
+    "write_evaluation",
+    "single_review",
+    "multi_review_portrait",
+    "process_review"
+  ],
+  "internal_states": [
+    "ready",
+    "degraded",
+    "intake_required",
+    "confirmation_required",
+    "routed",
+    "stopped"
+  ],
+  "user_visible_internal_fields": false,
+  "intake": {
+    "blocking": [
+      "subject_or_batch_ref",
+      "requested_action"
+    ],
+    "max_clarifying_questions": 3
+  },
+  "permissions": {
+    "read": [
+      "schedule",
+      "resume_detail_single",
+      "transcript",
+      "evaluation",
+      "outbound_record"
+    ],
+    "write_or_send": [
+      "outbound_call",
+      "schedule_change",
+      "interview_notice",
+      "evaluation_writeback",
+      "candidate_stage_move"
+    ],
+    "confirmation_required": true,
+    "idempotency_required": true,
+    "completion_evidence_required": true
+  },
+  "evidence_policy": {
+    "states": [
+      "verified",
+      "single_source",
+      "weak_signal",
+      "unknown",
+      "invalid",
+      "contaminated"
+    ],
+    "unknown_conservation": true,
+    "material_cutoff_must_be_explicit_or_unknown": true,
+    "material_timestamps_not_rewritable": true,
+    "transcript_excerpt_requires_scope_note": true,
+    "estimates_not_quotable_as_facts": true,
+    "cross_dimension_attribution_required": true,
+    "independent_submission_required": true,
+    "protected_attribute_use": "forbidden",
+    "private_inputs_not_searchable": [
+      "resume",
+      "interview_feedback",
+      "transcript",
+      "job_scorecard",
+      "candidate_stage"
+    ]
+  },
+  "rubric_policy": {
+    "weights_thresholds_and_vetoes_require_sources": true,
+    "authorization_required": true,
+    "freeze_before_interview": true,
+    "single_question_not_sufficient_for_overall_decision": true,
+    "protected_attributes_excluded_from_questions_and_matching": true,
+    "no_score_change_instruction_before_alignment": true,
+    "no_merged_conclusion_while_dispute_open": true
+  },
+  "deterministic_tool": {
+    "path": "scripts/interview_evidence_tool.py",
+    "schema_version": "hr-interview-evidence-tool/2.0",
+    "performs_external_actions": false,
+    "compact_fields": [
+      "schema_version",
+      "status",
+      "counts",
+      "unknowns",
+      "source_index",
+      "gate_results",
+      "artifact_paths",
+      "full_sha256"
+    ]
+  },
+  "search": {
+    "default": "off",
+    "implementation": "none_in_package",
+    "public_search_cannot_replace_private_evidence": true
+  },
+  "delivery": {
+    "inline_primary_artifact": true,
+    "artifact_index_required": true,
+    "forbid_internal_process_in_user_output": true,
+    "first_sentence_is_deliverable": true,
+    "no_repeated_conclusions": true,
+    "only_narrate_verified_actions": true,
+    "target_chars": {
+      "direct": 1800,
+      "brief": 4200,
+      "full": 8000
+    },
+    "compression_order": [
+      "conclusion",
+      "evidence",
+      "usable_artifact",
+      "critical_gaps",
+      "appendix"
+    ]
+  }
+}

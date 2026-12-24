@@ -1,0 +1,43 @@
+{
+  "available": {
+    "outfit": {
+      "name": "穿搭",
+      "styles": [
+        "格纹造型拆解",
+        "剪贴手账"
+      ],
+      "module_id": "self-media-outfit-module",
+      "module_version": "2.18.0"
+    },
+    "travel": {
+      "name": "旅行",
+      "styles": [
+        "原色摄影杂志",
+        "旅行剪贴手记"
+      ],
+      "module_id": "self-media-travel-module",
+      "module_version": "0.19.0"
+    },
+    "food": {
+      "name": "美食",
+      "styles": [
+        "实拍食谱",
+        "实拍拼图",
+        "插画食谱",
+        "奶油柔影"
+      ],
+      "module_id": "self-media-food-module",
+      "module_version": "0.15.0"
+    },
+    "emotion": {
+      "name": "情感",
+      "styles": [
+        "留白对话漫画",
+        "温暖生活绘本",
+        "纸上手写"
+      ],
+      "module_id": "self-media-emotion-module",
+      "module_version": "0.6.3"
+    }
+  }
+}

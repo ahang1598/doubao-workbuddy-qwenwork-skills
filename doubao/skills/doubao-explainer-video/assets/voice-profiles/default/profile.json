@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "bundled-doubao-voice",
+  "label": "讲解旁白固定音色（豆包原始参考）",
+  "tool": {
+    "name": "audio_to_audio_plus",
+    "documentedVersion": "1.0.2",
+    "runtimeScope": "unverified"
+  },
+  "preferredReferenceIds": [
+    "doubao"
+  ],
+  "backupReferenceIds": [],
+  "references": [
+    {
+      "id": "doubao",
+      "file": "reference-doubao.m4a",
+      "originalFilename": "豆包.m4a",
+      "sha256": "da94666273173edc268af156a83979ffb9032bfd701fdeeb8f730dc29adc4be5",
+      "bytes": 991681,
+      "codec": "AAC-LC",
+      "sampleRateHz": 48000,
+      "channels": 8,
+      "channelLayout": "7.1",
+      "decodedDurationSec": 30.292
+    }
+  ],
+  "selection": {
+    "status": "explicit_user_fixed",
+    "referenceId": "doubao",
+    "confirmedOn": "2026-10-27",
+    "reason": "讲解类视频及混合视频中的讲解段落，旁白固定使用本 skill 提供的 reference-doubao.m4a 作为唯一声音参考。",
+    "priority": "不得改用其他 profile、参考录音、多个参考混用或备用声音；参考暂不可用时停止配音，不以普通 TTS 替代。",
+    "defaultScope": "explanatory_and_mixed_video_narration",
+    "referencePolicy": "保留原始文件及其 SHA-256。仅在服务确有需要时，可由本固定参考转换格式或声道；转换副本须记录来源，不得替换原件或改变声音来源。"
+  },
+  "validation": {
+    "localDecode": "previously_passed",
+    "referenceUploaded": false,
+    "generationTested": false,
+    "voiceSimilarityListened": false,
+    "localDecodeNote": "源材料记录完整解码成功，并有FFmpeg的7.1布局解释警告。保留参考原件，当前服务对8声道的接受情况尚未验证。"
+  },
+  "packaging": {
+    "copyReferencesIntoGeneratedProjects": false
+  }
+}

@@ -1,0 +1,139 @@
+/* 狗不扯蛋专题研究 · 图表运行时样式
+   只作用于 .fig 内部，不改变网页模板的刊头、章卡和正文。 */
+
+.fig{position:relative;min-width:0}
+.fig .ck-canvas{position:relative;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.fig .ck-canvas>svg{display:block;width:100%;height:auto;min-width:620px}
+/* 柱状、饼图等直接放在 .fig-canvas 里，不套 .ck-canvas；
+   窄屏要能在图内横滑，否则整页会跟着被撑宽。 */
+.fig .fig-canvas{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.fig .fig-canvas>svg{display:block;width:100%;height:auto;min-width:620px}
+.fig .ck-kline .ck-canvas>svg{min-width:660px}
+.fig .ck-3dwrap{overflow:hidden}
+.fig .ck-3dwrap>svg{min-width:0}
+.fig .ck-3d{position:relative;width:100%;aspect-ratio:880 / 500}
+.fig .ck-3dhint{position:absolute;right:8px;bottom:6px;z-index:2;font-size:10px;
+  color:#6B7A89;background:rgba(255,255,255,.86);padding:2px 6px;border:1px solid #EDF1F4}
+@media (max-width:640px){.fig .ck-3dhint{font-size:9px;right:4px;bottom:2px;padding:1px 4px}}
+
+/* 头部统计与区间按钮 */
+.fig .ck-khead{margin:0 0 4px}
+.fig .ck-stats{display:flex;flex-wrap:wrap;gap:3px 16px;padding:7px 10px;margin:0 0 6px;
+  background:#F5F6F7;border-left:2px solid #002960}
+.fig .ck-chip{font-size:11px;line-height:1.7;color:#6B7A89;white-space:nowrap}
+.fig .ck-chip b{color:#002960;font-weight:600;margin-right:5px}
+.fig .ck-ktools{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  flex-wrap:wrap;margin:2px 0 4px}
+.fig .ck-mal{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#6B7A89}
+.fig .ck-ma i{display:inline-block;width:10px;height:2px;margin-right:4px;vertical-align:middle}
+
+/* 悬停读数 */
+.fig .ck-tip{position:absolute;z-index:40;pointer-events:none;background:#fff;
+  border:1px solid #DDE1E6;border-top:2px solid #002960;box-shadow:0 6px 22px rgba(21,50,79,.14);
+  padding:8px 10px;font-size:11px;line-height:1.65;color:#1F2E3A;max-width:290px;
+  font-variant-numeric:tabular-nums}
+.fig .ck-tip .tt{font-size:11px;color:#002960;font-weight:600;margin-bottom:3px}
+.fig .ck-tip .r{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+.fig .ck-tip .r b{font-weight:600;color:#15324F}
+.fig .ck-tip .up{color:#B3272D}
+.fig .ck-tip .down{color:#1E7A5A}
+.fig .ck-tip .muted{color:#6B7A89}
+.fig .ck-tip p.geo{margin:3px 0 5px;font-size:11px;line-height:1.7;color:#41525F;
+  white-space:normal;max-width:236px}
+
+/* 缩放提示与悬停高亮 */
+.fig .ck-zhint{font-size:10px;line-height:1.6;color:#8A98A6;text-align:right;
+  margin:0 2px 2px 4px;letter-spacing:.02em}
+.fig .ck-axis-note{font-size:10px;line-height:1.6;color:#8A98A6;margin:2px 0 0}
+.fig .ck-el{transition:opacity .12s ease}
+.fig .ck-el.ck-on{stroke:#002960;stroke-width:1.4}
+.fig .ck-el:focus-visible{outline:none;stroke:#00A9F4;stroke-width:1.8}
+
+/* 时间线 */
+.fig .ck-timeline{position:relative;margin:6px 0 2px;padding-left:30px}
+.fig .ck-timeline::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;
+  width:1px;background:#DDE1E6}
+.fig .ck-tl-item{position:relative;border-bottom:1px solid #EDF1F4}
+.fig .ck-tl-item:last-child{border-bottom:0}
+.fig .ck-tl-item summary{list-style:none;cursor:pointer;display:grid;
+  grid-template-columns:84px minmax(0,1fr) 18px;gap:10px;align-items:baseline;
+  padding:11px 0 11px 2px}
+.fig .ck-tl-item summary::-webkit-details-marker{display:none}
+.fig .ck-tl-item summary:focus-visible{outline:2px solid #00A9F4;outline-offset:2px}
+.fig .ck-tl-dot{position:absolute;left:-25px;top:17px;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2px solid #00478E;box-sizing:border-box}
+.fig .ck-tl-item[open] .ck-tl-dot{background:#002960;border-color:#002960}
+.fig .ck-tl-date{font-size:11px;color:#00478E;letter-spacing:.03em;white-space:nowrap}
+.fig .ck-tl-title{font-size:13px;line-height:1.55;color:#15324F;font-weight:600}
+.fig .ck-tl-ico{font-size:15px;color:#AFC1D6;text-align:right;line-height:1}
+.fig .ck-tl-ico::before{content:"＋"}
+.fig .ck-tl-item[open] .ck-tl-ico::before{content:"－"}
+.fig .ck-tl-detail{padding:0 0 14px 94px;font-size:12.5px;line-height:1.85;color:#41525F}
+.fig .ck-tl-detail p{margin:0}
+
+/* 传导链：阶段条 + 详情面板 */
+.fig .ckflow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:4px 0 0;
+  border-top:2px solid #002960;border-bottom:1px solid #DDE1E6;
+  border-right:1px solid #E4E9EF;background:#FBFCFD}
+.fig .ckflow-step{position:relative;border-right:1px solid #EDF1F4;transition:background .15s}
+.fig .ckflow-step:last-child{border-right:0}
+/* 环节之间的箭头：说明这是传导关系，不是并列的标签页 */
+.fig .ckflow-step:not(:last-child)::before{content:"\203A";position:absolute;right:-4px;
+  bottom:6px;font-size:15px;line-height:1;color:#B9C6D3;z-index:2}
+.fig .ckflow-step.on{background:#F2F6FB}
+.fig .ckflow-step.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;
+  height:2px;background:#00A9F4}
+.fig .ckflow-hd{display:block;width:100%;text-align:left;border:0;background:none;
+  padding:12px 14px 14px;font-family:inherit;cursor:pointer;color:inherit}
+.fig .ckflow-hd:focus-visible{outline:2px solid #00A9F4;outline-offset:-2px}
+.fig .ckflow-num{display:block;font-size:9.5px;letter-spacing:.16em;color:#8FA3B6;
+  margin-bottom:7px;font-variant-numeric:tabular-nums}
+.fig .ckflow-step.on .ckflow-num{color:#00A9F4}
+.fig .ckflow-title{display:block;font-size:12.5px;line-height:1.5;color:#41525F;font-weight:600}
+.fig .ckflow-step.on .ckflow-title{color:#002960}
+.fig .ckflow-panel{margin:10px 0 2px;padding:12px 14px;background:#F5F6F7;
+  border-left:2px solid #002960;min-height:58px}
+.fig .ckflow-panel-h{margin:0 0 4px;font-size:11px;color:#00478E;letter-spacing:.04em}
+.fig .ckflow-panel-b{margin:0;font-size:12.5px;line-height:1.85;color:#1F2E3A}
+.fig .ck-chain-note{font-size:10.5px;color:#6B7A89;margin:8px 0 0}
+
+/* 地理图 / 关系图 */
+.fig .ck-figwrap{position:relative}
+/* 三维气泡拖动旋转时，别把图上的文字拖成选中状态 */
+.fig .ck-3d{-webkit-user-select:none;user-select:none}
+.fig .ck-geo{cursor:pointer}
+.fig .ck-geo:hover{stroke:#00A9F4;stroke-width:2.4}
+.fig .ck-node{cursor:pointer;outline:none}
+.fig .ck-node-box{transition:stroke .15s,stroke-width .15s}
+.fig .ck-node:hover .ck-node-box{stroke:#00A9F4;stroke-width:1.8}
+.fig .ck-node:focus-visible .ck-node-box{stroke:#00A9F4;stroke-width:2}
+.fig .ck-edge{transition:opacity .15s,stroke .15s}
+.fig .ck-edge-hit{cursor:pointer}
+
+.fig .ck-pop{position:absolute;z-index:45;width:272px;max-width:calc(100% - 16px);
+  background:#fff;border:1px solid #DDE1E6;border-top:2px solid #002960;
+  box-shadow:0 10px 30px rgba(21,50,79,.18);padding:13px 15px 14px}
+.fig .ck-pop h4{margin:0 26px 4px 0;font-size:13px;line-height:1.5;color:#002960}
+.fig .ck-pop .k{font-size:9.5px;letter-spacing:.12em;color:#00478E;margin-top:9px}
+.fig .ck-pop p{margin:2px 0 0;font-size:11.5px;line-height:1.7;color:#1F2E3A}
+.fig .ck-pop-x{position:absolute;right:7px;top:4px;border:0;background:none;color:#6B7A89;
+  font-size:19px;line-height:1;cursor:pointer;padding:2px 5px}
+.fig .ck-pop-x:hover{color:#002960}
+
+@media(max-width:720px){
+  .fig .ck-canvas>svg{min-width:560px}
+  .fig .ck-kline .ck-canvas>svg{min-width:600px}
+  .fig .ck-tl-item summary{grid-template-columns:66px minmax(0,1fr) 16px;gap:8px}
+  .fig .ck-tl-detail{padding-left:74px}
+  .fig .ckflow{grid-auto-flow:row}
+  .fig .ckflow-step{border-right:0;border-bottom:1px solid #EDF1F4}
+  .fig .ckflow-step:last-child{border-bottom:0}
+  .fig .ckflow-step.on::after{display:none}
+  .fig .ckflow-hd{padding:10px 12px}
+  .fig .ckflow-num{display:inline-block;margin:0 8px 0 0;font-size:9px}
+  .fig .ckflow-title{display:inline;font-size:12px}
+  .fig .ckflow-panel{padding:10px 12px}
+  .fig .ckflow-panel-b{font-size:12px}
+  .fig .ck-pop{width:226px;padding:11px 12px}
+  .fig .ck-stats{gap:2px 12px}
+}

@@ -1,0 +1,33 @@
+{
+  "openfda": {
+    "name": "OpenFDA",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "Selected US FDA drug and device datasets exposed by openFDA",
+      "evidence_use": "US regulatory records, labels and reports; adverse-event reports do not prove causality or incidence",
+      "china_limit": "仅用于美国监管资料；不代表中国审批、国内说明书、医保或供应状态。"
+    },
+    "cross_reference_caveats": [
+      {
+        "source_id": "drugs-at-fda",
+        "name": "Drugs@FDA",
+        "via": "OpenFDA",
+        "directly_queried": false,
+        "terms_url": "https://open.fda.gov/apis/drug/drugsfda/",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      }
+    ],
+    "licensing": {
+      "license_summary": "FDA-origin public data and API terms",
+      "redistribution_summary": "data is broadly reusable, but avoid implying FDA endorsement and preserve source context",
+      "terms_url": "https://open.fda.gov/apis/authentication/",
+      "upstream_reviewed_on": "2026-09-15"
+    },
+    "verification": "current execution-host public-example smoke on 2026-09-15; not mainland China network certification"
+  }
+}

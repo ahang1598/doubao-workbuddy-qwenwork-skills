@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "outer_x",
+      "value": "2.4",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "x",
+        "frame": "outer",
+        "extent": "gross",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "outer_x"
+      }
+    },
+    {
+      "id": "outer_y",
+      "value": "1.8",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "y",
+        "frame": "outer",
+        "extent": "gross",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "outer_y"
+      }
+    },
+    {
+      "id": "inner_x",
+      "value": "2.0",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "x",
+        "frame": "inner",
+        "extent": "clear",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "inner_x"
+      }
+    },
+    {
+      "id": "inner_y",
+      "value": "1.4",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "y",
+        "frame": "inner",
+        "extent": "clear",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "inner_y"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "perimeter",
+      "expression": "2*(outer_x+outer_y)",
+      "unit": "m",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "perimeter"
+      },
+      "requires": {
+        "outer_y": {
+          "axis": "y",
+          "frame": "outer",
+          "extent": "gross",
+          "role": "outer_y"
+        },
+        "outer_x": {
+          "axis": "x",
+          "frame": "outer",
+          "extent": "gross",
+          "role": "outer_x"
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "expression": "inner_x*inner_y",
+      "unit": "m2",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "area",
+        "role": "opening"
+      },
+      "requires": {
+        "inner_x": {
+          "axis": "x",
+          "frame": "inner",
+          "extent": "clear",
+          "role": "inner_x"
+        },
+        "inner_y": {
+          "axis": "y",
+          "frame": "inner",
+          "extent": "clear",
+          "role": "inner_y"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "P1",
+      "name": "Synthetic component P1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "perimeter",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "P1",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Synthetic component P2",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "opening",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "hole",
+        "revision": "R-A"
+      }
+    }
+  ]
+}

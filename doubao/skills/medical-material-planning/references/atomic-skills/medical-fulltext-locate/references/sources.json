@@ -1,0 +1,68 @@
+{
+  "pmc-oa": {
+    "name": "PMC OA",
+    "enabled": true,
+    "enabled_operations": [
+      "metadata"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open-access subset only; article licenses vary within PMC OA",
+      "redistribution_summary": "full text is reusable only according to each article's specific PMC Open Access license",
+      "terms_url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "upstream_reviewed_on": "2026-08-05"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "ncbi-id-converter": {
+    "name": "NCBI ID Converter",
+    "enabled": true,
+    "enabled_operations": [
+      "convert"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM public-domain utility service",
+      "redistribution_summary": "utility results are broadly reusable; keep article-level identifiers and downstream article licenses distinct",
+      "terms_url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "europe-pmc": {
+    "name": "Europe PMC",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open literature metadata service; article and full-text licenses vary by record",
+      "redistribution_summary": "metadata is broadly reusable, but full text and PDFs remain governed by article-level licenses",
+      "terms_url": "https://europepmc.org/RestfulWebService",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  }
+}

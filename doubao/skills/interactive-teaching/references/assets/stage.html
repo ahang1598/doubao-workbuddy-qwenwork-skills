@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- 课件外壳：标题行读数、实验区、控件行、重置和缩放照这里写。课题是一次函数 y = kx + b。k 用滑块，b 直接拖图中的截距点，示范两种控件；坐标系、图像、关键点用 math.js 的 axes、plot、mark。
+     写完后运行 python3 <skill>/scripts/inline.py page.html -o 成品.html，@inline 标记换成文件全文。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次函数的图像</title>
+<style>/*@inline base.css*/</style>
+</head>
+<body>
+<!--@inline icons.svg-->
+<div class="bd-viewport" id="viewport">
+  <div class="bd-canvas" id="canvas">
+    <header class="bd-titlebar">
+      <h1 class="bd-title" id="title"></h1>
+      <span class="bd-hint" id="hint"></span>
+      <div class="bd-readings">
+        <span class="bd-reading bd-reading-emphasis">
+          <span class="bd-reading-name">与 <span class="bd-var">y</span> 轴交点</span>
+          <span class="bd-reading-value" id="cross"></span>
+        </span>
+        <span class="bd-reading">
+          <span class="bd-reading-name">与 <span class="bd-var">x</span> 轴交点</span>
+          <span class="bd-reading-value" id="root"></span>
+          <span class="bd-state" id="root-state" hidden></span>
+        </span>
+      </div>
+    </header>
+    <main class="bd-stage"><svg id="figure"><g id="scene"></g></svg></main>
+    <footer class="bd-controls">
+      <label class="bd-slider"><span class="bd-slider-name" id="k-name"></span><input id="k" type="range" min="-3" max="3" step="0.5" value="1"><span class="bd-slider-value" id="k-value"></span></label>
+      <div class="bd-actions">
+        <button class="bd-btn" type="button" id="reset"></button>
+      </div>
+    </footer>
+  </div>
+</div>
+<script>/*@inline canvas.js*/</script>
+<script>/*@inline components.js*/</script>
+<script>/*@inline instruments/math.js*/</script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+// 参数表：k 滑块 −3…3 步 0.5 默认 1，临界值 0（步长能落在 0 上）；b 拖图中截距点 −4…4 步 1 默认 2（写在 input 的 value 上和 INIT 里）。
+// 布局按极值：|k| = 3、|b| = 4 时直线很快出框，plot() 在纵轴范围外自动断开。
+var INIT = { b: 2 };
+var state = { b: INIT.b };
+
+// 模型：屏上每个数都从这里来。k = 0 时直线平行于 x 轴，没有 x 轴交点（b = 0 时与 x 轴重合）。
+function model(s, k) {
+  return { k: k, b: s.b, root: k ? -s.b / k : null, kind: k ? 'line' : s.b ? 'parallel' : 'axis' };
+}
+// 解析式文字：y = 2x − 1，k = ±1 不写 1，b = 0 不写
+function equation(k, b) {
+  var kx = k === 0 ? '' : (k === 1 ? '' : k === -1 ? '-' : fmt(k, k % 1 ? 1 : 0)) + 'x';
+  var bs = b === 0 ? '' : (kx ? (b > 0 ? ' + ' : ' - ') + fmt(Math.abs(b)) : fmt(b));
+  return 'y = ' + (kx + bs || '0');
+}
+
+$('title').innerHTML = tex('一次函数 $y = kx + b$ 的图像');
+$('k-name').innerHTML = tex('$k$');
+$('hint').innerHTML = icon('drag') + ' 拖滑块改 k，拖截距点改 b';
+
+var svg = $('figure'), scene = $('scene'), L;
+// 图内控件：截距点只能在 y 轴的 −4…4 上，吸附到整数；约束依赖每次重绘的 L，所以在 draw() 里设
+var cross = handle(svg, 'subject', function (x, y) {
+  state.b = Math.round((L.Y(0) - y) / L.unit);
+  draw();
+}, null, { axis: 'y' });
+
+function draw() {
+  var m = model(state, Number($('k').value));
+  $('k-value').textContent = fmt(m.k, 1);
+  $('cross').textContent = '(0, ' + fmt(m.b) + ')';
+  // 退化状态：读数写「—」，旁边用状态标签说明，不写「x = 无」
+  $('root').textContent = m.root == null ? '—' : '(' + markNum(m.root) + ', 0)';
+  $('root-state').hidden = m.root != null;
+  $('root-state').textContent = m.kind === 'axis' ? '与 x 轴重合' : '平行于 x 轴';
+
+  // 纵轴 −6…6 撑满可用高度；16:9 多出的宽度由 L.view 延长横轴
+  L = fit(svg, [-6, -6, 6, 6]);
+  scene.textContent = '';
+  var A = axes(scene, L);                         // 网格、两轴、刻度，步长自动
+  plot(scene, A, function (x) { return m.k * x + m.b; }, { label: equation(m.k, m.b) });   // 焦点：直线，出框处断开
+  mark(scene, A, [0, m.b], { color: 'subject' });   // 截距点的坐标标签，位置自动避开刻度和直线
+  if (m.root != null) mark(scene, A, [m.root, 0]);
+  cross.at(L.X(0), L.Y(m.b));
+  cross.track([L.X(0), L.Y(-4)], [L.X(0), L.Y(4)]);
+  cross.constrain(onSegment([L.X(0), L.Y(-4)], [L.X(0), L.Y(4)]), snap(L, 1));
+}
+
+$('k').addEventListener('input', draw);
+zoomable(document.querySelector('.bd-stage'));
+resetButton($('reset'), function () { state.b = INIT.b; draw(); });
+fitCanvas($('viewport'), $('canvas'), draw);
+</script>
+</body>
+</html>

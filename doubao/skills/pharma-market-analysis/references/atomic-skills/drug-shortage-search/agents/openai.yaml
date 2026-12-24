@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索药品短缺记录"
+  short_description: "查询公开药品短缺记录与来源所列状态。，保留事实来源、任务边界与必要待核信息。"

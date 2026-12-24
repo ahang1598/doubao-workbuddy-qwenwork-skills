@@ -1,0 +1,68 @@
+{
+  "pubmed": {
+    "name": "PubMed",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM public-domain search and metadata service",
+      "redistribution_summary": "search results are broadly reusable, but article-level abstracts, full text, and downstream reuse still depend on the returned record context",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "upstream_reviewed_on": "2026-04-10"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "europe-pmc": {
+    "name": "Europe PMC",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open literature metadata service; article and full-text licenses vary by record",
+      "redistribution_summary": "metadata is broadly reusable, but full text and PDFs remain governed by article-level licenses",
+      "terms_url": "https://europepmc.org/RestfulWebService",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "pubtator3": {
+    "name": "PubTator3",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NCBI/NLM public-domain annotation service",
+      "redistribution_summary": "results are broadly reusable, but preserve PMID/source provenance and article-level rights separately",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/research/pubtator3/api",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  }
+}

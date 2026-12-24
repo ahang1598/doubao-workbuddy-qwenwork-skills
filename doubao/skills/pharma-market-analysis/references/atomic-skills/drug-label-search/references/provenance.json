@@ -1,0 +1,71 @@
+{
+  "catalog_id": "Q01",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "references/tool-contract.md",
+      "line": 33,
+      "end_line": 34,
+      "quote": "| 中国药品说明书原文 | `seed_medical_search`；Query 必须加入 `filetype:drug` | 核对通用名、剂型、规格、持有人/生产企业、批准文号和修订日期；不同产品或版本不得拼接 |\n| 指南原文 | `seed_medical_search`；Query 必须加入 `filetype:guideline` | 核对标题、发布机构、版本/年份、适用人群和地区；不把解读稿当作原指南 |",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    },
+    {
+      "skill": "doubao-clinical-medication-assistant",
+      "alias": "med",
+      "title": "临床用药",
+      "file": "SKILL.md",
+      "line": 12,
+      "end_line": 13,
+      "quote": "- **药品查询与分析**：通用名、商品名、上市许可持有人/生产企业、剂型规格、获批适应症、用法用量、DDI、禁忌、ADR、妊娠哺乳、儿童老年、肝肾功能、中成药/饮片/方剂、PGx。只展开用户需要的字段；查询多个药品或类别时，用户明确要求的字段须覆盖每个纳入对象，无法核实、不适用或资料不足时明确标注，不能静默省略。\n- **计算复核**：以已核实的方案为前提，算体重剂量、实际制剂体积、给药速率或适用的肾功能指标；输出可供医师/药师复核的剂量建议。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/366633988610"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "file": "references/tool-contract.md",
+      "line": 29,
+      "end_line": 39,
+      "sha256": "46a25eda400224855b3bb583cbc0176b930eb3099d1c97b0e9cfa6438de0934d"
+    },
+    {
+      "skill": "doubao-clinical-medication-assistant",
+      "file": "references/medication-workflows.md",
+      "line": 3,
+      "end_line": 9,
+      "sha256": "7160606bde0b99c64ec36bd6629eac00a4cc7b4582343e7c9e0e5aa62329246c"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "biomedical",
+    "sources": {
+      "dailymed": [
+        "search",
+        "get"
+      ]
+    },
+    "parameter_limits": {}
+  },
+  "local_updates": [
+    {
+      "date": "2026-11-07",
+      "version": "1.0.1-host-search.20261107",
+      "scope": "中国分支按规则实际调用宿主搜索与阅读工具；美国API脚本及原始来源指纹保持原记录",
+      "execution_model": "model invokes real host search/read tools; not a new NMPA database API"
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "basis_date": "2026-11-09",
+  "library": "online-skill-registry",
+  "catalog_sha256": "bf50a20be3b90fbede44252eae3d82cbaacc7618df03fdfab7e4983969855126",
+  "library_skill_count": 112,
+  "skills": [
+    {
+      "id": "V01",
+      "name": "回答中的精确数据图表",
+      "slug": "answer-data-chart",
+      "inputs": "真实数据、指标单位、口径时点、展示宿主",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "不用于地图、原图标注或知识配图；原生 echarts 代码块必须由宿主明确支持。",
+      "tasks": [
+        "visualization",
+        "capacity",
+        "competition",
+        "operating"
+      ],
+      "source_relative_path": "skills/answer-data-chart/SKILL.md",
+      "entry_sha256": "cb652b2cbf3abc4e4914c0a5988af9ee2919b095303fdc5853fa020a6fa33387",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "规模、份额、增速、价格或经营数据需要图表比较",
+      "reason": "与正文共用同口径计算数据；缺失值不置零，宿主须支持对应图表。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-data-chart@1.0.4-citation.20261110.2"
+    },
+    {
+      "id": "V07",
+      "name": "回答中的地理空间地图",
+      "slug": "answer-geospatial-map",
+      "inputs": "用户请求、可信坐标/几何、Spec/Plan或工具任务、允许发布范围",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "依赖 Node.js、浏览器执行环境、地图和CDN服务；本次拆分只做离线校验，不证明网关、发布或地图服务已可用。",
+      "tasks": [
+        "visualization",
+        "competition",
+        "procurement",
+        "operating"
+      ],
+      "source_relative_path": "skills/answer-geospatial-map/SKILL.md",
+      "entry_sha256": "20d6814317380e63a625bc1f284f5c9403832fa023ba9d395be3857e9e56567a",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "区域容量、机构/渠道覆盖或地理分布分析",
+      "reason": "使用真实地点和空间数据；坐标、区域、时间和分母明确，私有数据外发受授权约束。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-geospatial-map@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "V06",
+      "name": "回答中的语义图标与符号",
+      "slug": "answer-icon-visualization",
+      "inputs": "概念/状态清单、已有图标库或品牌规范、目标宿主",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "这是基于 HTML/SVG 和配图规则新增归纳的能力；原包没有独立图标分支或现成图标库，不据此声称附带专用工具。",
+      "tasks": [
+        "visualization",
+        "delivery"
+      ],
+      "source_relative_path": "skills/answer-icon-visualization/SKILL.md",
+      "entry_sha256": "ec7c8ac9872eba01edd9aa6ab711986150c71355da3c7e4c6a11ff641a1d5997",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "少量语义图标确能提高长报告识别效率",
+      "reason": "统一符号及文字标签，不伪造品牌标志或官方认证。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-icon-visualization@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "V04",
+      "name": "回答中的原图证据标注",
+      "slug": "answer-image-annotation",
+      "inputs": "用户原图、问题、可观察证据、可供展示读取的原图地址",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "不重绘证据图；原图不可访问时不伪造 URL、上传或已完成的叠加图。",
+      "tasks": [
+        "visualization",
+        "competition",
+        "procurement"
+      ],
+      "source_relative_path": "skills/answer-image-annotation/SKILL.md",
+      "entry_sha256": "548cebfb5c1e91f0ba03d015230b1aa812356bcd9222b304b4e2fb8877970513",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "竞品图、展会照片或采购截图需要定位证据",
+      "reason": "在原图上标注，不重绘证据、不改变像素比例、不为绕过权限上传。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-image-annotation@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "V03",
+      "name": "回答正文 HTML 可视化",
+      "slug": "answer-interactive-visualization",
+      "inputs": "初始状态、变量范围、状态规则、反馈和目标宿主",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "交互必须增加理解；不把 hover 或装饰动画设为核心答案，不冒充真实 UI 操作结果。",
+      "tasks": [
+        "visualization",
+        "capacity",
+        "priority",
+        "operating"
+      ],
+      "source_relative_path": "skills/answer-interactive-visualization/SKILL.md",
+      "entry_sha256": "7336cbce1042bbb1bea17eb754e4c78c8c468a1366d96208a887ddc5c622a87f",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "市场容量敏感性、适应症排序或情景假设需要交互",
+      "reason": "显式参数、公式和假设，保留静态结果；只做有信息增益的交互。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-interactive-visualization@1.1.1-inline-renderer.20261112"
+    },
+    {
+      "id": "V05",
+      "name": "回答中的生成式知识配图",
+      "slug": "answer-knowledge-illustration",
+      "inputs": "已确认正文、事实与可见文字、配图范围、风格、允许重绘的参考图",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "不承担精确数据、真实位置、地图、原图证据或严格几何；不用于海报、头像、照片和纯艺术创作。",
+      "tasks": [
+        "visualization"
+      ],
+      "source_relative_path": "skills/answer-knowledge-illustration/SKILL.md",
+      "entry_sha256": "4148c1b0c5098a29f8ad11f429989d3ef6d0452a5f656c1d3dbdcc31f8e08455",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "需要解释性知识配图且已有事实与正文",
+      "reason": "仅为说明内容；不冒充临床影像、真实产品图、检测结果或数据证据。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-knowledge-illustration@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "V02",
+      "name": "回答中的静态结构图解",
+      "slug": "answer-structure-diagram",
+      "inputs": "已核实节点、关系与方向、核心结论、目标宿主",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "不把装饰卡片当图解；真实地理底图、精确数据和生成式配图按各自能力处理。",
+      "tasks": [
+        "visualization",
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/answer-structure-diagram/SKILL.md",
+      "entry_sha256": "74c1403470fb7219eb5c6d80156b9f68b3c2c30468f387e3c0dd0b78e552ccd3",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "患者路径、渠道链、竞争关系或机制需要结构图",
+      "reason": "节点、连线、方向均有依据，不把相关画成因果。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "answer-structure-diagram@1.0.4-html-integrity.20261111"
+    },
+    {
+      "id": "Q09",
+      "name": "核验书目信息与转换文献标识",
+      "slug": "bibliographic-identity-verify",
+      "inputs": "已知文献标识或题名、待核题录字段",
+      "outputs": "准确题录、标识对应、日期精度、冲突/未核项",
+      "boundary": "不补造卷页、DOI、刊名；标识转换不意味着拥有全文。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/bibliographic-identity-verify/SKILL.md",
+      "entry_sha256": "8d2234393d33497c94333d6c5460f70840ad2144a6d6346fb64634e66dd369ae",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "引文身份不清、版本混淆或多源引用去重",
+      "reason": "核验DOI/PMID/题名；身份已明确时不重复查询。",
+      "releaseId": "bibliographic-identity-verify@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "D04",
+      "name": "制作能力路线图与阶段证据门",
+      "slug": "capability-roadmap-visualization",
+      "inputs": "用户问题、选择机制、核心能力、资源事实、基线与验证门",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "没有资源、技术评估或基线时不编造月份、准确率、留存、客户数和收入承诺。",
+      "tasks": [
+        "priority",
+        "roadmap",
+        "visualization"
+      ],
+      "source_relative_path": "skills/capability-roadmap-visualization/SKILL.md",
+      "entry_sha256": "6e0f50ca7e556e5a1dbdf4fd4cba5a9ec197db120599591b567742cc5c42df98",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "市场机会转化为能力建设或阶段行动计划",
+      "reason": "阶段与资源、基线及证据门相连，不虚构月份、收入和客户承诺。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "capability-roadmap-visualization@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "Q29",
+      "name": "CDE公开信息查询",
+      "slug": "cde-public-info-search",
+      "inputs": "公开药名、申请人、受理/CTR号、年度、事件类型及截止时点",
+      "outputs": "官方记录、实际事件状态、来源日期与查询覆盖范围",
+      "boundary": "受理、默示许可、优先审评与上市批准分开；不以记录数推市场份额；受理目录使用computer_use_tool且须满足当前任务许可。",
+      "tasks": [
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/cde-public-info-search/SKILL.md",
+      "entry_sha256": "bbe649073a76371c72954683661efdcab0b44e73aea4edda4813cfa4a7c1cef2",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "中国药品在研竞争、受理与审评进度影响进入窗口或适应症排序",
+      "reason": "重要官方一手信源；核对监管事件与身份，不用聚合摘要替代原始记录。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "cde-public-info-search@0.1.5-citation.20261110.2"
+    },
+    {
+      "id": "Q07",
+      "name": "检索临床指南与专家共识",
+      "slug": "clinical-guideline-search",
+      "inputs": "疾病、目标人群、地区、版本/年份、所问推荐",
+      "outputs": "正式标题、机构、版本、适用条件、推荐原文与链接",
+      "boundary": "保留原分级体系；正式版、草案和二次解读分开，不直接生成患者处置。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/clinical-guideline-search/SKILL.md",
+      "entry_sha256": "be5200b78172733d416533c524d6065fb3ecbce6c6f404e71dd6bfe9de1f6a51",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "患者路径、筛查频率、适用人群或标准治疗影响测算",
+      "reason": "用指南确定目标人群和使用条件，不把推荐率直接当商业渗透率。",
+      "releaseId": "clinical-guideline-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q05",
+      "name": "检索临床试验与核对入排条件",
+      "slug": "clinical-trial-search",
+      "inputs": "疾病/标志物、干预、国家/地点、状态或 NCT 编号",
+      "outputs": "NCT、研究类型、干预、入排条件、地点、状态与更新日",
+      "boundary": "总体招募不等于中心当日有名额；药物试验需介入性且含 DRUG 干预。",
+      "tasks": [
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/clinical-trial-search/SKILL.md",
+      "entry_sha256": "16b14fb0b9ab3bbb1821b2792d2a9569f8483fb4fc63bad0f5458b299eb42d7e",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "在研管线、适应症竞争与临床进度判断",
+      "reason": "区分试验登记、实际进度、结果与获批；不把登记状态当结果。",
+      "releaseId": "clinical-trial-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q02",
+      "name": "检索药品批准与上市状态",
+      "slug": "drug-approval-search",
+      "inputs": "批准文号或药名、企业、剂型规格、法域、核验时点",
+      "outputs": "批准记录、产品匹配结果、明确状态/有效期、未核项",
+      "boundary": "历史批准不等于当前有效；NMPA 与 FDA 记录各自保留法域。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "procurement",
+        "priority"
+      ],
+      "source_relative_path": "skills/drug-approval-search/SKILL.md",
+      "entry_sha256": "2847a0ad37e71428f4e9eb0e5c4e3f0c10202c87e3d4896daa3205ea5cb4f9a8",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "药品竞争格局、上市状态与准入判断",
+      "reason": "核对批准身份、主体、法域及当前状态；内置美国数据不替代中国主管机构核验。",
+      "releaseId": "drug-approval-search@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "Q18",
+      "name": "检索药械不良事件报告",
+      "slug": "drug-device-event-search",
+      "inputs": "精确产品/成分、事件、法域、时间、数据集",
+      "outputs": "报告记录、来源、返回数/总数、分页与局限",
+      "boundary": "自发报告数不能解释为发生率、因果关系或患者风险预测。",
+      "tasks": [
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/drug-device-event-search/SKILL.md",
+      "entry_sha256": "952ac4f0ed50bdc53abd391d39918d411c9d6f857de4d1f8cd29da5898b69a7f",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "竞品安全性风险与潜在差异化判断",
+      "reason": "识别不良事件报告信号；报告数不等于发生率或因果。",
+      "releaseId": "drug-device-event-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q01",
+      "name": "检索药品说明书",
+      "slug": "drug-label-search",
+      "inputs": "药名、剂型、规格、厂家/持有人、地区、目标字段",
+      "outputs": "产品身份、版本日期、原文片段、来源链接、缺项",
+      "boundary": "中国说明书与美国标签分开；不据此认定当前获批、医保支付或个体处方。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/drug-label-search/SKILL.md",
+      "entry_sha256": "b7dbe01d2fed206444b7fe063c795e3f3f46e61a656e64979b8439d26b9de372",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "药品用途、适用人群、剂量或获批使用边界比较",
+      "reason": "以批准标签限定可服务人群与竞争范围；不替代疗效评价。",
+      "releaseId": "drug-label-search@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "Q16",
+      "name": "检索集采与公开采购中选信息",
+      "slug": "drug-procurement-search",
+      "inputs": "商品/器械、规格、企业、地区、批次/日期",
+      "outputs": "产品、单位、价格/采购记录、状态、执行时间与原文",
+      "boundary": "公示、中选和执行不同；采购身份不能证明个体适用或实际有货。",
+      "tasks": [
+        "procurement"
+      ],
+      "source_relative_path": "skills/drug-procurement-search/SKILL.md",
+      "entry_sha256": "001a1157b99cba1927863882f9ecc1dc26eb3b4dd040c6f829584dabd7d5e555",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "采购份额、中选、价格及招标竞品研究",
+      "reason": "核查采购事件、单位和状态；本地线索须回到官方原文，不承诺全量招标覆盖。",
+      "releaseId": "drug-procurement-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q19",
+      "name": "检索药品召回公告",
+      "slug": "drug-recall-search",
+      "inputs": "药物/产品、企业、批次可得信息、法域与时间",
+      "outputs": "召回记录、产品/批次范围、原因、动作日期与官方出处",
+      "boundary": "召回公告范围须匹配具体产品和批次，不能由同成分记录外推全部产品。",
+      "tasks": [
+        "competition"
+      ],
+      "source_relative_path": "skills/drug-recall-search/SKILL.md",
+      "entry_sha256": "bf7a1a0f7fab6f1996c22a81009b2279e31b3434789a35af9b1e43bcc988df3a",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "召回、质量事件及特定供应风险专题",
+      "reason": "只核查明确事件，不把历史召回泛化为当前产品缺陷。",
+      "releaseId": "drug-recall-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q27",
+      "name": "检索药品短缺记录",
+      "slug": "drug-shortage-search",
+      "inputs": "药品身份、地区、时间及所问状态",
+      "outputs": "短缺记录、来源日期、原因/状态及产品范围",
+      "boundary": "美国短缺记录不证明中国机构缺货，也不等于患者能否获得药品。",
+      "tasks": [
+        "competition"
+      ],
+      "source_relative_path": "skills/drug-shortage-search/SKILL.md",
+      "entry_sha256": "a06563e64a6aa512904d68a8cbc9b9b61a1b0b05ddb1920b3329c9977d2377c8",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "药品短缺、供给缺口或替代机会专题",
+      "reason": "保留地区、时点、品规与恢复状态；不外推器械全行业。",
+      "releaseId": "drug-shortage-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "D01",
+      "name": "创建与更新飞书云文档",
+      "slug": "feishu-document-authoring",
+      "inputs": "内容、目标文档或目录、读者、引用与更新范围",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "不默认扩大到产品分析、医学报告或授权分享；用户指定其他载体时服从其选择。",
+      "tasks": [
+        "delivery",
+        "update"
+      ],
+      "source_relative_path": "skills/feishu-document-authoring/SKILL.md",
+      "entry_sha256": "6a2a227954f51f0d199fcdabe1de942c407ecf29522b67841b16e645381d1e80",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "用户要求飞书云文档或指定原链接修订",
+      "reason": "创建/定点更新并回读；用户指定Word/PPT/Excel时服从载体。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "feishu-document-authoring@1.0.3-citation.20261110.2"
+    },
+    {
+      "id": "D02",
+      "name": "生成并嵌入飞书 HTML5 Block",
+      "slug": "feishu-html5-block",
+      "inputs": "目标文档及位置、图的结论、已核实内容、写入执行目录",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "飞书 HTML5 extended block 与聊天 renderer 是不同协议；不能用附件、路径或图的描述冒充插入成功。",
+      "tasks": [
+        "delivery",
+        "visualization"
+      ],
+      "source_relative_path": "skills/feishu-html5-block/SKILL.md",
+      "entry_sha256": "2db96ca083cbe826eda49e3b25e4388ff3a72ad3892d3073c2185618b3cbaf64",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "用户要求在飞书正文内嵌HTML5内容",
+      "reason": "按真实extended-block协议插入并回读；不以聊天renderer替代。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "feishu-html5-block@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "D05",
+      "name": "生成飞书原生图表卡片",
+      "slug": "feishu-native-chart",
+      "inputs": "图表类型、列名、数据、单位与来源、目标文档",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "原生 add-on block、HTML5 Block、聊天 ECharts 是不同交付；记录中的组件 ID 是来源快照，不保证当前租户已安装。",
+      "tasks": [
+        "delivery",
+        "visualization",
+        "operating"
+      ],
+      "source_relative_path": "skills/feishu-native-chart/SKILL.md",
+      "entry_sha256": "e661ea745da3843cc604897e00e63729cc60416c21bc5e5355306b957cfc44d2",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "用户要求飞书原生可编辑图表卡片",
+      "reason": "先核实租户组件和add-on schema，实际插入回读后才能声称完成。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "feishu-native-chart@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "Q11",
+      "name": "检索并解析医保限定支付条款",
+      "slug": "insurance-payment-rule-search",
+      "inputs": "药品/条目、政策年份、目标适应症或公开条件",
+      "outputs": "原始限定条款、且/或逻辑、例外、适用日期与依据",
+      "boundary": "不把目录身份、临床适用性、支付条件和实际结算混为一项结论。",
+      "tasks": [
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/insurance-payment-rule-search/SKILL.md",
+      "entry_sha256": "e825016f26b50779d4800a1f9a9db16e66297fa7a0b7ce42e9471614211c7e20",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "支付限定条件影响可服务人群或可及市场",
+      "reason": "保留限定适应症、人群及支付条件，形成准入漏斗。",
+      "releaseId": "insurance-payment-rule-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q12",
+      "name": "检索地方医保待遇政策",
+      "slug": "local-insurance-benefit-search",
+      "inputs": "参保统筹区、险种、事项、适用日期、必要身份条件",
+      "outputs": "地方原文、指标定义、比例/金额、一般规则和例外",
+      "boundary": "不能用某市结果外推全省；缺统筹区等决定性条件时只给可确认部分。",
+      "tasks": [
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/local-insurance-benefit-search/SKILL.md",
+      "entry_sha256": "14e579ee78a4ae44325a15378ad85f322257341e6886a6b924c09b89d510fa41",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "省市待遇或支付差异决定区域进入策略",
+      "reason": "按地区、版本与执行时间分析，不能全国泛化。",
+      "releaseId": "local-insurance-benefit-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q03",
+      "name": "检索医疗器械注册与备案",
+      "slug": "medical-device-registration-search",
+      "inputs": "注册证号/备案号、产品名、注册人、规格型号、地区",
+      "outputs": "记录类型、覆盖型号、主体、状态/有效期与官方证据",
+      "boundary": "注册、备案、证照不同；不得以同品牌、送达公告或 UDI 代替当前注册核验。",
+      "tasks": [
+        "competition",
+        "procurement",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-device-registration-search/SKILL.md",
+      "entry_sha256": "7a8a3bdbb826d77f5ac2066b9caa3090e8108efbd76488fc0bce2f6fbf11910a",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "医疗器械/IVD型号、注册范围及准入比较",
+      "reason": "避免把不同型号、方法学或注册用途混作同一产品。",
+      "releaseId": "medical-device-registration-search@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "E04",
+      "name": "评价研究方法与证据适用性",
+      "slug": "medical-evidence-appraise",
+      "inputs": "论文/方案、临床或研究问题、实际可读范围",
+      "outputs": "可支持的判断、关键方法问题、适用范围、原体系等级",
+      "boundary": "期刊分区不是研究质量；指南原分级不转换成统一 Oxford 等级。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-evidence-appraise/SKILL.md",
+      "entry_sha256": "b20e8664aa8ab2d4b29a77664b3326010906c3fd9edd984626e0038df6a9210a",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "依据医学研究作疗效、筛查或适用性判断",
+      "reason": "检查研究方法、证据强弱和外推限制；不等同企业经营审计。",
+      "releaseId": "medical-evidence-appraise@1.0.2-claim-support.20261112"
+    },
+    {
+      "id": "E03",
+      "name": "提取论文与指南结构化证据",
+      "slug": "medical-evidence-extract",
+      "inputs": "原文/摘要/条文、提取字段、来源位置",
+      "outputs": "证据表、数值/分母/时间窗、原文定位与未报告字段",
+      "boundary": "缺失不补造；原始事实、综合推断和建议分开。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-evidence-extract/SKILL.md",
+      "entry_sha256": "25020c4a6201d86bad55dd08f8dfb768c6981bb25d5ba5f15bd2e6ec0b8cf4a9",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "论文/指南中的数值与条件进入分析",
+      "reason": "提取研究人群、分母、时间窗、结果及原文定位；不扩张为财报解析。",
+      "releaseId": "medical-evidence-extract@0.1.3-claim-readback.20261112"
+    },
+    {
+      "id": "E07",
+      "name": "综合多来源证据与解释冲突",
+      "slug": "medical-evidence-synthesis",
+      "inputs": "已提取且评价的证据、共同问题",
+      "outputs": "结构化叙述综合、争议矩阵、条件化结论",
+      "boundary": "没有严格统计条件不做 Meta 合并；不通过多数票消除冲突。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-evidence-synthesis/SKILL.md",
+      "entry_sha256": "d49e4eda1d24cf7c0d9bcb2dd93d1b4e1537e7a754fb1e90dbce9923dc70c4c4",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "多项医学研究支持同一结论或相互冲突",
+      "reason": "解释一致性与差异，分开原始事实、综合推断和建议。",
+      "releaseId": "medical-evidence-synthesis@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q08",
+      "name": "定位并获取同篇文献原文",
+      "slug": "medical-fulltext-locate",
+      "inputs": "DOI/PMID/PMCID、题名、URL 或文件；目标页/节",
+      "outputs": "核对后的文献身份、可读正文、页码/章节、可及性与缺口",
+      "boundary": "PMC OA 脚本只提供包元数据与合法对象链接；正文另由阅读能力取得，不能拿相似论文替代。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-fulltext-locate/SKILL.md",
+      "entry_sha256": "23f231c42c053510bbdf1820e8fdbc048552c8c285d0408de92a491719cafe2b",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "判断依赖论文原文的分母、终点或限定条件",
+      "reason": "定位同篇原文并实际读取；元数据和摘要不冒充全文。",
+      "releaseId": "medical-fulltext-locate@0.1.2-citation.20261110.2"
+    },
+    {
+      "id": "E02",
+      "name": "筛选文献与识别重复证据",
+      "slug": "medical-literature-screen",
+      "inputs": "候选题录/摘要、纳排标准、研究标识",
+      "outputs": "纳入/排除理由、重复关系、可读范围与筛选缺口",
+      "boundary": "同一研究的预印本、会议摘要和正式发表不计多份独立证据；不冒充正式系统综述。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-literature-screen/SKILL.md",
+      "entry_sha256": "8c8ed172e1bc21565986f95aa293fd0cae67d9b2abd40997b512fb077ecdc1fe",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "文献较多、需去重与筛选证据",
+      "reason": "防止重复研究和二次转载被重复计入。",
+      "releaseId": "medical-literature-screen@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "Q20",
+      "name": "检索医学资讯与会议动态",
+      "slug": "medical-news-conference-search",
+      "inputs": "主题、时间窗、来源偏好、动态类型",
+      "outputs": "事件、动作/发表日期、官方来源及关联论文线索",
+      "boundary": "报道只作发现线索；会议摘要、预印本与正式论文分别标明。",
+      "tasks": [
+        "competition",
+        "procurement",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-news-conference-search/SKILL.md",
+      "entry_sha256": "6b307535999259b7b6b740939a4d1f9417d0b0ebf80789de29837fb2f4374b4f",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "新品、会议首发、企业动态和行业趋势",
+      "reason": "区分会议披露、正式发布与页面更新，关键事实回查一手来源。",
+      "releaseId": "medical-news-conference-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q06",
+      "name": "检索医学论文与题录",
+      "slug": "medical-paper-search",
+      "inputs": "主题、PICOTS/PECO、关键词、时间、人群、研究类型/来源边界",
+      "outputs": "去重候选题录、摘要可得范围、原始链接、检索范围",
+      "boundary": "题录搜索不等于读全文；PubTator3 在本包只返回文章元数据，不导出标注。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-paper-search/SKILL.md",
+      "entry_sha256": "3648a089c3eb376b1025093340fc282505fcc7209915b15217b1675284c243e2",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "需要流行病学、技术或临床研究支持",
+      "reason": "检索论文题录；论文不能替代财报、招标及企业经营事实。",
+      "releaseId": "medical-paper-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q23",
+      "name": "检索医学技术相关专利与现有技术",
+      "slug": "medical-prior-art-search",
+      "inputs": "技术特征、用途、法域、公开时间范围",
+      "outputs": "可追溯公开文本、公开日期、相关技术段落及差异线索",
+      "boundary": "仅辅助现有技术检索；本包没有专利数据库 API，也不提供正式法律检索结论。",
+      "tasks": [
+        "competition"
+      ],
+      "source_relative_path": "skills/medical-prior-art-search/SKILL.md",
+      "entry_sha256": "7df8176c72501aadf0e9dba9aae04271f569f4158a3d941e2d83ef17c799d035",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "技术进入壁垒、专利布局或现有技术讨论",
+      "reason": "提供专利线索和事实核验，不产出正式FTO结论。",
+      "releaseId": "medical-prior-art-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "E01",
+      "name": "构造医学检索问题与检索式",
+      "slug": "medical-query-plan",
+      "inputs": "原问题、目标用途、人群/干预/结局、时间与来源限制",
+      "outputs": "PICOTS/PECO 等适用框架、概念簇、检索式和纳排边界",
+      "boundary": "按问题选框架，不把机制综述或术语查询强套 PICOTS。",
+      "tasks": [
+        "capacity",
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/medical-query-plan/SKILL.md",
+      "entry_sha256": "41cb28b093dff2c62f740d33906bd1626d95debff043a7eb8232ca824f9549e3",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "问题较复杂、需要构造检索式与筛选边界",
+      "reason": "服务本轮检索；市场问题不强套临床PICOTS框架。",
+      "releaseId": "medical-query-plan@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q10",
+      "name": "查询医保目录与甲乙类属性",
+      "slug": "nhsa-catalog-search",
+      "inputs": "药名、剂型、目录年份/服务日期",
+      "outputs": "原始条目、甲乙类别、目录章节、条目号/页码、政策来源",
+      "boundary": "乙类不自动等于谈判药；目录收载不等于个案能报销。",
+      "tasks": [
+        "competition",
+        "priority"
+      ],
+      "source_relative_path": "skills/nhsa-catalog-search/SKILL.md",
+      "entry_sha256": "5e3f82a0cec6cf10f673b1b8011cd778adc5c6046f4cf21c71bfa1902b418a17",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "A",
+      "necessity_label": "场景必需",
+      "trigger": "医保覆盖、药品支付资格与商业可及性分析",
+      "reason": "区分目录属性与个案可报销，不由入目录直接推销量。",
+      "releaseId": "nhsa-catalog-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "Q28",
+      "name": "查询孤儿药资格与对应批准信息",
+      "slug": "orphan-drug-designation-search",
+      "inputs": "精确通用名/商品名、目标适应症与法域",
+      "outputs": "designation、适应症、主体、日期和独立批准字段",
+      "boundary": "获得孤儿药资格不等于已上市批准；只按记录字段解释。",
+      "tasks": [
+        "competition"
+      ],
+      "source_relative_path": "skills/orphan-drug-designation-search/SKILL.md",
+      "entry_sha256": "4cc43fad33b29a5c383c1a29eef33949067f154adfafd3cdeef1feab458e6922",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "罕见病适应症与孤儿药资格分析",
+      "reason": "资格与批准分别核对，不将资格直接换算市场优势。",
+      "releaseId": "orphan-drug-designation-search@1.0.1-citation.20261110.2"
+    },
+    {
+      "id": "D03",
+      "name": "制作有证据的产品定位图",
+      "slug": "product-positioning-map",
+      "inputs": "至少三个可比对象、两个独立战略轴、事实 ID、当前与建议状态",
+      "outputs": "按原任务展示；不因调用子能力而增加正式文档，独立源文件仅按用户明确要求交付",
+      "boundary": "不将空白区域称为已证实蓝海；无连续可比数据时不伪造百分比坐标。",
+      "tasks": [
+        "competition",
+        "priority",
+        "positioning",
+        "visualization"
+      ],
+      "source_relative_path": "skills/product-positioning-map/SKILL.md",
+      "entry_sha256": "0fcf9dff87699a5e8eea4253ee86bfa090f0d56f0b57d8367695964242ce2667",
+      "necessity": "B",
+      "necessity_label": "按需推荐",
+      "trigger": "竞争定位、差异化空间与产品策略比较",
+      "reason": "至少三个可比对象、独立战略轴和事实依据；不把空白格称为已证实蓝海。",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "releaseId": "product-positioning-map@1.0.2-citation.20261110.2"
+    },
+    {
+      "id": "Q04",
+      "name": "检索 WHO 体外诊断产品预认证",
+      "slug": "who-ivd-prequalification-search",
+      "inputs": "产品名、制造商、WHO Product ID/PQDx 或 Product Code",
+      "outputs": "产品代码、名录观察、监管版本、预认证年份、证据日期",
+      "boundary": "WHO 收录不能替代国家注册；名录命中、历史收录与独立状态字段分别表达。",
+      "tasks": [
+        "competition"
+      ],
+      "source_relative_path": "skills/who-ivd-prequalification-search/SKILL.md",
+      "entry_sha256": "7dc028516c7b970aac09077b8e4e69a5fa29b2590f3bd5cea1a86bc658388258",
+      "reuse": "Execute the independent child capability bundled from the online published version.",
+      "necessity": "C",
+      "necessity_label": "低频可选",
+      "trigger": "WHO预认证、国际采购或出口IVD分析",
+      "reason": "只在目标市场确有预认证要求时使用；不由WHO记录推定中国注册。",
+      "releaseId": "who-ivd-prequalification-search@1.0.1-citation.20261110.2"
+    }
+  ],
+  "bundled_skill_count": 37
+}

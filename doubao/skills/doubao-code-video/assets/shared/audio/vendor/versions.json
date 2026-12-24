@@ -1,0 +1,15 @@
+{
+  "web-kits": {
+    "repository": "https://github.com/raphaelsalaja/audio",
+    "commit": "d8c04c77eff93e4ff8355b96dfa806f9a8c79b69",
+    "license": "MIT"
+  },
+  "sdt": {
+    "repository": "https://github.com/SkAT-VG/SDT",
+    "commit": "0509de418e7bebc8b37866b3b4458e0acc8cf1f4",
+    "license": "GPL-3.0-or-later",
+    "json-parser": "94f66d8f83c1d84ccccd7540ec2f51cf8325d272",
+    "json-builder": "84eb75a53ef9b093cc8d501a7719a45409c56c6f",
+    "localBuildFix": "Initialize SDTResonator modal force accumulators before first DSP tick; transformation in designed-audio.mjs."
+  }
+}

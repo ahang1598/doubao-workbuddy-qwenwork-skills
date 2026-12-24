@@ -1,0 +1,23 @@
+{
+ "title": "风格卡一览·第四批",
+ "subtitle": "化学、机械、算法、剖面、测验、剪影、作图、漫画、山水、等轴、标注",
+ "form": "explain",
+ "look": "manim",
+ "voice": false,
+ "scenes": [
+  { "shot": "card", "type": "title", "title": "第四批积木", "subtitle": "十一个新积木，十七张新风格卡", "kicker": "风格卡一览", "dur": 3 },
+  { "shot": "free", "id": "chem", "dur": 5 },
+  { "shot": "free", "id": "mech", "dur": 5 },
+  { "shot": "free", "id": "algo", "dur": 6 },
+  { "shot": "free", "id": "section", "dur": 6 },
+  { "shot": "free", "id": "section2", "dur": 5 },
+  { "shot": "card", "type": "quiz", "q": "地球内部圈层里，哪一层是液态的？", "options": ["地壳", "地幔", "外核", "内核"], "answer": "C", "pick": "B", "explain": "地震横波过不去外核，说明它是液态的", "at": 5.5, "dur": 8.5 },
+  { "shot": "free", "id": "silhouette", "dur": 6 },
+  { "shot": "free", "id": "construct", "dur": 6 },
+  { "shot": "free", "id": "comic", "dur": 5 },
+  { "shot": "free", "id": "shanshui", "dur": 5 },
+  { "shot": "free", "id": "iso", "dur": 5 },
+  { "shot": "free", "id": "annot", "dur": 5 },
+  { "shot": "card", "type": "quote", "text": "千山鸟飞绝，万径人踪灭。", "source": "柳宗元《江雪》", "dur": 4 }
+ ]
+}

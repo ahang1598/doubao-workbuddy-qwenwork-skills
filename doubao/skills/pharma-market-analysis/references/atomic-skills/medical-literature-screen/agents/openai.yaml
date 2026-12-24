@@ -1,0 +1,3 @@
+interface:
+  display_name: "筛选文献与识别重复证据"
+  short_description: "按纳排标准筛选候选，识别重复论文、版本和重叠人群。"

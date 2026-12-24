@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLEAT · 折叠光雕</title>
+<style>
+  @font-face { font-family: NotoSC; src: url('../../remotion-template/public/fonts/NotoSansSC-Regular.otf') format('opentype'); font-display: block; }
+  * { box-sizing: border-box; }
+  html,body { margin: 0; width: 100%; height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; overflow: auto; background: #e9e5dc; color: #24372e; }
+  .shell { width: min(calc(100vw - 32px), calc(177.7778vh - 184.8889px), 1280px); aspect-ratio: 16/9; position: relative; flex: none; }
+  .frame { width: 1280px; height: 720px; position: absolute; transform-origin: top left; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 1280px; height: 720px; }
+  .copy { position: absolute; inset: 0; font-family: NotoSC, sans-serif; pointer-events: none; }
+  .masthead { position: absolute; left: 68px; top: 53px; display: flex; align-items: center; gap: 12px; font: 11px Arial, sans-serif; letter-spacing: 2.5px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #a27a44; }
+  .edition { position: absolute; right: 66px; top: 53px; color: #798278; font: 11px Arial, sans-serif; letter-spacing: 1.6px; }
+  .title { position: absolute; left: 66px; top: 191px; margin: 0; font-size: 62px; font-weight: 400; line-height: 1.3; letter-spacing: -2px; }
+  .desc { position: absolute; left: 70px; top: 394px; font-size: 14px; line-height: 1.9; letter-spacing: 1px; color: #697469; margin: 0; }
+  .rule { position: absolute; left: 70px; top: 473px; width: 34px; height: 1px; background: #b2a38b; }
+  .signature { position: absolute; left: 69px; bottom: 55px; font: 11px Arial, sans-serif; letter-spacing: 2px; }
+  .signature b { font-weight: 400; margin-right: 18px; color: #9a8462; }
+  .caption { position: absolute; right: 66px; bottom: 55px; font: 10px Arial, sans-serif; letter-spacing: 2.1px; color: #798278; }
+  [data-error] { position: absolute; left: 68px; bottom: 18px; color: #9c3925; font: 14px NotoSC, sans-serif; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: min(calc(100vw - 32px), 1280px); min-height: 40px; font: 12px NotoSC, sans-serif; }
+  .controls button { border: 1px solid #b7bdaf; border-radius: 6px; background: #f7f5ee; color: #24372e; padding: 9px 14px; font: inherit; cursor: pointer; }
+  .controls a { color: #365b46; padding: 9px 5px; text-underline-offset: 3px; }
+  .controls button:disabled { cursor: wait; opacity: .5; }
+  .controls button:focus-visible { outline: 2px solid #587863; outline-offset: 3px; }
+  [data-export-status] { color: #667362; margin-left: 4px; }
+</style>
+<main class="shell">
+  <div class="frame">
+    <canvas data-pleat-demo width="1280" height="720" aria-label="透明烟绿与浅琥珀亚克力折页，拉丝黄铜铰链，缓慢展开的桌面灯"></canvas>
+    <div class="copy">
+      <div class="masthead"><span class="dot"></span><span class="brand-text">ATELIER / OBJECT STUDIES</span></div>
+      <div class="edition">VOLUME 01 — 2026</div>
+      <h1 class="title">让光，<br>有层次。</h1>
+      <p class="desc">薄如折页，温润如光。<br>在展开之间，看见层次。</p>
+      <div class="rule"></div>
+      <div class="signature"><b>01</b><span>PLEAT</span></div>
+      <div class="caption">FOLDING LIGHT / 01</div>
+    </div>
+    <div data-error role="alert"></div>
+  </div>
+</main>
+<div class="controls" aria-label="本地预览导出">
+  <button type="button" data-download-png disabled>下载当前画面PNG</button>
+  <a href="?play=1">播放4秒循环</a>
+  <a href="?t=1.5">定格</a>
+  <span data-export-status role="status" aria-live="polite">正在准备画面与字体…</span>
+  <span>正式视频使用已选 Three 后端的 renderFrame 管线。</span>
+</div>
+<script>
+  const shell = document.querySelector('.shell');
+  const fit = () => { document.querySelector('.frame').style.transform = `scale(${shell.clientWidth / 1280})`; };
+  addEventListener('resize', fit); fit();
+</script>
+<!-- Bundle example.js to ./example.bundle.js. No CDN or network asset is used. -->
+<script src="./example.bundle.js"></script>
+</html>

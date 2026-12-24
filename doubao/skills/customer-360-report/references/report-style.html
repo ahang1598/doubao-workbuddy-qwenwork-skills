@@ -1,0 +1,271 @@
+<!doctype html>
+<!--
+  ============================================================================
+  customer-360-report 标准样式模板（STYLE TEMPLATE）
+  ============================================================================
+  用途：本文件是「氚云客户360全景洞察」HTML 的唯一样式基准。生成报告时：
+  1. 复制本文件的 <style> 块（不可改动 CSS 变量、布局、色板）。
+  2. 复制下方 <body> 骨架，将 {{占位符}} 替换为实际业务数据。
+  3. 所有业务文本必须先做 HTML 转义；空值/缺失/冲突用模板内的
+     .note / .warn / .info / .muted 与「未提供/无法判断/待确认」标签表达。
+  4. 保持九个区块的顺序与标题不变，按数据情况填充或标注缺口。
+  5. 文件名：customer-360-report-{安全化客户名称}.html
+  ============================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氚云客户360全景洞察｜{{客户名称}}</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --line:#e3e8ef; --text:#1f2937; --muted:#6b7280;
+    --brand:#2563eb; --brand-soft:#eff6ff; --red:#dc2626; --red-soft:#fef2f2;
+    --amber:#b45309; --amber-soft:#fffbeb; --green:#15803d; --green-soft:#f0fdf4;
+    --gray:#4b5563; --gray-soft:#f3f4f6; --radius:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; line-height:1.65; padding:32px 16px;}
+  .wrap{max-width:1080px; margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e40af,#2563eb); color:#fff; border-radius:var(--radius); padding:28px 32px; margin-bottom:20px;}
+  header h1{font-size:26px; font-weight:700; letter-spacing:.5px;}
+  header .sub{opacity:.92; margin-top:6px; font-size:14px;}
+  .badges{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;}
+  .badge{display:inline-block; padding:3px 12px; border-radius:999px; font-size:12.5px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 26px; margin-bottom:20px; box-shadow:0 1px 3px rgba(16,24,40,.05);}
+  .card h2{font-size:18px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .card h2 .idx{background:var(--brand); color:#fff; width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; flex:none;}
+  .card h3{font-size:15px; font-weight:600; margin:16px 0 8px; color:var(--gray);}
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--gray-soft); font-weight:600; white-space:nowrap; color:var(--gray);}
+  .kv td:first-child{width:180px; font-weight:600; color:var(--gray); background:var(--gray-soft); white-space:nowrap;}
+  .wrap-scroll{overflow-x:auto;}
+  .tag{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600;}
+  .tag.red{background:var(--red-soft); color:var(--red);}
+  .tag.green{background:var(--green-soft); color:var(--green);}
+  .tag.amber{background:var(--amber-soft); color:var(--amber);}
+  .tag.blue{background:var(--brand-soft); color:var(--brand);}
+  .tag.gray{background:var(--gray-soft); color:var(--gray);}
+  .summary-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+  .sum-item{background:var(--gray-soft); border-radius:10px; padding:14px 16px; border:1px solid var(--line);}
+  .sum-item .label{font-size:12.5px; color:var(--muted);}
+  .sum-item .value{font-size:20px; font-weight:700; margin-top:4px;}
+  .sum-item .hint{font-size:12px; color:var(--muted); margin-top:2px;}
+  .note{background:var(--amber-soft); border-left:4px solid var(--amber); padding:10px 14px; border-radius:6px; font-size:13px; margin:10px 0;}
+  .warn{background:var(--red-soft); border-left:4px solid var(--red); padding:10px 14px; border-radius:6px; font-size:13px; margin:10px 0;}
+  .info{background:var(--brand-soft); border-left:4px solid var(--brand); padding:10px 14px; border-radius:6px; font-size:13px; margin:10px 0;}
+  ul{margin:6px 0 6px 20px;}
+  li{margin:4px 0;}
+  .src{font-size:12.5px; color:var(--muted);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:720px){ .grid2{grid-template-columns:1fr;} th,td{padding:6px 8px;} }
+  .muted{color:var(--muted);}
+  .bar{background:var(--line); border-radius:6px; height:10px; width:100%; overflow:hidden;}
+  .bar>i{display:block; height:100%; background:var(--brand); border-radius:6px;}
+  .score-line{display:flex; align-items:center; gap:10px; margin:6px 0;}
+  .score-line .k{width:110px; flex:none; font-size:13px; color:var(--gray);}
+  .score-line .v{width:64px; flex:none; font-weight:700; font-size:13px;}
+  .score-line .bar{flex:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 页头：标题 + 状态徽章 ============ -->
+<header>
+  <h1>氚云客户360全景洞察｜{{客户名称}}</h1>
+  <div class="sub">报告类型：客户 360 全景状态 · 生成时间：{{YYYY-MM-DD HH:mm}}（GMT+8）· 数据源：{{氚云应用或文件名}}</div>
+  <div class="badges">
+    <span class="badge">客户状态：{{值}}</span>
+    <span class="badge">客户阶段：{{值}}</span>
+    <span class="badge">来源：{{值}}</span>
+    <span class="badge">客户池：{{值}}</span>
+    <span class="badge">销售负责人：{{值}}</span>
+  </div>
+</header>
+
+<!-- 1. 执行摘要 -->
+<div class="card">
+  <h2><span class="idx">1</span>执行摘要</h2>
+  <div class="summary-grid">
+    <div class="sum-item"><div class="label">{{指标1}}</div><div class="value">{{值}}</div><div class="hint">{{口径}}</div></div>
+    <div class="sum-item"><div class="label">{{指标2}}</div><div class="value">{{值}}</div><div class="hint">{{口径}}</div></div>
+    <div class="sum-item"><div class="label">{{指标3}}</div><div class="value">{{值}}</div><div class="hint">{{口径}}</div></div>
+    <div class="sum-item"><div class="label">{{指标4}}</div><div class="value">{{值}}</div><div class="hint">{{口径}}</div></div>
+  </div>
+  <h3>最重要的三项事实</h3>
+  <ul>
+    <li><b>{{事实1标题}}</b>：{{事实1 + 来源}}</li>
+    <li><b>{{事实2标题}}</b>：{{事实2 + 来源}}</li>
+    <li><b>{{事实3标题}}</b>：{{事实3 + 来源}}</li>
+  </ul>
+  <div class="note"><b>结论可信度：{{高/中/低}}</b>。{{可信度说明 + 影响因素}}</div>
+</div>
+
+<!-- 2. 客户基本信息 -->
+<div class="card">
+  <h2><span class="idx">2</span>客户基本信息</h2>
+  <div class="wrap-scroll">
+  <table class="kv">
+    <tr><td>客户名称</td><td>{{值}} <span class="src">（{{来源字段}}）</span></td></tr>
+    <tr><td>客户编码</td><td>{{值}}</td></tr>
+    <tr><td>客户状态 / 阶段</td><td><span class="tag blue">{{状态}}</span>　<span class="tag amber">{{阶段}}</span></td></tr>
+    <tr><td>客户来源</td><td>{{值}}</td></tr>
+    <tr><td>客户池</td><td>{{值}}</td></tr>
+    <tr><td>客户等级</td><td>{{值或「未填写（缺口）」}}</td></tr>
+    <tr><td>客户行业</td><td>{{值或「未填写（缺口）」}}</td></tr>
+    <tr><td>公司规模</td><td>{{值或「未填写（缺口）」}}</td></tr>
+    <tr><td>销售负责人</td><td>{{值}}（{{解析方式}}）</td></tr>
+    <tr><td>所属部门</td><td>{{值}}</td></tr>
+    <tr><td>联系人</td><td>{{姓名（岗位）}}｜{{电话}}</td></tr>
+    <tr><td>客户生成时间</td><td>{{值}}</td></tr>
+    <tr><td>建档 / 最后接收时间</td><td>{{值}}</td></tr>
+    <tr><td>最近跟进时间</td><td>{{值}} <span class="src">（{{口径备注}}）</span></td></tr>
+    <tr><td>预计回收时间</td><td>{{值}} <span class="src">（{{口径备注}}）</span></td></tr>
+  </table>
+  </div>
+</div>
+
+<!-- 3. 跟进记录分析 -->
+<div class="card">
+  <h2><span class="idx">3</span>跟进记录分析</h2>
+  <div class="summary-grid" style="margin-bottom:14px;">
+    <div class="sum-item"><div class="label">跟进总数</div><div class="value">{{n}}</div></div>
+    <div class="sum-item"><div class="label">近 30 天</div><div class="value">{{n}}</div></div>
+    <div class="sum-item"><div class="label">近 90 天</div><div class="value">{{n}}</div></div>
+    <div class="sum-item"><div class="label">跟进方式</div><div class="value">{{方式}}</div></div>
+  </div>
+  <div class="wrap-scroll">
+  <table>
+    <tr><th>跟进编号</th><th>时间</th><th>方式</th><th>跟进销售</th><th>商定的下一步</th></tr>
+    <tr>
+      <td>{{编号}}</td><td>{{时间}}</td><td>{{方式}}</td><td>{{姓名}}</td><td>{{下一步}}</td>
+    </tr>
+  </table>
+  </div>
+  <!-- 后续小节按数据情况增删：客户痛点 / 决策角色 / 关键反馈与顾虑 / AI 辅助评估（评分条） -->
+  <h3>{{小节标题}}</h3>
+  <ul>
+    <li><b>{{要点}}</b>：{{说明}}</li>
+  </ul>
+  <div class="info">{{正面信号}}</div>
+  <div class="note">{{顾虑}}</div>
+  <div class="score-line"><span class="k">预算</span><span class="v">{{x}}/10</span><div class="bar"><i style="width:{{x*10}}%"></i></div></div>
+  <div class="score-line"><span class="k">需求</span><span class="v">{{x}}/10</span><div class="bar"><i style="width:{{x*10}}%"></i></div></div>
+  <div class="score-line"><span class="k">决策人</span><span class="v">{{x}}/10</span><div class="bar"><i style="width:{{x*10}}%"></i></div></div>
+  <div class="score-line"><span class="k">时间</span><span class="v">{{x}}/10</span><div class="bar"><i style="width:{{x*10}}%"></i></div></div>
+  <p style="margin-top:8px; font-size:13.5px;">{{AI 评估结论}}</p>
+</div>
+
+<!-- 4. 商机分析 -->
+<div class="card">
+  <h2><span class="idx">4</span>商机分析</h2>
+  <div class="wrap-scroll">
+  <table>
+    <tr><th>商机</th><th>阶段</th><th>金额/币种</th><th>预计成交日期</th><th>负责人</th><th>阻塞点</th><th>下一步</th></tr>
+    <tr><td>{{商机名}}</td><td>{{阶段}}</td><td>{{金额}}</td><td>{{日期}}</td><td>{{负责人}}</td><td>{{阻塞}}</td><td>{{动作}}</td></tr>
+  </table>
+  </div>
+  <p class="muted">{{0 条时说明：无商机，建议尽快立项等}}</p>
+  <div class="warn">{{相关风险提示}}</div>
+</div>
+
+<!-- 5. 合同与订单历史 -->
+<div class="card">
+  <h2><span class="idx">5</span>合同与订单历史</h2>
+  <div class="summary-grid">
+    <div class="sum-item"><div class="label">合同数量</div><div class="value">{{n}}</div><div class="hint">合同订单表 {{n}} 条</div></div>
+    <div class="sum-item"><div class="label">累计合同金额</div><div class="value">{{值}}</div><div class="hint">{{口径}}</div></div>
+    <div class="sum-item"><div class="label">订单数量</div><div class="value">{{n}}</div><div class="hint">{{口径}}</div></div>
+    <div class="sum-item"><div class="label">复购 / 流失信号</div><div class="value">{{结论}}</div><div class="hint">{{口径}}</div></div>
+  </div>
+  <h3>合同</h3>
+  <div class="wrap-scroll"><table><tr><th>合同</th><th>状态</th><th>签署日期</th><th>生效/到期</th><th>金额/币种</th><th>负责人</th></tr><tr><td>{{}}</td></tr></table></div>
+  <h3>订单</h3>
+  <div class="wrap-scroll"><table><tr><th>订单</th><th>状态</th><th>下单日期</th><th>交付/完成</th><th>金额/币种</th><th>产品/服务</th></tr><tr><td>{{}}</td></tr></table></div>
+  <p class="muted">{{无数据时的结论说明}}</p>
+</div>
+
+<!-- 6. 客户健康度 -->
+<div class="card">
+  <h2><span class="idx">6</span>客户健康度判断</h2>
+  <div class="grid2">
+    <div>
+      <table class="kv">
+        <tr><td>活跃度</td><td><span class="tag {{色}}">{{高/中/低}}</span><br><span class="src">{{证据}}</span></td></tr>
+        <tr><td>成交潜力</td><td><span class="tag {{色}}">{{高/中/低}}</span><br><span class="src">{{证据}}</span></td></tr>
+        <tr><td>合作深度</td><td><span class="tag {{色}}">{{高/中/低}}</span><br><span class="src">{{证据}}</span></td></tr>
+        <tr><td>风险等级</td><td><span class="tag {{色}}">{{高/中/低}}</span><br><span class="src">{{证据}}</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0;">健康度依据</h3>
+      <ul>
+        <li><b>优势：</b>{{证据}}</li>
+        <li><b>短板：</b>{{证据}}</li>
+        <li><b>时效：</b>{{证据}}</li>
+      </ul>
+      <div class="note">{{评分方法与待确认项说明}}</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. 未来行动建议 -->
+<div class="card">
+  <h2><span class="idx">7</span>未来行动建议</h2>
+  <h3>未来 7 天</h3>
+  <div class="wrap-scroll">
+  <table>
+    <tr><th>优先级</th><th>建议动作</th><th>目标</th><th>负责人</th><th>触发依据</th></tr>
+    <tr><td><span class="tag red">高</span></td><td>{{动作}}</td><td>{{目标}}</td><td>{{负责人}}</td><td>{{依据}}</td></tr>
+    <tr><td><span class="tag amber">中</span></td><td>{{动作}}</td><td>{{目标}}</td><td>{{负责人}}</td><td>{{依据}}</td></tr>
+  </table>
+  </div>
+  <h3>未来 30 天</h3>
+  <div class="wrap-scroll">
+  <table>
+    <tr><th>优先级</th><th>建议动作</th><th>目标</th><th>负责人</th><th>触发依据</th></tr>
+    <tr><td><span class="tag red">高</span></td><td>{{动作}}</td><td>{{目标}}</td><td>{{负责人}}</td><td>{{依据}}</td></tr>
+    <tr><td><span class="tag amber">中</span></td><td>{{动作}}</td><td>{{目标}}</td><td>{{负责人}}</td><td>{{依据}}</td></tr>
+  </table>
+  </div>
+  <div class="info"><b>需销售确认的假设：</b>{{列表}}</div>
+</div>
+
+<!-- 8. 数据质量与缺口 -->
+<div class="card">
+  <h2><span class="idx">8</span>数据质量与缺口</h2>
+  <div class="wrap-scroll">
+  <table>
+    <tr><th>缺失/疑点</th><th>说明</th><th>影响</th></tr>
+    <tr><td>{{类别}}</td><td>{{说明}}</td><td>{{影响}}</td></tr>
+  </table>
+  </div>
+</div>
+
+<!-- 9. 数据来源 -->
+<div class="card">
+  <h2><span class="idx">9</span>数据来源与取数逻辑</h2>
+  <div class="wrap-scroll">
+  <table>
+    <tr><th>项目</th><th>说明</th></tr>
+    <tr><td>数据源</td><td>{{氚云应用或文件名}}</td></tr>
+    <tr><td>连接状态</td><td>{{状态}}</td></tr>
+    <tr><td>Schema 核验</td><td>{{命中缓存或新核验 + schemaCode}}</td></tr>
+    <tr><td>客户匹配</td><td>{{匹配方式 + 命中条数 + ObjectId}}</td></tr>
+    <tr><td>关联查询</td><td>{{关联字段 + 关联键}}</td></tr>
+    <tr><td>查询时间</td><td>{{时间}}</td></tr>
+    <tr><td>人员解析</td><td>{{方式}}</td></tr>
+    <tr><td>统计口径</td><td>{{口径}}</td></tr>
+  </table>
+  </div>
+</div>
+
+<footer style="text-align:center; color:var(--muted); font-size:12px; padding:12px 0 30px;">
+  氚云客户360全景洞察 · 生成于 {{时间}} · 数据仅来自只读查询，未修改任何业务数据
+</footer>
+
+</div>
+</body>
+</html>

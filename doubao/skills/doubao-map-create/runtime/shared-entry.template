@@ -1,0 +1,44 @@
+(()=>{'use strict';
+if(window.mapCreateSharedEntryStarted)return;
+window.mapCreateSharedEntryStarted=true;
+try {
+clearTimeout(window.mapEntryTimer);
+if(document.documentElement.dataset.captureState==='error')return;
+const config=JSON.parse(document.getElementById('map-create-config').textContent);
+if(!config.data||!/^https:\/\//.test(config.data.url)||!/^[a-f0-9]{64}$/.test(config.data.sha256))throw Error('DATA_CONFIG_INVALID');
+const root=document.documentElement;
+const height=config.height??720,mode=config.heightMode||'auto';
+if(!Number.isFinite(height)||height<320||height>4096||!['auto','fixed','viewport'].includes(mode))throw Error('HEIGHT_CONFIG_INVALID');
+root.dataset.captureState='loading';root.dataset.mapHeightPolicy=mode;root.style.setProperty('--map-height',height+'px');root.style.height=mode==='viewport'?'100vh':height+'px';
+const style=document.createElement('style');style.textContent="#map-loading button{padding:10px 24px;border:0;border-radius:10px;background:#202733;color:white;cursor:pointer}#map-loading details{margin-top:16px;text-align:left;overflow-wrap:anywhere;font-size:12px}#map-loading code{white-space:pre-wrap}";document.head.append(style);
+const extra=document.createElement('template');extra.innerHTML="<button id=\"map-loading-retry\" hidden>重新加载</button><details id=\"map-loading-details\" hidden><summary>错误详情</summary><code id=\"map-loading-code\"></code><p id=\"map-loading-detail\"></p></details>";document.querySelector('#map-loading section').append(extra.content);
+const manifest={version:2,runtimeRelease:"map-create-5",assets:{...__SHARED_ASSETS__,data:config.data}};
+if(config.telemetry)manifest.telemetry=config.telemetry;
+const node=document.createElement('script');node.id='map-create-manifest';node.type='application/json';node.textContent=JSON.stringify(manifest);document.body.append(node);
+
+(() => {
+window.mapCreateEntryTime={time:performance.now(),date:Date.now(),stage:'bootstrap'};
+window.mapCreateLoadAttempt=1;
+window.mapCreateEntryFailed=function(node){
+ if(node.dataset.mapCreateCancelled==='true'||window.mapCreateBootstrapStart)return;
+ const n=+(node.dataset.retry||0);
+ if(n<2&&!document.documentElement.dataset.captureError)setTimeout(()=>{if(!window.mapCreateBootstrapStart&&!document.documentElement.dataset.captureError)replace(n+1)},500*2**n);
+ else fail('BOOTSTRAP_LOAD_FAILED');
+};
+function fail(code){
+ if(window.mapCreateFail){void window.mapCreateFail(code,'地图启动资源无法加载');return}
+ document.documentElement.dataset.captureError=code;
+ document.documentElement.dataset.captureState='error';
+ entryState('error','地图暂时无法加载','CDN 资源获取失败，请重新加载。');
+ document.getElementById('map-loading-retry').hidden=false;
+}
+function entryState(state,title,message){const mask=document.getElementById('map-loading');mask.dataset.state=state;mask.setAttribute('role',state==='error'?'alert':'status');mask.setAttribute('aria-busy',String(state!=='error'));document.getElementById('map-loading-title').textContent=title;document.getElementById('map-loading-message').textContent=message}
+function arm(){clearTimeout(window.mapCreateBootstrapDeadline);window.mapCreateBootstrapDeadline=setTimeout(()=>{if(document.documentElement.dataset.captureState==='loading')fail('BOOTSTRAP_TIMEOUT')},60000)}
+function replace(n){const old=document.querySelector('script[data-map-create-entry]'),next=document.createElement('script');for(const a of old.attributes)next.setAttribute(a.name,a.value);old.dataset.mapCreateCancelled='true';old.remove();next.dataset.retry=n;document.body.append(next)}
+document.getElementById('map-loading-retry').onclick=()=>{delete document.documentElement.dataset.captureError;document.documentElement.dataset.captureState='loading';document.getElementById('map-loading-retry').hidden=true;entryState('loading','正在重新加载地图','正在重新连接，请稍候。');arm();replace(0)};
+arm();
+})();
+
+const entry=document.createElement('script');entry.dataset.mapCreateEntry='';entry.src=manifest.assets.bootstrap.url;entry.integrity='sha256-'+btoa(manifest.assets.bootstrap.sha256.match(/../g).map(x=>String.fromCharCode(parseInt(x,16))).join(''));entry.crossOrigin='anonymous';entry.async=true;entry.setAttribute('onerror','window.mapCreateEntryFailed(this)');document.body.append(entry);
+}catch(e){window.mapEntryFail(e.message)}
+})();

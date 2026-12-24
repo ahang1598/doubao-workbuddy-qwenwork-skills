@@ -1,0 +1,409 @@
+{
+ "title": "玄奘出关",
+ "subtitle": "一个人的偷渡",
+ "form": "explain",
+ "audience": "初中历史、语文拓展",
+ "length": 120,
+ "theme": "ink",
+ "voice": {
+  "narrator": "tingting",
+  "rate": 168,
+  "desc": "沉稳的讲解老师，普通话"
+ },
+ "map": {
+  "kind": "journey",
+  "person": {
+   "name": "玄奘",
+   "token": "奘",
+   "color": "red"
+  },
+  "cast": [
+   {
+    "name": "玄奘",
+    "famous": true
+   },
+   {
+    "name": "太宗",
+    "famous": true
+   },
+   {
+    "name": "李大亮",
+    "who": "凉州都督"
+   },
+   {
+    "name": "李昌",
+    "who": "州吏"
+   },
+   {
+    "name": "麹文泰",
+    "who": "高昌王"
+   },
+   {
+    "name": "叶护可汗",
+    "who": "突厥"
+   },
+   {
+    "name": "戒贤",
+    "who": "法师"
+   }
+  ],
+  "age": false,
+  "labels": {
+   "liangzhou": "right",
+   "guazhou": "bottom",
+   "yiwu": "right",
+   "quzhi": "bottom",
+   "suye": "top",
+   "fanyanna": "left",
+   "jiabishi": "bottom",
+   "qusha": "left",
+   "yutian": "bottom",
+   "dunhuang": "top"
+  },
+  "question": "朝廷不许出境，玄奘是怎么走到印度的？"
+ },
+ "refs": [
+  "慧立、彦悰《大唐大慈恩寺三藏法师传》卷一",
+  "玄奘《大唐西域记》"
+ ],
+ "scenes": [
+  {
+   "shot": "card",
+   "type": "question",
+   "tag": "你以为",
+   "text": "唐僧是拿着【通关文牒】出发的吗？",
+   "lines": [
+    "你以为唐僧是拿着通关文牒出发的？",
+    "史书里，他是违禁私自出境的"
+   ],
+   "hold": 0.4
+  },
+  {
+   "shot": "card",
+   "type": "title",
+   "title": "玄奘出关",
+   "subtitle": "一个人的偷渡",
+   "dur": 3.4
+  },
+  {
+   "shot": "map",
+   "type": "map",
+   "year": {
+    "year": 629,
+    "era": "贞观三年",
+    "note": "时年二十六"
+   },
+   "show": [
+    "changan"
+   ],
+   "minKm": 900,
+   "notes": [
+    {
+     "at": "changan",
+     "text": "有诏不许，唯法师不屈",
+     "line": 2
+    }
+   ],
+   "lines": [
+    "贞观三年，玄奘上表请求西行",
+    "可朝廷不许，同伴都退了",
+    "只有他不肯放弃"
+   ],
+   "card": {
+    "type": "portrait",
+    "image": "xuanzang_tnm",
+    "cap": "玄奘负笈图（后人所绘）",
+    "cap2": "东京国立博物馆藏"
+   },
+   "id": "changan"
+  },
+  {
+   "shot": "map",
+   "type": "map",
+   "go": [
+    "changan",
+    "liangzhou"
+   ],
+   "notes": [
+    {
+     "at": "liangzhou",
+     "text": "禁约百姓不许出蕃",
+     "line": 1
+    }
+   ],
+   "lines": [
+    "当时朝廷禁止百姓出境",
+    "到了凉州，都督李大亮逼他回京"
+   ],
+   "id": "liangzhou",
+   "props": [
+    {
+     "kind": "icon",
+     "icon": "seal",
+     "ch": "禁",
+     "at": "liangzhou",
+     "dx": 130,
+     "dy": 40,
+     "line": 2,
+     "label": "李大亮逼还"
+    }
+   ]
+  },
+  {
+   "shot": "free",
+   "id": "night",
+   "lines": [
+    "他不敢走大路",
+    "白天躲起来，夜里才赶路"
+   ],
+   "hold": 0.6
+  },
+  {
+   "shot": "map",
+   "type": "map",
+   "go": [
+    "liangzhou",
+    "guazhou"
+   ],
+   "lines": [
+    "他昼伏夜行，逃到瓜州",
+    "追捕公文随后也到了瓜州",
+    "州吏李昌却当面把公文撕了"
+   ],
+   "card": {
+    "type": "quote",
+    "text": [
+     "有僧字玄奘",
+     "欲入西蕃",
+     "所在州县",
+     "宜严候捉"
+    ],
+    "src": "凉州访牒（《慈恩传》卷一）",
+    "seal": "牒",
+    "line": 2
+   },
+   "id": "guazhou",
+   "regions": [
+    {
+     "name": "河西走廊",
+     "at": "guazhou",
+     "dx": 300,
+     "dy": 110
+    }
+   ],
+   "props": [
+    {
+     "kind": "party",
+     "chs": [
+      "琳",
+      "整"
+     ],
+     "go": [
+      "liangzhou",
+      "guazhou"
+     ],
+     "line": 1,
+     "until": 1,
+     "lag": 0.6
+    },
+    {
+     "kind": "chase",
+     "ch": "牒",
+     "go": [
+      "liangzhou",
+      "guazhou"
+     ],
+     "line": 2,
+     "until": 2,
+     "color": "red"
+    },
+    {
+     "kind": "icon",
+     "icon": "tear",
+     "at": "guazhou",
+     "dx": 150,
+     "dy": -120,
+     "line": 3,
+     "label": "李昌当面撕毁"
+    }
+   ]
+  },
+  {
+   "shot": "map",
+   "id": "desert1",
+   "type": "map",
+   "go": [
+    "guazhou",
+    "mohe"
+   ],
+   "climax": true,
+   "lines": [
+    "出了玉门关，外面是五座烽燧",
+    "他躲在沙沟里，等天黑再走",
+    "到烽下取水，一箭飞了过来",
+    "进了莫贺延碛：八百里无水草",
+    "他迷了路，又失手打翻水袋"
+   ],
+   "minKm": 480,
+   "props": [
+    {
+     "kind": "icon",
+     "icon": "gate",
+     "at": "guazhou",
+     "dy": -20,
+     "line": 1,
+     "label": "玉门关",
+     "dx": -110
+    },
+    {
+     "kind": "beacons",
+     "n": 5,
+     "from": "guazhou",
+     "to": "mohe",
+     "line": 1,
+     "label": "五烽",
+     "alert": 1,
+     "alertLine": 3
+    },
+    {
+     "kind": "icon",
+     "icon": "water",
+     "at": "mohe",
+     "dx": -170,
+     "dy": -100,
+     "line": 5,
+     "label": "水袋打翻"
+    }
+   ],
+   "terrain": [
+    {
+     "type": "desert",
+     "at": "mohe",
+     "r": 140,
+     "stretch": 1.6,
+     "line": 4,
+     "label": false
+    }
+   ],
+   "focus": [
+    {
+     "line": 5,
+     "frame": [
+      "mohe"
+     ],
+     "minKm": 420
+    }
+   ]
+  },
+  {
+   "shot": "card",
+   "type": "quote",
+   "text": "宁可就西而死，岂归东而生",
+   "source": "《大慈恩寺三藏法师传》卷一",
+   "note": "宁可向西死在路上，也不往东回去活命",
+   "lines": [
+    "他往回走了十多里，又停下了",
+    "当初发过愿：不到天竺，绝不东归",
+    "宁可向西死，也不回东生"
+   ],
+   "hold": 0.6
+  },
+  {
+   "shot": "map",
+   "id": "desert2",
+   "type": "map",
+   "go": [
+    "mohe",
+    "yiwu"
+   ],
+   "climax": true,
+   "lines": [
+    "他调头向西，四夜五日滴水未进",
+    "第五天半夜，凉风吹醒了他",
+    "老马认路，找到了青草和水池",
+    "又走两天，出了沙漠，到了伊吾"
+   ],
+   "minKm": 900,
+   "terrain": [
+    {
+     "type": "desert",
+     "at": "mohe",
+     "r": 140,
+     "stretch": 1.6,
+     "label": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "icon",
+     "icon": "horse",
+     "at": "mohe",
+     "dx": 140,
+     "dy": -90,
+     "line": 3,
+     "label": "老马认路"
+    },
+    {
+     "kind": "icon",
+     "icon": "oasis",
+     "at": "mohe",
+     "dx": 220,
+     "dy": -150,
+     "line": 3,
+     "label": "青草和水池"
+    }
+   ]
+  },
+  {
+   "shot": "card",
+   "type": "stat",
+   "value": "四夜五日",
+   "label": "滴水未进，几乎渴死",
+   "source": "《慈恩传》卷一：四夜五日无一滴沾喉",
+   "lines": [
+    "一个人，一匹老马，走过八百里沙漠"
+   ],
+   "hold": 0.6
+  },
+  {
+   "shot": "card",
+   "type": "summary",
+   "title": "他是怎么出去的",
+   "items": [
+    "朝廷不许 → 不肯放弃",
+    "凉州逼还 → 昼伏夜行",
+    "瓜州通缉 → 州吏撕了公文",
+    "莫贺延碛 → 宁死不回头"
+   ],
+   "lines": [
+    "一道道关卡，他都闯了过去",
+    "靠不肯放弃的劲，也靠沿路有人相助"
+   ]
+  },
+  {
+   "shot": "card",
+   "type": "ask",
+   "text": "打翻水袋那一刻，换作你，会回头吗？",
+   "chips": [
+    "往回走：第四烽有水",
+    "往前走：不知还有多远"
+   ],
+   "lines": [
+    "换作是你，会怎么选？"
+   ],
+   "hold": 1.0
+  },
+  {
+   "shot": "card",
+   "type": "end",
+   "refs": [
+    "慧立、彦悰《大唐大慈恩寺三藏法师传》卷一",
+    "玄奘《大唐西域记》"
+   ],
+   "notes": [
+    "地图为示意；玄奘像为后人所绘 · 配音为合成语音"
+   ],
+   "dur": 4
+  }
+ ]
+}

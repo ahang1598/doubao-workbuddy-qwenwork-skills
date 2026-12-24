@@ -1,0 +1,16 @@
+node_modules/
+out/
+*.html
+!assets/*.html
+*.tgz
+.DS_Store
+.claude/
+content/
+
+# Generated docs artefacts (docs.lock.json IS committed — it is the record)
+docs.json
+changelog.json
+
+# The landing page and the Relay showcase are their own repository
+# (Raja0sama/vibex-website), checked out here for convenience.
+website/

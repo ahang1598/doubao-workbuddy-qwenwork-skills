@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美股与全球财经日报 · 2026-10-22</title>
+<style>
+:root{
+  --bg:#f4f5f7; --canvas:#ffffff; --ink:#1a1d21; --ink2:#4b5563; --ink3:#8a9099;
+  --line:#e6e8ec; --line2:#eef0f3; --up:#1baf7a; --down:#e34948;
+  --c1:#eb6834; --c2:#1baf7a; --c3:#2a78d6; --c4:#e34948; --c5:#7a5af0; --c6:#d9a206;
+  --ma5:#eb6834; --ma20:#2a78d6; --ma60:#7a5af0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;}
+.report{max-width:1600px;margin:0 auto;padding:24px;}
+.report-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.report-header h1{font-size:24px;line-height:32px;font-weight:600;}
+.report-header .sub{font-size:14px;line-height:20px;color:var(--ink2);margin-top:4px;}
+.report-header .asof{font-size:12px;color:var(--ink3);text-align:right;line-height:18px;}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;}
+.tab{appearance:none;background:none;border:none;cursor:pointer;font:inherit;
+  font-size:14px;line-height:20px;font-weight:500;color:var(--ink2);
+  padding:8px 12px;border-bottom:2px solid transparent;white-space:nowrap;}
+.tab:hover{color:var(--ink);}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);}
+.tab:focus-visible{outline:2px solid var(--c3);outline-offset:-2px;}
+.view{display:none;}
+.view.active{display:block;animation:fade .18s ease;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+.panel{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;}
+.eyebrow{font-size:11px;line-height:16px;letter-spacing:1.1px;color:var(--ink3);text-transform:uppercase;font-weight:600;}
+.panel h2{font-size:18px;line-height:25px;font-weight:600;margin:2px 0 4px;}
+.panel .lead{font-size:13px;line-height:20px;color:var(--ink2);margin-bottom:12px;}
+.note{font-size:12px;line-height:18px;color:var(--ink3);margin-top:10px;}
+.highlights{background:var(--line2);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+.highlights p{font-size:13px;line-height:20px;color:var(--ink2);}
+.highlights strong{color:var(--ink);font-weight:600;}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px;}
+.metric{background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;border-left:4px solid var(--ink3);}
+.metric .lab{font-size:12px;line-height:16px;color:var(--ink3);}
+.metric .val{font-size:22px;line-height:30px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;}
+.metric .chg{font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;margin-top:2px;}
+.up{color:var(--up);} .down{color:var(--down);} .flat{color:var(--ink3);}
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.module-grid-3{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+.module-grid>.panel,.module-grid-3>.panel{min-width:0;}
+.chart{min-width:0;}
+/* 迷你走势图 */
+.metric .spark{display:block;margin-top:7px;width:100%;}
+.metric .spark-note{font-size:9px;line-height:13px;color:var(--ink3);margin-top:2px;}
+/* 迷你商品卡 */
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px;}
+.mini-card{background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:12px;border-top:3px solid var(--ink3);}
+.mini-card .lab{font-size:12px;line-height:16px;color:var(--ink3);}
+.mini-card .val{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;}
+.mini-card .chg{font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;margin-top:2px;}
+.mini-card .why{font-size:11px;line-height:16px;color:var(--ink3);margin-top:7px;}
+/* 全球股指当日区间 */
+.wick-cell svg{display:block;}
+/* 板块宽度条 */
+.breadth-bar{display:flex;align-items:center;gap:6px;margin-bottom:7px;}
+.breadth-bar .nm{width:96px;font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.breadth-bar .track{flex:1;height:14px;position:relative;}
+.breadth-bar .track .zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);}
+.breadth-bar .track .b{position:absolute;top:2px;height:10px;border-radius:3px;}
+.breadth-bar .vv{width:48px;font-size:11px;text-align:right;font-variant-numeric:tabular-nums;}
+.advdec{display:flex;align-items:center;gap:10px;margin:6px 0 14px;}
+.advdec .stack{flex:1;height:14px;border-radius:7px;overflow:hidden;display:flex;}
+.advdec .stack .u{background:var(--up);}
+.advdec .stack .d{background:var(--down);}
+.advdec .lbl{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.chart-title{font-size:13px;font-weight:600;color:var(--ink);}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px;}
+.seg button{appearance:none;border:none;background:none;cursor:pointer;font:inherit;
+  font-size:12px;line-height:16px;color:var(--ink2);padding:4px 10px;border-radius:4px;}
+.seg button:hover{color:var(--ink);}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--ink2);}
+.legend .li{display:inline-flex;align-items:center;gap:6px;}
+.legend .sw{width:14px;height:3px;border-radius:2px;display:inline-block;}
+.legend .swd{width:10px;height:10px;border-radius:2px;display:inline-block;}
+.chart svg{display:block;width:100%;height:auto;}
+.tooltip{position:fixed;pointer-events:none;background:rgba(26,29,33,.94);color:#fff;
+  font-size:12px;line-height:17px;padding:8px 10px;border-radius:8px;z-index:50;
+  opacity:0;transition:opacity .1s;max-width:240px;font-variant-numeric:tabular-nums;}
+.tooltip .tt-title{font-weight:600;margin-bottom:3px;}
+.tooltip .tt-row{display:flex;justify-content:space-between;gap:14px;}
+.tooltip .tt-row span:last-child{font-weight:600;}
+.news-list{display:flex;flex-direction:column;gap:12px;}
+.news-card{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--canvas);}
+.news-rank{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--line2);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums;}
+.news-card.top .news-rank{background:var(--ink);color:#fff;}
+.news-body{flex:1;min-width:0;}
+.news-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+.tag{font-size:11px;line-height:16px;padding:1px 8px;border-radius:20px;background:var(--line2);color:var(--ink2);}
+.tag.hot{background:#fdeee6;color:#c0501f;}
+.tag.earn{background:#e8f0fc;color:#2a5db0;}
+.tag.macro{background:#ece9fb;color:#5a45c0;}
+.tag.ipo{background:#fde8e8;color:#c0303a;}
+.news-title{font-size:15px;line-height:22px;font-weight:600;margin-bottom:4px;}
+.news-desc{font-size:13px;line-height:20px;color:var(--ink2);}
+.news-metric{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chip{font-size:12px;line-height:18px;padding:2px 9px;border-radius:6px;background:var(--line2);
+  font-variant-numeric:tabular-nums;color:var(--ink2);}
+.source-ref{font-size:10px;vertical-align:super;color:var(--c3);cursor:pointer;text-decoration:none;
+  font-weight:600;margin-left:2px;}
+.source-ref:hover{text-decoration:underline;}
+.table-wrap{overflow-x:auto;}
+table.data-table{width:100%;border-collapse:collapse;font-size:12px;}
+.data-table th{text-align:left;color:var(--ink3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.data-table td{padding:8px 10px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.data-table td.num,.data-table th.num{text-align:right;}
+.data-table tr:last-child td{border-bottom:none;}
+.heatmap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.heatmap table{border-collapse:collapse;font-size:12px;width:100%;min-width:460px;}
+.heatmap th{font-size:11px;color:var(--ink3);font-weight:600;padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;}
+.heatmap th:first-child,.heatmap td:first-child{text-align:left;position:sticky;left:0;background:var(--canvas);z-index:1;}
+.heatmap td{padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;border-radius:5px;white-space:nowrap;}
+.heatmap .secname{font-weight:600;color:var(--ink);}
+.headline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;}
+.headline-card{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--canvas);}
+.headline-card .src{font-size:12px;font-weight:700;color:var(--c3);}
+.headline-card .hl{font-size:13px;line-height:20px;color:var(--ink);font-weight:600;}
+.headline-card .tm{font-size:11px;color:var(--ink3);margin-top:auto;}
+.sources{display:flex;flex-direction:column;gap:8px;}
+.src-item{display:flex;gap:10px;font-size:12px;line-height:18px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;}
+.src-item .n{font-weight:700;color:var(--c3);flex-shrink:0;}
+.src-item a{color:var(--c3);word-break:break-all;}
+.src-item .meta{color:var(--ink3);}
+/* 小倍图（small multiples） */
+.small-multiples{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:10px;}
+.sm-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--canvas);}
+.sm-card .sm-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.sm-card .sm-name{font-size:12px;font-weight:600;color:var(--ink);}
+.sm-card .sm-chg{font-size:11px;font-variant-numeric:tabular-nums;}
+.sm-card svg{display:block;width:100%;height:76px;margin-top:6px;}
+/* 宽度仪表 */
+.gauge{margin-bottom:13px;}
+.gauge .g-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;gap:8px;}
+.gauge .g-top .g-val{font-weight:600;font-variant-numeric:tabular-nums;}
+.gauge .g-track{height:10px;border-radius:5px;background:var(--line2);overflow:hidden;}
+.gauge .g-fill{height:100%;border-radius:5px;}
+.stat-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:8px;}
+.stat-tile{border:1px solid var(--line);border-radius:8px;padding:9px 10px;}
+.stat-tile .st-lab{font-size:10px;color:var(--ink3);line-height:14px;}
+.stat-tile .st-val{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;}
+/* 集中度 */
+.conc-track{height:26px;border-radius:7px;background:var(--line2);overflow:hidden;display:flex;margin:12px 0;}
+.conc-track .mag{background:var(--c1);}
+.conc-track .rest{background:var(--line);}
+.conc-rows{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--ink2);}
+.conc-rows .cr{display:flex;justify-content:space-between;gap:10px;}
+.conc-rows .cr strong{color:var(--ink);font-variant-numeric:tabular-nums;}
+/* 数字热力矩阵（表格） */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;}
+.heatmap-table th{font-size:11px;color:var(--ink3);font-weight:500;padding:4px 2px;}
+.heatmap-table .hm-row{font-size:12px;color:var(--ink);text-align:left;padding:0 8px 0 2px;white-space:nowrap;font-weight:500;}
+.heatmap-table .hm-cell{font-size:12px;font-variant-numeric:tabular-nums;border-radius:6px;padding:7px 4px;min-width:64px;text-align:center;}
+@media (max-width:900px){
+  .module-grid-3{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .report{padding:16px;}
+  .module-grid{grid-template-columns:1fr;}
+  .report-header .asof{text-align:left;}
+  .metric .val{font-size:20px;line-height:28px;}
+}
+
+/* 今日最值得关注 list */
+.watchlist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;}
+.wl-item{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line);}
+.wl-item:last-child,.wl-item:nth-last-child(2){border-bottom:none;}
+.wl-rank{width:23px;height:23px;border-radius:7px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
+.wl-rank.down{background:#fdecec;color:var(--down);}
+.wl-rank.up{background:#e8f7f1;color:var(--up);}
+.wl-body{flex:1;min-width:0;}
+.wl-name{font-size:13px;font-weight:600;color:var(--ink);display:block;}
+.wl-tag{font-size:11px;color:var(--ink3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+.wl-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;flex:none;}
+.wl-val.up{color:var(--up);} .wl-val.down{color:var(--down);}
+@media (max-width:760px){.watchlist{grid-template-columns:1fr;}.wl-item:nth-last-child(2){border-bottom:1px solid var(--line);}}
+
+/* 今日解读 */
+.readout{border-left:3px solid var(--c1);background:linear-gradient(180deg,#fffaf6,#ffffff);}
+.readout-list{list-style:none;display:grid;gap:10px;margin-top:8px;}
+.readout-list li{position:relative;padding-left:18px;font-size:13px;line-height:1.6;color:var(--ink2);}
+.readout-list li::before{content:'';position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--c1);}
+.readout-list strong{color:var(--ink);font-weight:600;}
+.readout .tagline{font-size:12px;color:var(--ink3);margin-top:10px;}
+
+/* 相关性矩阵 */
+.corr-matrix{overflow-x:auto;}
+.corr-matrix table{width:100%;border-collapse:collapse;font-size:12px;}
+.corr-matrix th,.corr-matrix td{padding:8px 6px;text-align:center;font-variant-numeric:tabular-nums;}
+.corr-matrix th{font-size:11px;color:var(--ink3);font-weight:500;}
+.corr-matrix td.rl,th.rl{text-align:left;color:var(--ink2);font-weight:500;white-space:nowrap;}
+.corr-matrix td{border-radius:6px;}
+
+/* 全球宏观横向指标 */
+.macro-bars{display:grid;gap:0;}
+</style>
+</head>
+<body>
+<div class="report">
+  <header class="report-header">
+    <div>
+      <h1>美股与全球财经日报</h1>
+      <div class="sub">每日精选 10 条美股与全球财经要闻 · 关注纳指、标普500、科技巨头与宏观驱动</div>
+    </div>
+    <div class="asof">数据截止：2026-10-22（周四）美股收盘<br>编制：2026-10-23 · 价格单位见各图注</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="日报导航">
+    <button class="tab" role="tab" id="t-overview" aria-controls="overview" aria-selected="true">市场概览</button>
+    <button class="tab" role="tab" id="t-news" aria-controls="news" aria-selected="false">今日要闻</button>
+    <button class="tab" role="tab" id="t-market" aria-controls="market" aria-selected="false">指数与板块</button>
+    <button class="tab" role="tab" id="t-tech" aria-controls="tech" aria-selected="false">科技巨头</button>
+    <button class="tab" role="tab" id="t-global" aria-controls="global" aria-selected="false">全球与宏观</button>
+    <button class="tab" role="tab" id="t-method" aria-controls="method" aria-selected="false">来源与方法</button>
+  </nav>
+
+  <!-- ============ 市场概览 ============ -->
+  <section class="view active" id="overview" role="tabpanel" aria-labelledby="t-overview">
+    <div class="highlights">
+      <p><strong>今日主线：</strong>AI「债务驱动型资本开支」担忧重燃，纳指 <strong>−2.60%</strong>、费半 <strong>−6.72%</strong>；避险升温，VIX <strong>+17.69%</strong>、10Y 跌破 5% 至 <strong>4.96%</strong>，资金轮动至防御板块，道指微涨连涨三天。</p>
+    </div>
+
+    <div class="panel readout">
+      <div class="eyebrow">整体解读</div>
+      <h2>AI 与半导体领跌，市场避险情绪升温</h2>
+      <ul class="readout-list">
+        <li><strong>主要指数显著分化：</strong>10 月 22 日纳斯达克综合指数下跌 2.60%，为 6 月 23 日以来最大单日跌幅；标普 500 下跌 1.21%，道琼斯工业指数微涨 0.02%、连续第三日收高。</li>
+        <li><strong>调整集中于 AI 与半导体板块：</strong>费城半导体指数大跌 6.72%，信息技术板块领跌。触发因素为 Meta 将未来支出承诺上调至约 8,250 亿美元，其 5 年期 CDS 升至历史新高，市场对 AI 资本开支的回报与可持续性产生疑虑。</li>
+        <li><strong>避险特征明显：</strong>VIX 指数升至 19.63（+17.69%），10 年期美债收益率回落至 4.96%、跌破 5% 关口；必需消费、医疗、公用事业等防御板块逆势走强，资金由高估值科技板块向防御板块轮动。</li>
+        <li><strong>信用风险暂未扩散：</strong>整体高收益债利差（HY OAS）仍处 3.29% 的低位，压力主要集中于 AI 算力链相关主体。后续重点关注当日盘后 Alphabet、微软财报，以及 10 月 29 日美联储议息会议。</li>
+      </ul>
+    </div>
+
+    <div class="metric-grid" id="ov-metrics"></div>
+
+    <div class="module-grid-3">
+      <div class="panel">
+        <div class="chart-head">
+          <div class="chart-title">标普500 / 纳斯达克综指 · 日K（含 MA5 / MA20 / MA60，可切换指数与周期）</div>
+        </div>
+        <div class="chart" id="ov-index-chart"></div>
+        <div class="legend">
+          <span class="li"><span class="swd" style="background:var(--up)"></span>收涨</span>
+          <span class="li"><span class="swd" style="background:var(--down)"></span>收跌</span>
+          <span class="li"><span class="sw" style="background:var(--ma5)"></span>MA5</span>
+          <span class="li"><span class="sw" style="background:var(--ma20)"></span>MA20</span>
+          <span class="li"><span class="sw" style="background:var(--ma60)"></span>MA60</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">今日风格</div>
+        <h2>板块 6 涨 / 5 跌，防御逆势走强</h2>
+        <div class="advdec">
+          <div class="stack"><div class="u" style="width:54.5%"></div><div class="d" style="width:45.5%"></div></div>
+          <div class="lbl"><span class="up">6</span> / <span class="down">5</span></div>
+        </div>
+        <div id="ov-breadth"></div>
+        <div class="note">最强必需消费 +3.31%，最弱信息技术 −3.29%。数据：同花顺板块指数。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">板块全景</div>
+      <h2>11 个 GICS 板块 × 5 个周期数字热力矩阵</h2>
+      <div class="heatmap" id="ov-sector-heatmap"></div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">伦敦金现货 · 日K（含支撑/阻力）</div></div>
+        <div class="chart" id="ov-gold-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">WTI 原油 · 日K（含支撑/阻力）</div></div>
+        <div class="chart" id="ov-oil-chart"></div>
+      </div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">全球主要经济体 10Y 国债 · 3个月前 vs 10/22（%）</div></div>
+        <div class="chart" id="ov-global10y"></div>
+      </div>
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">信用利差 · HY OAS 与 CCC 及以下（%）</div></div>
+        <div class="chart" id="ov-credit"></div>
+      </div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">Mag7 当日涨跌幅（%）</div></div>
+        <div class="chart" id="ov-mag7"></div>
+      </div>
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">全球股指 · 当日区间（低—高）</div></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌幅</th><th>区间</th></tr></thead>
+            <tbody id="ov-world-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">主要外汇 · 当日涨跌幅（%）</div></div>
+        <div class="chart" id="ov-fx"></div>
+      </div>
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">加密货币 · 当日涨跌幅（%）</div></div>
+        <div class="chart" id="ov-crypto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 今日要闻 ============ -->
+  <section class="view" id="news" role="tabpanel" aria-labelledby="t-news">
+    <div class="highlights">
+      <p><strong>今日市场一句话：</strong>市场对 AI「债务驱动型资本开支」的担忧重燃——Meta 披露未来支出承诺约 <strong>8250 亿美元</strong>、其 5 年期 CDS 升至历史新高，特斯拉、Meta 财报后下挫，纳指重挫 <strong>2.60%</strong>（6/23 以来最大单日跌幅）、费城半导体暴跌 <strong>6.72%</strong>；资金轮动至防御板块，宝洁涨 5.58%、可口可乐创收盘新高，道指微涨连涨三天；VIX 大涨 <strong>17.69%</strong>，避险买盘推动美债收益率全线下行，10Y 跌破 5% 至 <strong>4.96%</strong>。</p>
+    </div>
+
+    <!-- Top5 国际主流媒体头条汇总 -->
+    <div class="panel">
+      <div class="eyebrow">Top5 国际主流媒体头条</div>
+      <h2>Reuters / Bloomberg / WSJ / Barron's / CNBC 对 10/22 收盘的头条</h2>
+      <div class="lead">五家国际主流财经媒体的头条高度一致地聚焦“AI 资本开支与信用担忧、芯片股抛售、纳指重挫”，构成本日市场主线。</div>
+      <div class="headline-grid" id="headline-grid"></div>
+      <div class="note">头条为各媒体 10/22 美东时间发布、回顾当日美股收盘的要闻标题；英文原标题照录。</div>
+    </div>
+
+    <div class="news-list" id="news-list"></div>
+  </section>
+
+  <!-- ============ 指数与板块 ============ -->
+  <section class="view" id="market" role="tabpanel" aria-labelledby="t-market">
+    <div class="metric-grid" id="index-metrics"></div>
+
+    <div class="panel readout">
+      <div class="eyebrow">今日解读</div>
+      <h2>跌得不小，但还没破位</h2>
+      <ul class="readout-list">
+        <li><strong>先看位置：</strong>标普、纳指今天跌得难看，但都还在 60 日均线附近、没有有效跌破；今年来标普还涨 11.95%、纳指涨 11.90%。这种高 Beta 行情里，一天 −1%、−2% 不算稀奇，先按强势上涨里的回调看，别急着喊见顶。</li>
+        <li><strong>真正的软肋是“涨得太集中、太贵”：</strong>标普里只有约 57% 的股票还在 200 日均线上方，指数主要靠少数大权重撑着；前瞻 P/E 约 19 倍，而 10 年期国债收益率 4.96%，算下来股权风险溢价（ERP）只有约 0.3%——拿股票比拿国债多赚不了多少，一有风吹草动，估值就容易被压缩（multiple compression）。</li>
+        <li><strong>风格在切换：</strong>今天和过去一个月，必需消费、医疗、公用事业这些防御板块在涨，信息技术、通信服务在跌，资金从高估值的 AI 往防御和能源躲，是典型的板块轮动。</li>
+        <li><strong>费半是今天的震中：</strong>单日 −6.72%、近一个月 −15.43%，但今年来还 +51.51%。芯片是这轮行情里弹性最大的，涨得多、跌得也猛，关键看后面能不能守住。</li>
+      </ul>
+    </div>
+
+    <div class="module-grid-3">
+      <div class="panel">
+        <div class="chart-head">
+          <div class="chart-title">标普500 / 纳斯达克综指 · 日K（含 MA5 / MA20 / MA60 均线，可切换指数与周期）</div>
+        </div>
+        <div class="chart" id="index-chart"></div>
+        <div class="legend">
+          <span class="li"><span class="swd" style="background:var(--up)"></span>收涨</span>
+          <span class="li"><span class="swd" style="background:var(--down)"></span>收跌</span>
+          <span class="li"><span class="sw" style="background:var(--ma5)"></span>MA5</span>
+          <span class="li"><span class="sw" style="background:var(--ma20)"></span>MA20</span>
+          <span class="li"><span class="sw" style="background:var(--ma60)"></span>MA60</span>
+        </div>
+        <div class="note">均线基于自 2026-04-20 起的完整日K序列计算（含窗口外数据），切换周期不改变均线数值；蜡烛为当日开高低收，绿涨红跌。</div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">板块当日宽度</div>
+        <h2>6 涨 / 5 跌，防御板块逆势走强</h2>
+        <div class="advdec">
+          <div class="stack"><div class="u" style="width:54.5%"></div><div class="d" style="width:45.5%"></div></div>
+          <div class="lbl"><span class="up">6</span> / <span class="down">5</span></div>
+        </div>
+        <div id="breadth-list"></div>
+        <div class="note">11 个 GICS 板块当日涨跌（%），绿涨红跌；最强必需消费 +3.31%，最弱信息技术 −3.29%。数据：同花顺板块指数。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">指数多周期回报</div>
+      <h2>6 大指数 × 5 个周期涨跌幅矩阵</h2>
+      <div class="lead">单元格为区间涨跌幅（%），绿涨红跌、底色越深方向越强。横看周期可辨“短期调整、中期仍涨”，竖看指数可比较科技与小盘的强弱。</div>
+      <div class="heatmap" id="index-period-heatmap"></div>
+      <div class="note">当日为 10/22；近1周=5 个交易日、近1月=21 个交易日、近3月以 7/31 为锚、今年来为 2025 年末至 10/22。RUT 周期回报以 IWM 同口径计算（点位为 RUT）。数据：同花顺 / Wind。</div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="eyebrow">日收益率分布</div>
+        <h2>近 6 月标普、纳指日收益分布：涨跌日各半，纳指尾部更厚</h2>
+        <div class="chart" id="ret-dist-chart"></div>
+        <div class="legend">
+          <span class="li"><span class="swd" style="background:var(--c3)"></span>标普500</span>
+          <span class="li"><span class="swd" style="background:var(--c5)"></span>纳斯达克综指</span>
+        </div>
+        <div id="ret-dist-stats" style="margin-top:10px"></div>
+        <div class="note">样本为近 6 个月（约 128 个交易日）日收益率，按区间分箱；柱高为该区间交易日数。标普日波动标准差 0.75%，纳指 1.19%（数据由完整日K现算）。</div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">市场宽度</div>
+        <h2>标普站上 200 日均线约 57%，上涨集中于少数权重</h2>
+        <div id="breadth-gauges"></div>
+        <div id="breadth-stat-tiles"></div>
+        <div class="note">宽度为成分股站上对应均线比例（%）：200d 为 10/22（MacroMicro），50d / 20d 为最近可得的 10/16；新高新低为 52 周口径（10/16）。宽度偏弱意味着指数由少数大盘股拉动。</div>
+      </div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="eyebrow">指数估值与股权风险溢价</div>
+        <h2>标普前瞻 P/E 约 19，ERP 仅约 +0.30%，风险补偿偏薄</h2>
+        <div class="chart" id="erp-chart"></div>
+        <div id="val-stat-tiles" style="margin-top:10px"></div>
+        <div class="note">前瞻 P/E 约 19、追踪 P/E 22.42、等权前瞻 P/E 约 16；前瞻盈利收益率约 5.26%，10Y 收益率 4.96%（10/22 回落后），ERP=盈利收益率−10Y≈+0.30%。10/22 前 10Y 一度约 5.13%，ERP 仅约 +0.13%。数据：StreetStats / 高盛 / 证券之星。</div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">板块相对强弱</div>
+        <h2>近 1 月板块相对标普超额收益：能源、防御领跑，科技落后</h2>
+        <div class="chart" id="excess-chart"></div>
+        <div class="note">超额收益=板块近1月涨跌幅 − 标普近1月（−1.30%），单位百分点（pp）。必需消费、能源、公用事业、医疗超额领先，信息技术、通信服务跑输，反映资金从 AI 科技向防御与能源轮动。数据：同花顺板块指数，由板块矩阵现算。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">资产相关性</div>
+      <h2>近 30 个交易日日收益相关性矩阵：股商避险分化</h2>
+      <div class="lead">单元格为 Pearson 相关系数（−1 至 +1）：蓝为正相关、红为负相关，颜色越深相关性越强。用于判断分散化是否有效。</div>
+      <div class="corr-matrix" id="corr-matrix"></div>
+      <div class="note">由各资产近 31 个收盘（约 30 个日收益）现算；标普/纳指高度同向，黄金与股票呈负相关、具避险分散作用，VIX 与股票反向。板块热力矩阵见「市场概览」。</div>
+    </div>
+  </section>
+
+  <!-- ============ 科技巨头 ============ -->
+  <section class="view" id="tech" role="tabpanel" aria-labelledby="t-tech">
+    <div class="panel readout">
+      <div class="eyebrow">今日解读</div>
+      <h2>市场开始给 AI 投入“算账”</h2>
+      <ul class="readout-list">
+        <li><strong>矛盾点很清楚：</strong>Meta 营收是超预期的，股价却跌 6.98%——因为它把未来支出承诺加到约 8,250 亿美元，5 年期 CDS 创历史新高。市场现在不关心故事讲多大，只问一句：借这么多钱建算力，自由现金流什么时候回正？这是从看收入增速，转向看资产负债表和现金回收。</li>
+        <li><strong>同样的逻辑砸了一片：</strong>英伟达 −4.40%、亚马逊 −4.57%、谷歌 −3.08%，凡是 AI 资本开支重、收益还没兑现的，都被先减仓。</li>
+        <li><strong>苹果反着来：</strong>它基本不参与 AI 基建军备竞赛，账上现金厚、没有大额举债，今天逆势 +1.23%、连两天创收盘新高。资金不是不看好科技，是先躲进“资产负债表最干净”的那只。</li>
+        <li><strong>接下来是验证窗口：</strong>今晚谷歌、微软盘后财报（反应在明天），重点看云业务增速和 AI 资本开支指引；10/28 苹果发布会。AI 能不能从“烧钱”讲到“赚钱”，这几份财报是关键。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">科技七巨头</div>
+      <h2>Mag7 当日涨跌幅 · 苹果逆势收涨，Meta 领跌</h2>
+      <div class="chart" id="mag7-chart"></div>
+      <div class="legend">
+        <span class="li"><span class="swd" style="background:var(--up)"></span>收涨</span>
+        <span class="li"><span class="swd" style="background:var(--down)"></span>收跌</span>
+      </div>
+      <div class="note" id="mag7-note"></div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Mag7 多周期回报</div>
+      <h2>7 巨头 × 5 个周期涨跌幅矩阵：苹果领跑、特斯拉年内垫底</h2>
+      <div class="lead">单元格为区间涨跌幅（%），绿涨红跌。短期 6 跌 1 涨，但中期（3 月）多数仍为正，分化主要体现在年度维度。</div>
+      <div class="heatmap" id="mag7-period-heatmap"></div>
+      <div class="note">当日为 10/22；近1周=5 个交易日、近1月=21 个交易日、近3月以 7/31 为锚、今年来为 2025 年末至 10/22。数据：同花顺 / Wind，由各股日K现算。</div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Mag7 近 26 个交易日走势</div>
+      <h2>七巨头小倍图（归一化，起点=100）</h2>
+      <div class="lead">各股以 26 个交易日前收盘为 100 归一化，便于横向比较相对强弱；右上角为区间累计涨跌幅。</div>
+      <div class="small-multiples" id="mag7-small-mult"></div>
+      <div class="note">仅用收盘价归一化（非 K 线），区间约 26 个交易日至 10/22。数据：同花顺 / Wind。</div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="eyebrow">市值 / 权重 / 估值</div>
+        <h2>Mag7 市值、标普权重与市盈率</h2>
+        <div class="table-wrap">
+          <table class="data-table" id="mag7-cap-table">
+            <thead><tr><th>公司</th><th class="num">收盘价</th><th class="num">市值</th><th class="num">标普权重</th><th class="num">PE(TTM)</th></tr></thead>
+            <tbody id="mag7-cap-tbody"></tbody>
+          </table>
+        </div>
+        <div class="note">市值为 10/22；Alphabet 为 A/C 两类合并口径（约 4.0T）；标普权重为 Slickcharts 近似（分母总市值约 70.05T，价格略旧但权重可用）。数据：同花顺 / Wind / Slickcharts。</div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">集中度</div>
+        <h2>Mag7 合计约占标普 35% 权重</h2>
+        <div class="conc-track">
+          <div class="mag" style="width:34.95%"></div>
+          <div class="rest" style="width:65.05%"></div>
+        </div>
+        <div class="conc-rows" id="conc-rows"></div>
+        <div class="note">Mag7 合计权重约 34.95%（Slickcharts，含 Alphabet 两类）；另有统计称约 10 只权重股贡献了标普今年约 70% 的涨幅，指数上涨高度集中、宽度偏弱。数据：Slickcharts / 新浪财经。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">芯片 / 光通信 / 存储跌幅榜</div>
+      <h2>10/22 芯片产业链重挫：15 只代表性个股全线下跌</h2>
+      <div class="chart" id="chip-losers-chart"></div>
+      <div class="note">均为当日跌幅（%），AI 信用担忧与高估值共振，光模块、存储、设备跌幅居前；MTSI、Coherent、AAOI、Lumentum 等光通信链领跌，AMD、英特尔跌逾 8%。数据：同花顺 / 各平台收盘报道。</div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">本周财报与反应</div>
+      <h2>科技巨头财报结果与披露时点</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>日期（美东）</th><th>公司</th><th>时点 / 结果</th><th>市场关注点</th></tr></thead>
+          <tbody>
+            <tr><td>10/20 周二</td><td>奈飞 Netflix</td><td>盘后，Q4 指引不及预期</td><td>全年广告收入由约 30 亿下调至约 27 亿，盘后一度跌 6%</td></tr>
+            <tr><td>10/21 周三</td><td>特斯拉 Tesla</td><td>盘后，EPS 超预期</td><td>Q3 EPS $0.48 超预期 $0.43，但净利同比下滑、下调 2026 资本开支约 50 亿</td></tr>
+            <tr><td>10/21 周三</td><td>Meta Platforms</td><td>盘后，营收超预期</td><td>Q3 营收 646 亿（+26%），但未来支出承诺升至 8250 亿，CDS 创历史新高</td></tr>
+            <tr><td>10/22 周四</td><td>谷歌 Alphabet、微软</td><td>盘后（待 10/23 反应）</td><td>云增速、AI 投入产出、搜索与 Copilot；不计入 10/22 收盘</td></tr>
+            <tr><td>10/28 周二</td><td>苹果 Apple</td><td>“Pro and tell”发布会</td><td>首款触屏 MacBook Pro、Apple Intelligence 落地</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 全球与宏观 ============ -->
+  <section class="view" id="global" role="tabpanel" aria-labelledby="t-global">
+    <div class="metric-grid" id="global-metrics"></div>
+
+    <div class="panel readout">
+      <div class="eyebrow">今日解读</div>
+      <h2>经济没降温，是央行和通胀在拉锯</h2>
+      <ul class="readout-list">
+        <li><strong>先分清“经济”和“市场”：</strong>今天美股科技在跌，但经济数据一点不弱——美国制造业 PMI 57、综合 PMI 58.4，都在扩张区间高位。股市跌、10 年期国债收益率反而跌破 5%，这是资金在避险，不是衰退预期。</li>
+        <li><strong>海外的麻烦是通胀又抬头：</strong>欧元区 9 月通胀 3.8%、美国 3.7%、英国 3.5%，主要是能源价格在推。所以欧央行、日本、澳洲最近还在加息；再看实际利率（政策利率减 CPI），欧元区还是 −1.3、日本 −0.85，钱依旧便宜，央行想松也松不了。</li>
+        <li><strong>中国是另一头：</strong>通胀只有 0.9%、需求偏弱，LPR 还在低位，政策保持宽松，跟海外正好相反。</li>
+        <li><strong>信用风险目前是“局部着火”：</strong>AI 算力链上 CoreWeave 的 CDS 已经 1085bp、隐含违约概率约 64%，Meta 也在升温；但整体高收益债利差才 3.29%，还没扩散。重点盯 10/29 美联储议息（大概率按兵不动）和利差会不会普遍走阔。</li>
+      </ul>
+    </div>
+
+    <div class="module-grid-3">
+      <div class="panel">
+        <div class="chart-head">
+          <div class="chart-title">美国国债收益率 · 2Y / 10Y / 30Y（月末锚点，%）</div>
+        </div>
+        <div class="chart" id="usrate-chart"></div>
+        <div class="legend">
+          <span class="li"><span class="sw" style="background:var(--c1)"></span>2Y</span>
+          <span class="li"><span class="sw" style="background:var(--c3)"></span>10Y</span>
+          <span class="li"><span class="sw" style="background:var(--c5)"></span>30Y</span>
+        </div>
+        <div class="note" id="usrate-note"></div>
+      </div>
+      <div class="panel">
+        <div class="chart-head">
+          <div class="chart-title">美债收益率曲线 · 10/22（%）</div>
+        </div>
+        <div class="chart" id="curve-chart"></div>
+        <div class="note" id="curve-note">横轴为期限（1Mo→30Y），纵轴为对应到期收益率（%）；曲线自短端（1Mo 4.11%）向长端（20Y 5.32%）整体上行，10Y−2Y 利差 +0.31pp、呈正向形态。10/22 全曲线避险下行约 13–17bp。数据：美国财政部 CMT。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">全球央行政策利率</div>
+      <h2>主要经济体政策利率、最新通胀与实际利率对比</h2>
+      <div class="lead">实际利率＝政策利率 − 最新 CPI（美联储取区间中值、欧央行取存款利率、中国取 1Y LPR）。多数发达经济体实际利率仍为负，政策在通胀反弹下易紧难松。</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>央行</th><th class="num">政策利率（%）</th><th class="num">最新 CPI（%）</th><th class="num">实际利率（pp）</th><th>政策倾向</th></tr></thead>
+          <tbody id="cb-table"></tbody>
+        </table>
+      </div>
+      <div class="note">数据：东方财富全球利率中心 / 各国央行 / 各国统计局，利率与 CPI 为 2026 年 9 月至 10 月最新值。</div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">全球通胀 · 最新 CPI 同比（%）</div></div>
+        <div class="chart" id="g-cpi-chart"></div>
+        <div class="note">虚线为 2% 通胀目标；多数经济体高于目标，中国 0.9% 显著偏低。</div>
+      </div>
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">全球经济景气 · 综合 PMI（9月，50 为荣枯线）</div></div>
+        <div class="chart" id="g-pmi-chart"></div>
+        <div class="note">综合 PMI（S&amp;P Global）：美国 58.4、全球 54.3、欧元区 53.1、日本 52.5、中国 52.4；中国官方制造业 PMI 50.1（统计局，9月）。</div>
+      </div>
+    </div>
+
+    <div class="module-grid">
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">10Y−2Y 利差走势（pp，月末锚点）</div></div>
+        <div class="chart" id="spread-chart"></div>
+        <div class="note" id="spread-note">曲线维持正向（10Y 高于 2Y），10Y−2Y 利差由 1 月的 +0.74pp 收窄至 10/22 的 +0.31pp。数据：美国财政部 CMT。</div>
+      </div>
+      <div class="panel">
+        <div class="chart-head"><div class="chart-title">AI 算力链 5Y CDS 利差 · 10/22（bp，横向条形）</div></div>
+        <div class="chart" id="aicds-chart"></div>
+        <div class="note" id="aicds-note">CDS 利差越高，市场对违约的担忧与对冲成本越高。CoreWeave 处高风险区间，Meta 虽绝对值低但创自身合约历史新高。</div>
+      </div>
+    </div>
+
+    <!-- AI 算力信用风险 -->
+    <div class="panel">
+      <div class="eyebrow">AI 资本开支与债务承诺</div>
+      <h2>AI 算力链关键信用指标</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>指标</th><th class="num">数值</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>Meta 未来支出承诺</td><td class="num">约 8,250 亿美元</td><td>7 月披露尚接近 7,000 亿，多与 AI 算力/基建相关</td></tr>
+            <tr><td>Meta 2026 资本开支指引</td><td class="num">1,350–1,450 亿</td><td>区间下限由 1,300 亿上调 50 亿</td></tr>
+            <tr><td>Meta 5Y CDS</td><td class="num">114.79bp</td><td>收盘 +7.6bp 创新高；盘中一度约 119.3bp</td></tr>
+            <tr><td>CoreWeave 5Y CDS</td><td class="num">1,085bp</td><td>周环比 +14%；10/15 盘中曾达 1,194.5bp</td></tr>
+            <tr><td>CoreWeave 2032 债券收益率</td><td class="num">14.68%</td><td>9.625% 票面，价格约 80.5 美分</td></tr>
+            <tr><td>CoreWeave 隐含 5Y 违约概率</td><td class="num">约 64%</td><td>标普全球市场情报口径</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">微软、甲骨文、博通 CDS 当日同步升温（未取到精确值）。数据：Markit / ICE Data Services / 财联社 / 新浪财经。</div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">更多商品</div>
+      <h2 style="margin-bottom:12px">白银、铜大幅收跌，天然气小幅收涨</h2>
+      <div class="mini-grid" id="more-commodity"></div>
+    </div>
+  </section>
+
+  <!-- ============ 来源与方法 ============ -->
+  <section class="view" id="method" role="tabpanel" aria-labelledby="t-method">
+    <div class="panel">
+      <div class="eyebrow">方法说明</div>
+      <h2>数据口径、覆盖范围与缺口</h2>
+      <div class="lead" style="margin-top:8px;">
+        本报告为单期日报，非实时服务。所有行情锚定 <strong>2026-10-22（周四）美股收盘</strong>，不随编制日后的行情滚动；10/23 起的价格与数据不纳入本报告（10/22 盘后谷歌、微软财报的反应待 10/23 才体现）。
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>模块</th><th>口径与来源</th><th>覆盖范围 / 缺口</th></tr></thead>
+          <tbody>
+            <tr><td>指数日K / 板块</td><td>同花顺官方数据库（iFinD 口径）</td><td>指数自 2026-04-20 至 10/22；板块为 GICS 口径</td></tr>
+            <tr><td>美国国债收益率</td><td>美国财政部每日收益率曲线（CMT）</td><td>月末锚点；10/22 为全曲线当日值</td></tr>
+            <tr><td>全球 10Y</td><td>各国财政部 / 中国货币网 / FRED</td><td>英、德、日、中为官方或盘中序列；法国逆势走阔</td></tr>
+            <tr><td>信用利差</td><td>FRED（ICE BofA OAS）</td><td>HY OAS 官方序列滞后至 10/19；10/22 以 AI 链 CDS 补充</td></tr>
+            <tr><td>AI 算力信用</td><td>Markit / ICE Data Services</td><td>Meta、CoreWeave CDS 为 10/21–10/22 收盘；微软等仅定性</td></tr>
+            <tr><td>黄金</td><td>伦敦金现货 AUUSDO（同花顺）</td><td>7/20–10/22 完整 OHLC</td></tr>
+            <tr><td>原油</td><td>美原油连续 @CL0Y（同花顺）</td><td>7/20–10/22；蜡烛收盘价用当日结算价</td></tr>
+            <tr><td>全球股指 O/H/L</td><td>同花顺 / 各交易所 / 期货</td><td>日经、KOSPI、欧洲指数部分 O/H/L 为盘中或期货近似</td></tr>
+            <tr><td>头条</td><td>Reuters / Bloomberg / WSJ / Barron's / CNBC</td><td>均为 10/22 美东发布、回顾当日收盘的英文原标题</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">归因部分为基于公开报道的事件性解释，区分“已发生事实”与“市场解读”，不虚构量化贡献率；基点（bp）= 0.01 个百分点。</div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">来源清单</div>
+      <h2>可点击核对的原始来源</h2>
+      <div class="sources" id="sources-list"></div>
+    </div>
+  </section>
+
+  <div class="tooltip" id="tooltip"></div>
+</div>
+
+<script>
+/* ================= 通用工具 ================= */
+function svgNode(tag,attrs,text){
+  const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const k in attrs){n.setAttribute(k,attrs[k]);}
+  if(text!=null)n.textContent=text;
+  return n;
+}
+function signed(v,d){d=(d==null?2:d);return (v>0?'+':'')+(v).toFixed(d)+'%';}
+function fmtDate(s){ // "MMDD"
+  return '2026-'+s.slice(0,2)+'-'+s.slice(2,4);
+}
+const tooltip=document.getElementById('tooltip');
+function showTip(html,x,y){
+  tooltip.innerHTML=html;tooltip.style.opacity='1';
+  const w=tooltip.offsetWidth,h=tooltip.offsetHeight;
+  let left=x+14,top=y+14;
+  if(left+w>window.innerWidth-8)left=x-w-14;
+  if(top+h>window.innerHeight-8)top=y-h-14;
+  tooltip.style.left=left+'px';tooltip.style.top=top+'px';
+}
+function hideTip(){tooltip.style.opacity='0';}
+
+/* ================= Tab 切换 ================= */
+const tabs=[...document.querySelectorAll('.tab')];
+const views=[...document.querySelectorAll('.view')];
+function activate(id){
+  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;
+    t.setAttribute('aria-selected',on);});
+  views.forEach(v=>v.classList.toggle('active',v.id===id));
+  if(history.replaceState)history.replaceState(null,'','#'+id);
+  window.dispatchEvent(new Event('resize'));
+}
+tabs.forEach(t=>t.addEventListener('click',()=>activate(t.getAttribute('aria-controls'))));
+window.addEventListener('hashchange',()=>{
+  const id=location.hash.slice(1);
+  if(views.some(v=>v.id===id))activate(id);
+});
+if(location.hash&&views.some(v=>v.id===location.hash.slice(1)))activate(location.hash.slice(1));
+window.addEventListener('keydown',e=>{
+  if(!e.target.classList.contains('tab'))return;
+  const i=tabs.indexOf(e.target);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();
+    const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;
+    tabs[j].focus();activate(tabs[j].getAttribute('aria-controls'));}
+  if(e.key==='Home'){tabs[0].focus();activate(tabs[0].getAttribute('aria-controls'));}
+  if(e.key==='End'){const l=tabs.length-1;tabs[l].focus();activate(tabs[l].getAttribute('aria-controls'));}
+});
+</script>
+
+<script>
+/* ============================================================
+   数据
+   ============================================================ */
+const nf=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---- 标普500 完整日K 4/20–10/22 [date,O,H,L,C] ---- */
+const SPX=[
+["0420",7117.05,7122.65,7084.41,7109.14],["0421",7122.64,7137.27,7050.20,7064.01],["0422",7102.91,7138.64,7102.91,7137.90],["0423",7118.80,7147.78,7046.55,7108.40],["0424",7136.48,7168.59,7112.82,7165.08],
+["0427",7152.72,7178.74,7146.72,7173.91],["0428",7133.74,7152.52,7115.17,7138.80],["0429",7131.61,7145.63,7107.86,7135.95],["0430",7161.75,7219.83,7126.15,7209.01],
+["0501",7234.54,7272.52,7229.32,7230.12],["0504",7228.38,7244.54,7174.12,7200.75],["0505",7233.62,7273.26,7233.62,7259.22],["0506",7294.14,7369.22,7294.14,7365.12],["0507",7376.78,7385.02,7321.25,7337.11],["0508",7362.97,7401.50,7362.97,7398.93],
+["0511",7385.31,7428.97,7384.20,7412.84],["0512",7390.63,7409.57,7338.54,7400.96],["0513",7409.12,7460.04,7375.13,7444.25],["0514",7454.40,7517.12,7454.40,7501.24],["0515",7445.11,7454.85,7397.50,7408.50],
+["0518",7415.07,7434.06,7353.17,7403.05],["0519",7375.75,7395.32,7333.68,7353.61],["0520",7369.19,7435.69,7357.46,7432.97],["0521",7410.78,7465.96,7389.48,7445.72],["0522",7468.82,7506.32,7463.29,7473.47],
+["0526",7511.79,7539.09,7501.10,7519.12],["0527",7526.01,7530.72,7499.72,7520.36],["0528",7519.82,7568.72,7508.04,7563.63],["0529",7579.33,7599.38,7563.55,7580.06],
+["0601",7582.29,7617.66,7562.61,7599.96],["0602",7595.40,7620.90,7582.99,7609.78],["0603",7605.31,7605.35,7551.22,7553.68],["0604",7516.54,7598.19,7516.54,7584.31],
+["0605",7537.36,7541.81,7368.63,7383.74],["0608",7440.57,7466.81,7395.13,7405.73],["0609",7438.66,7483.15,7237.85,7386.65],["0610",7350.54,7396.56,7265.93,7266.99],["0611",7287.67,7412.68,7257.33,7394.30],["0612",7410.85,7456.40,7363.01,7431.46],
+["0615",7516.75,7577.92,7516.75,7554.29],["0616",7548.78,7564.96,7508.68,7511.35],["0617",7524.50,7532.17,7402.61,7420.10],["0618",7487.36,7511.07,7468.32,7500.58],
+["0622",7500.44,7530.01,7460.01,7472.79],["0623",7366.51,7424.17,7347.60,7365.46],["0624",7370.88,7428.06,7336.82,7358.22],["0625",7404.91,7419.08,7323.50,7357.49],["0626",7312.74,7392.95,7294.18,7354.02],
+["0629",7391.88,7444.32,7348.88,7440.43],["0630",7441.27,7508.29,7438.04,7499.36],
+["0701",7478.84,7521.81,7449.63,7483.23],["0702",7495.14,7540.75,7427.55,7483.24],["0706",7506.96,7551.31,7500.97,7537.43],["0707",7516.63,7536.06,7478.63,7503.85],["0708",7476.54,7488.51,7421.82,7482.71],["0709",7491.60,7546.89,7481.73,7543.64],["0710",7547.64,7579.93,7508.16,7575.39],
+["0713",7547.53,7565.37,7506.41,7515.34],["0714",7536.70,7557.44,7513.23,7543.59],["0715",7571.72,7581.50,7526.95,7572.40],["0716",7558.80,7570.74,7504.02,7533.77],["0717",7447.52,7498.47,7431.26,7457.69],
+["0720",7489.18,7513.23,7440.53,7443.28],["0721",7489.95,7515.31,7467.86,7509.20],["0722",7497.47,7525.94,7485.85,7498.96],["0723",7418.29,7450.12,7376.00,7408.30],["0724",7406.30,7460.98,7396.53,7411.98],
+["0727",7464.20,7480.57,7382.74,7413.18],["0728",7395.55,7452.09,7382.95,7429.22],["0729",7418.16,7450.84,7313.92,7316.15],["0730",7390.45,7448.75,7370.98,7437.63],["0731",7462.13,7512.04,7399.83,7489.72],
+["0803",7504.78,7610.04,7504.78,7600.50],["0804",7630.62,7758.21,7629.10,7736.52],["0805",7771.62,7793.68,7720.17,7723.55],["0806",7713.79,7742.85,7698.15,7709.96],["0807",7735.18,7763.08,7719.19,7757.64],
+["0810",7751.74,7773.76,7743.11,7753.11],["0811",7767.51,7767.51,7717.25,7728.20],["0812",7765.46,7766.01,7737.95,7748.50],["0813",7763.18,7816.70,7763.18,7798.99],["0814",7806.60,7810.01,7776.31,7785.76],
+["0817",7790.68,7790.68,7744.88,7745.06],["0818",7700.04,7713.95,7688.63,7691.76],["0819",7716.74,7743.93,7700.07,7707.98],["0820",7690.49,7699.96,7639.01,7641.16],["0821",7665.68,7697.11,7660.06,7674.37],
+["0824",7663.38,7670.30,7638.17,7652.86],["0825",7676.66,7686.11,7650.92,7677.28],["0826",7666.88,7690.73,7657.41,7675.70],["0827",7710.34,7741.27,7689.89,7730.99],["0828",7735.17,7771.48,7700.91,7711.76],
+["0831",7697.52,7697.52,7665.06,7686.14],
+["0901",7635.47,7663.63,7611.20,7631.47],["0902",7634.58,7681.19,7633.62,7666.60],["0903",7686.71,7756.76,7686.71,7747.71],["0904",7750.19,7750.19,7706.12,7718.60],
+["0908",7717.81,7717.81,7666.99,7673.52],["0909",7660.68,7660.68,7624.16,7636.36],["0910",7594.74,7612.86,7580.06,7591.70],["0911",7636.75,7677.02,7636.75,7656.98],
+["0914",7611.44,7647.99,7592.28,7619.98],["0915",7612.30,7617.26,7572.69,7585.73],["0916",7601.25,7626.79,7507.77,7551.81],["0917",7631.44,7646.86,7611.81,7637.76],["0918",7657.17,7657.17,7610.52,7650.50],
+["0921",7692.83,7779.22,7691.19,7764.70],["0922",7770.81,7782.19,7756.26,7764.64],["0923",7761.94,7761.94,7694.89,7706.03],["0924",7666.99,7719.01,7662.57,7704.13],["0925",7709.86,7752.07,7693.08,7743.41],
+["0928",7721.70,7724.15,7666.60,7683.69],["0929",7699.60,7699.60,7653.55,7670.84],["0930",7688.99,7722.88,7651.54,7651.54],
+["1001",7666.47,7684.75,7616.78,7666.45],["1002",7726.24,7754.67,7700.51,7722.72],["1005",7730.86,7794.35,7727.59,7773.95],["1006",7805.96,7844.52,7805.96,7818.93],["1007",7792.98,7807.02,7763.34,7801.77],
+["1008",7778.45,7797.79,7731.26,7765.36],["1009",7786.36,7820.57,7779.34,7811.54],["1012",7813.04,7821.67,7796.94,7807.24],["1013",7795.27,7814.15,7786.11,7805.45],
+["1015",7687.31,7754.15,7669.66,7744.06],["1016",7745.32,7756.84,7631.77,7659.44],["1019",7702.77,7731.18,7684.79,7690.73],
+["1020",7679.01,7748.42,7668.03,7712.57],["1021",7736.43,7770.40,7709.34,7757.17],["1022",7694.62,7702.94,7637.36,7663.43]
+];
+
+/* ---- 纳斯达克综指 完整日K 4/20–10/22 ---- */
+const IXIC=[
+["0420",24417.53,24435.92,24221.53,24404.39],["0421",24465.34,24537.58,24199.00,24259.96],
+["0422",24462.31,24660.11,24421.40,24657.57],["0423",24553.75,24664.87,24209.74,24438.50],["0424",24616.56,24854.04,24524.37,24836.60],
+["0427",24799.64,24899.37,24694.82,24887.10],["0428",24609.57,24724.70,24524.23,24663.80],["0429",24606.53,24724.11,24532.70,24673.24],["0430",24859.94,24935.59,24491.83,24892.31],
+["0501",24977.79,25223.12,24967.09,25114.44],["0504",25112.18,25210.47,24913.12,25067.80],["0505",25258.88,25361.05,25217.16,25326.13],["0506",25495.17,25850.19,25464.44,25838.94],["0507",25881.30,26036.38,25713.65,25806.20],["0508",25958.12,26248.62,25944.78,26247.08],
+["0511",26135.63,26359.31,26129.83,26274.13],["0512",26087.01,26190.48,25739.22,26088.20],["0513",26147.65,26474.18,25990.16,26402.34],["0514",26425.47,26707.14,26423.21,26635.22],["0515",26288.92,26460.76,26097.54,26225.14],
+["0518",26289.49,26310.84,25867.30,26090.73],["0519",25923.49,26050.29,25701.44,25870.71],["0520",25991.51,26273.76,25928.33,26270.36],["0521",26143.62,26403.57,26039.37,26293.10],["0522",26381.56,26504.55,26309.80,26343.97],
+["0526",26590.50,26725.29,26520.30,26656.18],["0527",26695.44,26715.31,26538.31,26674.73],["0528",26686.53,26934.84,26588.52,26917.47],["0529",26960.84,27094.80,26859.26,26972.62],
+["0601",26952.58,27190.21,26913.12,27086.81],["0602",27030.07,27171.29,26932.77,27093.90],["0603",27092.84,27130.88,26769.16,26853.98],["0604",26579.30,26923.70,26554.24,26830.96],
+["0605",26536.59,26572.25,25648.47,25709.43],["0608",26065.07,26179.65,25872.68,25929.66],["0609",26110.31,26259.92,24980.38,25678.82],["0610",25512.07,25726.00,25145.30,25169.50],["0611",25309.78,25846.56,25109.39,25809.66],["0612",25783.36,26010.31,25599.94,25888.84],
+["0615",26447.23,26687.56,26438.77,26683.94],["0616",26649.97,26788.62,26369.39,26376.34],["0617",26493.82,26511.55,25960.41,26021.66],["0618",26410.62,26559.74,26188.69,26517.93],
+["0622",26483.31,26561.12,26125.48,26166.60],["0623",25549.76,25882.57,25513.26,25587.04],["0624",25578.62,25840.56,25354.66,25476.64],["0625",25724.78,25724.78,25123.43,25358.60],["0626",25105.41,25491.37,25014.96,25297.62],
+["0629",25502.09,25834.35,25289.76,25820.14],["0630",25824.47,26253.04,25808.06,26213.72],
+["0701",26039.51,26238.06,25954.46,26040.03],["0702",26047.38,26261.09,25630.51,25832.67],["0706",25999.61,26209.76,25963.44,26121.16],["0707",25960.13,26010.02,25684.15,25818.69],["0708",25704.66,25896.07,25526.47,25870.65],["0709",25918.31,26215.82,25825.85,26206.89],["0710",26175.54,26301.54,26009.49,26281.61],
+["0713",26088.31,26139.37,25822.09,25873.18],["0714",26015.49,26168.80,25912.40,26107.01],["0715",26261.18,26316.81,26041.13,26269.23],["0716",26155.41,26165.37,25765.42,25881.95],["0717",25412.26,25703.01,25250.63,25520.24],
+["0720",25720.87,25815.60,25501.10,25508.07],["0721",25772.55,25880.34,25672.83,25837.21],["0722",25693.72,25841.31,25681.32,25690.90],["0723",25245.54,25358.28,24954.77,25137.69],["0724",25107.38,25222.14,24918.09,24975.82],
+["0727",25236.19,25261.91,24774.87,24932.08],["0728",24825.07,24984.50,24581.01,24876.91],["0729",24863.48,25054.53,24425.34,24442.94],["0730",24852.05,25171.44,24813.84,25122.18],["0731",25340.71,25460.86,25004.33,25373.85],
+["0803",25452.66,25967.44,25420.35,25913.90],["0804",26088.04,26679.91,26088.04,26584.99],["0805",26698.02,26739.00,26348.51,26363.44],["0806",26268.84,26499.42,26208.43,26348.35],["0807",26534.66,26712.62,26478.01,26690.62],
+["0810",26680.44,26724.63,26548.26,26605.36],["0811",26672.17,26679.26,26372.31,26445.45],["0812",26680.47,26688.24,26531.93,26588.49],["0813",26631.34,26875.52,26612.85,26803.03],["0814",26851.15,26862.17,26661.95,26729.16],
+["0817",26784.65,26798.40,26626.37,26644.91],["0818",26346.88,26422.50,26266.68,26289.71],["0819",26393.89,26456.78,26185.13,26331.09],["0820",26211.52,26263.47,26023.12,26067.17],["0821",26198.83,26269.85,26049.30,26180.45],
+["0824",26065.32,26109.96,25910.82,25980.19],["0825",26148.71,26225.83,26034.35,26151.30],["0826",26099.58,26189.81,26021.63,26130.20],["0827",26356.98,26553.90,26273.87,26541.35],["0828",26515.99,26700.68,26359.27,26402.42],
+["0831",26358.56,26398.33,26249.77,26370.89],
+["0901",26031.67,26260.68,25995.53,26099.77],["0902",26094.00,26245.04,26062.68,26217.83],["0903",26336.32,26644.57,26325.06,26584.06],["0904",26587.90,26628.58,26444.84,26506.99],
+["0908",26528.57,26542.14,26341.17,26421.41],["0909",26325.06,26366.56,26184.21,26253.34],["0910",26021.05,26178.25,25979.54,26081.72],["0911",26289.41,26431.22,26283.11,26333.04],
+["0914",26018.50,26329.98,25992.55,26186.41],["0915",26140.23,26172.12,25943.31,25981.57],["0916",26108.46,26225.09,25802.96,25978.42],["0917",26377.86,26460.64,26289.94,26418.30],["0918",26522.09,26544.93,26333.98,26522.55],
+["0921",26723.19,27183.93,26707.42,27122.09],["0922",26716.12,27288.79,26717.95,27244.28],["0923",27213.52,27217.33,26873.54,26936.04],["0924",26734.51,26971.04,26706.14,26939.37],["0925",26970.95,27122.76,26876.27,27068.72],
+["0928",26935.76,26990.02,26709.69,26820.38],["0929",26908.76,26919.72,26717.95,26797.54],["0930",26892.80,27108.20,26861.06,26861.06],
+["1001",26992.31,27014.47,26733.89,26871.60],["1002",27216.91,27353.68,27112.24,27190.86],["1005",27225.93,27544.07,27223.49,27477.31],["1006",27641.17,27722.75,27592.56,27599.89],["1007",27430.54,27547.20,27341.31,27538.69],
+["1008",27416.03,27491.89,27066.76,27193.34],["1009",27342.27,27395.41,27254.03,27366.17],["1012",27352.51,27376.66,27219.42,27245.90],["1013",27138.73,27277.88,27116.08,27204.38],
+["1015",26380.77,26754.02,26308.85,26713.03],["1016",26652.98,26674.66,26023.10,26140.03],["1019",26395.29,26613.15,26344.67,26430.89],
+["1020",26332.922,26601.715,26179.736,26424.816],["1021",26601.732,26778.904,26507.066,26702.857],["1022",26308.406,26359.406,25918.092,26008.86]
+];
+
+/* ---- 伦敦金现货 AUUSDO 日K 7/20–10/22 ---- */
+const GOLD=[
+["0720",4017.40,4040.81,3982.32,4008.08],["0721",4010.02,4087.43,3999.51,4077.28],["0722",4073.34,4166.07,4073.34,4131.09],["0723",4133.14,4141.05,4040.01,4049.34],["0724",4048.67,4082.14,4021.77,4052.60],
+["0727",4052.28,4116.43,4052.28,4077.47],["0728",4080.12,4082.62,4011.25,4028.30],["0729",4027.48,4116.46,3995.82,4067.58],["0730",4068.59,4120.28,4028.12,4102.72],["0731",4102.14,4111.79,4020.76,4041.18],
+["0803",4041.18,4083.14,4018.79,4054.83],["0804",4054.59,4106.38,4042.15,4077.54],["0805",4084.49,4267.80,4065.00,4247.17],["0806",4249.93,4304.15,4223.12,4239.77],["0807",4239.70,4371.89,4229.36,4341.52],
+["0810",4348.55,4395.85,4313.16,4391.22],["0811",4389.58,4435.25,4356.46,4369.80],["0812",4370.43,4441.39,4361.99,4408.21],["0813",4407.47,4449.73,4343.50,4350.02],["0814",4351.86,4396.95,4310.61,4376.16],
+["0817",4376.16,4428.87,4366.94,4415.97],["0818",4418.10,4436.15,4328.65,4334.13],["0819",4335.27,4524.27,4324.23,4521.87],["0820",4522.66,4540.95,4450.39,4518.45],["0821",4520.82,4632.22,4508.55,4602.66],
+["0824",4602.66,4680.92,4594.50,4651.40],["0825",4650.44,4697.07,4605.11,4657.12],["0826",4657.38,4673.65,4582.74,4592.34],["0827",4597.51,4643.27,4564.27,4588.98],["0828",4601.74,4631.93,4444.80,4453.67],
+["0831",4457.80,4472.17,4396.07,4437.39],
+["0901",4447.93,4461.45,4322.47,4327.28],["0902",4330.35,4398.09,4282.23,4387.12],["0903",4385.41,4510.90,4380.79,4472.54],["0904",4472.54,4490.80,4365.25,4430.52],
+["0907",4427.90,4435.15,4380.88,4405.55],["0908",4409.76,4442.94,4345.15,4355.08],["0909",4356.72,4434.08,4341.01,4400.86],["0910",4403.76,4434.75,4313.00,4316.78],["0911",4325.60,4402.51,4291.42,4347.52],
+["0914",4347.30,4355.34,4252.70,4298.46],["0915",4298.32,4317.37,4260.70,4293.34],["0916",4293.34,4368.20,4234.68,4263.13],["0917",4264.36,4381.50,4256.80,4341.01],["0918",4341.70,4399.58,4333.50,4377.29],
+["0921",4379.00,4383.34,4322.40,4342.74],["0922",4341.70,4376.07,4290.50,4357.95],["0923",4357.40,4369.26,4274.59,4286.55],["0924",4286.30,4303.24,4243.94,4274.65],["0925",4270.56,4315.82,4254.41,4284.13],
+["0928",4285.10,4286.20,4110.50,4115.24],["0929",4122.53,4185.61,4112.80,4181.66],["0930",4178.44,4219.29,4146.60,4157.41],
+["1001",4159.79,4192.88,4138.90,4177.32],["1002",4174.85,4227.85,4124.90,4142.75],["1005",4136.50,4170.41,4123.05,4139.48],["1006",4140.77,4184.40,4104.03,4164.10],["1007",4163.60,4169.98,4066.21,4110.52],
+["1008",4109.40,4146.02,4102.70,4131.89],["1009",4133.96,4207.54,4130.10,4194.15],["1012",4194.80,4217.19,4154.58,4171.60],["1013",4170.39,4200.51,4146.70,4160.99],
+["1014",4161.11,4170.45,4073.20,4105.20],["1015",4107.00,4177.45,4099.71,4170.68],["1016",4170.94,4198.94,4146.70,4165.18],["1019",4163.60,4190.38,4135.70,4140.19],
+["1020",4142.30,4155.51,4110.90,4124.48],["1021",4124.48,4142.17,4104.64,4139.515],["1022",4140.74,4146.369,4020.30,4024.33]
+];
+
+/* ---- WTI 美原油连续 @CL0Y 日K 7/20–10/22（C=结算价） ---- */
+const OIL=[
+["0720",83.76,85.39,80.27,83.23],["0721",83.48,85.80,82.25,84.91],["0722",84.69,88.61,84.44,86.83],["0723",87.72,93.50,87.32,92.19],["0724",92.55,92.83,87.68,89.31],
+["0727",86.12,86.20,81.63,82.61],["0728",82.00,82.43,77.78,79.26],["0729",80.04,85.57,79.92,84.46],["0730",84.65,85.94,82.97,83.59],["0731",83.92,86.87,81.06,84.67],
+["0803",80.10,81.30,78.43,80.34],["0804",80.10,82.33,75.11,75.77],["0805",75.17,76.70,74.24,75.22],["0806",75.14,78.51,74.57,77.29],["0807",78.17,78.77,76.53,78.18],
+["0810",78.42,82.38,77.79,82.13],["0811",82.35,84.61,81.27,83.20],["0812",83.49,84.35,82.40,83.27],["0813",82.70,83.30,80.09,81.25],["0814",81.27,82.99,80.71,82.40],
+["0817",82.53,85.04,81.50,84.50],["0818",84.98,85.94,84.57,84.94],["0819",85.42,87.19,84.32,85.83],["0820",85.80,87.69,85.60,87.83],["0821",86.27,87.51,85.80,87.06],
+["0824",86.50,86.57,84.36,85.01],["0825",85.03,85.84,80.23,82.36],["0826",81.11,83.31,79.62,82.23],["0827",82.00,84.27,80.65,83.53],["0828",83.67,83.78,82.25,83.40],
+["0831",84.69,86.79,84.11,85.76],
+["0901",86.31,90.97,86.13,90.22],["0902",90.65,92.29,88.97,91.01],["0903",90.70,93.14,89.57,91.30],["0904",91.67,92.17,88.72,91.48],
+["0908",92.26,94.73,90.87,93.03],["0909",94.31,96.93,93.76,96.05],["0910",96.88,104.04,95.37,102.48],["0911",104.32,104.46,98.48,100.05],
+["0914",100.32,104.05,99.27,101.39],["0915",102.99,106.75,101.56,105.83],["0916",105.83,106.13,101.85,102.43],["0917",102.43,103.42,100.65,101.91],["0918",101.91,102.53,100.21,100.30],
+["0921",100.30,96.09,95.31,95.78],["0922",95.78,96.09,93.72,94.59],["0923",94.59,94.94,91.31,92.16],["0924",92.16,95.09,91.94,94.61],["0925",94.61,94.94,92.09,92.41],
+["0928",92.41,93.09,91.63,92.60],["0929",92.60,92.69,88.81,89.38],["0930",89.38,90.94,88.94,90.42],
+["1001",90.42,93.09,90.31,92.87],["1002",92.87,92.09,90.31,91.11],["1005",91.11,90.31,88.81,89.43],["1006",89.43,90.31,86.86,89.44],["1007",89.44,90.31,87.94,88.28],
+["1008",88.28,92.09,88.31,91.49],["1009",91.49,92.94,90.81,91.85],["1012",91.85,94.09,89.61,93.74],["1013",93.74,94.94,93.09,94.14],
+["1014",94.14,95.69,93.72,95.09],["1015",95.09,98.94,94.72,97.97],["1016",97.97,102.09,97.63,101.41],["1019",101.75,104.18,99.24,103.66],
+["1020",103.43,110.48,101.04,101.79],["1021",98.19,100.40,96.26,97.15],["1022",97.78,100.17,97.72,99.47]
+];
+
+/* ---- 板块矩阵 [name, 当日, 近1周, 近1月, 近3月, 今年来] ---- */
+const sectorRows=[
+['可选消费 XLY',-0.45,1.41,3.94,5.75,-3.68],
+['信息技术 XLK',-3.29,-3.62,-6.66,2.18,26.65],
+['材料 XLB',0.72,2.23,2.80,2.78,13.98],
+['通信服务 XLC',-1.42,-4.46,-4.57,1.94,-8.75],
+['必需消费 XLP',3.31,3.82,9.17,6.65,15.85],
+['医疗保健 XLV',1.32,2.32,7.41,12.30,17.12],
+['工业 XLI',-0.94,-0.69,-1.98,-8.36,7.48],
+['能源 XLE',-0.87,1.52,8.34,13.79,51.13],
+['金融 XLF',1.09,2.50,3.87,1.47,3.43],
+['房地产 XLRE',1.09,1.26,1.63,-5.41,5.38],
+['公用事业 XLU',2.07,2.93,7.85,-7.19,0.42]
+];
+
+/* ---- Mag7 当日 ---- */
+const mag7=[
+{name:'Meta',t:'META',v:-6.98,price:'$648.85'},
+{name:'亚马逊',t:'AMZN',v:-4.57,price:'$250.38'},
+{name:'英伟达',t:'NVDA',v:-4.40,price:'$212.21'},
+{name:'Alphabet',t:'GOOGL',v:-3.08,price:'$320.76'},
+{name:'特斯拉',t:'TSLA',v:-3.08,price:'$374.58'},
+{name:'微软',t:'MSFT',v:-2.23,price:'$521.08'},
+{name:'苹果',t:'AAPL',v:1.23,price:'$348.22'}
+];
+
+/* ---- 美国国债收益率月末锚点 {label, 2Y, 10Y, 30Y} ---- */
+const usRates=[
+{label:'1/30',y2:3.52,y10:4.26,y30:4.87},
+{label:'2/27',y2:3.38,y10:3.97,y30:4.64},
+{label:'3/31',y2:3.79,y10:4.30,y30:4.88},
+{label:'4/30',y2:3.88,y10:4.40,y30:4.98},
+{label:'5/29',y2:3.98,y10:4.45,y30:4.99},
+{label:'6/30',y2:4.14,y10:4.44,y30:4.91},
+{label:'7/31',y2:4.28,y10:4.75,y30:5.27},
+{label:'8/31',y2:4.34,y10:4.75,y30:5.25},
+{label:'9/30',y2:4.88,y10:5.29,y30:5.64},
+{label:'10/22',y2:4.65,y10:4.96,y30:5.29}
+];
+
+/* ---- 全球10Y（3个月前 vs 10/22） ---- */
+const global10Y={
+labels:['美国','英国','德国','日本','中国'],
+before:[4.75,4.93,3.00,2.79,1.72],
+now:[4.96,5.33,3.33,2.87,1.63]
+};
+
+/* ---- 信用利差（10月，FRED 官方序列滞后至 10/19） ---- */
+const creditLabels=['10/6','10/7','10/8','10/9','10/12','10/14','10/15','10/19'];
+const hyOAS=[null,3.09,3.15,3.11,3.11,3.25,3.23,3.29];
+const ccc=[12.0,null,null,null,null,12.42,null,null];
+
+/* ---- AI 算力链 CDS（5Y，bp；10/21–10/22） ---- */
+const aiCDS=[
+{name:'CoreWeave',v:1085,note:'周环比 +14%，高风险区间'},
+{name:'高收益债整体',v:329,note:'FRED HY OAS，10/19（%→bp）'},
+{name:'Meta',v:114.79,note:'收盘 +7.6bp，创历史新高'}
+];
+
+/* ---- Top5 头条（国际主流财经媒体） ---- */
+const headlines=[
+{src:'Reuters 路透',time:'10/22',hl:"S&P 500, Nasdaq End Sharply Lower as Revived AI Doubts Ignite Tech Selloff"},
+{src:'Bloomberg 彭博',time:'10/22',hl:"Meta Credit Risk Gauge Hits Fresh High on AI Spending Plans"},
+{src:'WSJ 华尔街日报',time:'10/22',hl:"Nasdaq Tumbles on Tech Rout"},
+{src:"Barron's 巴伦周刊",time:'10/22',hl:"Meta Earnings Show How Much Future AI Growth Will Cost"},
+{src:'CNBC',time:'10/22',hl:"Tech Earnings Not Good Enough for Wall Street"}
+];
+
+/* ---- 10 条要闻 ---- */
+const news=[
+{tags:[{t:'大盘',c:'hot'},{t:'AI算力',c:'macro'}],title:'AI「债务驱动型资本开支」担忧重燃，纳指重挫 2.60%，为 6/23 以来最大单日跌幅',
+ desc:'市场担忧科技巨头为 AI 扩张持续举债将加剧债市供给压力，叠加特斯拉、Meta 财报后下挫，纳指收跌 694 点至 26,008.86 点；纳指100 跌约 2.9%。标普500 跌 1.21%，道指微涨 0.02% 连涨三天，小盘罗素2000 微涨 0.11%。',
+ chips:[{t:'纳指 −2.60%',c:'down'},{t:'标普 −1.21%',c:'down'},{t:'道指 +0.02%',c:'up'},{t:'VIX +17.69%',c:'down'}],refs:[1,2,3]},
+{tags:[{t:'半导体',c:'hot'},{t:'芯片',c:''}],title:'费城半导体暴跌 6.72%，30 只成分股齐跌，存储、光通信重挫',
+ desc:'AI 信用担忧与高估值共振，费城半导体指数重挫 6.72%，30 只成分股全部下跌。迈威尔科技跌 8.70%、闪迪跌 8.51%、AMD 与英特尔跌逾 8%、美光跌 6.23%、台积电跌 4.52%；半导体 ETF（SMH）跌约 5.99%，DRAM 与光通信 ETF 跌幅居前。',
+ chips:[{t:'费半 −6.72%',c:'down'},{t:'AMD −8.10%',c:'down'},{t:'INTC −8.04%',c:'down'},{t:'SMH −5.99%',c:'down'}],refs:[2,3,4]},
+{tags:[{t:'科技股',c:'hot'},{t:'财报',c:'earn'}],title:'Meta 财报后跌近 7%，未来支出承诺升至 8250 亿美元，5Y CDS 创历史新高',
+ desc:'Meta Q3 营收 646 亿美元（+26%）超预期，但披露未来租赁与合约支出承诺约 8250 亿美元（7 月约 7000 亿），其 5Y CDS 收涨 7.6bp 至 114.79bp 的历史高位、盘中一度约 119.3bp。公司债相对美债大幅走弱，股价收跌 6.98% 报 648.85 美元。',
+ chips:[{t:'META −6.98%',c:'down'},{t:'承诺支出 8250亿',c:'flat'},{t:'5Y CDS 114.79bp',c:'down'},{t:'Q3营收 +26%',c:'up'}],refs:[5,6,7]},
+{tags:[{t:'科技股',c:'hot'},{t:'财报',c:'earn'}],title:'特斯拉财报后跌 3.08%，EPS 超预期但净利下滑，下调 2026 资本开支指引',
+ desc:'特斯拉 Q3 营收 280.46 亿美元（同比 −0.2%），EPS $0.48 超预期 $0.43，但 GAAP 净利同比下滑；Q3 资本开支 47.3 亿、低于预期约 79.5 亿，并下调 2026 资本开支指引约 50 亿。自由现金流好于预期，股价收跌 3.08% 报 374.58 美元。',
+ chips:[{t:'TSLA −3.08%',c:'down'},{t:'EPS $0.48 超预期',c:'up'},{t:'下调资本开支',c:'down'},{t:'$374.58',c:'flat'}],refs:[5,6,8]},
+{tags:[{t:'板块轮动',c:'hot'},{t:'防御',c:''}],title:'资金轮动至防御板块：必需消费、公用事业、医疗逆势走强，宝洁涨 5.58%',
+ desc:'避险情绪下，必需消费板块涨 3.31%、公用事业涨 2.07%、医疗保健涨 1.32%。宝洁涨 5.58%、家得宝涨 4.33%、可口可乐涨 2.87% 创收盘新高、强生涨 3.81%。地产、金融亦小幅收涨，与科技板块形成鲜明反差。',
+ chips:[{t:'XLP +3.31%',c:'up'},{t:'PG +5.58%',c:'up'},{t:'KO +2.87%',c:'up'},{t:'XLU +2.07%',c:'up'}],refs:[2,3,9]},
+{tags:[{t:'科技股',c:'hot'},{t:'苹果',c:''}],title:'苹果逆势涨 1.23% 连两日创收盘新高，因未参与 AI 基建竞赛成避险选择',
+ desc:'在科技股普跌中，苹果收涨 1.23% 报 348.22 美元，连续两日创收盘新高、市值约 5.08 万亿美元。市场将其视为相对“轻 AI 资本开支”的避险选择，与大举举债投入 AI 的同业形成对比。',
+ chips:[{t:'AAPL +1.23%',c:'up'},{t:'$348.22',c:'up'},{t:'市值约5.08万亿',c:'up'},{t:'连两日新高',c:'up'}],refs:[3,10]},
+{tags:[{t:'宏观',c:'macro'},{t:'利率',c:''}],title:'避险买盘推动美债收益率全线下行，10Y 跌破 5% 至 4.96%，单日约 −17bp',
+ desc:'资金涌入美债避险，收益率全线下行：2Y 跌 16bp 至 4.65%、5Y 跌 17bp 至 4.78%、10Y 跌 17bp 至 4.96%（跌破 5% 关口）、30Y 跌 13bp 至 5.29%。市场称短端单日跌幅为硅谷银行危机以来最大；VIX 大涨 17.69% 至 19.63。',
+ chips:[{t:'10Y 4.96% −17bp',c:'down'},{t:'2Y 4.65% −16bp',c:'down'},{t:'30Y 5.29% −13bp',c:'down'},{t:'VIX 19.63',c:'down'}],refs:[11,12,13]},
+{tags:[{t:'商品',c:'hot'},{t:'地缘',c:'macro'}],title:'国际油价飙升：布油冲破 113 美元，霍尔木兹海峡冲突升级',
+ desc:'伊朗革命卫队海军称霍尔木兹海峡冲突升级，美以已制定中期选举后再打击伊朗的计划，供应担忧升温。WTI 盘中涨逾 2.7% 一度破 100 美元、结算涨 2.39% 报 99.47 美元；布伦特 12 月合约涨约 4%、盘中冲破 113 美元。',
+ chips:[{t:'WTI 结算 99.47',c:'up'},{t:'盘中破100',c:'up'},{t:'布油破113',c:'up'},{t:'Brent +4%',c:'up'}],refs:[14,15,16]},
+{tags:[{t:'商品',c:'hot'},{t:'贵金属',c:''}],title:'黄金跌 2.79% 至 4024 美元、白银跌 5.78%，高利率与美元压制',
+ desc:'在美债收益率此前高企、美元偏强的背景下，贵金属承压：现货黄金跌 2.79% 至 4024.33 美元（跌破 4050、为 8 月初以来低位），现货白银跌 5.78% 报 54.58 美元；纽约铜跌 2.76%。避险资金当日主要流向美债而非黄金。',
+ chips:[{t:'黄金 −2.79%',c:'down'},{t:'白银 −5.78%',c:'down'},{t:'铜 −2.76%',c:'down'},{t:'黄金 4024.33',c:'flat'}],refs:[17,18,19]},
+{tags:[{t:'加密',c:'hot'},{t:'风险偏好',c:''}],title:'风险偏好回落拖累加密货币：比特币跌约 3.3% 至 81,264 美元，期货爆仓约 4.74 亿美元',
+ desc:'全球避险情绪蔓延至加密市场，比特币跌约 3.29% 至约 81,264 美元（部分口径一度跌 4% 至 81,000），以太坊跌 3.64% 至约 2,381 美元，Solana、XRP 普跌；24 小时约 4.74 亿美元期货合约爆仓。',
+ chips:[{t:'BTC −3.29%',c:'down'},{t:'ETH −3.64%',c:'down'},{t:'SOL −3.27%',c:'down'},{t:'爆仓约4.74亿',c:'down'}],refs:[20,21]}
+];
+
+/* ---- 来源清单 ---- */
+const sources=[
+{n:'财联社',title:'美股收盘：芯片、存储、光概念大幅回落 纳指重挫2.6%',url:'https://www.cls.cn/',meta:'电报/要闻，10/23'},
+{n:'新浪财经',title:'纳指重挫近700点，芯片股遭抛售，Meta跌近7%，SpaceX暴泻超9%，金价逼近4000美元',url:'https://finance.sina.com.cn/',meta:'10/23'},
+{n:'东方财富',title:'美股收盘：纳指跌2.6%、标普跌1.21%，芯片股全线重挫，现货黄金失守4030',url:'https://finance.eastmoney.com/',meta:'10/23'},
+{n:'新浪财经',title:'美股芯片半导体全线重挫，英伟达市值一夜蒸发1.5万亿元，闪迪、AMD、英特尔跌逾8%',url:'http://finance.sina.cn/stock/jdts/2026-10-23/detail-iniwecsv5706861.d.html',meta:'10/23'},
+{n:'财联社',title:'美科技股重挫背后：Meta信用风险指标创历史新高 AI融资担忧重燃',url:'https://www.cls.cn/detail/2512999',meta:'10/23'},
+{n:'新浪财经',title:'信用风险指标刷新纪录 Meta(META.US)跌逾5%',url:'https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-22/doc-iniwchpc5214953.shtml',meta:'10/22'},
+{n:'新浪财经',title:'Meta信用风险指标创纪录新高 AI扩产发债预期引发市场担忧',url:'https://finance.sina.com.cn/7x24/2026-10-22/doc-iniwchpk4961087.shtml',meta:'10/22'},
+{n:'新浪财经',title:'特斯拉Q3财报：EPS超预期、下调2026资本开支指引',url:'https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-22/doc-iniwchpf5923877.shtml',meta:'10/22'},
+{n:'华尔街见闻',title:'美股日用消费品、医疗保健与公用事业领涨，资金从AI科技向防御板块轮动',url:'https://wallstreetcn.com/',meta:'要闻/收盘综述，10/23'},
+{n:'新浪财经',title:'苹果逆势收涨1.23%连两日创收盘新高，成避险选择',url:'https://finance.sina.com.cn/',meta:'10/23'},
+{n:'美国财政部',title:'每日国债收益率曲线（Daily Treasury Rates）2026',url:'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&_format=csv',meta:'CMT，官方'},
+{n:'FRED',title:'ICE BofA 美国高收益债 OAS（BAMLH0A0HYM2）',url:'https://fred.stlouisfed.org/data/BAMLH0A0HYM2',meta:'截至 10/19'},
+{n:'金十数据',title:'美债大涨交易卷土重来！AI股票遭抛售，投资者紧急避险',url:'https://xnews.jin10.com/#/detail/17238',meta:'全球财经早餐，10/23'},
+{n:'新浪财经',title:'国际油价飙升，霍尔木兹海峡冲突升级',url:'https://finance.sina.com.cn/',meta:'10/23'},
+{n:'证券时报',title:'美股三大股指涨跌不一，科技股普跌，中概股走弱！国际油价飙升，布油冲破113美元',url:'https://www.stcn.com/article/detail/4237966.html',meta:'10/23'},
+{n:'新浪财经',title:'AI基建“烧钱”持续反噬信用面！微软、甲骨文、博通CDS同步升温',url:'https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-22/doc-iniwchpf5923877.shtml',meta:'10/22'},
+{n:'新浪财经',title:'现货黄金跌2.79%跌破4050，为8月初以来低点',url:'http://finance.sina.cn/stock/jdts/2026-10-23/detail-iniwecsv5706861.d.html',meta:'10/23'},
+{n:'光明网',title:'油价大涨 金价银价大跌',url:'http://m.toutiao.com/group/7699690493663330816/',meta:'10/23'},
+{n:'同花顺 iFinD',title:'白银/铜/天然气日K与现货（豆包官方合作数据库）',url:'https://www.10jqka.com.cn/',meta:'官方数据库'},
+{n:'FXStreet',title:'比特币跌约3.3%至81264美元，24小时约4.74亿美元期货爆仓',url:'https://www.fxstreet.com/cryptocurrencies',meta:'10/22'},
+{n:'同花顺 iFinD',title:'加密货币指数与主流币种行情（豆包官方合作数据库）',url:'https://www.10jqka.com.cn/',meta:'10/22'}
+];
+
+/* ============================================================
+   历史序列与全球数据（10/22 口径）
+   ============================================================ */
+/* 道指近 31 日收盘（9/8–10/22） */
+const DJIhist=[52380.66,52064.10,52573.29,52421.20,52093.11,51461.90,51778.04,51682.64,52048.83,51863.69,51511.59,51349.98,51828.62,51481.51,51349.92,50906.05,50926.56,51176.96,51521.28,51179.87,51231.64,51654.95,51850.55,51670.10,52177.69,52002.41,51966.03,52495.88,52856.09,52867.98];
+/* 罗素2000 走势代理：IWM 近 31 日收盘（9/8–10/22） */
+const RUThist=[290.64,287.70,288.89,285.14,283.92,285.43,284.10,285.58,287.21,281.92,281.66,281.97,280.02,279.01,277.89,279.02,281.52,283.38,281.34,277.70,275.57,278.94,277.90,276.70,271.37,275.08,270.44,271.28,275.78,276.48,276.67];
+/* 费城半导体指数 SOX 近 34 日收盘（9/3–10/22，10/20 由 SOXX 比率还原） */
+const SOXhist=[11352.13,11735.26,11887.87,11931.32,11614.17,11824.00,11131.28,11175.55,11246.11,11599.49,11921.69,12433.17,12689.82,12534.27,12492.54,12668.93,12465.24,12629.16,12628.62,12829.00,13136.68,13172.74,13217.82,13066.15,12623.72,12572.42,12236.79,12208.79,11581.22,11137.29,11316.34,11273.05,11505.56,10731.98];
+/* 布伦特原油连续 BRN0Y 近 31 日结算价（9/9–10/22） */
+const BRENThist=[101.21,107.63,104.61,105.68,108.75,105.83,104.82,100.34,99.25,103.08,106.60,104.32,105.28,102.59,103.53,102.31,102.25,100.32,100.58,100.20,104.28,104.72,106.65,105.69,106.06,105.92,109.86,109.55,108.79,108.82,113.17];
+/* VIX 近 31 日收盘（9/10–10/22） */
+const VIXhist=[17.84,15.84,17.10,17.20,17.71,15.44,14.81,14.87,14.21,15.18,15.67,14.87,16.07,16.04,16.34,16.39,15.31,15.52,15.01,15.08,15.41,14.84,15.21,15.27,16.87,16.46,19.99,18.44,17.31,16.68,19.63];
+
+/* 全球股指（10/22）：name, close, prev, O,H,L */
+const worldIndex=[
+ {name:'英国富时100',close:10725.03,prev:10752.99,O:10750,H:10758,L:10690},
+ {name:'德国DAX',close:25371.75,prev:25638.39,O:25620,H:25640,L:25250},
+ {name:'法国CAC40',close:7811.26,prev:7921.37,O:7915,H:7925,L:7780},
+ {name:'日经225',close:62907.84,prev:64620.28,O:64539.36,H:64866.44,L:62810},
+ {name:'韩国KOSPI',close:5533.76,prev:5735.66,O:5670.11,H:5675,L:5506},
+ {name:'上证指数',close:3658.03,prev:3713.03,O:3714.48,H:3714.48,L:3649.86},
+ {name:'恒生指数',close:22934.68,prev:23651.87,O:23636,H:23747,L:22887}
+];
+
+/* 外汇（10/22）：name, value, prev */
+const fx=[
+ {name:'美元指数',value:101.47,prev:101.51},
+ {name:'欧元/美元',value:1.1214,prev:1.1232},
+ {name:'美元/日元',value:156.75,prev:158.13},
+ {name:'英镑/美元',value:1.3390,prev:1.3394},
+ {name:'美元/离岸人民币',value:6.6726,prev:6.6737}
+];
+
+/* 更多商品（10/22）：name, value, prev, unit, why */
+const moreCommodity=[
+ {name:'伦敦银',value:54.5765,prev:57.9555,unit:'美元/盎司',why:'跟随黄金大跌，高利率与美元压制，避险需求当日流向美债。'},
+ {name:'纽约铜',value:6.3980,prev:6.5795,unit:'美元/磅',why:'经济前景与需求预期走弱，风险偏好回落，价格大幅下挫。'},
+ {name:'纽约天然气',value:2.796,prev:2.790,unit:'美元/百万英热',why:'暖天气预期压制供暖需求，当日小幅收涨，近三日仍累跌。'}
+];
+
+/* 加密货币（10/22）：name, value, prev */
+const crypto=[
+ {name:'比特币',value:81264,prev:84029},
+ {name:'以太坊',value:2381,prev:2471},
+ {name:'BNB',value:710,prev:730.5},
+ {name:'Solana',value:101.5,prev:104.9},
+ {name:'XRP',value:1.265,prev:1.304}
+];
+
+/* 美债收益率曲线（10/22）：tenor, yield */
+const yieldCurve=[
+ {t:'1Mo',v:4.11},{t:'3Mo',v:4.22},{t:'6Mo',v:4.29},{t:'1Y',v:4.41},
+ {t:'2Y',v:4.65},{t:'3Y',v:4.72},{t:'5Y',v:4.78},{t:'7Y',v:4.86},
+ {t:'10Y',v:4.96},{t:'20Y',v:5.32},{t:'30Y',v:5.29}
+];
+
+/* 10Y−2Y 利差（pp，月末锚点，正向为正） */
+const spread210=usRates.map(r=>({label:r.label,v:+(r.y10-r.y2).toFixed(2)}));
+
+
+/* ---- 指标卡（含迷你走势图）---- */
+function sparkSVG(arr,color){
+  const W=220,H=40,pad=3;
+  const lo=Math.min(...arr),hi=Math.max(...arr),rng=hi-lo||1;
+  const x=i=>pad+i*(W-2*pad)/(arr.length-1);
+  const y=v=>pad+(hi-v)/rng*(H-2*pad);
+  let d=arr.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  let area=d+` L ${x(arr.length-1).toFixed(1)} ${H-pad} L ${x(0).toFixed(1)} ${H-pad} Z`;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <path d="${area}" fill="${color}" opacity="0.10"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.6"/>
+    <circle cx="${x(arr.length-1).toFixed(1)}" cy="${y(arr[arr.length-1]).toFixed(1)}" r="2.2" fill="${color}"/>
+  </svg>`;
+}
+function indexCard(m){
+  const dayDir=m.v>0?'up':(m.v<0?'down':'flat');
+  const dayColor=m.v>0?'var(--up)':(m.v<0?'var(--down)':'var(--ink3)');
+  let winChg=(m.arr[m.arr.length-1]-m.arr[0])/m.arr[0]*100;
+  if(m.invert)winChg=-winChg;
+  const winCol=winChg>0?'var(--up)':(winChg<0?'var(--down)':'var(--ink3)');
+  const chg=m.chg?m.chg:signed(m.v);
+  return `<div class="metric" style="border-left-color:${dayColor}">
+    <div class="lab">${m.lab}</div>
+    <div class="val">${m.val}</div>
+    <div class="chg ${dayDir}">${chg}</div>
+    ${sparkSVG(m.arr,winCol)}
+    ${m.note?`<div class="spark-note">${m.note}</div>`:''}
+  </div>`;
+}
+document.getElementById('index-metrics').innerHTML=[
+ {lab:'纳斯达克综指',val:'26,008.86',v:-2.60,arr:IXIC.slice(-31).map(k=>k[4])},
+ {lab:'标普500',val:'7,663.43',v:-1.21,arr:SPX.slice(-31).map(k=>k[4])},
+ {lab:'道琼斯工业',val:'52,867.98',v:0.02,arr:DJIhist},
+ {lab:'罗素2000',val:'2,784.03',v:0.11,arr:RUThist,note:'走势为 IWM 代理（点位为 RUT）'},
+ {lab:'VIX 恐慌指数',val:'19.63',v:17.69,arr:VIXhist,invert:true},
+ {lab:'10Y 美债收益率',val:'4.96%',chg:'跌破5%，避险下行',v:0,arr:usRates.map(r=>r.y10)}
+].map(indexCard).join('');
+
+/* 简单 KPI 卡（无迷你图） */
+function metricCard(m){
+  const dir=m.v>0?'up':(m.v<0?'down':'flat');
+  const color=m.v>0?'var(--up)':(m.v<0?'var(--down)':'var(--ink3)');
+  const chg=m.chg?m.chg:signed(m.v);
+  return `<div class="metric" style="border-left-color:${color}">
+    <div class="lab">${m.lab}</div>
+    <div class="val">${m.val}</div>
+    <div class="chg ${dir}">${chg}</div></div>`;
+}
+document.getElementById('global-metrics').innerHTML=[
+{lab:'10Y 美债',val:'4.96%',chg:'较前日 −17bp',v:-1},
+{lab:'2Y 美债',val:'4.65%',chg:'较前日 −16bp',v:-1},
+{lab:'30Y 美债',val:'5.29%',chg:'较前日 −13bp',v:-1},
+{lab:'HY 高收益利差',val:'3.29%',chg:'FRED 截至 10/19',v:0},
+{lab:'IG 投资级利差',val:'0.83%',chg:'截至 10/15',v:0},
+{lab:'美元指数',val:'101.47',chg:'−0.04%',v:-1}
+].map(metricCard).join('');
+
+/* ---- 头条 ---- */
+document.getElementById('headline-grid').innerHTML=headlines.map(h=>
+`<div class="headline-card"><div class="src">${h.src}</div><div class="hl">${h.hl}</div><div class="tm">${h.time}</div></div>`
+).join('');
+
+/* ---- 要闻 ---- */
+document.getElementById('news-list').innerHTML=news.map((n,i)=>{
+ const tags=n.tags.map(t=>`<span class="tag ${t.c}">${t.t}</span>`).join('');
+ const chips=n.chips.map(c=>`<span class="chip ${c.c}">${c.t}</span>`).join('');
+ const refs=n.refs.map(r=>`<a class="source-ref" data-ref="${r}">[${r}]</a>`).join('');
+ return `<div class="news-card ${i<3?'top':''}">
+   <div class="news-rank">${i+1}</div>
+   <div class="news-body">
+     <div class="news-tags">${tags}</div>
+     <div class="news-title">${n.title}${refs}</div>
+     <div class="news-desc">${n.desc}</div>
+     <div class="news-metric">${chips}</div>
+   </div></div>`;
+}).join('');
+
+/* ---- 来源清单 ---- */
+document.getElementById('sources-list').innerHTML=sources.map((s,i)=>
+`<div class="src-item" id="src-${i+1}"><span class="n">[${i+1}]</span>
+  <div><strong>${s.n}：</strong>${s.title}<br>
+  <a href="${s.url}" target="_blank" rel="noopener">${s.url}</a><br>
+  <span class="meta">${s.meta}</span></div></div>`
+).join('');
+
+/* source-ref 点击：切到来源面板并定位 */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.source-ref');if(!a)return;
+ e.preventDefault();
+ const id='src-'+a.dataset.ref;
+ const el=document.getElementById(id);if(!el)return;
+ activate('method');
+ setTimeout(()=>{el.scrollIntoView({block:'center'});
+   el.animate([{background:'#fff2e8'},{background:'transparent'}],{duration:1600});},80);
+});
+
+/* 板块热力矩阵已移至「市场概览」(ov-sector-heatmap) */
+
+/* ---- 通用 K 线图 ---- */
+function movingAvg(data,p){
+ const out=[];
+ for(let i=0;i<data.length;i++){
+   if(i<p-1){out.push(null);continue;}
+   let s=0;for(let j=i-p+1;j<=i;j++)s+=data[j][4];
+   out.push(s/p);
+ }
+ return out;
+}
+function makeCandleChart(containerId, opts){
+ const el=document.getElementById(containerId);
+ const state={series:opts.defaultSeries, range:opts.defaultRange};
+ const maColors={'5':'var(--ma5)','20':'var(--ma20)','60':'var(--ma60)'};
+
+ function buildControls(){
+   let bar='<div class="chart-head" style="margin-bottom:8px">';
+   if(opts.seriesList){
+     bar+='<div class="seg" data-role="series">';
+     opts.seriesList.forEach(s=>{bar+=`<button data-series="${s.key}" ${s.key===state.series?'aria-pressed="true"':''}>${s.label}</button>`;});
+     bar+='</div>';
+   }
+   if(opts.ranges.length>1){
+     bar+='<div class="seg" data-role="range">';
+     opts.ranges.forEach(r=>{bar+=`<button data-range="${r.val}" ${String(r.val)===String(state.range)?'aria-pressed="true"':''}>${r.label}</button>`;});
+     bar+='</div>';
+   }
+   bar+='</div>';
+   return bar;
+ }
+
+ function render(){
+   const data=(opts.series&&opts.series[state.series])||opts.data;
+   const range=state.range==='all'?data.length:state.range;
+   const start=Math.max(0,data.length-range);
+   const vis=data.slice(start);
+   const W=el.clientWidth;
+   if(W<10)return;
+   const H=opts.height||384;
+   const m=(opts.maPeriods||[]).map(p=>({p,arr:movingAvg(data,p)}));
+   let lo=Infinity,hi=-Infinity;
+   vis.forEach(k=>{lo=Math.min(lo,k[3]);hi=Math.max(hi,k[2]);});
+   (opts.levels||[]).forEach(l=>{lo=Math.min(lo,l.v);hi=Math.max(hi,l.v);});
+   m.forEach(mm=>{vis.forEach((k,i)=>{const idx=start+i;if(mm.arr[idx]!=null){lo=Math.min(lo,mm.arr[idx]);hi=Math.max(hi,mm.arr[idx]);}});});
+   const pad=(hi-lo)*0.05;lo-=pad;hi+=pad;
+
+   const padL=W<500?8:10,padR=W<500?54:66,padT=12,padB=26;
+   const plotW=W-padL-padR, plotH=H-padT-padB;
+   const x=i=>padL+(i+0.5)*(plotW/vis.length);
+   const y=v=>padT+(hi-v)/(hi-lo)*plotH;
+   const cw=Math.max(2,Math.min(14,plotW/vis.length*0.62));
+
+   let svg='';
+   const ticks=5;
+   for(let t=0;t<=ticks;t++){
+     const val=lo+(hi-lo)*t/ticks;
+     const yy=y(val);
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)" stroke-width="1"/>`;
+     svg+=`<text x="${W-padR+6}" y="${yy+3}" font-size="10" fill="var(--ink3)">${opts.tickFmt?opts.tickFmt(val):val.toFixed(0)}</text>`;
+   }
+   const nLab=W<500?4:6;
+   vis.forEach((k,i)=>{
+     if(i%Math.ceil(vis.length/nLab)===0){
+       svg+=`<text x="${x(i)}" y="${H-8}" font-size="10" fill="var(--ink3)" text-anchor="middle">${k[0].slice(0,2)}/${k[0].slice(2)}</text>`;
+     }
+   });
+
+   (opts.levels||[]).forEach(l=>{
+     const yy=y(l.v);
+     const col=l.kind==='support'?'var(--up)':'var(--down)';
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="${col}" stroke-width="1.2" stroke-dasharray="6,4"/>`;
+     svg+=`<text x="${padL+4}" y="${yy-4}" font-size="10" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${l.label}</text>`;
+   });
+
+   vis.forEach((k,i)=>{
+     const up=k[4]>=k[1];
+     const col=up?'var(--up)':'var(--down)';
+     const cx=x(i);
+     svg+=`<line x1="${cx}" y1="${y(k[2])}" x2="${cx}" y2="${y(k[3])}" stroke="${col}" stroke-width="1"/>`;
+     const top=Math.min(y(k[1]),y(k[4]));
+     const bh=Math.max(1,Math.abs(y(k[1])-y(k[4])));
+     svg+=`<rect x="${cx-cw/2}" y="${top}" width="${cw}" height="${bh}" fill="${col}" data-i="${i}"/>`;
+   });
+
+   m.forEach(mm=>{
+     let d='',started=false;
+     vis.forEach((k,i)=>{
+       const idx=start+i;
+       if(mm.arr[idx]==null)return;
+       d+=(started?'L':'M')+x(i)+' '+y(mm.arr[idx])+' ';
+       started=true;
+     });
+     svg+=`<path d="${d}" fill="none" stroke="${maColors[mm.p]}" stroke-width="1.4"/>`;
+   });
+
+   el.innerHTML=buildControls()+`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+
+   const svgEl=el.querySelector('svg');
+   const rects=[...el.querySelectorAll('rect[data-i]')];
+   rects.forEach(r=>{
+     r.addEventListener('mousemove',ev=>{
+       const i=+r.dataset.i,k=vis[i];
+       const prevClose=start+i>0?data[start+i-1][4]:null;
+       const chg=prevClose?((k[4]-prevClose)/prevClose*100):0;
+       const dir=chg>=0?'var(--up)':'var(--down)';
+       let html=`<div class="tt-title">${fmtDate(k[0])}</div>
+         <div class="tt-row"><span>开</span><span>${nf(k[1])}</span></div>
+         <div class="tt-row"><span>高</span><span>${nf(k[2])}</span></div>
+         <div class="tt-row"><span>低</span><span>${nf(k[3])}</span></div>
+         <div class="tt-row"><span>收</span><span>${nf(k[4])}</span></div>
+         <div class="tt-row"><span>涨跌</span><span style="color:${dir}">${signed(chg)}</span></div>`;
+       m.forEach(mm=>{const idx=start+i;if(mm.arr[idx]!=null)html+=`<div class="tt-row"><span>MA${mm.p}</span><span>${nf(mm.arr[idx])}</span></div>`;});
+       showTip(html,ev.clientX,ev.clientY);
+     });
+     r.addEventListener('mouseleave',hideTip);
+   });
+   svgEl.addEventListener('mouseleave',hideTip);
+
+   el.querySelectorAll('.seg button').forEach(b=>{
+     b.addEventListener('click',()=>{
+       const role=b.parentElement.dataset.role;
+       if(role==='series')state.series=b.dataset.series;
+       if(role==='range')state.range=isNaN(+b.dataset.range)?b.dataset.range:+b.dataset.range;
+       [...b.parentElement.children].forEach(c=>c.removeAttribute('aria-pressed'));
+       b.setAttribute('aria-pressed','true');
+       render();
+     });
+   });
+ }
+ render();
+ let rz;
+ window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+}
+
+/* 指数图 */
+makeCandleChart('index-chart',{
+ height:420,
+ seriesList:[{key:'spx',label:'标普500'},{key:'ixic',label:'纳斯达克综指'}],
+ series:{spx:SPX,ixic:IXIC},
+ defaultSeries:'spx',
+ ranges:[{label:'近1月',val:21},{label:'近3月',val:64},{label:'近6月',val:'all'}],
+ defaultRange:'all',
+ maPeriods:[5,20,60],
+ tickFmt:v=>v.toFixed(0)
+});
+
+/* ---- 美国利率折线图 ---- */
+(function(){
+ const el=document.getElementById('usrate-chart');
+ function render(){
+   const W=el.clientWidth,H=260;
+   if(W<10)return;
+   const padL=W<500?30:38,padR=W<500?40:50,padT=14,padB=26;
+   const plotW=W-padL-padR,plotH=H-padT-padB;
+   let lo=3.2,hi=5.8;
+   const x=i=>padL+i*(plotW/(usRates.length-1));
+   const y=v=>padT+(hi-v)/(hi-lo)*plotH;
+   const lines=[{k:'y2',c:'var(--c1)'},{k:'y10',c:'var(--c3)'},{k:'y30',c:'var(--c5)'}];
+   let svg='';
+   for(let t=0;t<=5;t++){
+     const val=lo+(hi-lo)*t/5,yy=y(val);
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+     svg+=`<text x="${padL-6}" y="${yy+3}" font-size="10" fill="var(--ink3)" text-anchor="end">${val.toFixed(1)}</text>`;
+   }
+   usRates.forEach((r,i)=>{
+     svg+=`<text x="${x(i)}" y="${H-8}" font-size="10" fill="var(--ink3)" text-anchor="middle">${r.label}</text>`;
+   });
+   lines.forEach(l=>{
+     let d='';
+     usRates.forEach((r,i)=>{d+=(i?'L':'M')+x(i)+' '+y(r[l.k])+' ';});
+     svg+=`<path d="${d}" fill="none" stroke="${l.c}" stroke-width="1.8"/>`;
+     usRates.forEach((r,i)=>{svg+=`<circle cx="${x(i)}" cy="${y(r[l.k])}" r="3" fill="${l.c}" data-k="${l.k}" data-i="${i}"/>`;});
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('circle').forEach(c=>{
+     c.addEventListener('mousemove',ev=>{
+       const r=usRates[+c.dataset.i];
+       showTip(`<div class="tt-title">${r.label}</div>
+         <div class="tt-row"><span>2Y</span><span>${r.y2.toFixed(2)}%</span></div>
+         <div class="tt-row"><span>10Y</span><span>${r.y10.toFixed(2)}%</span></div>
+         <div class="tt-row"><span>30Y</span><span>${r.y30.toFixed(2)}%</span></div>
+         <div class="tt-row"><span>10Y−2Y</span><span>${(r.y10-r.y2).toFixed(2)}pp</span></div>`,ev.clientX,ev.clientY);
+     });
+     c.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+ document.getElementById('usrate-note').textContent='9 月全曲线大幅跳升（2Y、10Y 单月均约 +54bp），反映通胀与财政供给担忧；10/22 受避险买盘推动全曲线回落约 13–17bp，10Y 跌破 5%。曲线维持正向，10Y−2Y 利差 +0.31pp。数据：美国财政部 CMT。';
+})();
+
+/* ---- Mag7 条形图 ---- */
+(function(){
+ const el=document.getElementById('mag7-chart');
+ function render(){
+   const W=el.clientWidth;
+   const rowH=W<500?40:46;
+   const H=mag7.length*rowH+10;
+   const padL=W<500?78:110,padR=W<500?58:72;
+   const plotW=W-padL-padR;
+   const maxV=8;
+   const zero=padL+plotW/2;
+   const scale=plotW/2/maxV;
+   let svg='';
+   svg+=`<line x1="${zero}" y1="6" x2="${zero}" y2="${H-6}" stroke="var(--line)"/>`;
+   mag7.forEach((m,i)=>{
+     const cy=10+i*rowH+rowH/2;
+     const len=Math.abs(m.v)*scale;
+     const x0=m.v>=0?zero:zero-len;
+     const col=m.v>=0?'var(--up)':'var(--down)';
+     svg+=`<text x="${padL-8}" y="${cy+4}" font-size="12" fill="var(--ink)" text-anchor="end">${m.name}</text>`;
+     svg+=`<text x="${padL-8}" y="${cy-8}" font-size="9" fill="var(--ink3)" text-anchor="end">${m.t}</text>`;
+     svg+=`<rect x="${x0}" y="${cy-11}" width="${Math.max(2,len)}" height="22" rx="4" fill="${col}" data-i="${i}"/>`;
+     const valStr=signed(m.v);
+     if(m.v<0 && len>valStr.length*6.4+10){
+       svg+=`<text x="${x0+5}" y="${cy+4}" font-size="11" fill="#fff" text-anchor="start">${valStr}</text>`;
+     }else{
+       const tx=m.v>=0?x0+len+6:x0-6;
+       svg+=`<text x="${tx}" y="${cy+4}" font-size="11" fill="${col}" text-anchor="${m.v>=0?'start':'end'}">${valStr}</text>`;
+     }
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('rect[data-i]').forEach(r=>{
+     r.addEventListener('mousemove',ev=>{
+       const m=mag7[+r.dataset.i];
+       showTip(`<div class="tt-title">${m.name} ${m.t}</div>
+         <div class="tt-row"><span>当日涨跌</span><span style="color:${m.v>=0?'var(--up)':'var(--down)'}">${signed(m.v)}</span></div>
+         <div class="tt-row"><span>收盘价</span><span>${m.price}</span></div>`,ev.clientX,ev.clientY);
+     });
+     r.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+ document.getElementById('mag7-note').textContent='Meta（−6.98%）、亚马逊（−4.57%）、英伟达（−4.40%）领跌，仅苹果逆势收涨 1.23%、连两日创收盘新高。Meta 受 8250 亿支出承诺与 CDS 新高拖累，苹果因未参与 AI 基建竞赛成避险选择。数据：同花顺 / 各平台收盘报道。';
+})();
+
+/* ============================================================
+   横向发散条形图与表格
+   ============================================================ */
+function makeDiverging(elId,rows,opts){
+ const el=document.getElementById(elId);
+ opts=opts||{};
+ function render(){
+   const W=el.clientWidth;
+   if(W<10)return;
+   const rowH=opts.rowH||34;
+   const H=rows.length*rowH+4;
+   const padL=opts.padL||(W<500?84:108);
+   const padR=opts.padR||(W<500?52:64);
+   const plotW=W-padL-padR;
+   const maxV=opts.maxV||(Math.max(...rows.map(r=>Math.abs(r.v)))*1.15);
+   const zero=padL+plotW/2;
+   const scale=plotW/2/maxV;
+   const dec=opts.dec==null?2:opts.dec;
+   let svg=`<line x1="${zero}" y1="4" x2="${zero}" y2="${H-4}" stroke="var(--line)"/>`;
+   rows.forEach((r,i)=>{
+     const cy=4+i*rowH+rowH/2;
+     const len=Math.max(2,Math.abs(r.v)*scale);
+     const x0=r.v>=0?zero:zero-len;
+     const col=r.v>=0?'var(--up)':'var(--down)';
+     const valStr=`${r.v>=0?'+':''}${r.v.toFixed(dec)}${opts.suffix||''}`;
+     svg+=`<text x="${padL-8}" y="${cy+4}" font-size="12" fill="var(--ink)" text-anchor="end">${r.name}</text>`;
+     svg+=`<rect x="${x0}" y="${cy-10}" width="${len}" height="20" rx="4" fill="${col}" data-i="${i}"/>`;
+     let tx,anchor,fill;
+     if(r.v>=0){
+       tx=x0+len+6;anchor='start';fill=col;
+     }else{
+       const approxW=valStr.length*6.4;
+       if(x0-6-approxW>=padL-2){tx=x0-6;anchor='end';fill=col;}
+       else{tx=x0+5;anchor='start';fill='#fff';}
+     }
+     svg+=`<text x="${tx}" y="${cy+4}" font-size="11" fill="${fill}" text-anchor="${anchor}">${valStr}</text>`;
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('rect[data-i]').forEach(rect=>{
+     rect.addEventListener('mousemove',ev=>{
+       const r=rows[+rect.dataset.i];
+       showTip(`<div class="tt-title">${r.name}</div>
+         <div class="tt-row"><span>${opts.tipLabel||'涨跌幅'}</span><span style="color:${r.v>=0?'var(--up)':'var(--down)'}">${r.v>=0?'+':''}${r.v.toFixed(2)}${opts.suffix||''}</span></div>
+         ${r.extra?`<div class="tt-row"><span>${r.extra[0]}</span><span>${r.extra[1]}</span></div>`:''}`,ev.clientX,ev.clientY);
+     });
+     rect.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+}
+
+/* 板块当日宽度（按强弱排序） */
+const breadthRows=sectorRows.map(s=>({
+  name:s[0].replace(/\s+[A-Z]+$/,''),
+  v:s[1]
+})).sort((a,b)=>b.v-a.v);
+makeDiverging('breadth-list',breadthRows,{rowH:30,padL:72,padR:46,maxV:3.6,tipLabel:'当日涨跌',suffix:'%'});
+
+/* 全球股指当日区间 wick */
+function dayWick(O,H,L,C){
+  const W=110,h=14,rng=H-L||1;
+  const x=v=>4+(v-L)/rng*(W-8);
+  const col=C>=O?'var(--up)':'var(--down)';
+  return `<svg viewBox="0 0 ${W} ${h}" style="width:110px;height:14px">
+    <line x1="${x(L)}" y1="${h/2}" x2="${x(H)}" y2="${h/2}" stroke="${col}" stroke-width="1.5"/>
+    <line x1="${x(C)}" y1="3" x2="${x(C)}" y2="${h-3}" stroke="${col}" stroke-width="2"/>
+  </svg>`;
+}
+/* 全球股指/外汇/加密明细已移至「市场概览」，此处保留 dayWick 供概览复用 */
+
+/* 更多商品卡片 */
+document.getElementById('more-commodity').innerHTML=moreCommodity.map(c=>{
+  const pct=(c.value-c.prev)/c.prev*100,col=pct>=0?'up':'down',bc=pct>=0?'var(--up)':'var(--down)';
+  return `<div class="mini-card" style="border-top-color:${bc}">
+    <div class="lab">${c.name} · ${c.unit}</div>
+    <div class="val">${c.value}</div>
+    <div class="chg ${col}">${pct>=0?'+':''}${pct.toFixed(2)}%</div>
+    <div class="why">${c.why}</div>
+  </div>`;
+}).join('');
+
+/* ---- 10Y−2Y 利差走势（正向） ---- */
+(function(){
+ const el=document.getElementById('spread-chart');
+ function render(){
+   const W=el.clientWidth,H=240;
+   if(W<10)return;
+   const padL=W<500?34:42,padR=W<500?40:48,padT=16,padB=28;
+   const plotW=W-padL-padR,plotH=H-padT-padB;
+   const lo=0.2,hi=0.8;
+   const x=i=>padL+i*(plotW/(spread210.length-1));
+   const y=v=>padT+(hi-v)/(hi-lo)*plotH;
+   let svg='';
+   for(let t=0;t<=3;t++){
+     const val=lo+(hi-lo)*t/3,yy=y(val);
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+     svg+=`<text x="${padL-6}" y="${yy+3}" font-size="10" fill="var(--ink3)" text-anchor="end">${val.toFixed(2)}</text>`;
+   }
+   spread210.forEach((r,i)=>{
+     svg+=`<text x="${x(i)}" y="${H-10}" font-size="10" fill="var(--ink3)" text-anchor="middle">${r.label}</text>`;
+   });
+   const zeroY=y(lo);
+   let d='';
+   spread210.forEach((r,i)=>{d+=(i?'L':'M')+x(i)+' '+y(r.v)+' ';});
+   let area=d+` L ${x(spread210.length-1)} ${zeroY} L ${x(0)} ${zeroY} Z`;
+   svg+=`<path d="${area}" fill="var(--c3)" opacity="0.12"/>`;
+   svg+=`<path d="${d}" fill="none" stroke="var(--c3)" stroke-width="2"/>`;
+   spread210.forEach((r,i)=>{
+     svg+=`<circle cx="${x(i)}" cy="${y(r.v)}" r="3.2" fill="var(--c3)" data-i="${i}"/>`;
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('circle').forEach(c=>{
+     c.addEventListener('mousemove',ev=>{
+       const r=spread210[+c.dataset.i];
+       showTip(`<div class="tt-title">${r.label}</div>
+         <div class="tt-row"><span>10Y−2Y 利差</span><span>${r.v.toFixed(2)}pp</span></div>`,ev.clientX,ev.clientY);
+     });
+     c.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+ document.getElementById('spread-note').textContent='10Y−2Y 利差自年初约 +0.74pp 收窄至 10/22 的 +0.31pp，曲线维持正向（10Y 高于 2Y），并非倒挂。10/22 短端（2Y）因避险买盘跌幅与长端相近，利差小幅收窄。数据：美国财政部 CMT。';
+})();
+
+/* ---- 收益率曲线 ---- */
+(function(){
+ const el=document.getElementById('curve-chart');
+ function render(){
+   const W=el.clientWidth,H=260;
+   if(W<10)return;
+   const padL=W<500?32:40,padR=W<500?40:48,padT=16,padB=30;
+   const plotW=W-padL-padR,plotH=H-padT-padB;
+   const lo=4,hi=5.5;
+   const x=i=>padL+i*(plotW/(yieldCurve.length-1));
+   const y=v=>padT+(hi-v)/(hi-lo)*plotH;
+   let svg='';
+   for(let t=0;t<=3;t++){
+     const val=lo+(hi-lo)*t/3,yy=y(val);
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+     svg+=`<text x="${padL-6}" y="${yy+3}" font-size="10" fill="var(--ink3)" text-anchor="end">${val.toFixed(1)}</text>`;
+   }
+   let d='';
+   yieldCurve.forEach((r,i)=>{
+     svg+=`<text x="${x(i)}" y="${H-10}" font-size="10" fill="var(--ink3)" text-anchor="middle">${r.t}</text>`;
+     d+=(i?'L':'M')+x(i)+' '+y(r.v)+' ';
+   });
+   svg+=`<path d="${d}" fill="none" stroke="var(--c1)" stroke-width="2"/>`;
+   yieldCurve.forEach((r,i)=>{
+     svg+=`<circle cx="${x(i)}" cy="${y(r.v)}" r="3.4" fill="var(--c1)" data-i="${i}"/>`;
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('circle').forEach(c=>{
+     c.addEventListener('mousemove',ev=>{
+       const r=yieldCurve[+c.dataset.i];
+       showTip(`<div class="tt-title">${r.t}</div>
+         <div class="tt-row"><span>收益率</span><span>${r.v.toFixed(2)}%</span></div>`,ev.clientX,ev.clientY);
+     });
+     c.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+ document.getElementById('curve-note').textContent='10/22 全曲线回落约 13–17bp，曲线呈正向：短端 1Mo 4.11%、2Y 4.65%，长端 10Y 4.96%、30Y 5.29%（20Y 5.32% 略高于 30Y，长端局部形态）。数据：美国财政部 CMT。';
+})();
+
+/* ---- AI 算力链 5Y CDS 横向条形 ---- */
+(function(){
+ const el=document.getElementById('aicds-chart');
+ function render(){
+   const W=el.clientWidth;
+   if(W<10)return;
+   const rowH=W<500?52:58;
+   const H=aiCDS.length*rowH+10;
+   const padL=W<500?96:118,padR=W<500?60:74;
+   const plotW=W-padL-padR;
+   const maxV=1200;
+   const x=v=>padL+v/maxV*plotW;
+   let svg='';
+   const colors=['var(--down)','var(--c1)','var(--c3)'];
+   aiCDS.forEach((r,i)=>{
+     const cy=10+i*rowH+rowH/2;
+     const len=Math.max(4,x(r.v)-padL);
+     const col=colors[i];
+     svg+=`<text x="${padL-8}" y="${cy-2}" font-size="12" fill="var(--ink)" text-anchor="end">${r.name}</text>`;
+     svg+=`<text x="${padL-8}" y="${cy+12}" font-size="9" fill="var(--ink3)" text-anchor="end">${r.note}</text>`;
+     svg+=`<rect x="${padL}" y="${cy-12}" width="${len}" height="24" rx="4" fill="${col}" data-i="${i}"/>`;
+     svg+=`<text x="${x(r.v)+6}" y="${cy+4}" font-size="12" fill="${col}" font-weight="600">${r.v.toFixed(r.v<1000?1:0)}bp</text>`;
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('rect[data-i]').forEach(rect=>{
+     rect.addEventListener('mousemove',ev=>{
+       const r=aiCDS[+rect.dataset.i];
+       showTip(`<div class="tt-title">${r.name} · 5Y CDS</div>
+         <div class="tt-row"><span>利差</span><span>${r.v.toFixed(2)}bp</span></div>
+         <div class="tt-row"><span>说明</span><span>${r.note}</span></div>`,ev.clientX,ev.clientY);
+     });
+     rect.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+})();
+</script>
+
+<script>
+/* ============================================================
+   第六版：market / tech 信息增强（新增面板与渲染）
+   ============================================================ */
+
+/* ---------- 通用：数字热力矩阵（按列归一化着色） ---------- */
+function heatmapTable(elId,rows,cols,matrix){
+  const colMax=cols.map((_,j)=>Math.max(...matrix.map(r=>Math.abs(r[j])))||1);
+  let html='<table class="data-table heatmap-table"><thead><tr><th></th>';
+  cols.forEach(c=>html+=`<th>${c}</th>`);
+  html+='</tr></thead><tbody>';
+  matrix.forEach((r,i)=>{
+    html+=`<tr><td class="hm-row">${rows[i]}</td>`;
+    r.forEach((v,j)=>{
+      const max=colMax[j]||1;
+      const mag=Math.min(1,Math.abs(v)/max);
+      const col=v>=0?'27,175,122':'227,73,72';
+      const bg=`rgba(${col},${(0.10+mag*0.52).toFixed(3)})`;
+      const txt=mag>0.62?'#fff':'var(--ink)';
+      html+=`<td class="hm-cell" style="background:${bg};color:${txt}">${v>0?'+':''}${v.toFixed(2)}</td>`;
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById(elId).innerHTML=html;
+}
+
+/* 指数多周期回报矩阵 */
+heatmapTable('index-period-heatmap',
+ ['道琼斯','标普500','纳斯达克综指','罗素2000','纳指100','费城半导体'],
+ ['当日','近1周','近1月','近3月','今年来'],
+ [
+  [0.02,1.32,1.08,1.09,10.00],
+  [-1.21,-1.04,-1.30,3.44,11.95],
+  [-2.60,-2.64,-4.53,3.47,11.90],
+  [0.11,0.58,-3.67,-5.44,12.39],
+  [-2.86,-3.26,-5.77,2.42,14.69],
+  [-6.72,-7.33,-15.43,-5.12,51.51]
+ ]);
+
+/* Mag7 多周期回报矩阵 */
+heatmapTable('mag7-period-heatmap',
+ ['英伟达 NVDA','苹果 AAPL','微软 MSFT','谷歌 GOOGL','亚马逊 AMZN','Meta META','特斯拉 TSLA'],
+ ['当日','近1周','近1月','近3月','今年来'],
+ [
+  [-4.40,-2.31,-5.51,5.71,13.79],
+  [1.23,1.82,3.32,12.73,28.09],
+  [-2.23,-3.40,4.09,12.13,7.75],
+  [-3.15,-7.16,-4.03,-8.96,3.58],
+  [-4.57,-1.72,0.45,-7.81,8.47],
+  [-6.98,-11.93,-12.80,16.55,-1.70],
+  [-3.08,3.35,-0.19,20.36,-16.71]
+ ]);
+
+/* ---------- 日收益率分布直方图 ---------- */
+(function(){
+ const el=document.getElementById('ret-dist-chart');
+ const labels=['<-3','-3~-2','-2~-1','-1~0','0~1','1~2','≥3'];
+ const spx=[0,1,9,54,50,14,0];
+ const ixic=[1,4,16,44,34,21,1];
+ function render(){
+   const W=el.clientWidth,H=230;
+   if(W<10)return;
+   const padL=W<500?26:32,padR=12,padT=16,padB=34;
+   const plotW=W-padL-padR,plotH=H-padT-padB;
+   const maxV=55;
+   const y=v=>padT+(maxV-v)/maxV*plotH;
+   const groupW=plotW/labels.length;
+   const bw=Math.min(20,groupW*0.30);
+   let svg='';
+   for(let t=0;t<=5;t++){
+     const val=maxV*t/5,yy=y(val);
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+     svg+=`<text x="${padL-5}" y="${yy+3}" font-size="9" fill="var(--ink3)" text-anchor="end">${val.toFixed(0)}</text>`;
+   }
+   labels.forEach((lab,i)=>{
+     const gx=padL+groupW*i+groupW/2,s=spx[i],x=ixic[i];
+     svg+=`<rect x="${gx-bw-1}" y="${y(s)}" width="${bw}" height="${padT+plotH-y(s)}" fill="var(--c3)" rx="2" data-w="0" data-i="${i}"/>`;
+     svg+=`<rect x="${gx+1}" y="${y(x)}" width="${bw}" height="${padT+plotH-y(x)}" fill="var(--c5)" rx="2" data-w="1" data-i="${i}"/>`;
+     if(s>0)svg+=`<text x="${gx-bw/2-1}" y="${y(s)-2}" font-size="8" fill="var(--c3)" text-anchor="middle">${s}</text>`;
+     if(x>0)svg+=`<text x="${gx+bw/2+1}" y="${y(x)-2}" font-size="8" fill="var(--c5)" text-anchor="middle">${x}</text>`;
+     svg+=`<text x="${gx}" y="${H-18}" font-size="9" fill="var(--ink2)" text-anchor="middle">${lab}</text>`;
+     svg+=`<text x="${gx}" y="${H-7}" font-size="8" fill="var(--ink3)" text-anchor="middle">%</text>`;
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('rect[data-i]').forEach(r=>{
+     r.addEventListener('mousemove',ev=>{
+       const i=+r.dataset.i,w=+r.dataset.w;
+       const arr=w?ixic:spx,name=w?'纳斯达克综指':'标普500';
+       const total=arr.reduce((a,b)=>a+b,0);
+       showTip(`<div class="tt-title">${name} · ${labels[i]}%</div>
+         <div class="tt-row"><span>交易日数</span><span>${arr[i]} 天</span></div>
+         <div class="tt-row"><span>占样本</span><span>${(arr[i]/total*100).toFixed(1)}%</span></div>`,ev.clientX,ev.clientY);
+     });
+     r.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+
+ document.getElementById('ret-dist-stats').innerHTML=`<table class="data-table">
+   <thead><tr><th>指数</th><th class="num">上涨日占比</th><th class="num">日均收益</th><th class="num">日波动标准差</th><th class="num">最大单日涨</th><th class="num">最大单日跌</th></tr></thead>
+   <tbody>
+     <tr><td>标普500</td><td class="num">50.0%</td><td class="num up">+0.061%</td><td class="num">0.750%</td><td class="num up">+1.79%</td><td class="num down">-2.64%</td></tr>
+     <tr><td>纳斯达克综指</td><td class="num">49.2%</td><td class="num up">+0.057%</td><td class="num">1.189%</td><td class="num up">+3.07%</td><td class="num down">-4.18%</td></tr>
+   </tbody></table>`;
+})();
+
+/* ---------- 市场宽度 ---------- */
+(function(){
+ const gauges=[
+  {lab:'站上 200 日均线（10/22）',v:57.25},
+  {lab:'站上 50 日均线（10/16）',v:45},
+  {lab:'站上 20 日均线（10/16）',v:69}
+ ];
+ document.getElementById('breadth-gauges').innerHTML=gauges.map(d=>{
+   const col=d.v>=50?'var(--up)':'var(--down)';
+   return `<div class="gauge">
+     <div class="g-top"><span>${d.lab}</span><span class="g-val" style="color:${col}">${d.v.toFixed(2)}%</span></div>
+     <div class="g-track"><div class="g-fill" style="width:${d.v}%;background:${col}"></div></div>
+   </div>`;
+ }).join('');
+ const tiles=[
+  {lab:'上涨家数（10/21）',v:'283'},{lab:'下跌家数（10/21）',v:'216'},
+  {lab:'52 周新高（10/16）',v:'21'},{lab:'52 周新低（10/16）',v:'2'}
+ ];
+ document.getElementById('breadth-stat-tiles').innerHTML='<div class="stat-tiles">'+tiles.map(t=>
+  `<div class="stat-tile"><div class="st-lab">${t.lab}</div><div class="st-val">${t.v}</div></div>`).join('')+'</div>';
+})();
+
+/* ---------- 估值与 ERP ---------- */
+(function(){
+ const el=document.getElementById('erp-chart');
+ function render(){
+   const W=el.clientWidth,H=200;
+   if(W<10)return;
+   const padL=W<500?28:34,padR=14,padT=18,padB=40;
+   const plotW=W-padL-padR,plotH=H-padT-padB;
+   const maxV=6;
+   const y=v=>padT+(maxV-v)/maxV*plotH;
+   const groupW=plotW/3;
+   const bw=Math.min(46,groupW*0.42);
+   const bars=[
+     {lab:'前瞻盈利收益率',v:5.26,c:'var(--up)'},
+     {lab:'10Y 国债收益率',v:4.96,c:'var(--c3)'},
+     {lab:'股权风险溢价 ERP',v:0.30,c:'var(--c1)'}
+   ];
+   let svg='';
+   for(let t=0;t<=6;t++){
+     const yy=y(t);
+     svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+     svg+=`<text x="${padL-5}" y="${yy+3}" font-size="9" fill="var(--ink3)" text-anchor="end">${t}</text>`;
+   }
+   bars.forEach((b,i)=>{
+     const gx=padL+groupW*i+groupW/2,yy=y(b.v);
+     svg+=`<rect x="${gx-bw/2}" y="${yy}" width="${bw}" height="${padT+plotH-yy}" fill="${b.c}" rx="3"/>`;
+     svg+=`<text x="${gx}" y="${yy-4}" font-size="11" font-weight="600" fill="${b.c}" text-anchor="middle">${b.v.toFixed(2)}%</text>`;
+     svg+=`<text x="${gx}" y="${H-22}" font-size="10" fill="var(--ink2)" text-anchor="middle">${b.lab}</text>`;
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+ const valTiles=[
+  {lab:'前瞻 P/E',v:'19.0'},{lab:'追踪 P/E',v:'22.42'},
+  {lab:'等权前瞻 P/E',v:'16'},{lab:'前瞻 12M EPS',v:'$406.12'}
+ ];
+ document.getElementById('val-stat-tiles').innerHTML='<div class="stat-tiles">'+valTiles.map(t=>
+  `<div class="stat-tile"><div class="st-lab">${t.lab}</div><div class="st-val">${t.v}</div></div>`).join('')+'</div>';
+})();
+
+/* ---------- 板块相对标普超额收益（近1月） ---------- */
+makeDiverging('excess-chart',
+ [
+  {name:'必需消费',v:10.47},{name:'能源',v:9.64},{name:'公用事业',v:9.15},{name:'医疗',v:8.71},
+  {name:'可选消费',v:5.24},{name:'金融',v:5.17},{name:'原材料',v:4.10},{name:'房地产',v:2.93},
+  {name:'工业',v:-0.68},{name:'通信服务',v:-3.27},{name:'信息技术',v:-5.36}
+ ],
+ {suffix:'pp',dec:2,rowH:30,padL:80,padR:58,maxV:11,tipLabel:'超额收益'});
+
+/* ---------- Mag7 小倍图 ---------- */
+function smLine(norm,col){
+ const W=220,H=76,padL=2,padR=2,padT=8,padB=8;
+ const plotW=W-padL-padR,plotH=H-padT-padB;
+ let lo=Math.min(...norm,100),hi=Math.max(...norm,100);
+ const pad=(hi-lo)*0.15||1;lo-=pad;hi+=pad;
+ const x=i=>padL+i*(plotW/(norm.length-1));
+ const y=v=>padT+(hi-v)/(hi-lo)*plotH;
+ let d='';norm.forEach((v,i)=>d+=(i?'L':'M')+x(i)+' '+y(v)+' ');
+ const area=d+` L ${x(norm.length-1)} ${padT+plotH} L ${x(0)} ${padT+plotH} Z`;
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+   <line x1="${padL}" y1="${y(100)}" x2="${W-padR}" y2="${y(100)}" stroke="var(--line2)" stroke-dasharray="3,3"/>
+   <path d="${area}" fill="${col}" opacity="0.10"/>
+   <path d="${d}" fill="none" stroke="${col}" stroke-width="1.6"/>
+   <circle cx="${x(norm.length-1)}" cy="${y(norm[norm.length-1])}" r="2.4" fill="${col}"/>
+ </svg>`;
+}
+function dedup(arr){return arr.filter((v,i)=>i===0||v!==arr[i-1]);}
+(function(){
+ const data=[
+  {name:'英伟达',t:'NVDA',arr:[212.21,221.97,216.47,217.09,214.13,217.23,221.30,228.52,226.32,229.28,230.48,237.47,239.24,238.90,233.95,230.86,228.38,227.21,228.86,225.07,224.58,225.51,228.87,222.27,219.34]},
+  {name:'苹果',t:'AAPL',arr:[348.22,343.99,339.50,342.94,343.46,342.00,342.96,341.27,340.97,336.64,340.42,336.67,333.63,332.89,333.69,330.32,333.02,329.40,338.40,341.07,335.92,337.02,339.75,338.98,336.13,337.00]},
+  {name:'微软',t:'MSFT',arr:[521.08,532.95,531.87,533.52,529.05,539.44,533.69,543.45,541.15,535.07,522.61,529.76,529.30,525.18,517.53,512.80,512.90,508.96,509.22,516.17,497.93,500.59,498.00,501.61,493.78,497.75]},
+  {name:'谷歌',t:'GOOGL',arr:[324.22,334.76,340.275,344.18,340.59,349.22,347.64,353.78,352.72,351.66,348.29,350.50,347.68,346.47,343.50,338.24,344.08,340.92,342.75,343.92,342.36,337.83,351.16,354.97,349.54,347.33]},
+  {name:'亚马逊',t:'AMZN',arr:[250.38,262.37,262.63,262.45,250.00,254.76,254.08,258.58,259.53,262.43,254.06,259.92,256.29,251.40,251.52,248.23,249.15,246.67,246.15,249.67,249.38,249.27,254.98,258.45,253.71,251.19]},
+  {name:'Meta',t:'META',arr:[648.85,697.52,694.25,705.44,709.325,736.72,737.54,762.50,742.96,718.67,720.89,721.31,738.88,741.90,728.08,725.93,725.18,738.79,715.62,751.66,777.59,744.10,736.59,741.24,665.75]},
+  {name:'特斯拉',t:'TSLA',arr:[374.58,386.47,373.71,368.06,354.72,362.44,367.16,375.23,378.03,382.70,375.00,377.81,380.68,378.73,370.59,354.11,354.81,352.84,357.45,372.11,377.94,375.30,378.90,375.30,364.27,354.47]}
+ ];
+ document.getElementById('mag7-small-mult').innerHTML=data.map(d=>{
+   const arr=dedup(d.arr.slice().reverse());
+   const norm=arr.map(v=>v/arr[0]*100);
+   const chg=norm[norm.length-1]-100;
+   const col=chg>=0?'var(--up)':'var(--down)';
+   return `<div class="sm-card">
+     <div class="sm-head"><span class="sm-name">${d.name} <span style="color:var(--ink3);font-weight:400">${d.t}</span></span><span class="sm-chg" style="color:${col}">${chg>0?'+':''}${chg.toFixed(2)}%</span></div>
+     ${smLine(norm,col)}
+   </div>`;
+ }).join('');
+})();
+
+/* ---------- Mag7 市值/权重/估值表 ---------- */
+document.getElementById('mag7-cap-tbody').innerHTML=[
+ {n:'英伟达',t:'NVDA',p:'212.21',c:'$5.11T',w:'7.48%',pe:'26.52'},
+ {n:'苹果',t:'AAPL',p:'348.22',c:'$5.08T',w:'7.15%',pe:'39.42'},
+ {n:'微软',t:'MSFT',p:'521.08',c:'$3.87T',w:'5.66%',pe:'28.93'},
+ {n:'谷歌',t:'GOOGL',p:'324.22',c:'$4.00T',w:'5.97%',pe:'16.24'},
+ {n:'亚马逊',t:'AMZN',p:'250.38',c:'$2.70T',w:'4.04%',pe:'19.96'},
+ {n:'Meta',t:'META',p:'648.85',c:'$1.65T',w:'2.57%',pe:'21.97'},
+ {n:'特斯拉',t:'TSLA',p:'374.58',c:'$1.48T',w:'2.08%',pe:'459.82'}
+].map(r=>`<tr><td>${r.n} <span style="color:var(--ink3)">${r.t}</span></td>
+ <td class="num">${r.p}</td><td class="num">${r.c}</td><td class="num">${r.w}</td><td class="num">${r.pe}</td></tr>`).join('');
+
+/* ---------- 集中度明细 ---------- */
+document.getElementById('conc-rows').innerHTML=[
+ {lab:'Mag7 合计权重',v:'34.95%'},
+ {lab:'英伟达（第一大权重）',v:'7.48%'},
+ {lab:'苹果（第二大权重）',v:'7.15%'},
+ {lab:'前 10 大权重股贡献今年涨幅',v:'约 70%'}
+].map(r=>`<div class="cr"><span>${r.lab}</span><strong>${r.v}</strong></div>`).join('');
+
+/* ---------- 芯片股跌幅榜（负向条形） ---------- */
+function makeNegativeBars(elId,rows){
+ const el=document.getElementById(elId);
+ function render(){
+   const W=el.clientWidth;
+   if(W<10)return;
+   const rowH=W<500?29:31;
+   const H=rows.length*rowH+4;
+   const padL=W<500?118:150,padR=W<500?46:54;
+   const plotW=W-padL-padR;
+   const maxV=Math.max(...rows.map(r=>Math.abs(r.v)));
+   const scale=plotW/(maxV*1.12); /* 左侧预留 12% 余量，最长条不压名称区 */
+   const baseX=padL+plotW;
+   let svg=`<line x1="${baseX}" y1="4" x2="${baseX}" y2="${H-4}" stroke="var(--line)"/>`;
+   rows.forEach((r,i)=>{
+     const cy=4+i*rowH+rowH/2;
+     const len=Math.abs(r.v)*scale;
+     const x0=baseX-len;
+     svg+=`<text x="${padL-8}" y="${cy+4}" font-size="11" fill="var(--ink)" text-anchor="end">${r.name}</text>`;
+     svg+=`<rect x="${x0}" y="${cy-9}" width="${Math.max(2,len)}" height="18" rx="4" fill="var(--down)" opacity="0.85" data-i="${i}"/>`;
+     if(len>=46){
+       svg+=`<text x="${x0+6}" y="${cy+4}" font-size="10" fill="#fff" text-anchor="start">${r.v.toFixed(2)}%</text>`;
+     }else{
+       svg+=`<text x="${x0-6}" y="${cy+4}" font-size="10" fill="var(--down)" text-anchor="end">${r.v.toFixed(2)}%</text>`;
+     }
+   });
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+   el.querySelectorAll('rect[data-i]').forEach(r=>{
+     r.addEventListener('mousemove',ev=>{
+       const r2=rows[+r.dataset.i];
+       showTip(`<div class="tt-title">${r2.name}</div>
+         <div class="tt-row"><span>当日跌幅</span><span style="color:var(--down)">${r2.v.toFixed(2)}%</span></div>`,ev.clientX,ev.clientY);
+     });
+     r.addEventListener('mouseleave',hideTip);
+   });
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+}
+makeNegativeBars('chip-losers-chart',[
+ {name:'MTSI 射频',v:-15.87},{name:'英特格 ENTG',v:-13.12},{name:'Coherent 光通信',v:-12.51},
+ {name:'AAOI 光电',v:-11.96},{name:'Lumentum 光模块',v:-11.54},{name:'迈威尔 MRVL',v:-8.70},
+ {name:'闪迪 SNDK',v:-8.51},{name:'应用材料 AMAT',v:-8.16},{name:'AMD',v:-8.10},
+ {name:'英特尔 INTC',v:-8.04},{name:'希捷 STX',v:-7.86},{name:'ASML',v:-6.93},
+ {name:'西部数据 WDC',v:-6.43},{name:'美光 MU',v:-6.23},{name:'台积电 TSM',v:-4.52}
+]);
+
+/* ---------- 补充来源并重新渲染 ---------- */
+sources.push(
+ {n:'MacroMicro',title:'标普500 成分股站上 200 日均线比例（市场宽度）',url:'https://www.macromicro.me/series/22718/sp-500-200ma-breadth',meta:'10/22'},
+ {n:'StreetStats',title:'标普500 前瞻 P/E、追踪 P/E 与盈利收益率',url:'https://streetstats.finance/valuation/market',meta:'10/22'},
+ {n:'Slickcharts',title:'标普500 成分股权重（市值占比）',url:'https://www.slickcharts.com/sp500',meta:'10/22'},
+ {n:'AInvest',title:'股权风险溢价（ERP）与 10 年期国债收益率',url:'https://www.ainvest.com/news/equity-risk-premium-10-year-stocks-2610/',meta:'10/22'},
+ {n:'新浪财经',title:'约 10 只权重股贡献标普约 70% 涨幅，集中度偏高',url:'https://finance.sina.com.cn/jjxw/2026-10-10/doc-iniuufia0667260.shtml',meta:'10/10'}
+);
+document.getElementById('sources-list').innerHTML=sources.map((s,i)=>
+`<div class="src-item" id="src-${i+1}"><span class="n">[${i+1}]</span>
+  <div><strong>${s.n}：</strong>${s.title}<br>
+  <a href="${s.url}" target="_blank" rel="noopener">${s.url}</a><br>
+  <span class="meta">${s.meta}</span></div></div>`).join('');
+</script>
+
+<script>
+/* ============================================================
+   市场概览首屏：复用全局数据与图表函数，全部为新容器
+   ============================================================ */
+
+/* KPI 指标卡（含迷你走势） */
+document.getElementById('ov-metrics').innerHTML=[
+ {lab:'纳斯达克综指',val:'26,008.86',v:-2.60,arr:IXIC.slice(-31).map(k=>k[4])},
+ {lab:'标普500',val:'7,663.43',v:-1.21,arr:SPX.slice(-31).map(k=>k[4])},
+ {lab:'道琼斯工业',val:'52,867.98',v:0.02,arr:DJIhist},
+ {lab:'费城半导体指数',val:'10,731.98',v:-6.72,arr:SOXhist},
+ {lab:'VIX 恐慌指数',val:'19.63',v:17.69,arr:VIXhist,invert:true},
+ {lab:'10Y 美债收益率',val:'4.96%',chg:'跌破5%，避险下行',v:0,arr:usRates.map(r=>r.y10)},
+ {lab:'伦敦金现货',val:'4,024.33',v:-2.79,arr:GOLD.slice(-31).map(k=>k[4])},
+ {lab:'布伦特原油',val:'113.17',chg:'结算 +4.00%',v:4.00,arr:BRENThist}
+].map(indexCard).join('');
+
+/* 主指数 K 线 */
+makeCandleChart('ov-index-chart',{
+ height:420,
+ seriesList:[{key:'spx',label:'标普500'},{key:'ixic',label:'纳斯达克综指'}],
+ series:{spx:SPX,ixic:IXIC},defaultSeries:'spx',
+ ranges:[{label:'近1月',val:21},{label:'近3月',val:64},{label:'近6月',val:'all'}],
+ defaultRange:'all',maPeriods:[5,20,60],tickFmt:v=>v.toFixed(0)
+});
+
+/* 板块当日宽度 */
+const ovBreadthRows=sectorRows.map(s=>({name:s[0].replace(/\s+[A-Z]+$/,''),v:s[1]})).sort((a,b)=>b.v-a.v);
+makeDiverging('ov-breadth',ovBreadthRows,{rowH:28,padL:80,padR:46,maxV:3.6,tipLabel:'当日涨跌',suffix:'%'});
+
+/* 板块热力矩阵 */
+function buildSectorHeatmap(elId){
+ const periods=['当日','近1周','近1月','近3月','今年来'];
+ const maxAbs=[0,0,0,0,0];
+ sectorRows.forEach(r=>{for(let c=0;c<5;c++)maxAbs[c]=Math.max(maxAbs[c],Math.abs(r[c+1]));});
+ function color(v,m){if(v===0)return 'transparent';const alpha=Math.min(0.32,0.08+Math.abs(v)/m*0.28);return v>0?`rgba(27,175,122,${alpha})`:`rgba(227,73,72,${alpha})`;}
+ let html='<table><thead><tr><th>板块</th>'+periods.map(p=>`<th>${p}</th>`).join('')+'</tr></thead><tbody>';
+ sectorRows.forEach(r=>{html+=`<tr><td class="secname">${r[0]}</td>`;
+  for(let c=0;c<5;c++){const v=r[c+1];html+=`<td style="background:${color(v,maxAbs[c])};color:${v>0?'#0c7a55':(v<0?'#b02a30':'var(--ink3)')}">${signed(v)}</td>`;}
+  html+='</tr>';});
+ document.getElementById(elId).innerHTML=html+'</tbody></table>';
+}
+buildSectorHeatmap('ov-sector-heatmap');
+
+/* 黄金、原油 K 线 */
+makeCandleChart('ov-gold-chart',{
+ height:300,data:GOLD,ranges:[{label:'近3月',val:64}],defaultRange:64,maPeriods:[],
+ levels:[{v:4150,kind:'resist',label:'阻力 4150'},{v:4100,kind:'resist',label:'阻力 4100'},{v:4000,kind:'support',label:'支撑 4000'},{v:3950,kind:'support',label:'支撑 3950'}],
+ tickFmt:v=>v.toFixed(0)
+});
+makeCandleChart('ov-oil-chart',{
+ height:300,data:OIL,ranges:[{label:'近3月',val:64}],defaultRange:64,maPeriods:[],
+ levels:[{v:110,kind:'resist',label:'阻力 110'},{v:105,kind:'resist',label:'阻力 105'},{v:96,kind:'support',label:'支撑 96'},{v:90,kind:'support',label:'支撑 90'}],
+ tickFmt:v=>v.toFixed(0)
+});
+
+/* 全球 10Y 分组柱 */
+(function(){
+ const el=document.getElementById('ov-global10y');
+ function render(){
+  const W=el.clientWidth,H=220;if(W<10)return;
+  const padL=W<500?28:34,padR=12,padT=14,padB=38;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const y=v=>padT+(6-v)/6*plotH;
+  const groupW=plotW/global10Y.labels.length,bw=Math.min(16,groupW*0.28);
+  let svg='';
+  for(let t=0;t<=6;t++){const yy=y(t);svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;svg+=`<text x="${padL-5}" y="${yy+3}" font-size="9" fill="var(--ink3)" text-anchor="end">${t}</text>`;}
+  global10Y.labels.forEach((lab,i)=>{
+   const gx=padL+groupW*i+groupW/2,b=global10Y.before[i],n=global10Y.now[i];
+   svg+=`<rect x="${gx-bw-1}" y="${y(b)}" width="${bw}" height="${padT+plotH-y(b)}" fill="var(--ink3)" rx="2"/>`;
+   svg+=`<rect x="${gx+1}" y="${y(n)}" width="${bw}" height="${padT+plotH-y(n)}" fill="var(--c3)" rx="2"/>`;
+   svg+=`<text x="${gx}" y="${H-22}" font-size="10" fill="var(--ink2)" text-anchor="middle">${lab}</text>`;
+   const dlt=(n-b)*100;
+   svg+=`<text x="${gx}" y="${H-9}" font-size="9" fill="${dlt>=0?'var(--up)':'var(--down)'}" text-anchor="middle">${dlt>=0?'+':''}${dlt.toFixed(0)}bp</text>`;
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+})();
+
+/* 信用利差 — 柱状图（两子图，截断轴并标注基准） */
+(function(){
+ const el=document.getElementById('ov-credit');
+ function barSubplot(W,h,data,labels,base,max,color,title){
+  const padL=36,padR=10,padT=24,padB=18;
+  const plotW=W-padL-padR,plotH=h-padT-padB;
+  const n=labels.length,slot=plotW/n,bw=Math.min(17,slot*0.58);
+  const y=v=>padT+(max-v)/(max-base)*plotH;
+  let s=`<text x="${padL}" y="13" font-size="10" fill="var(--ink2)" font-weight="600">${title}</text>`;
+  for(let k=0;k<=2;k++){const v=base+(max-base)*k/2;const yy=y(v);
+   s+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+   s+=`<text x="${padL-5}" y="${yy+3}" font-size="8.5" fill="var(--ink3)" text-anchor="end">${v.toFixed(2)}</text>`;}
+  data.forEach((v,i)=>{
+   const cx=padL+slot*i+slot/2;
+   s+=`<text x="${cx}" y="${h-5}" font-size="8" fill="var(--ink3)" text-anchor="middle">${labels[i]}</text>`;
+   if(v==null)return;
+   const top=y(v),bh=y(base)-top;
+   s+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${bh}" fill="${color}" rx="1.5"/>`;
+   s+=`<text x="${cx}" y="${top-3}" font-size="8.5" fill="var(--ink2)" text-anchor="middle">${v.toFixed(2)}</text>`;
+  });
+  return s;
+ }
+ function render(){
+  const W=el.clientWidth,H=256;if(W<10)return;
+  let svg=barSubplot(W,138,hyOAS,creditLabels,2.8,3.4,'var(--c4)','高收益债 HY OAS（%，纵轴自 2.8 起）');
+  svg+=`<g transform="translate(0,146)">${barSubplot(W,106,ccc,creditLabels,11,13,'var(--c6)','CCC 及以下 OAS（%，纵轴自 11 起）')}</g>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+})();
+
+/* Mag7 当日 */
+makeDiverging('ov-mag7',mag7.map(m=>({name:m.name,v:m.v,extra:['价格',m.price]})),
+ {maxV:8,rowH:30,padL:72,padR:52,tipLabel:'当日涨跌',suffix:'%'});
+
+/* 全球股指 wick */
+document.getElementById('ov-world-tbody').innerHTML=worldIndex.map(w=>{
+ const pct=(w.close-w.prev)/w.prev*100,col=pct>=0?'up':'down';
+ return `<tr><td>${w.name}</td><td class="num">${nf(w.close)}</td><td class="num ${col}">${pct>=0?'+':''}${pct.toFixed(2)}%</td><td class="wick-cell">${dayWick(w.O,w.H,w.L,w.close)}</td></tr>`;
+}).join('');
+
+/* 外汇、加密 */
+makeDiverging('ov-fx',fx.map(f=>({name:f.name,v:+((f.value-f.prev)/f.prev*100).toFixed(2),extra:['现值',f.value.toFixed(f.value>100?2:4)]})),
+ {maxV:1,rowH:30,padL:104,padR:50,tipLabel:'当日涨跌',suffix:'%'});
+makeDiverging('ov-crypto',crypto.map(c=>({name:c.name,v:+((c.value-c.prev)/c.prev*100).toFixed(2),extra:['价格','$'+nf(c.value)]})),
+ {maxV:4,rowH:30,padL:80,padR:50,tipLabel:'当日涨跌',suffix:'%'});
+
+/* ============================================================
+   全球页新增：垂直柱状图 + 央行表 + CPI + PMI
+   ============================================================ */
+function makeVerticalBars(elId,rows,opts){
+ const el=document.getElementById(elId);
+ function render(){
+  const W=el.clientWidth,H=opts.height||240;if(W<10)return;
+  const padL=W<500?30:36,padR=10,padT=18,padB=30;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const lo=opts.lo!=null?opts.lo:0,hi=opts.hi;
+  const y=v=>padT+(hi-v)/(hi-lo)*plotH;
+  const baseY=y(lo);
+  const slot=plotW/rows.length,bw=Math.min(42,slot*0.62);
+  let svg='';
+  const ticks=4;
+  for(let t=0;t<=ticks;t++){const val=lo+(hi-lo)*t/ticks;const yy=y(val);
+   svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line2)"/>`;
+   svg+=`<text x="${padL-5}" y="${yy+3}" font-size="9" fill="var(--ink3)" text-anchor="end">${val.toFixed(opts.tickDec!=null?opts.tickDec:0)}</text>`;}
+  if(opts.ref!=null&&opts.ref>=lo&&opts.ref<=hi){const yy=y(opts.ref);
+   svg+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--c1)" stroke-width="1.2" stroke-dasharray="5,3"/>`;
+   svg+=`<text x="${W-padR}" y="${yy-4}" font-size="9" fill="var(--c1)" text-anchor="end">${opts.refLabel}</text>`;}
+  rows.forEach((r,i)=>{
+   const cx=padL+slot*i+slot/2,top=y(r.v);
+   const col=opts.color?opts.color(r):'var(--c3)';
+   svg+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${Math.max(1,baseY-top)}" fill="${col}" rx="2" data-i="${i}"/>`;
+   svg+=`<text x="${cx}" y="${top-4}" font-size="9" fill="var(--ink2)" text-anchor="middle">${r.v.toFixed(opts.valDec!=null?opts.valDec:1)}</text>`;
+   svg+=`<text x="${cx}" y="${H-12}" font-size="9" fill="var(--ink3)" text-anchor="middle">${r.name}</text>`;
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${svg}</svg>`;
+  [...el.querySelectorAll('rect[data-i]')].forEach(rc=>{
+   rc.addEventListener('mousemove',ev=>{const r=rows[+rc.dataset.i];
+    showTip(`<div class="tt-title">${r.name}</div><div class="tt-row"><span>${opts.tipLabel}</span><span>${r.v.toFixed(opts.valDec!=null?opts.valDec+1:1)}${opts.suffix||''}</span></div>`,ev.clientX,ev.clientY);});
+   rc.addEventListener('mouseleave',hideTip);});
+ }
+ render();let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120);});
+}
+
+/* 央行政策利率表 */
+const cbData=[
+ {cb:'美联储',rate:'3.75–4.00',rateMid:3.875,cpi:3.7,bias:'10/29 预计按兵不动'},
+ {cb:'欧央行',rate:'存款 2.50',rateMid:2.50,cpi:3.8,bias:'12月或再加息 25bp'},
+ {cb:'英国央行',rate:'3.75',rateMid:3.75,cpi:3.5,bias:'通胀反弹偏鹰'},
+ {cb:'日本央行',rate:'1.25',rateMid:1.25,cpi:2.1,bias:'12月或再加息'},
+ {cb:'加拿大央行',rate:'2.25',rateMid:2.25,cpi:2.8,bias:'按兵不动'},
+ {cb:'澳洲联储',rate:'4.60',rateMid:4.60,cpi:4.0,bias:'9月已加息'},
+ {cb:'中国央行',rate:'LPR 3.00',rateMid:3.00,cpi:0.9,bias:'维持宽松'},
+ {cb:'韩国央行',rate:'3.00',rateMid:3.00,cpi:2.9,bias:'按兵不动'},
+ {cb:'巴西央行',rate:'13.75',rateMid:13.75,cpi:4.58,bias:'政策偏紧'},
+ {cb:'印度央行',rate:'3.35',rateMid:3.35,cpi:4.82,bias:'按兵不动'}
+];
+document.getElementById('cb-table').innerHTML=cbData.map(r=>{
+ const real=r.rateMid-r.cpi,col=real>=0?'up':'down';
+ return `<tr><td>${r.cb}</td><td class="num">${r.rate}</td><td class="num">${r.cpi.toFixed(1)}</td><td class="num ${col}">${real>=0?'+':''}${real.toFixed(2)}</td><td>${r.bias}</td></tr>`;
+}).join('');
+
+/* 全球 CPI */
+makeVerticalBars('g-cpi-chart',[
+ {name:'印度',v:4.82},{name:'巴西',v:4.58},{name:'澳大利亚',v:4.0},{name:'欧元区',v:3.8},
+ {name:'美国',v:3.7},{name:'英国',v:3.5},{name:'韩国',v:2.9},{name:'加拿大',v:2.8},
+ {name:'日本',v:2.1},{name:'中国',v:0.9}
+],{hi:5,lo:0,ref:2,refLabel:'2%目标',tipLabel:'CPI',suffix:'%',valDec:1,height:240});
+
+/* 全球 PMI */
+makeVerticalBars('g-pmi-chart',[
+ {name:'美国',v:58.4},{name:'全球',v:54.3},{name:'欧元区',v:53.1},{name:'日本',v:52.5},{name:'中国',v:52.4}
+],{hi:60,lo:48,ref:50,refLabel:'荣枯线',tipLabel:'综合PMI',valDec:1,height:240,color:r=>r.v>=50?'var(--up)':'var(--down)'});
+
+/* ============================================================
+   市场页新增：资产相关性矩阵
+   ============================================================ */
+(function(){
+ function pctReturns(c){const r=[];for(let i=1;i<c.length;i++)r.push((c[i]-c[i-1])/c[i-1]);return r;}
+ function pearson(a,b){
+  const n=a.length;let sa=0,sb=0;a.forEach((x,i)=>{sa+=x;sb+=b[i];});
+  const ma=sa/n,mb=sb/n;let num=0,da=0,db=0;
+  a.forEach((x,i)=>{const dx=x-ma,dy=b[i]-mb;num+=dx*dy;da+=dx*dx;db+=dy*dy;});
+  return num/Math.sqrt(da*db);
+ }
+ const corrSeries=[
+  {name:'标普500',r:pctReturns(SPX.slice(-31).map(k=>k[4]))},
+  {name:'纳斯达克',r:pctReturns(IXIC.slice(-31).map(k=>k[4]))},
+  {name:'黄金',r:pctReturns(GOLD.slice(-31).map(k=>k[4]))},
+  {name:'原油',r:pctReturns(OIL.slice(-31).map(k=>k[4]))},
+  {name:'VIX',r:pctReturns(VIXhist.slice(-31))}
+ ];
+ function corrColor(v){
+  if(v>=0){return `rgba(42,120,214,${0.12+v*0.5})`;}
+  return `rgba(227,73,72,${0.12+(-v)*0.5})`;
+ }
+ let html='<table><thead><tr><th class="rl"></th>'+corrSeries.map(s=>`<th>${s.name}</th>`).join('')+'</tr></thead><tbody>';
+ corrSeries.forEach((s,i)=>{
+  html+=`<tr><td class="rl">${s.name}</td>`;
+  corrSeries.forEach((t,j)=>{
+   const v=i===j?1:pearson(s.r,t.r);
+   const tc=Math.abs(v)>0.55?'#fff':'var(--ink)';
+   html+=`<td style="background:${corrColor(v)};color:${tc}">${v.toFixed(2)}</td>`;
+  });
+  html+='</tr>';
+ });
+ document.getElementById('corr-matrix').innerHTML=html+'</tbody></table>';
+})();
+</script>
+</body>
+</html>

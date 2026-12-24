@@ -1,4 +1,4 @@
-<!-- 剧本解析写回时已按本模板建好 cast/<角色>.md，<< >> 用 scripts/breakdown/project.py 的 todo、fill 一次填（见 references/assets/asset-extraction.md 第 9 节）；手工新建时复制本文件、用编辑工具填，不自己写脚本替换。只有 ## 默认 这类造型小节会原样提交，`## 设定` 按条填写；造型小节里【】开头的固定段一字不改。派生造型、clearface 见 references/assets/character-sheet.md。 -->
+<!-- 剧本解析写回时已按本模板建好 cast/<角色>.md，<< >> 用 scripts/breakdown/project.py 的 todo、fill 一次填（见 references/assets/cast-character-prompts.md 第 7 节）；手工新建时复制本文件、用编辑工具填，不自己写脚本替换。只有 ## 默认 这类造型小节会原样提交，`## 设定` 按条填写；造型小节里【】开头的固定段一字不改。派生造型、clearface 见 references/assets/cast-character-prompts.md。 -->
 # 角色名
 
 ## 设定
@@ -6,7 +6,7 @@
 - 分级：（主角/配角/次要/群像）
 - 别名：
 - 出场集：
-- 外观白描：（写法见 references/assets/asset-extraction.md 第 4 节）
+- 外观白描：（写法见 references/assets/cast-character-prompts.md 第 3 节）
 - 身份标记：
 - 音色：
 - 易混差异：
@@ -16,7 +16,7 @@
 
 <<资产风格句，从 README.md 复制>>
 
-<<主体段，写法见 references/assets/character-sheet.md 第 4 节>>
+<<主体段，写法见 references/assets/cast-character-prompts.md 第 5 节>>
 
 【角色与版式】上文的角色描述只决定人物的外貌、体型、服装、配饰与随身物；画面版式、视角、景别与姿态以下面各段为准。按角色的年龄与体型呈现自然的身高比例。
 

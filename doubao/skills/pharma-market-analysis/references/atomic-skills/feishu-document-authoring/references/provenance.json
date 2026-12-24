@@ -1,0 +1,46 @@
+{
+  "snapshot": "2026-11-05",
+  "origin": "extracted",
+  "note": "保留相关规范与运行资源；飞书/renderer 按宿主适配，关联父流程的默认文种不提升为全局要求。",
+  "files": [
+    {
+      "source": "新增子skills-20261105/来源/doubao-product-analysis_20261105_145913_000/references/feishu-and-visuals.md",
+      "target": "references/feishu-and-visuals.md",
+      "sha256": "9b2415cab91d63081f644bb5c98e72e33434a408f2e5f249282bc89402ae0c5d",
+      "materialized_sha256": "dd4d2ca2740be0a4c3efe51269650313d0c79f872f79378d9dc55b78d24ec3d2"
+    },
+    {
+      "source": "子skills梳理/来源/doubao-medical-protocol-design/references/output-and-feishu-qa.md",
+      "section": "3. 飞书与在线协作",
+      "target": "references/related-feishu-rules.md",
+      "sha256": "c1600b381eb08580c8fbb96d2c903494ddfd323c03cbc32ec3e2884292f11adc",
+      "materialized_sha256": "45c0ea07427a7e4af7974aec10d09b24828471d6e90e1534b34f3e2ad9054079"
+    }
+  ],
+  "localRevision": "1.0.2-single-output.20261109",
+  "adaptations": [
+    {
+      "date": "2026-11-09",
+      "scope": "一种正式载体；主要成品与内部渲染/台账/图表源文件分开；额外交付仅按用户明确要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ],
+      "originalSourceFingerprintsPreserved": true
+    },
+    {
+      "date": "2026-11-09",
+      "scope": "用户澄清：只限制正式交付数量与格式，撤回强制将说明、记录合并进成品的要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ]
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

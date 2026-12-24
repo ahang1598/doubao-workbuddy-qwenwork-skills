@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索药品说明书"
+  short_description: "按准确产品身份定位说明书，提取用户所问的原文字段。"

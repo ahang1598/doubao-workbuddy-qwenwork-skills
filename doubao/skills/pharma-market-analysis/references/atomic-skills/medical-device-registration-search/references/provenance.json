@@ -1,0 +1,70 @@
+{
+  "catalog_id": "Q03",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "alias": "ins",
+      "title": "医保助手",
+      "file": "references/tools-nmpa.md",
+      "line": 27,
+      "end_line": 31,
+      "quote": "## 状态结论的门槛\n\n只有精确产品身份匹配，且本次取得的官方当前记录明确展示状态或有效期，才可称“当前有效”；否则写“当前状态尚未核验”，同时给出已核实事实、官方入口和待核字段。\n\n一次合理的入口／类别修正仍失败时停止，保留缺口。无命中、超时、HTTP 412、验证未完成均不证明产品未获批、已失效或不能报销。对外只讲业务结果、数据时间和必要操作指引，不复述内部工具和搜索过程。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369538560002"
+    },
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "scripts/providers/evidence.py",
+      "line": 283,
+      "end_line": 287,
+      "quote": "\"device-510k\": (\"device/510k.json\", None),\n    \"device-pma\": (\"device/pma.json\", None),\n    \"device-event\": (\"device/event.json\", \"date_received:desc\"),\n}\n_OPENFDA_DATASET_PAGES = {",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/tools-nmpa.md",
+      "line": 1,
+      "end_line": 33,
+      "sha256": "d7e284b1280922728a6515f1a71cef39f328334790dad08c51e9e3764edfee49"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "biomedical",
+    "sources": {
+      "openfda": [
+        "search"
+      ]
+    },
+    "parameter_limits": {
+      "openfda": {
+        "dataset": [
+          "device-510k",
+          "device-pma"
+        ]
+      }
+    }
+  },
+  "local_updates": [
+    {
+      "date": "2026-11-07",
+      "version": "1.0.1-host-search.20261107",
+      "scope": "中国分支按规则实际调用宿主搜索与阅读工具；美国API脚本及原始来源指纹保持原记录",
+      "execution_model": "model invokes real host search/read tools; not a new NMPA database API"
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

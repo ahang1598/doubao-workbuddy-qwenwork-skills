@@ -1,0 +1,37 @@
+{
+  "catalog_id": "T06",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-clinical-summary-briefing",
+      "alias": "brief",
+      "title": "临床总结与教学",
+      "file": "references/medical-lesson-plans.md",
+      "line": 13,
+      "end_line": 19,
+      "quote": "## 2. 完整教案的参考框架\n\n根据理论课、见习课、病例讨论、技能或模拟课选择并合并以下模块：\n\n1. **基本信息与学情**：课程/课题、对象、课时、人数、形式、已有基础；教师、日期等按用户资料填写。\n2. **教学目标**：用可观察的学习表现描述知识、能力以及职业素养或沟通目标，与本次课程内容和评价对应。\n3. **重点、难点与教学策略**：说明本节课最需要学会什么、常见误区，以及讲授、案例、示教、分组讨论或练习的安排。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/362370053378"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-clinical-summary-briefing",
+      "file": "references/medical-lesson-plans.md",
+      "line": 3,
+      "end_line": 40,
+      "sha256": "30d2b82a12e8c833707eee476e5f53cae4dd009072d00cdb25d44114311189ab"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

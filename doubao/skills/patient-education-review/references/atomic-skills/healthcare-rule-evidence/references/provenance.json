@@ -1,0 +1,21 @@
+{
+  "origin": "Extracted shared retrieval-evidence.md from verified current parent packages",
+  "sourceParents": [
+    "healthcare-compliance-governance",
+    "healthcare-compliance-review",
+    "medical-case-authoring",
+    "patient-education-review"
+  ],
+  "sourceArtifactShas": {
+    "healthcare-compliance-governance": "980ae8b144977d7508d69f07e3714bd45e10d3d1939b73286efccadc3a8e0603",
+    "healthcare-compliance-review": "6da7f6263eea5e6772aecc203bfe1ea2b095d646512395615e7a1b124dae21e9",
+    "medical-case-authoring": "93863d0ac79e06750ed1ee22cf51462ba3d33a0b17a4792d2c430619d600244c",
+    "patient-education-review": "79499da57dfb464fc9205efcfc75974597eb09b28066d7fb4c8a7998c7d1170f"
+  },
+  "changes": [
+    "共享规则核验模块化",
+    "沿用既有取证状态与工具条件",
+    "引用及浏览器授权合同对齐现有项目要求"
+  ],
+  "notLegalSource": true
+}

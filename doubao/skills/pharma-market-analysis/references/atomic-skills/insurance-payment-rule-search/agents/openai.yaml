@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索并解析医保限定支付条款"
+  short_description: "完整读取支付限定、脚注和关联规定，拆出人群与条件分支。"

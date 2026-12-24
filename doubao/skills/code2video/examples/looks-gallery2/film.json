@@ -1,0 +1,23 @@
+{
+ "title": "风格卡一览·第二批",
+ "subtitle": "天文、时间轴、流程、界面、图表、乐谱",
+ "form": "explain",
+ "look": "datamap",
+ "bpm": 96,
+ "voice": false,
+ "scenes": [
+  { "shot": "card", "type": "title", "title": "第二批积木", "subtitle": "天文、时间轴、流程、界面、图表、乐谱", "kicker": "风格卡一览", "dur": 3 },
+  { "shot": "card", "type": "points", "title": "这一批新添", "items": ["六个积木：天文、时间轴、流程、界面、图表、乐谱", "五种字卡：词卡、时间轴、全诗、图表、对比", "六张风格卡，每张三套配色"], "dur": 4.5 },
+  { "shot": "free", "id": "astro", "dur": 5 },
+  { "shot": "free", "id": "timeline", "dur": 6 },
+  { "shot": "free", "id": "flow", "dur": 6 },
+  { "shot": "free", "id": "ui", "dur": 6 },
+  { "shot": "free", "id": "chart", "dur": 6 },
+  { "shot": "free", "id": "music", "dur": 6 },
+  { "shot": "card", "type": "vocab", "word": "rebuild", "root": "re", "phonetic": "/ˌriːˈbɪld/", "pos": "v.", "meaning": "重建；重新组装", "example": "They 【rebuilt】 the old bridge.", "family": ["return", "review", "replay", "rewrite"] },
+  { "shot": "card", "type": "timeline", "title": "张骞两次出使西域", "events": [{ "year": -138, "label": "第一次出发" }, { "year": -126, "label": "回到长安" }, { "year": -119, "label": "第二次出使" }, { "year": -115, "label": "带回西域使者" }], "step": 1 },
+  { "shot": "card", "type": "poem", "title": "静夜思", "author": "李白", "verses": ["床前明月光", "疑是地上霜", "举头望明月", "低头思故乡"], "seal": "思乡" },
+  { "shot": "card", "type": "chart", "kind": "bar", "title": "各大洲人口（亿）", "data": [{ "label": "亚洲", "value": 47 }, { "label": "非洲", "value": 14 }, { "label": "欧洲", "value": 7.4 }, { "label": "美洲", "value": 10.4 }, { "label": "大洋洲", "value": 0.45 }], "hl": 0, "source": "数据为示意" },
+  { "shot": "card", "type": "compare", "title": "纵波和横波", "left": { "title": "纵波 P 波", "items": ["上下颠簸", "跑得快，先到", "固体液体都能过"] }, "right": { "title": "横波 S 波", "items": ["左右晃动", "跑得慢，后到", "只能过固体"] } }
+ ]
+}

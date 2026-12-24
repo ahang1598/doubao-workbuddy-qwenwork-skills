@@ -1,0 +1,4 @@
+interface:
+  display_name: Thermal Machinery Dynamic Modeling
+  short_description: Build auditable dynamic thermodynamic models
+  default_prompt: 请根据我提供的资料完成热力机械动态建模助手对应任务，列明依据、结果与待验证项。

@@ -1,0 +1,3 @@
+interface:
+  display_name: "翻译医学文献与表图文字"
+  short_description: "在用户范围内逐段中英互译，保持原文命题和表图内容。"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "定位并获取同篇文献原文"
+  short_description: "由 DOI、PMID、题名或附件定位同一篇可读原文并标记读取范围。"

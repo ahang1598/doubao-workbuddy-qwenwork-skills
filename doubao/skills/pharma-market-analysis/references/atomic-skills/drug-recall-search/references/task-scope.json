@@ -1,0 +1,15 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "openfda": [
+      "search"
+    ]
+  },
+  "parameter_limits": {
+    "openfda": {
+      "dataset": [
+        "drug-enforcement"
+      ]
+    }
+  }
+}

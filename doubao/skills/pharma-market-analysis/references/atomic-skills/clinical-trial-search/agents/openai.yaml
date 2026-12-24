@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索临床试验与核对入排条件"
+  short_description: "发现试验候选并读取单条注册详情，核对疾病、人群、干预和地点。"

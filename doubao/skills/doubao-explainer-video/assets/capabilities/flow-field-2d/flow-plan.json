@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "style": "flow",
+  "title": "",
+  "seed": 23,
+  "background": "#f0eee7",
+  "palette": [
+    "#303c43",
+    "#6497a4"
+  ],
+  "field": {
+    "width": 168,
+    "height": 96
+  },
+  "objects": [
+    {
+      "id": "tracers",
+      "type": "tracers",
+      "count": 36,
+      "startSec": 1.2,
+      "endSec": 6
+    }
+  ],
+  "emitters": [
+    {
+      "id": "sweep",
+      "color": 0,
+      "amount": 10,
+      "radius": 1.8,
+      "force": 8,
+      "spin": 100,
+      "path": [
+        {
+          "timeSec": 0,
+          "x": 0.2,
+          "y": 0.45
+        },
+        {
+          "timeSec": 3,
+          "x": 0.5,
+          "y": 0.55
+        },
+        {
+          "timeSec": 6,
+          "x": 0.8,
+          "y": 0.4
+        }
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "timeSec": 3.3,
+      "wind": 0.8
+    }
+  ]
+}

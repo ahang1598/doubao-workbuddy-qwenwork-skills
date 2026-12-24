@@ -1,0 +1,37 @@
+{
+  "catalog_id": "A02",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-protocol-design",
+      "alias": "research",
+      "title": "医学科研助手",
+      "file": "references/manuscripts/manuscript-language-and-style.md",
+      "line": 29,
+      "end_line": 34,
+      "quote": "## 3. 保留科学含义和定量信息\n\n保留样本、人群、分组、终点、时间窗、分母、数值、单位和引用对应。移动段落或调整展示编号时，原始来源及其支持的主张保持可追溯。\n\n- 效应量、绝对与相对变化、置信区间、p 值、区间端点及不等号按原数据准确呈现，核对其对应的比较组和结局；语句精简不能丢掉决定解释的限定。\n- 保持关联、预测、机制、因果和临床获益的区别。例如观察到关联时保留关联表述，不能因语言强化而写成已证实因果。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/358585359362"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-protocol-design",
+      "file": "references/manuscripts/manuscript-language-and-style.md",
+      "line": 1,
+      "end_line": 55,
+      "sha256": "725f4bcca494fe1bb64bee5d16492ef8f764668e1aac04cc75804dd443e15002"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

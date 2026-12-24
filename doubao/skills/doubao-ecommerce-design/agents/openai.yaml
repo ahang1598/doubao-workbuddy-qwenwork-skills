@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商设计"
+  short_description: "完成电商设计创作与编辑，包含澄清、素材、CLI 与交付"
+  default_prompt: "请使用 $doubao-ecommerce-design 完成我的设计需求。"

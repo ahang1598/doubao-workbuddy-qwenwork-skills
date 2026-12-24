@@ -345,8 +345,7 @@ def shot_issues(body, dur, mode):
     return issues
 
 
-def run_shots(path, mode, max_d, min_d, as_json):
-    text = open(path, encoding="utf-8").read()
+def analyze_shots_file(path, text, mode, max_d, min_d):
     segs = parse_shots(text)
     results = []
     for sid, dur, lines, body in segs:
@@ -360,10 +359,10 @@ def run_shots(path, mode, max_d, min_d, as_json):
         ls, summary, issues = check_segment(lines, dur, mode, max_d, min_d)
         issues += shot_issues(body, dur, mode)
         results.append({"id": sid, **summary, "lines": ls, "issues": [{"level": lv, "msg": m} for lv, m in issues]})
-    if as_json:
-        print(json.dumps({"file": path, "segments": results, "note": "语速与停顿常量为经验值，未实测；台词按引号抽取，说话人取引号前最近的 {{别名}} 或「旁白」"},
-                         ensure_ascii=False, indent=2))
-        return 0
+    return results
+
+
+def _print_shots_file(path, results):
     total = sum(r.get("duration") or 0 for r in results)
     print(f"# {path}：{len(results)} 段，合计 {total:g}s")
     for r in results:
@@ -382,6 +381,57 @@ def run_shots(path, mode, max_d, min_d, as_json):
             print(f"  {i['level']}  {i['msg']}")
         if r["lineCount"] and not r["issues"]:
             print("  OK  装得下")
+
+
+def run_shots(paths, mode, max_d, min_d, as_json, texts=None):
+    if isinstance(paths, str):
+        paths = [paths]
+    note = "语速与停顿常量为经验值，未实测；台词按引号抽取，说话人取引号前最近的 {{别名}} 或「旁白」"
+    if len(paths) == 1:
+        path = paths[0]
+        text = texts[path] if texts and path in texts else open(path, encoding="utf-8").read()
+        results = analyze_shots_file(path, text, mode, max_d, min_d)
+        if as_json:
+            print(json.dumps({"file": path, "segments": results, "note": note}, ensure_ascii=False, indent=2))
+            return 0
+        _print_shots_file(path, results)
+        print("注：台词按引号抽取，说话人取引号前最近的 {{别名}} 或「旁白」；语速与停顿常量为经验值，未实测。")
+        return 0
+
+    files_out = []
+    grand_dur = 0.0
+    grand_segs = 0
+    err_cnt = warn_cnt = 0
+    for path in paths:
+        text = texts[path] if texts and path in texts else open(path, encoding="utf-8").read()
+        results = analyze_shots_file(path, text, mode, max_d, min_d)
+        dur = sum(r.get("duration") or 0 for r in results)
+        grand_dur += dur
+        grand_segs += len(results)
+        for r in results:
+            if r.get("error"):
+                err_cnt += 1
+            for iss in r.get("issues") or []:
+                if iss.get("level") == "ERROR":
+                    err_cnt += 1
+                else:
+                    warn_cnt += 1
+        files_out.append({"file": path, "segments": results, "totalDuration": dur})
+    if as_json:
+        print(json.dumps({
+            "files": files_out,
+            "totalDuration": grand_dur,
+            "totalSegments": grand_segs,
+            "errorCount": err_cnt,
+            "warnCount": warn_cnt,
+            "note": note,
+        }, ensure_ascii=False, indent=2))
+        return 0
+    for idx, entry in enumerate(files_out):
+        if idx > 0:
+            print()
+        _print_shots_file(entry["file"], entry["segments"])
+    print(f"\n合计 {len(files_out)} 集，{grand_segs} 段，总时长 {grand_dur:g}s；ERROR {err_cnt} 条 / WARN {warn_cnt} 条")
     print("注：台词按引号抽取，说话人取引号前最近的 {{别名}} 或「旁白」；语速与停顿常量为经验值，未实测。")
     return 0
 
@@ -642,7 +692,7 @@ def main(argv=None):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(
-        description="台词/旁白耗时计量：传台词逐条计时（加 --duration 判断能否放进一个片段），传 shots/E01.md 逐段核算，或传剧本 .md 统计字数与档位。")
+        description="台词/旁白耗时计量：传台词逐条计时（加 --duration 判断能否放进一个片段），传一个或多个 shots/E*.md 逐段核算，或传剧本 .md 统计字数与档位。")
     p.add_argument("items", nargs="*", help="台词文本若干条（可写成「角色：台词」以计换人停顿），或若干剧本 .md 路径")
     p.add_argument("--duration", type=float, help="片段时长（秒）：判断这几句台词放进该片段是否超载")
     p.add_argument("--mode", choices=("normal", "slow"), default="normal",
@@ -687,10 +737,10 @@ def main(argv=None):
             texts = {x: open(x, encoding="utf-8").read() for x in paths}
             shots = [x for x in paths if is_shots_md(texts[x])]
             if shots:
-                if len(paths) != 1:
-                    print("错误：分镜文件一次传一个（如 shots/E01.md）", file=sys.stderr)
+                if len(shots) != len(paths):
+                    print("错误：分镜文件（shots/*.md）和剧本文件不能混在一起传", file=sys.stderr)
                     return 2
-                return run_shots(paths[0], a.mode, a.max_duration, a.min_duration, a.json)
+                return run_shots(paths, a.mode, a.max_duration, a.min_duration, a.json, texts=texts)
             return run_scripts(paths, seconds, a.json)
         print(f"错误：不认识的文件 {', '.join(paths)}：只支持剧本 .md；片段台词请直接传文本并加 --duration", file=sys.stderr)
         return 2

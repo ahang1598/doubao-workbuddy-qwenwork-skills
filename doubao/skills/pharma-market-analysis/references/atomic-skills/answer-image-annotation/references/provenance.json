@@ -1,0 +1,43 @@
+{
+  "snapshot": "2026-11-05",
+  "origin": "extracted",
+  "note": "保留相关规范与运行资源；飞书/renderer 按宿主适配，关联父流程的默认文种不提升为全局要求。",
+  "files": [
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/mode-image-overlay.md",
+      "target": "references/mode-image-overlay.md",
+      "sha256": "b8d8bd7af288c1f992aabf561cf4765728d4493a419fec8c2ed99203136bf76f",
+      "materialized_sha256": "69eb2994e0c82da062a4ffeee0813a17378694aab6ebe26cfc42082bf2085586"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/image-overlay-process-spec.md",
+      "target": "references/image-overlay-process-spec.md",
+      "sha256": "9ef9453a63a4f16ed6b2e37e138e99189646af60c060c9ff3b2a243624831239",
+      "materialized_sha256": "9ef9453a63a4f16ed6b2e37e138e99189646af60c060c9ff3b2a243624831239"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/image-overlay-authoring-spec.md",
+      "target": "references/image-overlay-authoring-spec.md",
+      "sha256": "adee2f3649aa12d4a525c6f2267598ec3344e45cbedbbe9226d6c45b5aaafce2",
+      "materialized_sha256": "adee2f3649aa12d4a525c6f2267598ec3344e45cbedbbe9226d6c45b5aaafce2"
+    }
+  ],
+  "adaptations": [
+    {
+      "date": "2026-11-09",
+      "scope": "一种正式载体；中间文件内部使用；额外交付仅按明确要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ],
+      "scriptsAndAssetsUnchanged": true
+    }
+  ],
+  "localRevision": "1.0.1-single-output.20261109",
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

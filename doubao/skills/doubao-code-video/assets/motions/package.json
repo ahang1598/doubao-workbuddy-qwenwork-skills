@@ -1,0 +1,17 @@
+{
+  "name": "code-video-motion-library",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.534",
+    "@remotion/motion-blur": "4.0.534"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.0.0"
+  }
+}

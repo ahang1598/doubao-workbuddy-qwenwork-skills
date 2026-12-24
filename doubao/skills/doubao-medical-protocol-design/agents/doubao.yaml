@@ -1,0 +1,8 @@
+interface:
+  display_name: "医学科研助手"
+  short_description: "支持医学选题与方案设计、论文写作润色修改及科研报告"
+  default_prompt: >-
+    使用 $doubao-medical-protocol-design 回答我的医学问题，给出结论、依据和我需要的交付形式。
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跟进记录分析 · {{MEETING_TITLE}}</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --brand:#2563eb; --brand-soft:#eff6ff; --ok:#059669; --warn:#d97706; --bad:#dc2626;
+    --chip:#eef2ff; --chip-ink:#3730a3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px;}
+  header.top{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 6px 20px rgba(37,99,235,.18);}
+  header.top h1{margin:0 0 6px;font-size:22px;}
+  header.top .meta{font-size:13px;opacity:.92;}
+  .statusbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;}
+  .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--muted);}
+  .pill b{color:var(--ink);}
+  .pill.alert{border-color:#fecaca;background:#fef2f2;color:var(--bad);}
+  .pill.ok{border-color:#bbf7d0;background:#f0fdf4;color:var(--ok);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .card h2{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:8px;}
+  .card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);}
+  h3{font-size:14px;margin:16px 0 8px;color:var(--ink);}
+  p{margin:8px 0;}
+  .muted{color:var(--muted);font-size:13px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#f8fafc;color:var(--muted);font-weight:600;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
+  .kv{font-size:13.5px;}
+  .kv div{padding:5px 0;border-bottom:1px dashed var(--line);}
+  .kv div:last-child{border-bottom:none;}
+  .kv b{display:inline-block;min-width:96px;color:var(--muted);font-weight:600;}
+  .badge{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;}
+  .b-ok{background:#dcfce7;color:var(--ok);}
+  .b-warn{background:#fef3c7;color:var(--warn);}
+  .b-bad{background:#fee2e2;color:var(--bad);}
+  .b-info{background:var(--chip);color:var(--chip-ink);}
+  .scorebox{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px;}
+  @media(max-width:720px){.scorebox{grid-template-columns:repeat(2,1fr);}}
+  .score{background:var(--brand-soft);border:1px solid #dbeafe;border-radius:10px;padding:10px;text-align:center;}
+  .score .n{font-size:20px;font-weight:700;color:var(--brand);}
+  .score .l{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .tip{background:#fffbeb;border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:13.5px;}
+  .tip b{color:var(--warn);}
+  .risk{background:#fef2f2;border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:13.5px;}
+  .wb{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:18px;margin-top:6px;}
+  .wb .row{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;margin:6px 0;}
+  .wb .row span b{color:var(--muted);font-weight:600;margin-right:6px;}
+  .est{font-size:11.5px;color:var(--warn);font-weight:600;}
+  ul{margin:6px 0;padding-left:20px;}
+  li{margin:4px 0;font-size:13.5px;}
+  .foot{font-size:12px;color:var(--muted);margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>跟进记录分析 · {{MEETING_TITLE}}</h1>
+  <div class="meta">来源：{{SOURCE}} ｜ 会议标题「{{MEETING_TITLE}}」｜ 时间 {{MEETING_TIME_RANGE}}（时长 {{DURATION}}）｜ 跟进销售：{{FOLLOWUP_SALESMAN}}</div>
+</header>
+
+<div class="statusbar">
+  <span class="pill">数据来源：<b>{{SOURCE_CONFIRMED}}</b></span>
+  <span class="pill">逐字稿：<b>{{TRANSCRIPT_STATS}}</b></span>
+  <span class="pill">分析对象：<b>{{ANALYSIS_TARGET}}</b></span>
+  <span class="pill alert">写回状态：<b>{{WRITE_STATUS_TEXT}}</b></span>
+</div>
+
+<!-- 一、跟进内容 -->
+<div class="card">
+  <h2><span class="dot"></span>一、跟进内容</h2>
+
+  <h3>1. 业务背景</h3>
+  <div class="kv">
+    <div><b>客户画像</b>{{CUSTOMER_PORTRAIT}}</div>
+    <div><b>所属行业</b>{{INDUSTRY}}</div>
+    <div><b>主营业务</b>{{MAIN_BUSINESS}}</div>
+    <div><b>业务模式</b>{{BUSINESS_MODEL}}</div>
+  </div>
+
+  <h3>2. 核心痛点 / 需求（事实，来自原文）</h3>
+  <!-- 每条痛点一行：<tr><td>#</td><td>痛点</td><td>原文证据 / 说明</td></tr> -->
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:30%">痛点</th><th>原文证据 / 说明</th></tr>
+    {{PAIN_POINTS_ROWS}}
+  </table>
+
+  <h3>3. 采购动机</h3>
+  <ul>
+    {{PURCHASE_MOTIVE_ITEMS}}
+  </ul>
+
+  <h3>4. 预算范围</h3>
+  {{BUDGET_RANGE}}
+
+  <h3>5. 对接人角色与决策链</h3>
+  <!-- 每行：<tr><td>角色</td><td>身份 / 立场</td><td>会议中的表现与判断</td></tr> -->
+  <table>
+    <tr><th style="width:20%">角色</th><th style="width:22%">身份 / 立场</th><th>会议中的表现与判断</th></tr>
+    {{ROLE_CHAIN_ROWS}}
+  </table>
+  <p class="risk">{{ROLE_CHAIN_RISK}}</p>
+
+  <h3>6. 预计采购时间</h3>
+  {{EXPECTED_PURCHASE_TIME}}
+
+  <h3>7. 客户顾虑</h3>
+  <!-- 每条顾虑一行：<tr><td>#</td><td>顾虑</td><td>原文 / 性质</td></tr> -->
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:30%">顾虑</th><th>原文 / 性质</th></tr>
+    {{CONCERNS_ROWS}}
+  </table>
+  <p class="muted">{{CONCERNS_NOTE}}</p>
+</div>
+
+<!-- 二、竞争对手分析 -->
+<div class="card">
+  <h2><span class="dot"></span>二、竞争对手分析</h2>
+  {{COMPETITOR_ANALYSIS}}
+</div>
+
+<!-- 三、商定的下一步 -->
+<div class="card">
+  <h2><span class="dot"></span>三、商定的下一步</h2>
+  <!-- 每行：<tr><td>#</td><td>动作</td><td>责任人</td><td>时间节点</td><td>交付物 / 要点</td></tr> -->
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:34%">动作</th><th style="width:18%">责任人</th><th style="width:18%">时间节点</th><th>交付物 / 要点</th></tr>
+    {{NEXT_STEPS_ROWS}}
+  </table>
+  <p class="risk">{{NEXT_STEPS_RISK}}</p>
+</div>
+
+<!-- 四、BANT 评估 -->
+<div class="card">
+  <h2><span class="dot"></span>四、BANT 评估</h2>
+  <!-- 每行：<tr><td><b>Budget 预算</b></td><td><span class="badge b-warn">4/10</span></td><td>证据 / 缺口</td><td>可信度</td></tr> -->
+  <table>
+    <tr><th style="width:14%">维度</th><th style="width:10%">分数</th><th>证据 / 缺口</th><th style="width:16%">可信度</th></tr>
+    {{BANT_ROWS}}
+  </table>
+  <p><b>总体线索成熟度：</b>{{BANT_CONCLUSION}}</p>
+</div>
+
+<!-- 五、需求解决度 -->
+<div class="card">
+  <h2><span class="dot"></span>五、需求解决度（逐条需求 · 时间点 · 优先级 · 解决状态）</h2>
+  <p class="muted">{{DEMAND_INTRO}}</p>
+  <!-- 每条需求一行：<tr><td>#</td><td>需求</td><td>原文时间点</td><td>优先级</td><td>解决状态</td><td>依据 / 缺口</td></tr> -->
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:27%">需求（逐条拆解）</th><th style="width:11%">原文时间点</th><th style="width:9%">优先级</th><th style="width:15%">解决状态</th><th>依据 / 缺口</th></tr>
+    {{DEMAND_ROWS}}
+  </table>
+
+  <h3>量化结果</h3>
+  <div class="scorebox">
+    <!-- 每个指标一个 .score：<div class="score"><div class="n">96%</div><div class="l">需求识别度</div></div> -->
+    {{DEMAND_SCOREBOX}}
+  </div>
+  <p class="muted">{{DEMAND_CALC}}</p>
+  <p><b>结论：</b>{{DEMAND_CONCLUSION}}</p>
+  <p class="est">{{DEMAND_EST}}</p>
+</div>
+
+<!-- 六、销售沟通复盘评分 -->
+<div class="card">
+  <h2><span class="dot"></span>六、销售沟通复盘评分（10 维）</h2>
+  <p class="est">{{SCORE_EST}}</p>
+  <!-- 每行：<tr><td>1. 维度</td><td>8</td><td>评分理由</td></tr> -->
+  <table>
+    <tr><th style="width:30%">维度</th><th style="width:10%">分</th><th>评分理由</th></tr>
+    {{SCORE_ROWS}}
+  </table>
+  <div class="scorebox">
+    <!-- 汇总指标：<div class="score"><div class="n">69</div><div class="l">总分 /100</div></div> -->
+    {{SCORE_SUMMARY}}
+  </div>
+  <p class="muted">{{SCORE_PORTRAIT}}</p>
+</div>
+
+<!-- 七、可提升沟通技巧 -->
+<div class="card">
+  <h2><span class="dot"></span>七、可提升沟通技巧（按优先级）</h2>
+  <!-- 每条一个 .tip：<div class="tip"><b>① 标题：</b>正文</div> -->
+  {{TIPS_BLOCK}}
+</div>
+
+<!-- 八、写回区 -->
+<div class="card">
+  <h2><span class="dot"></span>八、写回区（氚云 · AI销售管理）</h2>
+  <div class="wb">
+    <!-- 每行：<div class="row"><span><b>标签</b>值</span>...</div> -->
+    {{WRITEBACK_ROWS}}
+  </div>
+  <p class="foot">{{WRITEBACK_FOOT}}</p>
+</div>
+
+</div>
+</body>
+</html>

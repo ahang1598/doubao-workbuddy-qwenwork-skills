@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script>window.__HF_RENDER_PARAMETERS__ = {"properties":{"title":{"type":"string","default":"《剧名占位》","maxLength":40},"titleOffsetY":{"type":"number","default":0,"minimum":-35,"maximum":15},"titleDurationMs":{"type":"integer","default":-1,"minimum":-1},"badgeDurationMs":{"type":"integer","default":-1,"minimum":-1},"disclaimerDurationMs":{"type":"integer","default":-1,"minimum":-1},"duration":{"default":30000,"minimum":1,"type":"integer"},"width":{"type":"integer","minimum":2,"maximum":4096,"default":720},"height":{"type":"integer","minimum":2,"maximum":4096,"default":1280}}};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>短剧高光·亮银</title>
+  <style>
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-display: block;
+  src: url('./assets/NotoSansSC-Regular.ttf') format('truetype');
+}
+
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+    .stage{position:absolute;inset:0;overflow:hidden;width:720px;height:1280px}
+    .badge {
+      position:absolute; left:28px; top:48px; display:grid; place-items:center;
+      width:8.6em; aspect-ratio:300/112; transform-origin:left center;
+      font-family:"Noto Sans SC Variable",sans-serif; font-weight:950; color:#fff;
+    }
+    .badge-art { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 4px 5px #0a111bbb); }
+    .badge-label {
+      position:relative; margin-left:.06em; margin-top:.1em;
+      letter-spacing:.13em; line-height:1; white-space:nowrap;
+      text-shadow:0 2px 1px #101622,0 0 8px #dce8fb70;
+    }
+    .notice{position:absolute;right:22px;top:397px;height:435px;padding:.7em .4em;border-radius:999px;background:linear-gradient(180deg,#18181b00,#18181b88 18%,#18181b88 82%,#18181b00);writing-mode:vertical-rl;text-orientation:upright;font-family:"Noto Sans SC Variable",sans-serif;font-weight:750;letter-spacing:.19em;color:#fffdfa;text-shadow:0 1px 3px #000}
+    .title-wrap{position:absolute;left:18px;top:736px;width:684px;height:292px;display:flex;justify-content:center;align-items:center;text-align:center;perspective:900px}
+    .title{position:relative;display:inline-block;flex:none;font-family:"Noto Sans SC Variable",serif;font-weight:950;font-style:italic;line-height:.94;letter-spacing:.018em;background:linear-gradient(180deg,#ffffff 0%,#e4e4e7 22%,#a1a1aa 49%,#fafafa 72%,#52525b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:5px #18181b;paint-order:stroke fill;filter:drop-shadow(0 3px 0 #09090b) drop-shadow(0 11px 8px #000c) drop-shadow(0 0 16px #ffffff55);white-space:pre-line;transform:skewX(-3deg) scaleX(.9)}
+    .title:before{content:attr(data-text);position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.25px #fff;filter:drop-shadow(0 0 5px #fff);opacity:.95}
+    .title:after{content:attr(data-text);position:absolute;inset:.045em 0 0 .035em;color:transparent;-webkit-text-stroke:1px #3f3f46;opacity:.72}
+    .glint{position:absolute;left:0;top:8%;bottom:8%;width:12%;background:linear-gradient(100deg,transparent,#fff0 20%,#ffffffed 50%,#fff0 80%,transparent);filter:blur(.5px);mix-blend-mode:screen;opacity:0;pointer-events:none}
+  </style>
+<style>
+  #stage {
+    min-width: 720px !important;
+    max-width: 720px !important;
+    min-height: 1280px !important;
+    max-height: 1280px !important;
+  }
+</style>
+</head>
+<body>
+  <main id="stage" class="stage" data-composition-id="short-drama-highlight-silver"
+        data-start="0" data-fps="30" data-track-kind="graphics" data-composition-src="./props.html"></main>
+<template id="hf-original-artwork">
+    <div class="badge">
+      <svg class="badge-art" viewBox="0 0 300 112" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="dragon-silver" x1="0" y1="0" x2=".23" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#f9fcff"/>
+            <stop offset=".29" stop-color="#a3adc0"/>
+            <stop offset=".49" stop-color="#f0f6ff"/>
+            <stop offset=".74" stop-color="#697486"/>
+            <stop offset="1" stop-color="#b4bfd0"/>
+          </linearGradient>
+          <linearGradient id="dragon-plate" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#667181"/>
+            <stop offset=".16" stop-color="#3b4655"/>
+            <stop offset=".6" stop-color="#1b2430"/>
+            <stop offset="1" stop-color="#303e50"/>
+          </linearGradient>
+          <pattern id="dragon-scales" width="7" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+            <path d="M-3 0Q0 5 3 0M3 0Q6 5 9 0M0 3Q3 8 6 3" fill="none" stroke="#374454" stroke-width=".85" opacity=".65"/>
+          </pattern>
+          <path id="dragon-coil" d="M245 30C223 14 203 13 171 17C133 22 105 7 77 12C52 16 45 28 48 41C51 51 68 51 69 42C70 34 56 34 49 38C28 50 26 72 44 86C63 101 91 90 115 92C148 94 163 101 193 93C217 86 229 78 244 86C258 94 273 92 281 82"/>
+        </defs>
+        <path d="M48 29H249L270 43L277 55L265 72L246 84H50L29 70L38 55L29 42Z"
+              fill="url(#dragon-plate)" stroke="#171d28" stroke-width="4"/>
+        <path d="M48 29H249L270 43L277 55L265 72L246 84H50L29 70L38 55L29 42Z"
+              fill="none" stroke="url(#dragon-silver)" stroke-width="1.7"/>
+        <path d="M69 34H227M66 79H213" fill="none" stroke="#c8d3e4" opacity=".48"/>
+        <path d="M45 53L49 57L45 61L41 57ZM256 53L260 57L256 61L252 57Z" fill="#d8e4f2" opacity=".76"/>
+
+        <use href="#dragon-coil" fill="none" stroke="#121927" stroke-width="12.5" stroke-linecap="round"/>
+        <use href="#dragon-coil" fill="none" stroke="url(#dragon-silver)" stroke-width="9" stroke-linecap="round"/>
+        <use href="#dragon-coil" fill="none" stroke="url(#dragon-scales)" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M235 25C215 14 193 14 174 17M151 18C122 18 100 9 81 13M45 44C29 56 31 71 41 81M59 92C76 95 95 90 115 92M151 97C170 99 189 96 207 88"
+              fill="none" stroke="#edf5ff" stroke-width="1.45" stroke-linecap="round" opacity=".85"/>
+        <path d="M61 15L68 6L72 13L81 5L86 12L95 6L101 12L109 10L116 15M116 94L125 88L130 95L138 90L144 96L153 92L159 98"
+              fill="url(#dragon-silver)" stroke="#283243" stroke-width="1.05" stroke-linejoin="round"/>
+        <path d="M275 82Q290 76 291 65Q296 79 284 92Q283 97 269 100Q277 95 279 88Q277 88 275 82Z"
+              fill="url(#dragon-silver)" stroke="#172130" stroke-width="1.55" stroke-linejoin="round"/>
+        <path d="M51 42Q58 49 65 56L73 55L78 59L70 58L71 64L67 60L62 63L64 58L56 53M199 91Q204 84 210 79L216 81L223 77L220 83L226 85L219 86L216 90L216 85L211 84L206 90"
+              fill="url(#dragon-silver)" stroke="#293445" stroke-width="1.1" stroke-linejoin="round"/>
+
+        <path d="M246 24Q244 15 235 10L225 5L234 15L230 14Q237 21 244 28M254 23Q253 14 246 7L252 10L251 3Q261 13 259 24"
+              fill="url(#dragon-silver)" stroke="#1b2533" stroke-width="1.45" stroke-linejoin="round"/>
+        <path d="M233 30L222 25L227 32L218 33L228 37L224 41L236 40L237 46L245 40L252 42L258 37L269 39L278 44L284 40L276 37L267 34L280 35L286 31L281 25L271 25L264 20L255 20L251 16L246 22L238 23Z"
+              fill="url(#dragon-silver)" stroke="#192230" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M235 32Q241 24 251 24L261 25L270 29L281 29M239 36Q247 37 252 33L262 32L270 35"
+              fill="none" stroke="#f7fcff" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M254 27L263 28L259 32L255 31Z" fill="#172734"/>
+        <path d="M255.7 28.5L261 29L258.5 30.7Z" fill="#bdeeff"/>
+        <circle cx="278" cy="28.7" r="1.1" fill="#333f50"/>
+        <path d="M274 32Q287 32 293 23M279 36Q292 38 295 47M245 38Q240 46 231 48"
+              fill="none" stroke="#dce8f7" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+      <span class="badge-label">热门短剧</span>
+    </div>
+    <div class="notice">剧情纯属虚构，请勿当真。</div>
+    <div class="title-wrap">
+      <div class="title" data-text="《剧名占位》">《剧名占位》</div>
+      <div class="glint"></div>
+    </div>
+  </template>
+
+  <script src="./assets/read-props-html.js"></script>
+<script data-hf-prop-sizing>
+(() => {
+  const { base, mode, selector, padding, legacy, rules } = {"base":[720,1280],"mode":"contain","selector":null,"padding":0,"legacy":{"width":{"type":"integer","title":"宽度","default":720,"minimum":320,"maximum":2160},"height":{"type":"integer","title":"高度","default":1280,"minimum":480,"maximum":3840},"duration":{"type":"number","title":"时长（秒）","default":30,"minimum":0.001}},"rules":{"width":{"title":"宽度","type":"integer","minimum":0,"maximum":4096,"default":0,"description":"Output width in pixels. With both set to 0, the positioned overlays use their original 720×1280 canvas. Set only width to infer height proportionally. Setting both fixes the canvas size and scales the whole effect uniformly to fit inside it without stretching."},"height":{"title":"高度","type":"integer","minimum":0,"maximum":4096,"default":0,"description":"Output height in pixels. With both set to 0, the positioned overlays use their original 720×1280 canvas. Set only height to infer width proportionally. Setting both fixes the canvas size and scales the whole effect uniformly to fit inside it without stretching."},"duration":{"title":"总时长（ms）","default":30000,"minimum":1,"type":"integer","description":"合成总时长（毫秒）。默认 30000 ms，可按成片长度填写任意正整数毫秒。"}}};
+  const defaults = Object.fromEntries(
+    Object.entries(rules).map(([key, rule]) => [key, rule.default])
+  );
+  const copy = value => structuredClone(value);
+
+  function resolveRequest(values) {
+    const result = { ...defaults, ...values };
+    for (const [key, rule] of Object.entries(rules)) {
+      const value = result[key];
+      if (!Number.isInteger(value) || value < rule.minimum || value > rule.maximum ||
+          (rule.const !== undefined && value !== rule.const) ||
+          (rule.enum && !rule.enum.includes(value))) {
+        throw new RangeError(`Invalid template parameter ${key}: ${value}`);
+      }
+    }
+    return result;
+  }
+
+  function runtimeProps(values) {
+    const result = resolveRequest(values);
+    return { ...result, width: base[0], height: base[1], duration: result.duration / 1000 };
+  }
+
+  let requested = resolveRequest(window.MG_PROPS);
+  window.MG_PROPS = runtimeProps(window.MG_PROPS);
+  Object.assign(window.__HF_RENDER_PARAMETERS__.properties, legacy);
+
+  function visualBounds(root, timeline, duration, fps) {
+    const content = root.querySelector(selector);
+    if (!content) throw new Error('Missing artwork container ' + selector);
+    const candidates = [content, ...content.querySelectorAll('*')].filter(element =>
+      !element.closest('defs, clipPath, mask, template') &&
+      !/(?:sweep|specular|measurement|measure)(?:$|-)/i.test(element.id)
+    );
+    const [width, height] = base;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const origin = root.getBoundingClientRect();
+    const visibleColor = value => value !== 'none' && value !== 'transparent' && value !== 'rgba(0, 0, 0, 0)';
+    function add(rect, outset = 0) {
+      if ((!rect.width || !rect.height) && outset === 0) return;
+      if (rect.right + outset < origin.left || rect.bottom + outset < origin.top ||
+          rect.left - outset > origin.left + width || rect.top - outset > origin.top + height) return;
+      x0 = Math.min(x0, Math.max(0, rect.left - origin.left - outset));
+      y0 = Math.min(y0, Math.max(0, rect.top - origin.top - outset));
+      x1 = Math.max(x1, Math.min(width, rect.right - origin.left + outset));
+      y1 = Math.max(y1, Math.min(height, rect.bottom - origin.top + outset));
+    }
+    const time = timeline.time(), paused = timeline.paused(), repeats = timeline.repeat();
+    timeline.pause().repeat(0);
+    const end = Math.max(0, duration - 1 / fps);
+    const samples = Math.min(240, Math.max(2, Math.ceil(end * fps)));
+    try {
+      for (let step = 0; step <= samples; step++) {
+        timeline.seek(end * step / samples, false);
+        for (const element of candidates) {
+          if (!element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+          const css = getComputedStyle(element);
+          const tag = element.localName.toLowerCase();
+          if (element instanceof SVGElement) {
+            if (!['use','path','rect','circle','ellipse','line','polygon','polyline','text','image','foreignobject'].includes(tag)) continue;
+            if (tag === 'text' && !element.textContent.trim()) continue;
+            const matrix = element.getScreenCTM?.();
+            const stroke = visibleColor(css.stroke) ? (parseFloat(css.strokeWidth) || 0) : 0;
+            const outset = matrix ? 0.5 * stroke * Math.max(Math.hypot(matrix.a, matrix.b), Math.hypot(matrix.c, matrix.d)) : 0;
+            add(element.getBoundingClientRect(), outset);
+            continue;
+          }
+          if (['img','canvas','video'].includes(tag) || visibleColor(css.backgroundColor) ||
+              css.backgroundImage !== 'none' || css.boxShadow !== 'none' ||
+              ['Top', 'Right', 'Bottom', 'Left'].some(side =>
+                parseFloat(css['border' + side + 'Width']) > 0 && visibleColor(css['border' + side + 'Color']))) {
+            add(element.getBoundingClientRect());
+          }
+          for (const node of element.childNodes) {
+            if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects()) add(rect);
+          }
+        }
+      }
+    } finally {
+      timeline.seek(time, false).repeat(repeats);
+      if (!paused) timeline.play();
+    }
+    if (!(x1 > x0 && y1 > y0)) return [0, 0, width, height];
+    return [x0 - padding, y0 - padding, x1 - x0 + 2 * padding, y1 - y0 + 2 * padding];
+  }
+
+  function fit(root, values) {
+    const timeline = MG.getTimeline();
+    const duration = values.duration / 1000;
+    const fps = Number(root.dataset.fps) || 30;
+    root.style.setProperty('width', base[0] + 'px', 'important');
+    root.style.setProperty('height', base[1] + 'px', 'important');
+    root.style.setProperty('transform', 'none', 'important');
+    for (const node of [document.documentElement, document.body]) {
+      node.style.setProperty('width', base[0] + 'px', 'important');
+      node.style.setProperty('height', base[1] + 'px', 'important');
+    }
+    const [x, y, sceneWidth, sceneHeight] = mode === 'tight'
+      ? visualBounds(root, timeline, duration, fps)
+      : [0, 0, ...base];
+    const autoLimit = Math.min(rules.width.maximum, rules.height.maximum);
+    const even = value => Math.min(autoLimit, Math.max(2, 2 * Math.ceil(value / 2)));
+    const naturalScale = Math.min(1, autoLimit / sceneWidth, autoLimit / sceneHeight);
+    let width = values.width, height = values.height;
+    if (!width && !height) {
+      width = even(sceneWidth * naturalScale);
+      height = even(sceneHeight * naturalScale);
+    } else if (!width) {
+      width = even(height * sceneWidth / sceneHeight);
+    } else if (!height) {
+      height = even(width * sceneHeight / sceneWidth);
+    }
+    const scale = (mode === 'cover' ? Math.max : Math.min)(width / sceneWidth, height / sceneHeight);
+    const left = (width - sceneWidth * scale) / 2 - x * scale;
+    const top = (height - sceneHeight * scale) / 2 - y * scale;
+    root.style.setProperty('transform-origin', '0 0', 'important');
+    root.style.setProperty('transform', `translate(${left}px,${top}px) scale(${scale})`, 'important');
+    Object.assign(root.dataset, { width: String(width), height: String(height), duration: String(duration) });
+    for (const node of [document.documentElement, document.body]) {
+      node.style.setProperty('width', width + 'px', 'important');
+      node.style.setProperty('height', height + 'px', 'important');
+      node.style.setProperty('overflow', 'hidden', 'important');
+    }
+    window.__HF_RENDER_SIZE__ = Object.freeze({ width, height, duration, scale, mode });
+  }
+
+  window.__HF_FINISH_SIZING__ = () => {
+    const ready = window.__MG_READY__;
+    if (!ready) throw new Error('Template did not register its readiness promise');
+    const root = document.querySelector('[data-composition-id]');
+    const publicProps = props => ({ ...props, ...Object.fromEntries(
+      Object.keys(rules).map(key => [key, requested[key]])
+    ) });
+    const publishProps = props => {
+      const result = publicProps(props);
+      window.__MG_RESOLVED_PROPS__ = Object.freeze(copy(result));
+      return result;
+    };
+    window.__MG_READY__ = Promise.resolve(ready).then(async result => {
+      await document.fonts.ready;
+      const update = MG.updateProps.bind(MG), get = MG.getProps.bind(MG);
+      fit(root, requested);
+      const props = publishProps(get());
+      let queue = Promise.resolve();
+      MG.getProps = () => publicProps(get());
+      MG.updateProps = (patch, options = {}) => {
+        const input = copy(patch), settings = copy(options);
+        const job = queue.then(async () => {
+          if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+            throw new TypeError('Props must be an object');
+          }
+          const next = resolveRequest(settings.replace ? input : { ...requested, ...input });
+          const result = await update(runtimeProps(next), settings);
+          requested = next;
+          fit(root, requested);
+          return { ...result, props: publishProps(get()) };
+        });
+        queue = job.catch(() => {});
+        return job;
+      };
+      return { ...result, props };
+    });
+  };
+})();
+</script>
+
+  <script src="./assets/gsap.min.js"></script>
+  <script src="./assets/mg-runtime.js"></script>
+  <script>
+    const stage = document.getElementById("stage");
+    const badge = document.querySelector(".badge");
+    const notice = document.querySelector(".notice");
+    const wrap = document.querySelector(".title-wrap");
+    const title = document.querySelector(".title");
+    const glint = document.querySelector(".glint");
+
+    function wrapTitle(text) {
+      return text.split("\n").flatMap(line => {
+        const chars = [...line];
+        const lines = Math.max(1, Math.ceil(chars.length / 16));
+        const width = Math.ceil(chars.length / lines);
+        return Array.from({ length: lines }, (_, i) =>
+          chars.slice(i * width, (i + 1) * width).join("")
+        );
+      }).join("\n");
+    }
+
+    function layout(p) {
+      const { width, height, duration } = p;
+      const scale = Math.min(width / 720, height / 1280);
+      const horizontalScale = width / 720;
+      Object.assign(stage.dataset, { width, height, duration, canvasDuration: duration });
+      Object.assign(stage.style, { width: width + "px", height: height + "px" });
+
+      Object.assign(badge.style, {
+        visibility: "hidden",
+        left: 28 * horizontalScale + "px",
+        top: height * .038 + "px",
+        fontSize: 31 * scale + "px",
+      });
+      Object.assign(notice.style, {
+        visibility: "hidden",
+        right: 22 * horizontalScale + "px",
+        top: height * .31 + "px",
+        height: height * .34 + "px",
+        fontSize: 20 * scale + "px",
+      });
+      Object.assign(wrap.style, {
+        left: width * .025 + "px",
+        top: height * (.575 + p.titleOffsetY / 100) + "px",
+        width: width * .95 + "px",
+        height: height * .228 + "px",
+        visibility: "hidden",
+      });
+
+      const display = wrapTitle(p.title.trim() || "《剧名占位》");
+      const longestLine = Math.max(...display.split("\n").map(line => [...line].length));
+      const preferredSize = Math.min(102.4, Math.max(46, 128 - longestLine * 4.8)) * scale;
+      title.textContent = display;
+      title.dataset.text = display;
+      title.style.fontSize = preferredSize + "px";
+      const fit = Math.min(1, width * .78 / title.offsetWidth, height * .20 / title.offsetHeight);
+      title.style.fontSize = preferredSize * fit + "px";
+      title.style.webkitTextStroke = Math.max(1, preferredSize * fit * .047) + "px #18181b";
+    }
+
+    function showFor(tl, target, start, durationMs, compositionDuration) {
+      if (durationMs === 0) return;
+      tl.set(target, {visibility:'visible'}, start);
+      const end = start + durationMs / 1000;
+      if (durationMs > 0 && end < compositionDuration) {
+        tl.set(target, {visibility:'hidden'}, end);
+      }
+    }
+
+    function timeline(p) {
+      const duration = p.duration;
+      const introScale = Math.min(1, duration / 3);
+      const authoredDuration = duration / introScale;
+      const badgeStart = 0, disclaimerStart = .18, titleStart = .38;
+      const travel = wrap.offsetWidth;
+      const tl = gsap.timeline({ paused: true });
+      tl.from(badge, {
+        x: -100, opacity: 0, rotation: -4, scale: .7,
+        duration: Math.min(.75, authoredDuration * .08), ease: "back.out(1.8)",
+      }, badgeStart).from(notice, {
+        opacity: 0, x: 14, duration: Math.min(.65, authoredDuration * .07), ease: "power2.out",
+      }, disclaimerStart).from(wrap, {
+        opacity: 0, scale: 1.2, rotationX: 8, y: 28, filter: "blur(7px)",
+        duration: Math.min(.95, authoredDuration * .09), ease: "expo.out",
+      }, titleStart).fromTo(glint, {
+        x: -travel * .12, opacity: 1,
+      }, {
+        x: travel, opacity: 1, duration: .85, ease: "power2.inOut", immediateRender: false,
+      }, .56).set(glint, { opacity: 0 }, 1.41);
+      // Compress only the entrance choreography. Display durations stay in real milliseconds.
+      const result = introScale < 1 ? gsap.timeline({ paused: true }).add(tl, 0) : tl;
+      if (result !== tl) tl.timeScale(1 / introScale).paused(false);
+      showFor(result, badge, badgeStart * introScale, p.badgeDurationMs, duration);
+      showFor(result, notice, disclaimerStart * introScale, p.disclaimerDurationMs, duration);
+      showFor(result, wrap, titleStart * introScale, p.titleDurationMs, duration);
+      result.to({}, { duration }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[stage.dataset.compositionId] = result;
+      return { timeline: result };
+    }
+
+    const font = '"Noto Sans SC Variable"';
+    window.__MG_READY__ = window.MG.initialize({
+      fonts: [
+        { selector: ".badge-label", family: "Noto Sans SC Variable", text: () => badge.textContent.trim() },
+        { selector: ".notice", family: "Noto Sans SC Variable", text: () => notice.textContent },
+      ],
+      prepare: p => document.fonts.load('italic 950 64px ' + font, p.title.trim() || "《剧名占位》"),
+      apply: layout,
+    }, timeline);
+  </script>
+<script>window.__HF_FINISH_SIZING__();</script>
+</body>
+</html>

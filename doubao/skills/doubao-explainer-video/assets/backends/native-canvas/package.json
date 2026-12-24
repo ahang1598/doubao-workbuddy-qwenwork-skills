@@ -1,0 +1,16 @@
+{
+  "name": "code-video-native-canvas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "render:frames": "node scripts/render.mjs --frames-only"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.68"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

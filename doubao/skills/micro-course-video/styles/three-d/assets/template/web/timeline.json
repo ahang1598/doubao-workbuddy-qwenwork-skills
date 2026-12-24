@@ -1,0 +1,34 @@
+{
+ "overview": {
+  "dur": 18.0,
+  "file": "s01.wav"
+ },
+ "platform": {
+  "dur": 25.2,
+  "file": "s02.wav"
+ },
+ "columns": {
+  "dur": 36.5,
+  "file": "s03.wav"
+ },
+ "frames": {
+  "dur": 19.2,
+  "file": "s04.wav"
+ },
+ "facade": {
+  "dur": 21.2,
+  "file": "s05.wav"
+ },
+ "roof": {
+  "dur": 24.5,
+  "file": "s06.wav"
+ },
+ "finial": {
+  "dur": 27.0,
+  "file": "s07.wav"
+ },
+ "outro": {
+  "dur": 17.0,
+  "file": "s08.wav"
+ }
+}

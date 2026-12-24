@@ -1,0 +1,54 @@
+{
+  "catalog_id": "E07",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "alias": "interpret",
+      "title": "医学文献解读",
+      "file": "references/article-type-playbooks.md",
+      "line": 34,
+      "end_line": 38,
+      "quote": "多篇综合不自动等于系统综述或 Meta 分析。没有预设检索、纳排、风险评价和适当统计条件时，以结构化叙述综合或可比维度表格呈现，不自行给出合并效应、总体证据等级或看似精确的排名。\n\n## RCT / 干预研究\n\n**阅读重点。** 明确研究问题、PICOTS、试验阶段、注册信息和主要假设；顺着原文理解随机、对照、盲法、依从性、失访、主要和次要终点、分析集、效应量、时间点与安全性。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353071110146"
+    },
+    {
+      "skill": "xiaohe-medical-literature-search",
+      "alias": "xlit",
+      "title": "文献检索·小荷",
+      "file": "references/core-workflow.md",
+      "line": 118,
+      "end_line": 124,
+      "quote": "## 7. 综合方式\n\n根据任务类型选择主结构：\n\n- 主题循证综述：`结论 -> 指南与专家共识 -> 综述证据 -> 关键研究 -> 最新进展 -> 临床意义 -> 局限`。\n- 指南查新：`最新版推荐 -> 与既往/不同指南差异 -> 证据依据 -> 实践影响`。\n- 热点分析：`主题簇 -> 时间线 -> 里程碑 -> 最新前沿 -> 争议 -> 研究空白`。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/348848642562"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "file": "references/article-type-playbooks.md",
+      "line": 19,
+      "end_line": 35,
+      "sha256": "81bff195b639ae679fa17df85480a56088683251c62630136b003f53b0076783"
+    },
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/synthesis-and-visualization.md",
+      "line": 252,
+      "end_line": 260,
+      "sha256": "22fec9d2e19dc8c7a70e4187cddad07a25e8c05707f1faf7bc845e5bd3925fc9"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

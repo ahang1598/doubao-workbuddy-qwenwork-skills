@@ -1,0 +1,3 @@
+# Existing dependency required for XLSX export; do not auto-install without permission.
+openpyxl>=3.0,<4
+# Optional for CAD geometry and the CAD-specific regression tests: ezdxf==1.4.3.

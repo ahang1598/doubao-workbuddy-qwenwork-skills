@@ -1,0 +1,18 @@
+<div id="map-app">
+<header><div><p class="eyebrow">MAP STUDIO</p><h1 id="title"></h1></div><div id="status" role="status">地图准备中</div></header>
+<main>
+<div id="map-shell">
+<div id="map" aria-label="交互地图"></div>
+<aside id="content-map-ui" aria-label="地图信息"></aside>
+<div id="map-panels">
+<section id="map-legend" aria-label="地图图例"></section>
+<div id="heatmap-controls" aria-label="热力图模式与图例"></div>
+</div>
+<div id="map-controls" aria-label="地图视图控制"></div>
+<div id="map-edge-navigation"></div>
+<div id="map-transition" role="status" aria-live="polite" hidden><span aria-hidden="true"></span><strong>正在更新地图…</strong></div>
+<div id="map-hover" role="status" aria-live="polite" hidden></div>
+<div id="map-sources"><div id="sources"></div></div>
+</div>
+</main>
+</div>

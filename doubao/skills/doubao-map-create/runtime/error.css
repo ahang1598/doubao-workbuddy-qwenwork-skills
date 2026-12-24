@@ -1,0 +1,18 @@
+/* Original failure UI; loading continues to use the inline shell. */
+#map-loading[data-state="error"]{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#f6f7f9;color:#171a20;font:14px/1.6 system-ui,-apple-system,sans-serif;overflow:auto}
+#map-loading[data-state="error"][hidden]{display:none}
+#map-loading[data-state="error"] section{width:100%;max-width:360px;box-sizing:border-box;padding:28px;border:1px solid #e5e7eb;border-radius:20px;background:#fff;box-shadow:0 8px 32px #17203308;text-align:center;margin:auto}
+#map-loading[data-state="error"] .map-error-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border-radius:50%;background:#f1f3f6;color:#687182}
+#map-loading[data-state="error"] .map-error-icon svg{width:24px;height:24px;display:block}
+#map-loading[data-state="error"] h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:600}
+#map-loading[data-state="error"] p{margin:0;color:#697180;overflow-wrap:anywhere}
+#map-loading[data-state="error"] button{margin-top:20px;min-height:44px;width:100%;padding:10px 18px;border:0;border-radius:10px;background:#202733;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#map-loading[data-state="error"] button:hover{background:#354052}
+#map-loading[data-state="error"] button:disabled{opacity:.55;cursor:wait}
+#map-loading[data-state="error"] button:focus-visible,#map-loading[data-state="error"] summary:focus-visible{outline:3px solid #6486bf;outline-offset:3px}
+#map-loading[data-state="error"] details{margin-top:20px;padding-top:16px;border-top:1px solid #eceef2;text-align:left;color:#697180;font-size:12px}
+#map-loading[data-state="error"] summary{cursor:pointer;width:fit-content}
+#map-loading[data-state="error"] code{display:block;margin:10px 0 6px;overflow-wrap:anywhere;white-space:pre-wrap;color:#424b5b;font:12px/1.5 ui-monospace,monospace}
+@media(max-width:420px){#map-loading[data-state="error"]{padding:16px}#map-loading[data-state="error"] section{padding:24px}}
+
+#map-loading:not([data-state="error"]) .map-error-icon{display:none}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "查询医保目录与甲乙类属性"
+  short_description: "定位当期国家医保目录原始条目、分类及谈判目录章节。"

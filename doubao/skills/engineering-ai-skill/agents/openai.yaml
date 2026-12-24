@@ -1,0 +1,7 @@
+interface:
+  display_name: "识图与工程量计算"
+  short_description: "有据核算工程量，逐项复核清单与图纸范围"
+  default_prompt: "使用 $engineering-ai-skill 识读图纸并复核有来源的工程量。"
+
+policy:
+  allow_implicit_invocation: true

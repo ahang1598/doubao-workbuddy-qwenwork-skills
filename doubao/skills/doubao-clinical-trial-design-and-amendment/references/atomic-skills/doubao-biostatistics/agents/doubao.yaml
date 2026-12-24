@@ -1,0 +1,6 @@
+interface:
+  display_name: "临床试验生物统计"
+  short_description: "面向中国药企设计、修订和审查SAP，区分中国适用依据与国际参考"
+  default_prompt: "使用 $doubao_biostatistics，根据我提供的材料设计、修订或审查SAP，默认按中国项目核对依据的适用性，给出具体成果。"
+policy:
+  allow_implicit_invocation: true

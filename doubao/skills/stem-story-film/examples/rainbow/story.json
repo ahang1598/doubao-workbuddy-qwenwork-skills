@@ -1,0 +1,679 @@
+{
+  "title": "彩虹其实是个圆",
+  "subtitle": "从飞机上看，它是一整圈",
+  "theme": "gold",
+  "textbook": "人教版物理 八年级上册 光现象（光的折射、光的色散）",
+  "assume": [
+    "雨滴看作圆球",
+    "阳光看作平行光",
+    "折射率取 20 °C 的水"
+  ],
+  "vars": {
+    "nR": "1.3315",
+    "nV": "1.3431",
+    "iR": "acos(sqrt((nR^2-1)/3))",
+    "rR": "asin(sin(iR)/nR)",
+    "thetaR": "(4*rR-2*iR)*180/pi",
+    "iV": "acos(sqrt((nV^2-1)/3))",
+    "rV": "asin(sin(iV)/nV)",
+    "thetaV": "(4*rV-2*iV)*180/pi",
+    "bw": "thetaR-thetaV",
+    "bR": "sin(iR)",
+    "Rd": "3",
+    "h0": "15",
+    "shadowLen": "1.6/sin(rad(h0))",
+    "h1": "10",
+    "top1": "thetaR-h1",
+    "h2": "30",
+    "top2": "thetaR-h2",
+    "hHigh": "48",
+    "hPlane": "45",
+    "planeH": "70",
+    "planeShadow": "planeH/sin(rad(hPlane))",
+    "askH": "20",
+    "askTop": "thetaR-askH"
+  },
+  "scenes": [
+    {
+      "type": "three",
+      "lines": [
+        "雨刚停，太阳在你背后",
+        "前面挂着一道彩虹",
+        "彩虹完整的样子，是什么形状？",
+        "答案：一整个圆"
+      ],
+      "assume": false,
+      "sky": "dusk",
+      "sun": {
+        "elev": "h0"
+      },
+      "camera": [
+        {
+          "pos": [
+            0,
+            1.6,
+            0
+          ],
+          "look": [
+            0,
+            14,
+            -100
+          ],
+          "fov": 62
+        },
+        {
+          "line": 2,
+          "pos": [
+            0,
+            1.8,
+            -6
+          ],
+          "look": [
+            0,
+            15,
+            -100
+          ],
+          "fov": 60
+        }
+      ],
+      "objects": [
+        {
+          "person": "你",
+          "at": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "rain": {
+            "n": 14000,
+            "box": [
+              -200,
+              200,
+              0,
+              80,
+              -320,
+              -40
+            ],
+            "seed": 3,
+            "size": 0.6
+          },
+          "glow": {
+            "apex": "你",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR"
+          }
+        },
+        {
+          "bow": {
+            "apex": "你",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR",
+            "dist": 140
+          },
+          "clip": "ground"
+        }
+      ],
+      "guess": {
+        "q": "彩虹完整的样子是？",
+        "options": [
+          "半个圆",
+          "一整个圆",
+          "大半个圆"
+        ],
+        "answer": 2,
+        "line": 3,
+        "reveal": 4
+      },
+      "note": "示意图"
+    },
+    {
+      "type": "title"
+    },
+    {
+      "type": "geo",
+      "lines": [
+        "一束阳光射进一滴雨",
+        "进去时拐了个弯",
+        "碰到背面，反射回来",
+        "出来再拐一次，和来光差约 {thetaR|.0}°"
+      ],
+      "note": "示意图，雨滴放大了",
+      "points": {
+        "O": {
+          "at": [
+            0,
+            0
+          ],
+          "hide": true
+        },
+        "S0": {
+          "at": [
+            -7,
+            "Rd*sin(iR)"
+          ],
+          "hide": true
+        },
+        "P1": {
+          "at": [
+            "-Rd*cos(iR)",
+            "Rd*sin(iR)"
+          ],
+          "hide": true
+        },
+        "P2": {
+          "at": [
+            "Rd*cos(2*rR-iR)",
+            "Rd*sin(2*rR-iR)"
+          ],
+          "hide": true
+        },
+        "P3": {
+          "at": [
+            "Rd*cos(4*rR-iR-pi)",
+            "Rd*sin(4*rR-iR-pi)"
+          ],
+          "hide": true
+        },
+        "E": {
+          "at": [
+            "Rd*cos(4*rR-iR-pi)-4.5*cos(rad(thetaR))",
+            "Rd*sin(4*rR-iR-pi)-4.5*sin(rad(thetaR))"
+          ],
+          "hide": true
+        },
+        "F": {
+          "at": [
+            "Rd*cos(4*rR-iR-pi)-4.5",
+            "Rd*sin(4*rR-iR-pi)"
+          ],
+          "hide": true
+        }
+      },
+      "shapes": [
+        {
+          "circle": "O",
+          "r": "Rd",
+          "line": 1,
+          "fill": "blue",
+          "color": "blue"
+        },
+        {
+          "seg": [
+            "S0",
+            "P1"
+          ],
+          "line": 1,
+          "color": "gold",
+          "width": 5,
+          "label": "阳光",
+          "side": "above"
+        },
+        {
+          "seg": [
+            "P1",
+            "P2"
+          ],
+          "line": 2,
+          "color": "gold",
+          "width": 5
+        },
+        {
+          "text": "折射",
+          "at": "P1",
+          "pos": "nw",
+          "line": 2
+        },
+        {
+          "seg": [
+            "P2",
+            "P3"
+          ],
+          "line": 3,
+          "color": "gold",
+          "width": 5
+        },
+        {
+          "text": "反射",
+          "at": "P2",
+          "pos": "right",
+          "line": 3
+        },
+        {
+          "seg": [
+            "P3",
+            "E"
+          ],
+          "line": 4,
+          "color": "gold",
+          "width": 5
+        },
+        {
+          "seg": [
+            "P3",
+            "F"
+          ],
+          "line": 4,
+          "dash": true
+        },
+        {
+          "angle": [
+            "F",
+            "P3",
+            "E"
+          ],
+          "line": 4,
+          "label": "{thetaR|.0}°",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "type": "plot",
+      "f": "(4*asin(b/nR)-2*asin(b))*180/pi",
+      "var": "b",
+      "from": 0,
+      "to": 1,
+      "xLabel": "射进雨滴的高度（雨滴半径记作 1）",
+      "yLabel": "出来的光和背日方向的夹角（度）",
+      "lines": [
+        "光从雨滴不同的高度射进去",
+        "出来的方向各不相同",
+        "但最多只到 {thetaR|.1}°",
+        "这附近的光挤得最密，所以最亮"
+      ],
+      "marks": [
+        {
+          "x": "bR",
+          "label": "最多 {thetaR|.1}°",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "type": "formula",
+      "lines": [
+        "水对不同颜色的光，折射率略有不同",
+        "红光最多偏到 {thetaR|.1}°",
+        "紫光最多偏到 {thetaV|.1}°",
+        "所以红在外、紫在里，宽约 {bw|.1}°"
+      ],
+      "steps": [
+        {
+          "tex": "n=\\frac{\\sin i}{\\sin r}",
+          "line": 1,
+          "note": "折射率 n：折射定律，高中物理会学"
+        },
+        {
+          "tex": "n_{\\text{红}}=\\val{nR|.4}\\ \\Rightarrow\\ \\theta_{\\text{红}}\\approx\\val{thetaR|.1}^\\circ",
+          "line": 2
+        },
+        {
+          "tex": "n_{\\text{紫}}=\\val{nV|.4}\\ \\Rightarrow\\ \\theta_{\\text{紫}}\\approx\\val{thetaV|.1}^\\circ",
+          "line": 3
+        },
+        {
+          "tex": "\\theta_{\\text{红}}-\\theta_{\\text{紫}}\\approx\\val{bw|.1}^\\circ",
+          "line": 4,
+          "note": "折射率：20 °C 的水，红光 656 纳米、紫光 405 纳米"
+        }
+      ]
+    },
+    {
+      "type": "three",
+      "lines": [
+        "从你眼睛，朝背向太阳的方向画一条线",
+        "和它成 {thetaR|.0}° 的雨滴，光正好进你眼里",
+        "这些方向围成一个圆锥",
+        "锥口上，就是一整圈彩虹",
+        "地平线以下，视线很快碰到地面",
+        "那里没有雨滴送光回来，只剩上面一段弧"
+      ],
+      "accent": true,
+      "note": "示意图，未按比例",
+      "sky": "dusk",
+      "sun": {
+        "elev": "h0"
+      },
+      "camera": [
+        {
+          "pos": [
+            7,
+            4,
+            12
+          ],
+          "look": [
+            0,
+            3,
+            -25
+          ],
+          "fov": 55
+        },
+        {
+          "line": 3,
+          "pos": [
+            26,
+            20,
+            34
+          ],
+          "look": [
+            0,
+            4,
+            -50
+          ],
+          "fov": 58
+        },
+        {
+          "line": 5,
+          "pos": [
+            1.6,
+            2.2,
+            6
+          ],
+          "look": [
+            0,
+            10,
+            -80
+          ],
+          "fov": 62
+        }
+      ],
+      "objects": [
+        {
+          "person": "你",
+          "at": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "rays": 3,
+          "around": "你",
+          "until": 3,
+          "len": 3,
+          "spread": 0.8
+        },
+        {
+          "rain": {
+            "n": 12000,
+            "box": [
+              -90,
+              90,
+              0,
+              50,
+              -170,
+              -15
+            ],
+            "seed": 7,
+            "size": 0.4
+          },
+          "glow": {
+            "apex": "你",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR",
+            "line": 2
+          }
+        },
+        {
+          "axis": {
+            "from": "你",
+            "dir": "antisun",
+            "len": 60
+          },
+          "draw": {
+            "line": 1
+          }
+        },
+        {
+          "mark": {
+            "from": "你",
+            "dir": "antisun",
+            "len": "shadowLen"
+          },
+          "label": "你头的影子",
+          "pos": "right"
+        },
+        {
+          "arc": {
+            "at": "你",
+            "axis": "antisun",
+            "angle": "thetaR",
+            "r": 10
+          },
+          "line": 2,
+          "label": "{thetaR|.0}°"
+        },
+        {
+          "cone": {
+            "apex": "你",
+            "axis": "antisun",
+            "angle": "thetaR",
+            "len": 70
+          },
+          "line": 3,
+          "clip": "ground",
+          "ghost": 0.2,
+          "ghostUntil": 5,
+          "until": 5
+        },
+        {
+          "bow": {
+            "apex": "你",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR",
+            "dist": 75
+          },
+          "line": 4,
+          "clip": "ground",
+          "ghost": 0.35,
+          "ghostUntil": 6
+        }
+      ]
+    },
+    {
+      "type": "three",
+      "lines": [
+        "太阳离地 {h1}°，彩虹顶在 {top1|.0}°",
+        "太阳升到 {h2}°，彩虹顶只剩 {top2|.0}°",
+        "太阳高过 {thetaR|.0}°，整道彩虹沉到地平线下",
+        "所以彩虹多在早上和傍晚出现"
+      ],
+      "note": "示意图，未按比例",
+      "sky": "dusk",
+      "sun": [
+        {
+          "elev": "h1"
+        },
+        {
+          "line": 2,
+          "elev": "h2",
+          "dur": 2.5
+        },
+        {
+          "line": 3,
+          "elev": "hHigh",
+          "dur": 2.5
+        }
+      ],
+      "camera": [
+        {
+          "pos": [
+            0,
+            7,
+            18
+          ],
+          "look": [
+            0,
+            6,
+            -60
+          ],
+          "fov": 62
+        }
+      ],
+      "objects": [
+        {
+          "person": "你",
+          "at": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "rain": {
+            "n": 12000,
+            "box": [
+              -110,
+              110,
+              0,
+              55,
+              -200,
+              -20
+            ],
+            "seed": 5,
+            "size": 0.6
+          },
+          "glow": {
+            "apex": "你",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR"
+          }
+        },
+        {
+          "bow": {
+            "apex": "你",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR",
+            "dist": 90
+          },
+          "clip": "ground",
+          "ghost": 0.12
+        }
+      ],
+      "card": {
+        "type": "info",
+        "title": "彩虹顶离地多高",
+        "lines": [
+          "约 {thetaR|.0}° − 太阳高度"
+        ],
+        "line": 1
+      }
+    },
+    {
+      "type": "three",
+      "lines": [
+        "要是坐在飞机上呢？",
+        "雨在你脚下，往背向太阳的方向看",
+        "彩虹是完整的一圈",
+        "圆心正是飞机的影子"
+      ],
+      "note": "示意图，未按比例",
+      "sky": "dusk",
+      "sun": {
+        "elev": "hPlane"
+      },
+      "points": {
+        "机": [
+          0,
+          "planeH",
+          0
+        ]
+      },
+      "camera": [
+        {
+          "pos": [
+            0,
+            1.6,
+            0
+          ],
+          "look": [
+            0,
+            14,
+            -100
+          ],
+          "fov": 62
+        },
+        {
+          "line": 2,
+          "pos": [
+            0,
+            "planeH",
+            0
+          ],
+          "look": [
+            0,
+            "planeH-100*sin(rad(hPlane))",
+            "-100*cos(rad(hPlane))"
+          ],
+          "fov": 100
+        }
+      ],
+      "objects": [
+        {
+          "rain": {
+            "n": 16000,
+            "box": [
+              -150,
+              150,
+              0,
+              68,
+              -220,
+              -8
+            ],
+            "seed": 9,
+            "size": 0.5
+          },
+          "glow": {
+            "apex": "机",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR",
+            "line": 2
+          }
+        },
+        {
+          "bow": {
+            "apex": "机",
+            "axis": "antisun",
+            "inner": "thetaV",
+            "outer": "thetaR",
+            "dist": 60
+          },
+          "line": 3
+        },
+        {
+          "mark": {
+            "from": "机",
+            "dir": "antisun",
+            "len": "planeShadow"
+          },
+          "line": 4,
+          "label": "飞机的影子",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "lines": [
+        "太阳越低，彩虹越高",
+        "太阳离地 {askH}° 时，彩虹顶在哪？"
+      ],
+      "ask": "太阳离地 {askH}° 时，彩虹顶离地多少度？"
+    }
+  ],
+  "refs": [
+    "人教版物理 八年级上册 光现象：光的折射、光的色散",
+    "WMO 国际云图集：Primary rainbow",
+    "HyperPhysics（佐治亚州立大学）：Primary Rainbow",
+    "Daimon & Masumura, Applied Optics 46, 3811（2007）：水的折射率"
+  ]
+}

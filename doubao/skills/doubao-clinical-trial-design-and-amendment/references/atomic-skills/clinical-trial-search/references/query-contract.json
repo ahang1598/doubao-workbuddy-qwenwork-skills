@@ -1,0 +1,48 @@
+{
+  "task": "clinical-trial-search",
+  "engine": "biomedical",
+  "sources": {
+    "clinicaltrials-gov": {
+      "search": {
+        "description": "Search ClinicalTrials.gov registration records with optional exact study/intervention/site-country filters, structured-condition inclusion/exclusion terms, and its opaque next-page token.",
+        "params": {
+          "query": "string",
+          "condition": "string",
+          "intervention": "string",
+          "location": "string",
+          "location_country": "string",
+          "status": "string",
+          "study_type": "string",
+          "intervention_type": "string",
+          "condition_terms_any": "array",
+          "exclude_condition_terms_any": "array",
+          "cursor": "string",
+          "limit": "integer"
+        },
+        "required": [],
+        "example": {
+          "condition": "non-small cell lung cancer",
+          "location_country": "China",
+          "status": "RECRUITING",
+          "study_type": "INTERVENTIONAL",
+          "intervention_type": "DRUG",
+          "limit": 3
+        }
+      },
+      "get": {
+        "description": "Get bounded core registration metadata for one validated NCT identifier.",
+        "params": {
+          "nct_id": "string"
+        },
+        "required": [
+          "nct_id"
+        ],
+        "example": {
+          "nct_id": "NCT03012321"
+        }
+      }
+    }
+  },
+  "parameter_limits": {},
+  "network_verified": false
+}

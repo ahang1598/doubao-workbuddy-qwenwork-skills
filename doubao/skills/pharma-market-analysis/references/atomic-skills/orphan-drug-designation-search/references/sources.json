@@ -1,0 +1,24 @@
+{
+  "fda-orphan-designations": {
+    "name": "FDA Orphan Drug Designations and Approvals",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "US regulatory/reporting/coding/research context; source-specific coverage",
+      "evidence_use": "US contextual source facts, not Chinese clinical/regulatory authority",
+      "china_limit": "仅美国相应资料体系；不代表中国审批/医保/接种计划/疾病基线，自发报告不能推断因果或发生率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "FDA-origin public information",
+      "redistribution_summary": "designation records are broadly reusable; preserve FDA source context and never imply designation is approval",
+      "terms_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "upstream_reviewed_on": "2026-09-11"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  }
+}

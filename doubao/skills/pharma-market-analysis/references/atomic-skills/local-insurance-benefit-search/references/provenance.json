@@ -1,0 +1,57 @@
+{
+  "catalog_id": "Q12",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "alias": "ins",
+      "title": "医保助手",
+      "file": "SKILL.md",
+      "line": 43,
+      "end_line": 44,
+      "quote": "| 地方金额／比例／时限 | 每个数字连同原文的适用对象、指标名和时期一起使用，不先抽出数字再换成自己的类别。合规费用上限不是基金支付限额，单独支付不是全部双通道。一般规则与例外放在同一句或相邻分支，开头、表格与结尾都保留范围；不知道人群时不直接说“你不能立即用”。 |\n| 产品编码 | 先确定用户问的是医保品规码、药品本位码还是医保目录编号，再完整照录并逐条对应厂家、批准文号、剂型、规格、包装数量及单位。同一本位码下有多个品规／包装记录时不得按本位码去重；有多个产品就补公开身份或给可区分候选。**不解释未经核实的位数／前缀，不只列厂家而省略包装。** 目录编号、本位码、地方码和追溯码都不是医保品规码。规则附件清单与当前代码记录分开计数、分开说明数据时间。 |",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369538560002"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 29,
+      "end_line": 59,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 60,
+      "end_line": 69,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 70,
+      "end_line": 87,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "insurance",
+    "kinds": [
+      "policy",
+      "rule"
+    ]
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

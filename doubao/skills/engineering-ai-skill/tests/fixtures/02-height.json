@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "exposed",
+      "value": "0.62",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "z",
+        "frame": "none",
+        "extent": "exposed",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "exposed"
+      }
+    },
+    {
+      "id": "embedded",
+      "value": "0.18",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "z",
+        "frame": "none",
+        "extent": "embedded",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "embedded"
+      }
+    },
+    {
+      "id": "height",
+      "value": "0.80",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "z",
+        "frame": "none",
+        "extent": "total",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "height"
+      }
+    },
+    {
+      "id": "piece_count",
+      "value": "6",
+      "unit": "count",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "piece_count"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "total_height",
+      "expression": "exposed+embedded",
+      "unit": "m",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "total_height"
+      },
+      "requires": {
+        "exposed": {
+          "axis": "z",
+          "frame": "none",
+          "extent": "exposed",
+          "role": "exposed"
+        },
+        "embedded": {
+          "axis": "z",
+          "frame": "none",
+          "extent": "embedded",
+          "role": "embedded"
+        }
+      }
+    },
+    {
+      "id": "count_total",
+      "expression": "piece_count*1",
+      "unit": "count",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "count_total"
+      },
+      "requires": {
+        "piece_count": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "piece_count"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "H1",
+      "name": "Synthetic component H1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "total_height",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "H1",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "H2",
+      "name": "Synthetic component H2",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_total",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "count",
+        "revision": "R-A"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "vertical-chain",
+      "kind": "sum_equals",
+      "total": "height",
+      "parts": [
+        "exposed",
+        "embedded"
+      ],
+      "semantics": {
+        "axis": "z",
+        "component_id": "SYN-X"
+      },
+      "tolerance_si": "0"
+    }
+  ]
+}

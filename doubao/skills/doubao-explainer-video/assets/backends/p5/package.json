@@ -1,0 +1,11 @@
+{
+  "name": "code-video-p5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "codeVideoBackend": "p5",
+  "description": "Independent p5.js frames; the optional p5.brush example is loaded only when selected.",
+  "scripts": {"render": "node scripts/render.mjs", "test": "node --test tests/*.test.mjs"},
+  "dependencies": {"esbuild": "0.28.1", "puppeteer-core": "24.0.0", "p5": "1.11.3"},
+  "engines": {"node": ">=20"}
+}

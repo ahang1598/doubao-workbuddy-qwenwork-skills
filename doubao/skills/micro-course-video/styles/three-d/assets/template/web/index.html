@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>天坛祈年殿 · 建筑构件讲解</title>
+<style>
+  @font-face { font-family: 'NotoSerifSC'; src: local('Noto Serif CJK SC'); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070b; overflow: hidden; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 12%, #1a2436 0%, #0c1220 45%, #05070b 100%);
+    font-family: 'Noto Sans CJK SC', 'PingFang SC', sans-serif;
+    transform-origin: top left;
+  }
+  #c3d { position: absolute; inset: 0; }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(105% 80% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);
+  }
+  .topbar {
+    position: absolute; left: 92px; top: 74px; display: flex; align-items: center; gap: 22px;
+  }
+  .chap-no {
+    font-family: Georgia, 'Noto Serif CJK SC', serif; font-size: 46px; color: #e9c877;
+    letter-spacing: 2px; line-height: 1;
+  }
+  .chap-line { width: 54px; height: 1px; background: rgba(233,200,119,0.75); }
+  .chap-kicker {
+    font-size: 21px; letter-spacing: 8px; color: rgba(243,237,224,0.72);
+  }
+  .series {
+    position: absolute; right: 92px; top: 82px; text-align: right;
+    font-size: 20px; letter-spacing: 6px; color: rgba(243,237,224,0.55);
+  }
+  .series b { display: block; font-family: 'Noto Serif CJK SC', serif; font-size: 28px; color: rgba(243,237,224,0.9); letter-spacing: 4px; margin-top: 8px; font-weight: 500; }
+
+  .titlecard {
+    position: absolute; left: 96px; bottom: 300px; max-width: 1000px;
+    opacity: 0; transform: translateY(18px);
+  }
+  .titlecard .rule { width: 52px; height: 2px; background: #e9c877; margin-bottom: 26px; }
+  .titlecard h1 {
+    font-family: 'Noto Serif CJK SC', serif; font-weight: 600; margin: 0;
+    font-size: 78px; letter-spacing: 12px; color: #f6f1e6; line-height: 1.06;
+    text-shadow: 0 6px 40px rgba(0,0,0,0.65);
+  }
+  .titlecard p {
+    margin: 26px 0 0; font-size: 25px; letter-spacing: 3px; color: rgba(233,200,119,0.92);
+  }
+
+  .subwrap { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; }
+  .subtitle {
+    display: inline-block; max-width: 1400px; padding: 0 40px;
+    font-size: 40px; line-height: 1.5; color: #f7f3ea; letter-spacing: 1.5px;
+    text-shadow: 0 3px 22px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.7);
+    opacity: 0;
+  }
+
+  .labels { position: absolute; inset: 0; pointer-events: none; }
+  .label {
+    position: absolute; transform: translateY(-50%);
+    opacity: 0; white-space: nowrap;
+    padding: 7px 16px 8px;
+    background: rgba(8,12,20,0.82);
+    border-left: 2px solid #e9c877;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+  }
+  .label .t { font-size: 25px; color: #f5efe1; letter-spacing: 1.5px; font-weight: 500; }
+  .label .d { font-size: 17px; color: rgba(233,200,119,0.9); letter-spacing: 1px; margin-top: 4px; }
+  .label.right { transform: translate(0, -50%); }
+  .label.left { transform: translate(-100%, -50%); }
+  svg.leaders { position: absolute; inset: 0; }
+  .dot { fill: #e9c877; }
+
+  .progress {
+    position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(233,200,119,0.85);
+    box-shadow: 0 0 12px rgba(233,200,119,0.5);
+  }
+  .footer {
+    position: absolute; left: 92px; bottom: 40px; font-size: 16px; letter-spacing: 3px;
+    color: rgba(243,237,224,0.35);
+  }
+  body.frame-mode .footer, body.frame-mode .progress { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c3d"></canvas>
+  <div class="vignette"></div>
+
+  <div class="topbar">
+    <div class="chap-no" id="chapNo">01</div>
+    <div class="chap-line"></div>
+    <div class="chap-kicker" id="chapKicker">总 览</div>
+  </div>
+  <div class="series">BEIJING · TIANTAN<b>天坛祈年殿</b></div>
+
+  <div class="titlecard" id="titlecard">
+    <div class="rule"></div>
+    <h1 id="titleMain">祈年殿</h1>
+    <p id="titleSub">一座把历法写进木头的建筑</p>
+  </div>
+
+  <div class="labels" id="labelLayer">
+    <svg class="leaders" id="svgLeaders" width="1920" height="1080"></svg>
+  </div>
+
+  <div class="subwrap"><div class="subtitle" id="subtitle"></div></div>
+  <div class="progress" id="progressBar" style="width:0px"></div>
+  <div class="footer">天坛 · 祈年殿 建筑构件讲解</div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

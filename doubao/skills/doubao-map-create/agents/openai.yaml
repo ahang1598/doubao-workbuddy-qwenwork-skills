@@ -1,0 +1,4 @@
+interface:
+  display_name: "地图创作"
+  short_description: "把业务 MapSpec 编译成经验证的高德交互地图"
+  default_prompt: "使用 $map-create 根据需求和可信数据生成交互地图，完成编译、验收及发布，最终只按 rendered 格式交付。"

@@ -1,0 +1,22 @@
+{
+  "task": "orphan-drug-designation-search",
+  "engine": "biomedical",
+  "sources": {
+    "fda-orphan-designations": {
+      "search": {
+        "description": "Search FDA orphan designations by exact generic/trade name; designation is not treated as approval.",
+        "params": {
+          "drug_name": "string"
+        },
+        "required": [
+          "drug_name"
+        ],
+        "example": {
+          "drug_name": "olaparib"
+        }
+      }
+    }
+  },
+  "parameter_limits": {},
+  "network_verified": false
+}

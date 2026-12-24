@@ -1,0 +1,30 @@
+{
+  "name": "wedding-cn",
+  "displayName": "中式婚礼筹备清单",
+  "version": "1.0.0",
+  "description": "整理提亲、订婚、婚礼、回门、酒店、婚庆、预算、宾客和习俗沟通清单。",
+  "author": "ikun",
+  "license": "MIT",
+  "category": "lifestyle",
+  "tags": [
+    "婚礼",
+    "婚庆",
+    "订婚",
+    "备婚"
+  ],
+  "keywords": [
+    "备婚",
+    "中式婚礼",
+    "订婚",
+    "婚礼流程",
+    "婚庆清单"
+  ],
+  "platforms": [
+    "openclaw",
+    "skillhub",
+    "claude-code",
+    "cursor"
+  ],
+  "language": "zh-CN",
+  "minAgentVersion": "0.1.0"
+}

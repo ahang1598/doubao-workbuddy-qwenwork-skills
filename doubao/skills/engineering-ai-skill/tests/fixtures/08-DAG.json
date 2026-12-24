@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "length",
+      "value": "4.2",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "length"
+      }
+    },
+    {
+      "id": "width",
+      "value": "2.3",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "width"
+      }
+    },
+    {
+      "id": "opening",
+      "value": "0.6",
+      "unit": "m2",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "area",
+        "role": "opening"
+      }
+    },
+    {
+      "id": "thickness",
+      "value": "0.04",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "thickness"
+      }
+    },
+    {
+      "id": "independent_count",
+      "value": "6",
+      "unit": "count",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "independent_count"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "gross_area",
+      "expression": "length*width",
+      "unit": "m2",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "area",
+        "role": "gross_area"
+      },
+      "requires": {
+        "width": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "width"
+        },
+        "length": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "length"
+        }
+      }
+    },
+    {
+      "id": "net_area",
+      "expression": "gross_area-opening",
+      "unit": "m2",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "area",
+        "role": "net_area"
+      },
+      "requires": {
+        "gross_area": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "gross_area"
+        },
+        "opening": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "opening"
+        }
+      }
+    },
+    {
+      "id": "layer_volume",
+      "expression": "net_area*thickness",
+      "unit": "m3",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "volume",
+        "role": "layer_volume"
+      },
+      "requires": {
+        "net_area": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "net_area"
+        },
+        "thickness": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "thickness"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "V1",
+      "name": "Synthetic component V1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "layer_volume",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "V1",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "V2",
+      "name": "Synthetic component V2",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "independent_count",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "independent",
+        "revision": "R-A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "path": "LICENSE",
+    "source_path": "LICENSE",
+    "source_sha256": "8a7fb335503183c94b887ed597f331a54f1f6ddcc5da0fa19c6795e61be9df6a",
+    "sha256": "8a7fb335503183c94b887ed597f331a54f1f6ddcc5da0fa19c6795e61be9df6a",
+    "status": "unchanged"
+  },
+  {
+    "path": "OPERATING-BOUNDS.md",
+    "source_path": null,
+    "source_sha256": null,
+    "sha256": "316c562c552d8a210e39a2cb8dcca1ad6cb714521012527b4975ed0589c41a7a",
+    "status": "added"
+  },
+  {
+    "path": "SKILL.md",
+    "source_path": "SKILL.md",
+    "source_sha256": "5d4d8f56a3c50144aeffa9a4585c0c5cd62dfaea41919ff10367a05737fab2d9",
+    "sha256": "ebddc9a0ab29c154fa8e6ca9982ad0d9f9f9ea6d7ff9abb2a7a55db592a9faea",
+    "status": "modified"
+  },
+  {
+    "path": "SOURCE.md",
+    "source_path": null,
+    "source_sha256": null,
+    "sha256": "9dd0292041b5fa884cba701f8656a8a70a6453034161660b91e50f977dae6f3c",
+    "status": "added"
+  },
+  {
+    "path": "agents/openai.yaml",
+    "source_path": "agents/openai.yaml",
+    "source_sha256": "4b8af54a41e321d41c31319a54f8990ac0aaac60d46c3def34573141b37fbdf1",
+    "sha256": "9d65c1c5eda1037d36b901fa5c13f40261e55cee12c3190d55c8ae493d5ea19f",
+    "status": "modified"
+  },
+  {
+    "path": "omitted-files.json",
+    "source_path": null,
+    "source_sha256": null,
+    "sha256": "9abcdeec1930e39250c02b2c33b7198aefd88cfa28bcd17b90e400ab41f8df69",
+    "status": "added"
+  },
+  {
+    "path": "references/custom-interfaces.md",
+    "source_path": "references/custom-interfaces.md",
+    "source_sha256": "0a177eb8a76ea498fc7be40f08665de4b8da6ded9b9fbd0f6d67a5ba937ed4d4",
+    "sha256": "d46fabfe89f7770202d3097b53200b9a0dde3be03ca77f085e8397fdf5e6ba4a",
+    "status": "modified"
+  },
+  {
+    "path": "references/dds-qos-networking.md",
+    "source_path": "references/dds-qos-networking.md",
+    "source_sha256": "ffeae30339aaeef27f9815ddf078f8bc43a7839c6a9d3ae83a8c00720421fee0",
+    "sha256": "3180420426b6cb1860388b71d89b5b7addd679660e10bfe40fee5f0b17b34e1e",
+    "status": "modified"
+  },
+  {
+    "path": "references/debug-playbooks.md",
+    "source_path": "references/debug-playbooks.md",
+    "source_sha256": "fc95f5971ed92bea235f858dead92bd7581bc9d8d27917cdf01080f061223b1d",
+    "sha256": "de36196f06d66c7683b822810f06b8fbf7e678f2050731e276d0f0c4d72bbcb3",
+    "status": "modified"
+  },
+  {
+    "path": "references/docker-ros.md",
+    "source_path": "references/docker-ros.md",
+    "source_sha256": "d9d6577aa435c047772796072ce7950cd61f8e2e7b8c9fd7e2e445f32aab8022",
+    "sha256": "79e7f5ea1a5a0648ec15b5d346548814b7f754ad8b9c798157f38b6e24369da4",
+    "status": "modified"
+  },
+  {
+    "path": "references/foxglove-visualization.md",
+    "source_path": "references/foxglove-visualization.md",
+    "source_sha256": "ae30b05ff7c397446043923542f03dafda7cf55de2b04f0524a9f5902c8e97b8",
+    "sha256": "6081a5de19eb53beb006478ac54e0b68a2418f5a771bb7cfc565768eac24e02a",
+    "status": "modified"
+  },
+  {
+    "path": "references/gazebo-simulation.md",
+    "source_path": "references/gazebo-simulation.md",
+    "source_sha256": "6d803bde79233eb4b02820df4e79ce394431211f8673bbc17ac52061953dcf82",
+    "sha256": "3731a67e055c50be4123ca8853ce929f4807a6159349c1d1e4df9ba78c5bb518",
+    "status": "modified"
+  },
+  {
+    "path": "references/interop-and-migration.md",
+    "source_path": "references/interop-and-migration.md",
+    "source_sha256": "86bc07435f96d44b539b3ee25e58c0b671b7f83c56737aabaa525208eaa60b2e",
+    "sha256": "5b3c32c9d0d29a088d284795916bb713aeed6549d0ba3606cee29820742a9861",
+    "status": "modified"
+  },
+  {
+    "path": "references/lifecycle-and-components.md",
+    "source_path": "references/lifecycle-and-components.md",
+    "source_sha256": "3a6bd36075d7c4167a0ba838026e4c2d97bfd3d0fefa65e8c258308941a7e4c6",
+    "sha256": "b477842423a89912287037aaf4b4d361d1e58cb1f77eecf1dc6e5d3d53681cc8",
+    "status": "modified"
+  },
+  {
+    "path": "references/micro-ros-and-embedded.md",
+    "source_path": "references/micro-ros-and-embedded.md",
+    "source_sha256": "e7987484461fea5534549d2daa7623aca25a614de07698c547264f2469cae9b8",
+    "sha256": "80d664575222f2626325eae60d466c378f4632825c6c9c246213a005d3874e85",
+    "status": "modified"
+  },
+  {
+    "path": "references/moveit2.md",
+    "source_path": "references/moveit2.md",
+    "source_sha256": "550a73b90d280e14ea4529d7449e5da45e43cc6b768b1130b1639f9054bbd9d2",
+    "sha256": "286ceaa4acb63e2244da75edf23a49ed5557e76ca58d14cf849df5842d0f8a77",
+    "status": "modified"
+  },
+  {
+    "path": "references/multi-robot.md",
+    "source_path": "references/multi-robot.md",
+    "source_sha256": "27c4936808f918db968cee15a41fc10c8367496b713d739df2be29406c41c51f",
+    "sha256": "1e1a6dff4fd560b57551ea37fe0224c4f5eb48a124d5e42ac64cc2028e7f1efe",
+    "status": "modified"
+  },
+  {
+    "path": "references/navigation2.md",
+    "source_path": "references/navigation2.md",
+    "source_sha256": "a264a639d8f8c0dcdfdc83924e76c11f00794dbf25d6d4983cb8b782445b70ec",
+    "sha256": "4452e912349fddfbfe7b648e3b81405e9a29551ca9636424830145603fb5f512",
+    "status": "modified"
+  },
+  {
+    "path": "references/review-checklist.md",
+    "source_path": "references/review-checklist.md",
+    "source_sha256": "24fddcd7388b3a88cb0c34531eb72ea72b6b66be2778531a9efbf0ed134fa96e",
+    "sha256": "07bdf112336c2ed72717005562eb7842b1101ddc30d6f72191fc60f4b861f66b",
+    "status": "modified"
+  },
+  {
+    "path": "references/robot-description-and-tf.md",
+    "source_path": "references/robot-description-and-tf.md",
+    "source_sha256": "8740ee3a6de91a6139d3c46b463a7d6ba0b3a0a054030e8a871a9dec4be427d6",
+    "sha256": "2c923fbc2559de7d8eaf23818bcf40c8706c36a4c92ac06810763013cae56244",
+    "status": "modified"
+  },
+  {
+    "path": "references/ros1-catkin.md",
+    "source_path": "references/ros1-catkin.md",
+    "source_sha256": "169aaeb6792bb8b832be4ce1261b164f48b58f513a3744100cf603b653ee4abc",
+    "sha256": "7fe9bb968db8629b8b4d5b36d38843d3bee21996cce9d27563332178a65c5837",
+    "status": "modified"
+  },
+  {
+    "path": "references/ros2-cicd.md",
+    "source_path": "references/ros2-cicd.md",
+    "source_sha256": "eaba982e8ad2a08961f8f6b38e22e27e0fe2f0a1cbb7137fbac2f4c2965e2eb1",
+    "sha256": "7c01794dd3ca3e86b1a0927c1c886e9bc2c46a762c0b03b01ebd619be5abfa06",
+    "status": "modified"
+  },
+  {
+    "path": "references/ros2-colcon.md",
+    "source_path": "references/ros2-colcon.md",
+    "source_sha256": "27a266aabce0b36c6f4e6fa82b626602148adc2ec5cee4b5e14f54a4611256fc",
+    "sha256": "7c3e3e809a3b622e51518444d83436de71d28880c6806973f1c63672dddd35d9",
+    "status": "modified"
+  },
+  {
+    "path": "references/ros2-control.md",
+    "source_path": "references/ros2-control.md",
+    "source_sha256": "d430ad8175538bfd7a42ab08b644c78f7882225ddf225e2bbcad7123dfcf4cfd",
+    "sha256": "8ba97cadc5ebf0440d7cf4b55387414787daf5007470437d7093946c62bb4795",
+    "status": "modified"
+  },
+  {
+    "path": "references/rosbag-diagnostics.md",
+    "source_path": "references/rosbag-diagnostics.md",
+    "source_sha256": "92ae758d0aef7843c19ac4f2188c48f9171f91a8b987313e6558575bbc1b817b",
+    "sha256": "97ff45eadd9b5b0adbbef31a4143dcfae9f717630eb225a8388a5c5a86ec9535",
+    "status": "modified"
+  },
+  {
+    "path": "references/slam-mapping.md",
+    "source_path": "references/slam-mapping.md",
+    "source_sha256": "2dca02905403da0f3967b84b63839dd562f536d1f5edf923dc008e673cbf1ef9",
+    "sha256": "1c2fb6d475a29daf7fb06fa022102bea53ec4677dbf4969163bc826c0948c45e",
+    "status": "modified"
+  },
+  {
+    "path": "scripts/check_ros_workspace_consistency.py",
+    "source_path": "scripts/check_ros_workspace_consistency.py",
+    "source_sha256": "fe3f124cfde0612745b896592d6708b303f807e5bb57fba8e9311b27012dad90",
+    "sha256": "fe3f124cfde0612745b896592d6708b303f807e5bb57fba8e9311b27012dad90",
+    "status": "unchanged"
+  },
+  {
+    "path": "scripts/detect_ros_workspace.py",
+    "source_path": "scripts/detect_ros_workspace.py",
+    "source_sha256": "62600d7e6199d650b833d92f472bfd81ef3fd1f27d71b31cdc9d068148e5bc7a",
+    "sha256": "0730673821dc78f4a883d5295c08e1bba41f937f84f7dcd7d1cc39a666fc350e",
+    "status": "modified"
+  }
+]

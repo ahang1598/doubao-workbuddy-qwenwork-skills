@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "@shan-he/content-map-kit": "0.2.0"
+  },
+  "runtimeAssets": {
+    "contentMapKit": {
+      "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/ihswht/ljhwZthlaukjlkulzlp/doubao_work_visualization/components-public-20261124-6d7a0016.js",
+      "sha256": "6d7a0016b14fd773f8b10b598ed2856070e9df9f03f1a70ae3e09936a6b32840"
+    }
+  },
+  "files": {
+    "assets/vendor/content-map-kit.catalog.json": "d921fdea8ea152d94dbfc0e9fa97d90f8c5778661c59a785c7b231276e3d57f3"
+  },
+  "note": "地图与 Semi 的 public ID、模型选择能力及 guidance 来自 content-map-kit Catalog 2.0；浏览器 Runtime 由组件发布流程预发布，Skill 仅锁定不可变 CDN URL 与 SHA-256。"
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商机专项诊断</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1f2937;--muted:#6b7280;--faint:#9ca3af;--line:#e5e7eb;--surface:#fff;--page:#f5f7fa;
+  --blue:#2167d4;--blue-soft:#edf4ff;--navy:#183b77;
+  --amber:#d97706;--amber-soft:#fffbeb;--red:#dc2626;--red-soft:#fef2f2;--green:#16a34a;--green-soft:#ecfdf5;
+  --shadow:0 4px 24px rgba(0,0,0,.04);--radius:18px;--radius-sm:12px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+body{background:var(--page);color:var(--ink);font-size:14px;padding:24px;line-height:1.65}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:18px}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-70px;top:-120px}
+.hero .h-wrap{position:relative;z-index:1}
+.hero h1{font-size:21px;font-weight:700;color:#fff;margin-bottom:6px}
+.hero .sub{color:#cfe2ff;font-size:13px}
+.hero .badge{display:inline-block;font-size:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;margin-top:10px;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 8px}
+.card{background:var(--surface);border-radius:var(--radius-sm);padding:14px 16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card .lbl{font-size:12px;color:var(--muted)}
+.card .num{font-size:22px;font-weight:600;margin-top:2px}
+.card .sub{font-size:11px;color:var(--faint);margin-top:2px}
+.panel{background:var(--surface);border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.panel h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.panel h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.note{font-size:12px;color:var(--muted);margin-bottom:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.kv .item{background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
+.kv .k{font-size:11px;color:var(--muted);margin-bottom:3px}
+.kv .v{font-size:13px;font-weight:600}
+.needs{background:var(--blue-soft);border:1px solid #bcd7f5;border-radius:var(--radius-sm);padding:12px 14px;margin-top:12px}
+.needs .t{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.needs .b{font-size:13px;color:#1e3a8a;line-height:1.7;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #f3f4f6}
+.amount{font-variant-numeric:tabular-nums;text-align:right}
+.bant{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bant-item{background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
+.bant-item .k{font-size:12px;color:var(--muted)}
+.bant-item .v{font-size:16px;font-weight:600}
+.bant-bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bant-bar i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.bant-note{font-size:11px;color:var(--faint);margin-top:5px;line-height:1.5}
+.tl{position:relative;padding-left:20px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:14px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-17px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl-item .d{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.tl-item .t{font-size:13px;color:#374151;background:#f9fafb;border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 11px;white-space:pre-wrap;line-height:1.6}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact-box{border-radius:var(--radius-sm);padding:12px}
+.fact-box.confirmed{background:var(--green-soft);border:1px solid #86efac}
+.fact-box.verify{background:var(--amber-soft);border:1px solid #fcd34d}
+.fact-box h5{font-size:13px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.fact-box h5::before{content:"";width:6px;height:6px;border-radius:50%}
+.fact-box.confirmed h5::before{background:var(--green)}
+.fact-box.verify h5::before{background:#f59e0b}
+.fact-box ul{margin:0;padding-left:16px;font-size:12px;color:#374151}
+.fact-box li{margin-bottom:5px}
+.warn{background:var(--red-soft);border-left:3px solid var(--red);border-radius:var(--radius-sm);padding:11px 13px;font-size:13px;color:#991b1b;line-height:1.6;margin-bottom:10px}
+.warn b{color:#7f1d1d}
+.act{width:100%;border-collapse:collapse;font-size:13px}
+.act th{background:#f9fafb}
+.act td{padding:10px 10px;vertical-align:top;border-bottom:1px solid #f3f4f6}
+.act .p{font-weight:700;color:var(--amber)}
+.script{font-size:13px;color:#1e3a8a;background:var(--blue-soft);border:1px solid #bcd7f5;border-radius:var(--radius-sm);padding:11px;line-height:1.6}
+.audit{background:#f8fafc;border:1px dashed var(--line);border-radius:var(--radius-sm);padding:16px 18px;margin-top:8px}
+.audit h2{font-size:14px;font-weight:700;margin-bottom:10px}
+.audit ul{margin:0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+
+<!--
+  ============================================================
+  单商机专项诊断模板（customer-account-diagnosis 技能）
+  ------------------------------------------------------------
+  AI 使用方式（仅替换数据，不动样式与脚本）：
+    1) 保留本文件全部样式与渲染脚本逻辑不变；
+    2) 用真实诊断数据整体替换本文件后部的 const DATA 赋值块（示例数据见该对象）；
+    3) 字符串值内的双引号请转义为 \" 或改用中文引号「」，
+       避免破坏 JS 对象导致页面空白；
+    4) 字段可缺省为空数组 [] / 空串 "" / null，但不得删除顶层键；
+    5) 渲染后自检：浏览器打开无报错、各区块正常显示。
+  文件命名：single-opportunity-diagnosis-{客户名}-{商机名}-{YYYYMMDD-HHmm}.html
+  ============================================================
+-->
+
+<script>
+/* ===== AI 仅替换此 DATA 对象（以下为示例数据，来自和悦乳业·包装AOI检测） ===== */
+const DATA = {
+  meta: {
+    title: "和悦乳业 · 包装AOI检测 — 商机专项诊断",
+    sub: "数据来源：氚云 <应用名> · 生成时间 <生成时间>（GMT+8）",
+    scopeLabel: "范围：单一商机深挖 · 客户+商机+跟进+计划"
+  },
+  cards: [
+    {label:"商机阶段", value:"成交", sub:"实际成交 2026-05-18", color:"green"},
+    {label:"商机预计金额", value:"71.5万", sub:"客户成交 60.0万（差11.5万）"},
+    {label:"产品明细", value:"3 项", sub:"工作站+光源+年服"},
+    {label:"跟进记录", value:"1 条", sub:"且为 2025-08-25（早于产生）", color:"amber"},
+    {label:"跟进计划", value:"0 条", sub:"续签周期无排期", color:"red"}
+  ],
+  summary: {
+    title: "一、执行摘要",
+    narrative: "这是一笔已赢单（成交）的商机，但存在「成交即断联 + 金额口径不一致 + 年度续签无计划」三类问题，当前最重要的一步是在 8 月 27 日前确认回款与交付闭环，并补齐金额差异说明。",
+    statusColor: "green",
+    prioColor: "amber",
+    kvs: [
+      {k:"当前状态", v:"已成交 · 需售后与续签规划", color:"green"},
+      {k:"优先级", v:"P1（已赢单但需 7 天内核验关键卡点）", color:"amber"},
+      {k:"最重要一步", v:"核对 71.5万(商机) vs 60.0万(成交) 差额，确认交付/回款"},
+      {k:"风险总评", v:"中（数据质量 + 续签盲点）"}
+    ]
+  },
+  customer: {
+    title: "二、客户画像（和悦乳业）",
+    items: [
+      {k:"客户编码", v:"KH202606160460"},
+      {k:"行业 / 规模", v:"食品饮料 / 100-499人"},
+      {k:"客户状态 / 阶段", v:"已成交 / 成交"},
+      {k:"客户等级", v:"B级：重要，意向明确"},
+      {k:"客户来源", v:"关系介绍"},
+      {k:"所属池", v:"私海"},
+      {k:"联系人", v:"梁雨泽（生产总监）"},
+      {k:"销售负责人", v:"霍昱林"},
+      {k:"客户地址", v:"山东省 济南市 产业园B区12号"},
+      {k:"成交周期 / 次数", v:"213天 / 1次"},
+      {k:"首次成交日 / 金额", v:"2026-05-18 / 600,396.53元"},
+      {k:"成交总金额", v:"600,396.53元"}
+    ],
+    note: "业务需求备注（客户档案）：乳品包装AOI检测·年度采购续签。"
+  },
+  oppDetail: {
+    title: "三、商机明细（包装AOI检测）",
+    rows: [
+      {name:"AOI光学检测工作站", spec:"PCB / SMT 通用", price:"680,000", qty:"1", subtotal:"680,000"},
+      {name:"环形光源", spec:"白光 / 直径100mm", price:"880", qty:"8", subtotal:"7,040"},
+      {name:"年度技术服务", spec:"包含远程+2次现场", price:"28,000", qty:"1", subtotal:"28,000"}
+    ],
+    total: "715,040",
+    note: "关键日期：产生时间 2026-02-03 · 预计成交 2026-03-08 · 实际成交 2026-05-18；备注「年度采购续签」；负责人 霍昱林；创建人/拥有者 邓婕。",
+    warn: { title:"金额口径冲突（待核实）：", text:"商机预计金额 715,040 元，但客户档案「首次成交金额/成交总金额」为 600,396.53 元，差额约 114,643 元（≈16%）。需确认是合同折扣、部分交付、或录入口径不一致。" }
+  },
+  bant: {
+    title: "四、BANT 评估（证据分级）",
+    items: [
+      {k:"B 预算", v:"20/25", pct:80, note:"已成交 60万落袋；但商机预计71.5万与实际成交60万差距待核实，回款凭证未显。"},
+      {k:"A 决策权", v:"18/25", pct:72, note:"对接人梁雨泽为生产总监（技术/执行层），跟进记录「现场对接人主导技术评估」，最终决策人未明确。"},
+      {k:"N 需求", v:"23/25", pct:92, note:"包装AOI检测、环形光源稳定性、提升产线节拍达成率，需求明确且已转化为订单。"},
+      {k:"T 时间", v:"18/25", pct:72, note:"本轮已成交；但「年度续签」的下一周期时间窗未规划，存在断档风险。"}
+    ],
+    totalText: "BANT 合计 79/100；意向 90 / 风险 35（辅助参考）。"
+  },
+  timeline: {
+    title: "五、跟进脉络（时间线）",
+    items: [
+      {date:"2025-08-25 09:15 · 线下拜访 · 销售 霍昱林", text:"痛点/需求：包装AOI检测，光源8根，环形光源稳定性。\n采购动机：提升产线节拍达成率。\n预算范围：客户暂未明确具体金额。\n决策角色与流程：现场对接人主导技术评估。\n预计采购时间：季度内启动。\n客户关键反馈：认可博力智控行业经验。\n客户顾虑：担心实施周期影响在产订单。\n商定下一步：签订合同并启动项目实施（责任人 霍昱林，7个工作日内推进；下次跟进时间 2025-09-02）。"}
+    ],
+    warn: { title:"跟进断点（待核实）：", text:"① 该记录跟进时间为 2025-08-25，早于商机产生时间 2026-02-03 约 6 个月，疑似回填/迁移数据；② 成交日（2026-05-18）至今无任何新跟进；③ 跟进计划表为空，续签周期无排期。" }
+  },
+  risks: {
+    title: "六、关键风险与数据矛盾",
+    confirmed: [
+      "商机阶段=成交，实际成交日 2026-05-18（系统字段）",
+      "商机预计金额 715,040 元；产品 3 项小计=715,040 元（自洽）",
+      "客户成交总金额 600,396.53 元（客户档案字段）",
+      "跟进记录仅 1 条（2025-08-25）；跟进计划 0 条",
+      "联系人梁雨泽=生产总监；负责人 霍昱林"
+    ],
+    verify: [
+      "71.5万 vs 60.0万 差额成因（折扣/部分交付/录入）",
+      "60万回款是否已完成、有无回款凭证",
+      "唯一跟进记录时间早于商机产生的成因",
+      "最终决策人（非生产总监）是谁",
+      "下一轮「年度续签」的启动时间与责任人",
+      "竞品情况（跟进竞品字段为空，无法判断）"
+    ]
+  },
+  actions: {
+    title: "七、行动计划",
+    rows: [
+      {p:"P1", action:"核对并解释金额差异，确认交付与回款闭环", target:"霍昱林 / 财务", script:"霍哥，和悦乳业包装AOI这笔系统里商机预计71.5万、客户成交记的是60万，差了约11.5万，想跟你对一下是合同折扣还是部分交付？另外60万回款到账没，我好同步财务。", judge:"拿到差额说明 + 回款到账/凭证", due:"2026-08-27"},
+      {p:"P1", action:"补齐成交后首次回访，确认实施满意度与验收", target:"梁雨泽（生产总监）", script:"梁总，和悦包装AOI检测工作站上线后用得还顺吧？光源稳定性和节拍达成率有没有达到预期，您这边给个反馈，我们好做验收归档。", judge:"收到明确验收/满意度反馈并留痕", due:"2026-09-03"},
+      {p:"P2", action:"启动下一轮「年度续签」规划，建立跟进计划", target:"霍昱林", script:"霍哥，和悦这单是年度续签属性，今年这轮落了，咱们是不是该把明年的续签窗口和责任人先排上，免得到期断档？", judge:"在跟进计划表生成至少 1 条续签计划", due:"2026-09-10"},
+      {p:"P2", action:"上探最终决策人，补全决策链信息", target:"梁雨泽 → 引荐决策人", script:"梁总，后续如果要走续签流程，最终拍板的是哪位领导？方便的话引荐一下，我们提前把方案和预算对上。", judge:"获得最终决策人姓名/角色并写入客户档案", due:"2026-09-10"}
+    ]
+  },
+  audit: [
+    "生成时间：2026-08-20 15:30（GMT+8）；数据获取时间：2026-08-20 15:28。",
+    "氚云 MCP 连接：已连接（h3yun-connector 正常）；读取工具 h3yun_get_bizobject / h3yun_query_bizobject_list 可用。",
+    "Schema 核验：本次实时调用 h3yun_get_bizobject_schema 核验目标应用的客户、商机、跟进记录、跟进计划等表单结构，均 published。",
+    "取数逻辑：① 商机按 ObjectId 取全量（含产品明细子表）；② 客户按 ObjectId 取全量（含跟进子表）；③ 跟进记录/计划按 CustomerInformationID 筛选（单表 SQL，LIMIT 50）。",
+    "各类表单返回数量：商机 1 条、客户 1 条、跟进记录 1 条、跟进计划 0 条。",
+    "金额单位：人民币元，本页「万」为 ÷10000 换算；币种 CNY。",
+    "关系键：商机.CustomerID → 客户.ObjectId；跟进.Followuponsale/SalesOpportunityID/CustomerInformationID 关联。",
+    "未取到/无法确认字段：竞品信息、最终决策人、回款凭证、续签下一周期时间。",
+    "结论边界：已确认=系统字段直接计算；待核实=缺失或冲突字段，未将缺失解释为负面事实。",
+    "全程只读，未写回任何氚云数据。"
+  ]
+};
+
+/* ===== 以下为渲染脚本（AI 请勿改动） ===== */
+const TEMPLATE_VERSION = "1.1.0";
+const COLOR_VAR = {
+  green: 'var(--green)', amber: 'var(--amber)', red: 'var(--red)', blue: 'var(--blue)', navy: 'var(--navy)'
+};
+function esc(s){
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+function render(){
+  const D = DATA, root = document.getElementById('root');
+  const cv = function(c){ return (c && COLOR_VAR[c]) ? COLOR_VAR[c] : ''; };
+  let h = '';
+
+  // hero
+  const m = D.meta || {};
+  if (m.title) document.title = m.title;
+  h += '<section class="hero"><div class="h-wrap">'
+     + '<h1>' + esc(m.title) + '</h1>'
+     + '<div class="sub">' + esc(m.sub) + '</div>'
+     + '<div class="badge">' + esc(m.scopeLabel) + '</div>'
+     + '</div></section>';
+
+  // cards
+  if (Array.isArray(D.cards) && D.cards.length){
+    h += '<div class="cards">';
+    D.cards.forEach(function(c){
+      h += '<div class="card"><div class="lbl">' + esc(c.label) + '</div>'
+         + '<div class="num" style="color:' + cv(c.color) + '">' + esc(c.value) + '</div>'
+         + '<div class="sub">' + esc(c.sub) + '</div></div>';
+    });
+    h += '</div>';
+  }
+
+  // summary
+  if (D.summary){
+    const s = D.summary;
+    let kv = '';
+    (s.kvs || []).forEach(function(k){
+      kv += '<div class="item"><div class="k">' + esc(k.k) + '</div>'
+          + '<div class="v" style="color:' + cv(k.color) + '">' + esc(k.v) + '</div></div>';
+    });
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(s.title || '一、执行摘要') + '</h2>'
+       + '<div class="note">' + esc(s.narrative) + '</div>'
+       + '<div class="kv">' + kv + '</div></div>';
+  }
+
+  // customer
+  if (D.customer){
+    const c = D.customer;
+    let items = '';
+    (c.items || []).forEach(function(it){
+      items += '<div class="item"><div class="k">' + esc(it.k) + '</div><div class="v">' + esc(it.v) + '</div></div>';
+    });
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(c.title || '二、客户画像') + '</h2>'
+       + '<div class="kv">' + items + '</div>';
+    if (c.needs) h += '<div class="needs"><div class="t">客户需求</div><div class="b">' + esc(c.needs) + '</div></div>';
+    if (c.note) h += '<div class="note" style="margin-top:12px">' + esc(c.note) + '</div>';
+    h += '</div>';
+  }
+
+  // oppDetail
+  if (D.oppDetail){
+    const o = D.oppDetail;
+    let rows = '';
+    (o.rows || []).forEach(function(r){
+      rows += '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.spec || '') + '</td>'
+            + '<td class="amount">' + esc(r.price || '') + '</td>'
+            + '<td class="amount">' + esc(r.qty || '') + '</td>'
+            + '<td class="amount">' + esc(r.subtotal || '') + '</td></tr>';
+    });
+    if (o.total){
+      rows += '<tr style="font-weight:700"><td colspan="4">合计（= 商机预计金额）</td><td class="amount">' + esc(o.total) + '</td></tr>';
+    }
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(o.title || '三、商机明细') + '</h2>'
+       + '<table><thead><tr><th>产品名称</th><th>规格/型号</th>'
+       + '<th style="text-align:right">单价(元)</th><th style="text-align:right">数量</th><th style="text-align:right">小计(元)</th>'
+       + '</tr></thead><tbody>' + rows + '</tbody></table>';
+    if (o.note) h += '<div class="note" style="margin-top:10px">' + esc(o.note) + '</div>';
+    if (o.warn){
+      h += '<div class="warn"><b>' + esc(o.warn.title || '') + '</b>' + esc(o.warn.text || '') + '</div>';
+    }
+    h += '</div>';
+  }
+
+  // BANT
+  if (D.bant){
+    const b = D.bant;
+    let items = '';
+    (b.items || []).forEach(function(it){
+      items += '<div class="bant-item"><div class="k">' + esc(it.k) + '</div>'
+             + '<div class="v">' + esc(it.v) + '</div>'
+             + '<div class="bant-bar"><i style="width:' + esc(it.pct || 0) + '%"></i></div>'
+             + '<div class="bant-note">' + esc(it.note || '') + '</div></div>';
+    });
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(b.title || '四、BANT 评估') + '</h2>'
+       + '<div class="bant">' + items + '</div>';
+    if (b.totalText) h += '<div class="note" style="margin-top:10px">' + esc(b.totalText) + '</div>';
+    h += '</div>';
+  }
+
+  // timeline
+  if (D.timeline){
+    const t = D.timeline;
+    let items = '';
+    (t.items || []).forEach(function(it){
+      items += '<div class="tl-item"><div class="d">' + esc(it.date) + '</div>'
+             + '<div class="t">' + esc(it.text || '') + '</div></div>';
+    });
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(t.title || '五、跟进脉络') + '</h2>'
+       + '<div class="tl">' + items + '</div>';
+    if (t.warn){
+      h += '<div class="warn"><b>' + esc(t.warn.title || '') + '</b>' + esc(t.warn.text || '') + '</div>';
+    }
+    h += '</div>';
+  }
+
+  // risks
+  if (D.risks){
+    const r = D.risks;
+    let conf = '', ver = '';
+    (r.confirmed || []).forEach(function(x){ conf += '<li>' + esc(x) + '</li>'; });
+    (r.verify || []).forEach(function(x){ ver += '<li>' + esc(x) + '</li>'; });
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(r.title || '六、关键风险与数据矛盾') + '</h2>'
+       + '<div class="facts">'
+       + '<div class="fact-box confirmed"><h5>已确认事实</h5><ul>' + conf + '</ul></div>'
+       + '<div class="fact-box verify"><h5>待核实事项</h5><ul>' + ver + '</ul></div>'
+       + '</div></div>';
+  }
+
+  // actions
+  if (D.actions){
+    const a = D.actions;
+    let rows = '';
+    (a.rows || []).forEach(function(r){
+      rows += '<tr><td class="p">' + esc(r.p) + '</td>'
+            + '<td>' + esc(r.action || '') + '</td>'
+            + '<td>' + esc(r.target || '') + '</td>'
+            + '<td class="script">' + esc(r.script || '') + '</td>'
+            + '<td>' + esc(r.judge || '') + '</td>'
+            + '<td>' + esc(r.due || '') + '</td></tr>';
+    });
+    h += '<div class="panel"><h2><span class="dot"></span>' + esc(a.title || '七、行动计划') + '</h2>'
+       + '<table class="act"><thead><tr><th>优先级</th><th>动作</th><th>对象</th>'
+       + '<th>建议话术 / 问题</th><th>成功判据</th><th>截止</th></tr></thead><tbody>'
+       + rows + '</tbody></table></div>';
+  }
+
+  // audit
+  if (Array.isArray(D.audit) && D.audit.length){
+    let lis = '';
+    D.audit.forEach(function(x){ lis += '<li>' + esc(x) + '</li>'; });
+    h += '<div class="panel"><div class="audit"><h2>数据审计说明</h2><ul>' + lis + '</ul></div></div>';
+  }
+
+  root.innerHTML = h;
+
+  // 模板版本与完整性自检（技能内置，AI 勿删）
+  const MISSING = [];
+  if (!D.meta || !D.meta.title) MISSING.push('meta');
+  if (!D.summary) MISSING.push('summary');
+  if (!D.customer) MISSING.push('customer');
+  if (!D.oppDetail) MISSING.push('oppDetail');
+  if (!D.bant) MISSING.push('bant');
+  if (!D.timeline) MISSING.push('timeline');
+  if (!D.risks) MISSING.push('risks');
+  if (!D.actions) MISSING.push('actions');
+  if (!Array.isArray(D.audit) || !D.audit.length) MISSING.push('audit');
+  if (MISSING.length) {
+    root.insertAdjacentHTML('afterbegin', '<div class="warn" style="margin-bottom:12px"><b>数据完整性警告：</b>缺失区块：' + MISSING.join('、') + '。请按 SKILL.md 16.4 数据契约补齐后重新生成。</div>');
+  }
+  root.insertAdjacentHTML('beforeend', '<div style="text-align:right;font-size:11px;color:var(--faint);margin-top:12px">模板 v' + TEMPLATE_VERSION + ' · ' + esc((D.meta && D.meta.sub) || '') + '</div>');
+}
+render();
+</script>
+</body>
+</html>

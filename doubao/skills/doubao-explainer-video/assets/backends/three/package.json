@@ -1,0 +1,11 @@
+{
+  "name": "code-video-three",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "codeVideoBackend": "three",
+  "description": "Independent Three.js WebGL frames; no React or Remotion.",
+  "scripts": {"render": "node scripts/render.mjs", "test": "node --test tests/*.test.mjs"},
+  "dependencies": {"esbuild": "0.28.1", "puppeteer-core": "24.0.0", "three": "0.180.0"},
+  "engines": {"node": ">=20"}
+}

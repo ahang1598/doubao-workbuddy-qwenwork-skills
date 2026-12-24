@@ -1,0 +1,64 @@
+{
+  "task": "medical-paper-search",
+  "engine": "biomedical",
+  "sources": {
+    "pubmed": {
+      "search": {
+        "description": "Search PubMed and return citation metadata; abstracts/full text are not fetched.",
+        "params": {
+          "query": "string",
+          "limit": "integer",
+          "offset": "integer"
+        },
+        "required": [
+          "query"
+        ],
+        "example": {
+          "query": "BRCA1 PARP inhibitor",
+          "limit": 3,
+          "offset": 0
+        }
+      }
+    },
+    "europe-pmc": {
+      "search": {
+        "description": "Search Europe PMC metadata; set abstract_limit explicitly to request bounded abstracts.",
+        "params": {
+          "query": "string",
+          "page": "integer",
+          "limit": "integer",
+          "abstract_limit": "integer"
+        },
+        "required": [
+          "query"
+        ],
+        "example": {
+          "query": "BRCA1 PARP inhibitor",
+          "page": 1,
+          "limit": 3,
+          "abstract_limit": 0
+        }
+      }
+    },
+    "pubtator3": {
+      "search": {
+        "description": "Search PubTator3 article metadata; annotations/full text are not exported.",
+        "params": {
+          "query": "string",
+          "page": "integer",
+          "limit": "integer"
+        },
+        "required": [
+          "query"
+        ],
+        "example": {
+          "query": "BRCA1",
+          "page": 1,
+          "limit": 3
+        }
+      }
+    }
+  },
+  "parameter_limits": {},
+  "network_verified": false
+}

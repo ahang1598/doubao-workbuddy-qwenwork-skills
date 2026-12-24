@@ -1,0 +1,3 @@
+interface:
+  display_name: "复核医学译文忠实度"
+  short_description: "对照原文核数字、单位、否定、条件、因果、术语与覆盖。"

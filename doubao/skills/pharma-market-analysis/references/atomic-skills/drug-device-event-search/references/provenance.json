@@ -1,0 +1,69 @@
+{
+  "catalog_id": "Q18",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "references/tool-contract.md",
+      "line": 37,
+      "end_line": 39,
+      "quote": "| 美国药品监管资料 | `openfda` | 只按返回的数据类型解释；同时要标签和不良事件时优先 `drug_label_and_events`，两类结果仍分开交付；自发报告不能证明因果或发生率，也不能证明中国监管状态 |\n\n说明书、注册状态、医保支付和机构库存是不同事实，分别取证。药品身份未唯一锁定时并列候选或请求一个公开消歧字段，不替用户猜选。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    },
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "scripts/providers/evidence.py",
+      "line": 278,
+      "end_line": 281,
+      "quote": "\"drug-event\": (\"drug/event.json\", None),\n    \"drug-label\": (\"drug/label.json\", None),\n    \"drug-drugsfda\": (\"drug/drugsfda.json\", None),\n    \"drug-enforcement\": (\"drug/enforcement.json\", \"recall_initiation_date:desc\"),",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "file": "references/regions-and-results.md",
+      "line": 10,
+      "end_line": 16,
+      "sha256": "e2662940f9dafa99b634797e0bd41fc97e593f6b274f6a10336919fde9e16346"
+    },
+    {
+      "skill": "doubao-biomedical-data-query",
+      "file": "references/tool-contract.md",
+      "line": 23,
+      "end_line": 27,
+      "sha256": "46a25eda400224855b3bb583cbc0176b930eb3099d1c97b0e9cfa6438de0934d"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "biomedical",
+    "sources": {
+      "openfda": [
+        "search"
+      ]
+    },
+    "parameter_limits": {
+      "openfda": {
+        "dataset": [
+          "drug-event",
+          "device-event"
+        ]
+      }
+    }
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

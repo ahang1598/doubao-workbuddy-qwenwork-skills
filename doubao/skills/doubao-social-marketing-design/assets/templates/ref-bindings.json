@@ -1,0 +1,249 @@
+{
+  "version": 3,
+  "usage": "先由当前品类 Spec 取得 ref_key，再筛选 CSS 与 SVG 候选。映射只表示可进入候选集，不表示必须应用；最终由 最终 HTML 按自然语言 Design Brief 的对象、作用和参考继承范围绑定真实消费者。",
+  "naming_contract": {
+    "category_ref_key": "category_refs 的键是品类 Spec、Visual System、CSS 与 SVG 共用的稳定名称",
+    "template_id": "CSS catalog.entries[].id 与 SVG catalog.entries[].id 是唯一机器名，不使用展示标题做关联键",
+    "display_name": "各 catalog entries[].name 是给 Agent 和检查输出使用的唯一中文展示名",
+    "resolution": "category_ref_key → CSS default_ref_keys/entry_overrides 或 SVG ref_keys → catalog id + name + implementation path",
+    "binding_meaning": "命中只进入候选集；最终采用项必须在 最终 HTML 绑定真实消费者、正文依赖和覆盖值"
+  },
+  "category_refs": {
+    "social-carousel": {
+      "label": "社媒套图／轮播",
+      "spec": "references/style/coding/social-carousel-spec.md",
+      "visual": "references/style/coding/social-visual-system.md"
+    },
+    "social-long-image": {
+      "label": "社媒长图／连续信息长图",
+      "spec": "references/style/coding/social-long-image-spec.md",
+      "visual": "references/style/coding/social-visual-system.md"
+    }
+  },
+  "css": {
+    "catalog": "assets/templates/css/catalog.json",
+    "default_ref_keys": [
+      "social-carousel",
+      "social-long-image"
+    ],
+    "entry_overrides": {
+      "layout.carousel-statement": [
+        "social-carousel"
+      ],
+      "layout.carousel-steps": [
+        "social-carousel"
+      ],
+      "layout.carousel-topics": [
+        "social-carousel"
+      ],
+      "layout.carousel-rewards": [
+        "social-carousel"
+      ],
+      "layout.carousel-map": [
+        "social-carousel"
+      ],
+      "layout.route-flow": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "layout.annotated-figure": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "text.arc": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.clear-light": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "surface.diffuse-field": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "palette.neon-cyan": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "surface.screen-grain": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "surface.neon-edge": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "shape.sparkle": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.retro-pop-collage": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.luminous-sphere": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.science-blue-white": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.botanical-green-gold": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.urban-pink-cinema": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.urban-blue-concert": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.industrial-silver-panel": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.antique-illustrated-story": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.minnan-folk-editorial": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.oriental-garden-scroll": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.oriental-vermilion-scent": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.oriental-family-album": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.doodle-learning-guide": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.playful-product-editorial": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.osmanthus-poetic-light": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.woody-scent-editorial": [
+        "social-carousel",
+        "social-long-image"
+      ],
+      "combination.camera-ui-explainer": [
+        "social-long-image"
+      ],
+      "combination.ocean-orbit-campaign": [
+        "social-long-image"
+      ],
+      "combination.theatre-collage-guide": [
+        "social-long-image"
+      ],
+      "combination.clay-craft-office": [
+        "social-long-image"
+      ],
+      "combination.clay-parenting-collage": [
+        "social-long-image"
+      ],
+      "combination.personified-fashion-stage": [
+        "social-long-image"
+      ],
+      "combination.pop-campaign-ranking": [
+        "social-long-image"
+      ],
+      "combination.clinical-cyan-evidence": [
+        "social-long-image"
+      ],
+      "combination.black-orange-product-stage": [
+        "social-long-image"
+      ],
+      "combination.craft-denim-cocoa": [
+        "social-long-image"
+      ],
+      "combination.craft-butter-rose": [
+        "social-long-image"
+      ],
+      "combination.craft-pink-cocoa": [
+        "social-long-image"
+      ],
+      "combination.craft-ivory-red": [
+        "social-long-image"
+      ],
+      "combination.bamboo-open-scroll": [
+        "social-long-image"
+      ],
+      "combination.woodcraft-airy-scroll": [
+        "social-long-image"
+      ],
+      "combination.cold-blue-terminal-chapters": [
+        "social-long-image"
+      ],
+      "combination.tavern-shelf-directory": [
+        "social-long-image"
+      ],
+      "combination.tavern-paper-dispenser": [
+        "social-long-image"
+      ],
+      "combination.clipped-archive-reading": [
+        "social-long-image"
+      ],
+      "combination.silver-coupon-grid": [
+        "social-long-image"
+      ],
+      "combination.warning-archive-longpage": [
+        "social-long-image"
+      ],
+      "combination.silver-starlight-longpage": [
+        "social-long-image"
+      ],
+      "combination.tavern-directory-longpage": [
+        "social-long-image"
+      ],
+      "combination.blue-silver-roster-ticket": [
+        "social-long-image"
+      ],
+      "combination.blue-silver-prize-console": [
+        "social-long-image"
+      ],
+      "combination.blue-silver-concert-longpage": [
+        "social-long-image"
+      ],
+      "combination.pink-party-window": [
+        "social-long-image"
+      ],
+      "combination.pink-party-level-heading": [
+        "social-long-image"
+      ],
+      "combination.pink-party-linked-stages": [
+        "social-long-image"
+      ],
+      "combination.pink-party-longpage": [
+        "social-long-image"
+      ],
+      "layout.editorial-lookbook-longpage": [
+        "social-long-image"
+      ],
+      "combination.cream-sport-editorial-longpage": [
+        "social-long-image"
+      ],
+      "layout.sensory-macro-longpage": [
+        "social-long-image"
+      ]
+    }
+  },
+  "svg": {
+    "catalog": "assets/svg/catalog.json"
+  }
+}

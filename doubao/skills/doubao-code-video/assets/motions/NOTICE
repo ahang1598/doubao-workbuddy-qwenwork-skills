@@ -1,0 +1,8 @@
+video-shotcraft motion library
+Upstream: https://github.com/Vincentwei1021/video-shotcraft
+Commit: 1266a3ec4831289c4d893d42dd5102723658039a
+License: Apache-2.0; see LICENSE.
+Original attribution retained.
+Local changes: neutral example branding and navigation labels; updated source hashes and editable literal offsets; two camera optical controls and original reference variants, shared texture path resolver, selectable freeze screenshot variant, unified adapter, timing, catalog and cards.
+Paths/imports were reorganized; editable input byte offsets and current hashes are maintained locally.
+Demo branding/data/screenshots are sample content; replace in production.

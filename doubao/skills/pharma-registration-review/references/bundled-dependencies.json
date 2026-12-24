@@ -1,0 +1,1179 @@
+{
+  "date": "2026-11-10",
+  "parentVersion": "0.1.14-citation.20261110.2",
+  "source": "existing atomic skills; explicit model-executed host search/read workflows for CDE and Chinese regulatory information; reused answer-data-chart from the existing doubao-visualization extraction with parent review-specific trigger and delivery routing",
+  "dependencies": [
+    {
+      "name": "medical-query-plan",
+      "title": "检索问题与关键词",
+      "entrypoint": "atomic-skills/medical-query-plan/SKILL.md",
+      "assessment": "规则复用",
+      "boundary": "用于公开医学证据问题拆解，不是法规检索或标准状态查询器",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "41cb28b093dff2c62f740d33906bd1626d95debff043a7eb8232ca824f9549e3",
+          "bytes": 4521
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "aa2419f751016d2c689208b04c0a512129e8a35588ba1629422ef8f053dc73dd",
+          "bytes": 165
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "09bacebe72524fe2d15675372c4a80915ab263d86e2a3e535cda5423cc59a74f",
+          "bytes": 2758
+        },
+        {
+          "path": "references/rule-01-core-workflow.md",
+          "sha256": "edf84059c3d39c2d81d69db2dcf8843c5f71e27f39369d71742932d32f3da963",
+          "bytes": 1012
+        },
+        {
+          "path": "references/rule-02-core-workflow.md",
+          "sha256": "b90d59851c75f641aaad3e133af4634b163bf7b0b29ed58b32b2652cb64784aa",
+          "bytes": 1185
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "190d6715e7874d4fa041d402a1c896048a9b96751fa8f742db1acb7355783236",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-device-registration-search",
+      "title": "器械注册记录",
+      "entrypoint": "atomic-skills/medical-device-registration-search/SKILL.md",
+      "assessment": "规则驱动宿主搜索/读取；美国API脚本独立保留",
+      "boundary": "中国查询通过模型实际调用宿主搜索与阅读工具执行；随包脚本不提供中国数据库直连接口",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7a8a3bdbb826d77f5ac2066b9caa3090e8108efbd76488fc0bce2f6fbf11910a",
+          "bytes": 6120
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "966ccd41dede792fd14340221e8016f41b295577ea36367784538e2beed0de92",
+          "bytes": 214
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "2c604b2ba71d39a26aeb69173d361271e5fb6eee02803ea422fbbae02f766eb0",
+          "bytes": 2937
+        },
+        {
+          "path": "references/query-contract.json",
+          "sha256": "fc42747f2ac941159fb8f850794f7137ead59aef732b423e4e43e87eb6bfd47c",
+          "bytes": 769
+        },
+        {
+          "path": "references/result-contract.md",
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+          "bytes": 1404
+        },
+        {
+          "path": "references/rule-01-tools-nmpa.md",
+          "sha256": "681a511d6810ad07715eedf1e289915a5c15a3c5342c8b92f87d0bebe0d030b1",
+          "bytes": 4952
+        },
+        {
+          "path": "references/sources.json",
+          "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+          "bytes": 1399
+        },
+        {
+          "path": "references/task-scope.json",
+          "sha256": "be72bbae5f48e9e82ff80c076fb6dd0f67429b3498c757c264ac7ef927f8dc5d",
+          "bytes": 210
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+          "bytes": 121662
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+          "bytes": 182281
+        },
+        {
+          "path": "scripts/query.py",
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+          "bytes": 47782
+        },
+        {
+          "path": "scripts/runtime.py",
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+          "bytes": 16144
+        },
+        {
+          "path": "scripts/task_query.py",
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+          "bytes": 4584
+        }
+      ],
+      "offlineValidation": [
+        {
+          "source": "openfda",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        }
+      ],
+      "singleQuerySmokeTest": {
+        "skill": "medical-device-registration-search",
+        "request": {
+          "source": "openfda",
+          "operation": "search",
+          "params": {
+            "dataset": "device-510k",
+            "query": "device_name:stent",
+            "limit": 1,
+            "offset": 0
+          }
+        },
+        "exitCode": 0,
+        "seconds": 2.62,
+        "status": "ok",
+        "records": 1,
+        "error": null,
+        "scope": "single public API query; not completeness or current-regulatory-status validation"
+      },
+      "baseFileManifestSha256": "0c88dfb975acd61c813062c80869bd22daa38eb7246afb6d4c637e10e83e3448",
+      "localRevision": "1.0.1-host-search.20261107",
+      "changedFiles": [
+        "SKILL.md",
+        "references/provenance.json",
+        "references/rule-01-tools-nmpa.md"
+      ],
+      "previousFileManifestSha256": "3662f2d5be3a2f7a95d40f038e3b5a75cc8d494dfd6c52f0dc41d84a1b728060",
+      "version": "1.0.1-host-search.20261107",
+      "previousCitationFileManifestSha256": "30992b52cd642c983f7031c5910d4d1545188b29b4b3cb375a693cf647685fea",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "drug-approval-search",
+      "title": "药品批准记录",
+      "entrypoint": "atomic-skills/drug-approval-search/SKILL.md",
+      "assessment": "规则驱动宿主搜索/读取；美国API脚本独立保留",
+      "boundary": "中国查询通过模型实际调用宿主搜索与阅读工具执行；随包脚本不提供中国数据库直连接口",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2847a0ad37e71428f4e9eb0e5c4e3f0c10202c87e3d4896daa3205ea5cb4f9a8",
+          "bytes": 6166
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "bf04cccb19e9be7f9218717c010c4df8c5dfa483082d2941fe5a701251591581",
+          "bytes": 162
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "f64082431d170ae6fe7e5d28ca7bb4824b9ad09751da2523d279f413a434f9b0",
+          "bytes": 2834
+        },
+        {
+          "path": "references/query-contract.json",
+          "sha256": "2ab4854539181e37417c99fb1cf32b8303a3a63ea07d99d66b7867331ea25e63",
+          "bytes": 748
+        },
+        {
+          "path": "references/result-contract.md",
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+          "bytes": 1404
+        },
+        {
+          "path": "references/rule-01-tool-contract.md",
+          "sha256": "679563693666499301c1dda95a3b55fd2b496f13cfa5e237642d54269b7b33ac",
+          "bytes": 2365
+        },
+        {
+          "path": "references/sources.json",
+          "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+          "bytes": 1399
+        },
+        {
+          "path": "references/task-scope.json",
+          "sha256": "495b8ae08050217383e5d272615733d7cbf84c5e17b2ac5e12009814681d04a6",
+          "bytes": 190
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+          "bytes": 121662
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+          "bytes": 182281
+        },
+        {
+          "path": "scripts/query.py",
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+          "bytes": 47782
+        },
+        {
+          "path": "scripts/runtime.py",
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+          "bytes": 16144
+        },
+        {
+          "path": "scripts/task_query.py",
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+          "bytes": 4584
+        }
+      ],
+      "offlineValidation": [
+        {
+          "source": "openfda",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        }
+      ],
+      "singleQuerySmokeTest": {
+        "skill": "drug-approval-search",
+        "request": {
+          "source": "openfda",
+          "operation": "search",
+          "params": {
+            "dataset": "drug-drugsfda",
+            "query": "openfda.generic_name:aspirin",
+            "limit": 1,
+            "offset": 0
+          }
+        },
+        "exitCode": 0,
+        "seconds": 2.19,
+        "status": "ok",
+        "records": 1,
+        "error": null,
+        "scope": "single public API query; not completeness or current-regulatory-status validation"
+      },
+      "baseFileManifestSha256": "d54abc3066ee73693aa7ecb95d31c32dbc66faf9d4b4beaed928ce2037c614fa",
+      "localRevision": "1.0.1-host-search.20261107",
+      "changedFiles": [
+        "SKILL.md",
+        "references/provenance.json",
+        "references/rule-01-tool-contract.md"
+      ],
+      "previousFileManifestSha256": "5d965420baaffca9ce26e6ca249d79d2f2700d7fb886d009dd70340e81724fd6",
+      "version": "1.0.1-host-search.20261107",
+      "previousCitationFileManifestSha256": "2506599cfc16dec69ae396b5559b88533d6279f11879aa91ee2bff6a4227374d",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "drug-label-search",
+      "title": "药品说明书",
+      "entrypoint": "atomic-skills/drug-label-search/SKILL.md",
+      "assessment": "规则驱动宿主搜索/读取；美国API脚本独立保留",
+      "boundary": "中国查询通过模型实际调用宿主搜索与阅读工具执行；随包脚本不提供中国数据库直连接口",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b7dbe01d2fed206444b7fe063c795e3f3f46e61a656e64979b8439d26b9de372",
+          "bytes": 6608
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "f1ed31e5030f96fb5c4960506461ba33715a23e259f68fed0344c14e11693a2e",
+          "bytes": 150
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "30b496f9bde543c60a2d78be6c7124fd98b2c5493653109bccc08de78d4d353c",
+          "bytes": 3350
+        },
+        {
+          "path": "references/query-contract.json",
+          "sha256": "51c00edbb9b07360a05057b509a0df5c9e094f22c22774ec553794a9ffa1dc86",
+          "bytes": 951
+        },
+        {
+          "path": "references/result-contract.md",
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+          "bytes": 1404
+        },
+        {
+          "path": "references/rule-01-tool-contract.md",
+          "sha256": "817e326a37174f81a80a2ac4c4b59a492b5c23b61fc7bb2303212e6eee5c9e0f",
+          "bytes": 2117
+        },
+        {
+          "path": "references/rule-02-medication-workflows.md",
+          "sha256": "00c3847f0e70dbb3036e379f1a1305ecef5a51bf2f1255440be1a8a23cfd3855",
+          "bytes": 1313
+        },
+        {
+          "path": "references/sources.json",
+          "sha256": "85a07ccca8e75267a08a370fdbbad1d31d546b21183148eb701319f5b45a9991",
+          "bytes": 1207
+        },
+        {
+          "path": "references/task-scope.json",
+          "sha256": "731fd26a31957cb6a36dccb3d627099327f3492b266531a28702d94294cd349e",
+          "bytes": 127
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+          "bytes": 121662
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+          "bytes": 182281
+        },
+        {
+          "path": "scripts/query.py",
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+          "bytes": 47782
+        },
+        {
+          "path": "scripts/runtime.py",
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+          "bytes": 16144
+        },
+        {
+          "path": "scripts/task_query.py",
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+          "bytes": 4584
+        }
+      ],
+      "offlineValidation": [
+        {
+          "source": "dailymed",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        },
+        {
+          "source": "dailymed",
+          "operation": "get",
+          "status": "valid",
+          "networkAccessed": false
+        }
+      ],
+      "singleQuerySmokeTest": {
+        "skill": "drug-label-search",
+        "request": {
+          "source": "dailymed",
+          "operation": "search",
+          "params": {
+            "drug_name": "olaparib",
+            "name_type": "both",
+            "page": 1,
+            "limit": 1
+          }
+        },
+        "exitCode": 0,
+        "seconds": 2.09,
+        "status": "ok",
+        "records": 1,
+        "error": null,
+        "scope": "single public API query; not completeness or current-regulatory-status validation"
+      },
+      "baseFileManifestSha256": "f86737af457431851185cf2721a3ba2c13252afd4d6dc72e62c8249c42d9e301",
+      "localRevision": "1.0.1-host-search.20261107",
+      "changedFiles": [
+        "SKILL.md",
+        "references/provenance.json",
+        "references/rule-01-tool-contract.md"
+      ],
+      "previousFileManifestSha256": "a3b544232a2cd5f4705bcce72f97b822d7fbb235eef0248706cfc2fb5c9553bc",
+      "version": "1.0.1-host-search.20261107",
+      "previousCitationFileManifestSha256": "e4d352ef119f96de1f1e27b1f3cb18d88eb9169803f91b07b698bb503aefea72",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-source-translate",
+      "title": "医学材料翻译",
+      "entrypoint": "atomic-skills/medical-source-translate/SKILL.md",
+      "assessment": "规则复用",
+      "boundary": "用于医学原文/表图；另加本项目术语表、双语定位及用户指定格式",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b7ecd5266ef4d7a09ff20894870e8799480c257c02c050b6f163a1e8828a0346",
+          "bytes": 4918
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "323f4fe4ae6cba67835c3608f0e6099ef72fdfb173bc688c8d7ba855309db361",
+          "bytes": 162
+        },
+        {
+          "path": "assets/coverage-ledger-template.json",
+          "sha256": "ccb146db0224ff7923eeed19e6ab7a0f821cfb1da3a8aacf6e9aa2423ada7d34",
+          "bytes": 80
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "5f7a0f0458469ab2a01dbb34b358ed6d0ab0ec0d7a5d27a52ddfa438cd46a795",
+          "bytes": 2441
+        },
+        {
+          "path": "references/rule-01-translation-quality.md",
+          "sha256": "fc8335d05726d7a44c5ff097ad5068a6ac3c7cbdc781e82349838512b51d2fd4",
+          "bytes": 5360
+        },
+        {
+          "path": "references/rule-02-text-type-rules.md",
+          "sha256": "d68dcbe18f6c7009086d1e7ed7c01c702eed87c30da6496d38edf960b4f2738f",
+          "bytes": 2344
+        },
+        {
+          "path": "references/rule-03-pdf-routing.md",
+          "sha256": "42ca34b94afd5b2e5d4d5c456f87615310f67c68161f8e68a659e232331b2926",
+          "bytes": 4558
+        },
+        {
+          "path": "references/rule-04-zh-en-academic.md",
+          "sha256": "473db5045480cfe3972ba6ad78c1d01c9181163d8c8426ea35272657248a086f",
+          "bytes": 4882
+        },
+        {
+          "path": "scripts/validate_translation_fidelity.py",
+          "sha256": "093251dee49dd28fa5d37e5f8c9262b0a50f40c3f0ac35db5ea30d0d5c56d4c5",
+          "bytes": 20460
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "localRevision": {
+        "version": "0.1.1-visual.20261109",
+        "date": "2026-11-09",
+        "reason": "共享来源索引及PDF图像读取状态同步；不扩展子任务职责"
+      },
+      "previousCitationFileManifestSha256": "2c1b847a9d61a934a042ec44e2518ad401662352ffe655877129937c1b5c2bc0",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-translation-review",
+      "title": "医学译文核查",
+      "entrypoint": "atomic-skills/medical-translation-review/SKILL.md",
+      "assessment": "规则及有限脚本",
+      "boundary": "忠实度规则可用；XML脚本不比较原文，不证明数字/术语/医学正确",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "20ca7a836ba41d55c8c78d648123e824126b9feb084602b64e255391dbf820a9",
+          "bytes": 5220
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "988f3e50c2a352502e030d2cc7b786ae48d3f9271627e07594eab237ff75ee80",
+          "bytes": 159
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "e0bc44a1ec6e3011f279f6fb6ddc691f60af4930dca7e877a1c7ac20f7997970",
+          "bytes": 2587
+        },
+        {
+          "path": "references/rule-01-translation-quality.md",
+          "sha256": "fe8042c4f6234b0ca158a815fc7e7ea9a6a89700201289b5f2bfe4e6995036b7",
+          "bytes": 6000
+        },
+        {
+          "path": "scripts/validate_translation_fidelity.py",
+          "sha256": "093251dee49dd28fa5d37e5f8c9262b0a50f40c3f0ac35db5ea30d0d5c56d4c5",
+          "bytes": 20460
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "dc200081d72b7a015afc3187548fc2baa2991d3a8a715ce37786c419d5cdca15",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-paper-search",
+      "title": "补充论文检索",
+      "entrypoint": "atomic-skills/medical-paper-search/SKILL.md",
+      "assessment": "按缺口使用",
+      "boundary": "文献不能替代法规、产品证书、原始验证报告",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3648a089c3eb376b1025093340fc282505fcc7209915b15217b1675284c243e2",
+          "bytes": 5045
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "133c074194a1bae75e7c1f36794d07ec8bd8203190d75260b791e050277e073b",
+          "bytes": 213
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "c3ac724e4021a2c028905beaa1c4e9ee79200601a1550280447fd68c5b8c06df",
+          "bytes": 3408
+        },
+        {
+          "path": "references/query-contract.json",
+          "sha256": "9704919c312a91903b780dd6ce7326689ad5d73b504558c2bd8c8d257da78866",
+          "bytes": 1527
+        },
+        {
+          "path": "references/result-contract.md",
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+          "bytes": 1404
+        },
+        {
+          "path": "references/rule-01-core-workflow.md",
+          "sha256": "b90d59851c75f641aaad3e133af4634b163bf7b0b29ed58b32b2652cb64784aa",
+          "bytes": 1185
+        },
+        {
+          "path": "references/rule-02-evidence-sources-and-appraisal.md",
+          "sha256": "cb85ae894d76ef312d341e9042f698177937e1c581137750439f9ab1efed18f2",
+          "bytes": 585
+        },
+        {
+          "path": "references/sources.json",
+          "sha256": "fe14f5f72e4e4094f4bac38faa6600b63f5904bf1cbeed290dfb84ce632629fa",
+          "bytes": 3313
+        },
+        {
+          "path": "references/task-scope.json",
+          "sha256": "7457e2b5e5cdb62f49490b0c0eb1844a08d6f6e76dd962718245238c76a9185f",
+          "bytes": 195
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+          "bytes": 121662
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+          "bytes": 182281
+        },
+        {
+          "path": "scripts/query.py",
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+          "bytes": 47782
+        },
+        {
+          "path": "scripts/runtime.py",
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+          "bytes": 16144
+        },
+        {
+          "path": "scripts/task_query.py",
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+          "bytes": 4584
+        }
+      ],
+      "offlineValidation": [
+        {
+          "source": "pubmed",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        },
+        {
+          "source": "europe-pmc",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        },
+        {
+          "source": "pubtator3",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        }
+      ],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "bcdfd160ff148706fa067a53ad2a5b6ccda2aed3dca3c4243e577f1d8df728d1",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-fulltext-locate",
+      "title": "论文全文定位",
+      "entrypoint": "atomic-skills/medical-fulltext-locate/SKILL.md",
+      "assessment": "按缺口使用",
+      "boundary": "只处理同篇文献；不当作任意注册资料PDF或OCR读取工具",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "23f231c42c053510bbdf1820e8fdbc048552c8c285d0408de92a491719cafe2b",
+          "bytes": 5355
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "7789a51bb11eec977e6578928b7d9dd1282d2a60040ddee8c034320a3375753c",
+          "bytes": 170
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "73d1c7961b3c2e14c2198dfd780e2c258dd3f142c0e1e4e0cc9dafe447678f9e",
+          "bytes": 3015
+        },
+        {
+          "path": "references/query-contract.json",
+          "sha256": "4ed287d8a88ced1d81d60fc557e7b9c7633f279efa1339587f220bad9f6c0cb9",
+          "bytes": 1443
+        },
+        {
+          "path": "references/result-contract.md",
+          "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+          "bytes": 1404
+        },
+        {
+          "path": "references/rule-01-pdf-routing.md",
+          "sha256": "6ff0a1c5d678d85d7c292e56191e461b75de7fc8ea4d8b11c86d96b166cfcb92",
+          "bytes": 1286
+        },
+        {
+          "path": "references/source-index-contract.md",
+          "sha256": "ffc6874dc3b4fa290bcf1e716a0e75b8bee4c011fe5f2810585502ad734b3735",
+          "bytes": 4853
+        },
+        {
+          "path": "references/sources.json",
+          "sha256": "ea3b2c975124d49db4979fedcc26bfc53cb33704fb90bdf87a8c68d58a4a8da3",
+          "bytes": 3286
+        },
+        {
+          "path": "references/task-scope.json",
+          "sha256": "ca9a60d900461444a788248e681ded2134a5d710e85ee8fdf535fcd6be851f6b",
+          "bytes": 206
+        },
+        {
+          "path": "scripts/providers/evidence.py",
+          "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+          "bytes": 121662
+        },
+        {
+          "path": "scripts/providers/science.py",
+          "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+          "bytes": 182281
+        },
+        {
+          "path": "scripts/query.py",
+          "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+          "bytes": 47782
+        },
+        {
+          "path": "scripts/runtime.py",
+          "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+          "bytes": 16144
+        },
+        {
+          "path": "scripts/task_query.py",
+          "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+          "bytes": 4584
+        }
+      ],
+      "offlineValidation": [
+        {
+          "source": "pmc-oa",
+          "operation": "metadata",
+          "status": "valid",
+          "networkAccessed": false
+        },
+        {
+          "source": "ncbi-id-converter",
+          "operation": "convert",
+          "status": "valid",
+          "networkAccessed": false
+        },
+        {
+          "source": "europe-pmc",
+          "operation": "search",
+          "status": "valid",
+          "networkAccessed": false
+        }
+      ],
+      "singleQuerySmokeTest": null,
+      "localRevision": {
+        "version": "0.1.1-visual.20261109",
+        "date": "2026-11-09",
+        "reason": "共享来源索引及PDF图像读取状态同步；不扩展子任务职责"
+      },
+      "previousCitationFileManifestSha256": "77c2ded8dce9df6a333a17750441a645f4767ac68428c2127aedb9d925f8b330",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-evidence-extract",
+      "title": "论文与指南证据提取",
+      "entrypoint": "atomic-skills/medical-evidence-extract/SKILL.md",
+      "assessment": "按缺口使用",
+      "boundary": "现有范围限论文/指南；注册技术要求、标签和CMC报告字段由父Skill定义",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9026f92e4b77c154690494a4b1e075278b7805c17ec5f4bc1a24e5dfd0df4470",
+          "bytes": 4985
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "3a92916cd4e1c1311c085f28aff6555e5761924da93c560cb6bc2f48d8f45dc0",
+          "bytes": 171
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "01c27039c5aff87055f1e422aa66eda690f5a86e37e57c05e79424eec1b5a716",
+          "bytes": 3390
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "sha256": "63665ca4022899caf5f55d9976d192ad38d7d4e4e03be35651158c62d55b3251",
+          "bytes": 1328
+        },
+        {
+          "path": "references/rule-02-evidence-sources-and-appraisal.md",
+          "sha256": "545af1f0204a478da176a5400cb22938e5ed1697b7b76f723ffce74f5b4a36ca",
+          "bytes": 870
+        },
+        {
+          "path": "references/source-index-contract.md",
+          "sha256": "ffc6874dc3b4fa290bcf1e716a0e75b8bee4c011fe5f2810585502ad734b3735",
+          "bytes": 4853
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "localRevision": {
+        "version": "0.1.1-visual.20261109",
+        "date": "2026-11-09",
+        "reason": "共享来源索引及PDF图像读取状态同步；不扩展子任务职责"
+      },
+      "previousCitationFileManifestSha256": "fc7263c76cfbc5c060c50a489b6e4a1a92f2e8c7f64013e22103ccdd8f8c2ae5",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-evidence-appraise",
+      "title": "研究证据适用性",
+      "entrypoint": "atomic-skills/medical-evidence-appraise/SKILL.md",
+      "assessment": "按缺口使用",
+      "boundary": "判断研究方法/外推；不能代替CMC方法学技术审核或法规效力判断",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c708991c56a48d9adf34eae6186424d6a74b0e8006b642e3831c3cc8daff865a",
+          "bytes": 4541
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "42a3e717f118951aa21952784e2ccdeb0d178991c6d822c42d5c1185d6467edb",
+          "bytes": 222
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "9a1986ba0b37d54e7d5e21ea338ca03496d13e21de3b72ce7a2ea4fe73c4011f",
+          "bytes": 3230
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "sha256": "db8f7b3509a211e774205a095113f17c67d68ec98c496657fef0be78c4b38df7",
+          "bytes": 17393
+        },
+        {
+          "path": "references/rule-02-evidence-sources-and-appraisal.md",
+          "sha256": "01571cecc124ef5d570ee1090ca38281fbf6ab684e607faffdac1e959163cf19",
+          "bytes": 5247
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "ed62d1b44e357f201f454b5e14bb323ebcc6df29c46172736046d92afa758d62",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "medical-evidence-synthesis",
+      "title": "多来源医学证据综合",
+      "entrypoint": "atomic-skills/medical-evidence-synthesis/SKILL.md",
+      "assessment": "按缺口使用",
+      "boundary": "对齐医学证据与冲突；不通过多数票决定法规效力或标准替代链",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d49e4eda1d24cf7c0d9bcb2dd93d1b4e1537e7a754fb1e90dbce9923dc70c4c4",
+          "bytes": 4434
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "971c6448e6195602c1c66cbba49c83d57c8c012ed52a77e6fef11bc63dc71005",
+          "bytes": 213
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "34525ae7386af7b11b68741fdfd084a179bcacf934495afa897c12e097befe1c",
+          "bytes": 2833
+        },
+        {
+          "path": "references/rule-01-article-type-playbooks.md",
+          "sha256": "fc0713c3ad6f262b69101ad7a9714ca5384f1904649f11c31ea7f2f72fd7056f",
+          "bytes": 2659
+        },
+        {
+          "path": "references/rule-02-synthesis-and-visualization.md",
+          "sha256": "5176ebf5db13fbd015c9c87ed62082d3b6b78f4c9e65505a81c757774eaa2863",
+          "bytes": 616
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "3c791c3f9b32d8d7d5057663b0cdda1e8509abde05c9a12250d8f9f770a2984d",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "research-protocol-review",
+      "title": "临床方案一致性",
+      "entrypoint": "atomic-skills/research-protocol-review/SKILL.md",
+      "assessment": "条件复用",
+      "boundary": "仅临床方案相关支线；不是器械产品技术要求或药学验证报告审核器",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8b8c51f7e497358a538d71fcd267000074dd371d7b161dc63793172c322b27d5",
+          "bytes": 4517
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "a36470dd823b24ea73318b36c65cac591e5638c5bc3deea5bf4411497a3daf5c",
+          "bytes": 168
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "d65f49cb19fc1ff9cbf6cb83f00335c9d3ae1d650c75b735f403cd7ef67cf692",
+          "bytes": 2135
+        },
+        {
+          "path": "references/rule-01-protocol-design-workflow.md",
+          "sha256": "0bc330aaf9629a9afdc41cae6290bf63f9ab87e3d741117d2bb597d2c57a45fa",
+          "bytes": 3471
+        },
+        {
+          "path": "references/rule-02-observational-and-rwd-design.md",
+          "sha256": "7fd681b0a3d426e8afd59f10b568595da15fde2b4d23c602cc00a16a6264081b",
+          "bytes": 1674
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "e764bdb4d316b0d72ae9c81e3abfed3120ec41329bdea1df341a1a789d6fef61",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "research-reporting-check",
+      "title": "研究报告完整性",
+      "entrypoint": "atomic-skills/research-reporting-check/SKILL.md",
+      "assessment": "条件复用",
+      "boundary": "按STARD/CONSORT等适用报告规范；不能替代注册目录或证明研究已执行",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8f27bdab1877c0b9c0c1d796a8265c9c9c199880283ebf142791115986bb8a63",
+          "bytes": 4374
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "f41af752c7713f57f3440cb8405b275acadcfab62e47343c3acc47ba90eb9556",
+          "bytes": 213
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "c23be12844a6e2013b014b87f4142309a67236a72697d045ad07a88a10860085",
+          "bytes": 2052
+        },
+        {
+          "path": "references/rule-01-ethics-data-governance-reporting.md",
+          "sha256": "48b40d66ab98aeb1b4f2000895fd17870e126f012a72ba76d4ab7066548f4aaf",
+          "bytes": 2668
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousCitationFileManifestSha256": "8e47bcb4ef50b0a54bcfc9fa789c1093b9f01c71072be346480d2bd8aa0805e8",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "feishu-document-authoring",
+      "title": "飞书报告交付",
+      "entrypoint": "atomic-skills/feishu-document-authoring/SKILL.md",
+      "assessment": "条件复用",
+      "boundary": "仅用户要求飞书时；不能替代Word修订/批注和原格式保留",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5fc1d1ae88475711675de9de6fd220f582d3c56697bae913e62f5de9a47bc89b",
+          "bytes": 4673
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "c2862599495bcc8c0119205adf62894eae7bae57469ee3d270b47ef1d0d1c7fe",
+          "bytes": 220
+        },
+        {
+          "path": "references/delivery-contract.md",
+          "sha256": "f6a5d38385ff2a4e34cb3fa9a3fdf76b6cdebc0f235e5e3d2158268d83b1dc70",
+          "bytes": 2449
+        },
+        {
+          "path": "references/feishu-and-visuals.md",
+          "sha256": "dd4d2ca2740be0a4c3efe51269650313d0c79f872f79378d9dc55b78d24ec3d2",
+          "bytes": 5010
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "2e46bbddc48a3faf8eb15bf293bf7603342b89a8b05e9934f56186beac8b2c5e",
+          "bytes": 2288
+        },
+        {
+          "path": "references/related-feishu-rules.md",
+          "sha256": "45c0ea07427a7e4af7974aec10d09b24828471d6e90e1534b34f3e2ad9054079",
+          "bytes": 2538
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousFiles": [
+        {
+          "path": "SKILL.md",
+          "sha256": "370c86fdbf511fa641c030c640484e4dac14030c2efbc6164bbf5680cacacb1e",
+          "bytes": 2937
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "c2862599495bcc8c0119205adf62894eae7bae57469ee3d270b47ef1d0d1c7fe",
+          "bytes": 220
+        },
+        {
+          "path": "references/delivery-contract.md",
+          "sha256": "d5fd0c7ae13241b205b2b7e66e181bb56bc7a92958d859b2a849503d8809f381",
+          "bytes": 2376
+        },
+        {
+          "path": "references/feishu-and-visuals.md",
+          "sha256": "dd4d2ca2740be0a4c3efe51269650313d0c79f872f79378d9dc55b78d24ec3d2",
+          "bytes": 5010
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "6458aa76d60fa9275fb684827839867dbe1ded7441a0ec9f946a3a8e98aeee3b",
+          "bytes": 1644
+        },
+        {
+          "path": "references/related-feishu-rules.md",
+          "sha256": "45c0ea07427a7e4af7974aec10d09b24828471d6e90e1534b34f3e2ad9054079",
+          "bytes": 2538
+        }
+      ],
+      "version": "1.0.3-task-delivery.20261110",
+      "localRevision": "1.0.3-task-delivery.20261110",
+      "unchangedFromExtractedChild": false,
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md",
+        "references/provenance.json"
+      ],
+      "source_files_byte_identical": false,
+      "previousCitationFileManifestSha256": "ba7fbaf95ecec90a7e0bcd4acd070ef94dda1b508f7fc8f4816fa88af33abac2",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "cde-public-info-search",
+      "title": "CDE公开信息查询",
+      "entrypoint": "atomic-skills/cde-public-info-search/SKILL.md",
+      "version": "0.1.3",
+      "assessment": "按当前授权调用computer_use_tool完成CDE官方表单查询、翻页与结果导出",
+      "boundary": "仅官方来源；保留空白列并校验分页；遇登录或验证码停止受影响操作",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "507fbfa4bf1b1e9af9493cc12aeafdda0f4a44b0a70fde1c041ceecfecb86d67",
+          "bytes": 7635
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "db926b8e86cb98978ffdc234aaa1dd88a0b3fa958eb571256089a3edd1089114",
+          "bytes": 372
+        },
+        {
+          "path": "references/computer-use-query.md",
+          "sha256": "634141059c7311a31083b91f6574bbaeb54bfca8cccaef46e902cc6deae05976",
+          "bytes": 5638
+        },
+        {
+          "path": "references/official-sources.json",
+          "sha256": "d5cee532300007aa3dd8d67292e586790cb7f95cd7269e65fd6ea6d874561881",
+          "bytes": 3441
+        },
+        {
+          "path": "references/query-contract.md",
+          "sha256": "3a542faa8f1820e128ff490cc59135044927dc3d5b1f966cd7576cc1819a0aa4",
+          "bytes": 7378
+        },
+        {
+          "path": "scripts/query_plan.py",
+          "sha256": "bf5032badb45913b2c6a80bbca7534865c1f6732b3157c26b628bfbeb0c5036b",
+          "bytes": 7272
+        },
+        {
+          "path": "scripts/validate_browser_result.py",
+          "sha256": "045c59ec277e433e0813d1c66130488dd3be50ff209db4d0203945aa6a2562b0",
+          "bytes": 6708
+        }
+      ],
+      "previousFileManifestSha256": "30ed10ef38be7282d6a4b1004d718fb80990e9650d2143232dde769b4abbf68c",
+      "changedFiles": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/computer-use-query.md",
+        "references/official-sources.json",
+        "references/query-contract.md",
+        "scripts/query_plan.py",
+        "scripts/validate_browser_result.py"
+      ],
+      "localRevision": "0.1.3",
+      "sourceReleaseId": "cde-public-info-search@0.1.3",
+      "previousCitationFileManifestSha256": "f34e09912338121127f5330d48768d30a154460931380c4972cd3a8c2c0035c4",
+      "citationPolicyVersion": "2026-11-10.2"
+    },
+    {
+      "name": "answer-data-chart",
+      "title": "审核结果精确数据图表",
+      "entrypoint": "atomic-skills/answer-data-chart/SKILL.md",
+      "assessment": "既有子Skill原样复用；主流程定义审核场景触发与载体交付",
+      "boundary": "按核对后的台账生成精确图表；原生ECharts须当前宿主明确支持，配置不等于已展示图形",
+      "sourceSnapshot": "2026-11-05",
+      "sourceSkill": "doubao-visualization",
+      "unchangedFromExtractedChild": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "810fea5913fc016ef30063d53c84d6e1ce9c066a6b4a7c0ad2940a9dcf547bba",
+          "bytes": 5480
+        },
+        {
+          "path": "agents/doubao.yaml",
+          "sha256": "9ed81928674fd97fbe791b0cac7053e2cdb2e07156bc8522a23d271aceed98ca",
+          "bytes": 196
+        },
+        {
+          "path": "references/delivery-contract.md",
+          "sha256": "38a8ecbfcd90030490aa449ae229bfe2f19a1706b587e72b7c4978ca1bbbc988",
+          "bytes": 2477
+        },
+        {
+          "path": "references/echarts-option-spec.md",
+          "sha256": "7c2c01fd96b21a06169a73262fae3f3aad145a0a1c5074602984c1c0fd57c5bc",
+          "bytes": 16208
+        },
+        {
+          "path": "references/echarts-source.md",
+          "sha256": "c63448b0c7f5b8c29bb66ad51429c5c7eb5f825956dd3e9092f181c474ab5c3e",
+          "bytes": 781
+        },
+        {
+          "path": "references/echarts-web-pc-gauge-reference.md",
+          "sha256": "23a768b7b35577beebb746030edeb74c8a551f15cfebd35a6076c0367b599cbe",
+          "bytes": 4467
+        },
+        {
+          "path": "references/echarts-web-pc-spec.md",
+          "sha256": "f2e5714ab885b4419f197fc706f4d110cb41d3e06a7f72e0ba4ac7f7bae6057d",
+          "bytes": 18669
+        },
+        {
+          "path": "references/echarts-web-pc-sunburst-reference.md",
+          "sha256": "ab2d27f4d018ef4e7ccc590a5af93f0e4e2c3bb0011cba08dd6a9063bbe6c9a0",
+          "bytes": 10126
+        },
+        {
+          "path": "references/mode-echarts.md",
+          "sha256": "451020e7d9b4596163d27b262041684f25fcac1e6df4f087a3835967c82beb8a",
+          "bytes": 5569
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "ecb9b06b16953d36d00b6fe7a35a07d76bbe42237c8a81b32c0f56b3b1d30bc9",
+          "bytes": 4096
+        },
+        {
+          "path": "references/visual-value.md",
+          "sha256": "1f564ae33d1f83ddd7aaa7316fe56b7841bd92e53b3f55f548f6a1dfe42f5550",
+          "bytes": 3666
+        }
+      ],
+      "offlineValidation": [],
+      "singleQuerySmokeTest": null,
+      "previousFiles": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e1dd73b35923cc82f659fee7ea76238f64c63a0920a165f3f37c2a9480dd7bb1",
+          "bytes": 3770
+        },
+        {
+          "path": "agents/doubao.yaml",
+          "sha256": "9ed81928674fd97fbe791b0cac7053e2cdb2e07156bc8522a23d271aceed98ca",
+          "bytes": 196
+        },
+        {
+          "path": "references/delivery-contract.md",
+          "sha256": "0dffecb207a7adc5d8a11d3aacb3927482234bf4cbb568ccb8e30b6a3fd451c3",
+          "bytes": 2456
+        },
+        {
+          "path": "references/echarts-option-spec.md",
+          "sha256": "7c2c01fd96b21a06169a73262fae3f3aad145a0a1c5074602984c1c0fd57c5bc",
+          "bytes": 16208
+        },
+        {
+          "path": "references/echarts-source.md",
+          "sha256": "c63448b0c7f5b8c29bb66ad51429c5c7eb5f825956dd3e9092f181c474ab5c3e",
+          "bytes": 781
+        },
+        {
+          "path": "references/echarts-web-pc-gauge-reference.md",
+          "sha256": "23a768b7b35577beebb746030edeb74c8a551f15cfebd35a6076c0367b599cbe",
+          "bytes": 4467
+        },
+        {
+          "path": "references/echarts-web-pc-spec.md",
+          "sha256": "f2e5714ab885b4419f197fc706f4d110cb41d3e06a7f72e0ba4ac7f7bae6057d",
+          "bytes": 18669
+        },
+        {
+          "path": "references/echarts-web-pc-sunburst-reference.md",
+          "sha256": "ab2d27f4d018ef4e7ccc590a5af93f0e4e2c3bb0011cba08dd6a9063bbe6c9a0",
+          "bytes": 10126
+        },
+        {
+          "path": "references/mode-echarts.md",
+          "sha256": "451020e7d9b4596163d27b262041684f25fcac1e6df4f087a3835967c82beb8a",
+          "bytes": 5569
+        },
+        {
+          "path": "references/provenance.json",
+          "sha256": "5f99b724c614f58d76b1fba923295c4032192e1fd5e96eb65218c4d0b37e5f02",
+          "bytes": 3451
+        },
+        {
+          "path": "references/visual-value.md",
+          "sha256": "1f564ae33d1f83ddd7aaa7316fe56b7841bd92e53b3f55f548f6a1dfe42f5550",
+          "bytes": 3666
+        }
+      ],
+      "version": "1.0.4-task-delivery.20261110",
+      "localRevision": "1.0.4-task-delivery.20261110",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md",
+        "references/provenance.json"
+      ],
+      "source_files_byte_identical": false,
+      "baseReleaseId": "answer-data-chart@1.0.3-visual-value.20261109",
+      "baseArtifactSha256": "11af62dfd21ef730a3f1338cb916f72c9595157926325073176de504ba97be8f",
+      "previousCitationFileManifestSha256": "76f362b6d02a6cb4108c6ac6c56a71618815cc54d2f15f8cb3986f66984e3beb",
+      "citationPolicyVersion": "2026-11-10.2"
+    }
+  ],
+  "citationPolicyVersion": "2026-11-10.2"
+}

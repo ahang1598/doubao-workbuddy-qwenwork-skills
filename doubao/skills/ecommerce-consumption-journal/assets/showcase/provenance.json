@@ -1,0 +1,53 @@
+{
+  "type": "rendered-ui-showcase-with-synthetic-data",
+  "created_date": "2026-11-03",
+  "ui": "Actual browser screenshots and a downloaded canvas PNG export of the bundled paper-keepsake framework, rendered with synthetic data. Not AI-generated interface mockups.",
+  "synthetic_data": true,
+  "data_description": "Fictional shopping preferences and 17 invented orders spanning 2016–2026, authored solely for README illustration. Synthetic service/source cards demonstrate non-photographic media. No actual account, order export, purchase amount or private photograph is used.",
+  "product_images": {
+    "synthetic": true,
+    "created_with": "OpenAI image_gen built-in tool",
+    "purpose": "Fictional product props for the README showcase only, not purchase evidence or platform images.",
+    "prompt_template": "Use case: product-mockup. Create ONE photorealistic studio product photograph for a clearly fictional shopping-journal README demonstration. Subject: {subject} Centered three-quarter view, off-white seamless background, subtle realistic contact shadow, natural side daylight, refined e-commerce editorial photography, realistic fabric/material texture, ample clean margin, square composition. No people, no private content, no brand, no logo, no watermark, no prices, no text or captions. This is fictional illustration only, not a real platform purchase or receipt.",
+    "subjects": [
+      "An original unbranded small sage-green ceramic desk lamp with a cream linen shade, switched on, warm light.",
+      "An original unbranded green-and-cream checkerboard crochet shoulder bag with a simple green strap, complete bag.",
+      "An original unbranded warm taupe upholstered dining/desk chair with rounded backrest and walnut wood legs, complete chair.",
+      "An original unbranded pale-yellow tiny pet vest with simple lavender daisy motifs, neatly laid out, no animal present."
+    ]
+  },
+  "runtime_rule": "Real journal projects must use images from the actual order, the verified matching product page/specification, or authorized photographs of that same product. Never substitute generated or similar products for order evidence.",
+  "capture_note": "Current preview-*.png captures are from the verified local paper-keepsake preview. The older JPGs and share.png remain as historical design resources and are not current UI screenshots. No capture demonstrates real-account collection or a complete live-platform test.",
+  "images": [
+    {
+      "path": "preview-home.png",
+      "role": "Homepage with title, photos and short narrative",
+      "sha256": "342dce4f18e75bfcfa738e90eb4e1659c1095b1485931e6300178f6fe4b74c54"
+    },
+    {
+      "path": "preview-folder.png",
+      "role": "Interactive tabbed stage archive",
+      "sha256": "632a76a063f9a7c9f0acab52c31ce6a704f84b98e1c620748a825e838a7e1cbe"
+    },
+    {
+      "path": "preview-calendar.png",
+      "role": "Compact calendar and selected-day details",
+      "sha256": "6176949888bacdcadacf9547576b9baf91d368418d08b730c36814d5f6c784ef"
+    },
+    {
+      "path": "preview-plans.png",
+      "role": "Source-linked editable plan seeds",
+      "sha256": "9fcc87e30fb87765701b170343f2d910914bd76ce586e15d913cd952dead65c6"
+    },
+    {
+      "path": "preview-share.png",
+      "role": "Actual downloaded 1080x1440 canvas export",
+      "sha256": "40fa066e931c8b580b37ebb4b7fbfca20354dde8aeff9fa3a8ac4f7e20aaa3a1"
+    },
+    {
+      "path": "preview-mobile.png",
+      "role": "390px mobile layout",
+      "sha256": "a1c7a83b6be4224217cbb700953ee8269be593ccad11d8841d39121130b067af"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Skill runtime artifacts
+*.zip
+.idea/
+__pycache__/
+*/__pycache__/
+*.pyc
+.aime/.setup_status
+temp_data/
+*/temp_data/
+.DS_Store
+node_modules/
+*/node_modules/
+*.part
+npm-debug.log*

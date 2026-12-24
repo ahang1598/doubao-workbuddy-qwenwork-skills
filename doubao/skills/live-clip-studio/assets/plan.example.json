@@ -1,0 +1,17 @@
+{
+  "source": "直播素材.mp4",
+  "transcript": "transcript.json",
+  "transcript_corrected": "transcript_corrected.json",
+  "segments": [
+    {"start": 12.00, "end": 15.60, "label": "价格钩子（约3s，加速后）"},
+    {"start": 28.00, "end": 31.60, "label": "卖点1-面料"},
+    {"start": 40.00, "end": 42.70, "label": "卖点2-版型"},
+    {"start": 52.00, "end": 55.00, "label": "卖点3-穿搭+行动引导"}
+  ],
+  "cover": "cover.jpg",
+  "ending": "ending.jpg",
+  "bgm": "bgm.mp3",
+  "mosaic_regions": [
+    {"start": 12.20, "end": 13.00, "x": 60, "y": 1500, "w": 320, "h": 140}
+  ]
+}

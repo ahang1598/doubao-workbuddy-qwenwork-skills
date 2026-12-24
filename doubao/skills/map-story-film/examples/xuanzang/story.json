@@ -1,0 +1,327 @@
+{
+  "title": "玄奘西行",
+  "subtitle": "一个人走过的十七年",
+  "kind": "journey",
+  "theme": "ink",
+  "person": {
+    "name": "玄奘",
+    "token": "奘",
+    "color": "red"
+  },
+  "age": false,
+  "labels": {
+    "liangzhou": "right",
+    "guazhou": "bottom",
+    "yiwu": "right",
+    "quzhi": "bottom",
+    "suye": "top",
+    "fanyanna": "left",
+    "jiabishi": "bottom",
+    "qusha": "left",
+    "yutian": "bottom",
+    "dunhuang": "top"
+  },
+  "refs": [
+    "《大唐大慈恩寺三藏法师传》卷一至卷六",
+    "《大唐西域记》",
+    "《西游记》第十二、九十八、一百回"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "show": [
+        "changan",
+        "nalanda"
+      ],
+      "frame": [
+        "changan",
+        "nalanda",
+        "samojian"
+      ],
+      "lines": [
+        "你以为唐僧是拿着通关文牒出发的？",
+        "史书里，他是违禁私自出境的"
+      ],
+      "card": {
+        "type": "quote",
+        "text": [
+          "冒越宪章",
+          "私往天竺"
+        ],
+        "src": "玄奘《于阗上表》",
+        "seal": "表",
+        "line": 2
+      }
+    },
+    {
+      "type": "title"
+    },
+    {
+      "type": "map",
+      "year": {
+        "year": 629,
+        "era": "贞观三年",
+        "note": "时年二十六"
+      },
+      "show": [
+        "changan"
+      ],
+      "minKm": 900,
+      "notes": [
+        {
+          "at": "changan",
+          "text": "有诏不许，唯法师不屈",
+          "line": 2
+        }
+      ],
+      "lines": [
+        "贞观三年，玄奘上表请求西行",
+        "朝廷不许，同伴都退了",
+        "只有他不肯放弃"
+      ],
+      "card": {
+        "type": "portrait",
+        "image": "xuanzang_tnm",
+        "cap": "玄奘负笈图（后人所绘）",
+        "cap2": "东京国立博物馆藏"
+      }
+    },
+    {
+      "type": "map",
+      "go": [
+        "changan",
+        "liangzhou"
+      ],
+      "notes": [
+        {
+          "at": "liangzhou",
+          "text": "禁约百姓不许出蕃",
+          "line": 1
+        }
+      ],
+      "lines": [
+        "当时朝廷禁止百姓出境",
+        "到了凉州，都督李大亮逼他回京"
+      ]
+    },
+    {
+      "type": "map",
+      "go": [
+        "liangzhou",
+        "guazhou"
+      ],
+      "lines": [
+        "他昼伏夜行，逃到瓜州",
+        "追捕公文随后也到了瓜州",
+        "州吏李昌当面把公文撕了"
+      ],
+      "card": {
+        "type": "quote",
+        "text": [
+          "有僧字玄奘",
+          "欲入西蕃",
+          "所在州县",
+          "宜严候捉"
+        ],
+        "src": "凉州访牒（《慈恩传》卷一）",
+        "seal": "牒",
+        "line": 2
+      }
+    },
+    {
+      "type": "map",
+      "go": [
+        "guazhou",
+        "mohe",
+        "yiwu"
+      ],
+      "key": [
+        "mohe"
+      ],
+      "accent": true,
+      "custom": "thirst",
+      "lines": [
+        "出了玉门关，前面是莫贺延碛",
+        "长八百余里，没有飞鸟，没有水草",
+        "他迷了路，又失手打翻水袋",
+        "四夜五日，滴水未进"
+      ]
+    },
+    {
+      "type": "map",
+      "go": [
+        "yiwu",
+        "gaochang"
+      ],
+      "lines": [
+        "高昌王麹文泰扣下他，不放他走",
+        "他绝食三天，国王才放行",
+        "还写了二十四封信，请沿途照应"
+      ],
+      "card": {
+        "type": "info",
+        "title": "高昌王赠送",
+        "lines": [
+          "黄金一百两",
+          "银钱三万",
+          "绫绢五百匹",
+          "马三十匹、手力二十五人"
+        ],
+        "line": 3
+      },
+      "year": false
+    },
+    {
+      "type": "map",
+      "go": [
+        "gaochang",
+        "quzhi",
+        "daqingchi",
+        "suye"
+      ],
+      "key": [
+        "tianshan"
+      ],
+      "lines": [
+        "翻越凌山，七天才走出冰雪",
+        "同行的人冻死了十之三四",
+        "到素叶城，见到突厥叶护可汗"
+      ],
+      "year": false
+    },
+    {
+      "type": "map",
+      "go": [
+        "suye",
+        "samojian",
+        "fuhe",
+        "fanyanna",
+        "jiabishi",
+        "nalanda"
+      ],
+      "key": [
+        "daxueshan"
+      ],
+      "lines": [
+        "再往西到飒秣建，又南下翻大雪山",
+        "进入印度，终于到了那烂陀"
+      ],
+      "year": false
+    },
+    {
+      "type": "map",
+      "show": [
+        "nalanda"
+      ],
+      "minKm": 1200,
+      "lines": [
+        "那烂陀寺常住僧人上万",
+        "他拜戒贤法师为师，学了五年"
+      ],
+      "card": {
+        "type": "quote",
+        "text": [
+          "僧徒主客",
+          "常有万人"
+        ],
+        "src": "《慈恩传》卷三",
+        "seal": "寺"
+      },
+      "year": false
+    },
+    {
+      "type": "map",
+      "go": [
+        "nalanda",
+        "jiabishi",
+        "congling",
+        "qusha",
+        "yutian"
+      ],
+      "lines": [
+        "学成东归，翻过葱岭到于阗",
+        "他上表自陈当年私自出境",
+        "太宗回信：速来相见"
+      ],
+      "card": {
+        "type": "quote",
+        "text": [
+          "可即速来",
+          "与朕相见"
+        ],
+        "src": "唐太宗敕（《慈恩传》卷五）",
+        "seal": "敕",
+        "line": 3
+      },
+      "year": false
+    },
+    {
+      "type": "map",
+      "year": {
+        "year": 645,
+        "era": "贞观十九年",
+        "month": "正月"
+      },
+      "go": [
+        "yutian",
+        "dunhuang",
+        "changan"
+      ],
+      "accent": true,
+      "lines": [
+        "贞观十九年正月，回到长安",
+        "带回经书六百五十七部，二十匹马驮"
+      ]
+    },
+    {
+      "type": "compare",
+      "left": "《西游记》",
+      "right": "史书",
+      "rows": [
+        [
+          "出发",
+          "皇帝赐通关文牒",
+          "朝廷不许，私自出境"
+        ],
+        [
+          "路程",
+          "十万八千里",
+          "去程五万余里"
+        ],
+        [
+          "时间",
+          "十四年",
+          "十七年"
+        ],
+        [
+          "带回",
+          "五千零四十八卷",
+          "六百五十七部"
+        ]
+      ],
+      "lines": [
+        "小说里，皇帝亲手送他通关文牒",
+        "说路有十万八千里",
+        "走了十四年，史书里是十七年",
+        "取回的经书，数也对不上"
+      ]
+    },
+    {
+      "type": "stat",
+      "value": "12500",
+      "unit": "公里",
+      "label": "史书记下的这些地方，直线相连",
+      "km": "journey",
+      "trail": "all",
+      "side": "right",
+      "lines": [
+        "这些地方直线相连，约12500公里",
+        "他实际走过的路，远比这长"
+      ]
+    },
+    {
+      "type": "end",
+      "ask": "如果是你，会在哪一站回头？"
+    }
+  ]
+}

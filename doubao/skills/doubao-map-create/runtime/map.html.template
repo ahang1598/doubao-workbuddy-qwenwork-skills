@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-capture-state="loading" data-map-height-policy="__MAP_CREATE_HEIGHT_MODE__" style="__MAP_CREATE_HEIGHT_STYLE__">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>__MAP_CREATE_TITLE__</title>
+<style>__MAP_CREATE_LOADING_CSS__</style></head>
+<body>__MAP_CREATE_LOADING_SHELL__
+<script id="map-create-manifest" type="application/json">__MAP_CREATE_MANIFEST__</script>
+<script>
+(() => {
+window.mapCreateEntryTime={time:performance.now(),date:Date.now(),stage:'bootstrap'};
+window.mapCreateLoadAttempt=1;
+window.mapCreateEntryFailed=function(node){
+ if(node.dataset.mapCreateCancelled==='true'||window.mapCreateBootstrapStart)return;
+ const n=+(node.dataset.retry||0);
+ if(n<2&&!document.documentElement.dataset.captureError)setTimeout(()=>{if(!window.mapCreateBootstrapStart&&!document.documentElement.dataset.captureError)replace(n+1)},500*2**n);
+ else fail('BOOTSTRAP_LOAD_FAILED');
+};
+function fail(code){
+ if(window.mapCreateFail){void window.mapCreateFail(code,'地图启动资源无法加载');return}
+ document.documentElement.dataset.captureError=code;
+ document.documentElement.dataset.captureState='error';
+ entryState('error','地图暂时无法加载','CDN 资源获取失败，请重新加载。');
+ document.getElementById('map-loading-retry').hidden=false;
+}
+function entryState(state,title,message){const mask=document.getElementById('map-loading');mask.dataset.state=state;mask.setAttribute('role',state==='error'?'alert':'status');mask.setAttribute('aria-busy',String(state!=='error'));document.getElementById('map-loading-title').textContent=title;document.getElementById('map-loading-message').textContent=message}
+function arm(){clearTimeout(window.mapCreateBootstrapDeadline);window.mapCreateBootstrapDeadline=setTimeout(()=>{if(document.documentElement.dataset.captureState==='loading')fail('BOOTSTRAP_TIMEOUT')},60000)}
+function replace(n){const old=document.querySelector('script[data-map-create-entry]'),next=document.createElement('script');for(const a of old.attributes)next.setAttribute(a.name,a.value);old.dataset.mapCreateCancelled='true';old.remove();next.dataset.retry=n;document.body.append(next)}
+document.getElementById('map-loading-retry').onclick=()=>{delete document.documentElement.dataset.captureError;document.documentElement.dataset.captureState='loading';document.getElementById('map-loading-retry').hidden=true;entryState('loading','正在重新加载地图','正在重新连接，请稍候。');arm();replace(0)};
+arm();
+})();
+</script>
+<script data-map-create-entry src="__MAP_CREATE_BOOTSTRAP_URL__" integrity="__MAP_CREATE_BOOTSTRAP_INTEGRITY__" crossorigin="anonymous" async onerror="window.mapCreateEntryFailed(this)"></script>
+</body></html>

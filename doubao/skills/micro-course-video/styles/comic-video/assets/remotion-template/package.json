@@ -1,0 +1,23 @@
+{
+  "name": "comic-video-render",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compositions": "remotion compositions src/index.ts --props=input-props.json",
+    "render": "remotion render src/index.ts HistoryComic --codec=h264 --audio-codec=aac",
+    "still": "remotion still src/index.ts HistoryComic"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.520",
+    "@remotion/fonts": "4.0.520",
+    "@remotion/media": "4.0.520",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.520"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "typescript": "5.7.3"
+  }
+}

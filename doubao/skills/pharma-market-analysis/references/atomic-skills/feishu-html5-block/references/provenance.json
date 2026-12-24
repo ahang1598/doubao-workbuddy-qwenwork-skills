@@ -1,0 +1,31 @@
+{
+  "snapshot": "2026-11-05",
+  "origin": "extracted",
+  "note": "保留相关规范与运行资源；飞书/renderer 按宿主适配，关联父流程的默认文种不提升为全局要求。",
+  "files": [
+    {
+      "source": "新增子skills-20261105/来源/doubao-product-analysis_20261105_145913_000/references/feishu-and-visuals.md",
+      "target": "references/feishu-and-visuals.md",
+      "sha256": "9b2415cab91d63081f644bb5c98e72e33434a408f2e5f249282bc89402ae0c5d",
+      "materialized_sha256": "dd4d2ca2740be0a4c3efe51269650313d0c79f872f79378d9dc55b78d24ec3d2"
+    }
+  ],
+  "adaptations": [
+    {
+      "date": "2026-11-09",
+      "scope": "一种正式载体；中间文件内部使用；额外交付仅按明确要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ],
+      "scriptsAndAssetsUnchanged": true
+    }
+  ],
+  "localRevision": "1.0.1-single-output.20261109",
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

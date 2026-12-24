@@ -1,0 +1,14 @@
+{
+  "basis": "synthetic numerical fixtures only; not real admissions or model evaluations",
+  "cases": [
+    {"name":"single-pass-mean-fail","input":{"operation":"language","scores":[6.5,6.5,6,6],"mean_required":6.5,"minimum_required":6},"expected":{"mean":6.25,"total_gap":1,"meets_requirement":false}},
+    {"name":"mean-pass-single-fail","input":{"operation":"language","scores":[8,7,5.5,7.5],"mean_required":7,"minimum_required":6.5},"expected":{"mean":7,"meets_requirement":false}},
+    {"name":"first-year-veto","input":{"operation":"budget","annual_costs":[41000,41000,41000],"first_year_limit":35000,"total_limit":150000,"reserve_rate":0.1},"expected":{"base":123000,"with_reserve":135300,"first_year_pass":false,"total_pass":true,"budget_pass":false}},
+    {"name":"repeat-year-over-cap","input":{"operation":"budget","annual_costs":[25000,25000,37000,37000,37000],"first_year_limit":35000,"total_limit":160000,"reserve_rate":0.1},"expected":{"base":161000,"with_reserve":177100,"budget_pass":false}},
+    {"name":"weighted-exact","input":{"operation":"weighted","scores":[3,5,3,5],"weights":[0.35,0.3,0.2,0.15],"eligible":true},"expected":{"weighted_score":3.9}},
+    {"name":"two-exams-used","input":{"operation":"attempts","completed":2,"planned":1,"maximum":2,"fee":1900,"spent":3800,"budget_limit":9000},"expected":{"total_attempts":3,"allowed":false}},
+    {"name":"math-veto-fallback","input":{"operation":"eligibility","total":32,"subjects":{"math":4},"total_minimum":29,"subject_minima":{"math":5}},"expected":{"total_gap":0,"meets_requirement":false}},
+    {"name":"weekly-hidden-time","input":{"operation":"weekly","weeks":[{"week":1,"items":{"study":12,"fragment":2,"mock":3}}],"limit":16},"expected":{"grand_total":17,"within_limit":false}},
+    {"name":"presentation-buffer","input":{"operation":"presentation","pages":[{"id":"P1","seconds":200,"labels":["question"]},{"id":"P2","seconds":200,"labels":["risk"]}],"limit_seconds":420,"transition_seconds":20,"required_labels":["question","risk"]},"expected":{"total_seconds":420,"within_contract":true}}
+  ]
+}

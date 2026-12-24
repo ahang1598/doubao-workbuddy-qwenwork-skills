@@ -1,0 +1,62 @@
+{
+  "task": "insurance-payment-rule-search",
+  "engine": "insurance",
+  "kinds": [
+    "catalog",
+    "rule"
+  ],
+  "operations": {
+    "search": {
+      "required": [
+        "operation",
+        "q",
+        "kind"
+      ],
+      "optional": [
+        "region",
+        "insurance_type",
+        "service_date",
+        "source_id",
+        "limit",
+        "offset"
+      ],
+      "example": {
+        "operation": "search",
+        "q": "限定支付",
+        "kind": "catalog",
+        "limit": 5
+      }
+    },
+    "get_record": {
+      "required": [
+        "operation",
+        "record_id"
+      ],
+      "example_shape": {
+        "operation": "get_record",
+        "record_id": "use-an-id-from-search"
+      }
+    },
+    "list_sources": {
+      "required": [
+        "operation",
+        "kind"
+      ],
+      "optional": [
+        "q",
+        "region",
+        "insurance_type",
+        "service_date",
+        "source_id",
+        "limit",
+        "offset"
+      ]
+    },
+    "status": {
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  "snapshot_only": true
+}

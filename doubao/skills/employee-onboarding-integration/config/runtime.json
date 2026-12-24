@@ -1,0 +1,188 @@
+{
+  "skill_id": "employee-onboarding-integration",
+  "case_type": "workflow-operations",
+  "primary_artifact": "onboarding_integration_pack",
+  "default_mode": "direct",
+  "internal_contract": {
+    "schema_version": "onboarding-2.0",
+    "states": [
+      "ready",
+      "degraded",
+      "intake_required",
+      "confirmation_required",
+      "routed",
+      "stopped"
+    ],
+    "route_fields": [
+      "selected_skill",
+      "intent",
+      "route_status"
+    ],
+    "capability_fields": [
+      "allowed",
+      "missing",
+      "blocked_slots"
+    ],
+    "never_render_as_user_body": true
+  },
+  "user_visible_contract": {
+    "required_sections": [
+      "current_judgment",
+      "time_basis",
+      "phase_plan",
+      "dependency_readiness",
+      "accountability",
+      "risks_and_unknowns",
+      "communication_previews"
+    ],
+    "forbidden_terms": [
+      "selected_skill",
+      "artifact_state",
+      "delivery_tier",
+      "permission_status",
+      "blocked_slots",
+      "Hard Gate",
+      "Claim ledger",
+      "payload",
+      "schema"
+    ],
+    "self_contained": true,
+    "business_language_only": true
+  },
+  "delivery_tiers": {
+    "direct": {
+      "target_chars": 1800,
+      "target_output_tokens": 900,
+      "required_slots": [
+        "answer",
+        "dependency_readiness",
+        "evidence_gap",
+        "next_action"
+      ]
+    },
+    "brief": {
+      "target_chars": 4200,
+      "target_output_tokens": 2200,
+      "required_slots": [
+        "summary",
+        "phase_plan",
+        "dependency_ledger",
+        "risks",
+        "unknowns",
+        "next_steps"
+      ]
+    },
+    "full": {
+      "target_chars": 8200,
+      "target_output_tokens": 4300,
+      "required_slots": [
+        "summary",
+        "time_basis",
+        "phase_plan",
+        "dependency_ledger",
+        "accountability",
+        "risks",
+        "unknowns",
+        "communication_previews"
+      ]
+    }
+  },
+  "intake": {
+    "blocking": [
+      "accepted_status_and_source",
+      "employee_role_team_anchor",
+      "start_date_or_window"
+    ],
+    "time_basis": [
+      "current_date",
+      "start_date",
+      "snapshot_date"
+    ],
+    "max_clarifying_questions": 3
+  },
+  "dependency_policy": {
+    "source_states": [
+      "not_started",
+      "requested",
+      "scheduled",
+      "approved",
+      "in_transit",
+      "delivered",
+      "verified",
+      "blocked"
+    ],
+    "business_ready_state": "verified",
+    "completion_evidence_required": true,
+    "completion_evidence_must_match_dependency_type_and_employee": true,
+    "hard_dependency_fallback_required": true,
+    "requested_scheduled_approved_in_transit_are_not_ready": true
+  },
+  "byod_policy": {
+    "default_allowed": false,
+    "requires": [
+      "formal_byod_policy",
+      "device_admission_rules",
+      "remote_access_rules"
+    ],
+    "source_evidence_required": true,
+    "fallback": "non_sensitive_offline_activities_only"
+  },
+  "date_policy": {
+    "format": "YYYY-MM-DD",
+    "planning_clock": "snapshot_date",
+    "current_date_must_equal_snapshot_date": true
+  },
+  "communication_policy": {
+    "audiences": [
+      "employee",
+      "manager",
+      "buddy",
+      "hr",
+      "it_admin"
+    ],
+    "full_tier_requires_all_audiences": true,
+    "preview_status": "preview_only"
+  },
+  "people_policy": {
+    "observable_behavior_only": true,
+    "protected_attributes_forbidden": true,
+    "unsupported_dates_or_probabilities_forbidden": true,
+    "organizational_blockers_are_not_employee_failures": true,
+    "formal_performance_decision": false
+  },
+  "deterministic_tool": {
+    "path": "scripts/runtime_tool.py",
+    "compute_command": "python scripts/runtime_tool.py compute --input {input} --full-out {full} --compact-out {compact}",
+    "validate_command": "python scripts/runtime_tool.py validate --full {full} --compact {compact}",
+    "lint_command": "python scripts/runtime_tool.py lint-body --input {body}",
+    "assert_eval_command": "python scripts/runtime_tool.py assert-eval --evals {evals} --case-id {case_id} --response {response}",
+    "permission": "execute_readonly",
+    "execution_required": false,
+    "on_unavailable": "apply_same_rules_manually_and_continue",
+    "claim_execution_only_with_evidence": true,
+    "on_validation_failure": "block_release"
+  },
+  "side_effect_policy": {
+    "default": "preview_only",
+    "automatic_account_creation": false,
+    "automatic_ordering": false,
+    "automatic_sending": false,
+    "require_permission": true,
+    "require_second_confirmation": true,
+    "claim_completion_without_evidence": false
+  },
+  "partial_failure_policy": {
+    "continue_completed_scope": true,
+    "show_business_impact_not_debug_log": true
+  },
+  "search_runtime": {
+    "default": "off",
+    "public_search_cannot_replace_private_hr_or_it_data": true,
+    "official_public_requirements_only_when_material": true
+  },
+  "loading_profile": {
+    "root_first": true,
+    "references_on_demand": true,
+    "never_preload_evals": true
+  }
+}

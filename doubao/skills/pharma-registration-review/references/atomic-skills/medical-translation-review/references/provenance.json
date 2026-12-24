@@ -1,0 +1,48 @@
+{
+  "catalog_id": "E10",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-translation",
+      "alias": "trans",
+      "title": "医学翻译",
+      "file": "references/translation-quality.md",
+      "line": 5,
+      "end_line": 13,
+      "quote": "## 高风险绑定\n\n逐项确认原文实体仍与正确结果绑定：\n\n- 药物 ↔ 剂量/途径/频次；\n- 人群/亚组 ↔ 样本量/效应量；\n- 结局 ↔ 时间点/比较组/置信区间；\n- 解剖部位 ↔ 侧别/尺寸/阳性阴性；\n- 事件 ↔ 发生时间/严重性/因果判断。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353066512642"
+    },
+    {
+      "skill": "doubao-medical-literature-translation",
+      "alias": "trans",
+      "title": "医学翻译",
+      "file": "SKILL.md",
+      "line": 128,
+      "end_line": 132,
+      "quote": "只有命令退出码为 0、报告 `valid=true` 且逐段双语高风险核对完成，门槛 A 才通过。脚本通过不证明全文完整或医学质量；范围与缺口必须根据实际读取和交付情况如实说明。\n\n## 6. 写入飞书\n\n只有交付模式为 `feishu` 时才创建一个飞书文档。论文片段、短论文和快速翻译默认不得因为“看起来更正式”而自动创建文档；但用户明确要求飞书/文档产物时必须创建：",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353066512642"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-translation",
+      "file": "references/translation-quality.md",
+      "line": 1,
+      "end_line": 89,
+      "sha256": "fe744409bc079f353e40b7f6e126387b5acd4eca1f743d006e6bb06bb5bf899b"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。",
+    "2026-11-10：区分已有译文核查与全文翻译XML流程；按用户载体实际交付报告，进度不等于完成；保留原医学高风险核对规则。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,5522 @@
+{
+  "brand-ink-open": {
+    "sourceFrames": 104,
+    "events": "描形、字标落定、读态、退出",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 74,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 24
+          },
+          {
+            "at": 52,
+            "source": 64
+          },
+          {
+            "at": 66,
+            "source": 96
+          },
+          {
+            "at": 73,
+            "source": 103
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 104,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 103,
+            "source": 103
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 128,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 88,
+            "source": 88
+          },
+          {
+            "at": 112,
+            "source": 88
+          },
+          {
+            "at": 120,
+            "source": 96
+          },
+          {
+            "at": 127,
+            "source": 103
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 88
+  },
+  "crane-rise-reveal": {
+    "sourceFrames": 165,
+    "events": "特写、拉升、状态改变、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 115,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 24
+          },
+          {
+            "at": 78,
+            "source": 126
+          },
+          {
+            "at": 102,
+            "source": 150
+          },
+          {
+            "at": 114,
+            "source": 164
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 165,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 150,
+            "source": 150
+          },
+          {
+            "at": 164,
+            "source": 164
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 189,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 150,
+            "source": 150
+          },
+          {
+            "at": 164,
+            "source": 164
+          },
+          {
+            "at": 188,
+            "source": 164
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 164
+  },
+  "letterspace-materialize": {
+    "sourceFrames": 105,
+    "events": "准备、同步描画、收笔、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 75,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 16
+          },
+          {
+            "at": 48,
+            "source": 68
+          },
+          {
+            "at": 62,
+            "source": 82
+          },
+          {
+            "at": 74,
+            "source": 104
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 105,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 16
+          },
+          {
+            "at": 68,
+            "source": 68
+          },
+          {
+            "at": 82,
+            "source": 82
+          },
+          {
+            "at": 104,
+            "source": 104
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 129,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 16
+          },
+          {
+            "at": 68,
+            "source": 68
+          },
+          {
+            "at": 82,
+            "source": 82
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 128,
+            "source": 104
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 104
+  },
+  "text-as-mask": {
+    "sourceFrames": 165,
+    "events": "标题、蓄势、穿字、内景、接管",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 103,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 18
+          },
+          {
+            "at": 26,
+            "source": 48
+          },
+          {
+            "at": 62,
+            "source": 104
+          },
+          {
+            "at": 88,
+            "source": 138
+          },
+          {
+            "at": 102,
+            "source": 164
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 165,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 18
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 138,
+            "source": 138
+          },
+          {
+            "at": 164,
+            "source": 164
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 189,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 18
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 138,
+            "source": 138
+          },
+          {
+            "at": 164,
+            "source": 164
+          },
+          {
+            "at": 188,
+            "source": 164
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 164
+  },
+  "brace-expand": {
+    "sourceFrames": 120,
+    "events": "出现、展开、文案建立、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 86,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 14
+          },
+          {
+            "at": 37,
+            "source": 44
+          },
+          {
+            "at": 71,
+            "source": 84
+          },
+          {
+            "at": 85,
+            "source": 119
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 120,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 44,
+            "source": 44
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 119,
+            "source": 119
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 144,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 44,
+            "source": 44
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 119,
+            "source": 119
+          },
+          {
+            "at": 143,
+            "source": 119
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 119
+  },
+  "lead-word-zoom-assemble": {
+    "sourceFrames": 84,
+    "events": "首词、回位、组装、阅读、冲出",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 73,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 12
+          },
+          {
+            "at": 24,
+            "source": 30
+          },
+          {
+            "at": 48,
+            "source": 54
+          },
+          {
+            "at": 60,
+            "source": 71
+          },
+          {
+            "at": 72,
+            "source": 83
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 84,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 54,
+            "source": 54
+          },
+          {
+            "at": 71,
+            "source": 71
+          },
+          {
+            "at": 83,
+            "source": 83
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 108,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 54,
+            "source": 54
+          },
+          {
+            "at": 65,
+            "source": 65
+          },
+          {
+            "at": 89,
+            "source": 65
+          },
+          {
+            "at": 95,
+            "source": 71
+          },
+          {
+            "at": 107,
+            "source": 83
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 65
+  },
+  "marker-underline-title": {
+    "sourceFrames": 75,
+    "events": "标题、停顿、划线、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 54,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 28,
+            "source": 32
+          },
+          {
+            "at": 38,
+            "source": 42
+          },
+          {
+            "at": 53,
+            "source": 74
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 75,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 32,
+            "source": 32
+          },
+          {
+            "at": 42,
+            "source": 42
+          },
+          {
+            "at": 74,
+            "source": 74
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 99,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 32,
+            "source": 32
+          },
+          {
+            "at": 42,
+            "source": 42
+          },
+          {
+            "at": 74,
+            "source": 74
+          },
+          {
+            "at": 98,
+            "source": 74
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 74
+  },
+  "paper-title-card": {
+    "sourceFrames": 55,
+    "events": "字标、下划线、阅读、退出",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 55,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 34,
+            "source": 34
+          },
+          {
+            "at": 46,
+            "source": 46
+          },
+          {
+            "at": 54,
+            "source": 54
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 55,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 34,
+            "source": 34
+          },
+          {
+            "at": 46,
+            "source": 46
+          },
+          {
+            "at": 54,
+            "source": 54
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 79,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 34,
+            "source": 34
+          },
+          {
+            "at": 42,
+            "source": 42
+          },
+          {
+            "at": 66,
+            "source": 42
+          },
+          {
+            "at": 70,
+            "source": 46
+          },
+          {
+            "at": 78,
+            "source": 54
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 42
+  },
+  "pill-chip-slot-cycle-handled": {
+    "sourceFrames": 150,
+    "events": "保持各次槽位切换与词长变化",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 117,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 30
+          },
+          {
+            "at": 48,
+            "source": 60
+          },
+          {
+            "at": 72,
+            "source": 90
+          },
+          {
+            "at": 96,
+            "source": 120
+          },
+          {
+            "at": 116,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 60,
+            "source": 60
+          },
+          {
+            "at": 90,
+            "source": 90
+          },
+          {
+            "at": 120,
+            "source": 120
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 60,
+            "source": 60
+          },
+          {
+            "at": 90,
+            "source": 90
+          },
+          {
+            "at": 120,
+            "source": 120
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "title-demote-to-label": {
+    "sourceFrames": 246,
+    "events": "首标题降格、内容、换段、第二标题与结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 179,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 26
+          },
+          {
+            "at": 70,
+            "source": 94
+          },
+          {
+            "at": 92,
+            "source": 122
+          },
+          {
+            "at": 136,
+            "source": 186
+          },
+          {
+            "at": 162,
+            "source": 220
+          },
+          {
+            "at": 178,
+            "source": 245
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 246,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 94,
+            "source": 94
+          },
+          {
+            "at": 122,
+            "source": 122
+          },
+          {
+            "at": 186,
+            "source": 186
+          },
+          {
+            "at": 220,
+            "source": 220
+          },
+          {
+            "at": 245,
+            "source": 245
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 270,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 94,
+            "source": 94
+          },
+          {
+            "at": 122,
+            "source": 122
+          },
+          {
+            "at": 186,
+            "source": 186
+          },
+          {
+            "at": 220,
+            "source": 220
+          },
+          {
+            "at": 245,
+            "source": 245
+          },
+          {
+            "at": 269,
+            "source": 245
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 245
+  },
+  "text-on-path": {
+    "sourceFrames": 160,
+    "events": "路径推进、摆正、图表、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 127,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 12
+          },
+          {
+            "at": 56,
+            "source": 72
+          },
+          {
+            "at": 80,
+            "source": 98
+          },
+          {
+            "at": 112,
+            "source": 136
+          },
+          {
+            "at": 126,
+            "source": 159
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 160,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 98,
+            "source": 98
+          },
+          {
+            "at": 136,
+            "source": 136
+          },
+          {
+            "at": 159,
+            "source": 159
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 184,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 98,
+            "source": 98
+          },
+          {
+            "at": 136,
+            "source": 136
+          },
+          {
+            "at": 159,
+            "source": 159
+          },
+          {
+            "at": 183,
+            "source": 159
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 159
+  },
+  "word-relay-geometry": {
+    "sourceFrames": 180,
+    "events": "三词接力；保留几何变化与交接",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 132,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 37,
+            "source": 56
+          },
+          {
+            "at": 61,
+            "source": 80
+          },
+          {
+            "at": 77,
+            "source": 116
+          },
+          {
+            "at": 107,
+            "source": 148
+          },
+          {
+            "at": 131,
+            "source": 179
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 56,
+            "source": 56
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 116,
+            "source": 116
+          },
+          {
+            "at": 148,
+            "source": 148
+          },
+          {
+            "at": 179,
+            "source": 179
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 204,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 56,
+            "source": 56
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 116,
+            "source": 116
+          },
+          {
+            "at": 148,
+            "source": 148
+          },
+          {
+            "at": 179,
+            "source": 179
+          },
+          {
+            "at": 203,
+            "source": 179
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 179
+  },
+  "contact-shadow-lift": {
+    "sourceFrames": 150,
+    "events": "扫描两张后选中第三张",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 104,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 16
+          },
+          {
+            "at": 32,
+            "source": 50
+          },
+          {
+            "at": 58,
+            "source": 86
+          },
+          {
+            "at": 88,
+            "source": 122
+          },
+          {
+            "at": 103,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 16
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 122,
+            "source": 122
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 16
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 122,
+            "source": 122
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "card-stack": {
+    "sourceFrames": 150,
+    "events": "层叠、展开、重点抬起、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 115,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 48,
+            "source": 64
+          },
+          {
+            "at": 80,
+            "source": 102
+          },
+          {
+            "at": 98,
+            "source": 120
+          },
+          {
+            "at": 114,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 102,
+            "source": 102
+          },
+          {
+            "at": 120,
+            "source": 120
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 102,
+            "source": 102
+          },
+          {
+            "at": 120,
+            "source": 120
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "product-card-progressive-assemble": {
+    "sourceFrames": 172,
+    "events": "容器、内容装配、价格、按钮、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 133,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 54,
+            "source": 62
+          },
+          {
+            "at": 92,
+            "source": 112
+          },
+          {
+            "at": 116,
+            "source": 145
+          },
+          {
+            "at": 132,
+            "source": 171
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 172,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 62,
+            "source": 62
+          },
+          {
+            "at": 112,
+            "source": 112
+          },
+          {
+            "at": 145,
+            "source": 145
+          },
+          {
+            "at": 171,
+            "source": 171
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 196,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 62,
+            "source": 62
+          },
+          {
+            "at": 112,
+            "source": 112
+          },
+          {
+            "at": 145,
+            "source": 145
+          },
+          {
+            "at": 171,
+            "source": 171
+          },
+          {
+            "at": 195,
+            "source": 171
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 171
+  },
+  "radial-wave": {
+    "sourceFrames": 114,
+    "events": "触发、径向传播、落定、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 89,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 16
+          },
+          {
+            "at": 56,
+            "source": 76
+          },
+          {
+            "at": 76,
+            "source": 96
+          },
+          {
+            "at": 88,
+            "source": 113
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 114,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 16
+          },
+          {
+            "at": 76,
+            "source": 76
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 113,
+            "source": 113
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 138,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 16
+          },
+          {
+            "at": 76,
+            "source": 76
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 113,
+            "source": 113
+          },
+          {
+            "at": 137,
+            "source": 113
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 113
+  },
+  "row-embed": {
+    "sourceFrames": 68,
+    "events": "表格、逐行落位、最后一行、收束",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 62,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 12
+          },
+          {
+            "at": 40,
+            "source": 46
+          },
+          {
+            "at": 56,
+            "source": 62
+          },
+          {
+            "at": 61,
+            "source": 67
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 68,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 46,
+            "source": 46
+          },
+          {
+            "at": 62,
+            "source": 62
+          },
+          {
+            "at": 67,
+            "source": 67
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 92,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 46,
+            "source": 46
+          },
+          {
+            "at": 62,
+            "source": 62
+          },
+          {
+            "at": 67,
+            "source": 67
+          },
+          {
+            "at": 91,
+            "source": 67
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 67
+  },
+  "wireframe-draw-on": {
+    "sourceFrames": 150,
+    "events": "边线、结构、填充扫描、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 111,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 30
+          },
+          {
+            "at": 68,
+            "source": 88
+          },
+          {
+            "at": 94,
+            "source": 118
+          },
+          {
+            "at": 110,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 88,
+            "source": 88
+          },
+          {
+            "at": 118,
+            "source": 118
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 88,
+            "source": 88
+          },
+          {
+            "at": 118,
+            "source": 118
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "doc-park-left-pill-deal": {
+    "sourceFrames": 174,
+    "events": "文档、泊位、分发、落定、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 135,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 38
+          },
+          {
+            "at": 58,
+            "source": 74
+          },
+          {
+            "at": 98,
+            "source": 126
+          },
+          {
+            "at": 122,
+            "source": 154
+          },
+          {
+            "at": 134,
+            "source": 173
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 38,
+            "source": 38
+          },
+          {
+            "at": 74,
+            "source": 74
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 154,
+            "source": 154
+          },
+          {
+            "at": 173,
+            "source": 173
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 198,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 38,
+            "source": 38
+          },
+          {
+            "at": 74,
+            "source": 74
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 154,
+            "source": 154
+          },
+          {
+            "at": 173,
+            "source": 173
+          },
+          {
+            "at": 197,
+            "source": 173
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 173
+  },
+  "autolayout-gap-dial": {
+    "sourceFrames": 150,
+    "events": "准备、回收、张开、回调、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 103,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 22
+          },
+          {
+            "at": 18,
+            "source": 32
+          },
+          {
+            "at": 54,
+            "source": 78
+          },
+          {
+            "at": 86,
+            "source": 116
+          },
+          {
+            "at": 102,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 32,
+            "source": 32
+          },
+          {
+            "at": 78,
+            "source": 78
+          },
+          {
+            "at": 116,
+            "source": 116
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 32,
+            "source": 32
+          },
+          {
+            "at": 78,
+            "source": 78
+          },
+          {
+            "at": 116,
+            "source": 116
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "panel-to-canvas": {
+    "sourceFrames": 150,
+    "events": "面板、对象移交、落位、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 107,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 20
+          },
+          {
+            "at": 58,
+            "source": 84
+          },
+          {
+            "at": 90,
+            "source": 124
+          },
+          {
+            "at": 106,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 20,
+            "source": 20
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 124,
+            "source": 124
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 20,
+            "source": 20
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 124,
+            "source": 124
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "diagram-cascade": {
+    "sourceFrames": 180,
+    "events": "提示、一级、二级、末级、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 147,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 30
+          },
+          {
+            "at": 62,
+            "source": 78
+          },
+          {
+            "at": 102,
+            "source": 126
+          },
+          {
+            "at": 130,
+            "source": 158
+          },
+          {
+            "at": 146,
+            "source": 179
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 78,
+            "source": 78
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 158,
+            "source": 158
+          },
+          {
+            "at": 179,
+            "source": 179
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 204,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 78,
+            "source": 78
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 158,
+            "source": 158
+          },
+          {
+            "at": 179,
+            "source": 179
+          },
+          {
+            "at": 203,
+            "source": 179
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 179
+  },
+  "type-and-filter": {
+    "sourceFrames": 73,
+    "events": "焦点、输入、筛选、点击反馈",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 69,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 10
+          },
+          {
+            "at": 38,
+            "source": 42
+          },
+          {
+            "at": 54,
+            "source": 58
+          },
+          {
+            "at": 68,
+            "source": 72
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 73,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 10
+          },
+          {
+            "at": 42,
+            "source": 42
+          },
+          {
+            "at": 58,
+            "source": 58
+          },
+          {
+            "at": 72,
+            "source": 72
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 97,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 10
+          },
+          {
+            "at": 42,
+            "source": 42
+          },
+          {
+            "at": 58,
+            "source": 58
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 96,
+            "source": 72
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 72
+  },
+  "picker-carousel-feature-cycle": {
+    "sourceFrames": 108,
+    "events": "保留五次吸附；长词使用讲解节奏",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 88,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 18
+          },
+          {
+            "at": 28,
+            "source": 36
+          },
+          {
+            "at": 42,
+            "source": 54
+          },
+          {
+            "at": 56,
+            "source": 72
+          },
+          {
+            "at": 70,
+            "source": 90
+          },
+          {
+            "at": 87,
+            "source": 107
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 108,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 18
+          },
+          {
+            "at": 36,
+            "source": 36
+          },
+          {
+            "at": 54,
+            "source": 54
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 90,
+            "source": 90
+          },
+          {
+            "at": 107,
+            "source": 107
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 132,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 18
+          },
+          {
+            "at": 36,
+            "source": 36
+          },
+          {
+            "at": 54,
+            "source": 54
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 90,
+            "source": 90
+          },
+          {
+            "at": 107,
+            "source": 107
+          },
+          {
+            "at": 131,
+            "source": 107
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 107
+  },
+  "hashtag-to-pill-materialize": {
+    "sourceFrames": 120,
+    "events": "输入、确认、实体化、移交、揭示",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 85,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 8
+          },
+          {
+            "at": 31,
+            "source": 33
+          },
+          {
+            "at": 39,
+            "source": 48
+          },
+          {
+            "at": 49,
+            "source": 66
+          },
+          {
+            "at": 63,
+            "source": 80
+          },
+          {
+            "at": 66,
+            "source": 83
+          },
+          {
+            "at": 84,
+            "source": 119
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 120,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 8
+          },
+          {
+            "at": 33,
+            "source": 33
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 66,
+            "source": 66
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 83,
+            "source": 83
+          },
+          {
+            "at": 119,
+            "source": 119
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 144,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 8
+          },
+          {
+            "at": 33,
+            "source": 33
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 66,
+            "source": 66
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 83,
+            "source": 83
+          },
+          {
+            "at": 119,
+            "source": 119
+          },
+          {
+            "at": 143,
+            "source": 119
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 119
+  },
+  "before-after-slider-scrub": {
+    "sourceFrames": 150,
+    "events": "蓄势、甩动、回弹、比较、慢扫、落定、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 105,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 14
+          },
+          {
+            "at": 22,
+            "source": 26
+          },
+          {
+            "at": 34,
+            "source": 38
+          },
+          {
+            "at": 44,
+            "source": 56
+          },
+          {
+            "at": 80,
+            "source": 104
+          },
+          {
+            "at": 86,
+            "source": 110
+          },
+          {
+            "at": 104,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 38,
+            "source": 38
+          },
+          {
+            "at": 56,
+            "source": 56
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 110,
+            "source": 110
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 38,
+            "source": 38
+          },
+          {
+            "at": 56,
+            "source": 56
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 110,
+            "source": 110
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "unit-dot-swarm-regroup": {
+    "sourceFrames": 192,
+    "events": "保留三次分组与数量关系",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 151,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 24
+          },
+          {
+            "at": 42,
+            "source": 62
+          },
+          {
+            "at": 74,
+            "source": 100
+          },
+          {
+            "at": 106,
+            "source": 136
+          },
+          {
+            "at": 132,
+            "source": 166
+          },
+          {
+            "at": 150,
+            "source": 191
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 192,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 62,
+            "source": 62
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 136,
+            "source": 136
+          },
+          {
+            "at": 166,
+            "source": 166
+          },
+          {
+            "at": 191,
+            "source": 191
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 216,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 62,
+            "source": 62
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 136,
+            "source": 136
+          },
+          {
+            "at": 166,
+            "source": 166
+          },
+          {
+            "at": 191,
+            "source": 191
+          },
+          {
+            "at": 215,
+            "source": 191
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 191
+  },
+  "axis-rescale-shock": {
+    "sourceFrames": 168,
+    "events": "初轴、常规值、异常值、重标度、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 127,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 14
+          },
+          {
+            "at": 50,
+            "source": 70
+          },
+          {
+            "at": 72,
+            "source": 96
+          },
+          {
+            "at": 108,
+            "source": 136
+          },
+          {
+            "at": 126,
+            "source": 167
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 168,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 70,
+            "source": 70
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 136,
+            "source": 136
+          },
+          {
+            "at": 167,
+            "source": 167
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 192,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 70,
+            "source": 70
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 136,
+            "source": 136
+          },
+          {
+            "at": 167,
+            "source": 167
+          },
+          {
+            "at": 191,
+            "source": 167
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 167
+  },
+  "timeline-travel": {
+    "sourceFrames": 160,
+    "events": "轴、推进、急停、注释、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 119,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 12
+          },
+          {
+            "at": 70,
+            "source": 104
+          },
+          {
+            "at": 80,
+            "source": 114
+          },
+          {
+            "at": 104,
+            "source": 142
+          },
+          {
+            "at": 118,
+            "source": 159
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 160,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 114,
+            "source": 114
+          },
+          {
+            "at": 142,
+            "source": 142
+          },
+          {
+            "at": 159,
+            "source": 159
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 184,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 104,
+            "source": 104
+          },
+          {
+            "at": 114,
+            "source": 114
+          },
+          {
+            "at": 142,
+            "source": 142
+          },
+          {
+            "at": 159,
+            "source": 159
+          },
+          {
+            "at": 183,
+            "source": 159
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 159
+  },
+  "basic-3d-scene": {
+    "sourceFrames": 225,
+    "events": "缩短各站停留，保留站间飞行",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 159,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 16,
+            "source": 36
+          },
+          {
+            "at": 44,
+            "source": 64
+          },
+          {
+            "at": 60,
+            "source": 96
+          },
+          {
+            "at": 92,
+            "source": 128
+          },
+          {
+            "at": 108,
+            "source": 158
+          },
+          {
+            "at": 140,
+            "source": 190
+          },
+          {
+            "at": 158,
+            "source": 224
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 225,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 36,
+            "source": 36
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 128,
+            "source": 128
+          },
+          {
+            "at": 158,
+            "source": 158
+          },
+          {
+            "at": 190,
+            "source": 190
+          },
+          {
+            "at": 224,
+            "source": 224
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 249,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 36,
+            "source": 36
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 128,
+            "source": 128
+          },
+          {
+            "at": 158,
+            "source": 158
+          },
+          {
+            "at": 190,
+            "source": 190
+          },
+          {
+            "at": 224,
+            "source": 224
+          },
+          {
+            "at": 248,
+            "source": 224
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 224
+  },
+  "multiplane": {
+    "sourceFrames": 165,
+    "events": "分层移动、前景定位、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 125,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 6
+          },
+          {
+            "at": 88,
+            "source": 122
+          },
+          {
+            "at": 110,
+            "source": 144
+          },
+          {
+            "at": 124,
+            "source": 164
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 165,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 6
+          },
+          {
+            "at": 122,
+            "source": 122
+          },
+          {
+            "at": 144,
+            "source": 144
+          },
+          {
+            "at": 164,
+            "source": 164
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 189,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 6
+          },
+          {
+            "at": 122,
+            "source": 122
+          },
+          {
+            "at": 144,
+            "source": 144
+          },
+          {
+            "at": 164,
+            "source": 164
+          },
+          {
+            "at": 188,
+            "source": 164
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 164
+  },
+  "exploded-view": {
+    "sourceFrames": 170,
+    "events": "整体、拆开、观察、合体、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 111,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 24
+          },
+          {
+            "at": 42,
+            "source": 64
+          },
+          {
+            "at": 60,
+            "source": 108
+          },
+          {
+            "at": 94,
+            "source": 146
+          },
+          {
+            "at": 110,
+            "source": 169
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 170,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 108,
+            "source": 108
+          },
+          {
+            "at": 146,
+            "source": 146
+          },
+          {
+            "at": 169,
+            "source": 169
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 194,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 108,
+            "source": 108
+          },
+          {
+            "at": 146,
+            "source": 146
+          },
+          {
+            "at": 169,
+            "source": 169
+          },
+          {
+            "at": 193,
+            "source": 169
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 169
+  },
+  "bullet-time-freeze-orbit": {
+    "sourceFrames": 170,
+    "events": "建立、冻结环绕、观察、返回、续动",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 139,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 36,
+            "source": 46
+          },
+          {
+            "at": 62,
+            "source": 72
+          },
+          {
+            "at": 70,
+            "source": 84
+          },
+          {
+            "at": 92,
+            "source": 106
+          },
+          {
+            "at": 122,
+            "source": 144
+          },
+          {
+            "at": 138,
+            "source": 169
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 170,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 46,
+            "source": 46
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 106,
+            "source": 106
+          },
+          {
+            "at": 144,
+            "source": 144
+          },
+          {
+            "at": 169,
+            "source": 169
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 194,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 46,
+            "source": 46
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 106,
+            "source": 106
+          },
+          {
+            "at": 144,
+            "source": 144
+          },
+          {
+            "at": 169,
+            "source": 169
+          },
+          {
+            "at": 193,
+            "source": 169
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 169
+  },
+  "overhead-tabletop-drop": {
+    "sourceFrames": 140,
+    "events": "俯视定位、准备、下落、落定、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 99,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 36,
+            "source": 50
+          },
+          {
+            "at": 42,
+            "source": 58
+          },
+          {
+            "at": 70,
+            "source": 86
+          },
+          {
+            "at": 78,
+            "source": 94
+          },
+          {
+            "at": 98,
+            "source": 139
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 58,
+            "source": 58
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 94,
+            "source": 94
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 164,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 58,
+            "source": 58
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 94,
+            "source": 94
+          },
+          {
+            "at": 139,
+            "source": 139
+          },
+          {
+            "at": 163,
+            "source": 139
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 139
+  },
+  "graze-face-tour": {
+    "sourceFrames": 150,
+    "events": "三面巡视，保留每次短交接",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 111,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 43
+          },
+          {
+            "at": 37,
+            "source": 50
+          },
+          {
+            "at": 67,
+            "source": 93
+          },
+          {
+            "at": 74,
+            "source": 100
+          },
+          {
+            "at": 110,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 43,
+            "source": 43
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 93,
+            "source": 93
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 43,
+            "source": 43
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 93,
+            "source": 93
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "card-flip-reveal": {
+    "sourceFrames": 150,
+    "events": "预备、翻转错峰、回弹、内容、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 109,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 22
+          },
+          {
+            "at": 40,
+            "source": 54
+          },
+          {
+            "at": 68,
+            "source": 88
+          },
+          {
+            "at": 90,
+            "source": 114
+          },
+          {
+            "at": 108,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 54,
+            "source": 54
+          },
+          {
+            "at": 88,
+            "source": 88
+          },
+          {
+            "at": 114,
+            "source": 114
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 54,
+            "source": 54
+          },
+          {
+            "at": 88,
+            "source": 88
+          },
+          {
+            "at": 114,
+            "source": 114
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "circle-match-iris": {
+    "sourceFrames": 165,
+    "events": "定位圆、圆形接管、图表、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 121,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 30
+          },
+          {
+            "at": 52,
+            "source": 84
+          },
+          {
+            "at": 86,
+            "source": 126
+          },
+          {
+            "at": 106,
+            "source": 148
+          },
+          {
+            "at": 120,
+            "source": 164
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 165,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 148,
+            "source": 148
+          },
+          {
+            "at": 164,
+            "source": 164
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 189,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 30
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 126,
+            "source": 126
+          },
+          {
+            "at": 148,
+            "source": 148
+          },
+          {
+            "at": 164,
+            "source": 164
+          },
+          {
+            "at": 188,
+            "source": 164
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 164
+  },
+  "line-carry-transition": {
+    "sourceFrames": 190,
+    "events": "进度、牵引、横移、勾勒新框、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 137,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 30,
+            "source": 40
+          },
+          {
+            "at": 40,
+            "source": 56
+          },
+          {
+            "at": 84,
+            "source": 112
+          },
+          {
+            "at": 118,
+            "source": 154
+          },
+          {
+            "at": 136,
+            "source": 189
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 190,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 40,
+            "source": 40
+          },
+          {
+            "at": 56,
+            "source": 56
+          },
+          {
+            "at": 112,
+            "source": 112
+          },
+          {
+            "at": 154,
+            "source": 154
+          },
+          {
+            "at": 189,
+            "source": 189
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 214,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 40,
+            "source": 40
+          },
+          {
+            "at": 56,
+            "source": 56
+          },
+          {
+            "at": 112,
+            "source": 112
+          },
+          {
+            "at": 154,
+            "source": 154
+          },
+          {
+            "at": 189,
+            "source": 189
+          },
+          {
+            "at": 213,
+            "source": 189
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 189
+  },
+  "mosaic-reframe": {
+    "sourceFrames": 214,
+    "events": "原布局、拼贴、阅读、级联、收束",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 141,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 52
+          },
+          {
+            "at": 48,
+            "source": 82
+          },
+          {
+            "at": 66,
+            "source": 128
+          },
+          {
+            "at": 100,
+            "source": 162
+          },
+          {
+            "at": 124,
+            "source": 190
+          },
+          {
+            "at": 140,
+            "source": 213
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 214,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 52,
+            "source": 52
+          },
+          {
+            "at": 82,
+            "source": 82
+          },
+          {
+            "at": 128,
+            "source": 128
+          },
+          {
+            "at": 162,
+            "source": 162
+          },
+          {
+            "at": 190,
+            "source": 190
+          },
+          {
+            "at": 213,
+            "source": 213
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 238,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 52,
+            "source": 52
+          },
+          {
+            "at": 82,
+            "source": 82
+          },
+          {
+            "at": 128,
+            "source": 128
+          },
+          {
+            "at": 162,
+            "source": 162
+          },
+          {
+            "at": 190,
+            "source": 190
+          },
+          {
+            "at": 213,
+            "source": 213
+          },
+          {
+            "at": 237,
+            "source": 213
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 213
+  },
+  "ink-bleed-reveal": {
+    "sourceFrames": 130,
+    "events": "墨滴、接触、扩散、消抖、显影结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 95,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 14
+          },
+          {
+            "at": 14,
+            "source": 22
+          },
+          {
+            "at": 56,
+            "source": 78
+          },
+          {
+            "at": 76,
+            "source": 98
+          },
+          {
+            "at": 94,
+            "source": 129
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 130,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 78,
+            "source": 78
+          },
+          {
+            "at": 98,
+            "source": 98
+          },
+          {
+            "at": 129,
+            "source": 129
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 154,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 78,
+            "source": 78
+          },
+          {
+            "at": 98,
+            "source": 98
+          },
+          {
+            "at": 129,
+            "source": 129
+          },
+          {
+            "at": 153,
+            "source": 129
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 129
+  },
+  "mask-wipe": {
+    "sourceFrames": 140,
+    "events": "目标、悬停、穿窗、接管、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 95,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 14
+          },
+          {
+            "at": 18,
+            "source": 26
+          },
+          {
+            "at": 54,
+            "source": 66
+          },
+          {
+            "at": 72,
+            "source": 84
+          },
+          {
+            "at": 94,
+            "source": 139
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 66,
+            "source": 66
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 164,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 14,
+            "source": 14
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 66,
+            "source": 66
+          },
+          {
+            "at": 84,
+            "source": 84
+          },
+          {
+            "at": 139,
+            "source": 139
+          },
+          {
+            "at": 163,
+            "source": 139
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 139
+  },
+  "letterform-zoom": {
+    "sourceFrames": 150,
+    "events": "读字、启动、穿字、后景、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 103,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 26
+          },
+          {
+            "at": 18,
+            "source": 34
+          },
+          {
+            "at": 60,
+            "source": 86
+          },
+          {
+            "at": 86,
+            "source": 118
+          },
+          {
+            "at": 102,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 34,
+            "source": 34
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 118,
+            "source": 118
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 34,
+            "source": 34
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 118,
+            "source": 118
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "blinds-slice": {
+    "sourceFrames": 132,
+    "events": "旧景、切片波、收束、新景",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 91,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 24
+          },
+          {
+            "at": 38,
+            "source": 52
+          },
+          {
+            "at": 72,
+            "source": 94
+          },
+          {
+            "at": 90,
+            "source": 131
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 132,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 52,
+            "source": 52
+          },
+          {
+            "at": 94,
+            "source": 94
+          },
+          {
+            "at": 131,
+            "source": 131
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 156,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 52,
+            "source": 52
+          },
+          {
+            "at": 94,
+            "source": 94
+          },
+          {
+            "at": 131,
+            "source": 131
+          },
+          {
+            "at": 155,
+            "source": 131
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 131
+  },
+  "freeze-annotate": {
+    "sourceFrames": 158,
+    "events": "移动、冻结标注、阅读、释放、到达、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 130,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 34,
+            "source": 45
+          },
+          {
+            "at": 55,
+            "source": 66
+          },
+          {
+            "at": 79,
+            "source": 96
+          },
+          {
+            "at": 91,
+            "source": 112
+          },
+          {
+            "at": 113,
+            "source": 134
+          },
+          {
+            "at": 129,
+            "source": 157
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 158,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 45,
+            "source": 45
+          },
+          {
+            "at": 66,
+            "source": 66
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 112,
+            "source": 112
+          },
+          {
+            "at": 134,
+            "source": 134
+          },
+          {
+            "at": 157,
+            "source": 157
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 182,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 45,
+            "source": 45
+          },
+          {
+            "at": 66,
+            "source": 66
+          },
+          {
+            "at": 96,
+            "source": 96
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 124,
+            "source": 100
+          },
+          {
+            "at": 136,
+            "source": 112
+          },
+          {
+            "at": 158,
+            "source": 134
+          },
+          {
+            "at": 181,
+            "source": 157
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 100
+  },
+  "comic-panel-split": {
+    "sourceFrames": 156,
+    "events": "切格、人物反馈、阅读、扩展、标题、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 115,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 10,
+            "source": 20
+          },
+          {
+            "at": 38,
+            "source": 48
+          },
+          {
+            "at": 48,
+            "source": 64
+          },
+          {
+            "at": 64,
+            "source": 80
+          },
+          {
+            "at": 94,
+            "source": 114
+          },
+          {
+            "at": 114,
+            "source": 155
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 156,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 20,
+            "source": 20
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 114,
+            "source": 114
+          },
+          {
+            "at": 155,
+            "source": 155
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 20,
+            "source": 20
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 64,
+            "source": 64
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 114,
+            "source": 114
+          },
+          {
+            "at": 155,
+            "source": 155
+          },
+          {
+            "at": 179,
+            "source": 155
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 155
+  },
+  "jump-cut-punch-in": {
+    "sourceFrames": 135,
+    "events": "远中近三级；最后保留辨认时间",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 73,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 18,
+            "source": 35
+          },
+          {
+            "at": 36,
+            "source": 70
+          },
+          {
+            "at": 52,
+            "source": 86
+          },
+          {
+            "at": 72,
+            "source": 134
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 135,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 35,
+            "source": 35
+          },
+          {
+            "at": 70,
+            "source": 70
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 134,
+            "source": 134
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 159,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 35,
+            "source": 35
+          },
+          {
+            "at": 70,
+            "source": 70
+          },
+          {
+            "at": 86,
+            "source": 86
+          },
+          {
+            "at": 134,
+            "source": 134
+          },
+          {
+            "at": 158,
+            "source": 134
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 134
+  },
+  "sakuga-timing-shift": {
+    "sourceFrames": 150,
+    "events": "一拍三、冲刺、回弹、线条稳定、读态",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 109,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 42,
+            "source": 48
+          },
+          {
+            "at": 62,
+            "source": 68
+          },
+          {
+            "at": 74,
+            "source": 80
+          },
+          {
+            "at": 92,
+            "source": 108
+          },
+          {
+            "at": 108,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 68,
+            "source": 68
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 108,
+            "source": 108
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 174,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 68,
+            "source": 68
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 108,
+            "source": 108
+          },
+          {
+            "at": 149,
+            "source": 149
+          },
+          {
+            "at": 173,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 149
+  },
+  "impact-burst-kit": {
+    "sourceFrames": 140,
+    "events": "预备、落下、接触、爆发、回弹、结果",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 81,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 8,
+            "source": 12
+          },
+          {
+            "at": 18,
+            "source": 22
+          },
+          {
+            "at": 22,
+            "source": 26
+          },
+          {
+            "at": 40,
+            "source": 44
+          },
+          {
+            "at": 60,
+            "source": 68
+          },
+          {
+            "at": 80,
+            "source": 139
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 44,
+            "source": 44
+          },
+          {
+            "at": 68,
+            "source": 68
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 164,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 22,
+            "source": 22
+          },
+          {
+            "at": 26,
+            "source": 26
+          },
+          {
+            "at": 44,
+            "source": 44
+          },
+          {
+            "at": 68,
+            "source": 68
+          },
+          {
+            "at": 139,
+            "source": 139
+          },
+          {
+            "at": 163,
+            "source": 139
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 139
+  },
+  "attention-bounce": {
+    "sourceFrames": 156,
+    "events": "保留四次递增跳跃及最终反馈",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 141,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 6,
+            "source": 12
+          },
+          {
+            "at": 22,
+            "source": 28
+          },
+          {
+            "at": 42,
+            "source": 48
+          },
+          {
+            "at": 66,
+            "source": 72
+          },
+          {
+            "at": 94,
+            "source": 100
+          },
+          {
+            "at": 128,
+            "source": 142
+          },
+          {
+            "at": 140,
+            "source": 155
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 156,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 28,
+            "source": 28
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 142,
+            "source": 142
+          },
+          {
+            "at": 155,
+            "source": 155
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 12,
+            "source": 12
+          },
+          {
+            "at": 28,
+            "source": 28
+          },
+          {
+            "at": 48,
+            "source": 48
+          },
+          {
+            "at": 72,
+            "source": 72
+          },
+          {
+            "at": 100,
+            "source": 100
+          },
+          {
+            "at": 142,
+            "source": 142
+          },
+          {
+            "at": 155,
+            "source": 155
+          },
+          {
+            "at": 179,
+            "source": 155
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 155
+  },
+  "outro-group-photo-launch": {
+    "sourceFrames": 145,
+    "events": "合影、汇聚、字标、读态、退出",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 105,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 20,
+            "source": 24
+          },
+          {
+            "at": 44,
+            "source": 50
+          },
+          {
+            "at": 70,
+            "source": 80
+          },
+          {
+            "at": 92,
+            "source": 132
+          },
+          {
+            "at": 104,
+            "source": 144
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 145,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 132,
+            "source": 132
+          },
+          {
+            "at": 144,
+            "source": 144
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 169,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 24,
+            "source": 24
+          },
+          {
+            "at": 50,
+            "source": 50
+          },
+          {
+            "at": 80,
+            "source": 80
+          },
+          {
+            "at": 132,
+            "source": 132
+          },
+          {
+            "at": 144,
+            "source": 144
+          },
+          {
+            "at": 168,
+            "source": 144
+          }
+        ]
+      }
+    },
+    "validation": "source phases mapped; compact intermediate/end frames sampled; content-specific continuous review required",
+    "readFrame": 144
+  },
+  "assemble-then-type-flyin": {
+    "sourceFrames": 168,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 168,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 167,
+            "source": 167
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 168,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 167,
+            "source": 167
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 168,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 167,
+            "source": 167
+          }
+        ]
+      }
+    },
+    "readFrame": 167,
+    "sourceTimingOnly": true
+  },
+  "beat-step-list-theme-cycle": {
+    "sourceFrames": 140,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      }
+    },
+    "readFrame": 139,
+    "sourceTimingOnly": true
+  },
+  "cast-ensemble": {
+    "sourceFrames": 156,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 156,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 155,
+            "source": 155
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 156,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 155,
+            "source": 155
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 156,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 155,
+            "source": 155
+          }
+        ]
+      }
+    },
+    "readFrame": 155,
+    "sourceTimingOnly": true
+  },
+  "list-stack-press": {
+    "sourceFrames": 88,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 88,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 87,
+            "source": 87
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 88,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 87,
+            "source": 87
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 88,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 87,
+            "source": 87
+          }
+        ]
+      }
+    },
+    "readFrame": 87,
+    "sourceTimingOnly": true
+  },
+  "page-waterfall-wall": {
+    "sourceFrames": 150,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "readFrame": 149,
+    "sourceTimingOnly": true
+  },
+  "scanline-annotate-focus": {
+    "sourceFrames": 150,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "readFrame": 149,
+    "sourceTimingOnly": true
+  },
+  "spotlight-hero-card": {
+    "sourceFrames": 172,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 172,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 171,
+            "source": 171
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 172,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 171,
+            "source": 171
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 172,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 171,
+            "source": 171
+          }
+        ]
+      }
+    },
+    "readFrame": 171,
+    "sourceTimingOnly": true
+  },
+  "theme-sweep-toggle": {
+    "sourceFrames": 140,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 140,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 139,
+            "source": 139
+          }
+        ]
+      }
+    },
+    "readFrame": 139,
+    "sourceTimingOnly": true
+  },
+  "letter-drop-physics": {
+    "sourceFrames": 150,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 150,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 149,
+            "source": 149
+          }
+        ]
+      }
+    },
+    "readFrame": 149,
+    "sourceTimingOnly": true
+  },
+  "word-relay-filmstrip": {
+    "sourceFrames": 180,
+    "events": "按真实内容编辑阶段 anchors；新增项保留源时序，不自动压缩",
+    "exit": "handoff",
+    "presets": {
+      "compact": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 179,
+            "source": 179
+          }
+        ]
+      },
+      "standard": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 179,
+            "source": 179
+          }
+        ]
+      },
+      "explain": {
+        "frames30": 180,
+        "anchors30": [
+          {
+            "at": 0,
+            "source": 0
+          },
+          {
+            "at": 179,
+            "source": 179
+          }
+        ]
+      }
+    },
+    "readFrame": 179,
+    "sourceTimingOnly": true
+  }
+}

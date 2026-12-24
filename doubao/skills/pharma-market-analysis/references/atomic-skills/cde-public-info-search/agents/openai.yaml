@@ -1,0 +1,4 @@
+interface:
+  display_name: "CDE公开信息查询"
+  short_description: "在已授权范围调用浏览器查询CDE目录，核对条件、分页和完整记录"
+  default_prompt: "使用 $cde-public-info-search 查询CDE官方资料。按当前授权调用computer_use_tool完成目录表单搜索和分页，核对真实记录与覆盖情况，再简洁交付结果。"

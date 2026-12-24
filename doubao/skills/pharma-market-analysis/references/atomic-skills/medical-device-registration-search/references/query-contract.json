@@ -1,0 +1,36 @@
+{
+  "task": "medical-device-registration-search",
+  "engine": "biomedical",
+  "sources": {
+    "openfda": {
+      "search": {
+        "description": "Search one allowlisted openFDA drug/device dataset without an API key.",
+        "params": {
+          "dataset": "string",
+          "query": "string",
+          "limit": "integer",
+          "offset": "integer"
+        },
+        "required": [
+          "dataset",
+          "query"
+        ],
+        "example": {
+          "dataset": "device-510k",
+          "query": "device_name:stent",
+          "limit": 3,
+          "offset": 0
+        }
+      }
+    }
+  },
+  "parameter_limits": {
+    "openfda": {
+      "dataset": [
+        "device-510k",
+        "device-pma"
+      ]
+    }
+  },
+  "network_verified": false
+}

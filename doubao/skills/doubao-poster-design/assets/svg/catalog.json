@@ -1,0 +1,168 @@
+{
+  "version": 2,
+  "path_base": "skill-root",
+  "ref_bindings": "assets/templates/ref-bindings.json",
+  "usage": "按当前 ref_key 与目标效果筛选；只有 最终 HTML 已绑定消费者时才读取或内嵌对应 SVG。",
+  "entries": [
+    {
+      "id": "svg.binder-clip",
+      "name": "简化装订夹",
+      "path": "assets/svg/binder-clip.svg",
+      "tags": [
+        "夹子",
+        "装订",
+        "纸本",
+        "binder clip"
+      ],
+      "css_consumer_ids": [
+        "shape.binder-clip"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.frosted-grain",
+      "name": "磨砂玻璃颗粒",
+      "path": "assets/svg/frosted-grain.svg",
+      "tags": [
+        "磨砂",
+        "玻璃",
+        "颗粒",
+        "texture"
+      ],
+      "css_consumer_ids": [
+        "material.glass"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.paper-fiber",
+      "name": "纸张纤维纹理",
+      "path": "assets/svg/paper-fiber.svg",
+      "tags": [
+        "纸张",
+        "纤维",
+        "纹理",
+        "texture"
+      ],
+      "css_consumer_ids": [
+        "material.paper",
+        "surface.light-paper"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.paper-torn",
+      "name": "不规则撕纸边",
+      "path": "assets/svg/paper-torn.svg",
+      "tags": [
+        "撕纸",
+        "纸边",
+        "mask"
+      ],
+      "css_consumer_ids": [
+        "shape.torn-paper"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.plastic-grain",
+      "name": "半透明塑料颗粒",
+      "path": "assets/svg/plastic-grain.svg",
+      "tags": [
+        "塑料",
+        "半透明",
+        "颗粒",
+        "texture"
+      ],
+      "css_consumer_ids": [
+        "material.plastic"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.screen-grain",
+      "name": "屏幕彩色颗粒",
+      "path": "assets/svg/screen-grain.svg",
+      "tags": [
+        "屏幕",
+        "颗粒",
+        "印刷",
+        "texture"
+      ],
+      "css_consumer_ids": [
+        "surface.screen-grain"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.text-arc",
+      "name": "弧形路径文字",
+      "path": "assets/svg/text-arc.svg",
+      "tags": [
+        "弧形文字",
+        "textPath",
+        "路径排字"
+      ],
+      "css_consumer_ids": [
+        "text.arc"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.invite-ceremony-mask",
+      "name": "仪式邀请函遮罩",
+      "path": "assets/svg/invite-ceremony-mask.svg",
+      "tags": [
+        "invite-ceremony-mask"
+      ],
+      "css_consumer_ids": [
+        "shape.ceremony-edge"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.invite-wave-mask",
+      "name": "波浪邀请函遮罩",
+      "path": "assets/svg/invite-wave-mask.svg",
+      "tags": [
+        "invite-wave-mask"
+      ],
+      "css_consumer_ids": [
+        "shape.sweeping-band"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    },
+    {
+      "id": "svg.retro-worn-ink",
+      "name": "复古磨损油墨",
+      "path": "assets/svg/retro-worn-ink.svg",
+      "tags": [
+        "retro-worn-ink"
+      ],
+      "css_consumer_ids": [
+        "surface.worn-ink"
+      ],
+      "ref_keys": [
+        "announcement-poster"
+      ]
+    }
+  ]
+}

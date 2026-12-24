@@ -1,0 +1,43 @@
+{
+  "catalog_id": "Q19",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "scripts/providers/evidence.py",
+      "line": 281,
+      "end_line": 283,
+      "quote": "\"drug-enforcement\": (\"drug/enforcement.json\", \"recall_initiation_date:desc\"),\n    \"drug-shortages\": (\"drug/shortages.json\", \"update_date:desc\"),\n    \"device-510k\": (\"device/510k.json\", None),",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    }
+  ],
+  "rule_selections": [],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "biomedical",
+    "sources": {
+      "openfda": [
+        "search"
+      ]
+    },
+    "parameter_limits": {
+      "openfda": {
+        "dataset": [
+          "drug-enforcement"
+        ]
+      }
+    }
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

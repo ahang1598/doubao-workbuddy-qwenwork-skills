@@ -1,0 +1,68 @@
+{
+  "catalog_id": "E02",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "alias": "lit",
+      "title": "文献检索·豆包",
+      "file": "references/evidence-sources-and-appraisal.md",
+      "line": 133,
+      "end_line": 141,
+      "quote": "### 初筛顺序\n\n1. 是否直接回答当前子问题或论文论点。\n2. 人群、干预/暴露、对照、结局和研究场景是否匹配。\n3. 来源机构、年份、期刊和研究设计是否可靠。\n4. 摘要或简介是否提供可用结果，而非只讨论背景。\n5. 是否有可点击原文、摘要、官方入口、期刊页或 DOI 页面。\n\n### 原文阅读边界",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/350229525506"
+    },
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "alias": "interpret",
+      "title": "医学文献解读",
+      "file": "SKILL.md",
+      "line": 44,
+      "end_line": 46,
+      "quote": "为每篇来源记录实际可读范围、文章真实类型、原标题、作者单位、期刊、发表时间、与用户问题的相关性及在当前集合中的证据角色。识别重复文件、同一研究的会议摘要与正式论文、指南前后版本、主研究与二次分析，避免把重复人群或同一证据当成多份独立支持。来源未提供且无法核验时写“当前来源未提供”或“未核验”，不得猜测。\n\n指南更新、重要综述、实践更新和其他引用密集型汇总材料如果重点讨论了影响推荐变化、核心结论或临床实践的重要实验、临床试验或研究，飞书完整报告必须保留这些研究的论文题目或规范研究名，并保留原文提供的至少一种可追踪信息：DOI、原参考文献链接、临床试验号或试验注册链接。把链接放在对应研究的解读附近；原文只给 DOI 时可写成 `https://doi.org/<DOI>`。只处理真正重要且原文已有的信息，不整理全部参考文献，也不为补齐所有元数据扩大检索。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353071110146"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/evidence-sources-and-appraisal.md",
+      "line": 133,
+      "end_line": 140,
+      "sha256": "edff82554b1b70132638dd91ae92d2cf6e33c8c56764cdb1b23cd2afdc51e357"
+    },
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "file": "references/article-type-playbooks.md",
+      "line": 19,
+      "end_line": 35,
+      "sha256": "81bff195b639ae679fa17df85480a56088683251c62630136b003f53b0076783"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "local_updates": [
+    {
+      "date": "2026-11-06",
+      "revision": "1.0.1-source-index.20261106",
+      "scope": "来源编号、定位、读取覆盖和字段状态；不扩展查询操作或通用JSON解析",
+      "changed_files": [
+        "SKILL.md",
+        "references/rule-02-article-type-playbooks.md",
+        "references/source-index-contract.md",
+        "references/provenance.json"
+      ],
+      "published": false
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="868" viewBox="0 0 680 868" role="img" aria-label="羽毛球鞋反向推荐 · 室内木地板 / 脚宽 / 预算 500 内">
+<rect x="0" y="0" width="680" height="868" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="700">羽毛球鞋反向推荐 · 室内木地板 / 脚宽 / 预算 500 内</text>
+<text x="24.0" y="50.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="normal">品类：羽毛球鞋　（评分 1–5，权重合计 100，总分不可跨品类比较）</text>
+<text x="24.0" y="80.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700">八维性能雷达</text>
+<g class="radar">
+<polygon points="340.0,229.6 358.7,237.3 366.4,256.0 358.7,274.7 340.0,282.4 321.3,274.7 313.6,256.0 321.3,237.3" fill="none" stroke="#e5e7eb" stroke-width="0.8"/>
+<polygon points="340.0,203.2 377.3,218.7 392.8,256.0 377.3,293.3 340.0,308.8 302.7,293.3 287.2,256.0 302.7,218.7" fill="none" stroke="#e5e7eb" stroke-width="0.8"/>
+<polygon points="340.0,176.8 396.0,200.0 419.2,256.0 396.0,312.0 340.0,335.2 284.0,312.0 260.8,256.0 284.0,200.0" fill="none" stroke="#e5e7eb" stroke-width="0.8"/>
+<polygon points="340.0,150.4 414.7,181.3 445.6,256.0 414.7,330.7 340.0,361.6 265.3,330.7 234.4,256.0 265.3,181.3" fill="none" stroke="#e5e7eb" stroke-width="0.8"/>
+<polygon points="340.0,124.0 433.3,162.7 472.0,256.0 433.3,349.3 340.0,388.0 246.7,349.3 208.0,256.0 246.7,162.7" fill="none" stroke="#d1d5db" stroke-width="1.2"/>
+<line x1="340.0" y1="256.0" x2="340.0" y2="124.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="433.3" y2="162.7" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="472.0" y2="256.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="433.3" y2="349.3" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="340.0" y2="388.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="246.7" y2="349.3" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="208.0" y2="256.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<line x1="340.0" y1="256.0" x2="246.7" y2="162.7" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="344.0" y="233.6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9" fill="#6b7280" text-anchor="start" font-weight="normal">1</text>
+<text x="344.0" y="207.2" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9" fill="#6b7280" text-anchor="start" font-weight="normal">2</text>
+<text x="344.0" y="180.8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9" fill="#6b7280" text-anchor="start" font-weight="normal">3</text>
+<text x="344.0" y="154.4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9" fill="#6b7280" text-anchor="start" font-weight="normal">4</text>
+<text x="344.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9" fill="#6b7280" text-anchor="start" font-weight="normal">5</text>
+<polygon points="340.0,150.4 414.7,181.3 419.2,256.0 433.3,349.3 340.0,335.2 284.0,312.0 287.2,256.0 321.3,237.3" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="340.0" cy="150.4" r="3" fill="#2563eb"/>
+<circle cx="414.7" cy="181.3" r="3" fill="#2563eb"/>
+<circle cx="419.2" cy="256.0" r="3" fill="#2563eb"/>
+<circle cx="433.3" cy="349.3" r="3" fill="#2563eb"/>
+<circle cx="340.0" cy="335.2" r="3" fill="#2563eb"/>
+<circle cx="284.0" cy="312.0" r="3" fill="#2563eb"/>
+<circle cx="287.2" cy="256.0" r="3" fill="#2563eb"/>
+<circle cx="321.3" cy="237.3" r="3" fill="#2563eb"/>
+<polygon points="340.0,176.8 433.3,162.7 445.6,256.0 414.7,330.7 340.0,361.6 284.0,312.0 260.8,256.0 321.3,237.3" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="340.0" cy="176.8" r="3" fill="#dc2626"/>
+<circle cx="433.3" cy="162.7" r="3" fill="#dc2626"/>
+<circle cx="445.6" cy="256.0" r="3" fill="#dc2626"/>
+<circle cx="414.7" cy="330.7" r="3" fill="#dc2626"/>
+<circle cx="340.0" cy="361.6" r="3" fill="#dc2626"/>
+<circle cx="284.0" cy="312.0" r="3" fill="#dc2626"/>
+<circle cx="260.8" cy="256.0" r="3" fill="#dc2626"/>
+<circle cx="321.3" cy="237.3" r="3" fill="#dc2626"/>
+<polygon points="340.0,150.4 396.0,200.0 392.8,256.0 396.0,312.0 340.0,335.2 265.3,330.7 234.4,256.0 321.3,237.3" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="340.0" cy="150.4" r="3" fill="#059669"/>
+<circle cx="396.0" cy="200.0" r="3" fill="#059669"/>
+<circle cx="392.8" cy="256.0" r="3" fill="#059669"/>
+<circle cx="396.0" cy="312.0" r="3" fill="#059669"/>
+<circle cx="340.0" cy="335.2" r="3" fill="#059669"/>
+<circle cx="265.3" cy="330.7" r="3" fill="#059669"/>
+<circle cx="234.4" cy="256.0" r="3" fill="#059669"/>
+<circle cx="321.3" cy="237.3" r="3" fill="#059669"/>
+<text x="340.0" y="97.6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="600">抓地力</text>
+<text x="340.0" y="111.6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">权重20</text>
+<text x="452.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="600">包覆锁定</text>
+<text x="452.0" y="158.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="normal">权重15</text>
+<text x="498.4" y="256.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="600">保护性</text>
+<text x="498.4" y="270.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="normal">权重10</text>
+<text x="452.0" y="368.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="600">抗扭支撑</text>
+<text x="452.0" y="382.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="normal">权重25</text>
+<text x="340.0" y="414.4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="600">避震性</text>
+<text x="340.0" y="428.4" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">权重10</text>
+<text x="228.0" y="368.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="600">弹性回弹</text>
+<text x="228.0" y="382.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="end" font-weight="normal">权重15</text>
+<text x="181.6" y="256.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="600">透气性</text>
+<text x="181.6" y="270.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="end" font-weight="normal">权重5</text>
+<text x="228.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="12" fill="#9ca3af" text-anchor="end" font-weight="normal">防水性</text>
+<text x="228.0" y="158.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#9ca3af" text-anchor="end" font-weight="normal">权重0·不计分</text>
+</g>
+<g class="legend">
+<rect x="24.0" y="425.0" width="11" height="11" rx="2.5" fill="#2563eb"/>
+<text x="41.0" y="434.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">候选 X（示例）</text>
+<rect x="154.6" y="425.0" width="11" height="11" rx="2.5" fill="#dc2626"/>
+<text x="171.6" y="434.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">候选 Y（示例）</text>
+<rect x="285.2" y="425.0" width="11" height="11" rx="2.5" fill="#059669"/>
+<text x="302.2" y="434.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">候选 Z（示例）</text>
+</g>
+<text x="24.0" y="476.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700">加权总分对比（百分制）</text>
+<g class="bars">
+<line x1="156.0" y1="492.0" x2="156.0" y2="612.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="156.0" y="626.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="267.0" y1="492.0" x2="267.0" y2="612.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="267.0" y="626.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">25</text>
+<line x1="378.0" y1="492.0" x2="378.0" y2="612.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="378.0" y="626.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">50</text>
+<line x1="489.0" y1="492.0" x2="489.0" y2="612.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="489.0" y="626.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">75</text>
+<line x1="600.0" y1="492.0" x2="600.0" y2="612.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="600.0" y="626.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">100</text>
+<text x="24.0" y="516.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="600">候选 X（示例）</text>
+<rect x="156.0" y="501.6" width="444.0" height="20.8" rx="3" fill="#f3f4f6"/>
+<rect x="156.0" y="501.6" width="341.9" height="20.8" rx="3" fill="#2563eb" fill-opacity="0.85"/>
+<text x="505.9" y="516.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">77.0</text>
+<text x="24.0" y="556.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="600">候选 Y（示例）</text>
+<rect x="156.0" y="541.6" width="444.0" height="20.8" rx="3" fill="#f3f4f6"/>
+<rect x="156.0" y="541.6" width="337.4" height="20.8" rx="3" fill="#dc2626" fill-opacity="0.85"/>
+<text x="501.4" y="556.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="700">76.0</text>
+<text x="24.0" y="596.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="600">候选 Z（示例）</text>
+<rect x="156.0" y="581.6" width="444.0" height="20.8" rx="3" fill="#f3f4f6"/>
+<rect x="156.0" y="581.6" width="299.7" height="20.8" rx="3" fill="#059669" fill-opacity="0.85"/>
+<text x="463.7" y="596.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#059669" text-anchor="start" font-weight="700">67.5</text>
+<text x="24.0" y="644.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="normal">总分已按品类权重加权；请同时查看雷达图确认单项短板</text>
+</g>
+<text x="24.0" y="678.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700">价格区间</text>
+<g class="prices">
+<line x1="156.0" y1="694.0" x2="156.0" y2="808.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="156.0" y="822.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">¥271</text>
+<line x1="262.0" y1="694.0" x2="262.0" y2="808.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="262.0" y="822.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">¥346</text>
+<line x1="368.0" y1="694.0" x2="368.0" y2="808.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="368.0" y="822.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">¥420</text>
+<line x1="474.0" y1="694.0" x2="474.0" y2="808.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="474.0" y="822.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">¥494</text>
+<line x1="580.0" y1="694.0" x2="580.0" y2="808.0" stroke="#e5e7eb" stroke-width="0.8"/>
+<text x="580.0" y="822.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="normal">¥569</text>
+<text x="24.0" y="717.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="600">候选 X（示例）</text>
+<line x1="368.0" y1="713.0" x2="539.0" y2="713.0" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-opacity="0.85"/>
+<circle cx="368.0" cy="713.0" r="4.5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="539.0" cy="713.0" r="4.5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="549.0" y="717.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11" fill="#2563eb" text-anchor="start" font-weight="600">¥420–¥540</text>
+<text x="24.0" y="755.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="600">候选 Y（示例）</text>
+<line x1="311.0" y1="751.0" x2="482.0" y2="751.0" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-opacity="0.85"/>
+<circle cx="311.0" cy="751.0" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<circle cx="482.0" cy="751.0" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="492.0" y="755.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11" fill="#dc2626" text-anchor="start" font-weight="600">¥380–¥500</text>
+<text x="24.0" y="793.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="600">候选 Z（示例）</text>
+<line x1="197.0" y1="789.0" x2="368.0" y2="789.0" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-opacity="0.85"/>
+<circle cx="197.0" cy="789.0" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<circle cx="368.0" cy="789.0" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="378.0" y="793.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="11" fill="#059669" text-anchor="start" font-weight="600">¥300–¥420</text>
+<text x="24.0" y="840.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="normal">价格为检索日区间，促销与配色差价常见，以实际页面为准</text>
+</g>
+</svg>

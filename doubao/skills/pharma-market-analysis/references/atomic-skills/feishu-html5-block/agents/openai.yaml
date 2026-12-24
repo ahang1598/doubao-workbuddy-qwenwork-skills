@@ -1,0 +1,3 @@
+interface:
+  display_name: "生成并嵌入飞书 HTML5 Block"
+  short_description: "将有信息增益的单文件 HTML 嵌入飞书正文正确章节，并核对实际落块。 保留真实工具和交付边界。"

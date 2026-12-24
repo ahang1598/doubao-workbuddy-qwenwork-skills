@@ -1,0 +1,4 @@
+interface:
+  display_name: ROS Robotics
+  short_description: ROS1/ROS2 机器人开发、迁移与联调
+  default_prompt: 请根据我提供的资料完成ROS 机器人集成与联调助手对应任务，列明依据、结果与待验证项。

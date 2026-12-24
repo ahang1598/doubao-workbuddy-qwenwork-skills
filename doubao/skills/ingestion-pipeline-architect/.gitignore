@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+# Build artifacts (not part of the published skill)
+_BUILD_PLAN.md
+# Editor
+.idea/
+.vscode/
+*.swp
+# Logs / deps
+*.log
+node_modules/

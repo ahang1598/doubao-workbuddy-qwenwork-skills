@@ -1,0 +1,8 @@
+{
+  "name": "social-cover-layout",
+  "private": false,
+  "version": "0.2.4",
+  "scripts": {
+    "validate": "python3 scripts/validate_skill.py"
+  }
+}

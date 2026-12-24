@@ -1,0 +1,3 @@
+interface:
+  display_name: "核验书目信息与转换文献标识"
+  short_description: "核对题名、作者、刊名和日期，映射 DOI、PMID 与 PMCID。"

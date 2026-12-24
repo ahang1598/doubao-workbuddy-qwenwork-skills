@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索药械不良事件报告"
+  short_description: "查询公开药物或器械不良事件报告并保留数据集和统计口径。"

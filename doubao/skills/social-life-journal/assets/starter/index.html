@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>手账</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="frosted.css"><link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#review"><span class="brand-mark" aria-hidden="true"></span><span id="brand-title">手账</span></a>
+    <nav aria-label="主导航"><button data-view="scene" hidden>记忆小屋</button><button data-view="review">回看</button><button data-view="calendar">年历</button><button data-view="future">给未来的信</button></nav>
+    <button id="share-button" class="quiet">导出分享图</button>
+  </header>
+  <main id="main">
+    <section id="scene" aria-label="记忆场景" hidden></section>
+
+    <section id="review" aria-label="个人回看"><div class="pager" id="pager" aria-label="回看翻页"></div><div id="spread"></div></section>
+    <section id="calendar" aria-label="年历档案" hidden>
+      <section id="stats" aria-label="这些日子的回顾"></section>
+      <div class="section-heading"><div><p class="eyebrow">把日子翻回来</p><h2>一年，一页</h2></div><div class="search-controls"><label class="search-label">搜索全部记录<input id="search" type="search" placeholder="搜一个词，找回那一天"></label><label id="category-label" hidden>品类<select id="category"><option value="all">全部品类</option></select></label></div></div>
+      <div class="calendar-layout"><div class="calendar-sheet">
+        <div class="month-toolbar"><button id="previous-year" aria-label="上一年">← 上一年</button><label>翻到<select id="year"></select></label><button id="next-year" aria-label="下一年">下一年 →</button></div>
+        <p id="month-note" class="year-note"></p><div id="year-grid" class="year-grid"></div>
+        <p class="calendar-legend">圆点标记已收录的日子，点击日期展开原文。</p>
+      </div><aside id="day-detail" class="day-detail" aria-live="polite"></aside></div>
+      <div id="search-results" hidden></div>
+      <div id="archive-timeline" hidden></div>
+    </section>
+    <section id="future" aria-label="给未来的信" hidden><div id="letter-content"></div>
+    <section id="plans" aria-label="留给明天的小事">
+      <div class="section-heading"><div><p class="eyebrow">日子还长，留一些小小期待</p><h2 id="plan-heading">留给明天的小事</h2></div><span class="wish-seal" aria-hidden="true">明天见</span></div>
+      <div id="plan-list"></div>
+    </section>
+    </section>
+  </main>
+  <dialog id="modal"><div class="modal-top"><h2 id="modal-title"></h2><button id="close-modal" aria-label="关闭弹窗">×</button></div><div id="modal-content"></div></dialog>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <button id="welcome-close" aria-label="安静地进入小屋">×</button>
+    <div class="welcome-record" aria-hidden="true"><span></span></div>
+    <p class="eyebrow">门已打开，日子慢慢</p>
+    <h2 id="welcome-title">给回忆，一点声音</h2>
+    <p>放一首轻轻的音乐，再慢慢看看那些熟悉的小东西。</p>
+    <button id="welcome-music" class="primary">开启音乐，走进小屋</button>
+    <button id="welcome-silent" class="quiet">安静地走进去</button>
+  </dialog>
+  <p id="notice" role="status" hidden></p>
+  <div id="music-control" hidden></div>
+  <script src="journal-data.js"></script><script src="core.js"></script><script src="reader.js"></script><script src="app.js"></script><script src="motion.js"></script><script src="share.js"></script><script src="experience.js"></script>
+</body></html>

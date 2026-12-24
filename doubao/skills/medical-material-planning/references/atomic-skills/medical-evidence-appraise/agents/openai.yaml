@@ -1,0 +1,3 @@
+interface:
+  display_name: "评价研究方法与证据适用性"
+  short_description: "按真实研究类型评价偏倚、精确性、终点和外推边界。，保留事实来源、任务边界与必要待核信息。"

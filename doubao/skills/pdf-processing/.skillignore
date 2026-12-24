@@ -1,0 +1,7 @@
+# Runtime and local artifacts
+temp_data/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.pytest_cache/

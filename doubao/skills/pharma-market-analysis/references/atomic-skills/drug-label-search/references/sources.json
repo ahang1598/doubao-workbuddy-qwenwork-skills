@@ -1,0 +1,25 @@
+{
+  "dailymed": {
+    "name": "DailyMed",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "Structured Product Labels published in the US DailyMed collection",
+      "evidence_use": "US label identity, version and label text; inclusion alone does not prove FDA approval or current marketing",
+      "china_limit": "仅用于美国药品标签资料；不代表中国获批、国内说明书、供应状态或医保支付。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "US National Library of Medicine public drug-label service; individual labels may contain source-specific notices",
+      "redistribution_summary": "preserve DailyMed and label provenance, and review any label-specific third-party rights before republication",
+      "terms_url": "https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm",
+      "upstream_reviewed_on": "2026-09-15"
+    },
+    "verification": "current execution-host public-example smoke on 2026-09-15; not mainland China network certification"
+  }
+}

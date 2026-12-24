@@ -1,0 +1,3630 @@
+{
+  "version": 69,
+  "path_base": "skill-root",
+  "usage": "按 style_tags 与具体效果 tags 同时召回组合和原子；通用组合不因缺少风格标签被排除。candidate_contexts 是可选的适用候选关系，集中在本目录维护，不改变风格归属。按 use_when 与 Brief 的内容关系筛选后读取正文参数、代码和依赖；这是一份供 Agent 阅读的索引，不是自动匹配器。 质感机制另用 effect_type 分类、effect_targets 标记text/card/background适用对象；只作定位，共用原ID与实现，不按对象复制。未标记条目仍按原检索处理。 电商布局按版式关系召回，商品品类只轻权重加分、不硬过滤；旧 ID 保留，新增别名不复制实现。",
+  "documents": {
+    "layouts": {
+      "label": "布局与字体",
+      "path": "assets/templates/css/layouts/layout-and-type.md"
+    },
+    "shapes": {
+      "label": "容器形状",
+      "path": "assets/templates/css/shapes/containers.md"
+    },
+    "surfaces": {
+      "label": "材质与光照",
+      "path": "assets/templates/css/surfaces/materials.md"
+    },
+    "colors": {
+      "label": "配色",
+      "path": "assets/templates/css/colors/palettes.md"
+    },
+    "combinations": {
+      "label": "组合配方",
+      "path": "assets/templates/css/combinations/recipes.md"
+    },
+    "colors.rich-and-retro": {
+      "label": "浓郁复古",
+      "path": "assets/templates/css/colors/rich-and-retro.md"
+    },
+    "colors.calm-and-rational": {
+      "label": "沉稳理性",
+      "path": "assets/templates/css/colors/calm-and-rational.md"
+    },
+    "colors.high-contrast-pop": {
+      "label": "高对比撞色",
+      "path": "assets/templates/css/colors/high-contrast-pop.md"
+    },
+    "colors.fresh-and-natural": {
+      "label": "清新自然",
+      "path": "assets/templates/css/colors/fresh-and-natural.md"
+    },
+    "colors.soft-and-muted": {
+      "label": "淡雅柔和",
+      "path": "assets/templates/css/colors/soft-and-muted.md"
+    },
+    "layouts.grid-and-alignment": {
+      "label": "规整对齐",
+      "path": "assets/templates/css/layouts/grid-and-alignment.md"
+    },
+    "layouts.airy-and-spacious": {
+      "label": "疏朗留白",
+      "path": "assets/templates/css/layouts/airy-and-spacious.md"
+    },
+    "layouts.asymmetric-balance": {
+      "label": "错落平衡",
+      "path": "assets/templates/css/layouts/asymmetric-balance.md"
+    },
+    "layouts.hero-focus": {
+      "label": "聚焦主场",
+      "path": "assets/templates/css/layouts/hero-focus.md"
+    },
+    "layouts.continuous-flow": {
+      "label": "连续流动",
+      "path": "assets/templates/css/layouts/continuous-flow.md"
+    },
+    "surfaces.diffuse-light": {
+      "label": "弥散光晕",
+      "path": "assets/templates/css/surfaces/diffuse-light.md"
+    },
+    "surfaces.textile-and-craft": {
+      "label": "织物手作",
+      "path": "assets/templates/css/surfaces/textile-and-craft.md"
+    },
+    "surfaces.paper-and-print": {
+      "label": "轻纸纹",
+      "path": "assets/templates/css/surfaces/paper-and-print.md"
+    },
+    "shapes.cards-and-panels": {
+      "label": "卡片与面板",
+      "path": "assets/templates/css/shapes/cards-and-panels.md"
+    },
+    "shapes.capsules-and-badges": {
+      "label": "胶囊与徽章",
+      "path": "assets/templates/css/shapes/capsules-and-badges.md"
+    },
+    "shapes.tickets-and-notches": {
+      "label": "票券与缺口",
+      "path": "assets/templates/css/shapes/tickets-and-notches.md"
+    },
+    "colors.bright-and-playful": {
+      "label": "明快活泼",
+      "path": "assets/templates/css/colors/bright-and-playful.md"
+    },
+    "layouts.overlap-and-collage": {
+      "label": "叠层拼贴",
+      "path": "assets/templates/css/layouts/overlap-and-collage.md"
+    },
+    "shapes.notes-and-paper": {
+      "label": "照片衬纸与胶带",
+      "path": "assets/templates/css/shapes/notes-and-paper.md"
+    },
+    "combinations.recipes": {
+      "label": "组合配方｜引用、覆盖与可复制模板",
+      "path": "assets/templates/css/combinations/recipes.md"
+    },
+    "surfaces.metal-and-relief": {
+      "label": "文字挤出与浮雕近似",
+      "path": "assets/templates/css/surfaces/metal-and-relief.md"
+    },
+    "surfaces.glass-and-frost": {
+      "label": "球面玻璃近似",
+      "path": "assets/templates/css/surfaces/glass-and-frost.md"
+    },
+    "shapes.organic-shapes": {
+      "label": "拱顶与星芒轮廓",
+      "path": "assets/templates/css/shapes/organic-shapes.md"
+    },
+    "surfaces.craft-detail": {
+      "label": "纸张、印花与贴布细节",
+      "path": "assets/templates/css/surfaces/craft-detail.md"
+    },
+    "shapes.tabs-and-folders": {
+      "label": "页签与文件夹",
+      "path": "assets/templates/css/shapes/tabs-and-folders.md"
+    },
+    "surfaces.plastic-and-gel": {
+      "label": "塑料与凝胶",
+      "path": "assets/templates/css/surfaces/plastic-and-gel.md"
+    },
+    "combinations.commerce-continuity": {
+      "label": "电商连续场域与安全信息承托",
+      "path": "assets/templates/css/combinations/commerce-continuity.md"
+    }
+  },
+  "entries": [
+    {
+      "id": "shape.folder",
+      "name": "文件夹轮廓",
+      "tags": [
+        "文件夹",
+        "异形",
+        "页签",
+        "folder",
+        "容器",
+        "结构型容器",
+        "平面拟物",
+        "收纳",
+        "分层"
+      ],
+      "document": "shapes.tabs-and-folders",
+      "anchor": "shape.folder",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "shape.rounded",
+      "name": "圆角容器",
+      "tags": [
+        "圆角",
+        "普通卡片",
+        "rounded",
+        "容器",
+        "中性容器",
+        "功能分组"
+      ],
+      "document": "shapes",
+      "anchor": "shape.rounded",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "neutral"
+    },
+    {
+      "id": "material.plastic",
+      "name": "半透明塑料",
+      "tags": [
+        "塑料",
+        "半透明",
+        "细条纹",
+        "光泽",
+        "plastic"
+      ],
+      "document": "surfaces.plastic-and-gel",
+      "anchor": "material.plastic",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "玻璃塑料",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "material.glass",
+      "name": "磨砂玻璃",
+      "tags": [
+        "毛玻璃",
+        "磨砂",
+        "半透明",
+        "颗粒",
+        "glass",
+        "frosted",
+        "毛玻璃卡片",
+        "透明卡片",
+        "通透"
+      ],
+      "document": "surfaces",
+      "anchor": "material.glass",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "玻璃塑料",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "material.paper",
+      "name": "纤维纸张",
+      "tags": [
+        "纸张",
+        "纤维",
+        "手作",
+        "奶油纸",
+        "paper"
+      ],
+      "document": "surfaces",
+      "anchor": "material.paper",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "decoration.edge",
+      "name": "细亮边",
+      "tags": [
+        "亮边",
+        "边框",
+        "edge",
+        "装饰",
+        "点缀",
+        "细节"
+      ],
+      "document": "surfaces",
+      "anchor": "decoration.edge",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "decoration.shadow",
+      "name": "底部投影",
+      "tags": [
+        "阴影",
+        "投影",
+        "悬浮",
+        "shadow",
+        "装饰",
+        "点缀",
+        "层次"
+      ],
+      "document": "surfaces",
+      "anchor": "decoration.shadow",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "decoration.back-sheet",
+      "name": "彩色背页",
+      "tags": [
+        "背页",
+        "叠层",
+        "文件夹",
+        "back-sheet",
+        "装饰",
+        "点缀",
+        "分层"
+      ],
+      "document": "shapes.tabs-and-folders",
+      "anchor": "decoration.back-sheet",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "recipe.folder-plastic",
+      "name": "文件夹 · 半透明塑料",
+      "tags": [
+        "folder",
+        "plastic",
+        "文件夹",
+        "塑料"
+      ],
+      "document": "combinations",
+      "anchor": "recipe.folder-plastic",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "recipe.folder-glass",
+      "name": "文件夹 · 磨砂玻璃",
+      "tags": [
+        "folder",
+        "glass",
+        "文件夹",
+        "毛玻璃",
+        "透明文件夹",
+        "玻璃文件夹"
+      ],
+      "document": "combinations",
+      "anchor": "recipe.folder-glass",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "recipe.folder-paper",
+      "name": "文件夹 · 纤维纸张",
+      "tags": [
+        "folder",
+        "paper",
+        "文件夹",
+        "手作纸张"
+      ],
+      "document": "combinations",
+      "anchor": "recipe.folder-paper",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "recipe.rounded-plastic",
+      "name": "圆角容器 · 半透明塑料",
+      "tags": [
+        "rounded",
+        "plastic",
+        "圆角",
+        "塑料"
+      ],
+      "document": "combinations",
+      "anchor": "recipe.rounded-plastic",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "recipe.rounded-glass",
+      "name": "圆角容器 · 磨砂玻璃",
+      "tags": [
+        "rounded",
+        "glass",
+        "圆角",
+        "毛玻璃",
+        "毛玻璃卡片",
+        "玻璃面板"
+      ],
+      "document": "combinations",
+      "anchor": "recipe.rounded-glass",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "recipe.rounded-paper",
+      "name": "圆角容器 · 纤维纸张",
+      "tags": [
+        "rounded",
+        "paper",
+        "圆角",
+        "手作纸张"
+      ],
+      "document": "combinations",
+      "anchor": "recipe.rounded-paper",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.aqua-lime",
+      "name": "青色青柠",
+      "tags": [
+        "配色",
+        "青色青柠",
+        "aqua-lime",
+        "青绿",
+        "青柠配色"
+      ],
+      "document": "colors",
+      "anchor": "palette.aqua-lime",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.cream-pink",
+      "name": "奶油粉",
+      "tags": [
+        "配色",
+        "奶油粉",
+        "cream-pink"
+      ],
+      "document": "colors",
+      "anchor": "palette.cream-pink",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.warm-paper",
+      "name": "暖纸棕",
+      "tags": [
+        "配色",
+        "暖纸棕",
+        "warm-paper",
+        "暖纸色",
+        "棕色配色"
+      ],
+      "document": "colors",
+      "anchor": "palette.warm-paper",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.compact",
+      "name": "紧凑内容",
+      "tags": [
+        "布局",
+        "密度",
+        "紧凑内容",
+        "compact",
+        "紧凑排版",
+        "密集信息"
+      ],
+      "document": "layouts",
+      "anchor": "layout.compact",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.airy",
+      "name": "宽松内容",
+      "tags": [
+        "布局",
+        "密度",
+        "宽松内容",
+        "airy",
+        "宽松排版",
+        "组件留白"
+      ],
+      "document": "layouts",
+      "anchor": "layout.airy",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "combination.clear-light",
+      "name": "清透光感面板",
+      "tags": [
+        "清透光感面板",
+        "组合",
+        "清透",
+        "轻盈",
+        "光感面板",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏"
+      ],
+      "document": "combinations",
+      "anchor": "combination.clear-light",
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 产品科技",
+          "抽象光感风 / 柔雾弥散"
+        ],
+        "use_when": "需要轻透信息面与有层次的背景，且内容确需容器；不代表整页科技风。"
+      }
+    },
+    {
+      "id": "combination.paper-editorial",
+      "name": "暖纸编辑面板",
+      "tags": [
+        "暖纸编辑面板",
+        "组合",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏",
+        "纸本",
+        "编辑感",
+        "质感",
+        "材质",
+        "图文关系",
+        "图文分栏",
+        "背景承托"
+      ],
+      "document": "combinations",
+      "anchor": "combination.paper-editorial",
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "杂志编辑风 / 人文出版",
+          "材质肌理风 / 纸墨版画"
+        ],
+        "use_when": "相关内容需要纸面承托；完整版画成像仍需独立落实，暖纸色可按参考覆盖。"
+      }
+    },
+    {
+      "id": "combination.soft-paper-folder",
+      "name": "柔色纸本文件夹",
+      "tags": [
+        "柔色纸本文件夹",
+        "组合",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏",
+        "文件夹",
+        "档案",
+        "纸本",
+        "质感",
+        "结构型容器",
+        "图文关系",
+        "收纳分层"
+      ],
+      "document": "combinations",
+      "anchor": "combination.soft-paper-folder",
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "手账拼贴风 / 票据档案"
+        ],
+        "use_when": "内容确有收纳、档案或分类语义，需要柔色纸本文件夹；不适合仅为装饰增加容器。"
+      }
+    },
+    {
+      "id": "palette.pastry-gold",
+      "name": "糕点暖金",
+      "tags": [
+        "浓郁复古",
+        "糕点暖金",
+        "配色"
+      ],
+      "document": "colors.rich-and-retro",
+      "anchor": "palette.pastry-gold",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.burgundy-cream",
+      "name": "酒红奶油",
+      "tags": [
+        "浓郁复古",
+        "酒红奶油",
+        "配色"
+      ],
+      "document": "colors.rich-and-retro",
+      "anchor": "palette.burgundy-cream",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.clinical-cyan",
+      "name": "净白青蓝",
+      "tags": [
+        "沉稳理性",
+        "净白青蓝",
+        "配色"
+      ],
+      "document": "colors.calm-and-rational",
+      "anchor": "palette.clinical-cyan",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.charcoal-rose",
+      "name": "炭黑玫粉",
+      "tags": [
+        "高对比撞色",
+        "炭黑玫粉",
+        "配色"
+      ],
+      "document": "colors.high-contrast-pop",
+      "anchor": "palette.charcoal-rose",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.bamboo-olive",
+      "name": "竹林深绿",
+      "tags": [
+        "清新自然",
+        "竹林深绿",
+        "沉静"
+      ],
+      "document": "colors.fresh-and-natural",
+      "anchor": "palette.bamboo-olive",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.moss-letter",
+      "name": "苔绿信笺",
+      "tags": [
+        "清新自然",
+        "苔绿信笺",
+        "配色"
+      ],
+      "document": "colors.fresh-and-natural",
+      "anchor": "palette.moss-letter",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.osmanthus-cream",
+      "name": "桂香奶金",
+      "tags": [
+        "淡雅柔和",
+        "桂香奶金",
+        "配色"
+      ],
+      "document": "colors.soft-and-muted",
+      "anchor": "palette.osmanthus-cream",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.evidence-grid",
+      "name": "规整对齐",
+      "tags": [
+        "规整对齐",
+        "layouts",
+        "对比",
+        "双栏",
+        "参数表",
+        "并列",
+        "信息清晰",
+        "方格排版",
+        "网格排版"
+      ],
+      "document": "layouts.grid-and-alignment",
+      "anchor": "layout.evidence-grid",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.reading-column",
+      "name": "疏朗留白",
+      "tags": [
+        "疏朗留白",
+        "layouts",
+        "留白",
+        "杂志感",
+        "舒展",
+        "阅读栏"
+      ],
+      "document": "layouts.airy-and-spacious",
+      "anchor": "layout.reading-column",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.staggered-title",
+      "name": "错落平衡",
+      "tags": [
+        "错落平衡",
+        "layouts",
+        "错落",
+        "错位标题",
+        "左右接力",
+        "短句排版"
+      ],
+      "document": "layouts.asymmetric-balance",
+      "anchor": "layout.staggered-title",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.image-stage",
+      "name": "聚焦主场",
+      "tags": [
+        "聚焦主场",
+        "layouts",
+        "主图突出",
+        "满幅场景",
+        "大图",
+        "图上排字"
+      ],
+      "document": "layouts.hero-focus",
+      "anchor": "layout.image-stage",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.chapter-flow",
+      "name": "连续流动",
+      "tags": [
+        "连续流动",
+        "layouts",
+        "连续长页",
+        "章节衔接",
+        "纵向阅读",
+        "串页排版",
+        "串页"
+      ],
+      "document": "layouts.continuous-flow",
+      "anchor": "layout.chapter-flow",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "surface.diffuse-field",
+      "name": "弥散光晕",
+      "tags": [
+        "弥散光晕",
+        "surfaces",
+        "柔光",
+        "氛围渐变",
+        "青绿弥散",
+        "光场"
+      ],
+      "document": "surfaces.diffuse-light",
+      "anchor": "surface.diffuse-field",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "柔焦光照",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.woven-grid",
+      "name": "织物手作",
+      "tags": [
+        "织物手作",
+        "surfaces"
+      ],
+      "document": "surfaces.textile-and-craft",
+      "anchor": "surface.woven-grid",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "织物编织",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.light-paper",
+      "name": "轻纸纹",
+      "tags": [
+        "纸张",
+        "轻纹理",
+        "复用",
+        "复古",
+        "纸本",
+        "拼贴"
+      ],
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.light-paper",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "shape.stepped-frame",
+      "name": "卡片与面板",
+      "tags": [
+        "卡片与面板",
+        "shapes",
+        "切角",
+        "阶梯框",
+        "铭牌",
+        "缺口",
+        "容器",
+        "结构型容器",
+        "平面拟物"
+      ],
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.stepped-frame",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "shape.badge",
+      "name": "胶囊与徽章",
+      "tags": [
+        "胶囊与徽章",
+        "shapes"
+      ],
+      "document": "shapes.capsules-and-badges",
+      "anchor": "shape.badge",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.perforated-paper",
+      "name": "票券与缺口",
+      "tags": [
+        "票券与缺口",
+        "shapes",
+        "票券",
+        "凭证",
+        "齿孔",
+        "缺口",
+        "容器",
+        "结构型容器",
+        "平面拟物"
+      ],
+      "document": "shapes.tickets-and-notches",
+      "anchor": "shape.perforated-paper",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "palette.primary-pop",
+      "name": "红黄蓝纸本撞色",
+      "tags": [
+        "复古",
+        "高饱和",
+        "拼贴",
+        "红黄蓝",
+        "波普",
+        "撞色",
+        "明快",
+        "高饱和配色"
+      ],
+      "document": "colors.bright-and-playful",
+      "anchor": "palette.primary-pop",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.sky-lime",
+      "name": "晴空蓝青柠",
+      "tags": [
+        "高饱和",
+        "清新",
+        "蓝色",
+        "青柠"
+      ],
+      "document": "colors.bright-and-playful",
+      "anchor": "palette.sky-lime",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.cobalt-acid",
+      "name": "钴蓝荧绿",
+      "tags": [
+        "高饱和",
+        "钴蓝",
+        "荧光绿",
+        "音乐"
+      ],
+      "document": "colors.high-contrast-pop",
+      "anchor": "palette.cobalt-acid",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.neon-cyan",
+      "name": "黑底电光青",
+      "tags": [
+        "高饱和",
+        "霓虹",
+        "青色",
+        "音乐现场"
+      ],
+      "document": "colors.high-contrast-pop",
+      "anchor": "palette.neon-cyan",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.collage",
+      "name": "叠层拼贴",
+      "tags": [
+        "叠层拼贴",
+        "layouts",
+        "复古",
+        "拼贴",
+        "叠压",
+        "照片",
+        "错位",
+        "照片拼贴",
+        "叠层",
+        "局部错位"
+      ],
+      "document": "layouts.overlap-and-collage",
+      "anchor": "layout.collage",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.route-flow",
+      "name": "S 形导览线",
+      "tags": [
+        "S 形导览线",
+        "layouts"
+      ],
+      "document": "layouts.continuous-flow",
+      "anchor": "layout.route-flow",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.card-rail",
+      "name": "横向卡片列",
+      "tags": [
+        "横向卡片列",
+        "layouts"
+      ],
+      "document": "layouts.grid-and-alignment",
+      "anchor": "layout.card-rail",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.paper-mount",
+      "name": "照片衬纸与胶带",
+      "tags": [
+        "照片衬纸与胶带",
+        "shapes",
+        "复古",
+        "拼贴",
+        "照片",
+        "胶带",
+        "纸边",
+        "照片白边",
+        "衬纸",
+        "相框",
+        "容器",
+        "结构型容器",
+        "平面拟物",
+        "分层"
+      ],
+      "document": "shapes.notes-and-paper",
+      "anchor": "shape.paper-mount",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "shape.speech-panel",
+      "name": "侧尾对话框",
+      "tags": [
+        "侧尾对话框",
+        "shapes",
+        "对话牌",
+        "标注",
+        "指向",
+        "容器",
+        "结构型容器"
+      ],
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.speech-panel",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "shape.arch-window",
+      "name": "拱形图片窗",
+      "tags": [
+        "拱形图片窗",
+        "shapes"
+      ],
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.arch-window",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.torn-paper",
+      "name": "不规则撕纸边",
+      "tags": [
+        "不规则撕纸边",
+        "shapes",
+        "复古",
+        "纸片",
+        "撕边",
+        "纸边",
+        "撕纸",
+        "容器",
+        "结构型容器",
+        "平面拟物",
+        "不规则"
+      ],
+      "document": "shapes.tickets-and-notches",
+      "anchor": "shape.torn-paper",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "surface.screen-grain",
+      "name": "彩色屏幕颗粒",
+      "tags": [
+        "颗粒",
+        "彩色噪点",
+        "霓虹",
+        "印刷"
+      ],
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.screen-grain",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.dot-pattern",
+      "name": "网点与点阵字",
+      "tags": [
+        "网点与点阵字",
+        "surfaces",
+        "复古",
+        "网印",
+        "点阵",
+        "印刷",
+        "网点",
+        "点阵字",
+        "印刷点阵"
+      ],
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.dot-pattern",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.neon-edge",
+      "name": "霓虹亮边与文字发光",
+      "tags": [
+        "霓虹亮边与文字发光",
+        "surfaces"
+      ],
+      "document": "surfaces.diffuse-light",
+      "anchor": "surface.neon-edge",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "柔焦光照",
+      "effect_targets": [
+        "text",
+        "card"
+      ]
+    },
+    {
+      "id": "combination.retro-pop-collage",
+      "name": "复古高饱和拼贴",
+      "tags": [
+        "复古",
+        "高饱和",
+        "拼贴",
+        "红黄蓝",
+        "纸本",
+        "复古高饱和拼贴",
+        "纸本照片拼贴",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏"
+      ],
+      "document": "combinations.recipes",
+      "anchor": "combination.retro-pop-collage",
+      "style_tags": [
+        "二级：波普撞色风 / 波普拼贴"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "波普撞色风 / 波普拼贴"
+        ],
+        "use_when": "内容适合高饱和色块与纸本照片叠层；仅要求复古色调时不套整组。"
+      }
+    },
+    {
+      "id": "color.gradient",
+      "name": "通用渐变与逐色标透明度",
+      "tags": [
+        "通用渐变与逐色标透明度",
+        "colors",
+        "渐变",
+        "透明渐变",
+        "色标",
+        "径向",
+        "线性"
+      ],
+      "document": "colors",
+      "anchor": "color.gradient",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "渐变色场",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "text.paint",
+      "name": "渐变与纹理填字",
+      "tags": [
+        "文字",
+        "渐变字",
+        "纹理填字",
+        "字面质感"
+      ],
+      "document": "layouts",
+      "anchor": "text.paint",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "字形填充",
+      "effect_targets": [
+        "text"
+      ]
+    },
+    {
+      "id": "text.outline",
+      "name": "文字描边",
+      "tags": [
+        "文字",
+        "描边",
+        "轮廓",
+        "空心字"
+      ],
+      "document": "layouts",
+      "anchor": "text.outline",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "字形轮廓",
+      "effect_targets": [
+        "text"
+      ]
+    },
+    {
+      "id": "surface.type-relief",
+      "name": "文字挤出与浮雕近似",
+      "tags": [
+        "文字",
+        "立体字",
+        "挤出",
+        "浮雕"
+      ],
+      "document": "surfaces.metal-and-relief",
+      "anchor": "surface.type-relief",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "金属浮雕",
+      "effect_targets": [
+        "text"
+      ]
+    },
+    {
+      "id": "surface.metal-bands",
+      "name": "金属反光带近似",
+      "tags": [
+        "金属",
+        "金色",
+        "反光",
+        "文字质感"
+      ],
+      "document": "surfaces.metal-and-relief",
+      "anchor": "surface.metal-bands",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "金属浮雕",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "material.sphere-glass",
+      "name": "球面玻璃近似",
+      "tags": [
+        "球面玻璃近似",
+        "surfaces",
+        "球面",
+        "鼓起",
+        "弧形高光",
+        "透明徽章"
+      ],
+      "document": "surfaces.glass-and-frost",
+      "anchor": "material.sphere-glass",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "玻璃塑料",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "shape.arch-panel",
+      "name": "拱顶章节面板",
+      "tags": [
+        "拱顶",
+        "章节",
+        "面板",
+        "弧形分区",
+        "容器",
+        "结构型容器",
+        "章节承托"
+      ],
+      "document": "shapes.organic-shapes",
+      "anchor": "shape.arch-panel",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "shape.stitched-panel",
+      "name": "规则缝线边",
+      "tags": [
+        "手作",
+        "缝线",
+        "针脚",
+        "布边",
+        "容器",
+        "结构型容器",
+        "平面拟物",
+        "不规则"
+      ],
+      "document": "shapes.notes-and-paper",
+      "anchor": "shape.stitched-panel",
+      "style_tags": [
+        "通用"
+      ],
+      "container_profile": "structural"
+    },
+    {
+      "id": "shape.binder-clip",
+      "name": "简化夹子",
+      "tags": [
+        "夹子",
+        "便签",
+        "夹纸",
+        "拼贴"
+      ],
+      "document": "shapes.notes-and-paper",
+      "anchor": "shape.binder-clip",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "surface.twisted-cord",
+      "name": "双色绳近似",
+      "tags": [
+        "绳线",
+        "双色绳",
+        "手作",
+        "拼贴"
+      ],
+      "document": "surfaces.textile-and-craft",
+      "anchor": "surface.twisted-cord",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "织物编织",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "combination.luminous-sphere",
+      "name": "球面玻璃与立体字",
+      "tags": [
+        "球面",
+        "徽章",
+        "玻璃",
+        "立体字",
+        "拱形高光",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏"
+      ],
+      "document": "combinations.recipes",
+      "anchor": "combination.luminous-sphere",
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 产品科技",
+          "抽象光感风 / 全息虹彩"
+        ],
+        "use_when": "球面或徽章本身承担主题识别，且局部立体字有职责；不可因科技或通透就生成球体。"
+      }
+    },
+    {
+      "id": "shape.sparkle",
+      "name": "四角星芒",
+      "tags": [
+        "星芒",
+        "星光",
+        "闪光",
+        "装饰",
+        "四角星"
+      ],
+      "document": "shapes.organic-shapes",
+      "anchor": "shape.sparkle",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.science-blue-orange",
+      "name": "科研蓝白橙",
+      "tags": [
+        "蓝白橙",
+        "科研蓝",
+        "深浅章节",
+        "配色"
+      ],
+      "document": "colors.calm-and-rational",
+      "anchor": "palette.science-blue-orange",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.botanical-green-gold",
+      "name": "植萃绿金",
+      "tags": [
+        "植萃",
+        "绿金",
+        "墨绿",
+        "奶白",
+        "配色"
+      ],
+      "document": "colors.fresh-and-natural",
+      "anchor": "palette.botanical-green-gold",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.section-masthead",
+      "name": "章节眉线",
+      "tags": [
+        "章节眉线",
+        "细分隔线",
+        "章节编号"
+      ],
+      "document": "layouts",
+      "anchor": "layout.section-masthead",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "text.metric-unit",
+      "name": "数字与单位层级",
+      "tags": [
+        "数字",
+        "单位",
+        "百分比",
+        "指标"
+      ],
+      "document": "layouts",
+      "anchor": "text.metric-unit",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.annotated-figure",
+      "name": "带引导线的图像标注",
+      "tags": [
+        "成分标注",
+        "引导线",
+        "机理图",
+        "左右标注"
+      ],
+      "document": "layouts.grid-and-alignment",
+      "anchor": "layout.annotated-figure",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "surface.image-fade",
+      "name": "图片边缘透明衔接",
+      "tags": [
+        "图片淡出",
+        "透明蒙版",
+        "跨段衔接",
+        "渐变透明"
+      ],
+      "document": "surfaces.diffuse-light",
+      "anchor": "surface.image-fade",
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "柔焦光照",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "combination.science-blue-white",
+      "name": "蓝白科研信息组合",
+      "tags": [
+        "蓝白",
+        "科研",
+        "营养",
+        "比较栏",
+        "成分标注",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏"
+      ],
+      "document": "combinations",
+      "anchor": "combination.science-blue-white",
+      "style_tags": [
+        "一级：理性信息风"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "理性信息风 / 数据图解"
+        ],
+        "use_when": "需要结论、同口径比较或图像标注，并接受蓝白信息秩序；不能仅因专业主题强制套用。"
+      }
+    },
+    {
+      "id": "combination.botanical-green-gold",
+      "name": "植萃绿金感官组合",
+      "tags": [
+        "植萃",
+        "绿金",
+        "食材特写",
+        "感官",
+        "场景渐变",
+        "粒度：组件或章节组合",
+        "适配产物：详情页单屏",
+        "清透果茶",
+        "原料微距",
+        "双材质对照",
+        "清透微距感官长图",
+        "单画布连续叙事",
+        "适配产物：详情页长图",
+        "粒度：连续长图变体"
+      ],
+      "document": "combinations",
+      "anchor": "combination.botanical-green-gold",
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "感官生活风 / 滋养疗愈",
+          "自然质朴风 / 清雅自然"
+        ],
+        "use_when": "需要自然场景与食材或材料特写，且绿金／浅色阅读面适配当前主题；沐浴题材、绿色或疗愈一词单独出现不足以选用。"
+      }
+    },
+    {
+      "id": "palette.industrial-silver-lime",
+      "name": "炭黑银灰荧黄",
+      "tags": [
+        "配色",
+        "炭黑银灰荧黄"
+      ],
+      "document": "colors.high-contrast-pop",
+      "anchor": "palette.industrial-silver-lime",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.antique-ochre",
+      "name": "古纸赭黄墨棕",
+      "tags": [
+        "配色",
+        "古纸赭黄墨棕"
+      ],
+      "document": "colors.rich-and-retro",
+      "anchor": "palette.antique-ochre",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.oxide-blue-paper",
+      "name": "灰纸靛蓝砖红",
+      "tags": [
+        "配色",
+        "灰纸靛蓝砖红"
+      ],
+      "document": "colors.soft-and-muted",
+      "anchor": "palette.oxide-blue-paper",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.coral-paper-ink",
+      "name": "珊瑚朱红纸白墨黑",
+      "tags": [
+        "配色",
+        "珊瑚朱红纸白墨黑"
+      ],
+      "document": "colors.bright-and-playful",
+      "anchor": "palette.coral-paper-ink",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "combination.industrial-silver-panel",
+      "name": "银灰工业科技面板",
+      "tags": [
+        "银灰工业科技面板",
+        "未来科技风",
+        "工业科技",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "document": "combinations",
+      "anchor": "combination.industrial-silver-panel",
+      "style_tags": [
+        "二级：未来科技风 / 工业科技"
+      ]
+    },
+    {
+      "id": "combination.oriental-vermilion-scent",
+      "name": "朱砂墨底东方香叙",
+      "tags": [
+        "朱砂",
+        "香氛",
+        "斑驳",
+        "红黑渐变",
+        "新中式",
+        "产物：详情页长图",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "document": "combinations",
+      "anchor": "combination.oriental-vermilion-scent",
+      "style_tags": [
+        "二级：新中式风 / 当代东方"
+      ]
+    },
+    {
+      "id": "combination.playful-product-editorial",
+      "name": "潮玩拟物产品长页",
+      "tags": [
+        "产品配图",
+        "图文关系",
+        "标题布局",
+        "多角度",
+        "结构拆解",
+        "黑白红",
+        "产物：详情页长图",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "document": "combinations.recipes",
+      "anchor": "combination.playful-product-editorial",
+      "style_tags": [
+        "二级：趣味创意风 / 趣味拟物"
+      ]
+    },
+    {
+      "id": "surface.soft-focus-mist",
+      "name": "局部柔焦与薄雾",
+      "document": "surfaces.diffuse-light",
+      "anchor": "surface.soft-focus-mist",
+      "tags": [
+        "柔焦",
+        "朦胧",
+        "薄雾",
+        "局部模糊",
+        "清晰保护"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "柔焦光照",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "combination.osmanthus-poetic-light",
+      "name": "桂花柔光香叙",
+      "document": "combinations.recipes",
+      "anchor": "combination.osmanthus-poetic-light",
+      "tags": [
+        "暖金",
+        "桂香",
+        "情绪影像",
+        "柔焦",
+        "图文节奏",
+        "连续长图",
+        "产品左右错落",
+        "侧边净空文字",
+        "漂浮产品",
+        "非等宽图文卡",
+        "产物：详情页长图",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：诗性浪漫风 / 情绪影像"
+      ]
+    },
+    {
+      "id": "combination.woody-scent-editorial",
+      "name": "木质香氛编辑长页",
+      "document": "combinations.recipes",
+      "anchor": "combination.woody-scent-editorial",
+      "tags": [
+        "木纹",
+        "黑白花影",
+        "灰米",
+        "侘寂",
+        "错落图文",
+        "产物：详情页长图",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：自然质朴风 / 侘寂质朴"
+      ]
+    },
+    {
+      "id": "surface.riso-overprint",
+      "name": "套色网印与错版颗粒",
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.riso-overprint",
+      "tags": [
+        "RISO",
+        "套色",
+        "错版",
+        "网印",
+        "颗粒"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.modulated-stipple",
+      "name": "空间调制的灰度颗粒",
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.modulated-stipple",
+      "tags": [
+        "灰度颗粒",
+        "密度渐变",
+        "褶皱近似",
+        "点描"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.pebbled-glass",
+      "name": "压纹玻璃｜粉彩与冰蓝",
+      "document": "surfaces.glass-and-frost",
+      "anchor": "surface.pebbled-glass",
+      "tags": [
+        "压纹玻璃",
+        "水纹",
+        "粉彩",
+        "冰蓝",
+        "凸凹亮边"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "玻璃塑料",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.fine-grain-mist",
+      "name": "细颗粒柔雾色场",
+      "document": "surfaces.diffuse-light",
+      "anchor": "surface.fine-grain-mist",
+      "tags": [
+        "柔雾",
+        "细颗粒",
+        "薄荷",
+        "青白色场"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "柔焦光照",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "combination.camera-ui-explainer",
+      "name": "相机界面与蓝白说明长页",
+      "document": "combinations.recipes",
+      "anchor": "combination.camera-ui-explainer",
+      "tags": [
+        "相机界面与蓝白说明长页",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：未来科技风 / 产品科技"
+      ]
+    },
+    {
+      "id": "combination.ocean-orbit-campaign",
+      "name": "海洋星球与地点卡活动",
+      "document": "combinations.recipes",
+      "anchor": "combination.ocean-orbit-campaign",
+      "tags": [
+        "海洋星球与地点卡活动",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：趣味创意风 / 趣味拟物"
+      ]
+    },
+    {
+      "id": "combination.theatre-collage-guide",
+      "name": "舞台剪贴与图解导览",
+      "document": "combinations.recipes",
+      "anchor": "combination.theatre-collage-guide",
+      "tags": [
+        "舞台剪贴与图解导览",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：趣味创意风 / 清新轻艺术"
+      ]
+    },
+    {
+      "id": "combination.clay-craft-office",
+      "name": "手作事务所与活页说明卡",
+      "document": "combinations.recipes",
+      "anchor": "combination.clay-craft-office",
+      "tags": [
+        "手作事务所与活页说明卡",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：趣味创意风 / 趣味拟物"
+      ]
+    },
+    {
+      "id": "combination.clay-parenting-collage",
+      "name": "育儿玩具与照片拼贴活动",
+      "document": "combinations.recipes",
+      "anchor": "combination.clay-parenting-collage",
+      "tags": [
+        "育儿玩具与照片拼贴活动",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：趣味创意风 / 趣味拟物"
+      ]
+    },
+    {
+      "id": "combination.personified-fashion-stage",
+      "name": "拟物时装舞台与身份标签",
+      "document": "combinations.recipes",
+      "anchor": "combination.personified-fashion-stage",
+      "tags": [
+        "拟物时装舞台与身份标签",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：趣味创意风 / 趣味拟物"
+      ]
+    },
+    {
+      "id": "combination.pop-campaign-ranking",
+      "name": "波普活动排行与人像矩阵",
+      "document": "combinations.recipes",
+      "anchor": "combination.pop-campaign-ranking",
+      "tags": [
+        "波普活动排行与人像矩阵",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：波普撞色风 / 波普拼贴"
+      ]
+    },
+    {
+      "id": "combination.clinical-cyan-evidence",
+      "name": "净白青蓝功效说明",
+      "document": "combinations.recipes",
+      "anchor": "combination.clinical-cyan-evidence",
+      "tags": [
+        "净白青蓝功效说明",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "产物：详情页长图",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：理性信息风 / 数据图解"
+      ]
+    },
+    {
+      "id": "combination.black-orange-product-stage",
+      "name": "黑橙光场与产品功能矩阵",
+      "document": "combinations.recipes",
+      "anchor": "combination.black-orange-product-stage",
+      "tags": [
+        "黑橙光场与产品功能矩阵",
+        "配色",
+        "文字搭配",
+        "图文关系",
+        "局部渐变",
+        "产物：详情页长图",
+        "适配产物：详情页单屏",
+        "粒度：长页组合"
+      ],
+      "style_tags": [
+        "二级：未来科技风 / 产品科技"
+      ]
+    },
+    {
+      "id": "surface.crumpled-paper",
+      "name": "揉皱纸折面",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.crumpled-paper",
+      "tags": [
+        "揉皱纸折面",
+        "程序化近似",
+        "纸张印刷"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "shape.fiber-edge",
+      "name": "撕边外露纤维",
+      "document": "surfaces.craft-detail",
+      "anchor": "shape.fiber-edge",
+      "tags": [
+        "撕边外露纤维",
+        "程序化近似",
+        "纸张印刷"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "shape.paper-curl",
+      "name": "纸张卷角",
+      "document": "surfaces.craft-detail",
+      "anchor": "shape.paper-curl",
+      "tags": [
+        "纸张卷角",
+        "程序化近似",
+        "纸张印刷"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "surface.crumpled-foil",
+      "name": "粗糙金箔浮雕",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.crumpled-foil",
+      "tags": [
+        "粗糙金箔浮雕",
+        "程序化近似",
+        "金属浮雕"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "金属浮雕",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "shape.wax-seal",
+      "name": "蜡封凸缘与压印",
+      "document": "surfaces.craft-detail",
+      "anchor": "shape.wax-seal",
+      "tags": [
+        "蜡封凸缘与压印",
+        "程序化近似",
+        "金属浮雕"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "金属浮雕",
+      "effect_targets": [
+        "card"
+      ]
+    },
+    {
+      "id": "surface.graph-paper",
+      "name": "方格纸印纹",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.graph-paper",
+      "tags": [
+        "方格纸印纹",
+        "程序化近似",
+        "纸张印刷"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.ruled-paper",
+      "name": "横线纸印纹",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.ruled-paper",
+      "tags": [
+        "横线纸印纹",
+        "程序化近似",
+        "纸张印刷"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.gingham",
+      "name": "格纹布与经纬细纹",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.gingham",
+      "tags": [
+        "格纹布与经纬细纹",
+        "程序化近似",
+        "织物编织"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "织物编织",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.chevron",
+      "name": "锯齿印花",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.chevron",
+      "tags": [
+        "锯齿印花",
+        "程序化近似",
+        "纸张印刷"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "text",
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "surface.applique",
+      "name": "贴布缝线字",
+      "document": "surfaces.craft-detail",
+      "anchor": "surface.applique",
+      "tags": [
+        "贴布缝线字",
+        "程序化近似",
+        "织物编织"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "织物编织",
+      "effect_targets": [
+        "text"
+      ]
+    },
+    {
+      "id": "combination.craft-denim-cocoa",
+      "name": "布艺字组合 · 丹宁蓝 × 可可格纹",
+      "document": "surfaces.craft-detail",
+      "anchor": "combination.craft-denim-cocoa",
+      "tags": [
+        "配色",
+        "描边",
+        "贴布字",
+        "字体搭配",
+        "织物纹理",
+        "粒度：字体局部组合",
+        "适配产物：详情页单屏"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "combination.craft-butter-rose",
+      "name": "布艺字组合 · 奶油黄 × 玫瑰粉",
+      "document": "surfaces.craft-detail",
+      "anchor": "combination.craft-butter-rose",
+      "tags": [
+        "配色",
+        "描边",
+        "贴布字",
+        "字体搭配",
+        "织物纹理",
+        "粒度：字体局部组合",
+        "适配产物：详情页单屏"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "combination.craft-pink-cocoa",
+      "name": "布艺字组合 · 樱花粉 × 深巧克力",
+      "document": "surfaces.craft-detail",
+      "anchor": "combination.craft-pink-cocoa",
+      "tags": [
+        "配色",
+        "描边",
+        "贴布字",
+        "字体搭配",
+        "织物纹理",
+        "粒度：字体局部组合",
+        "适配产物：详情页单屏"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "combination.craft-ivory-red",
+      "name": "布艺字组合 · 象牙白 × 草莓红",
+      "document": "surfaces.craft-detail",
+      "anchor": "combination.craft-ivory-red",
+      "tags": [
+        "配色",
+        "描边",
+        "贴布字",
+        "字体搭配",
+        "织物纹理",
+        "粒度：字体局部组合",
+        "适配产物：详情页单屏"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.cross-column-axis",
+      "name": "跨栏标题与单侧信息轴",
+      "document": "layouts.asymmetric-balance",
+      "anchor": "layout.cross-column-axis",
+      "tags": [
+        "跨栏标题",
+        "单侧信息轴",
+        "开放排版",
+        "主体避让",
+        "无卡片"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.letter-in-envelope",
+      "name": "信纸插入信封的叠层布局",
+      "document": "layouts.overlap-and-collage",
+      "anchor": "layout.letter-in-envelope",
+      "tags": [
+        "信纸插入",
+        "底部遮挡带",
+        "内容安全区",
+        "叠层",
+        "长文案增高"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.sweeping-band",
+      "name": "非对称宽幅曲带",
+      "document": "shapes.organic-shapes",
+      "anchor": "shape.sweeping-band",
+      "tags": [
+        "宽幅曲带",
+        "非对称曲线",
+        "背景分区",
+        "双曲边"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.ceremony-edge",
+      "name": "多弧礼仪压边",
+      "document": "shapes.organic-shapes",
+      "anchor": "shape.ceremony-edge",
+      "tags": [
+        "多弧边界",
+        "礼仪压边",
+        "金边",
+        "中央下探"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.envelope-flaps",
+      "name": "信封左右折片与前封片",
+      "document": "shapes.notes-and-paper",
+      "anchor": "shape.envelope-flaps",
+      "tags": [
+        "信封折片",
+        "三角封片",
+        "几何叠面",
+        "信纸"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.offset-rhythm",
+      "name": "疏密交替的偏置内容组",
+      "document": "layouts.asymmetric-balance",
+      "tags": [
+        "开放留白",
+        "内容组偏置",
+        "疏密交替",
+        "正文自然增高",
+        "无卡片"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "新中式风 / 当代东方",
+          "杂志编辑风 / 人文出版",
+          "自然质朴风 / 侘寂质朴"
+        ],
+        "use_when": "多个短正文组需在同一开放页面沿不同阅读轴接力，且组内密度与组间停顿需要分别控制；不是单个标题两行错位。"
+      },
+      "anchor": "layout.offset-rhythm"
+    },
+    {
+      "id": "layout.subject-band-bridge",
+      "name": "跨段主体与窄幅图带衔接",
+      "document": "layouts.continuous-flow",
+      "tags": [
+        "跨段主体",
+        "窄幅图带",
+        "共享场景",
+        "主体避字",
+        "正常流扩容"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "杂志编辑风 / 人文出版",
+          "新中式风 / 当代东方",
+          "自然质朴风 / 侘寂质朴"
+        ],
+        "use_when": "一个真实主体跨越上段、窄图带和下段，同时上下文字需保留同侧净空；或无字连续场景需要用同一占位关系覆盖三段。"
+      },
+      "anchor": "layout.subject-band-bridge"
+    },
+    {
+      "id": "shape.chinese-petal-window",
+      "anchor": "shape.chinese-petal-window",
+      "name": "中式花瓣窗框",
+      "document": "shapes.cards-and-panels",
+      "tags": [
+        "中式花窗",
+        "六瓣窗框",
+        "花瓣容器",
+        "图片裁切",
+        "可替换内容",
+        "独立表面"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "新中式风 / 当代东方"
+        ],
+        "use_when": "需要柔弧花瓣轮廓承载可替换图像或短文字，而非整张固定物件图片"
+      }
+    },
+    {
+      "id": "layout.date-event-row",
+      "anchor": "layout.date-event-row",
+      "name": "日期机构说明行与时间线",
+      "document": "layouts.grid-and-alignment",
+      "tags": [
+        "日期机构说明行与时间线",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.editorial-rules",
+      "anchor": "layout.editorial-rules",
+      "name": "同轴编辑式分隔线",
+      "document": "layouts.grid-and-alignment",
+      "tags": [
+        "同轴编辑式分隔线",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.bilingual-section-title",
+      "anchor": "layout.bilingual-section-title",
+      "name": "圆标双语章节标题",
+      "document": "layouts",
+      "tags": [
+        "圆标双语章节标题",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.icon-section-band",
+      "anchor": "layout.icon-section-band",
+      "name": "矢量图标通栏标题色带",
+      "document": "layouts",
+      "tags": [
+        "矢量图标通栏标题色带",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.display-script-overlap",
+      "anchor": "layout.display-script-overlap",
+      "name": "展示字与书写字叠层",
+      "document": "layouts",
+      "tags": [
+        "展示字与书写字叠层",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.u-turn-band",
+      "anchor": "shape.u-turn-band",
+      "name": "可参数化U/J形回转粗带",
+      "document": "shapes.organic-shapes",
+      "tags": [
+        "可参数化U/J形回转粗带",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.radial-sticker",
+      "anchor": "shape.radial-sticker",
+      "name": "三预设放射贴纸",
+      "document": "shapes.organic-shapes",
+      "tags": [
+        "三预设放射贴纸",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.editor-selection",
+      "anchor": "shape.editor-selection",
+      "name": "编辑器选框与控制柄",
+      "document": "shapes.cards-and-panels",
+      "tags": [
+        "编辑器选框与控制柄",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.labeled-meter",
+      "anchor": "layout.labeled-meter",
+      "name": "对齐标签量尺：平条、框条与圆点",
+      "document": "layouts.grid-and-alignment",
+      "tags": [
+        "对齐标签量尺：平条、框条与圆点",
+        "安全区",
+        "可参数化"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.chamfered-notched-panel",
+      "name": "切角凹口双轨面板",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.chamfered-notched-panel",
+      "tags": [
+        "切角",
+        "双层边轨",
+        "侧凹口",
+        "透明空心轮廓",
+        "内容自然增高"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要切角凹口双轨面板的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      }
+    },
+    {
+      "id": "shape.open-chamfer-brackets",
+      "name": "开放切角四角括框",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.open-chamfer-brackets",
+      "tags": [
+        "开放括角",
+        "无实心底",
+        "独立正文净空"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要开放切角四角括框的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      }
+    },
+    {
+      "id": "shape.slanted-strip",
+      "name": "文字独立斜切题带",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.slanted-strip",
+      "tags": [
+        "斜切条带",
+        "端片",
+        "字形不变形"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要文字独立斜切题带的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      }
+    },
+    {
+      "id": "layout.external-terminal-title",
+      "name": "框外避字终端章节标题",
+      "document": "layouts",
+      "anchor": "layout.external-terminal-title",
+      "tags": [
+        "框外居中标题",
+        "避字装饰线",
+        "长标题换行"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要框外避字终端章节标题的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      }
+    },
+    {
+      "id": "surface.scanline",
+      "name": "正文后置薄扫描线",
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.scanline",
+      "tags": [
+        "水平扫描线",
+        "规则周期",
+        "独立纹理层",
+        "文字不透明"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要正文后置薄扫描线的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      },
+      "effect_type": "渐变色场",
+      "effect_targets": [
+        "background",
+        "card"
+      ]
+    },
+    {
+      "id": "surface.sparse-glitch-bars",
+      "name": "确定性稀疏背景故障条",
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.sparse-glitch-bars",
+      "tags": [
+        "稀疏故障条",
+        "固定位置",
+        "青紫短条",
+        "无动画"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要确定性稀疏背景故障条的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      },
+      "effect_type": "渐变色场",
+      "effect_targets": [
+        "background"
+      ]
+    },
+    {
+      "id": "surface.type-channel-offset",
+      "name": "真实字形轻通道错位",
+      "document": "surfaces.diffuse-light",
+      "anchor": "surface.type-channel-offset",
+      "tags": [
+        "字形通道错位",
+        "轻彩边",
+        "真实主文本",
+        "装饰副本"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "candidate_contexts": {
+        "branches": [
+          "未来科技风 / 赛博未来"
+        ],
+        "use_when": "需要真实字形轻通道错位的独立可复用机制；具体字体、配色和素材由组合绑定，不代表整图风格已覆盖。"
+      },
+      "effect_type": "字形轮廓",
+      "effect_targets": [
+        "text"
+      ]
+    },
+    {
+      "id": "shape.warning-chevron-band",
+      "name": "连续实心箭头警戒带",
+      "document": "shapes.capsules-and-badges",
+      "anchor": "shape.warning-chevron-band",
+      "tags": [
+        "连续实心箭头警戒带",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.paired-waist-ticket",
+      "name": "双侧单腰缺口票面",
+      "document": "shapes.tickets-and-notches",
+      "anchor": "shape.paired-waist-ticket",
+      "tags": [
+        "双侧单腰缺口票面",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.beveled-metal-frame",
+      "name": "金属包边框",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.beveled-metal-frame",
+      "tags": [
+        "金属包边框",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.silver-cyan-mono",
+      "name": "冷银墨黑青蓝",
+      "document": "colors.calm-and-rational",
+      "anchor": "palette.silver-cyan-mono",
+      "tags": [
+        "冷银墨黑青蓝",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.shelf-profile",
+      "name": "搁板顶面与前沿",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.shelf-profile",
+      "tags": [
+        "搁板顶面与前沿",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.recessed-paper-slot",
+      "name": "内凹出纸槽",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.recessed-paper-slot",
+      "tags": [
+        "内凹出纸槽",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "palette.tavern-umber-orange",
+      "name": "酒馆红棕赭纸亮橙",
+      "document": "colors.rich-and-retro",
+      "anchor": "palette.tavern-umber-orange",
+      "tags": [
+        "酒馆红棕赭纸亮橙",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "surface.worn-ink",
+      "name": "局部掉墨与擦损",
+      "document": "surfaces.paper-and-print",
+      "anchor": "surface.worn-ink",
+      "tags": [
+        "局部掉墨与擦损",
+        "参考关系提取",
+        "槽位可替换"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "纸张印刷",
+      "effect_targets": [
+        "card",
+        "background"
+      ]
+    },
+    {
+      "id": "shape.sloped-deck",
+      "name": "斜台面与独立前沿",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.sloped-deck",
+      "tags": [
+        "斜台面与独立前沿",
+        "参数化轮廓",
+        "容器"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.thin-sided-key",
+      "name": "薄侧边立体按键",
+      "document": "shapes.cards-and-panels",
+      "anchor": "shape.thin-sided-key",
+      "tags": [
+        "薄侧边立体按键",
+        "参数化轮廓",
+        "容器"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.arc-notched-stub",
+      "name": "连续圆弧缺口票根",
+      "document": "shapes.tickets-and-notches",
+      "anchor": "shape.arc-notched-stub",
+      "tags": [
+        "连续圆弧缺口票根",
+        "参数化轮廓",
+        "容器"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.capsule-indicator",
+      "name": "双层胶囊指示器",
+      "document": "shapes.capsules-and-badges",
+      "anchor": "shape.capsule-indicator",
+      "tags": [
+        "双层胶囊指示器",
+        "参数化轮廓",
+        "容器"
+      ],
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "shape.archival-sheet",
+      "name": "不规则档案纸与报纸面",
+      "tags": [
+        "档案纸",
+        "报纸",
+        "旧书页",
+        "不规则纸边",
+        "折痕",
+        "分栏",
+        "复古编辑",
+        "平面拟物",
+        "容器",
+        "结构型容器",
+        "纸张",
+        "档案"
+      ],
+      "container_profile": "structural",
+      "document": "shapes.notes-and-paper",
+      "anchor": "shape.archival-sheet",
+      "style_tags": [
+        "通用"
+      ]
+    },
+    {
+      "id": "layout.product-performance-longpage",
+      "anchor": "layout.product-performance-longpage",
+      "name": "证据递进型长页",
+      "document": "layouts.continuous-flow",
+      "tags": [
+        "证据递进",
+        "主体特写",
+        "规格决策",
+        "完整长页",
+        "大画面",
+        "通用品类"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图"
+      ],
+      "layout_scope": "完整长页",
+      "candidate_contexts": {
+        "use_when": "按证据递进、主体特写、规格决策的版式关系和素材条件选择；不按商品品类过滤。"
+      },
+      "aliases": [
+        "性能递进长页"
+      ],
+      "commerce_family": "evidence"
+    },
+    {
+      "id": "combination.mist-green-performance-longpage",
+      "anchor": "combination.mist-green-performance-longpage",
+      "name": "雾绿性能跑鞋长页",
+      "document": "combinations.recipes",
+      "tags": [
+        "运动",
+        "完整长页",
+        "性能递进长页",
+        "产物：详情页长图",
+        "完整组合"
+      ],
+      "style_tags": [
+        "二级：未来科技风 / 产品科技"
+      ],
+      "artifact_types": [
+        "详情页长图"
+      ],
+      "layout_scope": "完整长页"
+    },
+    {
+      "id": "layout.editorial-lookbook-longpage",
+      "anchor": "layout.editorial-lookbook-longpage",
+      "name": "编辑摄影型长页",
+      "document": "layouts.continuous-flow",
+      "tags": [
+        "编辑叙事",
+        "大小图",
+        "开放信息区",
+        "完整长页",
+        "大画面",
+        "通用品类"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图",
+        "品牌专题"
+      ],
+      "layout_scope": "完整长页",
+      "candidate_contexts": {
+        "use_when": "按编辑叙事、大小图、开放信息区的版式关系和素材条件选择；不按商品品类过滤。"
+      },
+      "aliases": [
+        "摄影分章长页"
+      ],
+      "commerce_family": "editorial"
+    },
+    {
+      "id": "combination.cream-sport-editorial-longpage",
+      "anchor": "combination.cream-sport-editorial-longpage",
+      "name": "奶油复古穿搭长页",
+      "document": "combinations.recipes",
+      "tags": [
+        "运动",
+        "完整长页",
+        "摄影分章长页",
+        "产物：详情页长图",
+        "完整组合"
+      ],
+      "style_tags": [
+        "二级：杂志编辑风 / 时尚杂志"
+      ],
+      "artifact_types": [
+        "详情页长图",
+        "品牌专题"
+      ],
+      "layout_scope": "完整长页"
+    },
+    {
+      "id": "layout.numbered-media-longpage",
+      "anchor": "layout.numbered-media-longpage",
+      "name": "编号叙事型长页",
+      "document": "layouts.continuous-flow",
+      "tags": [
+        "编号叙事",
+        "过程证据",
+        "图文递进",
+        "完整长页",
+        "大画面",
+        "通用品类"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图",
+        "品牌专题"
+      ],
+      "layout_scope": "完整长页",
+      "aliases": [
+        "编号分章 · 图文递进"
+      ],
+      "commerce_family": "evidence",
+      "candidate_contexts": {
+        "use_when": "按编号叙事、过程证据、图文递进的版式关系和素材条件选择；不按商品品类过滤。"
+      }
+    },
+    {
+      "id": "combination.warm-bakery-story-longpage",
+      "anchor": "combination.warm-bakery-story-longpage",
+      "name": "暖烘焙食品长页",
+      "document": "combinations.recipes",
+      "tags": [
+        "编号分章",
+        "图文递进",
+        "暖烘焙"
+      ],
+      "style_tags": [
+        "一级：感官生活风"
+      ],
+      "artifact_types": [
+        "详情页长图",
+        "品牌专题"
+      ],
+      "layout_scope": "完整长页"
+    },
+    {
+      "id": "layout.sensory-macro-longpage",
+      "anchor": "layout.sensory-macro-longpage",
+      "name": "微距感官型长页",
+      "document": "layouts.continuous-flow",
+      "tags": [
+        "微距感官",
+        "共享背景",
+        "连续场域",
+        "完整长页",
+        "大画面",
+        "通用品类"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图"
+      ],
+      "layout_scope": "完整长页",
+      "aliases": [
+        "微距叙事长图"
+      ],
+      "commerce_family": "immersive",
+      "candidate_contexts": {
+        "use_when": "按微距感官、共享背景、连续场域的版式关系和素材条件选择；不按商品品类过滤。"
+      }
+    },
+    {
+      "id": "layout.scattered-letter-rail",
+      "anchor": "layout.scattered-letter-rail",
+      "name": "散字侧轨与自然流正文",
+      "document": "layouts.asymmetric-balance",
+      "style_tags": [
+        "通用"
+      ],
+      "tags": [
+        "局部布局",
+        "可独立组合",
+        "散字侧轨与自然流正文"
+      ],
+      "layout_scope": "局部模块"
+    },
+    {
+      "id": "layout.stacked-label-track",
+      "anchor": "layout.stacked-label-track",
+      "name": "上标签、下细轨的纵向列表",
+      "document": "layouts.grid-and-alignment",
+      "style_tags": [
+        "通用"
+      ],
+      "tags": [
+        "局部布局",
+        "可独立组合",
+        "上标签、下细轨的纵向列表"
+      ],
+      "layout_scope": "局部模块"
+    },
+    {
+      "id": "combination.beverage-sensory-longpage",
+      "name": "清透饮品摄影叙事长页",
+      "anchor": "combination.beverage-sensory-longpage",
+      "document": "combinations.recipes",
+      "tags": [
+        "饮品叙事",
+        "摄影长页",
+        "错位纸卡",
+        "可复用CSS组合"
+      ],
+      "style_tags": [
+        "二级：自然质朴风 / 清雅自然"
+      ],
+      "artifact_types": [
+        "详情页长图"
+      ],
+      "layout_scope": "完整长页"
+    },
+    {
+      "id": "layout.dual-anchor-scene",
+      "name": "双端文案场景布局",
+      "anchor": "layout.dual-anchor-scene",
+      "document": "layouts.hero-focus",
+      "style_tags": [
+        "通用"
+      ],
+      "tags": [
+        "双端文案",
+        "弹性净空",
+        "正常流",
+        "背景覆盖",
+        "布局变体"
+      ]
+    },
+    {
+      "id": "layout.immersive-commerce-longpage",
+      "anchor": "layout.immersive-commerce-longpage",
+      "name": "连续场域型／混合沉浸型电商长页",
+      "aliases": [
+        "满版摄影长页",
+        "通用沉浸长页"
+      ],
+      "document": "layouts.continuous-flow",
+      "tags": [
+        "完整长页",
+        "满版",
+        "满幅",
+        "跨版",
+        "跨屏",
+        "通栏",
+        "沉浸",
+        "连续场景",
+        "共享背景",
+        "主体跨段",
+        "长页摄影",
+        "开放信息区",
+        "第二视觉高潮"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图"
+      ],
+      "layout_scope": "完整长页",
+      "commerce_family": "immersive",
+      "candidate_contexts": {
+        "use_when": "有共享母场景、文字净空、跨段主体或大画面关系；与品类无关。"
+      }
+    },
+    {
+      "id": "combination.commerce-material-flow",
+      "name": "连续材质场域与安全流式文案电商长页",
+      "anchor": "combination.commerce-material-flow",
+      "document": "combinations.commerce-continuity",
+      "aliases": [
+        "电商连续底图",
+        "跨屏材质流",
+        "玻璃信息承托长页"
+      ],
+      "tags": [
+        "连续底图",
+        "跨屏过渡",
+        "共享背景",
+        "同场景空场",
+        "图文分层",
+        "玻璃",
+        "磨砂",
+        "边框",
+        "框景",
+        "细双线",
+        "局部边线",
+        "防重叠",
+        "自然流正文",
+        "真实字体变量",
+        "电商长图",
+        "正文",
+        "标签",
+        "跨屏",
+        "重叠",
+        "字体变量",
+        "流式排版"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图"
+      ],
+      "layout_scope": "完整长页",
+      "commerce_family": "immersive",
+      "candidate_contexts": {
+        "use_when": "需要单一父层连续场域与正常流文案，材质/摄影和商品分层；按需使用玻璃或边线，配色不绑定商品品类。"
+      }
+    },
+    {
+      "id": "layout.commerce-copy-safe",
+      "name": "电商图文分区与安全流式正文",
+      "anchor": "layout.commerce-copy-safe",
+      "document": "combinations.commerce-continuity",
+      "tags": [
+        "正文安全",
+        "防重叠",
+        "minmax",
+        "正常换行",
+        "标签换行",
+        "规格",
+        "图注",
+        "图文分区",
+        "自然流",
+        "正文",
+        "标签",
+        "重叠",
+        "文字重叠",
+        "流式排版"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "artifact_types": [
+        "详情页长图",
+        "详情页单屏"
+      ],
+      "layout_scope": "局部模块",
+      "candidate_contexts": {
+        "use_when": "长短文案、标签和规格需要在真实流布局中扩张；Hero叠字另需实际图片净空。"
+      }
+    },
+    {
+      "id": "surface.commerce-frost-panel",
+      "name": "实心回退与真实透底磨砂承托",
+      "anchor": "surface.commerce-frost-panel",
+      "document": "combinations.commerce-continuity",
+      "tags": [
+        "玻璃",
+        "磨砂",
+        "backdrop-filter",
+        "webkit",
+        "实心fallback",
+        "可读性",
+        "透明表面",
+        "内高光",
+        "细双线",
+        "局部边线"
+      ],
+      "style_tags": [
+        "通用"
+      ],
+      "effect_type": "玻璃塑料",
+      "effect_targets": [
+        "card"
+      ],
+      "layout_scope": "局部模块",
+      "candidate_contexts": {
+        "use_when": "背景需要稳定信息承托且真实对比可成立；默认实心，仅显式启用并支持时透底。"
+      }
+    }
+  ],
+  "reading_contracts": {
+    "assets/templates/css/README.md#svg-assets": {
+      "../../svg": "reference",
+      "../../../scripts/runtime/inline-svg-assets.py": "reference"
+    },
+    "assets/templates/css/combinations/recipes.md#combinations.assembly": {
+      "../README.md#svg-assets": "required",
+      "../../../../references/workflow/html-assembly.md": "reference"
+    },
+    "assets/templates/css/combinations/recipes.md#combination-font-binding": {
+      "../../../../references/style/coding/typography.md#font-visual-selection": "reference",
+      "../../../../references/rendering/font-family-library.md": "reference"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.clear-light": {
+      "#combination-font-binding": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.paper-editorial": {
+      "#combination-font-binding": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.soft-paper-folder": {
+      "#combination-font-binding": "required",
+      "../colors/palettes.md": "reference",
+      "../layouts/layout-and-type.md": "reference",
+      "../shapes/containers.md": "reference",
+      "../surfaces/materials.md": "reference"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.retro-pop-collage": {
+      "#combination-font-binding": "required",
+      "../colors/bright-and-playful.md#palette.primary-pop": "required",
+      "../layouts/overlap-and-collage.md#layout.collage": "required",
+      "../shapes/notes-and-paper.md#shape.paper-mount": "required",
+      "../surfaces/paper-and-print.md#surface.light-paper": "required",
+      "../surfaces/materials.md#surfaces.texture-field": "required",
+      "../shapes/tickets-and-notches.md#shape.torn-paper": "optional",
+      "../surfaces/paper-and-print.md#surface.dot-pattern": "optional"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.luminous-sphere": {
+      "#combination-font-binding": "required",
+      "../shapes/organic-shapes.md#shape.sparkle": "optional"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.science-blue-white": {
+      "#combination-font-binding": "required",
+      "../colors/calm-and-rational.md#palette.science-blue-orange": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/layout-and-type.md#layout.section-masthead": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required",
+      "../layouts/layout-and-type.md#text.metric-unit": "required",
+      "../layouts/grid-and-alignment.md#layout.annotated-figure": "required",
+      "../colors/palettes.md#color.gradient": "required",
+      "../surfaces/diffuse-light.md#surface.diffuse-field": "required",
+      "../surfaces/diffuse-light.md#surface.image-fade": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.botanical-green-gold": {
+      "#combination-font-binding": "required",
+      "../colors/fresh-and-natural.md#palette.botanical-green-gold": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/layout-and-type.md#layout.airy": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required",
+      "../layouts/layout-and-type.md#text.metric-unit": "required",
+      "../layouts/grid-and-alignment.md#layout.annotated-figure": "required",
+      "../surfaces/diffuse-light.md#surface.diffuse-field": "required",
+      "../colors/palettes.md#color.gradient": "required",
+      "../surfaces/diffuse-light.md#surface.image-fade": "required",
+      "../shapes/containers.md#shape.rounded": "required",
+      "../layouts/layout-and-type.md#text.arc": "optional",
+      "../layouts/continuous-flow.md#layout.sensory-macro-longpage": "optional"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.industrial-silver-panel": {
+      "#combination-font-binding": "required",
+      "../colors/high-contrast-pop.md#palette.industrial-silver-lime": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/layout-and-type.md#layout.section-masthead": "required",
+      "../shapes/containers.md#shape.rounded": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required",
+      "../surfaces/metal-and-relief.md#surface.metal-bands": "required",
+      "../layouts/layout-and-type.md#text.metric-unit": "required",
+      "#combination.science-blue-white": "reference"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.oriental-vermilion-scent": {
+      "#combination-font-binding": "required",
+      "../colors/rich-and-retro.md#palette.burgundy-cream": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/asymmetric-balance.md#layout.staggered-title": "required",
+      "../colors/palettes.md#color.gradient": "required",
+      "../surfaces/paper-and-print.md#surface.light-paper": "required",
+      "../surfaces/diffuse-light.md#surface.image-fade": "required",
+      "../layouts/continuous-flow.md#layout.chapter-flow": "required",
+      "../layouts/grid-and-alignment.md#layout.annotated-figure": "required",
+      "../surfaces/diffuse-light.md#surface.diffuse-field": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.playful-product-editorial": {
+      "#combination-font-binding": "required",
+      "../colors/bright-and-playful.md#palette.primary-pop": "required",
+      "../layouts/asymmetric-balance.md#layout.staggered-title": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/continuous-flow.md#layout.chapter-flow": "required",
+      "../layouts/grid-and-alignment.md#layout.annotated-figure": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.osmanthus-poetic-light": {
+      "#combination-font-binding": "required",
+      "../colors/soft-and-muted.md#palette.osmanthus-cream": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/airy-and-spacious.md#layout.reading-column": "required",
+      "../layouts/continuous-flow.md#layout.chapter-flow": "required",
+      "../layouts/grid-and-alignment.md#layout.annotated-figure": "required",
+      "../surfaces/diffuse-light.md#surface.soft-focus-mist": "required",
+      "../surfaces/diffuse-light.md#surface.diffuse-field": "required",
+      "../surfaces/diffuse-light.md#surface.image-fade": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.woody-scent-editorial": {
+      "#combination-font-binding": "required",
+      "../colors/palettes.md#palette.warm-paper": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/airy-and-spacious.md#layout.reading-column": "required",
+      "../layouts/continuous-flow.md#layout.chapter-flow": "required",
+      "../layouts/overlap-and-collage.md#layout.collage": "required",
+      "../surfaces/diffuse-light.md#surface.soft-focus-mist": "required",
+      "../surfaces/diffuse-light.md#surface.image-fade": "required",
+      "../surfaces/paper-and-print.md#surface.light-paper": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.camera-ui-explainer": {
+      "#combination-font-binding": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required",
+      "../surfaces/diffuse-light.md#surface.image-fade": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.ocean-orbit-campaign": {
+      "#combination-font-binding": "required",
+      "../layouts/grid-and-alignment.md#layout.card-rail": "required",
+      "../surfaces/diffuse-light.md#surface.diffuse-field": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.theatre-collage-guide": {
+      "#combination-font-binding": "required",
+      "../layouts/continuous-flow.md#layout.route-flow": "required",
+      "../shapes/notes-and-paper.md#shape.paper-mount": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.clay-craft-office": {
+      "#combination-font-binding": "required",
+      "../surfaces/paper-and-print.md#surface.light-paper": "required",
+      "../shapes/notes-and-paper.md#shape.paper-mount": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.clay-parenting-collage": {
+      "#combination-font-binding": "required",
+      "../layouts/overlap-and-collage.md#layout.collage": "required",
+      "../shapes/notes-and-paper.md#shape.paper-mount": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.personified-fashion-stage": {
+      "#combination-font-binding": "required",
+      "../layouts/overlap-and-collage.md#layout.collage": "required",
+      "../layouts/grid-and-alignment.md#layout.card-rail": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.pop-campaign-ranking": {
+      "#combination-font-binding": "required",
+      "recipes.md#combination.retro-pop-collage": "reference"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.clinical-cyan-evidence": {
+      "#combination-font-binding": "required",
+      "../colors/calm-and-rational.md#palette.clinical-cyan": "required",
+      "../layouts/asymmetric-balance.md#layout.staggered-title": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.black-orange-product-stage": {
+      "#combination-font-binding": "required",
+      "../layouts/hero-focus.md#layout.image-stage": "required",
+      "../layouts/grid-and-alignment.md#layout.evidence-grid": "required",
+      "../surfaces/diffuse-light.md#surface.diffuse-field": "required"
+    },
+    "assets/templates/css/shapes/notes-and-paper.md#shape.paper-mount": {
+      "tickets-and-notches.md#shape.perforated-paper": "optional",
+      "../layouts/overlap-and-collage.md#layout.collage": "required"
+    },
+    "assets/templates/css/shapes/notes-and-paper.md#shape.binder-clip": {
+      "../colors/palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/shapes/notes-and-paper.md#shape.envelope-flaps": {
+      "../layouts/overlap-and-collage.md#layout.letter-in-envelope": "required"
+    },
+    "assets/templates/css/shapes/tickets-and-notches.md#shape.torn-paper": {
+      "../surfaces/paper-and-print.md#surface.light-paper": "optional"
+    },
+    "assets/templates/css/shapes/tabs-and-folders.md#shape.folder": {
+      "../../../svg": "reference",
+      "../layouts/layout-and-type.md": "reference",
+      "../surfaces/materials.md": "reference",
+      "../colors/palettes.md": "reference",
+      "../combinations/material-recipes.html": "reference",
+      "../README.md#svg-assets": "required",
+      "containers.md#shapes.parameters": "required"
+    },
+    "assets/templates/css/shapes/tabs-and-folders.md#decoration.back-sheet": {
+      "../surfaces/materials.md": "reference",
+      "#shape.folder": "required"
+    },
+    "assets/templates/css/layouts/overlap-and-collage.md#layout.collage": {
+      "layout-and-type.md#layouts.parameters": "required"
+    },
+    "assets/templates/css/layouts/overlap-and-collage.md#layout.letter-in-envelope": {
+      "../shapes/notes-and-paper.md#shape.envelope-flaps": "required"
+    },
+    "assets/templates/css/layouts/layout-and-type.md#layouts.parameters": {
+      "../../../../references/rendering/font-family-library.md": "reference"
+    },
+    "assets/templates/css/layouts/layout-and-type.md#layout.airy": {
+      "../../../../references/style/shared/composition-principles.md": "reference"
+    },
+    "assets/templates/css/layouts/layout-and-type.md#text.paint": {
+      "../colors/palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/layouts/continuous-flow.md#layout.route-flow": {
+      "#layout.chapter-flow": "required",
+      "../README.md#svg-assets": "required"
+    },
+    "assets/templates/css/layouts/hero-focus.md#layout.image-stage": {
+      "../../../../references/style/shared/composition-principles.md#正式-hero-的纵向空间": "reference"
+    },
+    "assets/templates/css/layouts/airy-and-spacious.md#layout.reading-column": {
+      "layout-and-type.md#layouts.parameters": "required"
+    },
+    "assets/templates/css/colors/high-contrast-pop.md#palette.neon-cyan": {
+      "#palette.charcoal-rose": "required"
+    },
+    "assets/templates/css/colors/high-contrast-pop.md#palette.industrial-silver-lime": {
+      "palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/colors/rich-and-retro.md#palette.burgundy-cream": {
+      "palettes.md#palette.warm-paper": "required",
+      "#palette.pastry-gold": "required"
+    },
+    "assets/templates/css/colors/rich-and-retro.md#palette.antique-ochre": {
+      "palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/colors/soft-and-muted.md#palette.oxide-blue-paper": {
+      "palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/colors/calm-and-rational.md#palette.science-blue-orange": {
+      "palettes.md#colors.parameters": "required",
+      "palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/colors/bright-and-playful.md#palette.coral-paper-ink": {
+      "palettes.md#color.gradient": "required"
+    },
+    "assets/templates/css/surfaces/metal-and-relief.md#surface.metal-bands": {
+      "../colors/palettes.md#color.gradient": "required",
+      "../layouts/layout-and-type.md#text.paint": "required"
+    },
+    "assets/templates/css/surfaces/diffuse-light.md#surface.neon-edge": {
+      "#surface.diffuse-field": "required"
+    },
+    "assets/templates/css/surfaces/diffuse-light.md#surface.soft-focus-mist": {
+      "diffuse-light.md#surface.diffuse-field": "required",
+      "diffuse-light.md#surface.image-fade": "required"
+    },
+    "assets/templates/css/surfaces/diffuse-light.md#surface.fine-grain-mist": {
+      "diffuse-light.md#surface.diffuse-field": "required",
+      "paper-and-print.md#surface.screen-grain": "required"
+    },
+    "assets/templates/css/surfaces/paper-and-print.md#surface.light-paper": {
+      "materials.md#surfaces.texture-field": "required"
+    },
+    "assets/templates/css/surfaces/paper-and-print.md#surface.screen-grain": {
+      "materials.md#surfaces.texture-field": "required"
+    },
+    "assets/templates/css/surfaces/paper-and-print.md#surface.riso-overprint": {
+      "paper-and-print.md#surface.dot-pattern": "required"
+    },
+    "assets/templates/css/surfaces/paper-and-print.md#surface.modulated-stipple": {
+      "paper-and-print.md#surface.screen-grain": "required"
+    },
+    "assets/templates/css/surfaces/glass-and-frost.md#material.sphere-glass": {
+      "../shapes/capsules-and-badges.md#shape.badge": "required",
+      "materials.md#material.glass": "required"
+    },
+    "assets/templates/css/surfaces/glass-and-frost.md#surface.pebbled-glass": {
+      "materials.md#material.glass": "required",
+      "diffuse-light.md#surface.soft-focus-mist": "required"
+    },
+    "assets/templates/css/surfaces/materials.md#surfaces.base": {
+      "../../../svg/plastic-grain.svg": "reference",
+      "../../../svg/frosted-grain.svg": "reference",
+      "../../../svg/paper-fiber.svg": "reference",
+      "../README.md#svg-assets": "required"
+    },
+    "assets/templates/css/layouts/grid-and-alignment.md#layout.date-event-row": {},
+    "assets/templates/css/layouts/grid-and-alignment.md#layout.editorial-rules": {},
+    "assets/templates/css/layouts/layout-and-type.md#layout.bilingual-section-title": {},
+    "assets/templates/css/layouts/layout-and-type.md#layout.icon-section-band": {},
+    "assets/templates/css/layouts/layout-and-type.md#layout.display-script-overlap": {},
+    "assets/templates/css/shapes/organic-shapes.md#shape.u-turn-band": {},
+    "assets/templates/css/shapes/organic-shapes.md#shape.radial-sticker": {},
+    "assets/templates/css/shapes/cards-and-panels.md#shape.editor-selection": {},
+    "assets/templates/css/layouts/grid-and-alignment.md#layout.labeled-meter": {},
+    "assets/templates/css/shapes/containers.md#shape.rounded": {
+      "tabs-and-folders.md#shape.folder": "required"
+    },
+    "assets/templates/css/surfaces/plastic-and-gel.md#material.plastic": {
+      "materials.md#surfaces.base": "required",
+      "materials.md#surfaces.parameters": "required"
+    },
+    "assets/templates/css/layouts/continuous-flow.md#layout.product-performance-longpage": {
+      "grid-and-alignment.md#layout.annotated-figure": "optional"
+    },
+    "assets/templates/css/combinations/recipes.md#combination.mist-green-performance-longpage": {
+      "../layouts/continuous-flow.md#layout.product-performance-longpage": "required"
+    },
+    "assets/templates/css/layouts/continuous-flow.md#layout.editorial-lookbook-longpage": {},
+    "assets/templates/css/combinations/recipes.md#combination.cream-sport-editorial-longpage": {
+      "../layouts/continuous-flow.md#layout.editorial-lookbook-longpage": "required"
+    },
+    "assets/templates/css/layouts/continuous-flow.md#layout.numbered-media-longpage": {},
+    "assets/templates/css/combinations/recipes.md#combination.warm-bakery-story-longpage": {
+      "../layouts/continuous-flow.md#layout.numbered-media-longpage": "required"
+    },
+    "assets/templates/css/layouts/continuous-flow.md#layout.sensory-macro-longpage": {},
+    "assets/templates/css/layouts/asymmetric-balance.md#layout.scattered-letter-rail": {},
+    "assets/templates/css/layouts/grid-and-alignment.md#layout.stacked-label-track": {},
+    "assets/templates/css/combinations/recipes.md#combination.beverage-sensory-longpage": {
+      "../surfaces/diffuse-light.md#surface.image-fade": "optional"
+    },
+    "assets/templates/css/layouts/hero-focus.md#layout.dual-anchor-scene": {},
+    "assets/templates/css/layouts/continuous-flow.md#layout.immersive-commerce-longpage": {
+      "#layout.subject-band-bridge": "reference",
+      "../../../../references/workflow/html-validation.md#immersive-check": "reference"
+    },
+    "assets/templates/css/combinations/commerce-continuity.md#combination.commerce-material-flow": {},
+    "assets/templates/css/combinations/commerce-continuity.md#layout.commerce-copy-safe": {},
+    "assets/templates/css/combinations/commerce-continuity.md#surface.commerce-frost-panel": {},
+    "assets/templates/css/README.md#commerce-continuity": {
+      "combinations/commerce-continuity.md": "reference"
+    }
+  },
+  "template_sources": {
+    "assets/templates/css/layouts/continuous-flow.md#layout.product-performance-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/sport-longpage-templates.html",
+        "selectors": [
+          "main[data-layout=\"product-performance-longpage\"]",
+          "style[data-layout-css=\"page1\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/combinations/recipes.md#combination.mist-green-performance-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/sport-longpage-templates.html",
+        "selectors": [
+          "style[data-recipe-css=\"page1\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/layouts/continuous-flow.md#layout.editorial-lookbook-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/sport-longpage-templates.html",
+        "selectors": [
+          "main[data-layout=\"editorial-lookbook-longpage\"]",
+          "style[data-layout-css=\"page2\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/combinations/recipes.md#combination.cream-sport-editorial-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/sport-longpage-templates.html",
+        "selectors": [
+          "style[data-recipe-css=\"page2\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/layouts/continuous-flow.md#layout.numbered-media-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/food-sensory-templates.html",
+        "selectors": [
+          "main[data-food-variant=\"1\"]",
+          "style[data-food-layout=\"1\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/combinations/recipes.md#combination.warm-bakery-story-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/food-sensory-templates.html",
+        "selectors": [
+          "style[data-food-skin=\"1\"]",
+          "main[data-food-variant=\"2\"]",
+          "style[data-food-layout=\"2\"]",
+          "style[data-food-skin=\"2\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/combinations/recipes.md#combination.botanical-green-gold": [
+      {
+        "reference": "assets/templates/css/combinations/food-sensory-templates.html",
+        "selectors": [
+          "main[data-food-variant=\"3\"]",
+          "style[data-food-layout=\"3\"]",
+          "style[data-food-skin=\"3\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/layouts/continuous-flow.md#layout.sensory-macro-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/food-sensory-templates.html",
+        "selectors": [
+          "main[data-food-variant=\"3\"]",
+          "style[data-food-layout=\"3\"]"
+        ]
+      }
+    ],
+    "assets/templates/css/combinations/recipes.md#combination.beverage-sensory-longpage": [
+      {
+        "reference": "assets/templates/css/combinations/beverage-sensory-longpage.html",
+        "selectors": [
+          "main[data-recipe=\"beverage-sensory-longpage\"]",
+          "style[data-recipe-css=\"beverage-sensory-longpage\"]"
+        ]
+      }
+    ]
+  },
+  "ref_bindings": "assets/templates/ref-bindings.json"
+}

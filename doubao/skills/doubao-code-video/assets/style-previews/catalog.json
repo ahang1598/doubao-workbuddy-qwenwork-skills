@@ -1,0 +1,1474 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Static, code-drawn visual/material/spatial study cards. This is the existing skill vocabulary, not an exhaustive visual-style taxonomy. Subject, script, palette and movement stay independent.",
+  "imageSize": [
+    640,
+    500
+  ],
+  "license": "CC0-1.0 for original artwork, new index and visual-materials.js; no font files bundled.",
+  "styles": [
+    {
+      "id": "newsreel",
+      "name": "复古新闻影片",
+      "family": "archival",
+      "image": "assets/style-previews/newsreel.png",
+      "strategy": "references/视觉设计与风格.md#复古新闻影片",
+      "palette": [
+        "#d6d5c9",
+        "#20282b",
+        "#76817f",
+        "#f2eedf"
+      ],
+      "visualRules": [
+        "高反差银盐灰阶、颗粒及轻微损伤",
+        "影像拼接、接触印样与报刊层级",
+        "远景、机器近景及胶片载体并置"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "银盐灰阶与斑驳颗粒，让画面呈现旧时代的纪实质感。",
+      "previewKeywords": [
+        "银盐灰阶",
+        "胶片颗粒",
+        "纪实层次"
+      ]
+    },
+    {
+      "id": "crayon-book",
+      "name": "蜡笔儿童绘本",
+      "family": "wax",
+      "image": "assets/style-previews/crayon-book.png",
+      "strategy": "references/视觉设计与风格.md#蜡笔儿童绘本",
+      "palette": [
+        "#fff3ce",
+        "#ec5c43",
+        "#eec641",
+        "#438bba",
+        "#5a993e",
+        "#8b5290"
+      ],
+      "visualRules": [
+        "叠擦蜡层、纸齿与不齐的边缘",
+        "大小形体、夸张比例与稚拙线条",
+        "暖冷撞色、涂鸦纹样和手绘层次"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "鲜亮蜡色叠着稚拙笔触，留下纸齿与自由涂画的温度。",
+      "previewKeywords": [
+        "蜡层叠擦",
+        "稚拙线条",
+        "暖冷撞色"
+      ]
+    },
+    {
+      "id": "watercolor",
+      "name": "水彩笔刷",
+      "family": "pigment",
+      "image": "assets/style-previews/watercolor.png",
+      "strategy": "references/视觉设计与风格.md#水彩笔刷",
+      "palette": [
+        "#fffaf0",
+        "#377f9d",
+        "#d85773",
+        "#eab940",
+        "#669269",
+        "#bc7b51"
+      ],
+      "visualRules": [
+        "透明叠色、湿边与颜料沉积",
+        "花叶、玻璃与果实呈现不同含水量",
+        "疏密花束、纸白与柔软投影"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "pigmentShape"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "透明色层自然晕开，湿润边缘与纸白构成轻盈呼吸。",
+      "previewKeywords": [
+        "透明叠色",
+        "湿边沉积",
+        "纸白留光"
+      ]
+    },
+    {
+      "id": "ink-wash",
+      "name": "中国水墨",
+      "family": "brush",
+      "image": "assets/style-previews/ink-wash.png",
+      "strategy": "references/视觉设计与风格.md#中国水墨",
+      "palette": [
+        "#f2f0e3",
+        "#182729",
+        "#667f7b",
+        "#acb9ae",
+        "#a72e29"
+      ],
+      "visualRules": [
+        "积墨、破墨与疏密皴擦",
+        "远山、云水及前景以浓淡分层",
+        "干笔树石、微小人物与大幅留白"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "pigmentShape"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "浓淡干湿铺出远近层次，让笔墨与留白共同构成意境。",
+      "previewKeywords": [
+        "浓淡积墨",
+        "干笔皴擦",
+        "疏密留白"
+      ]
+    },
+    {
+      "id": "impasto",
+      "name": "油画厚涂",
+      "family": "paint-relief",
+      "image": "assets/style-previews/impasto.png",
+      "strategy": "references/视觉设计与风格.md#油画厚涂",
+      "palette": [
+        "#152e38",
+        "#2e6d7c",
+        "#e3ad37",
+        "#e05c36",
+        "#eadab5",
+        "#487967"
+      ],
+      "visualRules": [
+        "厚涂刀痕、凸脊与局部刮底",
+        "笔触沿花瓣、器皿和桌面转向",
+        "深色底、亮色堆积及掠射高光"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "paletteKnife"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "厚实颜料沿形体堆叠，刀痕与凸起高光带出触感。",
+      "previewKeywords": [
+        "厚涂刀痕",
+        "颜料凸脊",
+        "掠射高光"
+      ]
+    },
+    {
+      "id": "one-line",
+      "name": "一笔画",
+      "family": "continuous-line",
+      "image": "assets/style-previews/one-line.png",
+      "strategy": "references/视觉设计与风格.md#一笔画",
+      "palette": [
+        "#fffaf0",
+        "#283f43",
+        "#c5775b",
+        "#88a48e",
+        "#779aa6",
+        "#d9bd82"
+      ],
+      "visualRules": [
+        "一条不断开的线连接多种轮廓",
+        "自交、回环与疏密构成负形",
+        "连续转折、物体比例和留白节奏"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "一根连续线条串起轮廓，局部柔和色面让疏密与留白更有层次。",
+      "previewKeywords": [
+        "连续轮廓",
+        "柔和色面",
+        "负形留白"
+      ]
+    },
+    {
+      "id": "whiteboard",
+      "name": "板书讲解",
+      "family": "marker",
+      "image": "assets/style-previews/whiteboard.png",
+      "strategy": "references/视觉设计与风格.md#板书讲解",
+      "palette": [
+        "#fcfdfb",
+        "#274c59",
+        "#dc674f",
+        "#389b86",
+        "#efc95b"
+      ],
+      "visualRules": [
+        "手写字、马克笔粗细与半透明叠色",
+        "中心发散、图示圈注及推导关系",
+        "主次字号、留白和少量擦写痕迹"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 5,
+      "previewCaption": "手写字与马克笔图示逐层展开，清楚呈现思考的脉络。",
+      "previewKeywords": [
+        "手写层级",
+        "马克笔触",
+        "图示推导"
+      ]
+    },
+    {
+      "id": "urban-sketch",
+      "name": "钢笔淡彩",
+      "family": "pen-wash",
+      "image": "assets/style-previews/urban-sketch.png",
+      "strategy": "references/视觉设计与风格.md#钢笔淡彩",
+      "palette": [
+        "#fff8e9",
+        "#343e4b",
+        "#5f8d9e",
+        "#d8a05d",
+        "#ad5b4b",
+        "#66896a"
+      ],
+      "visualRules": [
+        "松动钢笔、可见透视与交叠线",
+        "街角、近景道具及人物形成尺度",
+        "局部淡彩、溢色和纸白相互穿插"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "松动钢笔勾出空间骨架，局部淡彩在纸白之间自由流动。",
+      "previewKeywords": [
+        "松动墨线",
+        "局部淡彩",
+        "透视层次"
+      ]
+    },
+    {
+      "id": "shadow-puppet",
+      "name": "皮影戏",
+      "family": "translucent-hide",
+      "image": "assets/style-previews/shadow-puppet.png",
+      "strategy": "references/视觉设计与风格.md#皮影戏",
+      "palette": [
+        "#e8b06b",
+        "#69292b",
+        "#b94031",
+        "#256b6d",
+        "#f6d994"
+      ],
+      "visualRules": [
+        "透光皮质、真实刻孔与细密服饰",
+        "侧脸、分节肢体及铆钉表现结构",
+        "双人物、操纵杆与多层戏台"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 7,
+      "previewCaption": "透光皮质与细密刻孔交织，在层叠戏台中显出剪影之美。",
+      "previewKeywords": [
+        "透光皮质",
+        "镂刻纹样",
+        "层叠剪影"
+      ]
+    },
+    {
+      "id": "ukiyoe",
+      "name": "浮世绘",
+      "family": "woodblock",
+      "image": "assets/style-previews/ukiyoe.png",
+      "strategy": "references/视觉设计与风格.md#浮世绘",
+      "palette": [
+        "#eee1bf",
+        "#143951",
+        "#43798b",
+        "#bb5342",
+        "#d3ae5c"
+      ],
+      "visualRules": [
+        "墨线勾勒、有限套色与渐晕",
+        "裁切松枝、桥梁及远近平面层叠",
+        "细密水纹、木纹和纸面压印"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "paperGrain",
+          "printPlate"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 7,
+      "previewCaption": "墨线、套色与渐晕相互叠印，远近景物保留木版印刷的平面美感。",
+      "previewKeywords": [
+        "墨线套色",
+        "渐晕色面",
+        "木纹纸感"
+      ]
+    },
+    {
+      "id": "papercut-red",
+      "name": "窗花剪纸",
+      "family": "connected-cutpaper",
+      "image": "assets/style-previews/papercut-red.png",
+      "strategy": "references/视觉设计与风格.md#窗花剪纸",
+      "palette": [
+        "#fbf0d9",
+        "#bf292f",
+        "#841e2c"
+      ],
+      "visualRules": [
+        "花鸟、枝蔓与边框连为完整纸面",
+        "对称骨架内包含不同尺度的镂空",
+        "剪口、折叠纹与细薄纸边投影"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "红色纸面连成花鸟纹样，虚实镂空与对称骨架相互映衬。",
+      "previewKeywords": [
+        "对称骨架",
+        "连贯镂空",
+        "薄纸剪口"
+      ]
+    },
+    {
+      "id": "paper-lantern",
+      "name": "纸雕灯影",
+      "family": "backlit-paper",
+      "image": "assets/style-previews/paper-lantern.png",
+      "strategy": "references/视觉设计与风格.md#纸雕灯影",
+      "palette": [
+        "#101e38",
+        "#235371",
+        "#49899b",
+        "#96c7bf",
+        "#ffe0a0"
+      ],
+      "visualRules": [
+        "多层森林、剪影与切纸厚边",
+        "暖背光穿过镂空并形成层间投影",
+        "近景枝叶、动物与远景呈现尺度差"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 7,
+      "previewCaption": "暖光穿过层层镂空，纸层厚边与柔和投影围出立体森林。",
+      "previewKeywords": [
+        "切纸厚边",
+        "暖色背光",
+        "层间投影"
+      ]
+    },
+    {
+      "id": "risograph",
+      "name": "孔版印刷",
+      "family": "print",
+      "image": "assets/style-previews/risograph.png",
+      "strategy": "references/视觉设计与风格.md#孔版印刷",
+      "palette": [
+        "#f4ecda",
+        "#304984",
+        "#ed6952",
+        "#e9b943",
+        "#5b816c"
+      ],
+      "visualRules": [
+        "独立专色、透明油墨叠印",
+        "网点、缺墨与轻微错版",
+        "开放的色版构成与清晰的印刷字形"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "printPlate",
+          "paperGrain"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 5,
+      "previewCaption": "鲜明专色、层层叠印与细密网点，让画面带着纸张和油墨的温度。",
+      "previewKeywords": [
+        "专色叠印",
+        "网点颗粒",
+        "纸张肌理"
+      ]
+    },
+    {
+      "id": "halftone-dossier",
+      "name": "半调网点",
+      "family": "halftone",
+      "image": "assets/style-previews/halftone-dossier.png",
+      "strategy": "references/视觉设计与风格.md#半调网点",
+      "palette": [
+        "#e7e6df",
+        "#202536",
+        "#dd3e33",
+        "#9b9c97"
+      ],
+      "visualRules": [
+        "网点面积变化塑造明暗",
+        "固定网屏角度与清晰点距",
+        "有限专色和稳定的纸面层级；案卷仅为可选编排"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 6,
+      "previewCaption": "有序网点以面积变化塑造明暗，在纸面上呈现丰富的印刷层次。",
+      "previewKeywords": [
+        "网点明暗",
+        "固定网屏",
+        "有限专色"
+      ]
+    },
+    {
+      "id": "woodcut",
+      "name": "木刻版画",
+      "family": "carved",
+      "image": "assets/style-previews/woodcut.png",
+      "strategy": "references/视觉设计与风格.md#木刻版画",
+      "palette": [
+        "#f5ecd6",
+        "#151c28",
+        "#bd3024"
+      ],
+      "visualRules": [
+        "黑白反转与不规则刀痕",
+        "硬朗块面和粗细刻线",
+        "木纹、缺墨与压印边缘"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "carveField",
+          "paperGrain"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "黑白块面被粗粝刀痕切开，在强烈反差中留下木纹与缺墨。",
+      "previewKeywords": [
+        "黑白反转",
+        "粗粝刀痕",
+        "木纹压印"
+      ]
+    },
+    {
+      "id": "engraving",
+      "name": "铜版雕刻",
+      "family": "engraved",
+      "image": "assets/style-previews/engraving.png",
+      "strategy": "references/视觉设计与风格.md#铜版雕刻",
+      "palette": [
+        "#faf5e8",
+        "#322b32",
+        "#ae9a79"
+      ],
+      "visualRules": [
+        "弯曲密排线塑造形体体积",
+        "交叉刻线、点蚀及精细轮廓",
+        "博物图鉴式的衬线与注记"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "engraveField",
+          "paperGrain"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 6,
+      "previewCaption": "细密刻线随曲面弯转，以排线疏密塑造精细的明暗体积。",
+      "previewKeywords": [
+        "曲面排线",
+        "交叉刻线",
+        "精细轮廓"
+      ]
+    },
+    {
+      "id": "silkscreen-poster",
+      "name": "丝印海报",
+      "family": "screenprint",
+      "image": "assets/style-previews/silkscreen-poster.png",
+      "strategy": "references/视觉设计与风格.md#丝印海报",
+      "palette": [
+        "#ffedb1",
+        "#112a75",
+        "#f55926",
+        "#ffaf21"
+      ],
+      "visualRules": [
+        "不透明专色与独立挖空",
+        "实色大形和强烈的负空间",
+        "筛网颗粒及局部缺墨"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 5,
+      "previewCaption": "不透明专色构成醒目大形，让筛网颗粒与负空间共同发声。",
+      "previewKeywords": [
+        "实色大形",
+        "挖空负形",
+        "筛网颗粒"
+      ]
+    },
+    {
+      "id": "swiss-motion",
+      "name": "瑞士动态排版",
+      "family": "typographic",
+      "image": "assets/style-previews/swiss-motion.png",
+      "strategy": "references/视觉设计与风格.md#瑞士动态排版",
+      "palette": [
+        "#f5f4ee",
+        "#121315",
+        "#f1382c"
+      ],
+      "visualRules": [
+        "严谨网格、基线与对齐",
+        "无衬线大字与字号反差",
+        "非对称构成及高效留白"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "严谨网格与大字反差形成秩序，以非对称留白建立张力。",
+      "previewKeywords": [
+        "网格对齐",
+        "大字反差",
+        "非对称留白"
+      ]
+    },
+    {
+      "id": "op-art",
+      "name": "欧普艺术",
+      "family": "optical-art",
+      "image": "assets/style-previews/op-art.png",
+      "strategy": "references/视觉设计与风格.md#欧普艺术",
+      "palette": [
+        "#f6eedb",
+        "#20245d",
+        "#168c89",
+        "#f17c43"
+      ],
+      "visualRules": [
+        "黑白或彩色的规则几何与受控反差",
+        "连续形变、疏密或色彩关系产生视错觉",
+        "共享网格、稳定采样和清晰阅读区域"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 6,
+      "previewCaption": "连续几何在重复、色彩与形变中形成起伏，制造鲜明的空间错觉。",
+      "previewKeywords": [
+        "几何重复",
+        "色彩对比",
+        "空间错觉"
+      ]
+    },
+    {
+      "id": "art-deco",
+      "name": "装饰艺术",
+      "family": "ornamental",
+      "image": "assets/style-previews/art-deco.png",
+      "strategy": "references/视觉设计与风格.md#装饰艺术",
+      "palette": [
+        "#11162a",
+        "#d4ad62",
+        "#f7e3aa",
+        "#403b60"
+      ],
+      "visualRules": [
+        "轴线对称与阶梯构成",
+        "扇形放射和精密几何",
+        "深色漆面与金属细线"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "对称轴线串联阶梯与放射几何，金属细线点亮深色底面。",
+      "previewKeywords": [
+        "轴线对称",
+        "放射几何",
+        "金属细线"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "name": "蓝图与工程制图",
+      "family": "technical-linework",
+      "image": "assets/style-previews/blueprint.png",
+      "strategy": "references/视觉设计与风格.md#蓝图与工程制图",
+      "palette": [
+        "#103cad",
+        "#d5efff",
+        "#4ac8ff",
+        "#f7bf51"
+      ],
+      "visualRules": [
+        "蓝晒底、细线与尺寸系统",
+        "正交投影、剖面与爆炸层",
+        "结构线和标注层级明确"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "精密细线与蓝晒底色相互衬托，结构和尺寸层级清楚可辨。",
+      "previewKeywords": [
+        "蓝晒细线",
+        "正交剖面",
+        "尺寸层级"
+      ]
+    },
+    {
+      "id": "stained-glass",
+      "name": "彩色玻璃窗",
+      "family": "leaded-glass",
+      "image": "assets/style-previews/stained-glass.png",
+      "strategy": "references/视觉设计与风格.md#彩色玻璃窗",
+      "palette": [
+        "#121b46",
+        "#007bae",
+        "#e52d46",
+        "#ffc125",
+        "#40b69e",
+        "#793fa1"
+      ],
+      "visualRules": [
+        "彩色透光块与深色铅条",
+        "镶嵌分割及窗框结构",
+        "玻璃内部光泽和颜色起伏"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "彩色透光块被深色铅条分隔，在镶嵌结构中呈现流动光泽。",
+      "previewKeywords": [
+        "透光色块",
+        "铅条镶嵌",
+        "玻璃光泽"
+      ]
+    },
+    {
+      "id": "pictogram-motion",
+      "name": "象形运动图形",
+      "family": "pictogram",
+      "image": "assets/style-previews/pictogram-motion.png",
+      "strategy": "references/视觉设计与风格.md#象形运动图形",
+      "palette": [
+        "#f7f9ff",
+        "#133b9c",
+        "#ff5841",
+        "#cbdaf9"
+      ],
+      "visualRules": [
+        "统一比例和图标线重",
+        "负形清楚的象形轮廓",
+        "符号系统与共同网格"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "统一线重与比例构成符号家族，让轮廓和负形一眼可读。",
+      "previewKeywords": [
+        "统一线重",
+        "象形轮廓",
+        "符号网格"
+      ]
+    },
+    {
+      "id": "ascii-crt",
+      "name": "字符终端与 CRT",
+      "family": "character",
+      "image": "assets/style-previews/ascii-crt.png",
+      "strategy": "references/视觉设计与风格.md#字符终端与 CRT",
+      "palette": [
+        "#06110b",
+        "#96ff8a",
+        "#3b9560",
+        "#d7ffb5"
+      ],
+      "visualRules": [
+        "字符密度代替连续明暗",
+        "固定字格、磷光与扫描线",
+        "可辨主体和清楚的终端层级"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/drawing/drawing.js"
+        ],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "字符密度织出明暗层次，磷光与扫描线保留终端屏幕的气息。",
+      "previewKeywords": [
+        "字符字格",
+        "磷光辉晕",
+        "扫描纹理"
+      ]
+    },
+    {
+      "id": "iso-infographic",
+      "name": "等距图解",
+      "family": "isometric",
+      "image": "assets/style-previews/iso-infographic.png",
+      "strategy": "references/视觉设计与风格.md#等距图解",
+      "palette": [
+        "#edf3fc",
+        "#234f9e",
+        "#60a7d0",
+        "#f6ac42",
+        "#f06456"
+      ],
+      "visualRules": [
+        "平行等轴投影、统一模数及硬边",
+        "分面明暗、爆炸结构与标注",
+        "节点、管线和模块表达连接关系"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "isoPrism"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "平行等轴模块以分面明暗建立体积，用节点与连线组织关系。",
+      "previewKeywords": [
+        "等轴模块",
+        "分面明暗",
+        "结构连接"
+      ]
+    },
+    {
+      "id": "hologram-hud",
+      "name": "全息界面",
+      "family": "projected-wireframe",
+      "image": "assets/style-previews/hologram-hud.png",
+      "strategy": "references/视觉设计与风格.md#全息界面",
+      "palette": [
+        "#040f24",
+        "#63e7ff",
+        "#147db2",
+        "#ffb348"
+      ],
+      "visualRules": [
+        "空间线框与仪器信息层",
+        "刻度、坐标、追踪框及扫描",
+        "近亮远暗和受控的辉光"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "空间线框、刻度与扫描层悬浮叠加，以受控辉光建立纵深。",
+      "previewKeywords": [
+        "空间线框",
+        "仪器刻度",
+        "受控辉光"
+      ]
+    },
+    {
+      "id": "rubber-hose",
+      "name": "橡皮管卡通",
+      "family": "hose-cartoon",
+      "image": "assets/style-previews/rubber-hose.png",
+      "strategy": "references/视觉设计与风格.md#橡皮管卡通",
+      "palette": [
+        "#f9efd5",
+        "#202134",
+        "#dc4b35",
+        "#e9ab45"
+      ],
+      "visualRules": [
+        "弯曲管状肢体和白手套",
+        "夸张鞋型、眼口及弹性轮廓",
+        "强剪影与老式卡通墨线"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 5,
+      "previewCaption": "弹性肢体与夸张轮廓构成强剪影，重现老式卡通的轻快节奏。",
+      "previewKeywords": [
+        "管状肢体",
+        "弹性轮廓",
+        "卡通墨线"
+      ]
+    },
+    {
+      "id": "cel-animation",
+      "name": "赛璐璐动画",
+      "family": "cel-animation",
+      "image": "assets/style-previews/cel-animation.png",
+      "strategy": "references/视觉设计与风格.md#赛璐璐动画",
+      "palette": [
+        "#22234e",
+        "#e77695",
+        "#76b7dc",
+        "#ffd0a4",
+        "#5d62a2"
+      ],
+      "visualRules": [
+        "独立绘景与角色赛璐璐色层",
+        "发束墨线、硬边阴影和明确高光",
+        "统一色指定与场景光向；胶片做旧仅为可选分支"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "清晰墨线与硬边明暗衬托角色，分层绘景建立富有情绪的空间。",
+      "previewKeywords": [
+        "手绘墨线",
+        "硬边色层",
+        "分层绘景"
+      ]
+    },
+    {
+      "id": "geometric-flat",
+      "name": "几何扁平插画",
+      "family": "geometric-flat",
+      "image": "assets/style-previews/geometric-flat.png",
+      "strategy": "references/视觉设计与风格.md#几何扁平插画",
+      "palette": [
+        "#fbe5b0",
+        "#164f65",
+        "#e45e36",
+        "#bea146",
+        "#323941"
+      ],
+      "visualRules": [
+        "不对称几何和细线骨架",
+        "偏移色面与有限印刷色",
+        "扁平夸张、稀疏阴影及纹样"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "不对称几何、细线骨架与偏移色面，在平面空间里形成轻快秩序。",
+      "previewKeywords": [
+        "几何造型",
+        "偏移色面",
+        "不对称构成"
+      ]
+    },
+    {
+      "id": "pixel-rpg",
+      "name": "像素角色扮演",
+      "family": "pixel-sprite",
+      "image": "assets/style-previews/pixel-rpg.png",
+      "strategy": "references/视觉设计与风格.md#像素角色扮演",
+      "palette": [
+        "#172b3f",
+        "#36776c",
+        "#81b768",
+        "#dfac62",
+        "#4398bd",
+        "#e6dbab"
+      ],
+      "visualRules": [
+        "固定像素网格、瓦片及角色精灵",
+        "有限色阶、簇状明暗与硬边",
+        "地形、道具和角色共享像素尺度"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "整齐像素簇组织角色与瓦片，让有限色阶构成清楚的小世界。",
+      "previewKeywords": [
+        "固定像素",
+        "瓦片精灵",
+        "有限色阶"
+      ]
+    },
+    {
+      "id": "hd-2d",
+      "name": "像素与三维融合",
+      "family": "pixel-depth",
+      "image": "assets/style-previews/hd-2d.png",
+      "strategy": "references/视觉设计与风格.md#像素与三维融合",
+      "palette": [
+        "#1c2246",
+        "#5f62a1",
+        "#52ada4",
+        "#f5c888"
+      ],
+      "visualRules": [
+        "整像素精灵与三维场景融合",
+        "像素采样清楚，世界尺度一致",
+        "光源、遮挡和实体阴影共享空间"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "整像素精灵融入立体空间，在共同的光影中保留清晰像素边缘。",
+      "previewKeywords": [
+        "像素精灵",
+        "立体场景",
+        "共享光影"
+      ]
+    },
+    {
+      "id": "expressionism",
+      "name": "表现主义",
+      "family": "expressionist",
+      "image": "assets/style-previews/expressionism.png",
+      "strategy": "references/视觉设计与风格.md#表现主义",
+      "palette": [
+        "#eee6d5",
+        "#20232f",
+        "#626572",
+        "#b0aaa3",
+        "#a24d43"
+      ],
+      "visualRules": [
+        "形体与空间有意变形以表达情绪",
+        "不对称构图和锐利的明暗块面",
+        "色彩、阴影与形体共同表达心理；无需默片或恐怖题材"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "倾斜空间、锐利轮廓与戏剧性明暗，让画面显露情绪的张力。",
+      "previewKeywords": [
+        "扭曲空间",
+        "锐利轮廓",
+        "戏剧明暗"
+      ]
+    },
+    {
+      "id": "surrealism",
+      "name": "超现实主义",
+      "family": "surrealist",
+      "image": "assets/style-previews/surrealism.png",
+      "strategy": "references/视觉设计与风格.md#超现实主义",
+      "palette": [
+        "#f2dfce",
+        "#24585c",
+        "#d98675",
+        "#8b7299",
+        "#eac16d"
+      ],
+      "visualRules": [
+        "熟悉形体之间形成有意的尺度、重力或语义矛盾",
+        "构图保留主体与留白，空间关系可辨",
+        "局部透视、材质和接触光影可信；不以空走廊或恐怖滤镜代替风格"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 6,
+      "previewCaption": "熟悉的形体以反常尺度与空间关系并置，在可信光影中呈现梦境。",
+      "previewKeywords": [
+        "反常尺度",
+        "空间悖论",
+        "梦境并置"
+      ]
+    },
+    {
+      "id": "brick-toy",
+      "name": "积木玩具",
+      "family": "modular-plastic",
+      "image": "assets/style-previews/brick-toy.png",
+      "strategy": "references/视觉设计与风格.md#积木玩具",
+      "palette": [
+        "#f3daaf",
+        "#f04639",
+        "#225bbb",
+        "#f9bc30"
+      ],
+      "visualRules": [
+        "统一模数、凸点和拼插接缝",
+        "圆角塑料、接触阴影及小高光",
+        "离散零件搭建、结构具有连续性"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "统一模数的零件逐层拼搭，圆角塑料与接缝留下鲜明玩具质感。",
+      "previewKeywords": [
+        "模数拼搭",
+        "圆角塑料",
+        "凸点接缝"
+      ]
+    },
+    {
+      "id": "paper-popup",
+      "name": "纸片立体书",
+      "family": "paper-mechanism",
+      "image": "assets/style-previews/paper-popup.png",
+      "strategy": "references/视觉设计与风格.md#纸片立体书",
+      "palette": [
+        "#f2dcca",
+        "#f47b67",
+        "#3b72a9",
+        "#f5b938"
+      ],
+      "visualRules": [
+        "薄纸面、折线及插接结构",
+        "展开书脊、纸桥和切割负形",
+        "正反面可辨，投影体现纸片厚度"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "薄纸沿折线展开，插接结构与层间投影让平面跃成立体。",
+      "previewKeywords": [
+        "薄纸折线",
+        "插接结构",
+        "层间投影"
+      ]
+    },
+    {
+      "id": "tilt-shift",
+      "name": "移轴微缩",
+      "family": "miniature-lens",
+      "image": "assets/style-previews/tilt-shift.png",
+      "strategy": "references/视觉设计与风格.md#移轴微缩",
+      "palette": [
+        "#15213e",
+        "#de894e",
+        "#3e8a84",
+        "#f2cf83"
+      ],
+      "visualRules": [
+        "微型设施、厚底座和接触阴影",
+        "高视角、浅景深及清楚的尺度线索",
+        "细小结构有体积，前后景渐虚化"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 2,
+      "previewCaption": "高视角俯瞰微型结构，浅景深与接触阴影强化掌上模型的尺度。",
+      "previewKeywords": [
+        "高位俯视",
+        "微型结构",
+        "浅景深"
+      ]
+    },
+    {
+      "id": "lowpoly-island",
+      "name": "低多边形等距世界",
+      "family": "faceted",
+      "image": "assets/style-previews/lowpoly-island.png",
+      "strategy": "references/视觉设计与风格.md#低多边形等距世界",
+      "palette": [
+        "#d9e9fa",
+        "#157a8b",
+        "#efc276",
+        "#5969b3"
+      ],
+      "visualRules": [
+        "可见棱面、少面数及平面着色",
+        "统一低多边形尺度与清楚剪影",
+        "几何地形、分面明暗和空间遮挡"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/three/space.js"
+        ],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "少量几何棱面拼出空间，以平面着色和遮挡形成清楚体积。",
+      "previewKeywords": [
+        "少面棱角",
+        "平面着色",
+        "几何地形"
+      ]
+    },
+    {
+      "id": "glass-product",
+      "name": "玻璃质感产品",
+      "family": "transparent",
+      "image": "assets/style-previews/glass-product.png",
+      "strategy": "references/视觉设计与风格.md#玻璃质感产品",
+      "palette": [
+        "#edf0ff",
+        "#41606b",
+        "#d7e9e4",
+        "#dca790"
+      ],
+      "visualRules": [
+        "透明体厚度、折射与透叠",
+        "环境反射、边缘亮线及曲面高光",
+        "玻璃和承托面有实际接触关系"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/three/space.js"
+        ],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 5,
+      "previewCaption": "透明厚度与环境反射相互映照，折射和边缘亮线勾出精致曲面。",
+      "previewKeywords": [
+        "透明折射",
+        "曲面反光",
+        "边缘亮线"
+      ]
+    },
+    {
+      "id": "cel-boil",
+      "name": "逐帧手绘与线条沸腾",
+      "family": "redrawn-line",
+      "image": "assets/style-previews/cel-boil.png",
+      "strategy": "references/视觉设计与风格.md#逐帧手绘与线条沸腾",
+      "palette": [
+        "#fffdf7",
+        "#272849",
+        "#ef7a4b",
+        "#90abc1"
+      ],
+      "visualRules": [
+        "多次描线的细小偏差",
+        "铅笔探索线与手绘色块",
+        "轮廓抖动而结构稳定"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "细小描线偏差保留手绘呼吸，让探索线与色块呈现自然活力。",
+      "previewKeywords": [
+        "轮廓沸腾",
+        "铅笔探索",
+        "手绘色块"
+      ]
+    },
+    {
+      "id": "collage-cutout",
+      "name": "拼贴剪贴",
+      "family": "paper",
+      "image": "assets/style-previews/collage-cutout.png",
+      "strategy": "references/视觉设计与风格.md#拼贴剪贴",
+      "palette": [
+        "#e9dcc5",
+        "#20213c",
+        "#f04e3b",
+        "#5695ab",
+        "#f1bc36"
+      ],
+      "visualRules": [
+        "异尺度剪片与超现实组合",
+        "撕边、剪口及局部纸影",
+        "混合字块、错位与遮挡"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "tornContour",
+          "paperGrain"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "不同尺度的剪片错位拼接，让撕边、字块与纸影形成超现实层次。",
+      "previewKeywords": [
+        "异尺度剪片",
+        "撕边纸影",
+        "错位拼接"
+      ]
+    },
+    {
+      "id": "aurora-glass",
+      "name": "弥散渐变与玻璃拟态",
+      "family": "frosted",
+      "image": "assets/style-previews/aurora-glass.png",
+      "strategy": "references/视觉设计与风格.md#弥散渐变与玻璃拟态",
+      "palette": [
+        "#111038",
+        "#7660eb",
+        "#32b6e0",
+        "#e75bdb",
+        "#e8efff"
+      ],
+      "visualRules": [
+        "可见背景透过与局部磨砂",
+        "悬浮玻璃、细亮边和柔影",
+        "弥散光域及透明层级"
+      ],
+      "implementation": {
+        "modules": [
+          "shared/style/visual-materials.js"
+        ],
+        "functions": [
+          "frostedPanel"
+        ],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 4,
+      "previewCaption": "弥散光域透过悬浮磨砂玻璃，以柔影和细亮边形成轻盈层次。",
+      "previewKeywords": [
+        "弥散光域",
+        "磨砂透叠",
+        "悬浮柔影"
+      ]
+    },
+    {
+      "id": "memphis-diorama",
+      "name": "孟菲斯微缩景观",
+      "family": "patterned-diorama",
+      "image": "assets/style-previews/memphis-diorama.png",
+      "strategy": "references/视觉设计与风格.md#孟菲斯微缩景观",
+      "palette": [
+        "#ffd9ec",
+        "#5143d5",
+        "#f1bc28",
+        "#f36d52"
+      ],
+      "visualRules": [
+        "鲜明撞色和跳跃的几何比例",
+        "条纹、波点与立体构件相互叠置",
+        "不对称空间和装饰性构成"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "针对本片真实对象重建这三项视觉特征；不能仅采用名称或参考色板。样图的对象、doubao 字样及构图不绑定视频题材。"
+      },
+      "visualRevision": 5,
+      "previewCaption": "跳跃几何与鲜明撞色搭成立体景观，让条纹和波点自由碰撞。",
+      "previewKeywords": [
+        "跳跃几何",
+        "装饰纹样",
+        "不对称空间"
+      ]
+    },
+    {
+      "id": "synthwave",
+      "name": "Synthwave 复古未来",
+      "family": "数字与时代美学",
+      "image": "assets/style-previews/synthwave.png",
+      "strategy": "references/视觉设计与风格.md#Synthwave 复古未来",
+      "palette": [
+        "#130e2e",
+        "#412247",
+        "#e64a99",
+        "#ff916f",
+        "#a4f1ff",
+        "#ef8dcc"
+      ],
+      "visualRules": [
+        "霓虹冷暖",
+        "透视网格",
+        "电子暮色"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "按本节构造和策略分支为本片对象实现视觉特征。样图对象、文字和配色是示例，不绑定视频题材；不得仅替换名称或色板。"
+      },
+      "visualRevision": 2,
+      "previewCaption": "洋红与青色霓虹、透视网格与条纹日轮，组成八十年代想象中的数字未来。",
+      "previewKeywords": [
+        "霓虹冷暖",
+        "透视网格",
+        "电子暮色"
+      ]
+    },
+    {
+      "id": "y2k",
+      "name": "Y2K 千禧未来",
+      "family": "数字与时代美学",
+      "image": "assets/style-previews/y2k.png",
+      "strategy": "references/视觉设计与风格.md#Y2K 千禧未来",
+      "palette": [
+        "#e6eafa",
+        "#a0b9e7",
+        "#ccc4ed",
+        "#e790bf",
+        "#293f79",
+        "#f8fcff"
+      ],
+      "visualRules": [
+        "银色反光",
+        "冰蓝粉紫",
+        "透明塑料"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "按本节构造和策略分支为本片对象实现视觉特征。样图对象、文字和配色是示例，不绑定视频题材；不得仅替换名称或色板。"
+      },
+      "visualRevision": 2,
+      "previewCaption": "银色液态字形、冰蓝与粉紫反光、透明塑料和轨道图形呈现千禧数字美学。",
+      "previewKeywords": [
+        "银色反光",
+        "冰蓝粉紫",
+        "透明塑料"
+      ]
+    },
+    {
+      "id": "felt",
+      "name": "毛毡拼布",
+      "family": "拼贴与手工材料",
+      "image": "assets/style-previews/felt.png",
+      "strategy": "references/视觉设计与风格.md#毛毡拼布",
+      "palette": [
+        "#cfdee2",
+        "#527f80",
+        "#8ba494",
+        "#dbb65f",
+        "#b77362",
+        "#f0e5cb"
+      ],
+      "visualRules": [
+        "柔软绒边",
+        "可见纤维",
+        "拼缝层次"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "按本节构造和策略分支为本片对象实现视觉特征。样图对象、文字和配色是示例，不绑定视频题材；不得仅替换名称或色板。"
+      },
+      "visualRevision": 3,
+      "previewCaption": "带绒边的布片、可见纤维与细小缝线叠出柔软而有厚度的手工层次。",
+      "previewKeywords": [
+        "柔软绒边",
+        "可见纤维",
+        "拼缝层次"
+      ]
+    },
+    {
+      "id": "voxel",
+      "name": "体素艺术",
+      "family": "数字与时代美学",
+      "image": "assets/style-previews/voxel.png",
+      "strategy": "references/视觉设计与风格.md#体素艺术",
+      "palette": [
+        "#183247",
+        "#95b590",
+        "#c8c08a",
+        "#43697c",
+        "#85b4a0",
+        "#ba7d68"
+      ],
+      "visualRules": [
+        "立方单元",
+        "阶梯体积",
+        "块面受光"
+      ],
+      "implementation": {
+        "modules": [],
+        "functions": [],
+        "use": "按本节构造和策略分支为本片对象实现视觉特征。样图对象、文字和配色是示例，不绑定视频题材；不得仅替换名称或色板。"
+      },
+      "visualRevision": 2,
+      "previewCaption": "统一立方单元、阶梯体积与清楚受光，把方格语言扩展为可辨认的空间。",
+      "previewKeywords": [
+        "立方单元",
+        "阶梯体积",
+        "块面受光"
+      ]
+    }
+  ],
+  "encoding": "640×500 opaque PNG. 256-color indexed for line/print studies; lossless RGB for continuous light, refraction and gradients."
+}

@@ -1,0 +1,30 @@
+{
+  "releaseId": "code-video-20261027-r9",
+  "scene": "original-material-sculpture",
+  "renderedWith": "Three.js 0.180.0 in local Chrome; explicit renderFrame + PNG export",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 120,
+  "durationSeconds": 4,
+  "allFramePngsUnique": true,
+  "encodedMp4Sha256": "7272b5d809e9c91f8227df8699782ddd54a5bf088e16ad25796127dea061cefa",
+  "viewedFrameIndices": [
+    0,
+    60
+  ],
+  "geometryTests": [
+    "finite transforms",
+    "nonzero determinants",
+    "local thickness",
+    "random seek",
+    "dispose"
+  ],
+  "audioMode": "silent-internal-visual-test",
+  "limitations": [
+    "Original adaptation, not identical source geometry",
+    "No full 60-second film",
+    "No target cloud-host validation",
+    "Real-time transmission does not reproduce all offline optical effects"
+  ]
+}

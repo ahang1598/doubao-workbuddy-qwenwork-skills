@@ -1,0 +1,363 @@
+{
+  "schema": "code-video-effect-evidence/1",
+  "templates": {
+    "dataMorph": {
+      "manifestSha256": "1eacf804e1ad9bf0edd4fbab091252593529d84dace4f8f490b3afbad7518d1f",
+      "relations": [
+        "correspondence"
+      ],
+      "sequence": [
+        "establish",
+        "reorder",
+        "transform"
+      ],
+      "properties": {
+        "identity": true,
+        "quantity": true,
+        "arbitraryCount": false,
+        "full3d": false
+      },
+      "roles": {
+        "items": "带原索引的数据条",
+        "destination": "排序位置和径向目标"
+      },
+      "preserve": [
+        "索引、数值、颜色跨状态对应；排序与坐标转换分阶段"
+      ],
+      "change": [
+        "可改为资源、候选项、库存或类别；重新定义排序键与径向含义"
+      ],
+      "limits": [
+        "当前源码最多取12项；负值按绝对值绘制高度，带符号数据必须改编码",
+        "manifest保守约定八项；改变数量须重新检查间距和径向占用"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "advanced-motion.js",
+          "sha256": "b266a021d03dce4e4aba929f2559f9b6ead971e814f76a1202a48afdb62c719a",
+          "symbol": "E.dataMorph",
+          "line": 208
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "各状态从同一原索引派生数值、颜色与目标位置；径向位置只编码已定义的量"
+      ]
+    },
+    "productChoreo": {
+      "manifestSha256": "b71ce1876508c4693e626b9547a8de6eb779200d3dcc26826d5f7de24bcc48be",
+      "relations": [
+        "part-whole"
+      ],
+      "sequence": [
+        "establish",
+        "separate",
+        "focus",
+        "assemble"
+      ],
+      "properties": {
+        "identity": true,
+        "reference": true,
+        "arbitraryCount": false,
+        "full3d": false
+      },
+      "roles": {
+        "whole": "程序绘制的产品示意",
+        "parts": "沿共同轴展开的五层部件",
+        "detail": "连接到部件的局部说明窗"
+      },
+      "preserve": [
+        "展开与回装使用同一spread信号和原轴；标注跟随部件"
+      ],
+      "change": [
+        "可借给分层系统、堆叠结构或装配解释；需要重画相应几何及连接"
+      ],
+      "limits": [
+        "实际为Canvas示意，不是真实3D模型或物理拆装",
+        "只改items会改标签，不会改部件造型；当前有五层和有限variant"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "advanced-motion.js",
+          "sha256": "b266a021d03dce4e4aba929f2559f9b6ead971e814f76a1202a48afdb62c719a",
+          "symbol": "E.productChoreo",
+          "line": 158
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "部件名称与造型相符；展开和回装不串位；细节窗确实指向对应部件"
+      ]
+    },
+    "tacticalPlay": {
+      "manifestSha256": "eff3ebed9bc47bae00e9453d3214d5f900b87b632fc554d7b20acf3c0bc1a659",
+      "relations": [
+        "correspondence"
+      ],
+      "sequence": [
+        "establish",
+        "route",
+        "transfer"
+      ],
+      "properties": {
+        "identity": true,
+        "reference": true,
+        "arbitraryCount": false,
+        "full3d": false
+      },
+      "roles": {
+        "agents": "两组六个带编号的移动节点",
+        "token": "在指定节点间两次交接的球",
+        "field": "共同坐标参照"
+      },
+      "preserve": [
+        "移动接收方与传递端点共用坐标；节点编号不变"
+      ],
+      "change": [
+        "可借给工序交接、责任流转、移动设备通信；重画场地并重设节点路径"
+      ],
+      "limits": [
+        "球场、队伍数量与路线写在函数中；不能只改title当作其他题材已完成",
+        "这是示意调度，不证明真实碰撞、战术或网络时序"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "advanced-motion.js",
+          "sha256": "b266a021d03dce4e4aba929f2559f9b6ead971e814f76a1202a48afdb62c719a",
+          "symbol": "E.tacticalPlay",
+          "line": 226
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "交接瞬间令牌与接收方对应；不要让外观迁移改变事实顺序"
+      ]
+    },
+    "aeGridDialogue": {
+      "manifestSha256": "31689f5dafa99fcb564b6506d18135463218d3f0f8314615aea48a11a0b57f57",
+      "relations": [
+        "correspondence"
+      ],
+      "sequence": [
+        "establish",
+        "separate",
+        "route",
+        "assemble"
+      ],
+      "properties": {
+        "identity": true,
+        "quantity": true,
+        "arbitraryText": false,
+        "arbitraryCount": false,
+        "full3d": false
+      },
+      "roles": {
+        "items": "256个固定索引单元",
+        "path": "由索引决定的双波条带",
+        "destination": "从PLAY字形采样出的目标点"
+      },
+      "preserve": [
+        "同一索引跨网格、流动和目标点插值；颜色依索引保持"
+      ],
+      "change": [
+        "可借给同一群体重组、模块组成符号、元素形成新结构；重新采样目标"
+      ],
+      "limits": [
+        "title只改上方标题；PLAY由初始化画布采样，不能靠title换字",
+        "256是此实现数量，不是所有作品要求；改变数量需同步采样和网格"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "ae-mg-motion.js",
+          "sha256": "86afdd7dc1acc14ba919e1f45baf090be348fe1a878d98cd43075430e85b8dbe",
+          "symbol": "E.aeGridDialogue",
+          "line": 192
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "单元总量不变；新目标点足以形成可辨轮廓；重叠不误读成数量减少"
+      ]
+    },
+    "art27_paper_fold": {
+      "manifestSha256": "d555d6c62f98abc56711f7d4ebc03f2084e8a0e95ed187c1dd14bc6b7c988757",
+      "relations": [
+        "part-whole",
+        "correspondence"
+      ],
+      "sequence": [
+        "establish",
+        "fold",
+        "fold"
+      ],
+      "properties": {
+        "identity": true,
+        "attachment": true,
+        "full3d": false
+      },
+      "roles": {
+        "panels": "带纸面UV的六个面片",
+        "hinges": "角部、机翼和中心折痕",
+        "grip": "由折后顶点推导的握点"
+      },
+      "preserve": [
+        "角面先绕局部折痕，再随父翼和中心变换；纹理跟随面片UV"
+      ],
+      "change": [
+        "可借给包装、折页和可折结构；为新物件重新定义面片拓扑与铰链"
+      ],
+      "limits": [
+        "这是特定纸飞机拓扑和投影，不是任意模型折叠器",
+        "手掌接点正确不代表任意新造型已经通过接触检查"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "scenes/article27/paper-story/main.js",
+          "sha256": "6c77d3cede5bc4c7bf2543800edf54eb46341884aef57738cee672d482f297b0",
+          "symbol": "function meshAt",
+          "line": 20
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "逐折共用铰链边、握点与UV；遮挡和背面从当前实际角度派生"
+      ]
+    },
+    "art26_engraving_peel": {
+      "manifestSha256": "64949511de79f54141c19f8887a53f0bb7b225cfd209a0140a0adace05bba876",
+      "relations": [
+        "foreground-background"
+      ],
+      "sequence": [
+        "occlude",
+        "fold",
+        "reveal"
+      ],
+      "properties": {
+        "reference": true,
+        "full3d": false
+      },
+      "roles": {
+        "outgoing": "铜版场景",
+        "incoming": "纸面印迹",
+        "boundary": "斜向移动的卷曲边界"
+      },
+      "preserve": [
+        "裁切带、背面镜像和接触阴影共用移动边界"
+      ],
+      "change": [
+        "可借给文件揭示、图像切换、工艺前后；改drawCopperScene/drawPaperScene入口"
+      ],
+      "limits": [
+        "属于二维卷曲模拟；任意绕拍需要其他几何实现",
+        "不能只取遮罩而丢掉背面、折线与阴影关联"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "scenes/article26/engraving/source/film.js",
+          "sha256": "da68791bb7d893ace7091142e8d278f80f3e070469848c7e28cc66c70680f649",
+          "symbol": "function drawPeel",
+          "line": 315
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "折线两侧取样连续；背面反向正确；开始阅读时，卷起的纸边不再遮住关键信息"
+      ]
+    },
+    "ui25_tabs": {
+      "manifestSha256": "9760fe751de6b8a9e5eee0f597e2ac69900f65623b455eeca35a97fae271da6c",
+      "relations": [
+        "container-content"
+      ],
+      "sequence": [
+        "extend",
+        "contract"
+      ],
+      "properties": {
+        "reference": true,
+        "arbitraryCount": false,
+        "full3d": false
+      },
+      "roles": {
+        "selector": "左右边界分别计算位置的选中块",
+        "labels": "依外层容器三等分定位、不跟随选区移动的三个标签"
+      },
+      "preserve": [
+        "前缘先伸、后缘追随；文字只在选中块经过时反白"
+      ],
+      "change": [
+        "可借给章节导航、流程阶段或比较基准切换；重排标签和目标位置"
+      ],
+      "limits": [
+        "cell=w/3且循环三项；改变数量必须同步几何和时序",
+        "当前截取区间只含部分页签移动，不含后续全部图表更新",
+        "标签依容器宽度定位，外层容器落稳时仍可产生细小位移；不承诺全时域绝对坐标固定"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "scenes/article25/continuous-ui/main.js",
+          "sha256": "21df1bfbc001a08dc183fb5f9ca5c7b105646d64ba2eb8654fed0118d552107a",
+          "symbol": "function drawTabs",
+          "line": 106
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "选中块不压扁字形；当前位置与标签状态对应；长中文需实际测排"
+      ]
+    },
+    "art28_streams": {
+      "manifestSha256": "e590ce030d1f589a38ae44d85c56f06d028c970ca359bf6f5101c8c57916888a",
+      "relations": [
+        "shared-channel",
+        "correspondence"
+      ],
+      "sequence": [
+        "establish",
+        "route"
+      ],
+      "properties": {
+        "identity": true,
+        "reference": true,
+        "arbitraryCount": false,
+        "full3d": false
+      },
+      "roles": {
+        "channel": "共同连接外框",
+        "streams": "三条固定lane",
+        "items": "按流索引与出生序号求相位的包"
+      },
+      "preserve": [
+        "lane、颜色和编号对应；不同包交错但共用连接边界"
+      ],
+      "change": [
+        "可借给物流多类货物、协作任务或多路数据；替换实体并按事实重设时序"
+      ],
+      "limits": [
+        "这里只是并行传输，不包含按条件分流、排队阻塞或动态带宽分配",
+        "三类和每类包数量在streamsScene中固定；仅改accent不会改变类别"
+      ],
+      "evidence": [
+        {
+          "basis": "source-inspected",
+          "path": "scenes/article28/browser-town/main.js",
+          "sha256": "add9cd55c5a13fe0d524302cff15c27c71e6a94543d64ed4943430c5d4a252d4",
+          "symbol": "function streamsScene",
+          "line": 79
+        }
+      ],
+      "verification": "Code inspected; no assertion of full playback or arbitrary-input correctness.",
+      "implementation": [
+        "不能把通道长度当作耗时证明；同类身份可追踪；跨题材改标签与图示一起改"
+      ]
+    }
+  }
+}

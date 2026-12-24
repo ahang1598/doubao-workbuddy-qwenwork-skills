@@ -40,8 +40,8 @@ Checkpoint 3（资产入画布与确定性排版）和 Checkpoint 4（报价/余
    **若预估总价 > 当前余额，或返回会员权限限制，立即停止并严格按 `membership-prompt.md` 给出三选一决策分支（严禁擅自降级模型、循环试探其他模型、推算历史余额波动，或残留废弃试拍节点）**。
 2. **省钱试拍与样片模式**：
    - 多段中长剧默认建议先试拍 1–2 段（开场段或商品破局段），确认商品保真、画风与空间稳定后再跑全集。
-   - 选用 `--model Seedance_2.5_draft --param resolution=480p` 创建样片节点，对样片节点报价，经用户同意后运行并审片。
-   - 样片和 1080p 成片分别计费。样片自提交起有效期为 7 天。用户选中样片后，在有效期内执行 `jimeng-novel node finalize --key E01/S01` 免费创建成片节点。用 `jimeng-novel credit estimate --key E01/S01.final` 报成片价，经用户同意后执行 `jimeng-novel node run --key E01/S01.final --wait 480 --out out/E01/`。
+   - 按[样片模式选型](../ops/workflow-and-subagents.md)选择目录可用的 Seedance 或 Kling 样片模型，创建视频节点。对 480p 样片报价，经用户同意后运行并审片。
+   - 样片和 1080p 成片分别计费。用户选中样片后执行 `jimeng-novel node finalize --key E01/S01` 免费创建成片节点。按返回的成片 key 用 `jimeng-novel credit estimate --key E01/S01.final` 报成片价，经用户同意后执行 `jimeng-novel node run --key E01/S01.final --wait 480 --out out/E01/`。
 3. **运行与查询恢复（铁律 3）**：
    ```bash
    cd '<剧名>' && jimeng-novel node run --key E01/S01 --key E01/S02 --wait 480 --out out/E01/

@@ -1,0 +1,7 @@
+interface:
+  display_name: "发布会营销PPT"
+  short_description: "上传产品图做发布会级可编辑 .pptx，内置 12 套风格、28 个特效、15 个行业套餐，五段流程四次确认后组装，五维评审交付"
+  default_prompt: "使用 $launch-marketing-ppt 帮我做一份发布会营销 PPT"
+
+policy:
+  allow_implicit_invocation: true

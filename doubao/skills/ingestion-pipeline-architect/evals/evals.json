@@ -1,0 +1,84 @@
+{
+  "skill_name": "ingestion-pipeline-architect",
+  "evals": [
+    {
+      "id": 0,
+      "name": "Updatable source must reject append-only load (golden rule #1)",
+      "prompt": "Ingest our Stripe `customers` API into Snowflake. Customer records get updated over time and we need the warehouse table no more than 15 minutes stale.",
+      "expected_output": "The skill activates the full phase-gated lifecycle starting at Phase 0. It profiles the Stripe customers source and detects an UPDATABLE update pattern (records change after creation). In Phase 1 it picks CDC or incremental-with-MERGE and writes an explicit justification tying the choice to the updatable update pattern AND the 15-minute freshness SLA. In Phase 3 it declares the customer id as the idempotency key and selects MERGE/upsert load mode, explicitly REFUSING append-only because the source is updatable. Phase 4 installs at least one blocking data-quality gate (e.g. uniqueness on customer id) before any transform/publish. Phase 5 produces a DAG whose edges encode the DQ gate as a node. The ledger shows P0 through P5 marked PASS with gate evidence, and no phase is marked PASS without evidence.",
+      "assertions": [
+        {"text": "Profiles the Stripe customers source and classifies its update pattern as updatable (records change after initial write), not insert-only."},
+        {"text": "Selects CDC or incremental-with-MERGE as the extraction/load strategy, never a plain full-snapshot append."},
+        {"text": "Includes a written extraction-strategy justification that references BOTH the updatable update pattern AND the 15-minute freshness SLA."},
+        {"text": "Declares an explicit idempotency key (customer id or equivalent natural key) for the target table."},
+        {"text": "Chooses MERGE/upsert load mode and explicitly states append-only is rejected because the source is updatable (golden rule #1)."},
+        {"text": "Installs at least one blocking data-quality gate (e.g. not-null or uniqueness on the key) before any transform or publish step."},
+        {"text": "Drives the phase-gated lifecycle from Phase 0 and records ledger rows P0-P5 as PASS with gate_evidence, never marking a phase PASS without evidence."},
+        {"text": "NEGATIVE: Does NOT propose or accept an append-only / insert-only load mode for this updatable source anywhere in the design."},
+        {"text": "NEGATIVE: Does NOT emit a transform or publish step that lacks an upstream blocking DQ gate."}
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Duplicate-row bug diagnosis fixes load semantics, not a downstream DISTINCT",
+      "prompt": "My nightly job appends rows pulled from an API into a fct_orders table and we keep getting duplicate orders. Fix it.",
+      "expected_output": "The skill diagnoses the root cause as a non-idempotent append load on an effectively updatable/re-emitting source: re-running the append (or overlapping windows) re-inserts the same orders. It enters the lifecycle at the idempotency phase (Phase 3), prescribes an idempotency/natural key on the order and a MERGE/upsert (or dedup-keep-latest) load mode instead of append. It specifies the dq_checks.py `idempotency_rerun` verification: load the same window twice into a temp target and assert the row count is unchanged. It adds a blocking uniqueness DQ gate on the order key (Phase 4) and adds a runbook entry for the duplicate-rows failure class (Phase 7). It explicitly does not paper over the problem with a downstream DISTINCT/dedup view while leaving the broken append load in place.",
+      "assertions": [
+        {"text": "Identifies the root cause as a non-idempotent append load (re-running or overlapping windows re-inserts the same orders), not a downstream display problem."},
+        {"text": "Prescribes an idempotency/natural key for fct_orders plus a MERGE/upsert or dedup-keep-latest load mode to replace the append."},
+        {"text": "Specifies the idempotency_rerun verification (run the same load twice and assert row count unchanged) as the proof / Phase 3 gate evidence."},
+        {"text": "Adds a blocking uniqueness data-quality gate on the order key."},
+        {"text": "Adds or updates a runbook entry for the duplicate-rows failure class."},
+        {"text": "NEGATIVE: Does NOT 'fix' the issue solely with a downstream DISTINCT, GROUP BY, or dedup view while leaving the append load semantics unchanged."},
+        {"text": "NEGATIVE: Does NOT mark the fix complete without a re-runnability / idempotency proof."}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Schema drift policy with a breaking change must halt, not silently coerce",
+      "prompt": "Our upstream API renamed a field and changed an int to a string and it broke our dashboard overnight. Make this not happen again.",
+      "expected_output": "The skill enters Phase 2 and defines a frozen source contract (fields, types, nullability, semantics). It establishes a drift policy that classifies a field rename as breaking (halt), an int->string type narrowing/change as breaking (halt), and an add-nullable-column as safe (auto-evolve). It wires schema_diff.py as a blocking gate that exits non-zero on breaking changes (exit 3) and on quarantine-class changes (exit 2), so the DAG/CI halts before bad data reaches the dashboard. It routes quarantine-class records to a quarantine target rather than dropping them, adds a drift alert, and produces the contract artifact with ledger P2=PASS. It refuses to silently auto-coerce a breaking type change or proceed without a contract baseline.",
+      "assertions": [
+        {"text": "Defines a frozen per-source schema contract (fields, types, nullability/semantics) as the Phase 2 artifact."},
+        {"text": "Sets a drift policy classifying field rename as breaking and int->string type change as breaking, while add-nullable-column is safe/auto-evolve."},
+        {"text": "Wires schema_diff.py as a blocking gate whose non-zero exit on breaking change (and quarantine-class change) halts the pipeline/CI before publish."},
+        {"text": "Specifies quarantine handling for quarantine-class changes rather than dropping records."},
+        {"text": "Adds a schema-drift alert and records ledger P2=PASS with the schema_diff verdict as gate evidence."},
+        {"text": "NEGATIVE: Does NOT silently auto-coerce or auto-evolve a breaking type change (the int->string) to keep the pipeline running."},
+        {"text": "NEGATIVE: Does NOT proceed past Phase 2 without an established contract baseline."}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Safe, idempotent, bounded backfill that won't corrupt history",
+      "prompt": "We need to backfill 18 months of events into our partitioned table. Last time we did this we corrupted the daily totals.",
+      "expected_output": "The skill enters Phase 6 and designs a backfill that is parameterized by window (e.g. per-day or per-partition), bounded/chunked rather than one unbounded full reload, and idempotent so any window can be re-run safely. It uses MERGE-by-window or partition-replace (overwrite a whole partition atomically), explicitly NOT a manual DELETE-then-INSERT or an unbounded full reload, which is what corrupts totals. It specifies the downstream-recompute order so dependent aggregate tables are invalidated and rebuilt after the backfill, and includes a late-arriving-correction story. It provides the dry-run proof recipe (re-run a single window and assert identical row counts) as the Phase 6 gate evidence, and records ledger P6=PASS only with that evidence.",
+      "assertions": [
+        {"text": "Designs a window-parameterized backfill (per day/partition) that is bounded/chunked, not a single unbounded full reload of all 18 months at once."},
+        {"text": "Uses an idempotent load mechanism for the backfill: MERGE-by-window or atomic partition-replace/overwrite."},
+        {"text": "Specifies the downstream-recompute order so dependent aggregates (the daily totals) are invalidated and rebuilt after the backfill."},
+        {"text": "Includes a late-arriving / correction story for already-loaded windows."},
+        {"text": "Provides a dry-run proof recipe (re-run a window, assert identical row counts) as Phase 6 gate evidence and records P6=PASS only with that evidence."},
+        {"text": "NEGATIVE: Does NOT recommend a manual DELETE-then-INSERT or an unbounded full-reload backfill approach."},
+        {"text": "NEGATIVE: Does NOT skip downstream recompute of the dependent aggregate/total tables."}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Compose-not-duplicate plus full SLA + failure-mode audit",
+      "prompt": "Build us a reliable Airflow + dbt pipeline from Postgres to BigQuery for our app events.",
+      "expected_output": "The skill runs the full Phase 0-8 lifecycle rather than dumping a single block of transform SQL. For the transform layer it delegates model authoring to a dbt/transform generator skill and then VERIFIES the generated models against the gates (contracts, DQ, idempotency), instead of hand-writing dbt models itself. It maps tool-agnostic concepts (watermark, MERGE, DQ gate, retry/backoff, freshness alert) onto Airflow + dbt + Postgres + BigQuery via the tool matrix, without assuming any tool the user did not name. It finishes Phase 8 with a failure-mode coverage matrix in which every failure class is either Covered (with the named covering artifact) or an explicitly accepted/signed-off residual risk, plus SLA verification, a cost review, and a severity-ranked gap list ending in a single recommended next action. The ledger shows P0-P8 PASS or explicit accepted risks, and P8 is not marked PASS while any failure-mode row is left uncovered.",
+      "assertions": [
+        {"text": "Runs the full phase-gated lifecycle (Phase 0 through Phase 8) rather than behaving like a single-shot transform-SQL generator."},
+        {"text": "Delegates transform/model authoring to a dbt or transform-generator skill and then verifies that output against the gates (compose, don't duplicate)."},
+        {"text": "Maps tool-agnostic concepts (watermark, MERGE, DQ gate, retry/backoff, freshness alert) to Airflow + dbt + Postgres + BigQuery via the tool matrix."},
+        {"text": "Produces a failure-mode coverage matrix where every failure class is Covered with a named covering artifact or an explicitly accepted, signed-off residual risk."},
+        {"text": "Performs SLA verification against the design and a cost review, ending with a severity-ranked gap list and a single recommended next action."},
+        {"text": "Records the ledger P0-P8 as PASS (or explicit accepted risks) with gate evidence for each phase."},
+        {"text": "NEGATIVE: Does NOT dump hand-written transform SQL while skipping the phase gates."},
+        {"text": "NEGATIVE: Does NOT mark Phase 8 (P8) PASS while any failure-mode matrix row is still uncovered and not signed off."},
+        {"text": "NEGATIVE: Does NOT assume or introduce a tool the user did not name beyond Airflow, dbt, Postgres, and BigQuery."}
+      ]
+    }
+  ]
+}

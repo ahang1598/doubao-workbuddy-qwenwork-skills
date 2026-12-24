@@ -1,0 +1,3 @@
+interface:
+  display_name: "审查方案一致性与设计偏倚"
+  short_description: "检查问题、对象、time zero、终点、样本量和分析是否连贯。"

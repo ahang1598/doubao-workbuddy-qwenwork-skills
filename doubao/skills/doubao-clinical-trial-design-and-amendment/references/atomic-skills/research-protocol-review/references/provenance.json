@@ -1,0 +1,44 @@
+{
+  "catalog_id": "R06",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-protocol-design",
+      "alias": "research",
+      "title": "医学科研助手",
+      "file": "references/protocols/protocol-design-workflow.md",
+      "line": 3,
+      "end_line": 7,
+      "quote": "仅当用户要研究设计判断、一个设计模块、完整研究方案或既有方案审查时读取。选题、大纲、论文语言与写作任务走各自分支；本文件保留原 Skill 的方案设计能力。\n\n## 1. 确定设计范围\n\n先读 `routing-and-decision-queue.md`，选择 `design_fit`、`focused_component`、`full_protocol` 或 `review_existing`。范围由本轮需求决定：解释一个点就回答该点，要求样本量模块就完成该模块，完整方案才组织整体设计。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/358585359362"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-protocol-design",
+      "file": "references/protocols/protocol-design-workflow.md",
+      "line": 3,
+      "end_line": 32,
+      "sha256": "5822729104d3a120b835a5bb66c6f19e05a613b923e10e3c46d7645b9ab2bf0b"
+    },
+    {
+      "skill": "doubao-medical-protocol-design",
+      "file": "references/protocols/observational-and-rwd-design.md",
+      "line": 75,
+      "end_line": 80,
+      "sha256": "b8b74934ce72491547eb3e89e3be964a1e16cd0baca6070f8b61b58783548466"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

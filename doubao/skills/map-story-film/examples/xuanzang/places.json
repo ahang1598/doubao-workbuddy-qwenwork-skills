@@ -1,0 +1,210 @@
+{
+ "note": "由 tools/places.mjs 生成。conf：high 多个来源一致；medium 只有一个可靠来源；low、none 要人看。核对过的条目写 \"checked\": true，再跑 places 不会被覆盖。",
+ "places": [
+  {
+   "id": "changan",
+   "name": "长安",
+   "sub": "今陕西西安",
+   "lon": 108.85833,
+   "lat": 34.30833,
+   "src": "Wikidata Q6501000 长安；与 CHGIS 一致",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "liangzhou",
+   "name": "凉州",
+   "sub": "今甘肃武威",
+   "lon": 102.63286,
+   "lat": 37.92781,
+   "src": "Wikidata Q249007 武威市；与 CHGIS 一致",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "guazhou",
+   "name": "瓜州",
+   "sub": "今甘肃瓜州县东南",
+   "lon": 96.2027,
+   "lat": 40.2467,
+   "src": "Wikidata Q17029168 锁阳城遗址（唐瓜州城；CHGIS hvd_110770 瓜州只作核对）",
+   "conf": "checked",
+   "checked": true
+  },
+  {
+   "id": "yiwu",
+   "name": "伊吾",
+   "sub": "今新疆哈密",
+   "lon": 93.51548,
+   "lat": 42.83224,
+   "src": "Wikidata Q989892 哈密市",
+   "conf": "low",
+   "checked": true
+  },
+  {
+   "id": "gaochang",
+   "name": "高昌",
+   "sub": "今新疆吐鲁番东南",
+   "lon": 89.52917,
+   "lat": 42.85278,
+   "src": "Wikidata Q877381 高昌",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "quzhi",
+   "name": "屈支",
+   "sub": "今新疆库车",
+   "lon": 82.9,
+   "lat": 41.65,
+   "src": "Wikidata Q1328546 龟兹",
+   "conf": "medium",
+   "checked": true
+  },
+  {
+   "id": "daqingchi",
+   "name": "大清池",
+   "sub": "今伊塞克湖",
+   "kind": "feature",
+   "lon": 77.25,
+   "lat": 42.41667,
+   "src": "Wikidata Q42191 伊塞克湖",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "suye",
+   "name": "素叶城",
+   "sub": "今托克马克附近",
+   "lon": 75.2667,
+   "lat": 42.8,
+   "src": "Wikidata Q413452 碎叶城（古代西域城市，考古遗址；今托克马克西南的阿克·贝希姆遗址）",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "samojian",
+   "name": "飒秣建",
+   "sub": "今撒马尔罕",
+   "lon": 66.97583,
+   "lat": 39.65472,
+   "src": "Wikidata Q5753 撒马尔罕",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "fuhe",
+   "name": "缚喝",
+   "sub": "今阿富汗巴尔赫",
+   "lon": 66.89889,
+   "lat": 36.75806,
+   "src": "Wikidata Q182159 巴尔赫",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "fanyanna",
+   "name": "梵衍那",
+   "sub": "今阿富汗巴米扬",
+   "lon": 67.81667,
+   "lat": 34.81667,
+   "src": "Wikidata Q214495 巴米扬",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "jiabishi",
+   "name": "迦毕试",
+   "sub": "今阿富汗贝格拉姆一带",
+   "lon": 69.23333,
+   "lat": 34.93333,
+   "src": "Wikidata Q814388 巴格拉姆",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "nalanda",
+   "name": "那烂陀",
+   "sub": "今印度比哈尔邦",
+   "lon": 85.44383,
+   "lat": 25.1368,
+   "src": "Wikidata Q216243 那烂陀寺",
+   "conf": "low",
+   "checked": true
+  },
+  {
+   "id": "qusha",
+   "name": "佉沙",
+   "sub": "今新疆喀什",
+   "lon": 75.98333,
+   "lat": 39.45,
+   "src": "Wikidata Q170521 喀什市",
+   "conf": "low",
+   "checked": true
+  },
+  {
+   "id": "yutian",
+   "name": "于阗",
+   "sub": "今新疆和田",
+   "lon": 80.0167,
+   "lat": 37.1,
+   "src": "Wikidata Q914898 于阗",
+   "conf": "medium",
+   "checked": true
+  },
+  {
+   "id": "dunhuang",
+   "name": "敦煌",
+   "sub": "今甘肃敦煌",
+   "lon": 94.66389,
+   "lat": 40.14111,
+   "src": "Wikidata Q319114 敦煌市；与 CHGIS hvd_115202 敦煌郡一致",
+   "conf": "checked",
+   "checked": true
+  },
+  {
+   "id": "tianshan",
+   "name": "天山",
+   "sub": "",
+   "kind": "feature",
+   "lon": 80.12528,
+   "lat": 42.0375,
+   "src": "Wikidata Q5474 天山山脉",
+   "conf": "medium",
+   "checked": true
+  },
+  {
+   "id": "congling",
+   "name": "葱岭",
+   "sub": "今帕米尔高原",
+   "kind": "feature",
+   "lon": 71.99975,
+   "lat": 39.00194,
+   "src": "Wikidata Q161750 帕米尔高原",
+   "conf": "high",
+   "checked": true
+  },
+  {
+   "id": "mohe",
+   "name": "莫贺延碛",
+   "sub": "",
+   "kind": "feature",
+   "lon": 94.7718,
+   "lat": 41.6737,
+   "src": "标注位置：瓜州与伊吾之间（《慈恩传》卷一：五烽之外即莫贺延碛，伊吾国境……长八百余里），示意",
+   "conf": "checked",
+   "checked": true
+  },
+  {
+   "id": "daxueshan",
+   "name": "大雪山",
+   "sub": "今兴都库什山",
+   "kind": "feature",
+   "lon": 71,
+   "lat": 35,
+   "src": "Wikidata Q5472 兴都库什山脉",
+   "conf": "low",
+   "checked": true
+  }
+ ]
+}

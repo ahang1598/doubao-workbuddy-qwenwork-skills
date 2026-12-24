@@ -1,0 +1,49 @@
+{
+  "catalog_id": "Q16",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "alias": "ins",
+      "title": "医保助手",
+      "file": "references/tools-normal.md",
+      "line": 117,
+      "end_line": 123,
+      "quote": "### 公开采购数据\n\n```json\n{\"operation\":\"search\",\"q\":\"植入式心律转复除颤器\",\"kind\":\"procurement\",\"region\":\"440000\",\"limit\":5}\n```\n\n该查询用于已收录的耗材公示样本。只报告实际命中的批次、品规、字段和价格单位；“拟中选”保留拟议状态，不能写成最终中选或当前采购价。未命中可查看已收录采购来源或联网补查，不能声称没有挂网／没有中选。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369538560002"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/tools-normal.md",
+      "line": 117,
+      "end_line": 124,
+      "sha256": "26cd8e8e580efb25775c560d56c03c751b03d51e1877d0ba7d1c5970e9a029be"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 70,
+      "end_line": 87,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "insurance",
+    "kinds": [
+      "procurement"
+    ]
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

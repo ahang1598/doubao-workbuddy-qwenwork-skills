@@ -1,0 +1,37 @@
+{
+  "catalog_id": "Q20",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-monitoring",
+      "alias": "monitor",
+      "title": "医学进展跟踪",
+      "file": "SKILL.md",
+      "line": 50,
+      "end_line": 50,
+      "quote": "4. General 命中论文报道、机构新闻稿或会议报道时，把它作为发现线索：提取论文原题、DOI、PMID、作者、期刊或试验简称，用 General/Scholar 或结构化入口反查对应论文页。找到后，研究条目的 `source_url` 指向论文、PubMed/Europe PMC、DOI 或正式预印本页面；报道页可另存为 `discovery_source_url`，不能替代论文链接。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/352645639426"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-monitoring",
+      "file": "references/baseline-and-multisource-search.md",
+      "line": 1,
+      "end_line": 133,
+      "sha256": "86848ce11ab4568398b91b4ba38ef5817101c0e1dc309f1c5079680e95544638"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

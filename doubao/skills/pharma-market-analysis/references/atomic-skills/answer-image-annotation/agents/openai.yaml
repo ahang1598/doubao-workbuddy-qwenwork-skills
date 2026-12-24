@@ -1,0 +1,3 @@
+interface:
+  display_name: "回答中的原图证据标注"
+  short_description: "在保持原图像素和比例的前提下指出位置、区域、路径或计数证据。 保留真实工具和交付边界。"

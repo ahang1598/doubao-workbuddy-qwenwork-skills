@@ -1,0 +1,15 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "ncbi-id-converter": [
+      "convert"
+    ],
+    "pubmed": [
+      "search"
+    ],
+    "europe-pmc": [
+      "search"
+    ]
+  },
+  "parameter_limits": {}
+}

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品证明表达研究 · 阅读组件示例</title>
+<style>
+:root{
+  --bg:#FAF8F3;--surface:#fff;--ink:#272b30;--ink-secondary:#535b64;--ink-tertiary:#646c76;
+  --line:#e3dfd5;--accent:#435d78;--accent-light:#edf1f6;--risk:#984932;--radius:12px;
+  --shadow:0 8px 28px rgba(32,37,44,.04);--brand-a:#435d78;--brand-b:#9a603d;--brand-c:#65734b;--toc-height:56px;
+}
+/* Accent and object colors are examples; choose them for the research subject. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:16px;line-height:1.8}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.report-shell{width:min(100%,1440px);margin:auto;padding:40px 36px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px}
+.report-sidebar{position:sticky;top:24px;align-self:start;min-width:0;max-height:calc(100vh - 48px);overflow-y:auto}
+.toc-drawer{border:0}
+.toc-drawer>summary{display:none;cursor:pointer;font-size:14px;font-weight:700;padding:12px 16px;color:var(--accent)}
+.toc-inner{display:flex;flex-direction:column;gap:4px;padding:10px 0}
+.report-toc a{display:block;padding:10px 14px;border-left:3px solid transparent;border-radius:5px;font-size:14px;line-height:1.6;color:var(--ink-secondary);text-decoration:none}
+.report-toc a:hover,.report-toc a:focus-visible,.report-toc a[aria-current="location"]{color:var(--accent);background:var(--accent-light);border-left-color:var(--accent)}
+.report-main{min-width:0;width:100%;max-width:1050px;margin-inline:auto}
+.report-header{margin:0 0 64px;padding:0 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow,.section-kicker{font-size:12px;letter-spacing:.10em;font-weight:700;color:var(--accent);margin:0 0 10px}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif}
+h1{font-size:clamp(36px,3vw,44px);line-height:1.3;letter-spacing:-.01em;margin:0 0 16px}
+h2{font-size:30px;line-height:1.4;margin:0 0 22px}
+h3{font-size:19px;font-weight:700;line-height:1.5;margin:28px 0 10px}
+p{margin:0 0 16px}
+.deck{font-size:18px;line-height:1.75;color:var(--ink-secondary);max-width:50em}
+.scope-meta{font-size:13px;line-height:1.8;color:var(--ink-secondary);margin:0 0 24px}
+.scope-meta p{margin:0 0 4px}
+.report-main>section{margin:0 0 64px;padding:0 0 36px;border-bottom:1px solid var(--line)}
+.report-header,.report-main>section,[data-section-id]{scroll-margin-top:24px}
+.brief-title{font:700 18px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;margin:0 0 14px}
+.finding-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0 0 22px}
+.finding-card{min-width:0;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:20px 22px}
+.finding-card h3{font-size:18px;line-height:1.55;margin:0 0 12px}
+.finding-card p{font-size:15px;line-height:1.8;margin:0}
+.inline-value{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.section-lead{font-size:19px;font-weight:600;line-height:1.65;margin:0 0 24px;max-width:52em}
+.prose{max-width:52em}
+.prose h3{color:var(--accent)}
+.research-summary,.decision-summary,.visual,figure,.callout{margin:24px 0;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.research-summary,.decision-summary,.callout{border-left:4px solid var(--accent)}
+.research-summary ol,.decision-summary ol{padding-left:24px;margin:0}
+.research-summary li,.decision-summary li{margin-bottom:10px}
+.research-summary li:last-child,.decision-summary li:last-child{margin-bottom:0}
+figure img,.visual img,figure svg,.visual svg{display:block;width:100%;height:auto}
+.chart-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.chart-scroll img,.chart-scroll svg{min-width:720px}
+.chart-hint{display:none}
+figcaption,.source-note,.limit-note{font-size:13px;line-height:1.75;color:var(--ink-tertiary);margin:12px 0 0}
+.limit-note{border-left:2px solid var(--risk);padding-left:12px}
+.table-wrap{margin:22px 0;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--accent-light);font-weight:600}
+tr:last-child td{border-bottom:0}
+.object-overview{margin:0}
+.object-overview td,.object-overview th{padding:10px 14px;font-size:14px}
+.brand-label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--object-color,var(--accent))}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.case-card img{width:100%;display:block}
+.case-body{padding:22px}.case-body h3{margin-top:0}
+.case-label{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.priority{display:inline-block;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700}
+.chart-values,.report-details{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:18px 0;font-size:14px}
+.chart-values>summary,.report-details>summary{cursor:pointer;padding:14px 18px;font-weight:600;color:var(--ink-secondary)}
+.details-body{padding:0 18px 18px}
+.chart-values table{font-size:14px}
+.references{font-size:14px;color:var(--ink-secondary);overflow-wrap:anywhere}
+.demo-banner{padding:9px 14px;background:#f4eadb;border:1px solid #ddc7a6;border-radius:8px;color:#705333;font-size:13px;margin:0 0 18px}
+/* Historical top navigation remains available when explicitly selected. */
+nav[data-report-toc="top-sticky"]{position:sticky;top:0;z-index:20;background:var(--surface);border:1px solid var(--line);margin-bottom:28px}
+nav[data-report-toc="top-sticky"] .toc-inner{flex-direction:row;overflow-x:auto;white-space:nowrap;padding:10px}
+nav[data-report-toc="top-sticky"] a{flex:none}
+@media(max-width:1279.98px){
+  .report-shell{display:block;max-width:1120px;padding:28px}
+  .report-sidebar{top:0;z-index:20;background:var(--bg);max-height:none;overflow:visible;margin-bottom:24px;padding:6px 0}
+  .toc-drawer{border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:var(--shadow)}
+  .toc-drawer>summary{display:list-item;list-style-position:inside}
+  .toc-drawer:not([open])>.report-toc{display:none}
+  .toc-drawer[open]>.report-toc{max-height:min(60vh,480px);overflow-y:auto}
+  .toc-inner{padding:6px 10px 10px}
+  .report-header,.report-main>section,[data-section-id]{scroll-margin-top:calc(var(--toc-height) + 20px)}
+}
+@media(min-width:1280px){
+  .toc-drawer>.report-toc{display:block}
+  .toc-drawer::details-content{content-visibility:visible}
+}
+@media(max-width:720px){
+  .report-shell{padding:20px 18px}
+  h1{font-size:32px}h2{font-size:26px}.deck{font-size:16px}
+  .report-header,.report-main>section{margin-bottom:48px;padding-bottom:28px}
+  .finding-grid,.case-grid{grid-template-columns:1fr}
+  .finding-card{padding:18px 20px}
+  .research-summary,.decision-summary,.visual,figure,.callout{padding:18px}
+  .section-lead{font-size:18px}
+  .chart-hint{display:block;margin:10px 0;color:var(--ink-tertiary);font-size:13px}
+  th,td{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  body{background:white;color:#111;font-size:12pt}
+  .report-shell{display:block;max-width:none;padding:0}
+  .report-sidebar,.report-toc{display:none!important}
+  .report-main{max-width:none}
+  .report-header,.report-main>section{margin-bottom:28px;padding-bottom:20px;scroll-margin-top:0}
+  .visual,figure,.finding-card,.callout{break-inside:avoid;box-shadow:none}
+  .table-wrap,.chart-scroll{overflow:visible}
+  .chart-scroll img,.chart-scroll svg{min-width:0}
+  .report-main details>*{display:block!important}
+  .report-main details::details-content{display:block;content-visibility:visible!important}
+  .report-main details>summary{list-style:none}
+  a{color:inherit}h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="report-shell">
+<aside class="report-sidebar">
+  <details class="toc-drawer" open>
+    <summary>报告目录</summary>
+    <nav class="report-toc" data-report-toc="responsive-sidebar" aria-label="报告目录">
+      <div class="toc-inner">
+        <a href="#summary" aria-current="location">01 核心发现</a>
+        <a href="#structure">02 证明表达差异</a>
+        <a href="#path">03 内容到承接</a>
+        <a href="#cases">04 案例与判断</a>
+        <a href="#synthesis">05 综合判断</a>
+        <a href="#notes">06 来源与回查</a>
+      </div>
+    </nav>
+  </details>
+</aside>
+<main class="report-main">
+<header class="report-header" id="summary">
+  <p class="eyebrow">COMPETITIVE MARKETING / RESEARCH BRIEF</p>
+  <h1>产品证明如何被讲清楚</h1>
+  <div class="demo-banner">v2.5 阅读组件演示：虚构品牌、合成样本与结论，仅供模板测试，无真实市场来源。</div>
+  <div class="scope-meta">
+    <p>研究对象：三个虚构品牌的公开产品表达；市场：中国；观察窗口：2026 年 10 月（合成）。</p>
+    <p>材料：每家 100 条合成样本，按统一规则识别证明表达；仅比较表达与公开入口，不评价转化效果。</p>
+  </div>
+  <h2 class="brief-title">核心发现</h2>
+  <div class="finding-grid">
+    <article class="finding-card">
+      <h3>B 的证明表达更常见</h3>
+      <p>同一分类规则下，B 的占比为 <span class="inline-value">60%</span>，A、C 分别为 40%、50%。数字仅来自合成样本，不能作为真实品牌排名。</p>
+    </article>
+    <article class="finding-card">
+      <h3>结构与动作让主张可检查</h3>
+      <p>具体演示可能降低理解成本；是否建立信任，仍取决于测试条件、证据可信度与用户判断，不能由表达频率证明。</p>
+    </article>
+    <article class="finding-card">
+      <h3>入口存在不代表已成交</h3>
+      <p>路径图分开已观察入口与待核验环节。缺少用户与链路结果时，研究应停在公开表达及潜在机制。</p>
+    </article>
+  </div>
+  <div class="table-wrap object-overview">
+    <table><thead><tr><th>对象</th><th>本次观察</th><th>比较边界</th></tr></thead><tbody>
+      <tr><td><span class="brand-label"><span class="brand-dot" style="--object-color:var(--brand-a)"></span>品牌 A</span></td><td>场景起点与公开入口</td><td>只代表合成样本</td></tr>
+      <tr><td><span class="brand-label"><span class="brand-dot" style="--object-color:var(--brand-b)"></span>品牌 B</span></td><td>证明表达出现更频繁</td><td>未比较证明质量</td></tr>
+      <tr><td><span class="brand-label"><span class="brand-dot" style="--object-color:var(--brand-c)"></span>品牌 C</span></td><td>证明与其他表达共存</td><td>不划定固定品牌角色</td></tr>
+    </tbody></table>
+  </div>
+</header>
+<section id="structure">
+  <p class="section-kicker">02 / COMPARABLE EVIDENCE</p>
+  <h2>证明表达的频率与质量分开</h2>
+  <p class="section-lead">B 的表达频率较高，现有样本不能证明其更可信或更有效。</p>
+  <figure>
+    <div class="chart-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" role="img" aria-labelledby="demo-bar-title demo-bar-desc">
+        <title id="demo-bar-title">合成样本中，品牌 B 更常明确呈现产品证明</title>
+        <desc id="demo-bar-desc">每品牌100条合成样本，含明确产品证明的内容占比：A 40%，B 60%，C 50%。不代表效果排名。</desc>
+        <rect width="920" height="340" fill="#ffffff"/>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#222825">
+          <text x="24" y="34" font-size="22" font-weight="700">品牌 B 更常明确呈现产品证明</text>
+          <text x="24" y="62" font-size="16" fill="#66736c">合成样本 · 同一窗口 · 共同分类规则 · 占比 %</text>
+          <g stroke="#dedfd7"><path d="M150 90V266M310 90V266M470 90V266M630 90V266M790 90V266"/></g>
+          <text x="24" y="126" font-size="18">品牌 A</text><rect x="150" y="101" width="256" height="34" rx="4" fill="#435d78"/><text x="420" y="126" font-size="18" font-weight="700">40%</text>
+          <text x="24" y="187" font-size="18">品牌 B</text><rect x="150" y="162" width="384" height="34" rx="4" fill="#9a603d"/><text x="548" y="187" font-size="18" font-weight="700">60%</text>
+          <text x="24" y="248" font-size="18">品牌 C</text><rect x="150" y="223" width="320" height="34" rx="4" fill="#65734b"/><text x="484" y="248" font-size="18" font-weight="700">50%</text>
+          <g font-size="16" fill="#66736c" text-anchor="middle"><text x="150" y="292">0</text><text x="310" y="292">25</text><text x="470" y="292">50</text><text x="630" y="292">75</text><text x="790" y="292">100</text></g>
+          <text x="24" y="327" font-size="16" fill="#66736c">表达频率不能直接证明销售转化或长期品牌心智。</text>
+        </g>
+      </svg></div>
+    <p class="chart-hint">图表可局部横向查看，原生数据表可展开。</p>
+    <figcaption>合成样本：每品牌 100 条；按是否展示性能测试或可检查结构二分编码。图只回答表达频率，不回答信任或转化。</figcaption>
+    <details class="chart-values" data-print-expand>
+      <summary>查看同一数据的原生表格</summary>
+      <div class="details-body"><table><thead><tr><th>对象</th><th>样本数</th><th>证明表达条数</th><th>占比</th></tr></thead><tbody>
+        <tr><td>A</td><td>100</td><td>40</td><td>40%</td></tr><tr><td>B</td><td>100</td><td>60</td><td>60%</td></tr><tr><td>C</td><td>100</td><td>50</td><td>50%</td></tr>
+      </tbody></table></div>
+    </details>
+  </figure>
+  <div class="prose">
+    <h3>证据：同一分类下的表达差异</h3>
+    <p>合成样本只记录是否出现测试或可检查结构。三家都包含此类内容，B 更常出现；不能进一步推出其他品牌不重视功能，或把三家划成互斥角色。</p>
+    <h3>机制：把购买疑虑转成检查动作</h3>
+    <p>结构近景与演示动作可能让读者看清主张具体指什么，从而降低理解成本。机制应落到实际购买阻力与演示细节，单靠占比不能判断这一步是否发生。</p>
+    <h3>反例与边界：更多不等于更好</h3>
+    <p>演示条件若与使用情境无关，或缺少可信解释，频率更高也可能只是重复露出。内容任务和分发差异是替代解释；真实研究需补原文、案例及用户或链路证据。</p>
+  </div>
+</section>
+<section id="path">
+  <p class="section-kicker">03 / CONTENT TO ACTION</p>
+  <h2>公开入口与结果分层记录</h2>
+  <p class="section-lead">未取得的环节是证据缺口，不能诊断为永久不存在。</p>
+  <figure><div class="chart-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" role="img" aria-labelledby="demo-path-title demo-path-desc">
+        <title id="demo-path-title">内容到承接的合成路径示例</title>
+        <desc id="demo-path-desc">A 展示内容、公开入口和产品页提示；B 的承接与结果待核验。等宽箭头表示路径关系，不表示实际经过或转化率。</desc>
+        <rect width="920" height="290" fill="#ffffff"/>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#222825">
+          <text x="24" y="32" font-size="21" font-weight="700">可见链路与证据缺口</text>
+          <text x="24" y="102" fill="#435d78" font-weight="700">品牌 A</text><text x="24" y="196" fill="#9a603d" font-weight="700">品牌 B</text>
+          <g fill="#f7f9f7" stroke="#dedfd7"><rect x="142" y="64" width="198" height="63" rx="8"/><rect x="403" y="64" width="198" height="63" rx="8"/><rect x="664" y="64" width="222" height="63" rx="8"/><rect x="142" y="158" width="198" height="63" rx="8"/></g>
+          <g fill="#fbf6ee" stroke="#9b4935" stroke-dasharray="5 4"><rect x="403" y="158" width="198" height="63" rx="8"/><rect x="664" y="158" width="222" height="63" rx="8"/></g>
+          <text x="166" y="103">场景问题与理由</text><text x="427" y="103">公开承接入口</text><text x="688" y="103">产品页行动提示</text>
+          <text x="166" y="197">案例或新品信息</text><text x="427" y="197">承接待核验</text><text x="688" y="197">结果待验证</text>
+          <g font-size="27" fill="#66736c"><text x="358" y="105">→</text><text x="619" y="105">→</text><text x="358" y="199">→</text><text x="619" y="199">→</text></g>
+          <text x="24" y="268" font-size="16" fill="#66736c">虚线表示证据缺口；本轮未观察到，不能解释为永久不存在。</text>
+        </g>
+      </svg></div>
+    <figcaption>合成路径：箭头等宽，只表示关系；虚线表示待核验，既不表示转化率，也不表示实际用户经过。</figcaption>
+  </figure>
+  <div class="prose"><h3>机制与边界</h3>
+    <p>内容与产品页围绕同一购买理由衔接，可能减少重新查找信息的成本。该解释仍需真实跳转与使用证据；登录限制、入口变化或样本覆盖不足都可能造成未观察到。</p>
+  </div>
+</section>
+<section id="cases">
+  <p class="section-kicker">04 / CASE INTERPRETATION</p>
+  <h2>案例细节支撑判断</h2>
+  <p class="section-lead">先说明用户看到什么，再说明为什么可能影响选择。</p>
+  <div class="case-grid">
+    <article class="case-card"><div class="case-body">
+      <p class="case-label">证据层</p><h3>具体购买理由如何出现</h3>
+      <p>正式报告保留来源可核验的内容、产品图或活动素材，标出场景、利益点、证明条件与行动提示。</p>
+      <p class="source-note">对象、日期、观察点、关键限定词与原始链接就近呈现。本示例没有真实图片或素材。</p>
+    </div></article>
+    <article class="case-card"><div class="case-body">
+      <p class="case-label">解释层</p><h3>细节支持到哪一步</h3>
+      <p>连接购买阻力、表达细节和可能作用的步骤，说明反例或失效条件，不从一张素材推出销量或长期心智。</p>
+      <p class="source-note">真实案例应放在解释它的专题附近，不再额外重复一遍“案例合集”。</p>
+    </div></article>
+  </div>
+</section>
+<section id="synthesis">
+  <p class="section-kicker">05 / SYNTHESIS</p>
+  <h2>归纳发现并保留判断边界</h2>
+  <div class="table-wrap"><table><thead><tr><th>判断性质</th><th>当前结论</th><th>支持范围</th><th>限制或替代解释</th></tr></thead><tbody>
+    <tr><td>样本观察</td><td>B 的证明表达更常见</td><td>同一合成窗口与二分编码</td><td>未比较证明质量及内容任务</td></tr>
+    <tr><td>机制推断</td><td>可检查细节可能降低理解成本</td><td>需落到具体情境与演示</td><td>条件不相关或不可信时可能失效</td></tr>
+    <tr><td>待确认问题</td><td>实际转化与长期信任不能判断</td><td>缺少用户或链路结果</td><td>不能从入口存在推出路径效率</td></tr>
+  </tbody></table></div>
+  <p class="limit-note">以上都是合成示例，不是市场研究。真实报告保留影响主判断的限制，详细方法可移到附录，不能把关键边界藏在折叠区。</p>
+</section>
+<section id="notes">
+  <p class="section-kicker">06 / SOURCES &amp; AUDIT TRAIL</p>
+  <h2>来源与回查</h2>
+  <p>正式报告正文中的 [n] 直接打开原始资料；来源清单和详细方法在此展开，打印自动显示。</p>
+  <details class="report-details" data-print-expand>
+    <summary>展开来源、方法与核验说明</summary>
+    <div class="details-body">
+      <h3>本页来源声明</h3>
+      <p class="references">本页所有品牌、数值与结论均为合成，无实际市场来源；不添加假来源编号。正式报告的 [n] 由统一 citation_manifest 映射到原始 URL。</p>
+      <h3>合成选样与分类</h3>
+      <p>每家 100 条合成样本，按“是否展示性能测试或可检查结构”二分编码。相同样本量仅为组件演示，不是所有研究的硬性要求，也不能推算真实内容分布。</p>
+      <h3>真实交付需要保留的记录</h3>
+      <p>原文/观察位置、时期、范围、身份核验、缺口处理、图表绑定与快照写入 report.json。折叠区正文与数字引用也进入完整内容底稿，飞书交付需要实际内容回读。</p>
+    </div>
+  </details>
+</section>
+</main>
+</div>
+<script>
+/* Inline enhancement. Native anchors/details and all content work without it. */
+(() => {
+  const toc = document.querySelector('nav[data-report-toc]');
+  const main = document.querySelector('.report-main');
+  const printable = main ? Array.from(main.querySelectorAll('details')) : [];
+  let printState = null;
+  const beginPrint = () => {
+    if (printState) return;
+    printState = printable.map(detail => [detail, detail.open]);
+    for (const detail of printable) detail.open = true;
+  };
+  const endPrint = () => {
+    if (!printState) return;
+    for (const [detail, wasOpen] of printState) detail.open = wasOpen;
+    printState = null;
+  };
+  window.addEventListener('beforeprint', beginPrint);
+  window.addEventListener('afterprint', endPrint);
+  if (!toc) return;
+
+  const responsive = toc.getAttribute('data-report-toc') === 'responsive-sidebar';
+  const drawer = responsive ? toc.closest('.toc-drawer') : null;
+  const sidebar = responsive ? toc.closest('.report-sidebar') : null;
+  const wide = window.matchMedia('(min-width: 1280px)');
+  const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const entries = links.map(link => {
+    let id;
+    try { id = decodeURIComponent(link.hash.slice(1)); } catch (_) { return null; }
+    return {link, target: document.getElementById(id)};
+  }).filter(entry => entry && entry.target);
+  const scroller = toc.querySelector('.toc-inner');
+  let frame = 0;
+  const offset = () => {
+    if (!responsive) return Math.ceil(toc.getBoundingClientRect().height);
+    if (wide.matches) return 0;
+    const summary = drawer && drawer.querySelector('summary');
+    return Math.ceil(summary ? summary.getBoundingClientRect().height + 12 : 56);
+  };
+  const update = () => {
+    frame = 0;
+    const height = offset();
+    document.documentElement.style.setProperty('--toc-height', `${height}px`);
+    let active = entries[0];
+    for (const entry of entries) {
+      if (entry.target.getBoundingClientRect().top <= height + 32) active = entry;
+    }
+    const root = document.documentElement;
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+      active = entries[entries.length - 1];
+    }
+    for (const entry of entries) {
+      const wasCurrent = entry.link.getAttribute('aria-current') === 'location';
+      const isCurrent = entry === active;
+      if (isCurrent) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+      if (isCurrent && !wasCurrent) {
+        const item = entry.link.getBoundingClientRect();
+        if (responsive && wide.matches && sidebar) {
+          const bounds = sidebar.getBoundingClientRect();
+          if (item.top < bounds.top) sidebar.scrollTop -= bounds.top - item.top + 8;
+          else if (item.bottom > bounds.bottom) sidebar.scrollTop += item.bottom - bounds.bottom + 8;
+        } else if (!responsive && scroller) {
+          const bounds = scroller.getBoundingClientRect();
+          if (item.left < bounds.left) scroller.scrollLeft -= bounds.left - item.left + 10;
+          else if (item.right > bounds.right) scroller.scrollLeft += item.right - bounds.right + 10;
+        }
+      }
+    }
+  };
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+  const setDrawer = () => {
+    if (drawer) drawer.open = wide.matches;
+    schedule();
+  };
+  if (drawer) {
+    drawer.open = wide.matches;
+    drawer.addEventListener('toggle', schedule);
+    for (const entry of entries) {
+      entry.link.addEventListener('click', () => {
+        if (!wide.matches) drawer.open = false;
+        schedule();
+      });
+    }
+    if (wide.addEventListener) wide.addEventListener('change', setDrawer);
+    else if (wide.addListener) wide.addListener(setDrawer);
+  }
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  if ('ResizeObserver' in window) new window.ResizeObserver(schedule).observe(sidebar || toc);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  update();
+})();
+</script>
+</body>
+</html>

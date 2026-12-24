@@ -1,0 +1,4 @@
+interface:
+  display_name: "医药与器械市场分析"
+  short_description: "按细分口径开展医药器械市场、竞争与经营分析，复用现有子技能并保留证据来源"
+  default_prompt: "使用 $pharma-market-analysis，按指定细分、方法学与区域完成市场分析，优先复用已安装的查询子 Skill，提供可追溯结论。"

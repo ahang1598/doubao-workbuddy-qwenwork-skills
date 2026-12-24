@@ -1,0 +1,16 @@
+{
+  "name": "code-video-html",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "preview": "python3 project.py preview --directory . --port 8000"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "puppeteer-core": "25.11.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

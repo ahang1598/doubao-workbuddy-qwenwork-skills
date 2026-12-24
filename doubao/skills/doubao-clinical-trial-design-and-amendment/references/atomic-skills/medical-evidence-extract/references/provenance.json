@@ -1,0 +1,79 @@
+{
+  "catalog_id": "E03",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "alias": "lit",
+      "title": "文献检索·豆包",
+      "file": "SKILL.md",
+      "line": 104,
+      "end_line": 107,
+      "quote": "优先核对最新国家诊疗规范、权威指南与支撑关键结论的核心论文，核实版本和发布日期。\n\n- 关键阈值、分级、诊断标准和官方用词回到原始规范或论文核实；官方等级为英语时保留原文，并保留原文所述适用人群、分母、时间窗与统计口径。\n- 检索片段不足时调整 Query；工具实际支持 `snippet`、`max_length` 等参数时按其合同扩大可用片段。对影响结论的重要指南和论文，Fetch 原文及相邻段落、表格、脚注，获得足以理解结论的完整上下文。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/350229525506"
+    },
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "alias": "interpret",
+      "title": "医学文献解读",
+      "file": "SKILL.md",
+      "line": 135,
+      "end_line": 135,
+      "quote": "- 核对样本量、分母、终点、效应方向、效应量、CI、P 值、时间点、随访和不良事件。多篇任务逐项核对信息归属，避免把一篇的设计、数据或结论写到另一篇；识别重复队列和版本关系。指南更新和重要综述逐项确认：正文已讨论的重要研究若原文提供题目、DOI、原参考链接、试验号或试验注册链接，报告中没有丢失，且名称、标识符和链接与来源一致。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353071110146"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "file": "references/article-type-playbooks.md",
+      "line": 7,
+      "end_line": 14,
+      "sha256": "81bff195b639ae679fa17df85480a56088683251c62630136b003f53b0076783"
+    },
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/evidence-sources-and-appraisal.md",
+      "line": 227,
+      "end_line": 229,
+      "sha256": "edff82554b1b70132638dd91ae92d2cf6e33c8c56764cdb1b23cd2afdc51e357"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "local_updates": [
+    {
+      "date": "2026-11-06",
+      "revision": "1.0.1-source-index.20261106",
+      "scope": "来源编号、定位、读取覆盖和字段状态；不扩展查询操作或通用JSON解析",
+      "changed_files": [
+        "SKILL.md",
+        "references/rule-02-evidence-sources-and-appraisal.md",
+        "references/source-index-contract.md",
+        "references/provenance.json"
+      ],
+      "published": false
+    },
+    {
+      "version": "0.1.4-evidence-handoff.20261117",
+      "date": "2026-11-17",
+      "scope": "Actual source-page asset and study provenance handoff; preserve original source identity and query boundaries."
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  },
+  "claim_review_update": {
+    "date": "2026-11-12",
+    "baselineRelease": "medical-evidence-extract@0.1.2-citation.20261110.2",
+    "scope": "Final-claim readback and bounded support review; original source policy and rules preserved",
+    "semanticApprovalAutomated": false
+  }
+}

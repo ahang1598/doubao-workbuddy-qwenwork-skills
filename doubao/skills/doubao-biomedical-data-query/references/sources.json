@@ -1,0 +1,1231 @@
+{
+  "cbioportal": {
+    "name": "cBioPortal",
+    "enabled": true,
+    "enabled_operations": [
+      "gene_lookup",
+      "study",
+      "mutations"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "Research cohorts, international but unevenly sampled",
+      "population_scope": "Dataset/ancestry/tissue/study-specific; China representation not established",
+      "evidence_use": "Cohort observations/associations only",
+      "china_limit": "保留祖源、队列、组织、分母、版本；不可直接当中国人群频率、风险或患病率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public API with study-specific downstream terms",
+      "redistribution_summary": "reuse depends on the specific study or consortium behind each dataset",
+      "terms_url": "https://www.cbioportal.org/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "cancerhotspots": {
+    "name": "Cancerhotspots.org",
+    "enabled": true,
+    "enabled_operations": [
+      "by_gene"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "Research cohorts, international but unevenly sampled",
+      "population_scope": "Dataset/ancestry/tissue/study-specific; China representation not established",
+      "evidence_use": "Cohort observations/associations only",
+      "china_limit": "保留祖源、队列、组织、分母、版本；不可直接当中国人群频率、风险或患病率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public cancer hotspot recurrence resource with provider-specific reuse expectations",
+      "redistribution_summary": "Recurrence counts are queried live; no local cancerhotspots dataset is redistributed",
+      "terms_url": "https://www.cancerhotspots.org/",
+      "upstream_reviewed_on": "2026-06-10"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "chembl": {
+    "name": "ChEMBL",
+    "enabled": true,
+    "enabled_operations": [
+      "drug_targets",
+      "target"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "EMBL-EBI open data service; ChEMBL is published for broad reuse",
+      "redistribution_summary": "reuse is generally allowed under the provider's open-data terms with attribution where required",
+      "terms_url": "https://www.ebi.ac.uk/chembl/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "civic": {
+    "name": "CIViC",
+    "enabled": true,
+    "enabled_operations": [
+      "context",
+      "variant_lookup",
+      "variant_context",
+      "evidence_by_molecular_profile",
+      "assertions_by_molecular_profile"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International community cancer variant evidence",
+      "population_scope": "Cancer type, variant, evidence item and review status specific",
+      "evidence_use": "Curated evidence assertions; not a regulatory approval service",
+      "china_limit": "证据等级/关联不自动等于中国可用药或获批；须核验癌种与证据。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open community knowledgebase; CIViC content is published for unrestricted reuse",
+      "redistribution_summary": "reuse is broadly permitted; attribution remains best practice",
+      "terms_url": "https://civicdb.org/home",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clingen": {
+    "name": "ClinGen",
+    "enabled": true,
+    "enabled_operations": [
+      "gene_lookup"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International clinical genomics curation",
+      "population_scope": "Expert panel/submitted assertion and disease/mode-of-inheritance specific",
+      "evidence_use": "Curation/identifier evidence with provenance, not an autonomous clinical decision",
+      "china_limit": "保留专家组、证据与版本；不是中国法规、疾病诊断或无条件临床行动依据。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public ClinGen curation resources with publication and attribution expectations",
+      "redistribution_summary": "generally queryable and reusable, but users should preserve attribution and source context",
+      "terms_url": "https://clinicalgenome.org/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clingen_car": {
+    "name": "ClinGen Allele Registry",
+    "enabled": true,
+    "enabled_operations": [
+      "normalize",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International clinical genomics curation",
+      "population_scope": "Expert panel/submitted assertion and disease/mode-of-inheritance specific",
+      "evidence_use": "Curation/identifier evidence with provenance, not an autonomous clinical decision",
+      "china_limit": "保留专家组、证据与版本；不是中国法规、疾病诊断或无条件临床行动依据。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public ClinGen curation resources with publication and attribution expectations",
+      "redistribution_summary": "generally queryable and reusable, but users should preserve attribution and source context",
+      "terms_url": "https://reg.genome.network",
+      "upstream_reviewed_on": "2026-07-24"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clingen_cspec": {
+    "name": "ClinGen CSpec",
+    "enabled": true,
+    "enabled_operations": [
+      "manifest"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International clinical genomics curation",
+      "population_scope": "Expert panel/submitted assertion and disease/mode-of-inheritance specific",
+      "evidence_use": "Curation/identifier evidence with provenance, not an autonomous clinical decision",
+      "china_limit": "保留专家组、证据与版本；不是中国法规、疾病诊断或无条件临床行动依据。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public ClinGen curation resources with publication and attribution expectations",
+      "redistribution_summary": "generally queryable and reusable, but users should preserve attribution and source context",
+      "terms_url": "https://cspec.clinicalgenome.org",
+      "upstream_reviewed_on": "2026-07-23"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clingen_erepo": {
+    "name": "ClinGen ERepo",
+    "enabled": true,
+    "enabled_operations": [
+      "by_caid",
+      "by_gene"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International clinical genomics curation",
+      "population_scope": "Expert panel/submitted assertion and disease/mode-of-inheritance specific",
+      "evidence_use": "Curation/identifier evidence with provenance, not an autonomous clinical decision",
+      "china_limit": "保留专家组、证据与版本；不是中国法规、疾病诊断或无条件临床行动依据。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public ClinGen curation resources with publication and attribution expectations",
+      "redistribution_summary": "generally queryable and reusable, but users should preserve attribution and source context",
+      "terms_url": "https://erepo.clinicalgenome.org",
+      "upstream_reviewed_on": "2026-07-23"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clingen_ldh": {
+    "name": "ClinGen LDH",
+    "enabled": true,
+    "enabled_operations": [
+      "medium"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International clinical genomics curation",
+      "population_scope": "Expert panel/submitted assertion and disease/mode-of-inheritance specific",
+      "evidence_use": "Curation/identifier evidence with provenance, not an autonomous clinical decision",
+      "china_limit": "保留专家组、证据与版本；不是中国法规、疾病诊断或无条件临床行动依据。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public ClinGen curation resources with publication and attribution expectations",
+      "redistribution_summary": "generally queryable and reusable, but users should preserve attribution and source context",
+      "terms_url": "https://ldh.genome.network",
+      "upstream_reviewed_on": "2026-07-26"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clinicaltrials-gov": {
+    "name": "ClinicalTrials.gov",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International registry operated in the United States",
+      "population_scope": "Only registered studies; sites and recruitment vary per record",
+      "evidence_use": "Registry facts, not efficacy or guaranteed recruitment",
+      "china_limit": "必须看具体中心国家和状态；不完整覆盖中国注册平台，不代表当日可入组。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "U.S. government public information service",
+      "redistribution_summary": "records are broadly reusable; preserve identifiers and avoid implying NLM endorsement",
+      "terms_url": "https://clinicaltrials.gov/data-api/about-api",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "complexportal": {
+    "name": "ComplexPortal",
+    "enabled": true,
+    "enabled_operations": [
+      "complexes"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "EMBL-EBI open data service",
+      "redistribution_summary": "reuse follows EMBL-EBI resource terms and any embedded third-party source obligations",
+      "terms_url": "https://www.ebi.ac.uk/complexportal/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "cpic": {
+    "name": "CPIC",
+    "enabled": true,
+    "enabled_operations": [
+      "query",
+      "pair"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International pharmacogenetics guideline consortium",
+      "population_scope": "Guideline-specific gene/drug/patient eligibility",
+      "evidence_use": "Guideline/database fact, not a local mandate",
+      "china_limit": "CPIC证据/等级不等于中国强制基因检测或国内说明书要求。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "CPIC content is published under CC0 with trademark and attribution guidance",
+      "redistribution_summary": "content reuse is broadly allowed, but the CPIC mark/logo has separate restrictions",
+      "terms_url": "https://cpicpgx.org/license/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "dgidb": {
+    "name": "DGIdb",
+    "enabled": true,
+    "enabled_operations": [
+      "gene_interactions"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open interaction service; aggregated claims may still reflect upstream source terms",
+      "redistribution_summary": "treat DGIdb as an aggregation layer and preserve source attribution for underlying claim providers",
+      "terms_url": "https://www.dgidb.org/about",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "enrichr": {
+    "name": "Enrichr",
+    "enabled": true,
+    "enabled_operations": [
+      "enrich"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open web/API service with citation expectations for Enrichr and its libraries",
+      "redistribution_summary": "reuse of results should preserve attribution to Enrichr and the underlying enrichment libraries",
+      "terms_url": "https://maayanlab.cloud/Enrichr/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "europe-pmc": {
+    "name": "Europe PMC",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open literature metadata service; article and full-text licenses vary by record",
+      "redistribution_summary": "metadata is broadly reusable, but full text and PDFs remain governed by article-level licenses",
+      "terms_url": "https://europepmc.org/RestfulWebService",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "figshare": {
+    "name": "Figshare",
+    "enabled": true,
+    "enabled_operations": [
+      "search_articles"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public repository API; each article/file carries its own license metadata",
+      "redistribution_summary": "reuse downloaded article assets according to the Figshare item license and preserve Figshare/article provenance",
+      "terms_url": "https://figshare.com/terms",
+      "upstream_reviewed_on": "2026-06-06"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "dbsnp": {
+    "name": "dbSNP",
+    "enabled": true,
+    "enabled_operations": [
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NCBI public data service with attribution and non-endorsement expectations",
+      "redistribution_summary": "RefSNP records are publicly queryable; preserve dbSNP provenance and do not imply NCBI endorsement",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "upstream_reviewed_on": "2026-08-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "gnomad": {
+    "name": "gnomAD",
+    "enabled": true,
+    "enabled_operations": [
+      "gene_constraint",
+      "variant_population"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "Research cohorts, international but unevenly sampled",
+      "population_scope": "Dataset/ancestry/tissue/study-specific; China representation not established",
+      "evidence_use": "Cohort observations/associations only",
+      "china_limit": "保留祖源、队列、组织、分母、版本；不可直接当中国人群频率、风险或患病率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "Broad Institute data policies with attribution and service-specific conditions",
+      "redistribution_summary": "querying is open, but users should review the gnomAD policies before bulk reuse or republishing",
+      "terms_url": "https://gnomad.broadinstitute.org/policies",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "gprofiler": {
+    "name": "g:Profiler",
+    "enabled": true,
+    "enabled_operations": [
+      "enrich"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open enrichment service with provider citation expectations",
+      "redistribution_summary": "results are queryable and reusable, but cite g:Profiler and any underlying databases you depend on",
+      "terms_url": "https://biit.cs.ut.ee/gprofiler/help.cgi",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "gtex": {
+    "name": "GTEx",
+    "enabled": true,
+    "enabled_operations": [
+      "gene_search",
+      "median_expression"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "Research cohorts, international but unevenly sampled",
+      "population_scope": "Dataset/ancestry/tissue/study-specific; China representation not established",
+      "evidence_use": "Cohort observations/associations only",
+      "china_limit": "保留祖源、队列、组织、分母、版本；不可直接当中国人群频率、风险或患病率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NIH-hosted public-access expression resource",
+      "redistribution_summary": "public summary/expression views are broadly reusable; controlled-access data is outside this Skill's scope",
+      "terms_url": "https://gtexportal.org/home/documentationPage",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "gwas-catalog": {
+    "name": "GWAS Catalog",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "Research cohorts, international but unevenly sampled",
+      "population_scope": "Dataset/ancestry/tissue/study-specific; China representation not established",
+      "evidence_use": "Cohort observations/associations only",
+      "china_limit": "保留祖源、队列、组织、分母、版本；不可直接当中国人群频率、风险或患病率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "EMBL-EBI resource terms; summary statistics may carry separate licenses",
+      "redistribution_summary": "query results are generally reusable, but dataset-level summary statistics can have separate downstream terms",
+      "terms_url": "https://www.ebi.ac.uk/gwas/docs/about",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "human-protein-atlas": {
+    "name": "Human Protein Atlas",
+    "enabled": true,
+    "enabled_operations": [
+      "gene"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "CC BY-SA 4.0 for copyrightable parts of the database",
+      "redistribution_summary": "reuse is allowed with attribution and ShareAlike; third-party components may impose extra conditions",
+      "terms_url": "https://www.proteinatlas.org/about/licence",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "hpo-jax-api": {
+    "name": "HPO JAX API",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open HPO data with attribution and integrity requirements",
+      "redistribution_summary": "reuse is allowed, but users should preserve attribution, version context, and source integrity",
+      "terms_url": "https://human-phenotype-ontology.github.io/license.html",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "interpro": {
+    "name": "InterPro",
+    "enabled": true,
+    "enabled_operations": [
+      "domains"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "EMBL-EBI open data resource",
+      "redistribution_summary": "reuse follows InterPro/EMBL-EBI resource terms and any embedded member-database obligations",
+      "terms_url": "https://www.ebi.ac.uk/interpro/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "medlineplus": {
+    "name": "MedlinePlus",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "US regulatory/reporting/coding/research context; source-specific coverage",
+      "evidence_use": "US contextual source facts, not Chinese clinical/regulatory authority",
+      "china_limit": "仅美国相应资料体系；不代表中国审批/医保/接种计划/疾病基线，自发报告不能推断因果或发生率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM public-information service with trademark and endorsement guidance",
+      "redistribution_summary": "content is widely reusable, but preserve attribution and avoid implying MedlinePlus/NLM endorsement",
+      "terms_url": "https://medlineplus.gov/about/using/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "litsense2": {
+    "name": "LitSense2",
+    "enabled": true,
+    "enabled_operations": [
+      "search_sentences"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NCBI/NLM public-domain literature service",
+      "redistribution_summary": "query results are broadly reusable, but preserve article-level provenance and record rights separately",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/research/litsense2-api/",
+      "upstream_reviewed_on": "2026-04-10"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "monarch-initiative": {
+    "name": "Monarch Initiative",
+    "enabled": true,
+    "enabled_operations": [
+      "disease_genes",
+      "disease_phenotypes",
+      "disease_models",
+      "phenotype_diseases"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open integrated knowledge graph; underlying source licenses still matter",
+      "redistribution_summary": "results can be queried openly, but downstream reuse should respect the original sources folded into Monarch",
+      "terms_url": "https://monarchinitiative.org/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "mychem-info": {
+    "name": "MyChem.info",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [
+      {
+        "source_id": "drugbank",
+        "name": "DrugBank",
+        "via": "MyChem.info",
+        "directly_queried": false,
+        "terms_url": "https://trust.drugbank.com/drugbank-trust-center/drugbank-terms-of-service",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      }
+    ],
+    "licensing": {
+      "license_summary": "BioThings aggregation service; upstream source terms continue to apply",
+      "redistribution_summary": "do not assume aggregator responses are relicensed; preserve source provenance for downstream reuse",
+      "terms_url": "https://docs.mychem.info/en/latest/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "mydisease-info": {
+    "name": "MyDisease.info",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [
+      {
+        "source_id": "disease-ontology",
+        "name": "Disease Ontology",
+        "via": "MyDisease.info",
+        "directly_queried": false,
+        "terms_url": "https://disease-ontology.org/",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      },
+      {
+        "source_id": "mondo",
+        "name": "MONDO",
+        "via": "MyDisease.info",
+        "directly_queried": false,
+        "terms_url": "https://mondo.monarchinitiative.org/pages/download/",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      }
+    ],
+    "licensing": {
+      "license_summary": "BioThings aggregation service; source ontologies and datasets keep their own terms",
+      "redistribution_summary": "treat payloads as aggregated source data rather than a new umbrella license",
+      "terms_url": "https://docs.mydisease.info/en/latest/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "mygene-info": {
+    "name": "MyGene.info",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "BioThings aggregation service; source-specific terms remain attached to underlying records",
+      "redistribution_summary": "reuse should preserve provenance back to NCBI Gene, UniProt, and other upstream sources",
+      "terms_url": "https://docs.mygene.info/en/latest/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "myvariant-info": {
+    "name": "MyVariant.info",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [
+      {
+        "source_id": "civic",
+        "name": "CIViC",
+        "via": "MyVariant.info",
+        "directly_queried": false,
+        "terms_url": "https://civicdb.org/home",
+        "caveat": "CIViC fields are indirect cross-references. CIViC variant IDs remain distinct from ClinGen CAIDs carried in alleleRegistryId; verify direct CIViC records for CIViC-specific claims."
+      },
+      {
+        "source_id": "cancer-genome-interpreter",
+        "name": "Cancer Genome Interpreter",
+        "via": "MyVariant.info",
+        "directly_queried": false,
+        "terms_url": "https://www.cancergenomeinterpreter.org/conditions",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      },
+      {
+        "source_id": "cosmic",
+        "name": "COSMIC",
+        "via": "MyVariant.info",
+        "directly_queried": false,
+        "terms_url": "https://www.sanger.ac.uk/legal/cosmic-licensing/",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      }
+    ],
+    "licensing": {
+      "license_summary": "BioThings aggregation service; indirect providers retain their own terms",
+      "redistribution_summary": "ClinVar, COSMIC, Cancer Genome Interpreter, and gnomAD-related fields should be treated according to their original providers' terms",
+      "terms_url": "https://docs.myvariant.info/en/latest/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "mutalyzer": {
+    "name": "Mutalyzer",
+    "enabled": true,
+    "enabled_operations": [
+      "normalize"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public Mutalyzer normalization service; provider terms apply to returned validation output",
+      "redistribution_summary": "preserve Mutalyzer source identity and returned HGVS/protein fields when reusing results",
+      "terms_url": "https://mutalyzer.nl/",
+      "upstream_reviewed_on": "2026-05-22"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "variantvalidator": {
+    "name": "VariantValidator",
+    "enabled": true,
+    "enabled_operations": [
+      "normalize"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "public VariantValidator service; provider terms apply to returned validation output",
+      "redistribution_summary": "preserve VariantValidator source identity, warnings, and genomic descriptions when reusing results",
+      "terms_url": "https://variantvalidator.org/",
+      "upstream_reviewed_on": "2026-05-22"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "ncbi-e-utilities": {
+    "name": "NCBI E-utilities",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM public-domain utility service",
+      "redistribution_summary": "utility responses are broadly reusable; article-level full text still follows the returned record's license context",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "upstream_reviewed_on": "2026-04-10"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "ncbi-id-converter": {
+    "name": "NCBI ID Converter",
+    "enabled": true,
+    "enabled_operations": [
+      "convert"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM public-domain utility service",
+      "redistribution_summary": "utility results are broadly reusable; keep article-level identifiers and downstream article licenses distinct",
+      "terms_url": "https://pmc.ncbi.nlm.nih.gov/tools/idconv/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "nih-reporter": {
+    "name": "NIH Reporter",
+    "enabled": true,
+    "enabled_operations": [
+      "search_projects"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "US regulatory/reporting/coding/research context; source-specific coverage",
+      "evidence_use": "US contextual source facts, not Chinese clinical/regulatory authority",
+      "china_limit": "仅美国相应资料体系；不代表中国审批/医保/接种计划/疾病基线，自发报告不能推断因果或发生率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NIH-operated public funding-reporting service",
+      "redistribution_summary": "project and grant metadata are broadly reusable; preserve NIH Reporter attribution, fiscal-year context, and grant identifiers",
+      "terms_url": "https://www.nih.gov/web-policies-notices",
+      "upstream_reviewed_on": "2026-04-11"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "ols4": {
+    "name": "OLS4",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "EMBL-EBI ontology browser; each ontology keeps its own license",
+      "redistribution_summary": "ontology metadata is queryable, but downstream reuse depends on the specific ontology surfaced",
+      "terms_url": "https://www.ebi.ac.uk/ols4/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "fda-orphan-designations": {
+    "name": "FDA Orphan Drug Designations and Approvals",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "US regulatory/reporting/coding/research context; source-specific coverage",
+      "evidence_use": "US contextual source facts, not Chinese clinical/regulatory authority",
+      "china_limit": "仅美国相应资料体系；不代表中国审批/医保/接种计划/疾病基线，自发报告不能推断因果或发生率。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "FDA-origin public information",
+      "redistribution_summary": "designation records are broadly reusable; preserve FDA source context and never imply designation is approval",
+      "terms_url": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "upstream_reviewed_on": "2026-09-11"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "dailymed": {
+    "name": "DailyMed",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "Structured Product Labels published in the US DailyMed collection",
+      "evidence_use": "US label identity, version and label text; inclusion alone does not prove FDA approval or current marketing",
+      "china_limit": "仅用于美国药品标签资料；不代表中国获批、国内说明书、供应状态或医保支付。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "US National Library of Medicine public drug-label service; individual labels may contain source-specific notices",
+      "redistribution_summary": "preserve DailyMed and label provenance, and review any label-specific third-party rights before republication",
+      "terms_url": "https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm",
+      "upstream_reviewed_on": "2026-09-15"
+    },
+    "verification": "current execution-host public-example smoke on 2026-09-15; not mainland China network certification"
+  },
+  "rxnorm": {
+    "name": "RxNorm",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "products",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "Active RxNorm normalized drug concepts and associated US National Drug Codes",
+      "evidence_use": "US drug concept normalization and coding crosswalks, not prescribing guidance",
+      "china_limit": "RxCUI/NDC 不是中国药品批准文号、医保编码或中国说明书，也不能证明中国上市。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM RxNorm public API terms; this Skill excludes proprietary-source operations requiring separate credentials",
+      "redistribution_summary": "preserve RxNorm provenance and comply with RxNav service limits and source-specific restrictions",
+      "terms_url": "https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html",
+      "upstream_reviewed_on": "2026-09-15"
+    },
+    "verification": "current execution-host public-example smoke on 2026-09-15; not mainland China network certification"
+  },
+  "openfda": {
+    "name": "OpenFDA",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "drug_label_and_events"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "United States",
+      "population_scope": "Selected US FDA drug and device datasets exposed by openFDA",
+      "evidence_use": "US regulatory records, labels and reports; adverse-event reports do not prove causality or incidence",
+      "china_limit": "仅用于美国监管资料；不代表中国审批、国内说明书、医保或供应状态。"
+    },
+    "cross_reference_caveats": [
+      {
+        "source_id": "drugs-at-fda",
+        "name": "Drugs@FDA",
+        "via": "OpenFDA",
+        "directly_queried": false,
+        "terms_url": "https://open.fda.gov/apis/drug/drugsfda/",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      }
+    ],
+    "licensing": {
+      "license_summary": "FDA-origin public data and API terms",
+      "redistribution_summary": "data is broadly reusable, but avoid implying FDA endorsement and preserve source context",
+      "terms_url": "https://open.fda.gov/apis/authentication/",
+      "upstream_reviewed_on": "2026-09-15"
+    },
+    "verification": "current execution-host public-example smoke on 2026-09-15; not mainland China network certification"
+  },
+  "opentargets": {
+    "name": "OpenTargets",
+    "enabled": true,
+    "enabled_operations": [
+      "disease_targets",
+      "drug",
+      "target_druggability"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "Open Targets data is CC0; platform code is Apache 2.0",
+      "redistribution_summary": "platform data is dedicated to the public domain, but linked evidence still carries source provenance",
+      "terms_url": "https://platform-docs.opentargets.org/licence",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "pharmgkb": {
+    "name": "PharmGKB / ClinPGx",
+    "enabled": true,
+    "enabled_operations": [
+      "annotations"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International pharmacogenomics knowledgebase",
+      "population_scope": "Annotation-specific studies, ancestry, evidence and guideline version",
+      "evidence_use": "Pharmacogenomic annotations requiring contextual interpretation",
+      "china_limit": "保留人群与证据层级；不是中国审批、基因检测必做或用药结论。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "ClinPGx API data is CC BY-SA 4.0 and subject to the provider's data usage policy",
+      "redistribution_summary": "reuse is allowed with attribution and ShareAlike; some underlying annotations and external assets may add extra constraints",
+      "terms_url": "https://api.clinpgx.org/",
+      "upstream_reviewed_on": "2026-09-15"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "pmc-oa": {
+    "name": "PMC OA",
+    "enabled": true,
+    "enabled_operations": [
+      "metadata"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "open-access subset only; article licenses vary within PMC OA",
+      "redistribution_summary": "full text is reusable only according to each article's specific PMC Open Access license",
+      "terms_url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "upstream_reviewed_on": "2026-08-05"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "pubtator3": {
+    "name": "PubTator3",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NCBI/NLM public-domain annotation service",
+      "redistribution_summary": "results are broadly reusable, but preserve PMID/source provenance and article-level rights separately",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/research/pubtator3/api",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "pubmed": {
+    "name": "PubMed",
+    "enabled": true,
+    "enabled_operations": [
+      "search"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International literature/research indexing",
+      "population_scope": "Country and patient population are article/study specific, not inferred from index host",
+      "evidence_use": "Bibliographic, research metadata or permitted text evidence",
+      "china_limit": "全球检索平台不保证覆盖全部中文文献；研究结论需核验原文人群，不能证明中国审批。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NLM public-domain search and metadata service",
+      "redistribution_summary": "search results are broadly reusable, but article-level abstracts, full text, and downstream reuse still depend on the returned record context",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "upstream_reviewed_on": "2026-04-10"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "quickgo": {
+    "name": "QuickGO",
+    "enabled": true,
+    "enabled_operations": [
+      "annotations",
+      "terms"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "GO/EMBL-EBI open data service",
+      "redistribution_summary": "query results are generally reusable; preserve GO/EMBL-EBI attribution where expected",
+      "terms_url": "https://www.ebi.ac.uk/QuickGO/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "reactome": {
+    "name": "Reactome",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get",
+      "participants"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "Reactome pathway content is CC BY 4.0, with some data exports additionally placed under CC0",
+      "redistribution_summary": "reuse is allowed with attribution; preserve pathway/source provenance in downstream materials",
+      "terms_url": "https://reactome.org/license",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "string": {
+    "name": "STRING",
+    "enabled": true,
+    "enabled_operations": [
+      "interactions"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "CC BY 4.0",
+      "redistribution_summary": "reuse is allowed with attribution to STRING and the original publication/resource",
+      "terms_url": "https://string-db.org/cgi/access?footer_active_subpage=licensing",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "uniprot": {
+    "name": "UniProt",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International biological/research knowledge",
+      "population_scope": "Species, assembly, dataset and annotation specific; Chinese population representativeness unknown",
+      "evidence_use": "Molecular/research/terminology facts, not clinical or regulatory decisions",
+      "china_limit": "可作研究背景；GLOBAL不等于中国人群代表性，不证明中国获批/诊疗适用。"
+    },
+    "cross_reference_caveats": [
+      {
+        "source_id": "alphafold-db",
+        "name": "AlphaFold DB",
+        "via": "UniProt",
+        "directly_queried": false,
+        "terms_url": "https://alphafold.ebi.ac.uk/faq",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      },
+      {
+        "source_id": "pdb",
+        "name": "PDB",
+        "via": "UniProt",
+        "directly_queried": false,
+        "terms_url": "https://www.rcsb.org/pages/usage-policy",
+        "caveat": "Only an indirect field/cross-reference; does not establish full content access, source verification or reuse permission."
+      }
+    ],
+    "licensing": {
+      "license_summary": "CC BY 4.0",
+      "redistribution_summary": "reuse is allowed with attribution; linked cross-references can have their own terms",
+      "terms_url": "https://www.uniprot.org/help/license",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  },
+  "clinvar": {
+    "name": "ClinVar",
+    "enabled": true,
+    "enabled_operations": [
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International submissions hosted by NCBI, United States",
+      "population_scope": "Variant/condition/submitter specific, with review status and conflicts",
+      "evidence_use": "Submitted variant interpretations, not an automatic diagnosis",
+      "china_limit": "保留提交者、评审状态、冲突和日期；不能忽略中国人群或自行下诊断。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "NCBI public-domain submission archive",
+      "redistribution_summary": "records are broadly reusable, but preserve accession/provenance and submitter context",
+      "terms_url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  }
+}

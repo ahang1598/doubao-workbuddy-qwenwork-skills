@@ -1,0 +1,18 @@
+[
+  {
+    "name": "SKILL.md",
+    "path": "pm-toolkit/skills/grammar-check/SKILL.md",
+    "sha": "2770da59b9ba78faa4c9d170a67b00d64be7f299",
+    "size": 9673,
+    "url": "https://api.github.com/repos/phuryn/pm-skills/contents/pm-toolkit/skills/grammar-check/SKILL.md?ref=main",
+    "html_url": "https://github.com/phuryn/pm-skills/blob/main/pm-toolkit/skills/grammar-check/SKILL.md",
+    "git_url": "https://api.github.com/repos/phuryn/pm-skills/git/blobs/2770da59b9ba78faa4c9d170a67b00d64be7f299",
+    "download_url": "https://raw.githubusercontent.com/phuryn/pm-skills/main/pm-toolkit/skills/grammar-check/SKILL.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/phuryn/pm-skills/contents/pm-toolkit/skills/grammar-check/SKILL.md?ref=main",
+      "git": "https://api.github.com/repos/phuryn/pm-skills/git/blobs/2770da59b9ba78faa4c9d170a67b00d64be7f299",
+      "html": "https://github.com/phuryn/pm-skills/blob/main/pm-toolkit/skills/grammar-check/SKILL.md"
+    }
+  }
+]

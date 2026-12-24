@@ -1,0 +1,66 @@
+{
+  "catalog_id": "Q10",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "alias": "ins",
+      "title": "医保助手",
+      "file": "SKILL.md",
+      "line": 28,
+      "end_line": 28,
+      "quote": "**全国药品目录的版本、原始章节和条目位置是结论硬门槛。** 回答“是否收载／甲乙类／是否谈判药”时，同时核对政策全名与年份、生效时间、目录原始章节、条目编号及页码／定位。“乙类”只是分类，不能单独推出该药位于“协议期内谈判药品部分”；目录编号、药品本位码或品规码也不证明目录章节。以 `sources` 中的政策标题／日期、记录的 `applicability`／`locator` 及 `catalog_position.document_section`／`negotiated_section` 为准，不凭药名、旧年份记忆或“乙”重新分类。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369538560002"
+    },
+    {
+      "skill": "doubao-clinical-medication-assistant",
+      "alias": "med",
+      "title": "临床用药",
+      "file": "references/insurance-and-codes.md",
+      "line": 32,
+      "end_line": 38,
+      "quote": "### 查国家目录原文与编号\n\n```json\n{\"operation\":\"catalog\",\"inputs\":{\"q\":\"司美格鲁肽\",\"document\":\"basic_2025\",\"max_pages\":3,\"service_date\":\"2026-08-31\"}}\n```\n\n`document`可选`basic_2025`（基本医保）或`commercial_2025`（商保创新药）；药名、分类代码或目录编号均可作文本检索。结果返回命中总页数、完整命中页、PDF页码/印刷页码和官方链接；**这是原文定位工具，不会自动判定某药目录外或患者已满足条件**。需更多页时按工具上限扩大`max_pages`；发生跨页/跨行、备注归属不清时打开原PDF核对，不把相邻药物条件拼在一起。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/366633988610"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 19,
+      "end_line": 28,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/tools-normal.md",
+      "line": 57,
+      "end_line": 70,
+      "sha256": "26cd8e8e580efb25775c560d56c03c751b03d51e1877d0ba7d1c5970e9a029be"
+    },
+    {
+      "skill": "doubao-medical-insurance-assistant",
+      "file": "references/interpretation.md",
+      "line": 70,
+      "end_line": 87,
+      "sha256": "9d2b5d44391fc930afe73bb520a2d03fbcb9733296415ed444439d23aa16505c"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "insurance",
+    "kinds": [
+      "catalog"
+    ]
+  },
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,5 @@
+# DXF writing uses a maintained object-model implementation.
+ezdxf>=1.4.3,<2
+# Optional preview and PDF source readers, used only when already available.
+Pillow>=10
+PyMuPDF>=1.24

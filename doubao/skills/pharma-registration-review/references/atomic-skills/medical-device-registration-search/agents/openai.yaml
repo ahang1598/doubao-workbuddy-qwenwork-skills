@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索医疗器械注册与备案"
+  short_description: "按证号、企业和型号查询医疗器械注册/备案资料。，保留事实来源、任务边界与必要待核信息。"

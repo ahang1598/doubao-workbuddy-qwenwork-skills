@@ -1,0 +1,25 @@
+{
+  "clinicaltrials-gov": {
+    "name": "ClinicalTrials.gov",
+    "enabled": true,
+    "enabled_operations": [
+      "search",
+      "get"
+    ],
+    "integration_mode": "direct_https_api",
+    "interpretation": {
+      "jurisdiction": "International registry operated in the United States",
+      "population_scope": "Only registered studies; sites and recruitment vary per record",
+      "evidence_use": "Registry facts, not efficacy or guaranteed recruitment",
+      "china_limit": "必须看具体中心国家和状态；不完整覆盖中国注册平台，不代表当日可入组。"
+    },
+    "cross_reference_caveats": [],
+    "licensing": {
+      "license_summary": "U.S. government public information service",
+      "redistribution_summary": "records are broadly reusable; preserve identifiers and avoid implying NLM endorsement",
+      "terms_url": "https://clinicaltrials.gov/data-api/about-api",
+      "upstream_reviewed_on": "2026-03-20"
+    },
+    "verification": "public_example_operation_smoke; SG egress; not China network certification"
+  }
+}

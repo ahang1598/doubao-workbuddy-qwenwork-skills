@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "title": "把复杂问题讲清楚",
+  "footer": "",
+  "audioMode": "silent",
+  "music": null,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24
+  },
+  "font": {
+    "family": "Noto Sans SC",
+    "file": "fonts/NotoSansSC-Regular.otf",
+    "licenseFile": "fonts/OFL.txt"
+  },
+  "scenes": [
+    {
+      "id": "understand",
+      "title": "先让结构变得可见",
+      "timing": {
+        "leadSec": 0.25,
+        "silentSec": 4,
+        "tailSec": 0.5
+      },
+      "narration": null,
+      "cues": [],
+      "visual": {
+        "kind": "steps",
+        "items": [
+          {
+            "label": "确定问题",
+            "detail": "这段内容要回答什么？"
+          },
+          {
+            "label": "提炼关系",
+            "detail": "找出顺序、因果或比较。"
+          },
+          {
+            "label": "选择图形",
+            "detail": "让画面承担解释任务。"
+          }
+        ]
+      },
+      "composition": "center",
+      "motion": "build"
+    },
+    {
+      "id": "observe",
+      "title": "变化，需要时间来呈现",
+      "timing": {
+        "leadSec": 0.25,
+        "silentSec": 4,
+        "tailSec": 0.5
+      },
+      "narration": null,
+      "cues": [],
+      "visual": {
+        "kind": "curve",
+        "values": [
+          1,
+          1.2,
+          1.7,
+          2.6,
+          4,
+          6.1
+        ],
+        "xLabel": "阶段",
+        "yLabel": "示意值",
+        "dataKind": "illustrative",
+        "sourceLabel": "示例数据，仅演示变化的表达方式"
+      },
+      "composition": "split",
+      "motion": "reveal"
+    },
+    {
+      "id": "remember",
+      "title": "最后，留下一个清晰的结论",
+      "timing": {
+        "leadSec": 0.25,
+        "silentSec": 4,
+        "tailSec": 0.75
+      },
+      "narration": null,
+      "cues": [],
+      "visual": {
+        "kind": "text",
+        "statement": "好画面，让关系更清楚。",
+        "supporting": "减少重复的文字，用一个画面留下最重要的关系。"
+      },
+      "composition": "poster",
+      "motion": "drift"
+    }
+  ],
+  "design": {
+    "direction": "minimal",
+    "background": "solid",
+    "rationale": "这个示例说明信息结构，采用清爽底色和清楚的层级；实际新主题应重新决定视觉方向。"
+  }
+}

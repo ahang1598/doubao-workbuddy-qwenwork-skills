@@ -1,0 +1,249 @@
+{
+  "version": 4,
+  "usage": "先由当前品类 Spec 取得 ref_key，再筛选 CSS 与 SVG 候选。映射只表示可进入候选集，不表示必须应用；最终由 最终 HTML 按自然语言 Design Brief 的对象、作用和参考继承范围绑定真实消费者。",
+  "naming_contract": {
+    "category_ref_key": "category_refs 的键是品类 Spec、Visual System、CSS 与 SVG 共用的稳定名称",
+    "template_id": "CSS catalog.entries[].id 与 SVG catalog.entries[].id 是唯一机器名，不使用展示标题做关联键",
+    "display_name": "各 catalog entries[].name 是给 Agent 和检查输出使用的唯一中文展示名",
+    "resolution": "category_ref_key → CSS default_ref_keys/entry_overrides 或 SVG ref_keys → catalog id + name + implementation path",
+    "binding_meaning": "命中只进入候选集；最终采用项必须在 最终 HTML 绑定真实消费者、正文依赖和覆盖值"
+  },
+  "category_refs": {
+    "logo-system": {
+      "label": "Logo 系统",
+      "spec": "references/style/coding/scenarios/logo-spec.md",
+      "visual": "references/style/coding/systems/logo-visual-system.md"
+    },
+    "menu": {
+      "label": "菜单／饮品单／酒单",
+      "spec": "references/style/coding/scenarios/menu-spec.md",
+      "visual": "references/style/coding/systems/menu-visual-system.md"
+    },
+    "personal-card": {
+      "label": "名片／会员卡／权益卡",
+      "spec": "references/style/coding/scenarios/personal-card-spec.md",
+      "visual": "references/style/coding/systems/personal-card-visual-system.md"
+    },
+    "tri-fold": {
+      "label": "三折页",
+      "spec": "references/style/coding/scenarios/tri-fold-spec.md",
+      "visual": "references/style/coding/systems/tri-fold-visual-system.md"
+    },
+    "vi-system": {
+      "label": "VI 视觉识别系统",
+      "spec": "references/style/coding/scenarios/vi-spec.md",
+      "visual": "references/style/coding/systems/vi-visual-system.md"
+    },
+    "ip-system": {
+      "label": "IP 视觉系统",
+      "spec": "references/style/coding/scenarios/ip-system-spec.md",
+      "visual": "references/style/coding/systems/ip-visual-system.md"
+    }
+  },
+  "css": {
+    "catalog": "assets/templates/css/catalog.json",
+    "default_ref_keys": [
+      "logo-system",
+      "vi-system",
+      "personal-card",
+      "menu",
+      "tri-fold",
+      "ip-system"
+    ],
+    "entry_overrides": {
+      "layout.annotated-figure": [
+        "vi-system"
+      ],
+      "text.arc": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.clear-light": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "surface.diffuse-field": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "palette.neon-cyan": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "surface.screen-grain": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "surface.neon-edge": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "shape.sparkle": [
+        "logo-system",
+        "menu",
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.retro-pop-collage": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.luminous-sphere": [
+        "logo-system",
+        "personal-card",
+        "vi-system"
+      ],
+      "combination.science-blue-white": [
+        "vi-system"
+      ],
+      "combination.botanical-green-gold": [
+        "menu",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.urban-pink-cinema": [
+        "vi-system"
+      ],
+      "combination.urban-blue-concert": [
+        "vi-system"
+      ],
+      "combination.industrial-silver-panel": [
+        "vi-system"
+      ],
+      "combination.antique-illustrated-story": [
+        "menu",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.minnan-folk-editorial": [
+        "menu",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.oriental-garden-scroll": [
+        "menu",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.oriental-vermilion-scent": [
+        "menu",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.oriental-family-album": [
+        "personal-card",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.doodle-learning-guide": [
+        "vi-system"
+      ],
+      "combination.playful-product-editorial": [
+        "vi-system"
+      ],
+      "combination.osmanthus-poetic-light": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.woody-scent-editorial": [
+        "menu",
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.four-zone-imagery": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.offset-cut-window": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.vertical-title-whitespace": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.dark-editorial": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.spanning-display-title": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "combination.ribbon-image-group": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.brochure-visual-zones": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.brochure-cross-boundary-window": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.brochure-spanning-title": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.brochure-continuous-scene": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.brochure-protruding-object": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-cut-window": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-four-zone-editorial": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-title-agenda": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-tea-six-panels": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-panel-view": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-floral-editorial": [
+        "tri-fold",
+        "vi-system"
+      ],
+      "layout.fold-care-waves": [
+        "tri-fold",
+        "vi-system"
+      ]
+    }
+  },
+  "svg": {
+    "catalog": "assets/svg/catalog.json"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bays",
+      "value": "7",
+      "unit": "count",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "bays"
+      }
+    },
+    {
+      "id": "rows",
+      "value": "3",
+      "unit": "count",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "rows"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "endpoints",
+      "expression": "bays+1",
+      "unit": "count",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "endpoints"
+      },
+      "requires": {
+        "bays": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "bays"
+        }
+      }
+    },
+    {
+      "id": "count_total",
+      "expression": "endpoints*rows",
+      "unit": "count",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "count_total"
+      },
+      "requires": {
+        "rows": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "rows"
+        },
+        "endpoints": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "endpoints"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "I1",
+      "name": "Synthetic component I1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_total",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "I1",
+        "revision": "R-A"
+      }
+    }
+  ]
+}

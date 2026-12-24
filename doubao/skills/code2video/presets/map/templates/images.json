@@ -1,0 +1,4 @@
+{
+ "note": "不用手写：剧本里给整屏图幕、插图卡写 image（id）和 pic（画什么），跑 node <skill>/tools/image/plan.mjs <片子目录> 就会生成这个文件（每张图的提示词、尺寸、有没有主角）。seedream.mjs、ingest.mjs 都读它。",
+ "shots": []
+}

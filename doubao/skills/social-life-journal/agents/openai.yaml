@@ -1,0 +1,4 @@
+interface:
+  display_name: "社媒人生手帐"
+  short_description: "把微博、网盘或本地相册里的图文整理成有故事、能翻日历与分享的人生手帐"
+  default_prompt: "使用 $social-life-journal，把我提供的微博主页、百度网盘或选定的本地相册整理成有图有故事的手帐；保留真实日期与原图，公开部署前先让我确认。"

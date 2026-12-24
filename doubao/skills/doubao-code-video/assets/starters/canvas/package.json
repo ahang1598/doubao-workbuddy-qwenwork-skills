@@ -1,0 +1,15 @@
+{
+  "name": "video-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs --project . --out out/video.mp4",
+    "preview": "python3 project.py preview --directory . --port 8000"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.11.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

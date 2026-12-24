@@ -1,0 +1,25 @@
+{
+  "title": "（替换：片名，2–6 字）",
+  "subtitle": "（替换：一句副标题）",
+  "kind": "journey",
+  "theme": "ink",
+  "person": { "name": "（替换：人名）", "token": "（一个字）", "color": "red" },
+  "age": false,
+  "refs": ["（替换：史料出处，书名·卷次）"],
+  "scenes": [
+    { "type": "hook", "show": ["start", "end"],
+      "lines": ["（替换：一个反常识的问题）", "（替换：史书里的答案，先不说全）"] },
+    { "type": "title" },
+    { "type": "map", "year": { "year": 0, "era": "（替换：年号）" }, "go": ["start", "stop1"],
+      "lines": ["（替换：这一段走了哪里）", "（替换：发生了什么）"],
+      "card": { "type": "portrait", "image": "（assets.json 里画像的 id）", "cap": "（作品名，后人所绘）", "cap2": "（藏处）" } },
+    { "type": "map", "go": ["stop1", "stop2"], "notes": [{ "at": "stop2", "text": "（12 字以内的小注）", "line": 1 }],
+      "lines": ["（替换）"],
+      "card": { "type": "quote", "text": ["（每列不超过十字）", "（从右往左读）"], "src": "（《书名·篇名》）" } },
+    { "type": "compare", "left": "（小说）", "right": "史书", "rows": [["（项目）", "（小说里）", "（史书里）"]],
+      "lines": ["（替换：一句一行，和 rows 一一对应）"] },
+    { "type": "stat", "value": "0", "unit": "公里", "label": "（替换：史书记下的这些地方连起来，直线约多远）", "km": "journey", "trail": "all",
+      "lines": ["（替换）"] },
+    { "type": "end", "ask": "（替换：留给观众的问题）" }
+  ]
+}

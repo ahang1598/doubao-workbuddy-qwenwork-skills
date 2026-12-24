@@ -1,0 +1,46 @@
+{
+  "editorial": {
+    "background": "#F4F0E7",
+    "surface": "#FFFCF5",
+    "ink": "#252923",
+    "secondary": "#66695D",
+    "accent": "#B3472F",
+    "accentAlt": "#DCCB98",
+    "line": "#BFB9AB",
+    "radius": 0,
+    "stroke": 2
+  },
+  "blueprint": {
+    "background": "#0B2032",
+    "surface": "#112F45",
+    "ink": "#EFFBFF",
+    "secondary": "#A5C6D6",
+    "accent": "#65DEEB",
+    "accentAlt": "#F1C773",
+    "line": "#315265",
+    "radius": 4,
+    "stroke": 2
+  },
+  "cutout": {
+    "background": "#F8EECB",
+    "surface": "#FFFDF4",
+    "ink": "#262C39",
+    "secondary": "#4B4F5C",
+    "accent": "#A72F27",
+    "accentAlt": "#A6C9BA",
+    "line": "#353A45",
+    "radius": 24,
+    "stroke": 4
+  },
+  "minimal": {
+    "background": "#FCFCFD",
+    "surface": "#F0EFF6",
+    "ink": "#252335",
+    "secondary": "#666377",
+    "accent": "#6650AF",
+    "accentAlt": "#D9D3EE",
+    "line": "#D5D3DD",
+    "radius": 14,
+    "stroke": 1.5
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "count_value",
+      "value": "5",
+      "unit": "count",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "count",
+        "role": "count_value"
+      }
+    }
+  ],
+  "calculations": [],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "C1",
+      "name": "Synthetic component C1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_value",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "C1",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "C2",
+      "name": "Synthetic component C2",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_value",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "other1",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "C3",
+      "name": "Synthetic component C3",
+      "category": "lighting",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_value",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "other2",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "C4",
+      "name": "Synthetic component C4",
+      "category": "drainage",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_value",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "other3",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "C5",
+      "name": "Synthetic component C5",
+      "category": "drainage",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "count_value",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "other4",
+        "revision": "R-A"
+      }
+    }
+  ],
+  "required_categories": [
+    "civil",
+    "lighting",
+    "drainage"
+  ]
+}

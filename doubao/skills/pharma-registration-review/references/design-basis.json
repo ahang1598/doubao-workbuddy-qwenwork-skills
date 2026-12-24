@@ -1,0 +1,100 @@
+{
+  "created": "2026-11-06",
+  "version": "0.1.8",
+  "type": "new_skill",
+  "previousRegistrationSkillFound": false,
+  "userRequestedNewSkill": true,
+  "expertSource": {
+    "url": "https://bytedance.larkoffice.com/wiki/QdKTwtlgiiDWl4kRWj9caRiunPg",
+    "sheet": "pxm7Ft",
+    "revision": 1385,
+    "rows": [
+      4,
+      5,
+      37,
+      49,
+      117,
+      233,
+      245,
+      270,
+      294,
+      304,
+      344,
+      408,
+      211,
+      564,
+      565
+    ],
+    "use": "generalized workflow and failure controls; historical opinions and outputs are not regulatory gold"
+  },
+  "reusedParentHelper": {
+    "file": "scripts/_source_index_base.py",
+    "source": "existing clinical source index script",
+    "sha256": "8e2ec7e68d0004dff74471aa75d6402722786ad67c091ba05b8e489cba53b227",
+    "unchanged": true
+  },
+  "published": false,
+  "expertValidation": false,
+  "onlineModelEvaluation": false,
+  "updates": [
+    {
+      "date": "2026-11-06",
+      "scope": "已有NMPA与中国说明书分支明确接入；新增独立CDE公开查询及宿主工具路由",
+      "changedChildren": [
+        "drug-approval-search",
+        "medical-device-registration-search",
+        "drug-label-search"
+      ],
+      "newChild": "cde-public-info-search",
+      "evaluationResumed": false,
+      "published": false
+    },
+    {
+      "date": "2026-11-07",
+      "scope": "CDE/NMPA按查询规则实际调用宿主搜索并读取官方原文；离线计划脚本降为可选辅助；同步父子Skill与执行边界",
+      "changedChildren": [
+        "drug-approval-search",
+        "medical-device-registration-search",
+        "drug-label-search",
+        "cde-public-info-search"
+      ],
+      "cdeVersion": "0.1.1",
+      "regulatoryChildVersion": "1.0.1-host-search.20261107",
+      "execution_model": "rules -> host search -> official reading -> evidence verification",
+      "newDatabaseApi": false,
+      "newGsbStarted": false
+    },
+    {
+      "date": "2026-11-09",
+      "version": "0.1.3",
+      "scope": "原样加入已有answer-data-chart；定义台账核对后、定稿交付前的条件触发，风险/类别分布与同口径复审可视化及实际载体交付",
+      "newChild": "answer-data-chart",
+      "childSource": "existing doubao-visualization extraction, 2026-11-05",
+      "childSourceModified": false,
+      "statisticsSource": "deduplicated final review ledger; query/recommendation/format separate from defect counts",
+      "newGsbStarted": false,
+      "expertValidation": false
+    },
+    {
+      "date": "2026-11-09",
+      "version": "0.1.7",
+      "scope": "正式成果只选一种格式、默认一份主要成品；报告/修订按任务选择，台账、预览及图表源文件内部使用；额外交付须用户明确要求",
+      "changedChildren": [
+        "answer-data-chart",
+        "feishu-document-authoring"
+      ],
+      "childVersion": "1.0.1-single-output.20261109",
+      "newGsbStarted": false
+    },
+    {
+      "date": "2026-11-09",
+      "version": "0.1.8",
+      "scope": "用户澄清：只限制正式交付数量与格式；撤回把说明、修改记录或台账强制加入成品的要求",
+      "changedChildren": [
+        "answer-data-chart",
+        "feishu-document-authoring"
+      ],
+      "childVersion": "1.0.2-single-output.20261109"
+    }
+  ]
+}

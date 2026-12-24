@@ -1,0 +1,36 @@
+{
+  "task": "drug-device-event-search",
+  "engine": "biomedical",
+  "sources": {
+    "openfda": {
+      "search": {
+        "description": "Search one allowlisted openFDA drug/device dataset without an API key.",
+        "params": {
+          "dataset": "string",
+          "query": "string",
+          "limit": "integer",
+          "offset": "integer"
+        },
+        "required": [
+          "dataset",
+          "query"
+        ],
+        "example": {
+          "dataset": "drug-event",
+          "query": "openfda.generic_name:aspirin",
+          "limit": 3,
+          "offset": 0
+        }
+      }
+    }
+  },
+  "parameter_limits": {
+    "openfda": {
+      "dataset": [
+        "drug-event",
+        "device-event"
+      ]
+    }
+  },
+  "network_verified": false
+}

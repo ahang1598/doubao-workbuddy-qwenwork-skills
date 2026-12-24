@@ -1,0 +1,3 @@
+interface:
+  display_name: "匹配报告规范与稿件完整性"
+  short_description: "按真实研究类型匹配报告清单并检查必要内容。，保留事实来源、任务边界与必要待核信息。"

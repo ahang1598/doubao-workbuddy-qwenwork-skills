@@ -1,0 +1,65 @@
+{
+  "task": "bibliographic-identity-verify",
+  "engine": "biomedical",
+  "sources": {
+    "ncbi-id-converter": {
+      "convert": {
+        "description": "Convert a bounded homogeneous list of PMID, PMCID, or DOI identifiers.",
+        "params": {
+          "id_type": "string",
+          "ids": "array"
+        },
+        "required": [
+          "id_type",
+          "ids"
+        ],
+        "example": {
+          "id_type": "pmcid",
+          "ids": [
+            "PMC3401969"
+          ]
+        }
+      }
+    },
+    "pubmed": {
+      "search": {
+        "description": "Search PubMed and return citation metadata; abstracts/full text are not fetched.",
+        "params": {
+          "query": "string",
+          "limit": "integer",
+          "offset": "integer"
+        },
+        "required": [
+          "query"
+        ],
+        "example": {
+          "query": "BRCA1 PARP inhibitor",
+          "limit": 3,
+          "offset": 0
+        }
+      }
+    },
+    "europe-pmc": {
+      "search": {
+        "description": "Search Europe PMC metadata; set abstract_limit explicitly to request bounded abstracts.",
+        "params": {
+          "query": "string",
+          "page": "integer",
+          "limit": "integer",
+          "abstract_limit": "integer"
+        },
+        "required": [
+          "query"
+        ],
+        "example": {
+          "query": "BRCA1 PARP inhibitor",
+          "page": 1,
+          "limit": 3,
+          "abstract_limit": 0
+        }
+      }
+    }
+  },
+  "parameter_limits": {},
+  "network_verified": false
+}

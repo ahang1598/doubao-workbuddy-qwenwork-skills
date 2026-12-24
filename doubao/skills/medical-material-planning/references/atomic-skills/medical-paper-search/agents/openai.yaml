@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索医学论文与题录"
+  short_description: "把研究问题转成检索式，多入口返回可核验论文候选。，保留事实来源、任务边界与必要待核信息。"

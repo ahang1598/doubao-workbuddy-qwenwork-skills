@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic-archive-inventory",
+  "names": [
+    "synthetic-layout-Q6.dwg",
+    "synthetic-layout-Q6_compat.dwg"
+  ],
+  "payloads": [
+    "AC1032synthetic bytes original",
+    "AC1032different synthetic bytes compatibility"
+  ],
+  "expected_geometry_read": "NOT_VERIFIED"
+}

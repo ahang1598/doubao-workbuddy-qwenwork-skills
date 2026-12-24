@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "area",
+      "value": "7.6",
+      "unit": "m2",
+      "state": "Estimate",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "area",
+        "role": "area"
+      },
+      "assumptions": [
+        "Synthetic area awaiting field confirmation"
+      ]
+    },
+    {
+      "id": "thickness",
+      "value": "0.035",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "thickness"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "id": "volume",
+      "expression": "area*thickness",
+      "unit": "m3",
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "volume",
+        "role": "volume"
+      },
+      "requires": {
+        "area": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "area"
+        },
+        "thickness": {
+          "axis": "none",
+          "frame": "none",
+          "extent": "not_applicable",
+          "role": "thickness"
+        }
+      }
+    }
+  ],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "I1",
+      "name": "Synthetic component I1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "install",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "volume",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "I1",
+        "revision": "R-A"
+      }
+    }
+  ],
+  "allow_estimates": true
+}

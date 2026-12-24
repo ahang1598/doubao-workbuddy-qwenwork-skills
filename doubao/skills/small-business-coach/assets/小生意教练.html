@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小生意教练 · 副业起步自检台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4552d'/%3E%3Cpath d='M9 22V10h4l3.2 5.4L19.4 10H23v12h-3.4v-6.6l-2.8 4.6h-1.6l-2.8-4.6V22z' fill='%23fff7f0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4eee6;
+    --paper:#fffaf4;
+    --paper-2:#fdf1e7;
+    --line:#ecd8c6;
+    --ink:#2e241d;
+    --ink-2:#6b584a;
+    --ink-3:#9a8575;
+    --brand:#b4552d;
+    --brand-soft:#d98a63;
+    --gold:#c88a3a;
+    --green:#5f7d5a;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(80,50,30,.08),0 8px 24px rgba(80,50,30,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    min-height:100vh;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 110px}
+
+  /* ===== 顶部 ===== */
+  header.hero{padding:36px 0 20px}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand);letter-spacing:.12em;font-weight:500}
+  .hero .kicker::before{content:"";width:22px;height:1.5px;background:var(--brand)}
+  .hero h1{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;font-size:30px;font-weight:700;margin:10px 0 8px;letter-spacing:.02em}
+  .hero p{color:var(--ink-2);font-size:15px;max-width:640px}
+  .howto{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .howto span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+  .howto b{color:var(--brand);font-weight:500}
+
+  /* ===== 全局档案 ===== */
+  .profile{margin:22px 0 8px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .profile h2{font-size:13px;font-weight:500;color:var(--ink-3);margin-bottom:12px;letter-spacing:.05em}
+  .profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+  /* ===== 标签导航 ===== */
+  nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 18px;border-bottom:1px solid var(--line);padding-bottom:0}
+  nav.tabs button{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-size:15px;color:var(--ink-2);
+    padding:10px 16px 13px;border-bottom:2px solid transparent;margin-bottom:-1px;
+    display:inline-flex;align-items:center;gap:8px;min-width:0;
+  }
+  nav.tabs button .idx{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  nav.tabs button.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
+  nav.tabs button.active .idx{color:var(--brand)}
+  nav.tabs button:hover:not(.active){color:var(--ink)}
+
+  /* ===== 面板布局 ===== */
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card h3{font-size:16px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+  .card .sub{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+  .card h3 svg{flex:none}
+
+  /* ===== 表单 ===== */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13.5px;font-weight:500;margin-bottom:6px;color:var(--ink)}
+  .field label .hint{font-weight:400;color:var(--ink-3);font-size:12px;margin-left:6px}
+  .field input[type=text],.field input[type=number],.field textarea{
+    width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    min-width:0;transition:border-color .15s,box-shadow .15s;
+  }
+  .field textarea{resize:vertical;min-height:64px;line-height:1.6}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--brand-soft);box-shadow:0 0 0 3px rgba(180,85,45,.12)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .num-suffix{position:relative}
+  .num-suffix input{padding-right:34px}
+  .num-suffix .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-3)}
+
+  /* 定价替代方案动态行 */
+  .alt-row{display:grid;grid-template-columns:1.35fr .62fr .62fr 1fr 34px;gap:8px;margin-bottom:10px;align-items:center}
+  .alt-row .range{display:flex;align-items:center;gap:5px;min-width:0}
+  .alt-row .range .dash{color:var(--ink-3);font-size:13px;flex:none}
+  .alt-row input{width:100%;font-family:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+  .alt-row .del{appearance:none;border:0;background:transparent;cursor:pointer;color:var(--ink-3);font-size:18px;line-height:1;height:34px;border-radius:8px}
+  .alt-row .del:hover{color:var(--brand);background:var(--paper-2)}
+  .btn-add{appearance:none;border:1px dashed var(--brand-soft);background:transparent;color:var(--brand);font-family:inherit;font-size:13.5px;border-radius:10px;padding:9px 14px;cursor:pointer}
+  .btn-add:hover{background:var(--paper-2)}
+
+  /* 定位四格 */
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .quad .q{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+  .quad .q .q-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .quad .q .q-name{font-weight:600;font-size:14px}
+  .quad .q .q-tag{font-size:12px;color:var(--ink-3)}
+  .quad .q textarea{min-height:56px}
+
+  /* 交付类型选择 */
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;appearance:none;cursor:pointer;font-family:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-width:0}
+  .seg button .seg-t{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+  .seg button .seg-d{display:block;font-size:12px;color:var(--ink-3);line-height:1.5}
+  .seg button.on{border-color:var(--brand);background:var(--paper-2);box-shadow:0 0 0 2px rgba(180,85,45,.1)}
+  .seg button.on .seg-t{color:var(--brand)}
+
+  /* ===== 结果侧 ===== */
+  .result{display:flex;flex-direction:column;gap:18px}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .metric{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .metric .m-label{font-size:12.5px;color:var(--ink-3);margin-bottom:4px}
+  .metric .m-value{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand)}
+  .metric .m-value small{font-size:12px;font-weight:400;color:var(--ink-3)}
+
+  .diag{display:flex;flex-direction:column;gap:10px}
+  .diag-item{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+  .diag-item svg{flex:none;margin-top:4px}
+  .diag-item .d-body{min-width:0}
+  .diag-item .d-body b{font-weight:500}
+  .diag-item.warn svg{color:var(--gold)}
+  .diag-item.good svg{color:var(--green)}
+  .diag-item.info svg{color:var(--brand-soft)}
+  .diag-empty{font-size:13.5px;color:var(--ink-3)}
+
+  .prompt-box{background:#2e241d;color:#f7ece2;border-radius:var(--radius);padding:20px}
+  .prompt-box .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+  .prompt-box .p-head .p-title{font-size:13px;letter-spacing:.08em;color:#e8c9b2;font-weight:500}
+  .prompt-box pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.8;color:#fbf3ea}
+  .prompt-box pre .blank{color:#f0b98a}
+  .btn-copy{appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:#2e241d;background:#f0b98a;border-radius:9px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .btn-copy:hover{background:#f5cba3}
+  .btn-copy.copied{background:var(--green);color:#fff}
+
+  .note{font-size:12.5px;color:var(--ink-3);margin-top:14px;line-height:1.7}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+
+  /* ===== 提交操作条 ===== */
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 20px;background:rgba(244,238,230,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(80,50,30,.08)}
+  .actionbar .inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn-primary{appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:15px;font-weight:500;color:#fffaf4;background:var(--brand);border-radius:11px;padding:12px 24px;display:inline-flex;align-items:center;gap:9px;box-shadow:0 2px 8px rgba(180,85,45,.28)}
+  .btn-primary:hover{background:#a3491f}
+  .btn-primary:disabled{background:#c9b3a3;cursor:not-allowed;box-shadow:none}
+  .btn-ghost{appearance:none;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink-2);border-radius:11px;padding:11px 18px}
+  .btn-ghost:hover{border-color:var(--brand-soft);color:var(--brand)}
+  .actionbar .tip{font-size:12.5px;color:var(--ink-3);flex:1;min-width:180px}
+  .btn-danger{color:#a33b2a;border-color:#e2b7ac}
+  .btn-danger:hover{background:#fdeee9}
+
+  /* ===== 诊断报告 ===== */
+  .report-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:18px}
+  .rep-hero{background:#2e241d;color:#f7ece2;border-radius:var(--radius);padding:24px 26px}
+  .rep-hero .rep-k{font-size:12px;letter-spacing:.14em;color:#e8c9b2;margin-bottom:12px}
+  .rep-hero .rep-title{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;font-size:21px;line-height:1.55;font-weight:600;margin-bottom:14px}
+  .rep-hero .rep-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .rep-hero .chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 13px;font-size:13px;color:#f0dccb}
+  .rep-hero .chip b{color:#fff;font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+
+  .rep-dims{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .rep-dim{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-shadow:var(--shadow)}
+  .rep-dim .rd-name{font-size:12px;color:var(--ink-3);margin-bottom:5px}
+  .rep-dim .rd-tag{font-size:13px;font-weight:600}
+  .rep-dim .rd-tag.ok{color:var(--green)}
+  .rep-dim .rd-tag.warn{color:var(--gold)}
+  .rep-dim .rd-tag.na{color:var(--ink-3);font-weight:400}
+
+  .rep-priority{background:var(--paper-2);border:1px solid #e5c6ac;border-left:4px solid var(--brand);border-radius:12px;padding:18px 20px}
+  .rep-priority .rp-k{font-size:12px;letter-spacing:.1em;color:var(--brand);margin-bottom:6px}
+  .rep-priority .rp-h{font-size:16px;font-weight:600;margin-bottom:8px}
+  .rep-priority .rp-b{font-size:14px;color:var(--ink-2);line-height:1.75}
+
+  .rep-sec{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+  .rep-sec .rs-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .rep-sec .rs-no{font-size:12px;color:#fff;background:var(--brand);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+  .rep-sec .rs-t{font-size:16px;font-weight:600}
+  .rep-sec .rs-sub{font-size:12.5px;color:var(--ink-3);margin:0 0 14px}
+  .rep-sec .rs-badge{font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:auto}
+  .rep-sec .rs-verdict{font-size:14.5px;font-weight:500;color:var(--ink);background:var(--paper-2);border-radius:9px;padding:11px 14px;margin-bottom:14px;line-height:1.7}
+  /* 整节参考卡 / 规则卡：与「根据你填的内容得出的判断」用不同卡片语言 */
+  .rep-sec-ref{background:#fbf7f1;border:1px dashed #d6c2ae;box-shadow:none}
+  .rep-sec-rule{background:#f7f7f4;border:1px solid #ddd8cf;box-shadow:none}
+  .rs-badge{display:inline-block;margin-left:8px;font-size:10.5px;letter-spacing:.08em;color:#8a6a58;border:1px dashed #c3a891;border-radius:5px;padding:1px 6px;vertical-align:middle}
+  .rs-badge.rule{color:#6d6d63;border-style:solid;border-color:#cfc9bf;background:#fff}
+  .rep-sec-ref .rs-t{color:#5a4636}
+  .rep-sec-ref .rs-sub{color:#a08a76}
+  .rep-sec-ref .rs-ref{margin:2px 0 0;background:transparent;border:none;padding:0}
+  .rep-sec-ref .rs-ref .rf-body{margin-top:8px}
+  .rep-sec-ref .rs-ref .rf-body .rs-list{margin:0}
+  .rep-sec-ref .rs-ref .rf-body .rs-label{color:#a08a76;margin:12px 0 6px}
+  .rep-sec-rule .rr-body .rs-list{margin:0}
+  /* 参考模板：内置对照，和「你给的信息」用不同视觉语言区分 */
+  .rep-sec .rs-ref{margin:12px 0 14px;border:1px dashed #cdb9a5;border-radius:10px;background:#faf6f0;padding:12px 15px}
+  .rep-sec .rs-ref .rf-head{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+  .rep-sec .rs-ref .rf-tag{font-size:11px;letter-spacing:.1em;color:#8a6a58;border:1px dashed #c3a891;border-radius:5px;padding:1px 6px}
+  .rep-sec .rs-ref .rf-note{font-size:12px;color:#9a8574}
+  .rep-sec .rs-ref .rf-rows{display:flex;flex-direction:column;gap:6px}
+  .rep-sec .rs-ref .rf-row{display:flex;gap:10px;font-size:13px;line-height:1.65}
+  .rep-sec .rs-ref .rf-k{flex:none;width:90px;color:#a08a76}
+  .rep-sec .rs-ref .rf-v{color:#6f5a4b}
+  .rep-sec .rs-ref .rf-foot{margin-top:9px;padding-top:8px;border-top:1px dotted #ddcdbb;font-size:11.5px;color:#a08a76;line-height:1.65}
+  .rep-sec .rs-label{font-size:12px;color:var(--ink-3);letter-spacing:.08em;margin:14px 0 7px}
+  .rep-sec ul.rs-list{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .rep-sec ul.rs-list li{display:flex;gap:9px;font-size:14px;color:var(--ink-2);line-height:1.7}
+  .rep-sec ul.rs-list li .bullet{flex:none;width:5px;height:5px;border-radius:50%;background:var(--brand-soft);margin-top:9px}
+  .rep-sec .rs-action{margin-top:14px;border-top:1px dashed var(--line);padding-top:13px}
+  .rep-sec .rs-action .ra-k{font-size:12px;color:var(--brand);letter-spacing:.08em;margin-bottom:6px}
+  .rep-sec .rs-action .ra-b{font-size:14px;color:var(--ink);line-height:1.75}
+
+  .rep-gap{background:#fff;border:1px dashed #e0c3ab;border-radius:12px;padding:16px 18px}
+  .rep-gap .rg-k{font-size:12.5px;color:var(--gold);font-weight:600;margin-bottom:8px}
+  .rep-gap ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.8}
+
+  /* 报告前提：先交代报告是基于哪些信息写的 */
+  .rep-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:#9a8574;padding:2px 4px 0}
+  .rep-legend .lg-item{display:flex;align-items:center;gap:7px}
+  .rep-legend .lg-dot{width:12px;height:12px;border-radius:3px;flex:none}
+  .rep-legend .lg-dot.solid{background:#f6e3d3;border:1px solid #e5c6ac}
+  .rep-legend .lg-dot.dashed{background:#faf6f0;border:1px dashed #cdb9a5}
+  .rep-basis{background:#f3ebe1;border:1px solid #d9c4ae;border-radius:14px;overflow:hidden}
+  .rep-basis .rb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 20px;background:#ece0d2;border-bottom:1px solid #d9c4ae;flex-wrap:wrap}
+  .rep-basis .rb-k{font-size:11.5px;letter-spacing:.16em;color:#8a5a33}
+  .rep-basis .rb-n{font-size:12.5px;color:#7b6353;font-variant-numeric:tabular-nums}
+  .rep-basis .rb-lead{font-size:12.5px;color:#7b6353;line-height:1.75;padding:12px 20px 0}
+  .rep-basis .rb-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;padding:12px 20px 16px}
+  .rep-basis .rb-col-h{font-size:11px;letter-spacing:.12em;color:#8a5a33;margin-bottom:9px}
+  .rep-basis .rb-filled{display:flex;flex-direction:column;gap:5px}
+  .rep-basis .rb-row{display:flex;gap:8px;font-size:12.5px;line-height:1.65}
+  .rep-basis .rb-row .k{color:#9d8877;flex:none;width:92px}
+  .rep-basis .rb-row .v{color:#3a2c22;word-break:break-word}
+  .rep-basis .rb-miss{display:flex;flex-direction:column;border-left:1px dashed #d3bda8;padding-left:18px}
+  .rep-basis .rb-miss ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .rep-basis .rb-miss li{font-size:12.5px;color:#8a6a58;line-height:1.65}
+  .rep-basis .rb-miss li{display:flex;flex-direction:column;gap:1px}
+  .rep-basis .rb-miss li em{font-style:normal;color:#5a4433;border-bottom:1px dotted #c3a891;align-self:flex-start;margin-bottom:2px}
+  .rep-basis .rb-miss li span{color:#8a6a58}
+  .rep-basis .rb-note{border-top:1px dashed #d3bda8;padding:10px 20px 11px;font-size:12px;color:#8a6a58;line-height:1.7}
+  .rep-basis .rb-note b{color:#8a5a33;font-weight:500}
+  .rep-empty{padding:56px 24px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .rep-empty .re-t{font-size:17px;font-weight:600;margin-bottom:10px}
+  .rep-empty .re-b{font-size:14px;color:var(--ink-2);line-height:1.8;max-width:520px;margin:0 auto}
+
+  .rep-export{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .rep-export .tip{font-size:12.5px;color:var(--ink-3);flex:1;min-width:160px}
+  .rep-prompt{background:#2e241d;border-radius:var(--radius);padding:20px 24px}
+  .rep-prompt .p-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .rep-prompt .p-title{font-size:13px;letter-spacing:.08em;color:#e8c9b2;font-weight:500}
+  .rep-prompt pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13.5px;line-height:1.85;color:#fbf3ea;max-height:340px;overflow:auto}
+
+  /* ===== 打印 ===== */
+  /* 运行环境自检 */
+  .envbox{margin-top:12px;border:1px solid #e6dccd;border-radius:11px;background:#fbf8f2;padding:10px 14px;font-size:12.5px;color:#7a6650;line-height:1.7}
+  .envbox .ev-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;cursor:pointer;user-select:none}
+  .envbox .ev-k{font-size:11px;letter-spacing:.08em;color:#a08a76}
+  .envbox .ev-sum{color:#5a4433}
+  .envbox .ev-list{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px}
+  .envbox .ev-item{display:flex;align-items:center;gap:6px}
+  .envbox .ev-dot{width:7px;height:7px;border-radius:50%;background:#6aa271}
+  .envbox .ev-item.bad .ev-dot{background:#c9752f}
+  .envbox .ev-item.bad{color:#a8562a}
+  .envbox .ev-fix{margin-top:9px;padding-top:9px;border-top:1px dotted #ddd0bd;display:none}
+  .envbox.open .ev-fix{display:block}
+  .envbox .ev-fix ol{margin:6px 0 0 18px;padding:0}
+  .envbox .ev-fix li{margin:3px 0}
+  .envbox .ev-more{color:#a08a76;font-size:11.5px}
+  @media print{
+    body{background:#fff}
+    .wrap{padding:0 0 10px}
+    header.hero,.profile,nav.tabs,.actionbar,footer,
+    .panel:not([data-panel="report"]),.rep-prompt,#storage-warn{display:none !important}
+    .panel[data-panel="report"]{display:block}
+    .report-wrap{gap:12px}
+    .rep-hero{background:#fff !important;color:#111 !important;border:1px solid #bbb}
+    .rep-hero .rep-k,.rep-hero .rep-title{color:#111 !important}
+    .rep-hero .chip{background:#f4f4f4 !important;color:#111 !important;border-color:#ccc}
+    .rep-sec,.rep-dim,.rep-priority,.rep-gap{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+    .rep-priority{background:#fff;border:1px solid #ddd}
+    .rep-basis{background:#fff !important;border:1px solid #bbb}
+    .rep-basis .rb-bar{background:#f4f4f4}
+    .rep-basis .rb-note{display:block}
+    .rs-verdict{background:#f7f7f7}
+    .rep-sec .rs-ref{background:#fff;border:1px dashed #999}
+    .rep-sec-ref{background:#fff;border:1px dashed #999}
+    .rep-sec-rule{background:#fff;border:1px solid #bbb}
+    .rep-legend{color:#555}
+    a{color:#000}
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width:880px){
+    .panel.active{grid-template-columns:1fr}
+    .profile-grid{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr 1fr}
+    .alt-row{grid-template-columns:1fr 1fr 34px}
+    .alt-row input.alt-name{grid-column:1/-1}
+    .alt-row .range{grid-column:1/2}
+    .hero h1{font-size:25px}
+    .rep-dims{grid-template-columns:1fr 1fr}
+    .rep-basis .rb-cols{grid-template-columns:1fr;gap:14px}
+    .rep-basis .rb-miss{border-left:0;padding-left:0;border-top:1px dashed #d3bda8;padding-top:12px}
+    .rep-sec{padding:18px}
+    .rep-hero{padding:20px}
+    .actionbar .inner .btn-primary{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">副业起步 · 自检与提示词工作台 · v2.0</div>
+    <h1>小生意教练 · 副业起步自检台</h1>
+    <p>五个模块按真实推进顺序排列：先盘点时间、再挖技能、找客户、定价格，最后复盘交付效率。填完点底部「生成诊断报告」，页面会直接给出结论、依据、该先做哪一环和 30 天动作，不需要联网。</p>
+    <div id="envbox" class="envbox"></div>
+    <div id="storage-warn" style="display:none;margin-top:14px;background:#fff4e8;border:1px solid #e7c3a6;border-radius:10px;padding:11px 14px;font-size:13px;color:#8a5a33;line-height:1.7"></div>
+    <div class="howto">
+      <span><b>①</b> 填写表单</span>
+      <span><b>②</b> 点「生成诊断报告」</span>
+      <span><b>③</b> 看第 06 页的完整分析</span>
+      <span><b>④</b> 需要深聊再复制提示词</span>
+    </div>
+  </header>
+
+  <!-- 全局档案 -->
+  <section class="profile">
+    <h2>基础档案（填一次，各模块自动带入）</h2>
+    <div class="profile-grid">
+      <div class="field" style="margin-bottom:0">
+        <label>现在的工作 / 身份</label>
+        <input type="text" id="g-work" placeholder="例如：行政职员 / 合香店主 / 内容编辑">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>平时花钱最多的爱好</label>
+        <input type="text" id="g-hobby" placeholder="例如：喝茶、手工、养花、读书">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>身边人常问我什么</label>
+        <input type="text" id="g-asked" placeholder="例如：你这个香是怎么配的、去哪买">
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块导航 -->
+  <nav class="tabs" id="tabs">
+    <button data-tab="life" class="active"><span class="idx">01</span>时间盘点</button>
+    <button data-tab="position"><span class="idx">02</span>技能挖掘</button>
+    <button data-tab="customer"><span class="idx">03</span>获客</button>
+    <button data-tab="price"><span class="idx">04</span>定价</button>
+    <button data-tab="delivery"><span class="idx">05</span>交付复盘</button>
+    <button data-tab="report"><span class="idx">06</span>诊断报告</button>
+  </nav>
+
+  <!-- ===== 01 时间盘点 ===== -->
+  <section class="panel active" data-panel="life">
+    <div class="card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b4552d" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        时间盘点
+      </h3>
+      <p class="sub">先看你每天还剩多少可支配时间，再判断副业该选多重的事。</p>
+      <div class="field">
+        <label>每天最占你时间的事</label>
+        <input type="text" id="life-biggest" placeholder="例如：本职工作通勤、带娃、家务">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>本职工作占用 <span class="hint">小时 / 天</span></label>
+          <div class="num-suffix">
+            <input type="number" id="life-workHours" min="0" max="24" step="0.5" placeholder="例如 9">
+            <span class="unit">h</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>私人生活要照顾的事</label>
+          <input type="text" id="life-private" placeholder="例如：带娃、照顾家人、运动">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>私人生活占用 <span class="hint">小时 / 天</span></label>
+          <div class="num-suffix">
+            <input type="number" id="life-privateHours" min="0" max="24" step="0.5" placeholder="例如 4">
+            <span class="unit">h</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>希望多出时间用在什么上</label>
+          <input type="text" id="life-hope" placeholder="例如：做香、学一门手艺、副业收入">
+        </div>
+      </div>
+      <div class="field">
+        <label>睡眠 <span class="hint">小时 / 天，不填按 8 小时估算</span></label>
+        <div class="num-suffix">
+          <input type="number" id="life-sleep" min="4" max="12" step="0.5" placeholder="例如 8">
+          <span class="unit">h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="card">
+        <h3>本地自检</h3>
+        <p class="sub">按一天 24 小时粗算可支配余量。</p>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">每天可支配余量</div><div class="m-value" id="life-free">—<small> 小时</small></div></div>
+          <div class="metric"><div class="m-label">工作 + 生活占用</div><div class="m-value" id="life-busy">—<small> 小时</small></div></div>
+          <div class="metric"><div class="m-label">余量状态</div><div class="m-value" id="life-status" style="font-size:16px">—</div></div>
+        </div>
+        <div class="diag" id="life-diag"></div>
+      </div>
+      <div class="prompt-box">
+        <div class="p-head">
+          <div class="p-title">生成的教练提示词 · 可复制</div>
+          <button class="btn-copy" data-copy="life">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <pre id="life-prompt"></pre>
+        <div class="note" style="color:#b99a83">提示：括号里的占位内容若没填，对话时教练会先追问你。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 技能挖掘 ===== -->
+  <section class="panel" data-panel="position">
+    <div class="card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b4552d" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#b4552d"/></svg>
+        技能挖掘
+      </h3>
+      <p class="sub">把你干过的事、花钱的事、别人常问的事拆开，挖出哪些技能可以变现。</p>
+      <div class="field">
+        <label>我在哪些事上是「干活的人」（生产者）</label>
+        <textarea id="pos-producer" placeholder="例如：帮人选香、写文案、做手作、整理资料"></textarea>
+      </div>
+      <div class="field">
+        <label>我在哪些事上是「花钱的人」（消费者）</label>
+        <textarea id="pos-consumer" placeholder="例如：买香具、买茶、报课、探店"></textarea>
+      </div>
+      <div class="field">
+        <label>哪些事我比身边的人懂得多</label>
+        <textarea id="pos-knowmore" placeholder="例如：辨香、配香方、挑器具"></textarea>
+      </div>
+      <div class="quad">
+        <div class="q">
+          <div class="q-head"><span class="q-name">老师傅</span><span class="q-tag">懂行，能教能做</span></div>
+          <textarea id="pos-q1" placeholder="放进相关经历"></textarea>
+        </div>
+        <div class="q">
+          <div class="q-head"><span class="q-name">老玩家</span><span class="q-tag">爱好投入深、肯花钱</span></div>
+          <textarea id="pos-q2" placeholder="放进相关经历"></textarea>
+        </div>
+        <div class="q">
+          <div class="q-head"><span class="q-name">热心人</span><span class="q-tag">常被问、常帮人</span></div>
+          <textarea id="pos-q3" placeholder="放进相关经历"></textarea>
+        </div>
+        <div class="q">
+          <div class="q-head"><span class="q-name">新学徒</span><span class="q-tag">刚起步，可记录成长</span></div>
+          <textarea id="pos-q4" placeholder="放进相关经历"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="card">
+        <h3>本地自检</h3>
+        <p class="sub">依据你填写的线索，给出优先尝试的格子建议。</p>
+        <div class="diag" id="pos-diag"></div>
+      </div>
+      <div class="prompt-box">
+        <div class="p-head">
+          <div class="p-title">生成的教练提示词 · 可复制</div>
+          <button class="btn-copy" data-copy="position">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <pre id="pos-prompt"></pre>
+        <div class="note" style="color:#b99a83">底线已写进提示词：不推荐需要先交本金的项目。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 获客 ===== -->
+  <section class="panel" data-panel="customer">
+    <div class="card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b4552d" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        找到第一批客户
+      </h3>
+      <p class="sub">先讲清你是谁、在做什么、现在的客户从哪来。</p>
+      <div class="field">
+        <label>我的身份 / 工作 / 爱好</label>
+        <input type="text" id="cust-identity" placeholder="例如：喜欢合香的上班族，平时爱喝茶">
+      </div>
+      <div class="field">
+        <label>我的副业是</label>
+        <input type="text" id="cust-side" placeholder="例如：手作合香、香牌定制、香方咨询">
+      </div>
+      <div class="field">
+        <label>现在的客户主要是</label>
+        <textarea id="cust-customers" placeholder="例如：身边的朋友、同好群里的网友、线下市集认识的人"></textarea>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="card">
+        <h3>本地自检</h3>
+        <p class="sub">判断你当前处在熟人阶段还是公域阶段。</p>
+        <div class="diag" id="cust-diag"></div>
+      </div>
+      <div class="prompt-box">
+        <div class="p-head">
+          <div class="p-title">生成的教练提示词 · 可复制</div>
+          <button class="btn-copy" data-copy="customer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <pre id="cust-prompt"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 定价 ===== -->
+  <section class="panel" data-panel="price">
+    <div class="card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b4552d" stroke-width="1.8"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        价格定位
+      </h3>
+      <p class="sub">把客户不找你时的替代办法列出来，再看你的价格落在哪一档。</p>
+      <div class="field">
+        <label>我在做什么</label>
+        <input type="text" id="price-doing" placeholder="例如：一对一香方定制、线香礼盒、香牌手作">
+      </div>
+      <div class="field">
+        <label>现在收费</label>
+        <div class="num-suffix">
+          <input type="number" id="price-mine" min="0" step="1" placeholder="例如 198">
+          <span class="unit">元</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>你卖的东西更接近哪种交付？ <span class="hint">这决定低价是策略还是吃亏</span></label>
+        <div class="seg" id="seg-delivery">
+          <button type="button" data-type="passive">
+            <span class="seg-t">被动交付</span>
+            <span class="seg-d">一次做完能反复卖：资料、课件、录播、成品</span>
+          </button>
+          <button type="button" data-type="active">
+            <span class="seg-t">主动交付</span>
+            <span class="seg-d">每次都要投入时间：陪练、活动、牵线、定制</span>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label>客户的替代办法 <span class="hint">不找你，他们还能怎么办；价格可填区间</span></label>
+        <div id="alt-list"></div>
+        <button class="btn-add" id="alt-add">+ 添加一个替代办法</button>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="card">
+        <h3>本地自检</h3>
+        <p class="sub">对比替代方案的价格区间，判断你的价格位置。</p>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">替代方案最低价</div><div class="m-value" id="alt-min">—</div></div>
+          <div class="metric"><div class="m-label">替代方案中位价</div><div class="m-value" id="alt-mid">—</div></div>
+          <div class="metric"><div class="m-label">替代方案最高价</div><div class="m-value" id="alt-max">—</div></div>
+        </div>
+        <div class="diag" id="price-diag"></div>
+      </div>
+      <div class="prompt-box">
+        <div class="p-head">
+          <div class="p-title">生成的教练提示词 · 可复制</div>
+          <button class="btn-copy" data-copy="price">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <pre id="price-prompt"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 交付复盘 ===== -->
+  <section class="panel" data-panel="delivery">
+    <div class="card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b4552d" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>
+        一周交付复盘
+      </h3>
+      <p class="sub">用本周真实数据看卡点在哪一环：获客、成交还是交付效率。</p>
+      <div class="field-row">
+        <div class="field">
+          <label>本周接待人数</label>
+          <div class="num-suffix">
+            <input type="number" id="del-visitors" min="0" step="1" placeholder="例如 20">
+            <span class="unit">人</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>本周成交单数</label>
+          <div class="num-suffix">
+            <input type="number" id="del-deals" min="0" step="1" placeholder="例如 3">
+            <span class="unit">单</span>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>本周收入</label>
+        <div class="num-suffix">
+          <input type="number" id="del-income" min="0" step="1" placeholder="例如 860">
+          <span class="unit">元</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>时间主要花在哪几件事上</label>
+        <textarea id="del-time" placeholder="例如：回复咨询、打包发货、拍图写文案、找素材"></textarea>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="card">
+        <h3>本地自检</h3>
+        <p class="sub">转化率、客单价、人均产值，先定位卡点环节。</p>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">成交转化率</div><div class="m-value" id="del-rate">—</div></div>
+          <div class="metric"><div class="m-label">客单价</div><div class="m-value" id="del-aov">—</div></div>
+          <div class="metric"><div class="m-label">人均产值</div><div class="m-value" id="del-cpv">—</div></div>
+        </div>
+        <div class="diag" id="del-diag"></div>
+      </div>
+      <div class="prompt-box">
+        <div class="p-head">
+          <div class="p-title">生成的教练提示词 · 可复制</div>
+          <button class="btn-copy" data-copy="delivery">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <pre id="del-prompt"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 诊断报告 ===== -->
+  <section class="panel" data-panel="report">
+    <div class="report-wrap" id="report-wrap"></div>
+  </section>
+
+  <footer>
+    本页面为离线自检工具，所有数据只保存在你本机浏览器中，不会上传。<span style="display:block;margin-top:6px;font-size:11.5px;color:#b9a68f">版本 v2.0 · 2026-11-24 · 顶部显示的版本号若不是 v2.0，请按 Cmd+R 重新加载</span>本地结论为基于输入数值的初步判断；涉及人群、定价、分工的完整分析，请以复制提示词后的教练对话为准。
+  </footer>
+</div>
+
+<!-- 提交操作条 -->
+<div class="actionbar">
+  <div class="inner">
+    <button class="btn-primary" id="btn-report">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>
+      <span>生成诊断报告</span>
+    </button>
+    <button class="btn-ghost" id="btn-save">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:5px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>保存草稿
+    </button>
+    <button class="btn-ghost" id="btn-goto-report">查看报告</button>
+    <button class="btn-ghost btn-danger" id="btn-clear">清空重填</button>
+    <div class="tip" id="bar-tip">填完点「生成诊断报告」，会先把页面上的内容全部读一遍再分析。</div>
+  </div>
+</div>
+
+<script>
+/* ================= 状态 ================= */
+var INITIAL_STATE = {
+  tab: "life",
+  g: { work:"", hobby:"", asked:"" },
+  life: { biggest:"", workHours:"", private:"", privateHours:"", hope:"", sleep:"" },
+  pos: { producer:"", consumer:"", knowmore:"", q1:"", q2:"", q3:"", q4:"" },
+  cust: { identity:"", side:"", customers:"" },
+  price: { doing:"", mine:"", deliveryType:"", alts: [ {name:"", costMin:"", costMax:"", time:""} ] },
+  del: { visitors:"", deals:"", income:"", time:"" }
+};
+var state = JSON.parse(JSON.stringify(INITIAL_STATE));
+
+var STORAGE_KEY = "small-business-coach-v1";
+
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var s = JSON.parse(raw);
+      state = Object.assign(state, s);
+      // 兼容旧版：单值 cost 迁移为区间 costMin / costMax
+      if(state.price && state.price.alts){
+        state.price.alts = state.price.alts.map(function(a){
+          return {
+            name: a.name || "",
+            costMin: (a.costMin !== undefined ? a.costMin : (a.cost || "")),
+            costMax: (a.costMax !== undefined ? a.costMax : ""),
+            time: a.time || ""
+          };
+        });
+        if(state.price.alts.length === 0) state.price.alts.push({name:"",costMin:"",costMax:"",time:""});
+      }
+    }
+  }catch(e){}
+}
+
+/* ================= 工具 ================= */
+function $(id){ return document.getElementById(id); }
+function num(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function blank(v){ return (v === null || v === undefined || String(v).trim() === ""); }
+function fill(v){ return blank(v) ? "____" : String(v).trim(); }
+
+/* ================= 导航 ================= */
+$("tabs").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-tab]");
+  if(!btn) return;
+  state.tab = btn.dataset.tab;
+  document.querySelectorAll("nav.tabs button").forEach(function(b){ b.classList.toggle("active", b===btn); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.dataset.panel===state.tab); });
+  if(state.tab === "report") renderReport();
+});
+
+/* ================= 全局档案绑定 ================= */
+["g-work","g-hobby","g-asked"].forEach(function(id, i){
+  var key = ["work","hobby","asked"][i];
+  $(id).addEventListener("input", function(){ state.g[key] = this.value; syncGlobal(); save(); render(); });
+});
+function syncGlobal(){
+  // 全局档案自动带入对应模块的空字段（不覆盖已填内容）
+  if(blank($("cust-identity").value) && !blank(state.g.work)){ /* 仅提示词层合并，不改写表单 */ }
+}
+
+/* ================= 表单绑定 ================= */
+function bind(id, obj, key, parse){
+  var el = $(id);
+  el.value = obj[key];
+  el.addEventListener("input", function(){
+    obj[key] = parse ? parse(this.value) : this.value;
+    save(); render();
+  });
+}
+
+bind("life-biggest", state.life, "biggest");
+bind("life-workHours", state.life, "workHours");
+bind("life-private", state.life, "private");
+bind("life-privateHours", state.life, "privateHours");
+bind("life-hope", state.life, "hope");
+bind("life-sleep", state.life, "sleep");
+
+bind("pos-producer", state.pos, "producer");
+bind("pos-consumer", state.pos, "consumer");
+bind("pos-knowmore", state.pos, "knowmore");
+bind("pos-q1", state.pos, "q1");
+bind("pos-q2", state.pos, "q2");
+bind("pos-q3", state.pos, "q3");
+bind("pos-q4", state.pos, "q4");
+
+bind("cust-identity", state.cust, "identity");
+bind("cust-side", state.cust, "side");
+bind("cust-customers", state.cust, "customers");
+
+bind("price-doing", state.price, "doing");
+bind("price-mine", state.price, "mine");
+
+bind("del-visitors", state.del, "visitors");
+bind("del-deals", state.del, "deals");
+bind("del-income", state.del, "income");
+bind("del-time", state.del, "time");
+
+/* ================= 定价替代方案 ================= */
+function renderAlts(){
+  var list = $("alt-list");
+  list.innerHTML = "";
+  state.price.alts.forEach(function(alt, idx){
+    var row = document.createElement("div");
+    row.className = "alt-row";
+    row.innerHTML =
+      '<input class="alt-name" type="text" placeholder="替代办法，例如：淘宝买现成香">' +
+      '<div class="range">' +
+        '<input type="number" class="alt-cost-min" min="0" step="1" placeholder="最低">' +
+        '<span class="dash">–</span>' +
+        '<input type="number" class="alt-cost-max" min="0" step="1" placeholder="最高">' +
+      '</div>' +
+      '<input type="text" class="alt-time" placeholder="耗时，例如 3天">' +
+      '<button class="del" title="删除">×</button>';
+    list.appendChild(row);
+    row.querySelector(".alt-name").value = alt.name;
+    row.querySelector(".alt-cost-min").value = alt.costMin;
+    row.querySelector(".alt-cost-max").value = alt.costMax;
+    row.querySelector(".alt-time").value = alt.time;
+    row.querySelector(".alt-name").addEventListener("input", function(){ state.price.alts[idx].name = this.value; save(); render(); });
+    row.querySelector(".alt-cost-min").addEventListener("input", function(){ state.price.alts[idx].costMin = this.value; save(); render(); });
+    row.querySelector(".alt-cost-max").addEventListener("input", function(){ state.price.alts[idx].costMax = this.value; save(); render(); });
+    row.querySelector(".alt-time").addEventListener("input", function(){ state.price.alts[idx].time = this.value; save(); render(); });
+    row.querySelector(".del").addEventListener("click", function(){
+      state.price.alts.splice(idx,1);
+      if(state.price.alts.length===0) state.price.alts.push({name:"",costMin:"",costMax:"",time:""});
+      save(); renderAlts(); render();
+    });
+  });
+}
+/* 交付类型选择 */
+$("seg-delivery").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-type]");
+  if(!btn) return;
+  state.price.deliveryType = btn.dataset.type;
+  save();
+  renderSeg();
+  render();
+});
+function renderSeg(){
+  var t = state.price.deliveryType;
+  document.querySelectorAll("#seg-delivery button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.type === t);
+  });
+}
+
+$("alt-add").addEventListener("click", function(){
+  state.price.alts.push({name:"",costMin:"",costMax:"",time:""});
+  save(); renderAlts();
+});
+
+/* ================= 诊断渲染 ================= */
+function diagItem(type, title, body){
+  var icon = "";
+  if(type==="good") icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>';
+  else if(type==="warn") icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+  else icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>';
+  return '<div class="diag-item '+type+'">'+icon+'<div class="d-body"><b>'+esc(title)+'</b> '+esc(body)+'</div></div>';
+}
+function diagEmpty(msg){ return '<div class="diag-empty">'+esc(msg)+'</div>'; }
+
+/* ---------- 01 时间盘点 ---------- */
+function renderLife(){
+  var L = state.life;
+  var workH = num(L.workHours), privH = num(L.privateHours), sleep = num(L.sleep) || 8;
+  var busy = (workH||0) + (privH||0) + sleep;
+  var free = 24 - busy;
+  // 两个占用字段都没填时不拿 0 冒充，直接显示缺值
+  var noInput = (workH === null && privH === null);
+  $("life-free").innerHTML = noInput ? '—<small> 小时</small>' : free.toFixed(1) + '<small> 小时</small>';
+  $("life-busy").innerHTML = noInput ? '—<small> 小时</small>' : busy.toFixed(1) + '<small> 小时</small>';
+
+  var box = $("life-diag");
+  var statusEl = $("life-status");
+  var items = [];
+
+  if(workH===null && privH===null){
+    // 没有小时数：先按常见节奏给一条临时判断，不空着
+    statusEl.textContent = "按常见节奏估算";
+    var la = analyzeLife();
+    box.innerHTML = diagItem("info","临时判断（估算）", la.verdict) +
+      diagItem("good","补哪个数最有用", la.action);
+  }else{
+    if(free < 1.5){
+      statusEl.textContent = "紧张";
+      items.push(diagItem("warn","时间余量偏紧","每天只剩约 " + free.toFixed(1) + " 小时。副业优先选可碎片化、不用每天打卡的事，先按每周 2–3 次小步试。"));
+    }else if(free <= 3){
+      statusEl.textContent = "适中";
+      items.push(diagItem("good","时间余量适中","每天约 " + free.toFixed(1) + " 小时可支配，够支撑一个需要持续投入的小项目，但要预留休息缓冲。"));
+    }else{
+      statusEl.textContent = "充裕";
+      items.push(diagItem("info","时间相对充裕","每天约 " + free.toFixed(1) + " 小时可支配，可以尝试需要沉淀周期的事，同时注意别把日程排满。"));
+    }
+    if((privH||0) >= 8){
+      items.push(diagItem("warn","私人生活占用较重","每天家庭/生活事务已超 8 小时，副业初期不建议设硬性日更或每日交付目标，先保生活节奏。"));
+    }
+    if(!blank(L.hope)){
+      items.push(diagItem("info","你想投入的方向","希望多出时间用在「" + L.hope + "」上，对话时可让教练据此判断这件事是否值得挤出时间。"));
+    }
+    if(workH === null || privH === null){
+      items.push(diagItem("info","有一项还没填","工作占用和私人生活占用只填了其中一项，上面的余量把没填的那项按 0 小时算了，补上会更准。"));
+    }
+  }
+  box.innerHTML = items.join("");
+
+  $("life-prompt").textContent =
+"你是一个小生意教练，也是一个懂生活的朋友。\n" +
+"我现在的工作是" + fill(state.g.work) + "，每天最占我时间的是" + fill(L.biggest) + "。\n" +
+"在我的私人生活里，我要" + fill(L.private) + "（比如：带娃、照顾家人），大概占我每天" + fill(L.privateHours) + "小时。\n" +
+"我希望能多出一些时间用在" + fill(L.hope) + "上。\n" +
+"请你帮我盘点一下我现在的生活，然后告诉我：\n" +
+"1. 我做副业的话，适合做哪一类、不适合做哪一类，为什么；\n" +
+"2. 做副业时，我要守住哪些底线，才不会牺牲现在的生活；\n" +
+"3. 给我一个「先试一个月」的小方案，既不挤占我最重要的时间，又能验证这个想法。";
+}
+
+/* ---------- 02 定位 ---------- */
+function renderPos(){
+  var P = state.pos;
+  var scores = {
+    q1: !blank(P.knowmore) || !blank(P.q1),
+    q2: !blank(state.g.hobby) || !blank(P.q2),
+    q3: !blank(state.g.asked) || !blank(P.q3),
+    q4: !blank(P.q4)
+  };
+  var box = $("pos-diag");
+  var items = [];
+
+  var filled = ["q1","q2","q3","q4"].filter(function(k){ return scores[k]; });
+  if(blank(P.producer) && blank(P.consumer) && blank(P.knowmore) && filled.length===0){
+    var pa = analyzePos();
+    box.innerHTML = diagItem("info","临时判断", pa.verdict) +
+      diagItem("good","先做这一步", pa.action);
+  }else{
+    // 优先级：老师傅 > 热心人 > 老玩家 > 新学徒
+    var order = [["q1","老师傅","你在某件事上比身边人懂得多，可以直接输出经验和手艺，优先从「教人、帮人解决具体问题」切入。"],
+                 ["q3","热心人","身边人常来问你，说明你天然有信任度和话题入口，优先从答疑、推荐、陪跑类轻服务切入。"],
+                 ["q2","老玩家","你在爱好上投入深、肯花钱，适合把爱好里的选购、搭配、玩法人设做成内容或分享。"],
+                 ["q4","新学徒","如果你目前经验积累还浅，适合先记录学习过程、做成长型内容，边做边补技能。"]];
+    var picked = order.find(function(o){ return scores[o[0]]; });
+    if(picked){
+      items.push(diagItem("good","建议先试：" + picked[1], picked[2]));
+    }
+    if(!blank(P.producer)) items.push(diagItem("info","生产者线索","「" + P.producer + "」——这些你已经在动手做的事，最容易转成可收费的产出。"));
+    if(!blank(P.consumer)) items.push(diagItem("info","消费者线索","「" + P.consumer + "」——你自己踩过的坑、对比过的选择，也能成为内容和选品经验。"));
+    if(!blank(P.knowmore)) items.push(diagItem("info","认知优势","你比身边人懂的「" + P.knowmore + "」，是差异化定位最值得放大的部分。"));
+  }
+  box.innerHTML = items.join("");
+
+  $("pos-prompt").textContent =
+"你是一个小生意教练。我想找一个适合自己的副业。\n" +
+"我的情况：工作是" + fill(state.g.work) + "，平时花钱最多的爱好是" + fill(state.g.hobby) + "，身边的人常问我" + fill(state.g.asked) + "。\n" +
+"我是生产者的事：" + fill(P.producer) + "；我是消费者的事：" + fill(P.consumer) + "；我比身边人懂得多的事：" + fill(P.knowmore) + "。\n" +
+"我目前的四格归类：老师傅——" + fill(P.q1) + "；老玩家——" + fill(P.q2) + "；热心人——" + fill(P.q3) + "；新学徒——" + fill(P.q4) + "。\n" +
+"请先别给建议，先问我 10 个问题，帮我弄清楚：我在哪些事上是干活的人（生产者），在哪些事上是花钱的人（消费者），哪些事我比身边的人懂得多。\n" +
+"然后把结果放进『老师傅 / 老玩家 / 热心人 / 新学徒』四个格子，告诉我先试哪一格。\n" +
+"注意：不要推荐需要我先交本金的项目。";
+}
+
+/* ---------- 03 获客 ---------- */
+function renderCust(){
+  var C = state.cust;
+  var box = $("cust-diag");
+  var items = [];
+  var txt = (C.customers + " " + C.identity).toLowerCase();
+
+  if(blank(C.side) && blank(C.customers)){
+    var ca = analyzeCust();
+    box.innerHTML = diagItem("info","临时判断", ca.verdict) +
+      diagItem("good","先做这一步", ca.action);
+  }else{
+    if(/朋友|熟人|身边|同事|家人/.test(txt)){
+      items.push(diagItem("info","当前以熟人客户为主","第一批信任来自身边人，下一步重点是熟人转介绍和同好社群沉淀；线上公域内容还需要冷启动。"));
+    }
+    if(/线上|网友|社群|平台|抖音|小红书|市集|陌生/.test(txt)){
+      items.push(diagItem("good","已有线上或陌生线索","说明你已有公域入口，重点优化内容承接：让人看完知道你能解决什么问题、怎么找你。"));
+    }
+    if(blank(C.customers)){
+      items.push(diagItem("warn","还没明确客户来源","先写下最近一单是从哪来的；如果还没有客户，先定义一个最小种子人群，再谈渠道。"));
+    }
+    if(!blank(C.side)){
+      items.push(diagItem("info","待验证的人群匹配","副业「" + C.side + "」适合哪类人、他们在哪聚集，交给教练追问后再定渠道和内容。"));
+    }
+  }
+  box.innerHTML = items.join("");
+
+  $("cust-prompt").textContent =
+"你是一个小生意教练。\n" +
+"我是" + fill(blank(C.identity) ? state.g.work + "，爱好" + state.g.hobby : C.identity) + "（我的身份、工作、爱好），我的副业是" + fill(C.side) + "。\n" +
+"我现在的客户主要是" + fill(C.customers) + "。\n" +
+"请先别给建议，先问我 5 个问题，帮我弄清楚：\n" +
+"1. 我比较适合去获得哪些人群，为什么；\n" +
+"2. 这些人群平时会出现在哪些平台、哪些社群里；\n" +
+"3. 他们爱看什么样的内容，关心什么问题；\n" +
+"4. 我可以怎么发内容，来吸引他们。\n" +
+"最后给我一个『先试一周』的小计划。";
+}
+
+/* ---------- 04 定价 ---------- */
+function altRange(a){
+  var lo = num(a.costMin), hi = num(a.costMax);
+  if(lo === null && hi === null) return null;
+  if(lo === null) lo = hi;
+  if(hi === null) hi = lo;
+  if(lo > hi){ var t = lo; lo = hi; hi = t; }
+  return { lo:lo, hi:hi, mid:(lo+hi)/2 };
+}
+function altStats(alts){
+  var rs = alts.map(altRange).filter(function(r){ return r !== null; });
+  if(rs.length === 0) return { count:0, min:null, max:null, mid:null, ranges:[] };
+  var los = rs.map(function(r){ return r.lo; }).sort(function(a,b){ return a-b; });
+  var his = rs.map(function(r){ return r.hi; }).sort(function(a,b){ return a-b; });
+  var mids = rs.map(function(r){ return r.mid; }).sort(function(a,b){ return a-b; });
+  var n = mids.length;
+  var mid = (n % 2)
+    ? mids[(n-1)/2]
+    : (mids[n/2 - 1] + mids[n/2]) / 2;
+  return {
+    count: rs.length,
+    min: los[0],
+    max: his[his.length-1],
+    mid: mid,
+    ranges: rs
+  };
+}
+function fmtRange(r){
+  if(!r) return "____";
+  return (r.lo === r.hi)
+    ? Math.round(r.lo).toLocaleString() + " 元"
+    : Math.round(r.lo).toLocaleString() + "–" + Math.round(r.hi).toLocaleString() + " 元";
+}
+
+function renderPrice(){
+  var P = state.price;
+  var mine = num(P.mine);
+  var st = altStats(P.alts);
+
+  var fmt = function(n){ return n===null ? "—" : Math.round(n).toLocaleString() + " 元"; };
+  $("alt-min").textContent = fmt(st.min);
+  $("alt-max").textContent = fmt(st.max);
+  $("alt-mid").textContent = fmt(st.mid);
+
+  var box = $("price-diag");
+  var items = [];
+
+  if(st.count === 0){
+    var pra = analyzePrice();
+    box.innerHTML = diagItem("warn","临时判断", pra.verdict) +
+      diagItem("good","先做这一步", pra.action);
+  }else if(mine === null){
+    var prb = analyzePrice();
+    box.innerHTML = diagItem("warn","临时判断", prb.verdict) +
+      diagItem("good","先做这一步", prb.action);
+  }else{
+    if(mine < st.min){
+      items.push(diagItem("warn","价格低于所有替代方案","你的报价比最便宜的替代办法还低，可能存在价值被低估的情况；对话时可让教练帮你梳理差异化价值和提价空间。"));
+    }else if(mine <= st.mid){
+      items.push(diagItem("good","价格处于亲民档位","在替代方案中偏中低位置，对新客户友好；可关注客单价是否覆盖你的时间成本。"));
+    }else if(mine <= st.max){
+      items.push(diagItem("info","价格处于中高档位","接近替代方案上限，需要让客户清楚看到你比便宜方案多解决了什么问题。"));
+    }else{
+      items.push(diagItem("warn","价格高于所有替代方案","报价高于客户能找到的其他办法，必须有明确的价值支撑（效果、手艺、省心、定制），否则成交门槛会偏高。"));
+    }
+    var inRange = st.ranges.some(function(r){ return mine >= r.lo && mine <= r.hi; });
+    if(inRange) items.push(diagItem("info","落在某个替代方案的区间内","说明你的报价和某一个替代办法有直接可比性，客户会拿那一项跟你逐条比。"));
+  }
+  if(P.deliveryType === "passive"){
+    items.push(diagItem("info","被动交付：可以定低，靠量走","一次做完能反复卖，低价让更多人进来是成立的策略。但要算两笔账：一是获客成本，二是复购率——没有复购的低价只是在做慈善。"));
+  }else if(P.deliveryType === "active"){
+    items.push(diagItem("warn","主动交付：定低就是自我贬值","每一单都要重新投入你的时间，报价低于「你的时薪 × 单笔耗时」就是在倒贴。宁可少接单，也不要用低价换客户。"));
+  }
+  box.innerHTML = items.join("");
+
+  var altLines = P.alts.filter(function(a){ return present(a.name) || altRange(a); })
+    .map(function(a, i){
+      return "替代办法" + (i+1) + "：" + fill(a.name) + "，约 " + fmtRange(altRange(a)) + "，耗时 " + fill(a.time);
+    }).join("\n") || "  ____";
+
+  $("price-prompt").textContent =
+"你是一个小生意教练。我在做" + fill(P.doing) + "，现在收" + fill(P.mine) + "元。" + (P.deliveryType === "passive" ? "这属于被动交付（一次做完能反复卖）。" : (P.deliveryType === "active" ? "这属于主动交付（每单都要投入我的时间）。" : "")) + "\n" +
+"我整理的客户替代办法：\n" + altLines + "\n" +
+"先别评价，帮我做三件事：\n" +
+"第一，列出客户如果不找我，还有哪几种替代办法；\n" +
+"第二，每种大概花多少钱、多少时间；\n" +
+"第三，告诉我我的价格在这些替代方案里处于什么位置；\n" +
+"第四，列出我应该去核实的调研对象（同类同行、电商成品、平台同类服务、熟人替代、自学方案），每类说明要记录哪几项信息。";
+}
+
+/* ---------- 05 交付复盘 ---------- */
+function renderDel(){
+  var D = state.del;
+  var v = num(D.visitors), d = num(D.deals), inc = num(D.income);
+
+  var rate = (v && d!==null) ? d/v : null;
+  var aov = (d && inc!==null) ? inc/d : null;
+  var cpv = (v && inc!==null) ? inc/v : null;
+
+  $("del-rate").innerHTML = rate===null ? "—" : (rate*100).toFixed(1) + "<small>%</small>";
+  $("del-aov").innerHTML = aov===null ? "—" : Math.round(aov).toLocaleString() + "<small> 元</small>";
+  $("del-cpv").innerHTML = cpv===null ? "—" : Math.round(cpv).toLocaleString() + "<small> 元</small>";
+
+  var box = $("del-diag");
+  var items = [];
+
+  if(v===null && d===null && inc===null){
+    var da = analyzeDel();
+    box.innerHTML = diagItem("warn","临时判断", da.verdict) +
+      diagItem("good","先做这一步", da.action);
+  }else{
+    if(v===0 || v===null){
+      items.push(diagItem("warn","卡点在获客","本周没有接待量，先回到「获客」模块明确人群和渠道，交付效率暂时无从优化。"));
+    }else if(d===0){
+      items.push(diagItem("warn","卡点在成交转化","有接待但未成交，重点看需求沟通、报价方式和信任建立，而不是继续加大引流。"));
+    }else if(rate!==null){
+      if(rate < 0.10) items.push(diagItem("warn","转化率偏低（" + (rate*100).toFixed(1) + "%）","接待不少但成交少，通常卡在需求挖掘、方案呈现或报价信心上，建议逐单复盘聊天记录。"));
+      else if(rate <= 0.25) items.push(diagItem("good","转化率处于健康区间（" + (rate*100).toFixed(1) + "%）","成交节奏正常，下一步可通过提高客单价或增加接待量来放大收入。"));
+      else items.push(diagItem("info","转化率偏高（" + (rate*100).toFixed(1) + "%）","线索质量或沟通承接较好；若接待量偏小，可加大获客把这套转化复制到更多人身上。"));
+    }
+    if(aov!==null && aov < 50) items.push(diagItem("info","客单价偏低（" + Math.round(aov) + " 元）","可思考是否有升级款、组合装或附加服务，提升单笔收入。"));
+    if(!blank(D.time)) items.push(diagItem("info","时间去向","你目前把时间花在「" + D.time + "」上，对话时可让教练逐项判断哪些能提效、哪些可以交出去。"));
+  }
+  box.innerHTML = items.join("");
+
+  $("del-prompt").textContent =
+"你是一个小生意教练。\n" +
+"这是我这一周的副业数据：我接待了" + fill(D.visitors) + "人，成交了" + fill(D.deals) + "单，收入是" + fill(D.income) + "元。\n" +
+"我的时间主要花在这几件事上：" + fill(D.time) + "。\n" +
+"请你帮我做三件事：\n" +
+"1. 告诉我，在哪些环节上，你可以帮我提效；\n" +
+"2. 列出你能帮我做的 10 件事，并估计每件大概能帮我省多少时间；\n" +
+"3. 告诉我，如果我和你一起做这件事，我应该核心做什么，你核心做什么，咱俩怎么分工。\n" +
+"信息不够的话，先问我，不要直接猜。";
+}
+
+/* ================= 分析引擎 ================= */
+var CAT_MAP = [
+  { k:/香|茶|咖啡|酒|器物|手作|文创|书|花|陶|木|首饰|非遗|刺绣|编织|画/, name:"生活方式与手作类",
+    who:"愿意为质感、仪式感和故事买单的同好，多半已有明确审美偏好",
+    where:"小红书图文、视频号、兴趣社群，以及朋友圈转介绍",
+    what:"成品展示、使用场景搭配、选材与避坑、手作或选品背后的故事" },
+  { k:/穿搭|美妆|护肤|服饰|鞋包|美甲|发型|配饰/, name:"审美与变美类",
+    who:"有同类审美需求的人，看真实测评与上身效果才下决定",
+    where:"小红书、抖音，以及穿搭美妆类社群",
+    what:"真实测评对比、教程步骤、场景搭配、前后效果对比" },
+  { k:/母婴|育儿|家居|美食|烹饪|宠物|收纳|清洁|烘焙|辅食/, name:"家庭与生活实用类",
+    who:"家庭场景里的决策者，重实用、省心，信熟人推荐",
+    where:"小红书、抖音，妈妈群与业主群，朋友圈",
+    what:"经验清单、避坑指南、日常记录、好物推荐" },
+  { k:/职场|文案|设计|编程|咨询|简历|翻译|剪辑|代做|运营|策划|排版|PPT/i, name:"技能与专业服务类",
+    who:"同行与直接甲方，看案例、效率和专业度",
+    where:"接单平台或闲鱼、专业社群、自己的内容阵地",
+    what:"案例展示、方法拆解、答疑帖" }
+];
+
+function rich(s){ return !blank(s) && String(s).trim().length >= 12; }
+function present(s){ return !blank(s) && String(s).trim().length > 0; }
+
+function analyzeLife(){
+  var L = state.life;
+  var workH = num(L.workHours), privH = num(L.privateHours), sleep = num(L.sleep) || 8;
+  var busy = (workH||0) + (privH||0) + sleep;
+  var free = 24 - busy;
+  var known = (workH!==null || privH!==null);
+  if(!known){
+    // 没有小时数时用常见节奏估算，结论照给，但标明是估算
+    var guessWork = 10, guessSleep = 8, guessFree = 24 - guessWork - guessSleep;
+    var guessTag = "估算中";
+    var guessVerdict, guessAction;
+    if(present(L.biggest) || present(L.private) || present(L.hope)){
+      guessVerdict = "你还没填具体小时数，先按最常见的工作节奏估算：上班 10 小时、睡眠 8 小时，每天可支配约 " + guessFree.toFixed(1) + " 小时" + (present(L.private) ? "（「" + L.private + "」占用的时间还没扣）" : "") + "。这个量处在「时间相对宽裕」，可以同时推进手艺/服务型副业和一点技术积累，但要避开需要囤货、先交本金的项目。" + (present(L.biggest) ? "你把「" + L.biggest + "」列为最占时间的事，真实余量大概率比这个估算少，请以你实际填的数为准。" : "");
+      guessAction = "花 1 分钟把「工作占几小时」「私人生活占几小时」填上，估算就变成实数，后面的建议会跟着变准。";
+    }else{
+      guessVerdict = "时间这块还是空的，先按最保守的版本起步：每天留给副业不超过 1 小时，只做「有单才投入」的低频接单或一对一咨询，不碰日更、直播守店、囤货这类持续占用时间的项目。";
+      guessAction = "今天先只填一个数：过去一周你真正属于自己的时间（不含吃饭睡觉和家务）大概几小时。有这一个数，判断就能落地。";
+    }
+    return { status:"ok", tag:guessTag, free:null, verdict:guessVerdict, evidence:[
+      "这是一条估算：工作按 10 小时、睡眠按 8 小时计，未扣私人事务",
+      "最占时间的事：" + (present(L.biggest) ? "「" + L.biggest + "」" : "未填"),
+      "私人生活：" + (present(L.private) ? "「" + L.private + "」" : "未填"),
+      "想投入的方向：" + (present(L.hope) ? "「" + L.hope + "」" : "未填")
+    ], action:guessAction };
+  }
+  var tier, tag, fit, unfit, verdict;
+  if(free >= 2){
+    tag="宽裕"; tier="时间相对宽裕";
+    fit="需要持续产出的内容型项目、手艺定制、陪伴式服务这类慢积累口碑的方向";
+    unfit="需要大额囤货、先交加盟费或押金的项目";
+  }else if(free >= 1){
+    tag="适中"; tier="轻量投入档";
+    fit="轻量服务型：咨询、接单、标准化产品交付，以及低频更新的内容分享";
+    unfit="日更内容、长时间直播守店、流程很重的项目";
+  }else if(free > 0){
+    tag="偏紧"; tier="时间偏紧";
+    fit="低频成交型：定制接单、一对一咨询，有单才投入时间";
+    unfit="日更高频内容、需要固定在线时长、库存物流较重的项目";
+  }else{
+    tag="无余量"; tier="暂时没有可支配时间";
+    fit="先把作息和家务节奏固定下来，暂时不启动";
+    unfit="任何需要固定守时、持续更新或随时在线的项目";
+  }
+  verdict = "每天可支配约 " + free.toFixed(1) + " 小时，处在「" + tier + "」。适合" + fit + "；不适合" + unfit + "。";
+  var ev = [];
+  ev.push("工作占用 " + (workH===null?"未填":workH+" 小时") + "，私人生活占用 " + (privH===null?"未填":privH+" 小时") + "，睡眠按 " + sleep + " 小时计");
+  if(present(L.biggest)) ev.push("最占时间的事是「" + L.biggest + "」，判断已按这个强度估算");
+  if((privH||0) >= 8) ev.push("私人生活占用已达 8 小时以上，副业初期不宜设置日更或每日交付的硬指标");
+  if(present(L.hope)) ev.push("你想把省下的时间投在「" + L.hope + "」，后续动作应围绕它设计");
+  var action;
+  if(free >= 2) action = "本周先挑 1 个方向做样品或方案，用可支配时间的一半推进，不对外承诺交付时间。";
+  else if(free >= 1) action = "本月只做一件事：把能交付的东西写成一句话（做什么、给谁、解决什么问题），找 3 个人听反应。";
+  else if(free > 0) action = "先接 1 单熟人定制，全程记录耗时，用真实数据判断这个强度你能不能长期扛。";
+  else action = "先用两周固定作息，把每天可支配时间稳定在 1 小时以上，再回来做这件事。";
+  return { status: free>=1?"ok":"warn", tag:tag, free:free, verdict:verdict, evidence:ev, action:action };
+}
+
+function analyzePos(){
+  var P = state.pos, g = state.g;
+  var s = { q1:0, q2:0, q3:0, q4:0 };
+  var knowRich = rich(P.knowmore), knowSlight = present(P.knowmore);
+  var knowPts = knowRich ? 2 : (knowSlight ? 1 : 0);
+  s.q1 = (present(g.work)?2:0) + (rich(P.producer)?3:(present(P.producer)?1:0)) + knowPts;
+  s.q2 = (present(g.hobby)?2:0) + (rich(P.consumer)?3:(present(P.consumer)?1:0)) + knowPts;
+  s.q3 = rich(g.asked) ? 4 : (present(g.asked) ? 2 : 0);
+  var top3 = Math.max(s.q1, s.q2, s.q3);
+  s.q4 = top3 < 4 ? 5 : Math.max(0, 4 - top3);
+
+  var defs = {
+    q1:{ name:"老师傅", how:"把会做的事做成可交付的小服务或产品", need:"可迁移的职业技能 + 明确的产出物 + 比别人懂得多的领域" },
+    q2:{ name:"老玩家", how:"分享玩家经验，帮同好避坑、选型", need:"爱好投入深、踩过坑、懂行" },
+    q3:{ name:"热心人", how:"从答疑、推荐、牵线这类轻服务做起，把口碑攒成案例", need:"身边人愿意主动来问，且问题具体" },
+    q4:{ name:"新学徒", how:"以学习者身份参与，边做边攒第一个案例，不急着定价", need:"专业积累还薄，但有明确的想学的方向" }
+  };
+  var order = ["q1","q3","q2","q4"];
+  var best = order.reduce(function(a,b){ return s[b] > s[a] ? b : a; }, order[0]);
+
+  if(s.q1===0 && s.q2===0 && s.q3===0 && s.q4===0){
+    // 一句线索都没有：先按「新学徒」这一格给起步判断，而不是留空
+    var hint = (present(P.producer) || present(P.consumer) || present(g.work) || present(g.hobby) || present(g.asked));
+    if(!hint){
+      return { status:"ok", tag:"新学徒（默认起点）", best:"q4", scores:s,
+        verdict:"你现在还没提供任何技能线索，所以先按「新学徒」这一格起步：不急着定价、不急着做账号，用一个小样品让别人先看见你能做什么。这不是贬低，而是最省力的起点——有了第一个能拿出手的东西，四格里自然会有格子亮起来。",
+        evidence:[
+          "四格全是 0 分：工作、爱好、常被问的事、生产者/消费者清单都还没填",
+          "新学徒的成立条件不要求你已经很专业，只要求有明确想学的方向",
+          "这一格的唯一目标：拿到第一个可以给别人看的成果"
+        ],
+        action:"这周只做一件事：选一件你本来就爱琢磨的事，做出一个小成果（一张图、一段流程、一个小成品），拍下来或写下来，发给 3 个朋友看，问他们「这东西你会想要吗」。"
+      };
+    }
+    return { status:"ok", tag:"线索偏薄", best:"q4", scores:s,
+      verdict:"你给的信息还偏少，暂时凑不出任何一格的强证据，先按「新学徒」处理更稳妥：把已有的线索先做成一个具体动作，比继续想方向有效。",
+      evidence:[
+        "老师傅 " + s.q1 + " 分、老玩家 " + s.q2 + " 分、热心人 " + s.q3 + " 分，都没有到能被推荐的强度",
+        "已有线索：" + (present(g.work)?"工作 ":"") + (present(g.hobby)?"爱好 ":"") + (present(g.asked)?"常被问 ":"") + (present(P.producer)?"生产者 ":"") + (present(P.consumer)?"消费者 ":"") + (present(P.knowmore)?"懂行 ":"") || "无",
+        "补全任意一格的三条证据，这里就会直接指向那一格"
+      ],
+      action:"挑一条你最想放大的线索，补一句具体例子（最近一次谁、什么事、你怎么做的），再回来看四格分数。"
+    };
+  }
+  if(top3 < 4){
+    // 三格证据都不够：不给「你是哪个格子」的结论，只给倾向和缺的那条证据
+    var lean = defs[best];
+    var decider, deciderCell;
+    if(present(P.producer)){ decider = "补一句你最近一次做出来给别人用的东西（做了什么、对方拿去干嘛），老师傅这一格就能定档"; deciderCell = "老师傅"; }
+    else if(present(g.work)){ decider = "写下你工作里最常被别人找去帮忙的那件事，以及一次具体的产出（文档、方案、结果），老师傅这一格就能定档"; deciderCell = "老师傅"; }
+    else if(present(P.consumer) || present(g.hobby)){ decider = "补一句你为这个爱好踩过的坑或做过的对比（买过什么、为什么选它），老玩家这一格就能定档"; deciderCell = "老玩家"; }
+    else if(present(g.asked)){ decider = "补一个具体例子：最近一次谁、问了什么、你怎么答的，热心人这一格就能定档"; deciderCell = "热心人"; }
+    else { decider = "先随便写一条：你替别人做过的事 / 你花钱最多的爱好 / 别人常问你什么，任意一条都能让某一格亮起来"; deciderCell = "任意一格"; }
+    return { status:"warn", tag:"暂不定格", best:best, scores:s,
+      verdict:"现在还不能给你定格。老师傅 " + s.q1 + " 分、老玩家 " + s.q2 + " 分、热心人 " + s.q3 + " 分，三格都没有到能下结论的强度（每条判据还缺具体例子），硬选一个等于猜。按规则这里会倾向「" + lean.name + "」，但那只是分数不够时的兜底顺序，不是对你的判断——四格是四种切入方式，不是身份标签，贴错了会把方向带偏。",
+      evidence:[
+        "老师傅 " + s.q1 + " 分：工作 " + (present(g.work)?"1 项":"未填") + "、生产者清单 " + (rich(P.producer)?"充实":(present(P.producer)?"只有一句":"未填")) + "、懂行清单 " + (rich(P.knowmore)?"充实":(present(P.knowmore)?"只有一句":"未填")),
+        "老玩家 " + s.q2 + " 分：爱好 " + (present(g.hobby)?"1 项":"未填") + "、消费者清单 " + (rich(P.consumer)?"充实":(present(P.consumer)?"只有一句":"未填")),
+        "热心人 " + s.q3 + " 分：身边人常问的问题 " + (rich(g.asked)?"写得具体":(present(g.asked)?"只有一句笼统描述":"未填")),
+        "定档门槛：任意一格拿到 4 分以上，才会给出明确的先试格子",
+        "新学徒不需要分数：它是「三格都没证据」时的起点状态，不是你的定位"
+      ],
+      action:decider + "。补完之后这里会直接指向「" + deciderCell + "」，而不是继续给兜底建议。"
+    };
+  }
+  var d = defs[best];
+  var verdict = "综合打分最高的是「" + d.name + "」（" + s[best] + " 分），建议先从这个格子试。" + d.how + "。这个格子的成立条件是：" + d.need + "。";
+  var ev = [];
+  ev.push("老师傅 " + s.q1 + " 分：工作 " + (present(g.work)?"1 项":"未填") + "、生产者清单 " + (rich(P.producer)?"充实":(present(P.producer)?"只有一句":"未填")) + "、懂行清单 " + (rich(P.knowmore)?"充实":(present(P.knowmore)?"只有一句":"未填")));
+  ev.push("老玩家 " + s.q2 + " 分：爱好 " + (present(g.hobby)?"1 项":"未填") + "、消费者清单 " + (rich(P.consumer)?"充实":(present(P.consumer)?"只有一句":"未填")));
+  ev.push("热心人 " + s.q3 + " 分：身边人常问的问题 " + (rich(g.asked)?"写得具体":(present(g.asked)?"只有一句笼统描述":"未填")));
+  ev.push("新学徒 " + s.q4 + " 分：按「前三格合计低于 4 分才优先」的规则计算");
+  var action = "把你能交付的东西写成一句话，格式是「我做 ___，给 ___ 用，帮他们解决 ___」，本周找 2–3 个目标用户听第一反应。";
+  return { status:"ok", tag:d.name, best:best, scores:s, verdict:verdict, evidence:ev, action:action };
+}
+
+function matchCat(){
+  var text = (state.g.hobby + " " + state.cust.side + " " + state.cust.identity).toLowerCase();
+  for(var i=0;i<CAT_MAP.length;i++){ if(CAT_MAP[i].k.test(text)) return CAT_MAP[i]; }
+  return { name:"尚未归类的品类",
+    who:"与你自己身份、爱好相近的人，最容易先建立信任",
+    where:"从朋友圈和现有社群起步，按反馈再选一个公域平台",
+    what:"记录你解决问题的过程和结果" };
+}
+
+function analyzeCust(){
+  var C = state.cust;
+  var txt = C.customers + " " + C.identity;
+  var missing = blank(C.side) && blank(C.customers) && blank(C.identity);
+  if(missing){
+    // 获客三项全空：用爱好/工作/常被问反过来推品类与人群，结论照给
+    var pcat = matchCat();
+    var hasHint = present(state.g.hobby) || present(state.g.work) || present(state.g.asked) ||
+                  present(state.pos.producer) || present(state.pos.consumer) || present(state.pos.knowmore);
+    var pVerdict, pAction, pEv = [];
+    if(hasHint){
+      pVerdict = "你还没写「副业是什么」和「客户从哪来」，所以人群和平台还没有你自己的答案。按你填的线索，这件事更像「" + pcat.name + "」——下面给的是这个品类的通用参考，用于起步方向，不是你说过的内容。获客阶段暂判「来源未明确」：不是没有客户，而是你还没记录客户从哪来。";
+      pAction = "这周先补一句：最近一次有人为你的东西付钱或来问价，是谁、从哪儿认识你的。写下来，获客阶段就能定档，平台建议也会换成更具体的。";
+      pEv.push("品类是按你填的爱好/工作线索推断的：" + (present(state.g.hobby) ? "爱好「" + state.g.hobby + "」" : "") + (present(state.g.work) ? "工作「" + state.g.work + "」" : "") + (present(state.g.asked) ? "常被问「" + state.g.asked + "」" : ""));
+      pEv.push("缺「你的副业是什么」：" + "这一项决定人群与平台的精确度，不同品类的平台差别很大");
+      pEv.push("缺「现在的客户主要从哪来」：熟人、网友、社群、市集，这四种对应的打法完全不同");
+    }else{
+      pVerdict = "获客这块还没有任何信息。先记住一条规则：第一批客户一定来自「已经有信任关系的人」，而不是陌生人——熟人、同事、同好群、朋友的朋友，这四类里先挑一类。";
+      pAction = "今天写下一句话：「如果这件事只卖给 3 个人，我会去找谁」。把这三个人写成具体的人（名字或身份），获客就从这里开始。";
+      pEv.push("获客三项（身份、副业、现有客户）都还没填");
+      pEv.push("起步阶段先在有信任基础的圈层要反馈和转介绍，不要一上来投流或买粉");
+    }
+    return { status:"warn", tag:"来源未明确", stage:"来源未明确", verdict:pVerdict, evidence:pEv, action:pAction,
+      ref: hasHint ? { note:"按你填的爱好 / 工作 / 常被问，推断品类为「" + pcat.name + "」", who:pcat.who, where:pcat.where, what:pcat.what } : null };
+  }
+  var cat = matchCat();
+  var stage, stageNote;
+  if(/朋友|熟人|身边|同事|家人|同学/.test(txt)){
+    stage = "熟人圈层"; stageNote = "第一批信任来自熟人，重点是把熟人订单做成可复述的案例，再靠转介绍扩散";
+  }else if(/线上|网友|社群|平台|抖音|小红书|市集|陌生|群/.test(txt)){
+    stage = "已进公域"; stageNote = "你已有陌生流量入口，重点是把内容承接做好：让人看完就知道你能解决什么问题、怎么联系你";
+  }else{
+    stage = "来源未明确"; stageNote = "先写下最近一单是从哪里来的；如果还没有客户，先锁定一个最小种子人群再谈渠道";
+  }
+  var verdict = "你的副业归到「" + cat.name + "」，当前获客阶段是「" + stage + "」：" + stageNote + "。人群、平台和内容方向见下方参考模板——那是按品类匹配的通用建议，具体要换成你自己的说法。";
+  var ev = [];
+  if(present(C.side)) ev.push("副业品类：" + C.side + "（据此匹配人群与平台）");
+  if(present(C.customers)) ev.push("现有客户来源：" + C.customers);
+  if(present(C.identity)) ev.push("身份画像：" + C.identity);
+  var action = "按一周节奏走：第 1 天写 3 个人群标签和他们的痛点；第 2 天列 5 个他们最常问的问题；第 3 天发第一条内容；第 4 天在社群里答疑不硬推；第 5 天发第二条并留最小交付入口；第 6 天私聊 5 个熟人收反馈；第 7 天复盘哪条带来咨询。";
+  return { status:"ok", tag:stage, stage:stage, verdict:verdict, evidence:ev, action:action,
+    ref: { note:"品类依据：" + (present(C.side) ? "你填的「" + C.side + "」" : "推断为「" + cat.name + "」"), who:cat.who, where:cat.where, what:cat.what } };
+}
+
+function analyzePrice(){
+  var P = state.price, mine = num(P.mine);
+  var st = altStats(P.alts);
+  if(st.count === 0 && mine === null){
+    // 既没报价也没有替代方案：给心理底价的判断，而不是留空
+    var what = present(P.doing) ? "「" + P.doing + "」" : (present(state.cust.side) ? "「" + state.cust.side + "」" : "你正在做的这件事");
+    return { status:"warn", tag:"还没定过价", min:null, mid:null, max:null,
+      verdict:"你还没填现在的收费，也还没列替代办法，所以算不出价格高低。但可以先定一条底线：报价 = 你的时间成本 × 1.5 以上。算法很简单——这一单从沟通到交付大概几小时，乘上你希望的小时收入，再乘 1.5（覆盖材料、返工和售后）。低于这个数就是在用自己的休息时间补贴客户。",
+      evidence:[
+        "做的是" + what + "（据此可以开始估价）",
+        "缺现在的收费金额：没有它就无法和替代方案对照",
+        "缺 2 个替代办法的价格：客户不找你时会去哪儿、花多少钱，决定你的价格天花板",
+        "判断不含「自己自学、零成本」这类方案，那是拿钱换时间，不构成真实竞争"
+      ],
+      action:"先算一个数写下来：这单大概几小时 × 你希望的时薪 × 1.5 = 心理底价。再顺手记 3 个同类同行或现成成品的价格，两个数一对照，价格就有底了。"
+    };
+  }
+  if(mine === null && st.count > 0){
+    // 有替代方案但还没填报价：直接把区间当参照，给出该落在哪的建议
+    var rmin = Math.round(st.min).toLocaleString(), rmax = Math.round(st.max).toLocaleString(), rmid = Math.round(st.mid).toLocaleString();
+    return { status:"warn", tag:"缺自己的报价", min:st.min, mid:st.mid, max:st.max,
+      verdict:"你列了 " + st.count + " 个替代办法，价格区间 " + rmin + "–" + rmax + " 元，中位 " + rmid + " 元，但还没填你自己的报价。参照这个区间，你的价格可以先定在 " + rmid + " 元附近：低于中位要有成本优势的理由，高于上沿必须有客户看得见的差异（更短周期、更细沟通、售后到满意）。",
+      evidence:[
+        "替代方案共 " + st.count + " 个，区间 " + rmin + "–" + rmax + " 元，中位 " + rmid + " 元",
+        "缺你自己的报价：填上就能立刻算出你在区间里的位置",
+        "判断不含「自己自学、零成本」这类方案，那是拿钱换时间，不构成真实竞争"
+      ],
+      action:"先按中位价 " + rmid + " 元报一次试单价，接下 1 单并记录真实耗时；一单之后你会知道自己该往上还是往下调。"
+    };
+  }
+  if(st.count === 0){
+    return {
+      status:"warn", tag:"缺参照", min:null, mid:null, max:null,
+      verdict:"你现在收 " + Math.round(mine).toLocaleString() + " 元，但还没有任何替代方案的价格，所以无法判断这个价落在什么位置。价格高低本身没有意义，客户永远是拿你和另一个选择比。",
+      evidence:[
+        "缺少 2 个替代办法的价格区间：客户不找你时，他们会去哪儿、花多少钱",
+        "判断不含「自己自学、零成本」这类方案，那是拿时间换钱，不构成真实竞争"
+      ],
+      action:"这周只做一件定价的事：问 3 个问过价但没下单的人「后来你们怎么解决的、花了多少」，把答案补进这里，再回来看位置。"
+    };
+  }
+  var min = st.min, max = st.max, mid = st.mid;
+  var pos, verdict, action;
+  if(mine < min){
+    pos = "低于全部替代方案";
+    verdict = "你的报价 " + Math.round(mine).toLocaleString() + " 元，比最便宜的替代办法（" + Math.round(min).toLocaleString() + " 元）还低，处在价格区间之外的下沿。低价并不自动等于优势，更常见的解释是你的价值没被讲清楚，或者你在用时间换低价。";
+    action = "先不动价格，做两件事：一是把你的交付内容拆成清单，标出客户自己搞不定的是哪几项；二是找 3 个同类同行看报价与包含项，再接 2 单验证。";
+  }else if(mine <= mid){
+    pos = "亲民档位";
+    verdict = "你的报价 " + Math.round(mine).toLocaleString() + " 元，落在替代方案的中低位（区间 " + Math.round(min).toLocaleString() + "–" + Math.round(max).toLocaleString() + " 元，中位 " + Math.round(mid).toLocaleString() + " 元）。对新客户友好，但要确认单笔收入能否覆盖你的时间成本。";
+    action = "算一次真实耗时单价：这单从沟通到交付花了多少小时，除以报价。低于你自己的时薪就说明该提价或砍环节，而不是接更多单。";
+  }else if(mine <= max){
+    pos = "中高档位";
+    verdict = "你的报价 " + Math.round(mine).toLocaleString() + " 元，接近替代方案的上沿（区间 " + Math.round(min).toLocaleString() + "–" + Math.round(max).toLocaleString() + " 元）。这个位置能被接受，但客户会拿你和最贵的那个选项逐项比。";
+    action = "在报价旁边写清「比便宜方案多给了什么」：更短的交付周期、更细的沟通、售后改到满意为止。一句话说清，胜过降价。";
+  }else{
+    pos = "高于全部替代方案";
+    verdict = "你的报价 " + Math.round(mine).toLocaleString() + " 元，高于客户能找到的所有替代办法（最高 " + Math.round(max).toLocaleString() + " 元）。成交门槛会明显偏高，必须有可验证的价值支撑才立得住。";
+    action = "先找 3 个愿意付这个价的老客户，问清他们为哪一点多付钱；把这一点写成主图或第一条介绍。否则先做一档低价入门款承接犹豫客户。";
+  }
+  var ev = [];
+  ev.push("替代方案共 " + st.count + " 个，整体区间 " + Math.round(min).toLocaleString() + "–" + Math.round(max).toLocaleString() + " 元，中位 " + Math.round(mid).toLocaleString() + " 元");
+  ev.push("判断不含「自己自学、零成本」这类方案，那是拿时间换钱，不构成真实竞争");
+  P.alts.forEach(function(a){
+    var r = altRange(a);
+    if(r) ev.push((present(a.name) ? a.name : "未命名替代方案") + "：" + fmtRange(r) + (present(a.time) ? "，耗时 " + a.time : ""));
+  });
+  return { status: mine<min?"warn":"ok", tag:pos, min:min, mid:mid, max:max, verdict:verdict, evidence:ev, action:action };
+}
+
+var TIME_RULES = [
+  { name:"沟通咨询", k:/回复|咨询|聊天|沟通|私信|答疑|客服|消息/,
+    tips:["高频问题写成固定话术或图文说明，直接发链接","固定每天两个时段集中回复，其余时间关提醒","咨询前先让对方填一份需求清单"] },
+  { name:"内容素材", k:/拍图|修图|做内容|写文案|剪辑|素材|拍照|视频|排版/,
+    tips:["一次拍摄攒够一周素材，别边发边拍","建立可复用的文案与图片模板","素材按选题归档，找图不再翻相册"] },
+  { name:"制作交付", k:/做货|制作|调配|加工|打包|发货|物流|包装|交付|手作|灌装/,
+    tips:["重复步骤写成标准流程清单，照着做不返工","常备包装材料，避免临时采买","同类订单集中处理，减少切换"] },
+  { name:"行政售后", k:/记账|对账|售后|整理|表格|订单|退款|开票/,
+    tips:["一张简单表格记客户、订单、收入，每周固定对账一次","售后话术模板化，先安抚再给方案","固定售后截止时间，避免全天待命"] }
+];
+
+function analyzeDel(){
+  var D = state.del;
+  var v = num(D.visitors), d = num(D.deals), inc = num(D.income);
+  if(v===null && d===null && inc===null){
+    // 没有任何周数据：按时间去向给出可执行的效率判断
+    var dTop = null;
+    if(present(D.time)){
+      var dHits = TIME_RULES.map(function(r){ return { r:r, n:(D.time.match(new RegExp(r.k.source,"g"))||[]).length }; }).filter(function(x){ return x.n>0; }).sort(function(a,b){ return b.n-a.n; });
+      if(dHits.length) dTop = dHits[0].r;
+    }
+    if(dTop){
+      return { status:"warn", tag:"缺周数据", rate:null, aov:null, cpv:null,
+        verdict:"你还没记本周的接待、成交和收入，所以算不出转化率。但从你写的时间去向看，功夫主要花在「" + dTop.name + "」上——这一项就是眼下最该压的地方：" + dTop.tips[0] + "。还没数据不代表没结论：先把最占时间的环节砍掉一半，等第一单成交再回来看转化率。",
+        evidence:[
+          "时间主要花在「" + dTop.name + "」上，这是当前最该提效的环节",
+          "缺接待人数、成交单数、收入：这三项决定卡点是在获客、成交还是交付",
+          "没有数据时只看趋势、不下重结论"
+        ],
+        action:dTop.tips[0] + "。同时建一张四列小表（日期 / 接待 / 成交 / 收入），从今天起每来一个人就记一行。"
+      };
+    }
+    return { status:"warn", tag:"还没有数据", rate:null, aov:null, cpv:null,
+      verdict:"交付这块还没有任何数字，也没有写时间花在哪。这不影响你现在行动：不管做的是什么，从第一单起就该记四个数——接待几个人、成交几单、收入多少、这一单花了多少小时。没有这四个数，一个月后你只知道「很忙」，但不知道忙在哪、值不值得。",
+      evidence:[
+        "接待、成交、收入、时间去向都还没填",
+        "四个数最小的用处：算出你的真实时薪，判断这单生意值不值得继续",
+        "只有 1 单也照记，样本小就只看趋势"
+      ],
+      action:"现在建一张表，四列：日期 / 接待人数 / 成交单数 / 收入，再加一列「耗时」。下次有人来问，先记一行再回复。"
+    };
+  }
+  var rate = (v && d!==null) ? d/v : null;
+  var aov = (d && inc!==null) ? inc/d : null;
+  var cpv = (v && inc!==null) ? inc/v : null;
+  var verdict, action, tag, ev = [];
+
+  if(v===null || v===0){
+    tag = "卡在获客";
+    verdict = "本周没有接待量" + (inc ? "却仍有 " + inc + " 元收入，属于存量订单" : "") + "。此时优化交付效率没有意义，问题在上游：还没有人来找你。";
+    action = "回到「获客」模块，先锁定一个人群和一条内容入口，本周发出 2 条内容并私聊 5 个熟人，先把接待量做出来。";
+  }else if(d===0 || d===null){
+    tag = "卡在成交";
+    verdict = "本周接待 " + v + " 人、成交 0 单。有人问但没付钱，问题在需求挖掘、方案呈现或报价信心，继续加大引流只会放大浪费。";
+    action = "逐条翻这周的聊天记录，标出对方在哪一句之后不再回复；把那一句换成提问（「你更在意效果还是预算」），再聊 3 个新客户验证。";
+  }else{
+    tag = rate < 0.10 ? "转化偏低" : (rate <= 0.25 ? "转化健康" : "转化偏高");
+    var base = "本周接待 " + v + " 人、成交 " + d + " 单、收入 " + Math.round(inc||0).toLocaleString() + " 元，转化率 " + (rate*100).toFixed(1) + "%";
+    if(aov !== null) base += "，客单价 " + Math.round(aov).toLocaleString() + " 元";
+    if(cpv !== null) base += "，人均产值 " + Math.round(cpv).toLocaleString() + " 元";
+    base += "。";
+    if(rate < 0.10){
+      verdict = base + "转化率低于 10%，说明进来的人大多不是目标客户，或者你的方案没对上他们的真实问题。";
+      action = "别再加大引流。用一周时间只聊不卖：找 5 个问过但没买的人问“当时为什么没下单”，答案会直接告诉你卡在哪。";
+    }else if(rate <= 0.25){
+      verdict = base + "转化率在健康区间，说明人群和话术基本对得上，瓶颈不在成交，而在接待量与客单价。";
+      action = "保持现有接待节奏，同时做一件加收入的事：设计一个升级款或组合装（比现价高 30%–50%），在成交后顺势介绍。";
+    }else{
+      verdict = base + "转化率高于 25%，承接能力很好，但高转化往往意味着接待量偏小，收入被上游卡住。";
+      action = "把这套成交话术整理成固定流程，然后只做一件事：把内容发布频率提到每周 2–3 条，把转化能力复制到更多线索上。";
+    }
+  }
+  if(aov !== null && aov < 50) ev.push("客单价 " + Math.round(aov) + " 元偏低，单笔利润薄，可考虑升级款或组合装");
+  var topTime = null;
+  if(present(D.time)){
+    var hits = TIME_RULES.map(function(r){ return { r:r, n:(D.time.match(new RegExp(r.k.source,"g"))||[]).length }; }).filter(function(x){ return x.n>0; }).sort(function(a,b){ return b.n-a.n; });
+    if(hits.length){
+      topTime = hits[0].r;
+      ev.push("时间主要花在「" + topTime.name + "」上，这是当前最该提效的环节");
+    }else{
+      ev.push("时间去向暂未归入固定环节，建议下周记录每件事的实际耗时");
+    }
+  }
+  var tips = topTime ? topTime.tips : TIME_RULES[0].tips;
+  ev.push("优先尝试的省时动作：" + tips.join("；"));
+  return { status: tag==="转化健康"?"ok":"warn", tag:tag, rate:rate, aov:aov, cpv:cpv, verdict:verdict, evidence:ev, action:action };
+}
+
+/* 各模块是否真的有数据（不看分析状态，只看实际填了没有） */
+function hasLife(){ var L = state.life; return num(L.workHours)!==null || num(L.privateHours)!==null; }
+function hasPos(){
+  var P = state.pos, g = state.g;
+  return present(g.work) || present(g.hobby) || present(g.asked) ||
+         present(P.producer) || present(P.consumer) || present(P.knowmore) ||
+         present(P.q1) || present(P.q2) || present(P.q3) || present(P.q4);
+}
+function hasCust(){ var C = state.cust; return present(C.side) || present(C.customers) || present(C.identity); }
+function hasPrice(){ return num(state.price.mine)!==null || altStats(state.price.alts).count > 0; }
+function hasDel(){
+  var D = state.del;
+  return num(D.visitors)!==null || num(D.deals)!==null || num(D.income)!==null;
+}
+function dataCount(){
+  return [hasLife(), hasPos(), hasCust(), hasPrice(), hasDel()].filter(Boolean).length;
+}
+
+function stageOf(life, pos, cust, price, del){
+  if(hasDel()) return "operate";
+  if(hasCust() || hasPrice()) return "acquire";
+  if(hasLife() || hasPos()) return "validate";
+  return "empty";
+}
+
+function repStageSection(no, title, sub, headline, bullets, action){
+  var lis = bullets.map(function(b){ return '<li><span class="bullet"></span><span>'+esc(b)+'</span></li>'; }).join("");
+  return '<section class="rep-sec">'+
+    '<div class="rs-head"><span class="rs-no">'+no+'</span><span class="rs-t">'+esc(title)+'</span><span class="rs-badge">还没到这一步</span></div>'+
+    '<p class="rs-sub">'+esc(sub)+'</p>'+
+    '<div class="rs-verdict">'+esc(headline)+'</div>'+
+    '<ul class="rs-list">'+lis+'</ul>'+
+    (action ? '<div class="rs-action"><div class="ra-k">现在能做的准备</div><div class="ra-b">'+esc(action)+'</div></div>' : '')+
+    '</section>';
+}
+
+function pricePriority(price){
+  if(!hasPrice()) return null;
+  var mine = Math.round(num(state.price.mine)).toLocaleString();
+  var band = (price.min!==null && price.max!==null)
+    ? Math.round(price.min).toLocaleString() + "–" + Math.round(price.max).toLocaleString() + " 元"
+    : "尚未形成区间";
+  if(price.tag === "低于全部替代方案"){
+    return {
+      title:"比价结论：" + mine + " 元低于所有替代方案（" + band + "）",
+      body:"客户自己解决这件事，最少也要花 " + Math.round(price.min).toLocaleString() + " 元，你的报价比这还低。这不是优势，是价值没被讲清楚——同样的钱客户能买到别的，凭什么选你？这一周先不改价格，把「你比便宜方案多给了什么」写成三句话：更省时间、更省心、更适合他的具体情况。",
+      tab:"price"
+    };
+  }
+  if(price.tag === "高于全部替代方案"){
+    return {
+      title:"比价结论：" + mine + " 元高于所有替代方案（最高 " + Math.round(price.max).toLocaleString() + " 元）",
+      body:"客户有其他更便宜的解法，成交门槛会明显偏高。要么找 3 个愿意付这个价的老客户，问清他们为哪一点多付钱，把这一点写进介绍；要么先设一档低价入门款承接犹豫的人。",
+      tab:"price"
+    };
+  }
+  if(price.tag === "亲民档位"){
+    return {
+      title:"比价结论：" + mine + " 元处在替代方案的中低位（" + band + "）",
+      body:"这个价位对新客户友好，客户拿你和最便宜的方案比时不会犹豫。真正要算的是时间账：这一单从沟通到交付花几小时，除以报价，如果低于你自己的时薪，就说明该提价或砍环节，而不是接更多单。",
+      tab:"price"
+    };
+  }
+  if(price.tag === "中高档位"){
+    return {
+      title:"比价结论：" + mine + " 元接近替代方案的上沿（" + band + "）",
+      body:"这个位置能被接受，但客户会拿你和最贵的那个选项逐项比。把差异写出来：交付周期更短、沟通更细、售后改到满意为止——这三条比降价更能撑住价格。",
+      tab:"price"
+    };
+  }
+  return { title:"价格还缺参照，先补 2 个替代方案的价格", body:"你填了报价，但客户不找你时还有哪些选择、各花多少钱还没写，所以算不出高低。补上 2 个，这里立刻能给出比价结论。", tab:"price" };
+}
+
+function buildPriority(life, pos, cust, price, del){
+  var stage = stageOf(life, pos, cust, price, del);
+
+  if(stage === "empty"){
+    return { title:"第一优先：先找出你手上已经有的一样东西", body:"五个模块现在都还是空的，所以还谈不上方向判断。但不用先想副业做什么——先回忆最近一个月，你替别人做过什么、别人问过你什么、你自己花钱最多在什么事上。这三样里任意一样写下来，就能立刻定出第一个可试的格子；写下来之后再回来，报告会给出针对你的判断，而不是通用建议。", tab:"position" };
+  }
+
+  if(stage === "validate"){
+    var cellKnown = ["老师傅","老玩家","热心人","新学徒"].indexOf(pos.tag) >= 0;
+    var cellText = cellKnown
+      ? "按「" + pos.tag + "」这一格，做一个最小样品或一次服务"
+      : "按你现在最有把握的那条线索（你替别人做过的事、你的爱好、或别人常问你的事），做一个最小样品或一次服务";
+    var whatDo = hasLife() && hasPos() ? "你现在有时间和技能线索，还没有客户和成交记录"
+              : (hasLife() ? "你现在只有时间信息，还没有技能和客户线索" : "你现在只有技能线索，还没填时间");
+    return {
+      title:"方向验证期：先验证有人愿意付钱，再谈获客",
+      body:whatDo + "——这一步本来就该是这样。这个阶段不要做渠道、不要做账号、不要定价表，只需要一次小范围验证：" + cellText + "，找 3 个同类人试。有人愿意付钱，再进入获客。",
+      tab:"position"
+    };
+  }
+
+  // 有交付数据：按数据判断卡点
+  if(hasDel()){
+    if(num(state.del.visitors) > 0 && num(state.del.deals) === 0){
+      return { title:"第一优先：修成交，不是加流量", body:"有人接待但零成交，说明问题在需求挖掘和报价，不在曝光量。这周只做成交复盘：翻聊天记录找流失点，再用提问代替介绍重新聊三个人。", tab:"delivery" };
+    }
+    if(del.rate !== null && del.rate < 0.10){
+      return { title:"第一优先：提高转化率", body:"转化率低于 10%，加大引流只会放大浪费。先把目标人群和方案对齐，再接单。", tab:"delivery" };
+    }
+    if(cust.stage === "熟人圈层" && del.rate !== null && del.rate >= 0.10){
+      return { title:"第一优先：把熟人订单变成可复制的入口", body:"成交已经跑通，但客户几乎都来自熟人和同好群，收入天花板就是你的通讯录。这一周开始把每一单做成可以复述的案例，同时开一条公域内容入口。", tab:"customer" };
+    }
+    if(del.aov !== null && del.aov < 50){
+      return { title:"第一优先：提高客单价", body:"转化已经跑通，单笔金额偏薄。设计一个升级款或组合装，在成交后顺势介绍。", tab:"price" };
+    }
+    if(life.status !== "na" && life.free !== null && life.free < 1.5){
+      return { title:"第一优先：减少单笔耗时", body:"每天可支配时间不足 1.5 小时，就算有单也容易被拖垮。先按交付模块的省时动作砍掉重复环节，再谈扩张。", tab:"delivery" };
+    }
+    return { title:"基础已经跑通，可以做放大动作", body:"时间、方向、客户、成交都没有明显断点。下一步不是换方向，而是在现有格子上加量：固定每周接单节奏，把内容发布频率提到每周 2–3 条。", tab:"customer" };
+  }
+
+  // 报价明显偏离替代区间时，比价结论优先于其他判断
+  if(hasPrice() && (price.tag === "低于全部替代方案" || price.tag === "高于全部替代方案")){
+    return pricePriority(price);
+  }
+
+  // 还没交付数据，但已有客户线索
+  if(hasCust()){
+    if(cust.stage === "来源未明确"){
+      return { title:"第一优先：把客户来源确定下来", body:"你还没有明确的第一批客户入口。这一周不要做品牌、不要做包装，只做一件事——锁定一个人群，找到他们聚集的一个地方，发出两条内容并私聊五个熟人。", tab:"customer" };
+    }
+    if(cust.stage === "熟人圈层"){
+      return { title:"第一优先：把熟人这一单跑完，拿到第一组数据", body:"你现在有熟人客户线索，但还没有交付数据。先把第一单完整跑完——沟通、报价、交付、收钱——并记下接待和成交数字，有了这一单，转化率才有讨论的基础。", tab:"delivery" };
+    }
+    return { title:"已经有公域入口，先把第一单接住", body:"你已经能在公域触达陌生人，缺的是把咨询变成订单。这周把报价和交付流程写清楚，接住第一个来问的人，别急着扩大曝光。", tab:"delivery" };
+  }
+
+  // 有价格参照、还没客户信息：直接给比价结论
+  if(hasPrice()){
+    var pp = pricePriority(price);
+    if(pp) return pp;
+  }
+
+  return { title:"第一优先：先把能交付的那句话写出来", body:"你现在只有时间和技能线索，还没有客户、价格和成交数据——这个阶段最该做的不是补表，而是把「我做 ___，给 ___ 用，帮他们解决 ___」写成一句话，然后找 3 个同类人听反应。有人追问细节，说明这句话立住了；没人回应，就换个说法再试。填了客户来源或一周数据后，这里的判断会自动变成针对你的。", tab:"position" };
+}
+
+function buildGaps(life, pos, cust, price, del){
+  var gaps = [];
+  if(!hasLife()) gaps.push("时间盘点：工作和私人生活各占多少小时（填上就能算出每天可支配余量）");
+  if(blank(state.g.work)) gaps.push("基础档案：现在的工作 / 身份");
+  if(blank(state.g.hobby)) gaps.push("基础档案：平时花钱最多的爱好");
+  if(blank(state.g.asked)) gaps.push("基础档案：身边人常问你什么");
+  if(!hasPos()) gaps.push("定位：生产者、消费者、比身边人懂得多的事");
+  if(!hasCust()) gaps.push("获客：副业是什么、现在的客户从哪来");
+  if(!hasPrice()) gaps.push("定价：现在的收费，或 2 个客户的替代办法与价格");
+  if(!hasDel()) gaps.push("交付：本周接待人数、成交单数、收入");
+  return gaps;
+}
+
+function buildThirtyDays(priority, life){
+  var plans = {
+    validate: [
+      ["第 1 周","从四格里选最高那一格，做一个最小样品或一次低价服务。先写清这次要验证什么：有人愿意为它付钱，还是只是想白拿。"],
+      ["第 2 周","找 3 个符合你人群标签的人试用（免费或成本价都行），只记原话：他们最在意什么、嫌什么贵、平时怎么解决这个问题。"],
+      ["第 3 周","按反馈改一版：换人群、改形式或调价格，只改一个变量，再找 2 个人试。别三样一起改，否则不知道是哪一条起了作用。"],
+      ["第 4 周","做决定：有人愿意付钱 → 进入获客，去 03 填人群和渠道；没人愿意 → 换格子或换人群，不要加投入硬撑。"]
+    ],
+    customer: [
+      ["第 1 周","把能交付的东西写成一句话：我做 ___，给 ___ 用，帮他们解决 ___。找 3 个熟人听反应，记下他们问的第一个问题——那就是你内容的第一条选题。"],
+      ["第 2 周","把最常被问的 5 个问题各写成一条内容，先发在你人群最集中的那个平台，一周不断更。"],
+      ["第 3 周","接 1 单并全程记录耗时；交付完后请这位客户推荐 1 个朋友，验证转介绍这条路径通不通。"],
+      ["第 4 周","复盘咨询数、成交数、单笔耗时。咨询里出现陌生人，说明入口成立可以加量；仍然只有熟人，就换内容角度再试两周。"]
+    ],
+    delivery: [
+      ["第 1 周","翻这周的聊天记录，标出客户在哪一句之后不再回复；把这几句换成提问式话术，例如「你更在意效果还是预算」「之前试过什么，为什么没成」。"],
+      ["第 2 周","用新话术聊 5 个新客户，逐个记下对方停在哪一步，和上周的成交率对比。"],
+      ["第 3 周","把重复环节写成清单：报价模板、交付流程、售后话术，目标是把单笔耗时压下去 20% 以上。"],
+      ["第 4 周","复盘接待数、成交数、单笔耗时三项；三项都改善才考虑加量，只改善一项说明还没找到卡点。"]
+    ],
+    price: [
+      ["第 1 周","把交付内容拆成清单，逐项标出「客户自己搞不定」的部分——这才是你报价的依据。"],
+      ["第 2 周","看 3 个同类同行的报价与包含项，做一张对比表；同时问 2 个老客户「当时为什么选我」。"],
+      ["第 3 周","用调整后的报价接 2 单，记录客户提出的每一个价格异议，原话记下来。"],
+      ["第 4 周","按异议类型决定：是改价值说明，还是补一档低价入门款。价格最多调一次，别反复试。"]
+    ],
+    life: [
+      ["第 1 周","先把作息固定下来，让每天可支配时间稳定在 1 小时以上；副业动作只占用其中一半。"],
+      ["第 2 周","列出 3 个想验证的小想法，各做一件最小的事：一个样品、一份报价、一条内容。"],
+      ["第 3 周","选一个想法接 1 单或找 3 个人试用，全程记录耗时和对方反应。"],
+      ["第 4 周","复盘两件事：时间扛不扛得住、有没有人愿意付钱。扛得住才继续，扛不住就缩小范围。"]
+    ]
+  };
+  var plan = plans[priority.tab] || plans.life;
+  var weekly = life.free === null ? null : Math.round(life.free * 5 * 10) / 10;
+  var note = weekly === null
+    ? "按你填的时间，先算出每周能投入多少小时，再排这四件事；排不进就不要硬排。"
+    : "按每天 " + life.free.toFixed(1) + " 小时、每周 5 天计，你每周可投入约 " + weekly + " 小时。这份清单的总工作量应控制在这个数以内，超出就砍第三条。";
+  return { plan:plan, note:note };
+}
+
+function buildReadout(gaps, stage){
+  var g = state.g, L = state.life, P = state.pos, C = state.cust, PR = state.price, D = state.del;
+  var st = altStats(PR.alts);
+  var rows = [
+    ["工作 / 身份", g.work],
+    ["花钱最多的爱好", g.hobby],
+    ["身边人常问", g.asked],
+    ["每天工作", L.workHours ? L.workHours + " 小时" : ""],
+    ["私人生活", L.private ? L.private + (L.privateHours ? "（" + L.privateHours + " 小时）" : "") : (L.privateHours ? L.privateHours + " 小时" : "")],
+    ["最占时间的事", L.biggest],
+    ["想投入的方向", L.hope],
+    ["生产者", P.producer],
+    ["消费者", P.consumer],
+    ["比身边人懂", P.knowmore],
+    ["四格已填", [P.q1,P.q2,P.q3,P.q4].filter(present).length + " / 4"],
+    ["副业品类", C.side],
+    ["现有客户", C.customers],
+    ["现在收费", PR.mine ? PR.mine + " 元" : ""],
+    ["交付类型", PR.deliveryType === "passive" ? "被动交付（可反复卖）" : (PR.deliveryType === "active" ? "主动交付（每次花时间）" : "")],
+    ["替代方案", st.count ? st.count + " 个（" + (st.min===null?"":"约 " + Math.round(st.min).toLocaleString() + "–" + Math.round(st.max).toLocaleString() + " 元") + "）" : ""],
+    ["本周接待", D.visitors ? D.visitors + " 人" : ""],
+    ["本周成交", D.deals ? D.deals + " 单" : ""],
+    ["本周收入", D.income ? D.income + " 元" : ""]
+  ];
+  var filled = rows.filter(function(r){ return !blank(r[1]); });
+  var empty  = rows.filter(function(r){ return blank(r[1]); });
+  var filledHtml = filled.map(function(r){
+    return '<div class="rb-row"><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+  }).join("") || '<div class="rb-row"><span class="v" style="color:#9d8877">还一项都没填</span></div>';
+  var missingHtml = (gaps || []).map(function(t){
+    var m = t.match(/^([^：]+)：(.+)$/);
+    return m
+      ? '<li><em>'+esc(m[1])+'</em><span>'+esc(m[2])+'</span></li>'
+      : '<li><span>'+esc(t)+'</span></li>';
+  }).join("");
+  var noteText = gaps && gaps.length
+    ? (stage === "validate"
+        ? "后面还没填的模块（获客、定价、交付）现在还没到填的时候，不影响你行动；等有第一单再回来补。"
+        : "标「没拿到」的项目没有参与判断，相关小节会按临时假设给结论；补上对应字段，那几段会自动换成实数判断。")
+    : "所有项目都已拿到，下面的判断都基于这些实数，没有估算成分。";
+  return '<section class="rep-basis">'+
+    '<div class="rb-bar">'+
+      '<span class="rb-k">判断前提 · 这份报告依据哪些信息</span>'+
+      '<span class="rb-n">已拿到 '+filled.length+' 项 / 共 '+rows.length+' 项</span>'+
+    '</div>'+
+    '<p class="rb-lead">先看这张表，再往下读判断。左边是你已经给的信息，右边是没拿到的——没拿到的不会凭空补数字，报告里会写明是按什么假设下的结论。</p>'+
+    '<div class="rb-cols">'+
+      '<div class="rb-filled"><div class="rb-col-h">已经拿到</div>'+filledHtml+'</div>'+
+      '<div class="rb-miss"><div class="rb-col-h">还没拿到</div><ul>'+(missingHtml || '<li>没有缺口</li>')+'</ul></div>'+
+    '</div>'+
+    '<div class="rb-note">'+esc(noteText)+'</div>'+
+  '</section>';
+}
+
+function buildFullPrompt(){
+  var g = state.g, L = state.life, P = state.pos, C = state.cust, PR = state.price, D = state.del;
+  var altLines = PR.alts.filter(function(a){ return present(a.name) || altRange(a); })
+    .map(function(a,i){ return "  替代办法" + (i+1) + "：" + fill(a.name) + "，约 " + fmtRange(altRange(a)) + "，耗时 " + fill(a.time); }).join("\n");
+  var out =
+"你是一个小生意教练。下面是我的完整情况，请基于这些信息给我深入分析，不要泛泛而谈。\n\n" +
+"【基础】工作/身份：" + fill(g.work) + "；花钱最多的爱好：" + fill(g.hobby) + "；身边人常问我：" + fill(g.asked) + "。\n\n" +
+"【生活】最占时间的事：" + fill(L.biggest) + "；工作每天 " + fill(L.workHours) + " 小时；私人生活要处理：" + fill(L.private) + "，每天 " + fill(L.privateHours) + " 小时；希望多出的时间用在：" + fill(L.hope) + "。\n\n" +
+"【定位】我是生产者的事：" + fill(P.producer) + "；我是消费者的事：" + fill(P.consumer) + "；我比身边人懂得多的：" + fill(P.knowmore) + "。\n\n" +
+"【获客】我的副业是：" + fill(C.side) + "；现在的客户主要是：" + fill(C.customers) + "。\n\n" +
+"【定价】我在做：" + fill(PR.doing) + "，现在收 " + fill(PR.mine) + " 元。客户不找我的替代办法：\n" + (altLines || "  ____") + "\n\n" +
+"【本周数据】接待 " + fill(D.visitors) + " 人，成交 " + fill(D.deals) + " 单，收入 " + fill(D.income) + " 元；时间主要花在：" + fill(D.time) + "。\n\n" +
+"请按这个顺序回答：\n" +
+"1. 一句话判断我现在最该先解决哪一环，为什么；\n" +
+"2. 我这五个环节里，哪个判断是错的或有盲区，请指出来；\n" +
+"3. 给我未来 30 天的具体动作清单，按周拆开，每条都要能在 2 小时内开始；\n" +
+"4. 有哪些看起来能做、但以我现在的时间和资源其实不该碰的事；\n" +
+"5. 如果只能投入每周 5 小时，你会砍掉哪些动作。\n" +
+"注意：不要推荐需要我先交本金的项目；不要承诺收入数字；信息不够的地方先问我，不要直接猜。";
+  return out;
+}
+
+/* ================= 报告渲染 ================= */
+/* 参考卡：内置清单、排期、分工这类示例内容，整段用虚线浅底，和用户信息算出的判断分开 */
+function refSec(no, title, sub, note, bodyHtml){
+  return '<section class="rep-sec rep-sec-ref">'+
+    '<div class="rs-head"><span class="rs-no">'+no+'</span><span class="rs-t">'+esc(title)+'</span><span class="rs-badge">参考模板</span></div>'+
+    '<p class="rs-sub">'+esc(sub)+'</p>'+
+    '<div class="rs-ref"><div class="rf-note">'+esc(note)+'</div><div class="rf-body">'+bodyHtml+'</div></div>'+
+  '</section>';
+}
+/* 规则卡：四条底线这类硬约束，同样不属于用户提供的信息 */
+function ruleSec(no, title, sub, bodyHtml){
+  return '<section class="rep-sec rep-sec-rule">'+
+    '<div class="rs-head"><span class="rs-no">'+no+'</span><span class="rs-t">'+esc(title)+'</span><span class="rs-badge rule">固定规则</span></div>'+
+    '<p class="rs-sub">'+esc(sub)+'</p>'+
+    '<div class="rr-body">'+bodyHtml+'</div>'+
+  '</section>';
+}
+/* 参考模板块：把页面内置的品类对照单独排版，避免和用户填的内容混在一起 */
+function catRefBlock(ref){
+  if(!ref) return "";
+  var rows = [
+    ["适合找的人群", ref.who],
+    ["常出现在", ref.where],
+    ["内容讲", ref.what]
+  ].map(function(r){
+    return '<div class="rf-row"><span class="rf-k">'+esc(r[0])+'</span><span class="rf-v">'+esc(r[1])+'</span></div>';
+  }).join("");
+  return '<div class="rs-ref">'+
+    '<div class="rf-head"><span class="rf-tag">参考模板</span><span class="rf-note">'+esc(ref.note)+'</span></div>'+
+    '<div class="rf-rows">'+rows+'</div>'+
+    '<div class="rf-foot">这段是页面内置的品类对照，不是你填的内容。它只用来给方向，真正要落下动作时，用你自己的品类和人群替换掉模板里的说法。</div>'+
+  '</div>';
+}
+
+function repSection(no, title, sub, verdict, evidence, action, need, extra){
+  if(!verdict){
+    return '<section class="rep-sec"><div class="rs-head"><span class="rs-no">'+no+'</span><span class="rs-t">'+esc(title)+'</span></div>'+
+      '<p class="rs-sub">'+esc(sub)+'</p>'+
+      '<div class="rep-gap"><div class="rg-k">信息不足，这一节暂时出不了结论</div><ul><li>'+esc(need || "请回到对应模块补齐信息")+'</li></ul></div></section>';
+  }
+  var lis = evidence.map(function(e){ return '<li><span class="bullet"></span><span>'+esc(e)+'</span></li>'; }).join("");
+  return '<section class="rep-sec">'+
+    '<div class="rs-head"><span class="rs-no">'+no+'</span><span class="rs-t">'+esc(title)+'</span></div>'+
+    '<p class="rs-sub">'+esc(sub)+'</p>'+
+    '<div class="rs-verdict">'+esc(verdict)+'</div>'+
+    (extra || '')+
+    (lis ? '<div class="rs-label">判断依据</div><ul class="rs-list">'+lis+'</ul>' : '')+
+    (action ? '<div class="rs-action"><div class="ra-k">可以现在就做</div><div class="ra-b">'+esc(action)+'</div></div>' : '')+
+    '</section>';
+}
+
+function renderReport(){
+  var life = analyzeLife(), pos = analyzePos(), cust = analyzeCust(), price = analyzePrice(), del = analyzeDel();
+  var gaps = buildGaps(life, pos, cust, price, del);
+  var priority = buildPriority(life, pos, cust, price, del);
+  var wrap = $("report-wrap");
+  var stage = stageOf(life, pos, cust, price, del);
+  var dimHtml = [
+    ["时间余量", life.tag, life.status],
+    ["技能格子", pos.tag, pos.status],
+    ["获客阶段", cust.status==="na" && stage==="validate" ? "还没开始" : cust.tag, cust.status],
+    ["价格位置", price.status==="na" && stage==="validate" ? "还没开始" : price.tag, price.status],
+    ["交付状态", del.status==="na" && stage==="validate" ? "还没开始" : del.tag, del.status]
+  ].map(function(d){
+    return '<div class="rep-dim"><div class="rd-name">'+esc(d[0])+'</div><div class="rd-tag '+d[2]+'">'+esc(d[1])+'</div></div>';
+  }).join("");
+
+  var chips = [];
+  if(life.free !== null) chips.push('<span class="chip">日可支配<b>'+life.free.toFixed(1)+' 小时</b></span>');
+  if(del.rate !== null) chips.push('<span class="chip">转化率<b>'+(del.rate*100).toFixed(1)+'%</b></span>');
+  if(del.aov !== null) chips.push('<span class="chip">客单价<b>'+Math.round(del.aov).toLocaleString()+' 元</b></span>');
+  if(price.min !== null) chips.push('<span class="chip">替代区间<b>'+Math.round(price.min).toLocaleString()+'–'+Math.round(price.max).toLocaleString()+' 元</b></span>');
+  if(chips.length === 0) chips.push('<span class="chip">尚无可用指标</span>');
+
+  var filledCount = dataCount();
+
+  wrap.innerHTML =
+    buildReadout(gaps, stage)+
+    '<div class="rep-legend">'+
+      '<span class="lg-item"><span class="lg-dot solid"></span>根据你填的内容得出的判断</span>'+
+      '<span class="lg-item"><span class="lg-dot dashed"></span>虚线卡片＝页面内置的参考模板（清单 / 排期 / 分工 / 品类对照），不是你提供的信息</span>'+
+    '</div>'+
+    '<section class="rep-hero">'+
+      '<div class="rep-k">诊断报告 · 本地生成 · 不含联网推断</div>'+
+      '<div class="rep-title">'+esc(priority.title)+'</div>'+
+      '<div class="rep-chips">'+chips.join("")+'</div>'+
+    '</section>'+
+    '<div class="rep-dims">'+dimHtml+'</div>'+
+    '<section class="rep-priority">'+
+      '<div class="rp-k">该先做这一环</div>'+
+      '<div class="rp-h">'+esc(priority.title)+'</div>'+
+      '<div class="rp-b">'+esc(priority.body)+'</div>'+
+    '</section>'+
+
+    repSection("01","时间盘点","先看每天还剩多少可支配时间，它决定你能扛多重的事。", life.verdict, life.evidence, life.action, "缺「工作占几小时」「私人生活占几小时」，填上这两个数就能算出可支配余量。")+
+    repSection("02","技能挖掘","四格是四种切入方式，不是身份标签：老师傅＝能交付，老玩家＝懂行，热心人＝常被问，新学徒＝在积累。按生产者、消费者、认知优势打分，看你现在最接近哪一种起步优势。", pos.verdict, pos.evidence, pos.action, "至少填一项：你的工作、花钱最多的爱好、身边人常问什么，或生产者/消费者/懂行清单。")+
+    (cust.verdict
+      ? repSection("03","获客路径","判断你现在处在哪个获客阶段；人群与平台属于品类通用参考，单独放在下面。", cust.verdict, cust.evidence, cust.action, "缺「你的副业是什么」或「现在的客户是谁」，这两项决定人群与渠道判断。", catRefBlock(cust.ref))
+      : repStageSection("03","获客路径","获客是下一步的事，现在只需要准备一个假设。",
+          "还没有客户记录，说明你还在验证期——这时候去投流、买粉、做账号都不划算。只需先写下：这件事如果只卖给 3 个人，你会去找谁？人群标签越具体，后面越快找到他们。",
+          ["先写一个具体的人群标签，例如「家里有小孩、爱喝茶的上班族女性」，而不是「喜欢香的人」",
+           "等你有了 1–2 个真实客户，再回来填「现在的客户是谁」，那时平台和渠道的判断才有依据",
+           "现在可以做的低成本动作：朋友圈发一条制作过程，看谁主动来问"],
+          "本周找 3 个符合这个标签的人聊 10 分钟，只问两个问题：现在这事你怎么解决、花了多少钱。"))+
+    (price.verdict
+      ? repSection("04","价格位置","把客户不找你时的替代办法排成区间，看你的报价落在哪。", price.verdict, price.evidence, price.action, "缺现在的收费金额，或至少 2 个替代办法及其价格；只有一个参照点无法形成区间。")
+      : repStageSection("04","价格位置","第一单之前，定价只需要一个心理底价。",
+          "还没有收费记录，现在做区间对比为时过早。先用「时间成本 + 合理毛利」定一个试单价，接到第一单真实成交后再回来校准。",
+          ["先算心理底价：你的时薪 × 预计耗时 × 1.5，这是不亏本的线，写在报价旁边提醒自己",
+           "顺手记 2 个同行报价和 1 个现成成品的价格，作为心理锚点，不用现在就用它定价",
+           "第一单可以给试单价，但要说明「这是首批试用价」，避免形成长期低价预期"],
+          "把心理底价写在纸上，下次有人问价时先看它，再决定要不要让价。"))+
+    (del.verdict
+      ? repSection("05","交付效率","用本周真实数据定位卡点在获客、成交还是交付。", del.verdict, del.evidence, del.action, "缺本周的接待人数、成交单数、收入；没有这三个数就无法判断卡在哪个环节。")
+      : repStageSection("05","交付效率","还没成交，就先记 4 个数。",
+          "没有成交数据，谈转化率为时过早。但从第一单开始就要记录，否则一个月后无法判断问题出在获客、成交还是交付。",
+          ["记 4 个数：接待人数、成交单数、收入、时间花在哪几件事上",
+           "只有 1 单也照记，样本小就只看趋势，不要急着下结论",
+           "另记一项：每单从沟通到交付花了多少小时，这决定你的真实时薪"],
+          "建一张四列的简单表（日期 / 接待 / 成交 / 收入），今天就开始填。"))+
+    refSec("04+","市场价调研清单","别凭感觉定价。把这五类对象查一遍，价格就有底了。",
+      "这是页面内置的调研清单，不是根据你填的价格生成的。查完回填 04，比价结论才会用到你的真实数据。",
+      '<ul class="rs-list">'+
+        '<li><span class="bullet"></span><span><b>同类同行 3 个</b>　记：报价、包含哪些内容、多久交付、改几次为止</span></li>'+
+        '<li><span class="bullet"></span><span><b>电商同款 2 个</b>　记：单价、规格、评价里的差评关键词（差评就是你的机会）</span></li>'+
+        '<li><span class="bullet"></span><span><b>平台同类服务 1–2 个</b>　记：定价话术、有没有套餐、怎么引导下单</span></li>'+
+        '<li><span class="bullet"></span><span><b>熟人的替代办法 1 个</b>　记：他们现在怎么解决、花了多少钱、哪里不满意</span></li>'+
+        '<li><span class="bullet"></span><span><b>自学/免费方案</b>　记：要多久、容易踩什么坑（用来解释你替客户省下的时间）</span></li>'+
+      '</ul>')+
+    refSec("05+","10 件可以交出去的事，和你的分工","你负责决定生意成立与否的部分，重复劳动尽量交出去。",
+      "这是页面内置的通用分工模板，不是根据你填的环节推出来的；按你自己的实际环节删改后再用。",
+      '<div class="rs-label">你核心做（不要交给别人）</div>'+
+      '<ul class="rs-list">'+
+        '<li><span class="bullet"></span><span>定人群、定方向、定价——决定这单生意成不成立</span></li>'+
+        '<li><span class="bullet"></span><span>成交沟通与客户关系：谁在犹豫、犹豫什么，只有你最清楚</span></li>'+
+        '<li><span class="bullet"></span><span>品控与交付标准：做出来好不好，得你自己把关</span></li>'+
+      '</ul>'+
+      '<div class="rs-label">可以交出去（AI 或助手）</div>'+
+      '<ul class="rs-list">'+
+        '<li><span class="bullet"></span><span>文案初稿、标题备选、详情页文字</span></li>'+
+        '<li><span class="bullet"></span><span>图片排版、封面尺寸适配、素材归档</span></li>'+
+        '<li><span class="bullet"></span><span>选题日历与发布排期提醒</span></li>'+
+        '<li><span class="bullet"></span><span>常见提问的答复话术、售后模板</span></li>'+
+        '<li><span class="bullet"></span><span>报价单模板、套餐组合方案</span></li>'+
+        '<li><span class="bullet"></span><span>客户与订单台账、每周对账表</span></li>'+
+        '<li><span class="bullet"></span><span>评论区与私信的初稿回复（你审后发）</span></li>'+
+        '<li><span class="bullet"></span><span>同行与竞品价格的信息整理</span></li>'+
+        '<li><span class="bullet"></span><span>包装发货流程清单化</span></li>'+
+      '</ul>')+
+    (function(){
+      var td = buildThirtyDays(priority, life);
+      var lis = td.plan.map(function(p){ return '<li><span class="bullet"></span><span><b>'+esc(p[0])+'</b>　'+esc(p[1])+'</span></li>'; }).join("");
+      return refSec("06","未来 30 天怎么走", td.note,
+        "这份排期是页面按阶段规则给出的模板，不是你自己排的计划；照着走时按你的实际时间改。",
+        '<ul class="rs-list">'+lis+'</ul>');
+    })()+
+    ruleSec("!","四条底线，任何阶段都成立","这些不是建议，是硬约束。",
+      '<ul class="rs-list">'+
+        '<li><span class="bullet"></span><span>不交本金：加盟费、囤货压款、先买课再卖课、代理押金，一律不碰。</span></li>'+
+        '<li><span class="bullet"></span><span>不压缩睡眠，不靠熬夜挤时间；已承诺给家人的时段不动。</span></li>'+
+        '<li><span class="bullet"></span><span>先小额验证：一周到一个月能验完的，才值得继续投入。</span></li>'+
+        '<li><span class="bullet"></span><span>本报告按你填的数值和固定规则推算，不构成收入承诺；真实市场以你接到的反馈为准。</span></li>'+
+      '</ul>')+
+    '<div class="rep-prompt">'+
+      '<div class="p-head"><div class="p-title">想继续深聊？复制这段再去问 AI</div>'+
+      '<button class="btn-copy" data-copy="report"><span>复制</span></button></div>'+
+      '<pre id="report-prompt">'+esc(buildFullPrompt())+'</pre>'+
+    '</div>'+
+    '<div class="rep-export">'+
+      '<button class="btn-ghost" id="btn-export-md">导出报告（Markdown）</button>'+
+      '<button class="btn-ghost" id="btn-backup">备份数据（JSON）</button>'+
+      '<button class="btn-ghost" id="btn-print">打印 / 另存 PDF</button>'+
+      '<span class="tip">报告和数据都留在本机，导出的文件可以带走、也能发给别人看</span>'+
+    '</div>';
+
+  bindReportCopy();
+  bindExport();
+  state.reportReady = true;
+  $("bar-tip").textContent = "报告已生成。改任意数据后重新点一次即可刷新。";
+}
+
+function bindReportCopy(){
+  var btn = document.querySelector('.rep-prompt .btn-copy');
+  if(!btn) return;
+  var fresh = btn.cloneNode(true);
+  btn.parentNode.replaceChild(fresh, btn);
+  fresh.addEventListener("click", function(){
+    var text = $("report-prompt").textContent;
+    var done = function(){
+      fresh.classList.add("copied");
+      fresh.querySelector("span").textContent = "已复制";
+      setTimeout(function(){ fresh.classList.remove("copied"); fresh.querySelector("span").textContent = "复制"; }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    }else{ fallbackCopy(text); done(); }
+  });
+}
+
+function goReport(){
+  syncFromDOM();
+  save();
+  renderReport();
+  state.tab = "report";
+  document.querySelectorAll("nav.tabs button").forEach(function(b){ b.classList.toggle("active", b.dataset.tab==="report"); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.dataset.panel==="report"); });
+  var anchor = document.getElementById("tabs");
+  if(anchor && anchor.offsetTop !== undefined){
+    window.scrollTo({top: Math.max(0, anchor.offsetTop - 12), behavior:"smooth"});
+  }
+}
+
+
+function render(){
+  renderLife(); renderPos(); renderCust(); renderPrice(); renderDel();
+  if(state.reportReady) renderReport();
+}
+
+/* ================= 导出 / 打印 ================= */
+function download(name, text, mime){
+  try{
+    var blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 800);
+  }catch(e){
+    $("bar-tip").textContent = "当前浏览器不支持直接下载，可以全选报告文字后手动复制保存。";
+  }
+}
+
+function buildMarkdown(){
+  var life = analyzeLife(), pos = analyzePos(), cust = analyzeCust(), price = analyzePrice(), del = analyzeDel();
+  var stage = stageOf(life, pos, cust, price, del);
+  var pr = buildPriority(life, pos, cust, price, del);
+  var td = buildThirtyDays(pr, life);
+  var d = new Date();
+  var lines = [];
+  lines.push("# 小生意教练 · 诊断报告");
+  lines.push("");
+  lines.push("生成时间：" + d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0") + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"));
+  lines.push("");
+  lines.push("## 总判断");
+  lines.push("");
+  lines.push("**" + pr.title + "**");
+  lines.push("");
+  lines.push(pr.body);
+  lines.push("");
+  lines.push("## 五个体检项");
+  lines.push("");
+  lines.push("| 项目 | 状态 |");
+  lines.push("| --- | --- |");
+  [["时间余量", life.tag], ["技能格子", pos.tag], ["获客阶段", cust.tag], ["价格位置", price.tag], ["交付状态", del.tag]]
+    .forEach(function(r){ lines.push("| " + r[0] + " | " + (r[1] || "未填") + " |"); });
+  lines.push("");
+  [["01 时间盘点", life], ["02 技能挖掘", pos], ["03 获客路径", cust], ["04 价格位置", price], ["05 交付效率", del]]
+    .forEach(function(pair){
+      var o = pair[1];
+      lines.push("## " + pair[0]);
+      lines.push("");
+      if(!o.verdict){ lines.push("_信息不足，暂未判断_"); lines.push(""); return; }
+      lines.push(o.verdict);
+      lines.push("");
+      if(o.evidence && o.evidence.length){
+        lines.push("**判断依据**");
+        o.evidence.forEach(function(e){ lines.push("- " + e); });
+        lines.push("");
+      }
+      if(o.action){ lines.push("**可以现在就做**：" + o.action); lines.push(""); }
+    });
+  lines.push("## 未来 30 天");
+  lines.push("");
+  lines.push(td.note);
+  lines.push("");
+  td.plan.forEach(function(p){ lines.push("- **" + p[0] + "**：" + p[1]); });
+  lines.push("");
+  lines.push("## 四条底线");
+  lines.push("");
+  lines.push("- 不交本金：加盟费、囤货压款、先买课再卖课、代理押金，一律不碰。");
+  lines.push("- 不压缩睡眠，不靠熬夜挤时间；已承诺给家人的时段不动。");
+  lines.push("- 先小额验证：一周到一个月能验完的，才值得继续投入。");
+  lines.push("- 本报告按填写数值与固定规则推算，不构成收入承诺。");
+  lines.push("");
+  lines.push("## 附：可继续深聊的提示词");
+  lines.push("");
+  lines.push("```");
+  lines.push(buildFullPrompt());
+  lines.push("```");
+  return lines.join("\n");
+}
+
+function bindExport(scope){
+  var md = document.getElementById("btn-export-md");
+  var bk = document.getElementById("btn-backup");
+  var pt = document.getElementById("btn-print");
+  if(md) md.addEventListener("click", function(){
+    syncFromDOM();
+    download("小生意教练-诊断报告.md", buildMarkdown(), "text/markdown;charset=utf-8");
+  });
+  if(bk) bk.addEventListener("click", function(){
+    syncFromDOM();
+    download("小生意教练-数据备份.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+  });
+  if(pt) pt.addEventListener("click", function(){
+    syncFromDOM();
+    renderReport();
+    setTimeout(function(){ window.print(); }, 150);
+  });
+}
+
+/* ================= 运行环境自检 ================= */
+function checkEnv(){
+  var box = $("envbox");
+  if(!box) return;
+  var isFile = location.protocol === "file:";
+  var clip = !!(navigator.clipboard && navigator.clipboard.writeText);
+  var dl = ("Blob" in window) && ("URL" in window);
+  var items = [
+    { k:"打开方式", ok:true, v: isFile ? "本地文件" : "网页", note:"离线运行，不联网也能用" },
+    { k:"自动存档", ok:STORAGE_OK, v: STORAGE_OK ? "正常" : "不可用",
+      note: STORAGE_OK ? "关掉页面再打开，填的内容还在" : "浏览器禁用了本地存储，关页面后内容会丢" },
+    { k:"一键复制", ok:clip, v: clip ? "正常" : "受限",
+      note: clip ? "报告底部提示词可一键复制" : "需手动框选复制，或用 Chrome 打开" },
+    { k:"导出/打印", ok:dl, v: dl ? "正常" : "受限",
+      note: dl ? "可导出 Markdown 与 JSON 备份" : "请改用 Chrome / Edge 打开后再导出" }
+  ];
+  var bad = items.filter(function(i){ return !i.ok; }).length;
+  var list = items.map(function(i){
+    return '<span class="ev-item'+(i.ok?'':' bad')+'"><span class="ev-dot"></span>'+esc(i.k)+'：'+esc(i.v)+'</span>';
+  }).join("");
+  var fix = '';
+  if(bad){
+    fix = '<div class="ev-fix">有 ' + bad + ' 项受限，按下面处理：<ol>'+
+      '<li>把 <b>小生意教练.html</b> 拖进 Chrome（或 Edge）窗口打开，不要用预览/内嵌阅读器打开。</li>'+
+      '<li>若仍提示存档不可用：关掉无痕模式，或右键文件 → 打开方式 → 选择 Chrome。</li>'+
+      '<li>实在修不好也不影响出结论：填完点「查看报告」，再点「备份数据」导出 JSON，下次导入即可。</li>'+
+      '<li>不想自己折腾：把这段发给豆包——「我下载了 小生意教练.html，帮我放到桌面并用 Chrome 打开，确认能正常存档」。</li>'+
+    '</ol></div>';
+  }
+  box.innerHTML =
+    '<div class="ev-head"><span class="ev-k">运行环境自检</span>'+
+    '<span class="ev-sum">'+(bad ? '有 '+bad+' 项受限，点这里看怎么修' : '4 项全部正常，可以放心填')+'</span>'+
+    '<span class="ev-more">'+(bad ? '展开 ▾' : '查看明细 ▾')+'</span></div>'+
+    '<div class="ev-list">'+list+'</div>'+fix;
+  box.querySelector(".ev-head").addEventListener("click", function(){ box.classList.toggle("open"); });
+}
+/* 本地存储可用性检测 */
+var STORAGE_OK = (function(){
+  try{
+    window.localStorage.setItem("__sb_t", "1");
+    window.localStorage.removeItem("__sb_t");
+    return true;
+  }catch(e){ return false; }
+})();
+function warnStorage(){
+  if(STORAGE_OK) return;
+  var el = $("storage-warn");
+  if(!el) return;
+  el.style.display = "block";
+  el.innerHTML = "当前浏览器禁用了本地存储（常见于用文件直接打开或隐私模式），刷新或关掉页面后填写内容会丢失。建议：先点「备份数据」导出 JSON，或改用 Chrome / Safari 打开同一个文件。";
+}
+
+/* ================= 从页面读回数据 ================= */
+function syncFromDOM(){
+  var map = [
+    ["g-work", state.g, "work"], ["g-hobby", state.g, "hobby"], ["g-asked", state.g, "asked"],
+    ["life-biggest", state.life, "biggest"], ["life-workHours", state.life, "workHours"],
+    ["life-private", state.life, "private"], ["life-privateHours", state.life, "privateHours"],
+    ["life-hope", state.life, "hope"], ["life-sleep", state.life, "sleep"],
+    ["pos-producer", state.pos, "producer"], ["pos-consumer", state.pos, "consumer"],
+    ["pos-knowmore", state.pos, "knowmore"], ["pos-q1", state.pos, "q1"], ["pos-q2", state.pos, "q2"],
+    ["pos-q3", state.pos, "q3"], ["pos-q4", state.pos, "q4"],
+    ["cust-identity", state.cust, "identity"], ["cust-side", state.cust, "side"],
+    ["cust-customers", state.cust, "customers"],
+    ["price-doing", state.price, "doing"], ["price-mine", state.price, "mine"],
+    ["del-visitors", state.del, "visitors"], ["del-deals", state.del, "deals"],
+    ["del-income", state.del, "income"], ["del-time", state.del, "time"]
+  ];
+  map.forEach(function(m){
+    var el = $(m[0]);
+    if(el) m[1][m[2]] = el.value;
+  });
+
+  // 替代方案直接从行里读，避免增删行后错位
+  var rows = document.querySelectorAll(".alt-row");
+  state.price.alts = Array.prototype.map.call(rows, function(row){
+    return {
+      name: (row.querySelector(".alt-name") || {}).value || "",
+      costMin: (row.querySelector(".alt-cost-min") || {}).value || "",
+      costMax: (row.querySelector(".alt-cost-max") || {}).value || "",
+      time: (row.querySelector(".alt-time") || {}).value || ""
+    };
+  });
+  if(state.price.alts.length === 0) state.price.alts.push({name:"",costMin:"",costMax:"",time:""});
+}
+
+function stampSaved(){
+  var d = new Date();
+  var hh = String(d.getHours()).padStart(2, "0");
+  var mm = String(d.getMinutes()).padStart(2, "0");
+  $("bar-tip").textContent = "草稿已保存 · " + hh + ":" + mm + " · 数据只在这台电脑的浏览器里";
+}
+
+function saveAll(){
+  syncFromDOM();
+  save();
+  stampSaved();
+}
+
+/* ================= 提交按钮 ================= */
+$("btn-report").addEventListener("click", function(){ goReport(); });
+$("btn-goto-report").addEventListener("click", function(){ goReport(); });
+$("btn-clear").addEventListener("click", function(){
+  var ok = window.confirm("会清空所有填写内容、已生成的报告和本机存档，确定吗？");
+  if(!ok) return;
+  clearAll();
+});
+function clearAll(){
+  // 1 重置数据（按初始结构整份替换）
+  state = JSON.parse(JSON.stringify(INITIAL_STATE));
+  // 2 清空所有输入框与文本域
+  document.querySelectorAll("input, textarea").forEach(function(el){
+    var t = (el.getAttribute("type") || "text").toLowerCase();
+    if(t === "button" || t === "submit" || t === "checkbox" || t === "radio") return;
+    el.value = "";
+  });
+  // 3 重置替代方案行
+  renderAlts();
+  // 4 交付类型取消选中
+  renderSeg();
+  // 5 清空报告
+  $("report-wrap").innerHTML = '<div class="rep-empty"><div class="re-t">还没有生成报告</div><div class="re-b">填完任意几项，点底部「生成诊断报告」就行，填 01 也能出结论，不必五项全填。</div></div>';
+  state.reportReady = false;
+  // 6 清掉本机存档
+  try{ window.localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  // 7 回到第一页
+  state.tab = "life";
+  document.querySelectorAll("nav.tabs button").forEach(function(b){ b.classList.toggle("active", b.dataset.tab === "life"); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.dataset.panel === "life"); });
+  // 8 各页输入区先隐藏再重绘
+  render();
+  $("bar-tip").textContent = "已清空。所有内容和存档都删掉了，可以重新开始填。";
+  window.scrollTo(0, 0);
+}
+$("btn-save").addEventListener("click", function(){ saveAll(); });
+
+// 关闭页面前兜底保存一次
+window.addEventListener("beforeunload", function(){ try{ syncFromDOM(); save(); }catch(e){} });
+
+/* ================= 复制 ================= */
+document.querySelectorAll(".btn-copy").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var key = btn.dataset.copy;
+    var map = { life:"life-prompt", position:"pos-prompt", customer:"cust-prompt", price:"price-prompt", delivery:"del-prompt" };
+    var text = $(map[key]).textContent;
+    var done = function(){
+      btn.classList.add("copied");
+      btn.querySelector("span").textContent = "已复制";
+      setTimeout(function(){ btn.classList.remove("copied"); btn.querySelector("span").textContent = "复制"; }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    }else{ fallbackCopy(text); done(); }
+  });
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ================= 初始化 ================= */
+/* 一次性迁移：清掉上一版（v1.7/v1.9）留在本机的填写内容，只执行一次 */
+var legacyCleared = false;
+(function(){
+  var FLAG = "sb_cleared_v19";
+  try{
+    if(window.localStorage.getItem(FLAG)) return;
+    if(window.localStorage.getItem(STORAGE_KEY)){
+      window.localStorage.removeItem(STORAGE_KEY);
+      legacyCleared = true;
+    }
+    window.localStorage.setItem(FLAG, "1");
+  }catch(e){}
+})();
+
+load();
+// 回填全局档案
+$("g-work").value = state.g.work;
+$("g-hobby").value = state.g.hobby;
+$("g-asked").value = state.g.asked;
+// 回填各表单
+[["life-biggest",state.life,"biggest"],["life-workHours",state.life,"workHours"],["life-private",state.life,"private"],
+ ["life-privateHours",state.life,"privateHours"],["life-hope",state.life,"hope"],["life-sleep",state.life,"sleep"],
+ ["pos-producer",state.pos,"producer"],["pos-consumer",state.pos,"consumer"],["pos-knowmore",state.pos,"knowmore"],
+ ["pos-q1",state.pos,"q1"],["pos-q2",state.pos,"q2"],["pos-q3",state.pos,"q3"],["pos-q4",state.pos,"q4"],
+ ["cust-identity",state.cust,"identity"],["cust-side",state.cust,"side"],["cust-customers",state.cust,"customers"],
+ ["price-doing",state.price,"doing"],["price-mine",state.price,"mine"],
+ ["del-visitors",state.del,"visitors"],["del-deals",state.del,"deals"],["del-income",state.del,"income"],["del-time",state.del,"time"]
+].forEach(function(p){ $(p[0]).value = p[1][p[2]]; });
+
+renderSeg();
+renderAlts();
+warnStorage();
+checkEnv();
+render();
+if(legacyCleared){
+  $("bar-tip").textContent = "已按你的要求清空上一版留下的内容，现在是空白状态，可以重新开始填。";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+{
+ "title": "第五批积木一览",
+ "voice": false,
+ "cast": {
+  "讲师": {
+   "desc": "温和的女老师"
+  }
+ },
+ "scenes": [
+  {
+   "shot": "free",
+   "id": "birds",
+   "dur": 6
+  },
+  {
+   "shot": "free",
+   "id": "rig",
+   "dur": 5
+  },
+  {
+   "shot": "card",
+   "type": "presenter",
+   "title": "二分查找",
+   "items": [
+    "先看中间那张牌",
+    "比它大，往右半找",
+    "比它小，往左半找"
+   ],
+   "lines": [
+    "一百张有序的牌，怎么最快找到？",
+    "先翻中间那一张。",
+    "要找的数更大，就只看右半边。",
+    "更小，就只看左半边。"
+   ]
+  },
+  {
+   "shot": "free",
+   "id": "body",
+   "dur": 8
+  },
+  {
+   "shot": "card",
+   "type": "photos",
+   "images": [
+    "assets/sparrow.jpg",
+    "assets/screen1.jpg",
+    "assets/sparrow.jpg"
+   ],
+   "fx": "ink",
+   "captions": [
+    "社团活动一角",
+    "招新报名流程",
+    "期待你的加入"
+   ],
+   "dur": 7.5
+  },
+  {
+   "shot": "card",
+   "type": "screens",
+   "steps": [
+    {
+     "img": "assets/screen1.jpg",
+     "click": [
+      600,
+      455
+     ],
+     "box": [
+      520,
+      420,
+      560,
+      70
+     ],
+     "text": "点“打开软件，点文件”这一行"
+    },
+    {
+     "img": "assets/screen1.jpg",
+     "click": [
+      600,
+      545
+     ],
+     "box": [
+      520,
+      510,
+      420,
+      70
+     ],
+     "zoom": 1.8,
+     "text": "再选“新建工程”"
+    }
+   ],
+   "dur": 7
+  },
+  {
+   "shot": "card",
+   "type": "lyrics",
+   "items": [
+    "一闪一闪亮晶晶",
+    "满天都是小星星",
+    "挂在天上放光明"
+   ],
+   "times": [
+    0.3,
+    2.3,
+    4.3
+   ],
+   "dur": 6.5
+  },
+  {
+   "shot": "free",
+   "id": "tear",
+   "dur": 4
+  }
+ ],
+ "_说明": "讲师卡、照片卡、截图教程卡、歌词卡，图片切部件的骨骼动画（KIT.rig）、动作人偶（KIT.body）、小鸟（KIT.character2d.bird）、撕纸（KIT.paper.tear）。用户给了歌曲时在顶层加 \"music\": { \"file\": \"assets/歌.mp3\" }"
+}

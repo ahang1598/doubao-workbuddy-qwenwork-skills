@@ -1,0 +1,4 @@
+interface:
+  display_name: "药械注册文件审核"
+  short_description: "核对注册资料一致性与适用依据，定位问题并交付审核报告或可追踪修订"
+  default_prompt: "使用 $pharma-registration-review，按所附材料、申报阶段和指定范围审核注册资料，复用需要的子技能，只交一种格式的正式成品，内容与说明位置遵从原任务，并在台账核对后按条件生成可视化。"

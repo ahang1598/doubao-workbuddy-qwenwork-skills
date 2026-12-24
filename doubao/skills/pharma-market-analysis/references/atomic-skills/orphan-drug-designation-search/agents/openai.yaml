@@ -1,0 +1,3 @@
+interface:
+  display_name: "查询孤儿药资格与对应批准信息"
+  short_description: "按英文药名查询 FDA 孤儿药资格及记录实际列明的批准信息。"

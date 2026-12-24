@@ -1,0 +1,79 @@
+{
+  "snapshot": "2026-11-05",
+  "origin": "extracted",
+  "note": "保留相关规范与运行资源；飞书/renderer 按宿主适配，关联父流程的默认文种不提升为全局要求。",
+  "files": [
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/mode-echarts.md",
+      "target": "references/mode-echarts.md",
+      "sha256": "bcc56308c780f4eb322002d08c760a9501abf64347bd7eb63fb8746c0412af41",
+      "materialized_sha256": "451020e7d9b4596163d27b262041684f25fcac1e6df4f087a3835967c82beb8a"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/echarts-option-spec.md",
+      "target": "references/echarts-option-spec.md",
+      "sha256": "7c2c01fd96b21a06169a73262fae3f3aad145a0a1c5074602984c1c0fd57c5bc",
+      "materialized_sha256": "7c2c01fd96b21a06169a73262fae3f3aad145a0a1c5074602984c1c0fd57c5bc"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/echarts-web-pc-spec.md",
+      "target": "references/echarts-web-pc-spec.md",
+      "sha256": "6500fbdf107fcd24a6fe8184b02fb4d8a87b9d76cdb0c6683baaecdfb64cac40",
+      "materialized_sha256": "f2e5714ab885b4419f197fc706f4d110cb41d3e06a7f72e0ba4ac7f7bae6057d"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/echarts-web-pc-sunburst-reference.md",
+      "target": "references/echarts-web-pc-sunburst-reference.md",
+      "sha256": "ab2d27f4d018ef4e7ccc590a5af93f0e4e2c3bb0011cba08dd6a9063bbe6c9a0",
+      "materialized_sha256": "ab2d27f4d018ef4e7ccc590a5af93f0e4e2c3bb0011cba08dd6a9063bbe6c9a0"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/echarts-web-pc-gauge-reference.md",
+      "target": "references/echarts-web-pc-gauge-reference.md",
+      "sha256": "23a768b7b35577beebb746030edeb74c8a551f15cfebd35a6076c0367b599cbe",
+      "materialized_sha256": "23a768b7b35577beebb746030edeb74c8a551f15cfebd35a6076c0367b599cbe"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/echarts-source.md",
+      "target": "references/echarts-source.md",
+      "sha256": "c63448b0c7f5b8c29bb66ad51429c5c7eb5f825956dd3e9092f181c474ab5c3e",
+      "materialized_sha256": "c63448b0c7f5b8c29bb66ad51429c5c7eb5f825956dd3e9092f181c474ab5c3e"
+    }
+  ],
+  "localRevision": "1.0.3-visual-value.20261109",
+  "adaptations": [
+    {
+      "date": "2026-11-09",
+      "scope": "一种正式载体；主要成品与内部渲染/台账/图表源文件分开；额外交付仅按用户明确要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ],
+      "originalSourceFingerprintsPreserved": true
+    },
+    {
+      "date": "2026-11-09",
+      "scope": "用户澄清：只限制正式交付数量与格式，撤回强制将说明、记录合并进成品的要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "scope": "生成前判断可视化收益，省略重复列表式图形，保留有效比较/关系/交互",
+      "changedFiles": [
+        "SKILL.md",
+        "references/visual-value.md",
+        "references/mode-echarts.md"
+      ],
+      "scriptsAndAssetsUnchanged": true
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

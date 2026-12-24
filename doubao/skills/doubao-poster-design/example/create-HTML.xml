@@ -1,0 +1,4 @@
+<item type="HTML" path="/deliverables/event-poster/html/v1" title="活动海报可编辑版" brief="包含主视觉、活动主题、时间地点与行动信息的完整可编辑海报。">
+  <size width="1080" height="1440" />
+  <asset url="https://cdn.example.com/s/posterHtmlA1b2" />
+</item>

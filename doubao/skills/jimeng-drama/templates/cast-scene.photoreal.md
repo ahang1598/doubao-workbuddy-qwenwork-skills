@@ -1,4 +1,4 @@
-<!-- 剧本解析写回时已按本模板建好 cast/<场景>.md，<< >> 用 scripts/breakdown/project.py 的 todo、fill 一次填（见 references/assets/asset-extraction.md 第 9 节）；手工新建时复制本文件、用编辑工具填，不自己写脚本替换。只有 ## 默认、## 夜 这类版本小节会原样提交，`## 设定` 按条填写；版本小节里【】开头的固定段一字不改。## 默认 是 16:9 母版（主时段写进主体段），竖屏视频也直接挂它。夜景、破坏后、反打见 references/assets/scene-plate.md；换时段或换光的版本用 references/shots/prompt-anatomy.md 第 3 节的换光句。 -->
+<!-- 剧本解析写回时已按本模板建好 cast/<场景>.md，<< >> 用 scripts/breakdown/project.py 的 todo、fill 一次填（见 references/assets/cast-character-prompts.md 第 7 节）；手工新建时复制本文件、用编辑工具填，不自己写脚本替换。只有 ## 默认、## 夜 这类版本小节会原样提交，`## 设定` 按条填写；版本小节里【】开头的固定段一字不改。## 默认 是 16:9 母版（主时段写进主体段），竖屏视频也直接挂它。夜景、破坏后、反打见 references/assets/cast-scene-prop-prompts.md；换时段或换光的版本用 references/assets/cast-scene-prop-prompts.md 第 3 节的换光句。 -->
 # 场景名
 
 ## 设定
@@ -12,7 +12,7 @@
 
 <<风格句，从 README.md 复制>>
 
-<<主体段，写法见 references/assets/scene-plate.md 第 2 节>>
+<<主体段，写法见 references/assets/cast-scene-prop-prompts.md 第 2 节>>
 
 【交付形态】单张 16:9 横版完整场景画面，一次成图。画面里是上文描述的这个空间本身：墙体、地面、天空或天花与空气连成一个可走进去的完整空间；空间的结构、材质、陈设、时段光源与画风全部按上文描述呈现。
 

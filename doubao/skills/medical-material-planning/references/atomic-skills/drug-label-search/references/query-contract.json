@@ -1,0 +1,40 @@
+{
+  "task": "drug-label-search",
+  "engine": "biomedical",
+  "sources": {
+    "dailymed": {
+      "search": {
+        "description": "Search DailyMed drug labels by generic or brand name.",
+        "params": {
+          "drug_name": "string",
+          "name_type": "string",
+          "page": "integer",
+          "limit": "integer"
+        },
+        "required": [
+          "drug_name"
+        ],
+        "example": {
+          "drug_name": "olaparib",
+          "name_type": "both",
+          "page": 1,
+          "limit": 3
+        }
+      },
+      "get": {
+        "description": "Get one DailyMed Structured Product Label and its substantive label sections by SET ID.",
+        "params": {
+          "setid": "string"
+        },
+        "required": [
+          "setid"
+        ],
+        "example": {
+          "setid": "741ff3e3-dc1a-45a6-84e5-2481b27131aa"
+        }
+      }
+    }
+  },
+  "parameter_limits": {},
+  "network_verified": false
+}

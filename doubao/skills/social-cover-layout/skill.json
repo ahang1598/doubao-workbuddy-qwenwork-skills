@@ -1,0 +1,88 @@
+{
+  "name": "social-cover-layout",
+  "display_name": "Social Cover Layout",
+  "description": "Turn finished content briefs into original, platform-aware social covers with adaptive-composite visual systems, locale-aware typography, layered composition, and a quality gate.",
+  "version": "0.2.4",
+  "author": "Chuluu",
+  "copyright": "Copyright (c) 2026 Chuluu",
+  "maintainer": {
+    "name": "ChuluuMGL",
+    "github": "https://github.com/ChuluuMGL"
+  },
+  "organization": {
+    "name": "Chuluu",
+    "alternate_name": "ChuluuMGL",
+    "url": "https://github.com/ChuluuMGL"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ChuluuMGL/social-cover-layout",
+  "homepage": "https://github.com/ChuluuMGL",
+  "category": "Social Media Design",
+  "legacy_name": "content-cover-router",
+  "keywords": [
+    "social cover",
+    "content cover",
+    "xiaohongshu",
+    "x twitter",
+    "youtube thumbnail",
+    "wechat",
+    "bilibili",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "adaptive composite",
+    "multilingual typography",
+    "cjk typography",
+    "layout families",
+    "controlled typesetting",
+    "cover layout",
+    "agent skills",
+    "codex",
+    "chuluu"
+  ],
+  "routes": [
+    "headline-first",
+    "proof-first",
+    "bridge-hybrid",
+    "person-over-type",
+    "type-over-object",
+    "split-layer"
+  ],
+  "platforms": [
+    "xiaohongshu",
+    "x",
+    "youtube",
+    "wechat",
+    "bilibili",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "other"
+  ],
+  "outputs": [
+    "Platform route",
+    "Visual route",
+    "Title and color system",
+    "Layered cover prompt",
+    "Generated cover when requested",
+    "Quality gate",
+    "Manual review list"
+  ],
+  "references": {
+    "visual_routes": "references/visual-routes.md",
+    "color_system": "references/color-system.md",
+    "quality_gate": "references/quality-gate.md",
+    "platform_specs": "references/platform-specs.md",
+    "multilingual_typesetting": "references/multilingual-typesetting.md"
+  },
+  "compatibility": {
+    "format": "Agent Skills / SKILL.md",
+    "tested": ["Codex"],
+    "expected": ["Claude Code", "Cursor", "OpenClaw", "Hermes", "other SKILL.md-compatible agent runtimes"]
+  },
+  "not_for": [
+    "automatic platform publishing",
+    "credential, cookie, token, or API-key management",
+    "copying third-party cover templates, text, images, or brand assets"
+  ]
+}

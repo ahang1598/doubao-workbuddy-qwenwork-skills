@@ -1,0 +1,36 @@
+{
+  "name": "code-video-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic, editable knowledge-video starter. The supplied demo is silent.",
+  "scripts": {
+    "prepare": "node scripts/prepare.mjs",
+    "register-audio": "node scripts/register-audio.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run test && npm run prepare && npm run typecheck",
+    "studio": "npm run prepare && remotion studio src/index.ts",
+    "render": "node scripts/render-native.mjs",
+    "mark": "node scripts/mark.mjs",
+    "render:preview": "node scripts/render.mjs --profile=preview",
+    "render:profile": "node scripts/render.mjs --profile=final"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.532",
+    "@remotion/fonts": "4.0.532",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "remotion": "4.0.532",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.30",
+    "@types/react": "19.0.12",
+    "@types/react-dom": "19.0.4",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

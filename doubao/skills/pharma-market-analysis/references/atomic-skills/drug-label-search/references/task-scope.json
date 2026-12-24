@@ -1,0 +1,10 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "dailymed": [
+      "search",
+      "get"
+    ]
+  },
+  "parameter_limits": {}
+}

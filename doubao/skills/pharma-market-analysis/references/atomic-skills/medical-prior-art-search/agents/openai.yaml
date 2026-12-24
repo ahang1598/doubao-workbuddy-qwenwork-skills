@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索医学技术相关专利与现有技术"
+  short_description: "围绕结构、步骤、参数和技术组合定位相近专利与论文。"

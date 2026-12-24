@@ -1,0 +1,18 @@
+{
+ "note": "片子用到的每个外部素材都登记在这里：图片、古画、照片、数据。file 是相对片子目录的路径；ai 为 true 的会触发片头“AI 生成”标识；evidence 为 true 是观众会当真的史料图（古画画像、文物、古籍、古迹、历史照片，只能用搜来的真图），false 是只营造气氛的氛围图（AI 图只能是这种）。用 tools/image/ingest.mjs、seedream.mjs、commons.mjs 打印的命令登记，会自动写好。",
+ "assets": [
+  {
+   "id": "xuanzang_tnm",
+   "file": "assets/img/xuanzang_tnm.jpg",
+   "kind": "image",
+   "ai": false,
+   "evidence": true,
+   "source": "玄奘三藏像（玄奘负笈图，局部），日本镰仓时代（14 世纪），东京国立博物馆藏（ColBase A-10600）；图源 https://commons.wikimedia.org/wiki/File:Xuanzang_w.jpg",
+   "license": "公有领域（维基共享资源标注 Public domain）",
+   "attribution": "玄奘负笈图 · 东京国立博物馆藏",
+   "size": "899x1005",
+   "created": "2026-10-18T08:47:32.262Z",
+   "sha256": "60f87c49f8af6824b64d88e2ec30ee805ec3a98ebd04cf7d8000aea414873e5f"
+  }
+ ]
+}

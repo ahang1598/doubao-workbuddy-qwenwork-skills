@@ -1,0 +1,37 @@
+{
+  "catalog_id": "Q04",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "references/tool-contract.md",
+      "line": 52,
+      "end_line": 52,
+      "quote": "跨 WHO 与 NMPA 的结论以“一个 WHO 产品代码/型号对应一条证据行”为最小单位。WHO 侧优先从 [WHO 当前已预认证 IVD 在线名录](https://extranet.who.int/prequal/vitro-diagnostics/prequalified/in-vitro-diagnostics)和 [WHO IVD 公开报告](https://extranet.who.int/prequal/vitro-diagnostics/prequalification-reports/whopr)取证。每行至少保留：WHO Product ID/PQDx 编号、原始 `Product Code`、产品名、制造商、名录观察、`Regulatory Version`、预认证年份、WHO 资料日期/获取日期和官方链接；NMPA 注册证号、产品名、注册人、覆盖的型号/规格/包装规格、页面明确展示的状态/有效期、核验日期和官方链接或查询入口。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-biomedical-data-query",
+      "file": "references/tool-contract.md",
+      "line": 50,
+      "end_line": 65,
+      "sha256": "46a25eda400224855b3bb583cbc0176b930eb3099d1c97b0e9cfa6438de0934d"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

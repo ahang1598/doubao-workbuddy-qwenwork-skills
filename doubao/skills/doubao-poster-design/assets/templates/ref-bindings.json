@@ -1,0 +1,101 @@
+{
+  "version": 3,
+  "usage": "先由当前品类 Spec 取得 ref_key，再筛选 CSS 与 SVG 候选。映射只表示可进入候选集，不表示必须应用；最终由 最终 HTML 按自然语言 Design Brief 的对象、作用和参考继承范围绑定真实消费者。",
+  "naming_contract": {
+    "category_ref_key": "category_refs 的键是品类 Spec、Visual System、CSS 与 SVG 共用的稳定名称",
+    "template_id": "CSS catalog.entries[].id 与 SVG catalog.entries[].id 是唯一机器名，不使用展示标题做关联键",
+    "display_name": "各 catalog entries[].name 是给 Agent 和检查输出使用的唯一中文展示名",
+    "resolution": "category_ref_key → CSS default_ref_keys/entry_overrides 或 SVG ref_keys → catalog id + name + implementation path",
+    "binding_meaning": "命中只进入候选集；最终采用项必须在 最终 HTML 绑定真实消费者、正文依赖和覆盖值"
+  },
+  "category_refs": {
+    "announcement-poster": {
+      "label": "通知／公告／喜报／捷报／成果战报／邀请函／节庆贺图",
+      "spec": "references/style/coding/announcement-poster.md",
+      "visual": "references/style/coding/announcement-poster.md"
+    }
+  },
+  "css": {
+    "catalog": "assets/templates/css/catalog.json",
+    "default_ref_keys": [
+      "announcement-poster"
+    ],
+    "entry_overrides": {
+      "text.arc": [
+        "announcement-poster"
+      ],
+      "combination.retro-pop-collage": [
+        "announcement-poster"
+      ],
+      "combination.kraft-editorial-report": [
+        "announcement-poster"
+      ],
+      "combination.torn-paper-report": [
+        "announcement-poster"
+      ],
+      "combination.minnan-folk-editorial": [
+        "announcement-poster"
+      ],
+      "combination.oriental-garden-scroll": [
+        "announcement-poster"
+      ],
+      "combination.invitation-spring-envelope": [
+        "announcement-poster"
+      ],
+      "combination.notice-cobalt-paper": [
+        "announcement-poster"
+      ],
+      "combination.notice-school-notebook": [
+        "announcement-poster"
+      ],
+      "combination.notice-lime-letter": [
+        "announcement-poster"
+      ],
+      "combination.notice-pop-promotion": [
+        "announcement-poster"
+      ],
+      "combination.notice-mint-editorial": [
+        "announcement-poster"
+      ],
+      "combination.invitation-expo-wave": [
+        "announcement-poster"
+      ],
+      "combination.invitation-ceremony-red": [
+        "announcement-poster"
+      ],
+      "combination.invitation-holographic-blue": [
+        "announcement-poster"
+      ],
+      "combination.invitation-nocturne-gold": [
+        "announcement-poster"
+      ],
+      "layout.title-letter-stack": [
+        "announcement-poster"
+      ],
+      "layout.split-masthead": [
+        "announcement-poster"
+      ],
+      "layout.bound-paper-stack": [
+        "announcement-poster"
+      ],
+      "layout.sectioned-ticket": [
+        "announcement-poster"
+      ],
+      "layout.contact-footer": [
+        "announcement-poster"
+      ],
+      "layout.labeled-facts": [
+        "announcement-poster"
+      ],
+      "combination.notice-blue-ticket": [
+        "announcement-poster"
+      ],
+      "combination.notice-summer-notebook": [
+        "announcement-poster"
+      ]
+    }
+  },
+  "svg": {
+    "catalog": "assets/svg/catalog.json"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "版权合规评估 v2"
+  short_description: "按角色识别、动态检索并输出可执行的版权与知识产权合规评估"
+  default_prompt: "使用 $copyright-compliance-assessment-v2 评估该产品或业务的版权风险，并给出与用户要求一致的结论和整改建议。"

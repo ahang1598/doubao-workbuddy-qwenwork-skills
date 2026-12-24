@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索药品召回公告"
+  short_description: "按准确产品和时间检索药品公开召回记录。，保留事实来源、任务边界与必要待核信息。"

@@ -1,0 +1,100 @@
+[
+  {
+    "path": "LICENSE",
+    "source_path": "LICENSE",
+    "source_sha256": "079283fd7a4434c9d4275374ff807f1a2426588a43622edb299fca44dfa3a4af",
+    "sha256": "079283fd7a4434c9d4275374ff807f1a2426588a43622edb299fca44dfa3a4af",
+    "status": "unchanged"
+  },
+  {
+    "path": "OPERATING-BOUNDS.md",
+    "source_path": null,
+    "source_sha256": null,
+    "sha256": "316c562c552d8a210e39a2cb8dcca1ad6cb714521012527b4975ed0589c41a7a",
+    "status": "added"
+  },
+  {
+    "path": "SKILL.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/SKILL.md",
+    "source_sha256": "8c24a479c145a46326f9cca24a663c781033c8d1b62b3b8f204e06a8654eeebe",
+    "sha256": "04898a46ca1016273f64d3403e792d05dc1597ffa5c2210f55b26cf0aea5fc23",
+    "status": "modified"
+  },
+  {
+    "path": "SOURCE.md",
+    "source_path": null,
+    "source_sha256": null,
+    "sha256": "931df3d1cec53ade9b5be3c0dbcd365f51953e6578587d363e90762d5166ee1d",
+    "status": "added"
+  },
+  {
+    "path": "agents/openai.yaml",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/agents/openai.yaml",
+    "source_sha256": "1189db415b9b0299ef39bd27f0aa7a09fc4dd53e371f88b3bd0aed1a30fa4fc8",
+    "sha256": "7217b0d88aa0fbe37c2aa5961e60218633264f6cf4c7af7e254247d8f2d295bc",
+    "status": "modified"
+  },
+  {
+    "path": "omitted-files.json",
+    "source_path": null,
+    "source_sha256": null,
+    "sha256": "2d99c0333cdd4e8980661efc013f7dfa5655d5ee432eedd8482243c5ea6a6ecd",
+    "status": "added"
+  },
+  {
+    "path": "references/artifact-templates.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/artifact-templates.md",
+    "source_sha256": "f8b5005c880d574862c1789b9cd7188f543709647fb77ed7dfe56ac606ec8481",
+    "sha256": "18f5f3eff5a655377850f1f8683393e898552f348085c9c3cec46e224de4c809",
+    "status": "modified"
+  },
+  {
+    "path": "references/component-contracts.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/component-contracts.md",
+    "source_sha256": "c1b438484a3ea667ac5fcaee87c549f0a30f5b0f991196042e2edfc7614e43cf",
+    "sha256": "099b73ef7e8fa813feb9b9fc7aa4cd34a468b88bbf3f4d01e7865d99cba279a0",
+    "status": "modified"
+  },
+  {
+    "path": "references/dynamic-initialization.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/dynamic-initialization.md",
+    "source_sha256": "903bcd60b96bdd25d243194155efbfe4ba2f8878815705be5406eecda13fcd48",
+    "sha256": "2a0bcf6a30597d4fdb2ce39e22fd51298cfa0d48a0623ef14cbad2175a4b6f04",
+    "status": "modified"
+  },
+  {
+    "path": "references/simulink-implementation-standards.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/simulink-implementation-standards.md",
+    "source_sha256": "7e71a86f05993a193e96fbe7498ac5256657d207b1b24dc672ce49c44156d76d",
+    "sha256": "dee52dbefc13b9abe238595650d400f947eb66427e5261abf63f39786a38a118",
+    "status": "modified"
+  },
+  {
+    "path": "references/skill-validation-tasks.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/skill-validation-tasks.md",
+    "source_sha256": "c6104fd6074263fc8f2d146c3535e85ba75cbc4c0f94236496cb18ada4a3a257",
+    "sha256": "3d1c99793f04d654de175361921e939b209362b0f02aa060b8558044205da484",
+    "status": "modified"
+  },
+  {
+    "path": "references/thermodynamic-node-stream-ledger.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/thermodynamic-node-stream-ledger.md",
+    "source_sha256": "258d907c5e91e36eb108c0a32c85122ae573e15ed25aa1995735069ef1eea3cc",
+    "sha256": "3ecd738d76f39ca2d770ced50c0bdaf7385aea402e435200720d5a77f5c2bf70",
+    "status": "modified"
+  },
+  {
+    "path": "references/validation-and-deliverables.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/validation-and-deliverables.md",
+    "source_sha256": "a0efa72ff22b16394eb7e3cc956b8787f6584eccc46d8532eefb00647fd07edf",
+    "sha256": "d1fa6288905c0b5959ab6732957605f8c828bd195acb2c02b2a543622d7ae934",
+    "status": "modified"
+  },
+  {
+    "path": "references/workflow-and-scope.md",
+    "source_path": "skills/thermal-machinery-dynamic-modeling/references/workflow-and-scope.md",
+    "source_sha256": "cc176a2d084a7753750596a4da04204ff37bddcd796fb7260251de55179ae374",
+    "sha256": "c318c3bdc1074b8473b917de6c93e07d8a29c562eeb48e79d6e1313087d4d4db",
+    "status": "modified"
+  }
+]

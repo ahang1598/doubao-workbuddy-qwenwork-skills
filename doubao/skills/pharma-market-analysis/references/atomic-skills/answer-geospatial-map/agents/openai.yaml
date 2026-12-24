@@ -1,0 +1,3 @@
+interface:
+  display_name: "回答中的地理空间地图"
+  short_description: "复用原包地图编译工作流表达真实地点、路线、区域与空间分布。 保留真实工具和交付边界。"

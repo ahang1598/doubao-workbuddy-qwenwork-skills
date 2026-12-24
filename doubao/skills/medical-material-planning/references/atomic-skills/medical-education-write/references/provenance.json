@@ -1,0 +1,44 @@
+{
+  "catalog_id": "T02",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-education-communication",
+      "alias": "edu",
+      "title": "医学科普与沟通",
+      "file": "SKILL.md",
+      "line": 16,
+      "end_line": 18,
+      "quote": "1. **科普创作**：选题与热点建议，平台原创和改编，药品使用教育，图文海报、口播/分镜、报纸稿、公众号文章、院内宣教单和宣讲 PPT。\n2. **患者教育与沟通**：电话、短信/微信、面对面解释的可用话术，患者可能反应的接话方式，注意事项和后续动作。基于已确认方案做沟通，不自行决定方案。\n3. **材料审核**：核实医学主张，指出夸大、误导、广告、隐私、来源、沟通和图文风险，提供可替换表达。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/363342336770"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-education-communication",
+      "file": "references/platform-playbooks.md",
+      "line": 1,
+      "end_line": 45,
+      "sha256": "bda1a19b2475fc29a3757f552bf56e90b7fbcaf641cf6fe088e2bf92a50e4c7f"
+    },
+    {
+      "skill": "doubao-medical-education-communication",
+      "file": "references/natural-writing.md",
+      "line": 1,
+      "end_line": 56,
+      "sha256": "728cd7f857f4903310bcc5c7bcb888f8ca5bd4781fcc1011138cfa91121b8bb5"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

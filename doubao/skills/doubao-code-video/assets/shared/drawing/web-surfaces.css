@@ -1,0 +1,27 @@
+/* Optional surfaces. Layered light shadow adapted from Magic UI BentoCard:
+ * efe76fc5755eca1142dd4f74c1d6f0ace2887e3c, MIT; see licenses/magicui-MIT.txt.
+ * @license-file ./licenses/magicui-MIT.txt
+ * Project owns palette, composition, content and choreography.
+ */
+.cv-surface {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--surface-radius, 24px);
+  background: var(--surface-fill, #fffdf8);
+  color: var(--surface-ink, #26372f);
+  box-shadow: var(--surface-shadow, 0 0 0 1px rgb(37 53 43 / 5%),
+    0 2px 4px rgb(37 53 43 / 4%), 0 12px 24px rgb(37 53 43 / 8%));
+}
+.cv-glass {
+  background: var(--glass-fill, rgb(255 253 248 / 76%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(var(--glass-saturation, 1.1));
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(var(--glass-saturation, 1.1));
+  border: 1px solid var(--glass-edge, rgb(255 255 255 / 72%));
+}
+/* Opt in on the inner image when seek tests expose texture resampling changes.
+ * Animate a wrapper; this inner texture owns its fixed transform.
+ */
+.cv-stable-texture { transform: translateZ(0); backface-visibility: hidden; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cv-glass { background: var(--glass-fallback, #fffdf8); }
+}

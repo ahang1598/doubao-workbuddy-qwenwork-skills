@@ -1,0 +1,26 @@
+{
+  "title": "（替换：片名，2–6 字）",
+  "subtitle": "（替换：一句副标题）",
+  "kind": "battle",
+  "theme": "ink",
+  "sides": {
+    "a": { "name": "（替换：一方，如“刘备（蜀）”）", "color": "red" },
+    "b": { "name": "（替换：另一方）", "color": "blue" }
+  },
+  "refs": ["（替换：史料出处，书名·卷次）"],
+  "scenes": [
+    { "type": "hook", "show": ["p1", "p2"],
+      "lines": ["（替换：一个反常识的问题或数字反差）", "（替换）"] },
+    { "type": "title" },
+    { "type": "map", "year": { "year": 0, "era": "（替换：年号）" }, "key": ["p1"],
+      "units": [{ "ch": "（一个字）", "side": "b", "at": "p1" }],
+      "lines": ["（替换：交代背景：谁、在哪）"] },
+    { "type": "map", "moves": [{ "ch": "（一个字）", "side": "a", "path": ["p2", "p1"], "line": 1 }],
+      "notes": [{ "at": "p1", "text": "（12 字以内）", "line": 2, "kind": "battle" }],
+      "lines": ["（替换：进军）", "（替换：交战）"],
+      "card": { "type": "quote", "text": ["（每列不超过十字）"], "src": "（《书名·篇名》）" } },
+    { "type": "compare", "left": "（小说）", "right": "史书", "rows": [["（项目）", "（小说里）", "（史书里）"]],
+      "lines": ["（替换：一句一行，和 rows 一一对应）"] },
+    { "type": "end", "ask": "（替换：留给观众的问题）" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "title": "风格卡一览",
+ "subtitle": "换 look 看同一套画面",
+ "form": "explain",
+ "look": "papercut",
+ "bpm": 100,
+ "voice": false,
+ "scenes": [
+  { "shot": "card", "type": "reveal", "title": "风格卡一览", "subtitle": "换一张卡，整片跟着换", "dur": 3.6 },
+  { "shot": "card", "type": "words", "words": ["配色", "字体", "【画法】"], "beat": 0.6, "sub": "积木自动跟着变" },
+  { "shot": "card", "type": "steps", "title": "三级用法", "items": ["选一张卡", "改一两处", "自己定风格"], "dur": 4.2 },
+  { "shot": "card", "type": "count", "from": 3, "to": 1, "then": "开始！" },
+  { "shot": "free", "id": "people", "dur": 5 },
+  { "shot": "free", "id": "icons", "dur": 4 },
+  { "shot": "free", "id": "nature", "dur": 5 },
+  { "shot": "free", "id": "bio", "dur": 5 },
+  { "shot": "free", "id": "lab", "dur": 5 },
+  { "shot": "free", "id": "phys", "dur": 5 },
+  { "shot": "card", "type": "summary", "items": ["先用风格卡", "差一点就覆盖", "实在没有才自己定"], "dur": 4 }
+ ]
+}

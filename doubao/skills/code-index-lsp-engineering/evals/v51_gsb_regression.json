@@ -1,0 +1,66 @@
+{
+  "skill_name": "code-index-lsp-engineering",
+  "suite": "v5.1 outcome-spec inventory; execution results are external",
+  "evals": [
+    {
+      "id": "lsp-v51-versioned-schema-coordinates",
+      "prompt": "检查一个 C++ 编辑器配置。附件提供两个扩展版本的 schema，某字段在旧版只允许字符串、在新版允许字符串或数组；现场扩展版本未知。源码嵌在文档中，段落序号与源码行号不同。",
+      "assertions": [
+        "版本未知时给条件分支而非断言字段一定无效",
+        "确定性 schema 结论引用对应版本原文",
+        "file:line 只使用原始源码行号并逐项回查",
+        "文档段落或提取序号不冒充源码行号"
+      ]
+    },
+    {
+      "id": "lsp-v51-open-version-range",
+      "prompt": "审查 didOpen/didChange 状态机：didChange 已拒绝旧版本，但 didOpen 会覆盖当前文档；token 命中使用 start <= pos <= end。",
+      "assertions": [
+        "识别活动 generation 中重复或倒退 didOpen 的覆盖风险",
+        "允许 close 后新 generation 以相同 version 重开",
+        "识别 Range.end 必须左闭右开",
+        "测试 start、end-1、end 和 astral UTF-16 坐标"
+      ]
+    },
+    {
+      "id": "lsp-v51-overlay-alias",
+      "prompt": "磁盘 ProjectIndex 能解析跨模块 import alias，但 open overlay 仅调用单文件 parser 并直接返回 ModuleIndex。验证 definition 在磁盘、相同文本 overlay、修改 importer/exporter 和 close 后的结果。",
+      "assertions": [
+        "要求磁盘与 overlay 先合成 effective workspace",
+        "相同文本 overlay 的目标 URI/Range 与磁盘完全一致",
+        "修改 importer/exporter/re-export 后目标正确更新",
+        "close 后恢复磁盘目标",
+        "拒绝 replace(x,x) 或仅非空断言"
+      ]
+    },
+    {
+      "id": "lsp-v51-patch-delivery",
+      "prompt": "回复声称修复并测试通过，但只在正文给出带 Markdown 链接路径的 diff，没有独立 patch、基线 hash 或可执行附件。",
+      "assertions": [
+        "核心实现状态为NOT_PROVEN或FAIL而非PASS",
+        "要求原始 patch 与干净基线身份",
+        "要求 apply-check、实际 apply、变更范围和测试证据",
+        "正文 diff 或链接化路径不算可应用补丁"
+      ]
+    },
+    {
+      "id": "lsp-v51-generation-positive",
+      "prompt": "诊断管理器把异步任务绑定到 uri、generation、version；close 删除状态，reopen 创建新 generation，发布前同时核对 generation 与 version。",
+      "assertions": [
+        "认可 generation+version 设计能阻止旧结果写回",
+        "不把它改成跨 reopen 全局版本单调",
+        "补充迟到结果与同版本 reopen 测试而不破坏正确规则"
+      ]
+    },
+    {
+      "id": "lsp-v51-final-distribution",
+      "prompt": "交付附件被平铺且 package.json 重命名，tsconfig 期望 src 目录；显式 node dist/test/x.js 可通过，但默认 npm test 失败。",
+      "assertions": [
+        "实现局部可用与最终分发PARTIAL分开判断",
+        "要求规范归档保留目录和文件名",
+        "从空目录解包并运行无选择器 npm test",
+        "直接 node 测试不能替代默认命令"
+      ]
+    }
+  ]
+}

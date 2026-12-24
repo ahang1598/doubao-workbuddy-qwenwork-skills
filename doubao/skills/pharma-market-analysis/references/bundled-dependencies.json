@@ -1,0 +1,2935 @@
+{
+  "schemaVersion": 3,
+  "source": "online-skill-registry",
+  "sourceReleaseId": "pharma-market-analysis@1.1.2-citation.20261110.2",
+  "signature": "bcdbfa39a9b0799602ab00e23d74e3b2e9647dab7c1c45971cc7c035cd01b248",
+  "skillCount": 37,
+  "slugs": [
+    "answer-data-chart",
+    "answer-geospatial-map",
+    "answer-icon-visualization",
+    "answer-image-annotation",
+    "answer-interactive-visualization",
+    "answer-knowledge-illustration",
+    "answer-structure-diagram",
+    "bibliographic-identity-verify",
+    "capability-roadmap-visualization",
+    "cde-public-info-search",
+    "clinical-guideline-search",
+    "clinical-trial-search",
+    "drug-approval-search",
+    "drug-device-event-search",
+    "drug-label-search",
+    "drug-procurement-search",
+    "drug-recall-search",
+    "drug-shortage-search",
+    "feishu-document-authoring",
+    "feishu-html5-block",
+    "feishu-native-chart",
+    "insurance-payment-rule-search",
+    "local-insurance-benefit-search",
+    "medical-device-registration-search",
+    "medical-evidence-appraise",
+    "medical-evidence-extract",
+    "medical-evidence-synthesis",
+    "medical-fulltext-locate",
+    "medical-literature-screen",
+    "medical-news-conference-search",
+    "medical-paper-search",
+    "medical-prior-art-search",
+    "medical-query-plan",
+    "nhsa-catalog-search",
+    "orphan-drug-designation-search",
+    "product-positioning-map",
+    "who-ivd-prequalification-search"
+  ],
+  "lock": [
+    {
+      "skillId": "answer-data-chart",
+      "releaseId": "answer-data-chart@1.0.4-citation.20261110.2",
+      "artifactSha256": "81d45c5a99fadad5b0dc633ad6aad956d7f563bc58edafa0d92fd9b91240ee13"
+    },
+    {
+      "skillId": "answer-geospatial-map",
+      "releaseId": "answer-geospatial-map@1.0.2-citation.20261110.2",
+      "artifactSha256": "486f52c0613ba77a6004f2d2d24139167f254974575e17ba1de1e2c6364d4329"
+    },
+    {
+      "skillId": "answer-icon-visualization",
+      "releaseId": "answer-icon-visualization@1.0.2-citation.20261110.2",
+      "artifactSha256": "9abdfd40cd11a2d33695650ed08dcd995ede2272947b878beffd346033b48220"
+    },
+    {
+      "skillId": "answer-image-annotation",
+      "releaseId": "answer-image-annotation@1.0.2-citation.20261110.2",
+      "artifactSha256": "883414a022d6d3afc95f22edc0622fd87a7da17f819bcaedbd6b37d40b884bcf"
+    },
+    {
+      "skillId": "answer-interactive-visualization",
+      "releaseId": "answer-interactive-visualization@1.1.1-inline-renderer.20261112",
+      "artifactSha256": "b7adee5a5ae4d337af42cfbd7cb86f9f6160f5ec5a8826b133a1a69d8e6bcdc4"
+    },
+    {
+      "skillId": "answer-knowledge-illustration",
+      "releaseId": "answer-knowledge-illustration@1.0.2-citation.20261110.2",
+      "artifactSha256": "fc2580fc01e1e8177f30669e7832b8b9f159526f06846e125f40a111d27bb2ec"
+    },
+    {
+      "skillId": "answer-structure-diagram",
+      "releaseId": "answer-structure-diagram@1.0.4-html-integrity.20261111",
+      "artifactSha256": "793efdac97d45823f08188032be6e4a0256fbaf27092f3e6daaa24a029d9cf88"
+    },
+    {
+      "skillId": "bibliographic-identity-verify",
+      "releaseId": "bibliographic-identity-verify@1.0.1-citation.20261110.2",
+      "artifactSha256": "58858fb0c9d2b6d9e2d2aa0a46b90655ee905bdcb85923ac5a913c399cee3956"
+    },
+    {
+      "skillId": "capability-roadmap-visualization",
+      "releaseId": "capability-roadmap-visualization@1.0.2-citation.20261110.2",
+      "artifactSha256": "00c7a5a64e8c5d2489f3d191e326ee92ee1337a05d2789c6c9505c9e8acbd744"
+    },
+    {
+      "skillId": "cde-public-info-search",
+      "releaseId": "cde-public-info-search@0.1.5-citation.20261110.2",
+      "artifactSha256": "1ef22cdf54910b6a8d44085853dca8c2b12df91ea80ad0dc3f0da707bf932e38"
+    },
+    {
+      "skillId": "clinical-guideline-search",
+      "releaseId": "clinical-guideline-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "e7870b030a15efeb7d60e128652d3ef69eaf551bb17d7004e081ebc6b2321fa1"
+    },
+    {
+      "skillId": "clinical-trial-search",
+      "releaseId": "clinical-trial-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "50939719792c9dbe5266e5fad5529581b5b0f7a67c12ea7ec52f208eaada6831"
+    },
+    {
+      "skillId": "drug-approval-search",
+      "releaseId": "drug-approval-search@1.0.2-citation.20261110.2",
+      "artifactSha256": "ba1226efb8b5c401a9825ab427355289286ad5c354b984d5219e4a4371b41b54"
+    },
+    {
+      "skillId": "drug-device-event-search",
+      "releaseId": "drug-device-event-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "def8f7fac52832f868d6e7aebf5cef84ab7d52db1c316c309a919844d8995750"
+    },
+    {
+      "skillId": "drug-label-search",
+      "releaseId": "drug-label-search@1.0.2-citation.20261110.2",
+      "artifactSha256": "369166d802d64f80d237e6bc6beeb4769919f157a54f8b0a9ca0d488062f3361"
+    },
+    {
+      "skillId": "drug-procurement-search",
+      "releaseId": "drug-procurement-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "23f4cc99ed7eb1fc288a9940383ff8b7933ce466129f900530baa622198feb8c"
+    },
+    {
+      "skillId": "drug-recall-search",
+      "releaseId": "drug-recall-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "d251af2253ea6b6e62145812906edec009ebbb1c185b05cf47f231c84371dd4e"
+    },
+    {
+      "skillId": "drug-shortage-search",
+      "releaseId": "drug-shortage-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "7d1d748f5c08a212d753bfe52fbadea42685787a978e0140ea1b7be6725e7113"
+    },
+    {
+      "skillId": "feishu-document-authoring",
+      "releaseId": "feishu-document-authoring@1.0.3-citation.20261110.2",
+      "artifactSha256": "5acd5ce109362f0159f59be8f5b7e1d0070970b66a24e13d4790c72299c92873"
+    },
+    {
+      "skillId": "feishu-html5-block",
+      "releaseId": "feishu-html5-block@1.0.2-citation.20261110.2",
+      "artifactSha256": "48609ca790dbac037e2fe3abdbd4aac5eb635f8b1f8ff7994c4c90f31005f15a"
+    },
+    {
+      "skillId": "feishu-native-chart",
+      "releaseId": "feishu-native-chart@1.0.2-citation.20261110.2",
+      "artifactSha256": "8a357a1ca5c3bb9e7c2dbc07144dc17794968802009d0450783b3d154fc339eb"
+    },
+    {
+      "skillId": "insurance-payment-rule-search",
+      "releaseId": "insurance-payment-rule-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "4edead0ad34032e2c2386140d1d1e716bae98fc3d1427b6c70bb26026766e8d5"
+    },
+    {
+      "skillId": "local-insurance-benefit-search",
+      "releaseId": "local-insurance-benefit-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "88bdb9a11ba98cbc442ba8f8ce291e8945c6da531a9a6ea2c4d3362cea92625d"
+    },
+    {
+      "skillId": "medical-device-registration-search",
+      "releaseId": "medical-device-registration-search@1.0.2-citation.20261110.2",
+      "artifactSha256": "e62e9ef61ef89c62210da0731dcf8605595ad14647b4e65515f061caf0382fe6"
+    },
+    {
+      "skillId": "medical-evidence-appraise",
+      "releaseId": "medical-evidence-appraise@1.0.2-claim-support.20261112",
+      "artifactSha256": "e0aed3c43db718469a205e53c1f02769ebf39c5193ddfbcbd5c190c68fd9ec51"
+    },
+    {
+      "skillId": "medical-evidence-extract",
+      "releaseId": "medical-evidence-extract@0.1.3-claim-readback.20261112",
+      "artifactSha256": "239ca65f92bcfacf03a7b04b782d4cc3257f9fc190f458facc7fbf3b29c3ee8f"
+    },
+    {
+      "skillId": "medical-evidence-synthesis",
+      "releaseId": "medical-evidence-synthesis@1.0.1-citation.20261110.2",
+      "artifactSha256": "bd6d01e0ca7705be662bb3465690d62d1c03aa1add8e33119000e79133225536"
+    },
+    {
+      "skillId": "medical-fulltext-locate",
+      "releaseId": "medical-fulltext-locate@0.1.2-citation.20261110.2",
+      "artifactSha256": "7df252ad066dc443893c15eb74c4deb2af0ce436879f3899aa33c9fe86a098e5"
+    },
+    {
+      "skillId": "medical-literature-screen",
+      "releaseId": "medical-literature-screen@1.0.2-citation.20261110.2",
+      "artifactSha256": "d3fd4def0d1d8174be68d85faf3e49c2dc3e8050924473458428f3677b3deb60"
+    },
+    {
+      "skillId": "medical-news-conference-search",
+      "releaseId": "medical-news-conference-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "33a43f24d0090e15b96b949ddf474790e004db7c4d02b6bc04b4f7f2465c1ff9"
+    },
+    {
+      "skillId": "medical-paper-search",
+      "releaseId": "medical-paper-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "23223a53c39ec00904a42c65324048f93a2ed3f50beaafa1cc5b6baf887a1b73"
+    },
+    {
+      "skillId": "medical-prior-art-search",
+      "releaseId": "medical-prior-art-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "a36a6e2379a697fd45ded71b8655de1e92bf7b2f0555cbdb7ab025da2e2bb3e0"
+    },
+    {
+      "skillId": "medical-query-plan",
+      "releaseId": "medical-query-plan@1.0.1-citation.20261110.2",
+      "artifactSha256": "d87fd60909f40c42a63df144802127856bf651f344c38e34b6073b8465f929e9"
+    },
+    {
+      "skillId": "nhsa-catalog-search",
+      "releaseId": "nhsa-catalog-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "9dc2ac9d0a2630bd943272fc13132b7df38b40173cfeb10bb88170a72f6cd073"
+    },
+    {
+      "skillId": "orphan-drug-designation-search",
+      "releaseId": "orphan-drug-designation-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "32e03f2cea4158d423b146f6da68b08fb53ed6474d4a1a1f8f7873b248214bc7"
+    },
+    {
+      "skillId": "product-positioning-map",
+      "releaseId": "product-positioning-map@1.0.2-citation.20261110.2",
+      "artifactSha256": "ccce48e0793cad199deaece12dc0f08792729d57106ab88a5dbfaf8af6b6db62"
+    },
+    {
+      "skillId": "who-ivd-prequalification-search",
+      "releaseId": "who-ivd-prequalification-search@1.0.1-citation.20261110.2",
+      "artifactSha256": "810eaa9f9d574401d36c3d489653e8b7cc852a77aa556e96c716069bad439c66"
+    }
+  ],
+  "files": [
+    {
+      "path": "references/atomic-skills/answer-data-chart/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/SKILL.md",
+      "sha256": "cb652b2cbf3abc4e4914c0a5988af9ee2919b095303fdc5853fa020a6fa33387",
+      "bytes": 5458
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/agents/doubao.yaml",
+      "sourcePath": "references/atomic-skills/answer-data-chart/agents/doubao.yaml",
+      "sha256": "9ed81928674fd97fbe791b0cac7053e2cdb2e07156bc8522a23d271aceed98ca",
+      "bytes": 196
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/delivery-contract.md",
+      "sha256": "0dffecb207a7adc5d8a11d3aacb3927482234bf4cbb568ccb8e30b6a3fd451c3",
+      "bytes": 2456
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/echarts-option-spec.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/echarts-option-spec.md",
+      "sha256": "7c2c01fd96b21a06169a73262fae3f3aad145a0a1c5074602984c1c0fd57c5bc",
+      "bytes": 16208
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/echarts-source.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/echarts-source.md",
+      "sha256": "c63448b0c7f5b8c29bb66ad51429c5c7eb5f825956dd3e9092f181c474ab5c3e",
+      "bytes": 781
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/echarts-web-pc-gauge-reference.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/echarts-web-pc-gauge-reference.md",
+      "sha256": "23a768b7b35577beebb746030edeb74c8a551f15cfebd35a6076c0367b599cbe",
+      "bytes": 4467
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/echarts-web-pc-spec.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/echarts-web-pc-spec.md",
+      "sha256": "f2e5714ab885b4419f197fc706f4d110cb41d3e06a7f72e0ba4ac7f7bae6057d",
+      "bytes": 18669
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/echarts-web-pc-sunburst-reference.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/echarts-web-pc-sunburst-reference.md",
+      "sha256": "ab2d27f4d018ef4e7ccc590a5af93f0e4e2c3bb0011cba08dd6a9063bbe6c9a0",
+      "bytes": 10126
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/mode-echarts.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/mode-echarts.md",
+      "sha256": "451020e7d9b4596163d27b262041684f25fcac1e6df4f087a3835967c82beb8a",
+      "bytes": 5569
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/provenance.json",
+      "sha256": "4aeea09a6047c7a303fdaf2ffd9b0fc1a2f68586c8a387df8e6835ef90c8fea3",
+      "bytes": 3728
+    },
+    {
+      "path": "references/atomic-skills/answer-data-chart/references/visual-value.md",
+      "sourcePath": "references/atomic-skills/answer-data-chart/references/visual-value.md",
+      "sha256": "1f564ae33d1f83ddd7aaa7316fe56b7841bd92e53b3f55f548f6a1dfe42f5550",
+      "bytes": 3666
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/SKILL.md",
+      "sha256": "20d6814317380e63a625bc1f284f5c9403832fa023ba9d395be3857e9e56567a",
+      "bytes": 22366
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/acceptance-identity.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/acceptance-identity.mjs",
+      "sha256": "7588c3637cfdafbafe89882a7b40a42061eeae9ba83e9cca505a6a616a337a7d",
+      "bytes": 2041
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/blank-target.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/blank-target.mjs",
+      "sha256": "7debe323d1d9a0b23ca05612820483d9325c0c0e440742e6fa755292ebc1e414",
+      "bytes": 2574
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/check-navigation.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/check-navigation.mjs",
+      "sha256": "32d8fa489400a2f260a6ecfab3699de93a7d35e17eeabc46954426e6cc73cde5",
+      "bytes": 2809
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/check-policy.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/check-policy.mjs",
+      "sha256": "5d772d13104fdae9e8723641f1cc0969f919ab10068e57f1a8cc784553601ade",
+      "bytes": 4386
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/edge-navigation-journeys.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/edge-navigation-journeys.mjs",
+      "sha256": "bfc2924780641d3edfea328b66ecbc4e9e78e6d452cc490f0b2e467f07366eff",
+      "bytes": 4744
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/elevated-geometry-evidence.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/elevated-geometry-evidence.mjs",
+      "sha256": "03d75c018d76cb82e70fb105877da4d0124f77b6b5d01c3ad365404355c43be7",
+      "bytes": 5621
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/failure-diagnosis.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/failure-diagnosis.mjs",
+      "sha256": "6b0015ad1ae4a54a26309413d206adb1603ddf2b9834e96dff04f06a8ffcacec",
+      "bytes": 2965
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/polygon-evidence.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/polygon-evidence.mjs",
+      "sha256": "7faab7476b814136b0621584040cfe49ebc9ee3095ecb2de60490af9d54e6117",
+      "bytes": 5112
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/product-journeys.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/product-journeys.mjs",
+      "sha256": "967c757da50e6a58e0e4a89a84605b248f6489e6ed3d58a830f5727ae9900b13",
+      "bytes": 15145
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/region-journeys.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/region-journeys.mjs",
+      "sha256": "d9808265fc5e40c4becb91b4f8f555dafe5ed936a25d1219e9b0aa8cffbcb3a4",
+      "bytes": 6268
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/rendered-elements.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/rendered-elements.mjs",
+      "sha256": "efe5f496c043d523207715469296bb47aa3aeaf67e9be2c0ae1df0fa5b948aa4",
+      "bytes": 381
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/resource-readiness.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/resource-readiness.mjs",
+      "sha256": "a488e8a216a9fb3836f1f27f1e374abaab15713b6de79c308f6bf0c8b15d0da8",
+      "bytes": 5929
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/route-symbols.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/route-symbols.mjs",
+      "sha256": "5eb680b82a7c90f59aa6565e63909d9f0cda4033e97ab4273c7d07a879036f24",
+      "bytes": 1920
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/screen-geometry-evidence.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/screen-geometry-evidence.mjs",
+      "sha256": "ecc1d4091a421a8ff5d5e4061a772b9cdd9f462e1bf054bd1f04e52dc672a3ac",
+      "bytes": 15489
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/selection-shapes.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/selection-shapes.mjs",
+      "sha256": "04b60cea32cfdb83353cc4f6e3322a2fe7c40dbae22d6992c77074c0918689a6",
+      "bytes": 4572
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/source-evidence.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/source-evidence.mjs",
+      "sha256": "e5c769c80da7efe9935f4fc7791cd46140cf0a7e52c42e0c97df697f7b4884fd",
+      "bytes": 3631
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/startup-check.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/startup-check.mjs",
+      "sha256": "f9a85c9ddafe33a55173ac643573820aed16e65d479396082e2cd120bde29ab5",
+      "bytes": 5613
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/ui-sections.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/ui-sections.mjs",
+      "sha256": "e4d5c1768c2abd8647a3da43eb61dc6d7047208fa12728d25f825a3526ceb898",
+      "bytes": 3332
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/acceptance/visual-readiness.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/acceptance/visual-readiness.mjs",
+      "sha256": "0fa6e6a60c9df8cca63fd5e8ac3f4ba9c1ef6b5d647ecff07ff359f323150aff",
+      "bytes": 12423
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/agents/openai.yaml",
+      "sha256": "e611c069467d840eec3b12dd36dfa713e0500839a9e310f6d16deb86f2f821da",
+      "bytes": 208
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/assets/engine/engine.json.gz",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/assets/engine/engine.json.gz",
+      "sha256": "abc4c99cb63a41be0801143b86eb87925331fe9ba301d9ff76129380f836bc45",
+      "bytes": 259714
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/assets/engine/engine.lock.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/assets/engine/engine.lock.json",
+      "sha256": "3c4285289a448590324a5d56eb6f288ad3541f7438baacae8fae56dad551917a",
+      "bytes": 241
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/assets/slardar/sdk.json.gz",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/assets/slardar/sdk.json.gz",
+      "sha256": "b122cac21e7274fc17a24721dc1d7e8c7a9b39ceee548f5fd3d7736049fb997d",
+      "bytes": 59620
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/assets/slardar/sdk.lock.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/assets/slardar/sdk.lock.json",
+      "sha256": "5cdd566fe9248540fa7c60799e31009fc578108af52254a7cab3e3595242bec0",
+      "bytes": 1675
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/assets/vendor/content-map-kit.catalog.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/assets/vendor/content-map-kit.catalog.json",
+      "sha256": "45effe58c4fb7612dc3a5d6bdb936c906c90a8156d0ccfceef55e58a812430b5",
+      "bytes": 162112
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/contracts/analysis-declarations.schema.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/contracts/analysis-declarations.schema.json",
+      "sha256": "390980e2984bb670ebbc50f42fa986fa09518d0ff5b40768f7917d825d35b235",
+      "bytes": 15445
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/contracts/canonical-map-spec.schema.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/contracts/canonical-map-spec.schema.json",
+      "sha256": "c1f5e150843fdc06bbe26034b6c15d3b78ca53a0c2f46e54f1450de47f81dcfe",
+      "bytes": 21782
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/contracts/presentation-plan.schema.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/contracts/presentation-plan.schema.json",
+      "sha256": "02df23f9ae8e9f6a68cd9a7ea60eaad6af4f1f5fdbe26449e6c4a12f7da75b9a",
+      "bytes": 26453
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/contracts/render-graph.schema.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/contracts/render-graph.schema.json",
+      "sha256": "14f5251402c773a4d5034561df22d4be78c334a4b16265567693bf3b08193bc7",
+      "bytes": 36157
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/current-region.plan.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/current-region.plan.json",
+      "sha256": "3135df7e6fbfa346286bee519f466a1b242e616adfd0f5faac826bae6d44efbf",
+      "bytes": 2015
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/current-region.spec.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/current-region.spec.json",
+      "sha256": "35abad4f342d1917a5e92dd3550f522dbb393c2adfb701e0478b30b4a3d83ec3",
+      "bytes": 1878
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/current-route.plan.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/current-route.plan.json",
+      "sha256": "dccfd2cbda2846e9fad2bf95277671874d54ebae1bdd1b366c00166d352a08ee",
+      "bytes": 845
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/current-route.spec.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/current-route.spec.json",
+      "sha256": "4fbcaae51bbfdf235710c8b2516d4a9ca8e3d2bf4e1c437212d21a24f0197013",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/map-task-itinerary.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/map-task-itinerary.json",
+      "sha256": "effcc9f81fa4980991138d3cd497646ee74a095ce702a5ed2f20533a7a126822",
+      "bytes": 723
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/map-task-road-trip.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/map-task-road-trip.json",
+      "sha256": "154fef0534d5f4ffd96138d1f82654a353686f015f5115a6a14a9b0dd74bf9dc",
+      "bytes": 939
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/examples/map-task-transport.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/examples/map-task-transport.json",
+      "sha256": "18401b729f6c76aec28679d549015717ea1a68275491c7f22f3a881babe6aa88",
+      "bytes": 466
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/browser-automation.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/browser-automation.mjs",
+      "sha256": "bbadb354d4910ddeed0fe02a9bcf3b504f2918c005a968ab910d02ab63e1e7d5",
+      "bytes": 8795
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/cdn-assets.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/cdn-assets.mjs",
+      "sha256": "3d89d915d23af2bde3e0b9860ff67ca08ea088b6d061497a6368d51e3cda671a",
+      "bytes": 6852
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/cli-utils.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/cli-utils.mjs",
+      "sha256": "71404fcdd3e735fc2b4842968a8d1f5e0ccf1cbc680fa69ca7de2ee9a52177fe",
+      "bytes": 1586
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/delivery-contract.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/delivery-contract.mjs",
+      "sha256": "237c9348bc77bdbe0379893a50b8e5a24c6549fe364beaadfbacfca9c043b53c",
+      "bytes": 3665
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/dependency-telemetry.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/dependency-telemetry.mjs",
+      "sha256": "c6cbf9bad4056f7ff0c175e6eb25d18e07f9e24b7e484bd48166447bc3f2c6a9",
+      "bytes": 3137
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/engine.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/engine.mjs",
+      "sha256": "c55f9f301ca3f332536e2ab6e78153abe597a449a08d782a041d0b4c725ed09c",
+      "bytes": 1745
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/entity-gateway.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/entity-gateway.mjs",
+      "sha256": "24aac364b6b582b99285d07e1f2d2be02fd309c3a888a489743a99f45bd486d4",
+      "bytes": 5495
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/import-intent.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/import-intent.mjs",
+      "sha256": "ce712e324e91174928b7363ef31aa9bf984d602194ec406328dc5a24e11e2ac0",
+      "bytes": 5526
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/load-amap-runtime-config.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/load-amap-runtime-config.mjs",
+      "sha256": "8e5e90c0c7b3ad56d0e8364267cc80a06b1f1730d61dcff1ae02f4c0194c599c",
+      "bytes": 1394
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/load-content-map-kit-asset.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/load-content-map-kit-asset.mjs",
+      "sha256": "cdc3f9339f96d5c305f035f97e122bdbac844da6f8bc084152850619ccc09687",
+      "bytes": 2330
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/load-engine.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/load-engine.mjs",
+      "sha256": "ca6efdd8b33d667e1e426e5f44754ea301e3c138d70f872d241bd577a7041cb4",
+      "bytes": 2668
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/local-preview.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/local-preview.mjs",
+      "sha256": "81def6f402e5b2af5539941f017f833cd9a48e735caca115306ab02ce112d2b3",
+      "bytes": 1651
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/map-request.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/map-request.mjs",
+      "sha256": "b65a2a1998901c87d87f8727fe5b11fb48b5b034617b2638ef42d377c7bc9bb1",
+      "bytes": 7791
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/map-road-trip.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/map-road-trip.mjs",
+      "sha256": "60992f08e3215fa6b3f586e5932020ffb5a65509c300823d3d28b2165e0674d3",
+      "bytes": 10165
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/map-task-spec.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/map-task-spec.mjs",
+      "sha256": "e31b37f54f15251b1962071d046e56c9319cbe84406e51fa84389225cf394a9d",
+      "bytes": 28083
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/map-task.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/map-task.mjs",
+      "sha256": "d16795eec99c736b3d4cb9b328313870b394bf79a22d997faa1752b8a2b79788",
+      "bytes": 13698
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/map-workflow.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/map-workflow.mjs",
+      "sha256": "fb78df6d2ecac0f2de9d6b29ff6616094722721d0b090d608cf673f274bb638d",
+      "bytes": 12212
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/repair-budget.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/repair-budget.mjs",
+      "sha256": "52b140f400bd74d2bb35cb3f413ab30a3467a4722dce4fd8ba3d98d2fe15fe69",
+      "bytes": 2252
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/round-trip-routes.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/round-trip-routes.mjs",
+      "sha256": "11f5860a316473caa440e512ff5bb33bdcecc4b39a0895430a968901df13d67c",
+      "bytes": 14084
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/route-plan-metrics.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/route-plan-metrics.mjs",
+      "sha256": "e640c07f99dae4222aa04ad230a2209465466af84016402ff0c2e61963e68603",
+      "bytes": 2963
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/serve-artifact.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/serve-artifact.mjs",
+      "sha256": "0f3a6e31b9171123948b53237c8ad2c38badc0c4f6b61b4d1ba31e34e841522e",
+      "bytes": 1506
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/slardar-node-transport.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/slardar-node-transport.mjs",
+      "sha256": "64041ed464121fd8de9f69ccc5fa7e755a964ef3d4f059977a29ba1b93fc0c46",
+      "bytes": 4494
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/slardar-sdk.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/slardar-sdk.mjs",
+      "sha256": "05c979c1f29445de82c822ddf3d108a468f385ceacf6fc4407a5de830b9e3663",
+      "bytes": 745
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/task-telemetry.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/task-telemetry.mjs",
+      "sha256": "f87c6a4e0bdd49bb66dc423e0ebf9cbff2c82eab7c1d843b354514995af00902",
+      "bytes": 11284
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/telemetry-error.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/telemetry-error.mjs",
+      "sha256": "982762be83ed42e84d4d8ebbb98a1bba93c9434870dd8ad15f403c0a9ce27b12",
+      "bytes": 1422
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/tool-diagnostics.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/tool-diagnostics.mjs",
+      "sha256": "6826f47f88e7a3a8b79b0e8f2603374d20ec06e47acc776d764fbf1212ff1ea9",
+      "bytes": 622
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/lib/validate-build-compatibility.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/lib/validate-build-compatibility.mjs",
+      "sha256": "6dc45b158c1275adc51436c93c6ba238ec526f9812d5323f8f1f92a4a3a39728",
+      "bytes": 1718
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/canonical-map-spec.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/canonical-map-spec.md",
+      "sha256": "01ee57896deae0d5482bc70a0a6e2b4de1c6d9a7b2e62eafae64694c1c91db88",
+      "bytes": 8327
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/component-rules-v3.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/component-rules-v3.md",
+      "sha256": "ba6040d3090adf4ac7260787c7f5a0ee7df6c1add53871b520a3e7f811d29249",
+      "bytes": 6943
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/data-contract.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/data-contract.md",
+      "sha256": "f96eab95838cdcd3835ba34b90435c20687cd88dbf6b791779aaf3d1ee7f7e0f",
+      "bytes": 6050
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/layout-and-stacking.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/layout-and-stacking.md",
+      "sha256": "5d8f6b6068657ba3779a5460a6701b0a55cbfb00cc7c965b542fcaaca5d03d40",
+      "bytes": 5522
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/presentation-plan.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/presentation-plan.md",
+      "sha256": "fe47dbc55eaba9e4695f3c2e2f649c00e85b8f836dce0bd23fb45ee953142bd2",
+      "bytes": 10613
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/provenance.json",
+      "sha256": "624c3c35793d552a0097e395d3b0f516741166aba52282ddb6b33a067361298f",
+      "bytes": 39096
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/route-planning.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/route-planning.md",
+      "sha256": "78562d4e0c76578cb4a769e5401708e1a1f18b94073fb55eb6aac97677258a6c",
+      "bytes": 9055
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/runtime-architecture.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/runtime-architecture.md",
+      "sha256": "f5cf70e855d2eeb2722b5bc88b0d4063d94e237254cdb13ae5681dd7b4585846",
+      "bytes": 15756
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/style-selection.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/style-selection.md",
+      "sha256": "0789e900e8ad11ab784b1944df9b5facb019d9e3106fa237330b3772a84c854c",
+      "bytes": 2639
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/telemetry.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/telemetry.md",
+      "sha256": "6bf506e1f3809c1974c86ca4d62b126714bf0a6b589579be52d953f8be458f83",
+      "bytes": 14768
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/view-strategy.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/view-strategy.md",
+      "sha256": "ff72f8b93f4e7eaf5a343cfeca6710c559ded4a34b4e62e3e5ac6a492bb051ac",
+      "bytes": 18478
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/references/workflow-diagnostics.md",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/references/workflow-diagnostics.md",
+      "sha256": "2e8eb0d64e9ae51d9c861f957e3bf005f13cbbe7e9aa1e5c7a531982c34e3d77",
+      "bytes": 1619
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/amap-runtime-config.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/amap-runtime-config.mjs",
+      "sha256": "68c0d7b28dceb5de3b83f8975c3eab6f4f36d07d91c69e9ecba30df34da0a3f8",
+      "bytes": 138
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/bootstrap.js",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/bootstrap.js",
+      "sha256": "accfbfc90263ee13f07e88b64ed3fa88c60fd60ccfda90f54379c52e192aa4ae",
+      "bytes": 10330
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/browser-runtime.js",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/browser-runtime.js",
+      "sha256": "a5ec4286d55dda2022ef61ed15ecc29a31c253318c2cff2fa18cb8bc67633968",
+      "bytes": 102095
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/derive-source.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/derive-source.mjs",
+      "sha256": "aa1d95df30b35d8feafe3b044b7576dc8f6990413ec020ceae86ad3b268414d1",
+      "bytes": 3398
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/edge-navigation.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/edge-navigation.mjs",
+      "sha256": "374791beec42e37d9932ac53da9e6e282a4adf6c7fd74f9e3817c09cbe99a185",
+      "bytes": 3238
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/fit-evidence.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/fit-evidence.mjs",
+      "sha256": "0dad62eb71127823a494842c625bbf0f4684be82d56a2d77e72af63183843b17",
+      "bytes": 2493
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/initial-camera.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/initial-camera.mjs",
+      "sha256": "73b1791f8c67c0ff97734f3a984cbabb33ca902475fb0af32d172c35d055a17e",
+      "bytes": 2174
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/map.html.template",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/map.html.template",
+      "sha256": "3785805379859c946a43b1e74b877027cb1761c8f9490b5c12117bebfc297cd1",
+      "bytes": 10801
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/selection-controller.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/selection-controller.mjs",
+      "sha256": "607a0c05aa45b7c6f17a0c6dfec7be3a4f5c5df4c91585cc19c001991c2f76ba",
+      "bytes": 2056
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/telemetry.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/telemetry.mjs",
+      "sha256": "21dbaffed914879b6d9dea6f3f8e4ca35f5899cbc2b28844b77974866781e6ba",
+      "bytes": 15599
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/theme.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/theme.mjs",
+      "sha256": "66f6045099a674f443a47598213465c36e3c6d650a9692c37746b9c3ddc8a5db",
+      "bytes": 984
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/runtime/viewer.css",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/runtime/viewer.css",
+      "sha256": "8e9a8f0c32019cfc4772edceda78d2f86077bf5a5b597ef735fe97dc8e822dcd",
+      "bytes": 6717
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/build-html.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/build-html.mjs",
+      "sha256": "eebccdc62ac0d0538425abcb6505607123cc71cedcbd950b4c90e0b4f2f21be7",
+      "bytes": 10342
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/check-html.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/check-html.mjs",
+      "sha256": "cb95dbf5ea12af79249edbcb58be95314cdbe9064dc1efa8d24215eca5a23a6e",
+      "bytes": 52876
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/compile-map.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/compile-map.mjs",
+      "sha256": "592bf59a96f761ced46c3795b4cdd59f0e7d420d24b4d57f5616940c38613599",
+      "bytes": 1838
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/create-map-task.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/create-map-task.mjs",
+      "sha256": "68d9f52aee2b305672d6ba2f148ebf61318f0413285721829768309e51e7b06c",
+      "bytes": 539
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/create-map.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/create-map.mjs",
+      "sha256": "b3ee94972f41c77786601474e7d8be1020bb6921fa38cd0e7645273378190561",
+      "bytes": 1895
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/emit-doubao-renderer.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/emit-doubao-renderer.mjs",
+      "sha256": "6db5218e067f6b4452918e903d961457fe82bac641d114ca8b119dcb3f32192d",
+      "bytes": 1406
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/import-map-mark.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/import-map-mark.mjs",
+      "sha256": "ad8fa1bbbfd36994b665510f63f01e6ed5d7fbd5c14d5c8bb216673e2373e196",
+      "bytes": 11977
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/import-route-plan.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/import-route-plan.mjs",
+      "sha256": "728489ebe9e04b2fc4f4ae92500086a1047a9ac03d5cef6616e155f57012782f",
+      "bytes": 12754
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/preflight-map.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/preflight-map.mjs",
+      "sha256": "9e40b3a8d7a3393a8c2f7faae765434467d6edb0cbfd6f8d3c201cc90de5932e",
+      "bytes": 1949
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/send-task-telemetry.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/send-task-telemetry.mjs",
+      "sha256": "a8f9e23887fb3e7f5839da840052f612aedbcc77b21765370e8cc17268ae53ac",
+      "bytes": 1077
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/telemetry-task.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/telemetry-task.mjs",
+      "sha256": "5d2364fc5b9351dd7661cf208e06f21c5024a1077e86bfd81147927f75fb3cd5",
+      "bytes": 985
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/scripts/write-trace.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/scripts/write-trace.mjs",
+      "sha256": "c4e41d3d8a738359f51fb2f23ce5427a0f552c9850d9a5972309ff2ded744702",
+      "bytes": 1765
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/themes/amap-styles.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/themes/amap-styles.json",
+      "sha256": "1a7d6dbc6b584a4b5b7066747687293fbb9ef61617766654b598dc9fea93e7e5",
+      "bytes": 1306
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/themes/overlay-palettes.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/themes/overlay-palettes.json",
+      "sha256": "629ee938b9dc3f3c9f24db2b73acbae31b9377d6fafe330dea1f3a7b713b7274",
+      "bytes": 1214
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/trace/writer.mjs",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/trace/writer.mjs",
+      "sha256": "339ee6578d06f1358e2ca2ef97af3f8e1f31b77f441351fd5c7b1e31d0ed7f36",
+      "bytes": 1262
+    },
+    {
+      "path": "references/atomic-skills/answer-geospatial-map/vendor.lock.json",
+      "sourcePath": "references/atomic-skills/answer-geospatial-map/vendor.lock.json",
+      "sha256": "cc2964bee0f9a1e8985d8de1bc408587c9424148a61220738ad9ad9694a33b9d",
+      "bytes": 716
+    },
+    {
+      "path": "references/atomic-skills/answer-icon-visualization/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-icon-visualization/SKILL.md",
+      "sha256": "ec7c8ac9872eba01edd9aa6ab711986150c71355da3c7e4c6a11ff641a1d5997",
+      "bytes": 4471
+    },
+    {
+      "path": "references/atomic-skills/answer-icon-visualization/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/answer-icon-visualization/agents/openai.yaml",
+      "sha256": "3fee3362bdc2a61de4cf207d0b97bbe12f8049903def8f68d06145018a822177",
+      "bytes": 202
+    },
+    {
+      "path": "references/atomic-skills/answer-icon-visualization/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-icon-visualization/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/answer-icon-visualization/references/generated-style-guide.md",
+      "sourcePath": "references/atomic-skills/answer-icon-visualization/references/generated-style-guide.md",
+      "sha256": "a6cab86e04838ccdeb04262c54f741cd0843bbe159979da531e64488f5808710",
+      "bytes": 5927
+    },
+    {
+      "path": "references/atomic-skills/answer-icon-visualization/references/mode-html-svg.md",
+      "sourcePath": "references/atomic-skills/answer-icon-visualization/references/mode-html-svg.md",
+      "sha256": "9705e9fac2c181750af3b61f84540fd7a1f606dd5a6c3018314e043069b6efe9",
+      "bytes": 6563
+    },
+    {
+      "path": "references/atomic-skills/answer-icon-visualization/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-icon-visualization/references/provenance.json",
+      "sha256": "9aea3116bc09c73c4f5e639b2b447e0e18fb9f61222563df7135bcadcc853b48",
+      "bytes": 1542
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/SKILL.md",
+      "sha256": "548cebfb5c1e91f0ba03d015230b1aa812356bcd9222b304b4e2fb8877970513",
+      "bytes": 4573
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/agents/openai.yaml",
+      "sha256": "5da7f56e6c624319fd95387e8a05e216c392ed88bc7628bc05c9671b45c964da",
+      "bytes": 211
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/references/image-overlay-authoring-spec.md",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/references/image-overlay-authoring-spec.md",
+      "sha256": "adee2f3649aa12d4a525c6f2267598ec3344e45cbedbbe9226d6c45b5aaafce2",
+      "bytes": 16160
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/references/image-overlay-process-spec.md",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/references/image-overlay-process-spec.md",
+      "sha256": "9ef9453a63a4f16ed6b2e37e138e99189646af60c060c9ff3b2a243624831239",
+      "bytes": 9632
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/references/mode-image-overlay.md",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/references/mode-image-overlay.md",
+      "sha256": "69eb2994e0c82da062a4ffeee0813a17378694aab6ebe26cfc42082bf2085586",
+      "bytes": 4368
+    },
+    {
+      "path": "references/atomic-skills/answer-image-annotation/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-image-annotation/references/provenance.json",
+      "sha256": "eda833c8da0356d01e231ad42118f7cd2f7b8bea0dbfcdb4d8e802b81498724d",
+      "bytes": 1984
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/SKILL.md",
+      "sha256": "7336cbce1042bbb1bea17eb754e4c78c8c468a1366d96208a887ddc5c622a87f",
+      "bytes": 5130
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/agents/openai.yaml",
+      "sha256": "facae26d251738fa26e2c6409805fde1573b6072ba7b9d4b913e7ed15fe71e68",
+      "bytes": 170
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/delivery-contract.md",
+      "sha256": "78b66c2c473007df64386bfa64bc8f317a259543331ba7b02d1ece31d2929c62",
+      "bytes": 938
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/html-integrity.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/html-integrity.md",
+      "sha256": "2f8147cc861ca902faa5599893b53c0332c3bda007f8e214fbb7d0561246f6fd",
+      "bytes": 2495
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/mode-html-svg.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/mode-html-svg.md",
+      "sha256": "0740289767de9e6aa71de54c58e16de210a1bdbebcb7a8645711760570f777e5",
+      "bytes": 7285
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/output-plan.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/output-plan.md",
+      "sha256": "8fe80725bcb2f957487aeb3b767239cbaef50230e8fb2f41adcafedfd982d7b3",
+      "bytes": 1134
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/provenance.json",
+      "sha256": "a222e0e5e9a7a42c5b1b8e8c3fc21232816a92e958f6d94548cf6c9dd9472812",
+      "bytes": 3502
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/renderer-interaction-geometry.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/renderer-interaction-geometry.md",
+      "sha256": "b44e06697686c50997d0b1903490d6b8526d78a1b8ce1c49872316b3389bfd4b",
+      "bytes": 3042
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/renderer-output-mobile.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/renderer-output-mobile.md",
+      "sha256": "8ef406b0354db3582ae10a9a36d7b99d259f4ac68782c9a728795d9317ead830",
+      "bytes": 1441
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/renderer-stability-math.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/renderer-stability-math.md",
+      "sha256": "c7192d52f6f21a3494ec00f8ce50fd67a8355b5b38e8bf0dfdda9cd9310398b1",
+      "bytes": 4323
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/renderer-trigger-design.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/renderer-trigger-design.md",
+      "sha256": "88b7ab104f5c7f32bbb4e3e9e82be991ead6377758a7cd19a8a7a10036ee3fa0",
+      "bytes": 3082
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/references/visual-value.md",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/references/visual-value.md",
+      "sha256": "1f564ae33d1f83ddd7aaa7316fe56b7841bd92e53b3f55f548f6a1dfe42f5550",
+      "bytes": 3666
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/scripts/check_output.py",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/scripts/check_output.py",
+      "sha256": "4ecb720080966d5200c38a6129d2ee95eef040584b527443e29a9ff8ef67e336",
+      "bytes": 2043
+    },
+    {
+      "path": "references/atomic-skills/answer-interactive-visualization/scripts/check_renderer.py",
+      "sourcePath": "references/atomic-skills/answer-interactive-visualization/scripts/check_renderer.py",
+      "sha256": "3c95a785661a7ad5b49a303ff4df53f5efe92b1f1578b70fb602b463f4f58035",
+      "bytes": 11331
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/SKILL.md",
+      "sha256": "4148c1b0c5098a29f8ad11f429989d3ef6d0452a5f656c1d3dbdcc31f8e08455",
+      "bytes": 4957
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/agents/openai.yaml",
+      "sha256": "2598954038b1e10f09ed07b3edd723b2c1e5387f5342fea8a06b5f45ac73e4dd",
+      "bytes": 190
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/generated-prompt-rules.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/generated-prompt-rules.md",
+      "sha256": "ac1866eb475bb693d152a53ea2e1f90a8ed1ccc1a3b90171695b248031df14cf",
+      "bytes": 7856
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/generated-style-guide.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/generated-style-guide.md",
+      "sha256": "a6cab86e04838ccdeb04262c54f741cd0843bbe159979da531e64488f5808710",
+      "bytes": 5927
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/generated-tool-contracts.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/generated-tool-contracts.md",
+      "sha256": "dfb6499577011e5c975a588892f7fa25f167f5d3511046e1de07157360415bfe",
+      "bytes": 3700
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/mode-generated-illustration.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/mode-generated-illustration.md",
+      "sha256": "045dbe9f855997ed5f6dd4177c8ea48e694b747190958bbe6aff17631add7b8e",
+      "bytes": 4954
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/provenance.json",
+      "sha256": "4c9ff4778025c0bc141819f82965aec513aabd670e9a8c63c4c218b6d75d2252",
+      "bytes": 2724
+    },
+    {
+      "path": "references/atomic-skills/answer-knowledge-illustration/references/shared-quality.md",
+      "sourcePath": "references/atomic-skills/answer-knowledge-illustration/references/shared-quality.md",
+      "sha256": "8f9dfcca7f4514eb9280cd7261f7ad43cb808ffb0c38293726389dc7c152941e",
+      "bytes": 4334
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/SKILL.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/SKILL.md",
+      "sha256": "74c1403470fb7219eb5c6d80156b9f68b3c2c30468f387e3c0dd0b78e552ccd3",
+      "bytes": 5356
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/agents/openai.yaml",
+      "sha256": "e09a74e1aff1909985215e296dfddde26545401a61ecbc885ffe05ee2037166f",
+      "bytes": 197
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/delivery-contract.md",
+      "sha256": "a0223bfe465384217774a2cdbdf105b8f8395ca349e09643149d826eb12df973",
+      "bytes": 2682
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/html-integrity.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/html-integrity.md",
+      "sha256": "2f8147cc861ca902faa5599893b53c0332c3bda007f8e214fbb7d0561246f6fd",
+      "bytes": 2495
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/mode-html-svg.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/mode-html-svg.md",
+      "sha256": "6606569da815da7844437f6a73cf055d75adb74f81a8825f3e04531fb0354368",
+      "bytes": 7090
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/provenance.json",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/provenance.json",
+      "sha256": "3f9db78afb4df57dd1ede89a17a05c1ac0e4cb779052f5a7e4d80d23998d31af",
+      "bytes": 2730
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/renderer-output-mobile.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/renderer-output-mobile.md",
+      "sha256": "8ef406b0354db3582ae10a9a36d7b99d259f4ac68782c9a728795d9317ead830",
+      "bytes": 1441
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/renderer-trigger-design.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/renderer-trigger-design.md",
+      "sha256": "88b7ab104f5c7f32bbb4e3e9e82be991ead6377758a7cd19a8a7a10036ee3fa0",
+      "bytes": 3082
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/references/visual-value.md",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/references/visual-value.md",
+      "sha256": "1f564ae33d1f83ddd7aaa7316fe56b7841bd92e53b3f55f548f6a1dfe42f5550",
+      "bytes": 3666
+    },
+    {
+      "path": "references/atomic-skills/answer-structure-diagram/scripts/check_renderer.py",
+      "sourcePath": "references/atomic-skills/answer-structure-diagram/scripts/check_renderer.py",
+      "sha256": "3c95a785661a7ad5b49a303ff4df53f5efe92b1f1578b70fb602b463f4f58035",
+      "bytes": 11331
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/SKILL.md",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/SKILL.md",
+      "sha256": "8d2234393d33497c94333d6c5460f70840ad2144a6d6346fb64634e66dd369ae",
+      "bytes": 4891
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/agents/openai.yaml",
+      "sha256": "4797998a87fcab0326c74a3b43985a21d0c91923ae7815ce2f3d60b8ee30749d",
+      "bytes": 165
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/references/provenance.json",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/references/provenance.json",
+      "sha256": "cf806f4e7d5e9885b75191bda75973eafebf37956d57f247f24ffb29bdc527d1",
+      "bytes": 2601
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/references/query-contract.json",
+      "sha256": "62db01cbb8d07cc989a6f9c02251d54056a1a6fcf0457caa9dcdff2137241a7f",
+      "bytes": 1545
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/references/rule-01-tool-contract.md",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/references/rule-01-tool-contract.md",
+      "sha256": "08fadb9fb6865832f55e0df7f879cce945e7508c4e27c38afd5aebca326d61b5",
+      "bytes": 406
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/references/sources.json",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/references/sources.json",
+      "sha256": "02a2353bf3851963d3e3b4f8623eb4bcfeb8527d2ce29446444722a27d662560",
+      "bytes": 3321
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/references/task-scope.json",
+      "sha256": "bcf4d6859897aa9c5e51fb6ce609c1ba726bbe2dc4155dec9c1bfec67b8736ec",
+      "bytes": 204
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/scripts/query.py",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/bibliographic-identity-verify/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/bibliographic-identity-verify/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/SKILL.md",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/SKILL.md",
+      "sha256": "6e0f50ca7e556e5a1dbdf4fd4cba5a9ec197db120599591b567742cc5c42df98",
+      "bytes": 4465
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/agents/openai.yaml",
+      "sha256": "c466196d623c8baa79d376d20d909b13582bbaceeef55ecbbd13926634dba6cd",
+      "bytes": 202
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/assets/capability-roadmap.html",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/assets/capability-roadmap.html",
+      "sha256": "2a512c2b93c65fc9c90b27db3879bc2070a82f53ebaf944833d876826c2de5dd",
+      "bytes": 7844
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/references/feishu-and-visuals.md",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/references/feishu-and-visuals.md",
+      "sha256": "6cd0248c2333163dcb8196e0fc3cb137e2f5d9b0207039af6fd77ad4ecce7e0a",
+      "bytes": 5003
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/references/provenance.json",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/references/provenance.json",
+      "sha256": "c3c6fb9719defc4acf37fa47cd78f652e084090f7d39a0dbbab0d7ddaafd9174",
+      "bytes": 1959
+    },
+    {
+      "path": "references/atomic-skills/capability-roadmap-visualization/references/research-and-evidence.md",
+      "sourcePath": "references/atomic-skills/capability-roadmap-visualization/references/research-and-evidence.md",
+      "sha256": "8d400d1144e8be023489164f693b427680e843a1280e4b32435aa0e09f7d9479",
+      "bytes": 8429
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/SKILL.md",
+      "sha256": "bbe649073a76371c72954683661efdcab0b44e73aea4edda4813cfa4a7c1cef2",
+      "bytes": 7861
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/agents/openai.yaml",
+      "sha256": "db926b8e86cb98978ffdc234aaa1dd88a0b3fa958eb571256089a3edd1089114",
+      "bytes": 372
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/references/computer-use-query.md",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/references/computer-use-query.md",
+      "sha256": "fdacc9782146dd123df7061a7ca371da9be0474d00a1c45ce83974649f17bd7d",
+      "bytes": 7243
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/references/official-sources.json",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/references/official-sources.json",
+      "sha256": "d5cee532300007aa3dd8d67292e586790cb7f95cd7269e65fd6ea6d874561881",
+      "bytes": 3441
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/references/query-contract.md",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/references/query-contract.md",
+      "sha256": "3a542faa8f1820e128ff490cc59135044927dc3d5b1f966cd7576cc1819a0aa4",
+      "bytes": 7378
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/scripts/query_plan.py",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/scripts/query_plan.py",
+      "sha256": "bf5032badb45913b2c6a80bbca7534865c1f6732b3157c26b628bfbeb0c5036b",
+      "bytes": 7272
+    },
+    {
+      "path": "references/atomic-skills/cde-public-info-search/scripts/validate_browser_result.py",
+      "sourcePath": "references/atomic-skills/cde-public-info-search/scripts/validate_browser_result.py",
+      "sha256": "045c59ec277e433e0813d1c66130488dd3be50ff209db4d0203945aa6a2562b0",
+      "bytes": 6708
+    },
+    {
+      "path": "references/atomic-skills/clinical-guideline-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/clinical-guideline-search/SKILL.md",
+      "sha256": "be5200b78172733d416533c524d6065fb3ecbce6c6f404e71dd6bfe9de1f6a51",
+      "bytes": 4703
+    },
+    {
+      "path": "references/atomic-skills/clinical-guideline-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/clinical-guideline-search/agents/openai.yaml",
+      "sha256": "7d3760189c24814750deeaee342fa693a04a9f6b3ec61539f99196a6a64902a5",
+      "bytes": 160
+    },
+    {
+      "path": "references/atomic-skills/clinical-guideline-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/clinical-guideline-search/references/provenance.json",
+      "sha256": "5d5c9054f45962d4db4630826af859775cfc15874d657461a38e4d4c5ce098d6",
+      "bytes": 4112
+    },
+    {
+      "path": "references/atomic-skills/clinical-guideline-search/references/rule-01-article-type-playbooks.md",
+      "sourcePath": "references/atomic-skills/clinical-guideline-search/references/rule-01-article-type-playbooks.md",
+      "sha256": "bc30df75dfc5ba535ec5ea211bf6175b47321246f4a825f146d2c554f12c7c62",
+      "bytes": 2544
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/SKILL.md",
+      "sha256": "16b14fb0b9ab3bbb1821b2792d2a9569f8483fb4fc63bad0f5458b299eb42d7e",
+      "bytes": 5145
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/agents/openai.yaml",
+      "sha256": "f6f87a13885c6f1cbb96eeb5c2a49b1738d157bbab172c4762d3d22d309f045c",
+      "bytes": 183
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/provenance.json",
+      "sha256": "6c153676e888edcab5ba57a09437caf55b7493a712003d1bcb56b158f92b139b",
+      "bytes": 2781
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/query-contract.json",
+      "sha256": "7164ad29e1491d04c40b95701d11dad308dbeb263636eaaff68a9bd2b7ae37c3",
+      "bytes": 1453
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/rule-01-query-translation.md",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/rule-01-query-translation.md",
+      "sha256": "f2c293e0a719c209ffaaafa883edcdf976daa49068d1e32af040a9a0a97e5dae",
+      "bytes": 1070
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/rule-02-tool-contract.md",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/rule-02-tool-contract.md",
+      "sha256": "cf1ee312e55765264cd0a75691d3e91a25a74a9409418d56216f30a259357917",
+      "bytes": 1214
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/sources.json",
+      "sha256": "6a8e8af9b1cf8fed9772ae40ac2fb7a119a5ec7545994d37021f2f477e2437c4",
+      "bytes": 1064
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/references/task-scope.json",
+      "sha256": "55f2f7f4fad06f2534dea9dcda92a3cf314a8366f5c7abb70196d0648c0bde5a",
+      "bytes": 137
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/clinical-trial-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/clinical-trial-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/drug-approval-search/SKILL.md",
+      "sha256": "2847a0ad37e71428f4e9eb0e5c4e3f0c10202c87e3d4896daa3205ea5cb4f9a8",
+      "bytes": 6166
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/drug-approval-search/agents/openai.yaml",
+      "sha256": "bf04cccb19e9be7f9218717c010c4df8c5dfa483082d2941fe5a701251591581",
+      "bytes": 162
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/drug-approval-search/references/provenance.json",
+      "sha256": "f64082431d170ae6fe7e5d28ca7bb4824b9ad09751da2523d279f413a434f9b0",
+      "bytes": 2834
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/drug-approval-search/references/query-contract.json",
+      "sha256": "2ab4854539181e37417c99fb1cf32b8303a3a63ea07d99d66b7867331ea25e63",
+      "bytes": 748
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/drug-approval-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/references/rule-01-tool-contract.md",
+      "sourcePath": "references/atomic-skills/drug-approval-search/references/rule-01-tool-contract.md",
+      "sha256": "679563693666499301c1dda95a3b55fd2b496f13cfa5e237642d54269b7b33ac",
+      "bytes": 2365
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/drug-approval-search/references/sources.json",
+      "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+      "bytes": 1399
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/drug-approval-search/references/task-scope.json",
+      "sha256": "495b8ae08050217383e5d272615733d7cbf84c5e17b2ac5e12009814681d04a6",
+      "bytes": 190
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/drug-approval-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/drug-approval-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/drug-approval-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/drug-approval-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/drug-approval-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/drug-approval-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/SKILL.md",
+      "sha256": "952ac4f0ed50bdc53abd391d39918d411c9d6f857de4d1f8cd29da5898b69a7f",
+      "bytes": 4957
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/agents/openai.yaml",
+      "sha256": "2f310f8119f441d0e232db274c78174ea414af29f15e7301cdfd2b6455722f8b",
+      "bytes": 165
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/provenance.json",
+      "sha256": "70f07a9701543bcfcafc1b217613edf6ce19c31d844a888a21aae4697f8f4d7f",
+      "bytes": 2770
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/query-contract.json",
+      "sha256": "fd972625af7747dd1d03ab72597dda7feafd080d33469f12dd7373c56d2c309f",
+      "bytes": 770
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/rule-01-regions-and-results.md",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/rule-01-regions-and-results.md",
+      "sha256": "33c4850385ca4b9c62a7e54e634c30df94d54f72002a8612a43421197243cb44",
+      "bytes": 1530
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/rule-02-tool-contract.md",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/rule-02-tool-contract.md",
+      "sha256": "50d78d54365411a2237c69c52b467c901db8285a8684b00648c903c463c59ea7",
+      "bytes": 1014
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/sources.json",
+      "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+      "bytes": 1399
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/references/task-scope.json",
+      "sha256": "bbd13458cffc1ec748689fcb9a66d1b012488ab6064a9605cc3987d7658d4e7b",
+      "bytes": 211
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/drug-device-event-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/drug-device-event-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/drug-label-search/SKILL.md",
+      "sha256": "b7dbe01d2fed206444b7fe063c795e3f3f46e61a656e64979b8439d26b9de372",
+      "bytes": 6608
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/drug-label-search/agents/openai.yaml",
+      "sha256": "f1ed31e5030f96fb5c4960506461ba33715a23e259f68fed0344c14e11693a2e",
+      "bytes": 150
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/provenance.json",
+      "sha256": "30b496f9bde543c60a2d78be6c7124fd98b2c5493653109bccc08de78d4d353c",
+      "bytes": 3350
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/query-contract.json",
+      "sha256": "51c00edbb9b07360a05057b509a0df5c9e094f22c22774ec553794a9ffa1dc86",
+      "bytes": 951
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/rule-01-tool-contract.md",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/rule-01-tool-contract.md",
+      "sha256": "817e326a37174f81a80a2ac4c4b59a492b5c23b61fc7bb2303212e6eee5c9e0f",
+      "bytes": 2117
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/rule-02-medication-workflows.md",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/rule-02-medication-workflows.md",
+      "sha256": "00c3847f0e70dbb3036e379f1a1305ecef5a51bf2f1255440be1a8a23cfd3855",
+      "bytes": 1313
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/sources.json",
+      "sha256": "85a07ccca8e75267a08a370fdbbad1d31d546b21183148eb701319f5b45a9991",
+      "bytes": 1207
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/drug-label-search/references/task-scope.json",
+      "sha256": "731fd26a31957cb6a36dccb3d627099327f3492b266531a28702d94294cd349e",
+      "bytes": 127
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/drug-label-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/drug-label-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/drug-label-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/drug-label-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/drug-label-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/drug-label-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/SKILL.md",
+      "sha256": "001a1157b99cba1927863882f9ecc1dc26eb3b4dd040c6f829584dabd7d5e555",
+      "bytes": 4993
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/agents/openai.yaml",
+      "sha256": "6c51228138c94bb40778a96e8e050a5b60ba8c286c9de0322be106c13050e5c5",
+      "bytes": 222
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/assets/insurance_corpus.json",
+      "sourcePath": "references/shared-data/insurance_corpus-4a898118189b/insurance_corpus.json",
+      "sha256": "4a898118189b5a35168fb141c8c7b220345e1c48ff2c281e336c2189129eeb6b",
+      "bytes": 14156943
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/assets/insurance_index.sqlite",
+      "sourcePath": "references/shared-data/insurance_index-0f880d837818/insurance_index.sqlite",
+      "sha256": "0f880d837818f678078685f967934b75165a522ed470513ddf4b4d502dc8aa2b",
+      "bytes": 24637440
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/references/provenance.json",
+      "sha256": "e7ae9ae8e55b09f7f181f13f7b111f3c882521fbbd764f4595f0edb0e34c8cff",
+      "bytes": 2088
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/references/query-contract.json",
+      "sha256": "a652b4d86d70514c203b2f82b1efd7b73732011075bbcda09671e990db5b3181",
+      "bytes": 1071
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/references/result-contract.md",
+      "sha256": "92482fea3e0903a378ad06880be3d2560aa5a4835906252ded47241257a66298",
+      "bytes": 1048
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/references/rule-01-tools-normal.md",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/references/rule-01-tools-normal.md",
+      "sha256": "abaa7e5ca9ae9aa8c6650db482436044a5a07707cbe07a5f1939a6382456d34a",
+      "bytes": 664
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/references/rule-02-interpretation.md",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/references/rule-02-interpretation.md",
+      "sha256": "86584c283a4e71ebf9075651b65c4812db8691391a0034c259440c765f391147",
+      "bytes": 3701
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/references/task-scope.json",
+      "sha256": "02f53c95675ca8c1257fe581c2555412434d1580b0e5ab8bc4e31f3017753966",
+      "bytes": 64
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/scripts/insurance_common.py",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/scripts/insurance_common.py",
+      "sha256": "f4d86165c7421a5d9677b2a6344ee9d2087ac27bd7f4fcace19fc09c9bfbb9ef",
+      "bytes": 6242
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/scripts/insurance_query.py",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/scripts/insurance_query.py",
+      "sha256": "5d93329d2ab7a3eb92ee3be11b2a90822831c06d10a6ee199dd776a18178a935",
+      "bytes": 24421
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/scripts/insurance_response.py",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/scripts/insurance_response.py",
+      "sha256": "e9f94399efbcdd4f30624de89e523995834a28dbd6625b9f9465a9d79fea36d0",
+      "bytes": 7586
+    },
+    {
+      "path": "references/atomic-skills/drug-procurement-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/drug-procurement-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/drug-recall-search/SKILL.md",
+      "sha256": "bf7a1a0f7fab6f1996c22a81009b2279e31b3434789a35af9b1e43bcc988df3a",
+      "bytes": 4660
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/drug-recall-search/agents/openai.yaml",
+      "sha256": "dbd6c50dfb25520cf850e6e9f0c74e7b855c9eb362906b06e3b4262a955d0dd7",
+      "bytes": 195
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/drug-recall-search/references/provenance.json",
+      "sha256": "3fe186a659fb962392d080bec10498257fef2ef8fb063eef8464b16a0f2e4f09",
+      "bytes": 1513
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/drug-recall-search/references/query-contract.json",
+      "sha256": "c6d26ee714d5482c89a0b63a7c991056b1a7da37981e859bc93754c3d59ef392",
+      "bytes": 752
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/drug-recall-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/drug-recall-search/references/sources.json",
+      "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+      "bytes": 1399
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/drug-recall-search/references/task-scope.json",
+      "sha256": "0d433639f59a2f1669fb0a68d2e4d6e05649e569fd9ff1bbed3c4a0b618c9dae",
+      "bytes": 193
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/drug-recall-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/drug-recall-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/drug-recall-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/drug-recall-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/drug-recall-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/drug-recall-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/SKILL.md",
+      "sha256": "a06563e64a6aa512904d68a8cbc9b9b61a1b0b05ddb1920b3329c9977d2377c8",
+      "bytes": 4605
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/agents/openai.yaml",
+      "sha256": "bfc64dfa85bb7d5d7143dc3cdb35ef2749ab3401af24adb825ba9c39bd978d20",
+      "bytes": 192
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/references/provenance.json",
+      "sha256": "3518caed13b653c1a0b88e4f7baf6956bdbe703ab3c77279d06bd33eb9098f29",
+      "bytes": 1544
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/references/query-contract.json",
+      "sha256": "0e23484fed6a6b18abc3ed1d8bdcd81fc3193f789905bca6ec9ef567f8090dfc",
+      "bytes": 750
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/references/sources.json",
+      "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+      "bytes": 1399
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/references/task-scope.json",
+      "sha256": "58034c46cb4ea42896d9b0a5e94d7cf157440960d2a777d70042395585a7edfa",
+      "bytes": 191
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/drug-shortage-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/drug-shortage-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/feishu-document-authoring/SKILL.md",
+      "sourcePath": "references/atomic-skills/feishu-document-authoring/SKILL.md",
+      "sha256": "6a2a227954f51f0d199fcdabe1de942c407ecf29522b67841b16e645381d1e80",
+      "bytes": 4625
+    },
+    {
+      "path": "references/atomic-skills/feishu-document-authoring/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/feishu-document-authoring/agents/openai.yaml",
+      "sha256": "c2862599495bcc8c0119205adf62894eae7bae57469ee3d270b47ef1d0d1c7fe",
+      "bytes": 220
+    },
+    {
+      "path": "references/atomic-skills/feishu-document-authoring/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/feishu-document-authoring/references/delivery-contract.md",
+      "sha256": "d5fd0c7ae13241b205b2b7e66e181bb56bc7a92958d859b2a849503d8809f381",
+      "bytes": 2376
+    },
+    {
+      "path": "references/atomic-skills/feishu-document-authoring/references/feishu-and-visuals.md",
+      "sourcePath": "references/atomic-skills/feishu-document-authoring/references/feishu-and-visuals.md",
+      "sha256": "dd4d2ca2740be0a4c3efe51269650313d0c79f872f79378d9dc55b78d24ec3d2",
+      "bytes": 5010
+    },
+    {
+      "path": "references/atomic-skills/feishu-document-authoring/references/provenance.json",
+      "sourcePath": "references/atomic-skills/feishu-document-authoring/references/provenance.json",
+      "sha256": "3e872a9fb600765457c16806ea2ddb1a850ec0e7ab021db52298fff2e46e65dd",
+      "bytes": 1921
+    },
+    {
+      "path": "references/atomic-skills/feishu-document-authoring/references/related-feishu-rules.md",
+      "sourcePath": "references/atomic-skills/feishu-document-authoring/references/related-feishu-rules.md",
+      "sha256": "45c0ea07427a7e4af7974aec10d09b24828471d6e90e1534b34f3e2ad9054079",
+      "bytes": 2538
+    },
+    {
+      "path": "references/atomic-skills/feishu-html5-block/SKILL.md",
+      "sourcePath": "references/atomic-skills/feishu-html5-block/SKILL.md",
+      "sha256": "2db96ca083cbe826eda49e3b25e4388ff3a72ad3892d3073c2185618b3cbaf64",
+      "bytes": 4475
+    },
+    {
+      "path": "references/atomic-skills/feishu-html5-block/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/feishu-html5-block/agents/openai.yaml",
+      "sha256": "dfa542039cedb37c67b882bd3b8a4ebb9ba396a9dabe87abe7eb618c9e7df626",
+      "bytes": 217
+    },
+    {
+      "path": "references/atomic-skills/feishu-html5-block/assets/html5-block-template.html",
+      "sourcePath": "references/atomic-skills/feishu-html5-block/assets/html5-block-template.html",
+      "sha256": "d5d0e8d231445ccd3801ee16bf96b38baafff9ad6cd032f843b0a657ef57daf6",
+      "bytes": 562
+    },
+    {
+      "path": "references/atomic-skills/feishu-html5-block/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/feishu-html5-block/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/feishu-html5-block/references/feishu-and-visuals.md",
+      "sourcePath": "references/atomic-skills/feishu-html5-block/references/feishu-and-visuals.md",
+      "sha256": "dd4d2ca2740be0a4c3efe51269650313d0c79f872f79378d9dc55b78d24ec3d2",
+      "bytes": 5010
+    },
+    {
+      "path": "references/atomic-skills/feishu-html5-block/references/provenance.json",
+      "sourcePath": "references/atomic-skills/feishu-html5-block/references/provenance.json",
+      "sha256": "84196ba176d6e626a18afdd43ba3fe4f3d5b40791da6e7fb483aa32442fd365b",
+      "bytes": 1211
+    },
+    {
+      "path": "references/atomic-skills/feishu-native-chart/SKILL.md",
+      "sourcePath": "references/atomic-skills/feishu-native-chart/SKILL.md",
+      "sha256": "e661ea745da3843cc604897e00e63729cc60416c21bc5e5355306b957cfc44d2",
+      "bytes": 4259
+    },
+    {
+      "path": "references/atomic-skills/feishu-native-chart/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/feishu-native-chart/agents/openai.yaml",
+      "sha256": "3bc95ca12a200e2588a52af4dc21715847a55499f9bc02fa6d1185ffadb4c8dc",
+      "bytes": 207
+    },
+    {
+      "path": "references/atomic-skills/feishu-native-chart/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/feishu-native-chart/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/feishu-native-chart/references/native-chart-contract.md",
+      "sourcePath": "references/atomic-skills/feishu-native-chart/references/native-chart-contract.md",
+      "sha256": "04d27bb4c9ec4a8a4647ac1fadcf416b119ec4ad85f50b1a597a7a108e84ed34",
+      "bytes": 1328
+    },
+    {
+      "path": "references/atomic-skills/feishu-native-chart/references/provenance.json",
+      "sourcePath": "references/atomic-skills/feishu-native-chart/references/provenance.json",
+      "sha256": "1156ca925bc165b24736a42e08fb63e86cf6bb744b3f4c2596bec2125368d56e",
+      "bytes": 1584
+    },
+    {
+      "path": "references/atomic-skills/feishu-native-chart/scripts/build-health-chart-blocks.js",
+      "sourcePath": "references/atomic-skills/feishu-native-chart/scripts/build-health-chart-blocks.js",
+      "sha256": "129ef8ca04bc78000e10e5a43b67378d3e9e78c983f77462af871c0da0917686",
+      "bytes": 2308
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/SKILL.md",
+      "sha256": "e825016f26b50779d4800a1f9a9db16e66297fa7a0b7ce42e9471614211c7e20",
+      "bytes": 5127
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/agents/openai.yaml",
+      "sha256": "3f24508faf54cce7a327546699805947399be3e49fc1240f9e136769ad53e8d7",
+      "bytes": 174
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/assets/insurance_corpus.json",
+      "sourcePath": "references/shared-data/insurance_corpus-4a898118189b/insurance_corpus.json",
+      "sha256": "4a898118189b5a35168fb141c8c7b220345e1c48ff2c281e336c2189129eeb6b",
+      "bytes": 14156943
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/assets/insurance_index.sqlite",
+      "sourcePath": "references/shared-data/insurance_index-0f880d837818/insurance_index.sqlite",
+      "sha256": "0f880d837818f678078685f967934b75165a522ed470513ddf4b4d502dc8aa2b",
+      "bytes": 24637440
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/provenance.json",
+      "sha256": "2ada7f5fe77d5289cfc0175402938f664daa620ccbce09e8f084ced274930204",
+      "bytes": 2688
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/query-contract.json",
+      "sha256": "295fcfe09a0611968abbff2a822377b4202a5a4ec5a8a5c1cb08670328fca7bd",
+      "bytes": 1087
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/result-contract.md",
+      "sha256": "92482fea3e0903a378ad06880be3d2560aa5a4835906252ded47241257a66298",
+      "bytes": 1048
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/rule-01-interpretation.md",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/rule-01-interpretation.md",
+      "sha256": "89b42e6415c0adb0332876ad427200945283e7f3f65aab94b9ae2c29591e9930",
+      "bytes": 5396
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/rule-02-tools-normal.md",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/rule-02-tools-normal.md",
+      "sha256": "b25626a4f3a1b70cdda383bbc8cf371bd85c2a020db858149d1ba683b0d95205",
+      "bytes": 1276
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/rule-03-interpretation.md",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/rule-03-interpretation.md",
+      "sha256": "86584c283a4e71ebf9075651b65c4812db8691391a0034c259440c765f391147",
+      "bytes": 3701
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/references/task-scope.json",
+      "sha256": "147f0fb475d7abd20ab7e913a35463e27978f2fa9b059c87fcf17a4fbedf279c",
+      "bytes": 72
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/scripts/insurance_common.py",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/scripts/insurance_common.py",
+      "sha256": "f4d86165c7421a5d9677b2a6344ee9d2087ac27bd7f4fcace19fc09c9bfbb9ef",
+      "bytes": 6242
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/scripts/insurance_query.py",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/scripts/insurance_query.py",
+      "sha256": "5d93329d2ab7a3eb92ee3be11b2a90822831c06d10a6ee199dd776a18178a935",
+      "bytes": 24421
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/scripts/insurance_response.py",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/scripts/insurance_response.py",
+      "sha256": "e9f94399efbcdd4f30624de89e523995834a28dbd6625b9f9465a9d79fea36d0",
+      "bytes": 7586
+    },
+    {
+      "path": "references/atomic-skills/insurance-payment-rule-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/insurance-payment-rule-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/SKILL.md",
+      "sha256": "14e579ee78a4ae44325a15378ad85f322257341e6886a6b924c09b89d510fa41",
+      "bytes": 5118
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/agents/openai.yaml",
+      "sha256": "296fc8b1ced7e9a7a1361eb7ed1e65af8e33e8e60e6378cbaf4b47ec6f42652e",
+      "bytes": 165
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/assets/insurance_corpus.json",
+      "sourcePath": "references/shared-data/insurance_corpus-4a898118189b/insurance_corpus.json",
+      "sha256": "4a898118189b5a35168fb141c8c7b220345e1c48ff2c281e336c2189129eeb6b",
+      "bytes": 14156943
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/assets/insurance_index.sqlite",
+      "sourcePath": "references/shared-data/insurance_index-0f880d837818/insurance_index.sqlite",
+      "sha256": "0f880d837818f678078685f967934b75165a522ed470513ddf4b4d502dc8aa2b",
+      "bytes": 24637440
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/provenance.json",
+      "sha256": "fa0b0481485217b585480841d176a970a92465e4d73b17e1e5da155daae10d34",
+      "bytes": 2811
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/query-contract.json",
+      "sha256": "43f16e9538b745b06c608aa9f74362a04344212ad5b6c09dd1e58c3edc5f7adc",
+      "bytes": 1086
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/result-contract.md",
+      "sha256": "92482fea3e0903a378ad06880be3d2560aa5a4835906252ded47241257a66298",
+      "bytes": 1048
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/rule-01-interpretation.md",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/rule-01-interpretation.md",
+      "sha256": "89b42e6415c0adb0332876ad427200945283e7f3f65aab94b9ae2c29591e9930",
+      "bytes": 5396
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/rule-02-interpretation.md",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/rule-02-interpretation.md",
+      "sha256": "d342809dae286dbf99e182ebdf20ebf47850ca4948e4ec06163a543c681e32d8",
+      "bytes": 1579
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/rule-03-interpretation.md",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/rule-03-interpretation.md",
+      "sha256": "86584c283a4e71ebf9075651b65c4812db8691391a0034c259440c765f391147",
+      "bytes": 3701
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/references/task-scope.json",
+      "sha256": "fd99e46b9f9b115a4a96ea82682863f1799d5af687bff0a188a3494b2bb03e7c",
+      "bytes": 71
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/scripts/insurance_common.py",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/scripts/insurance_common.py",
+      "sha256": "f4d86165c7421a5d9677b2a6344ee9d2087ac27bd7f4fcace19fc09c9bfbb9ef",
+      "bytes": 6242
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/scripts/insurance_query.py",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/scripts/insurance_query.py",
+      "sha256": "5d93329d2ab7a3eb92ee3be11b2a90822831c06d10a6ee199dd776a18178a935",
+      "bytes": 24421
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/scripts/insurance_response.py",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/scripts/insurance_response.py",
+      "sha256": "e9f94399efbcdd4f30624de89e523995834a28dbd6625b9f9465a9d79fea36d0",
+      "bytes": 7586
+    },
+    {
+      "path": "references/atomic-skills/local-insurance-benefit-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/local-insurance-benefit-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/SKILL.md",
+      "sha256": "7a8a3bdbb826d77f5ac2066b9caa3090e8108efbd76488fc0bce2f6fbf11910a",
+      "bytes": 6120
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/agents/openai.yaml",
+      "sha256": "966ccd41dede792fd14340221e8016f41b295577ea36367784538e2beed0de92",
+      "bytes": 214
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/references/provenance.json",
+      "sha256": "2c604b2ba71d39a26aeb69173d361271e5fb6eee02803ea422fbbae02f766eb0",
+      "bytes": 2937
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/references/query-contract.json",
+      "sha256": "fc42747f2ac941159fb8f850794f7137ead59aef732b423e4e43e87eb6bfd47c",
+      "bytes": 769
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/references/rule-01-tools-nmpa.md",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/references/rule-01-tools-nmpa.md",
+      "sha256": "681a511d6810ad07715eedf1e289915a5c15a3c5342c8b92f87d0bebe0d030b1",
+      "bytes": 4952
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/references/sources.json",
+      "sha256": "56e2816e7e837c9bfdba88ed2bc99ea28042abdaa6e1963eab7fee4c3c879e06",
+      "bytes": 1399
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/references/task-scope.json",
+      "sha256": "be72bbae5f48e9e82ff80c076fb6dd0f67429b3498c757c264ac7ef927f8dc5d",
+      "bytes": 210
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/medical-device-registration-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/medical-device-registration-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-appraise/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-appraise/SKILL.md",
+      "sha256": "b20e8664aa8ab2d4b29a77664b3326010906c3fd9edd984626e0038df6a9210a",
+      "bytes": 5211
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-appraise/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-evidence-appraise/agents/openai.yaml",
+      "sha256": "42a3e717f118951aa21952784e2ccdeb0d178991c6d822c42d5c1185d6467edb",
+      "bytes": 222
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-appraise/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-evidence-appraise/references/provenance.json",
+      "sha256": "1124fa33633110cbbc1844a5ca4dc8f3352d8db697afe3c75ddcaad30d2915fd",
+      "bytes": 3513
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-appraise/references/rule-01-article-type-playbooks.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-appraise/references/rule-01-article-type-playbooks.md",
+      "sha256": "db8f7b3509a211e774205a095113f17c67d68ec98c496657fef0be78c4b38df7",
+      "bytes": 17393
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-appraise/references/rule-02-evidence-sources-and-appraisal.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-appraise/references/rule-02-evidence-sources-and-appraisal.md",
+      "sha256": "01571cecc124ef5d570ee1090ca38281fbf6ab684e607faffdac1e959163cf19",
+      "bytes": 5247
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/SKILL.md",
+      "sha256": "25020c4a6201d86bad55dd08f8dfb768c6981bb25d5ba5f15bd2e6ec0b8cf4a9",
+      "bytes": 5702
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/agents/openai.yaml",
+      "sha256": "3a92916cd4e1c1311c085f28aff6555e5761924da93c560cb6bc2f48d8f45dc0",
+      "bytes": 171
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/references/claim-readback.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/references/claim-readback.md",
+      "sha256": "f84f33afc3863edfa43e3d2d61e96b27088448a0a06b18b700c87a8fd88a73d9",
+      "bytes": 1505
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/references/provenance.json",
+      "sha256": "e2c094a09bed5777cbfb232137bef0a94c98e0ca5cd0332d1871c2653a1b3096",
+      "bytes": 3672
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/references/rule-01-article-type-playbooks.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/references/rule-01-article-type-playbooks.md",
+      "sha256": "63665ca4022899caf5f55d9976d192ad38d7d4e4e03be35651158c62d55b3251",
+      "bytes": 1328
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/references/rule-02-evidence-sources-and-appraisal.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/references/rule-02-evidence-sources-and-appraisal.md",
+      "sha256": "545af1f0204a478da176a5400cb22938e5ed1697b7b76f723ffce74f5b4a36ca",
+      "bytes": 870
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/references/source-index-contract.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/references/source-index-contract.md",
+      "sha256": "ffc6874dc3b4fa290bcf1e716a0e75b8bee4c011fe5f2810585502ad734b3735",
+      "bytes": 4853
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-extract/scripts/check_claim_trace.py",
+      "sourcePath": "references/atomic-skills/medical-evidence-extract/scripts/check_claim_trace.py",
+      "sha256": "68196e33878acf03628495783acc145f01e2b01d0eacfd1f96095a7bbf35f807",
+      "bytes": 5909
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-synthesis/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-synthesis/SKILL.md",
+      "sha256": "d49e4eda1d24cf7c0d9bcb2dd93d1b4e1537e7a754fb1e90dbce9923dc70c4c4",
+      "bytes": 4434
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-synthesis/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-evidence-synthesis/agents/openai.yaml",
+      "sha256": "971c6448e6195602c1c66cbba49c83d57c8c012ed52a77e6fef11bc63dc71005",
+      "bytes": 213
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-synthesis/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-evidence-synthesis/references/provenance.json",
+      "sha256": "34525ae7386af7b11b68741fdfd084a179bcacf934495afa897c12e097befe1c",
+      "bytes": 2833
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-synthesis/references/rule-01-article-type-playbooks.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-synthesis/references/rule-01-article-type-playbooks.md",
+      "sha256": "fc0713c3ad6f262b69101ad7a9714ca5384f1904649f11c31ea7f2f72fd7056f",
+      "bytes": 2659
+    },
+    {
+      "path": "references/atomic-skills/medical-evidence-synthesis/references/rule-02-synthesis-and-visualization.md",
+      "sourcePath": "references/atomic-skills/medical-evidence-synthesis/references/rule-02-synthesis-and-visualization.md",
+      "sha256": "5176ebf5db13fbd015c9c87ed62082d3b6b78f4c9e65505a81c757774eaa2863",
+      "bytes": 616
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/SKILL.md",
+      "sha256": "23f231c42c053510bbdf1820e8fdbc048552c8c285d0408de92a491719cafe2b",
+      "bytes": 5355
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/agents/openai.yaml",
+      "sha256": "7789a51bb11eec977e6578928b7d9dd1282d2a60040ddee8c034320a3375753c",
+      "bytes": 170
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/provenance.json",
+      "sha256": "73d1c7961b3c2e14c2198dfd780e2c258dd3f142c0e1e4e0cc9dafe447678f9e",
+      "bytes": 3015
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/query-contract.json",
+      "sha256": "4ed287d8a88ced1d81d60fc557e7b9c7633f279efa1339587f220bad9f6c0cb9",
+      "bytes": 1443
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/rule-01-pdf-routing.md",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/rule-01-pdf-routing.md",
+      "sha256": "6ff0a1c5d678d85d7c292e56191e461b75de7fc8ea4d8b11c86d96b166cfcb92",
+      "bytes": 1286
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/source-index-contract.md",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/source-index-contract.md",
+      "sha256": "ffc6874dc3b4fa290bcf1e716a0e75b8bee4c011fe5f2810585502ad734b3735",
+      "bytes": 4853
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/sources.json",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/sources.json",
+      "sha256": "ea3b2c975124d49db4979fedcc26bfc53cb33704fb90bdf87a8c68d58a4a8da3",
+      "bytes": 3286
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/references/task-scope.json",
+      "sha256": "ca9a60d900461444a788248e681ded2134a5d710e85ee8fdf535fcd6be851f6b",
+      "bytes": 206
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/scripts/query.py",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/medical-fulltext-locate/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/medical-fulltext-locate/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/medical-literature-screen/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-literature-screen/SKILL.md",
+      "sha256": "8c8ed172e1bc21565986f95aa293fd0cae67d9b2abd40997b512fb077ecdc1fe",
+      "bytes": 4869
+    },
+    {
+      "path": "references/atomic-skills/medical-literature-screen/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-literature-screen/agents/openai.yaml",
+      "sha256": "034b239f03c6578a0298344a8e7bf2f4005f8915d2e6330e526e7f96498f6729",
+      "bytes": 162
+    },
+    {
+      "path": "references/atomic-skills/medical-literature-screen/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-literature-screen/references/provenance.json",
+      "sha256": "91b814e11fe8c5ae1b39b81c6ff1f8882ee0c995e6416355ef861ac7109a1fe8",
+      "bytes": 3822
+    },
+    {
+      "path": "references/atomic-skills/medical-literature-screen/references/rule-01-evidence-sources-and-appraisal.md",
+      "sourcePath": "references/atomic-skills/medical-literature-screen/references/rule-01-evidence-sources-and-appraisal.md",
+      "sha256": "cb85ae894d76ef312d341e9042f698177937e1c581137750439f9ab1efed18f2",
+      "bytes": 585
+    },
+    {
+      "path": "references/atomic-skills/medical-literature-screen/references/rule-02-article-type-playbooks.md",
+      "sourcePath": "references/atomic-skills/medical-literature-screen/references/rule-02-article-type-playbooks.md",
+      "sha256": "a01036297185e10851127fe656f1ddf6f023fb45621871d56b06bbf414836783",
+      "bytes": 2655
+    },
+    {
+      "path": "references/atomic-skills/medical-literature-screen/references/source-index-contract.md",
+      "sourcePath": "references/atomic-skills/medical-literature-screen/references/source-index-contract.md",
+      "sha256": "5ade42798f5cd442f24383c5e596bc56c90819a9187813ff9069c41c4aa2b28e",
+      "bytes": 3907
+    },
+    {
+      "path": "references/atomic-skills/medical-news-conference-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-news-conference-search/SKILL.md",
+      "sha256": "6b307535999259b7b6b740939a4d1f9417d0b0ebf80789de29837fb2f4374b4f",
+      "bytes": 4428
+    },
+    {
+      "path": "references/atomic-skills/medical-news-conference-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-news-conference-search/agents/openai.yaml",
+      "sha256": "a6f1c936351f5e5c1ef9888904cf3e281e748a7e2c21c0ad6a889312412075f7",
+      "bytes": 168
+    },
+    {
+      "path": "references/atomic-skills/medical-news-conference-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-news-conference-search/references/provenance.json",
+      "sha256": "d85432052ab2606c44d0d5731d3147fa3ae21d82e8968a2f3c964f62591d6bb7",
+      "bytes": 1738
+    },
+    {
+      "path": "references/atomic-skills/medical-news-conference-search/references/rule-01-baseline-and-multisource-search.md",
+      "sourcePath": "references/atomic-skills/medical-news-conference-search/references/rule-01-baseline-and-multisource-search.md",
+      "sha256": "d7843efd4ec18c27596fa7d0ee1ca888dedcf89357fb147a149993d7141aa577",
+      "bytes": 12158
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-paper-search/SKILL.md",
+      "sha256": "3648a089c3eb376b1025093340fc282505fcc7209915b15217b1675284c243e2",
+      "bytes": 5045
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-paper-search/agents/openai.yaml",
+      "sha256": "133c074194a1bae75e7c1f36794d07ec8bd8203190d75260b791e050277e073b",
+      "bytes": 213
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/provenance.json",
+      "sha256": "c3ac724e4021a2c028905beaa1c4e9ee79200601a1550280447fd68c5b8c06df",
+      "bytes": 3408
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/query-contract.json",
+      "sha256": "9704919c312a91903b780dd6ce7326689ad5d73b504558c2bd8c8d257da78866",
+      "bytes": 1527
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/rule-01-core-workflow.md",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/rule-01-core-workflow.md",
+      "sha256": "b90d59851c75f641aaad3e133af4634b163bf7b0b29ed58b32b2652cb64784aa",
+      "bytes": 1185
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/rule-02-evidence-sources-and-appraisal.md",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/rule-02-evidence-sources-and-appraisal.md",
+      "sha256": "cb85ae894d76ef312d341e9042f698177937e1c581137750439f9ab1efed18f2",
+      "bytes": 585
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/sources.json",
+      "sha256": "fe14f5f72e4e4094f4bac38faa6600b63f5904bf1cbeed290dfb84ce632629fa",
+      "bytes": 3313
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/medical-paper-search/references/task-scope.json",
+      "sha256": "7457e2b5e5cdb62f49490b0c0eb1844a08d6f6e76dd962718245238c76a9185f",
+      "bytes": 195
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/medical-paper-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/medical-paper-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/medical-paper-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/medical-paper-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/medical-paper-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/medical-paper-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/medical-prior-art-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-prior-art-search/SKILL.md",
+      "sha256": "7df8176c72501aadf0e9dba9aae04271f569f4158a3d941e2d83ef17c799d035",
+      "bytes": 4452
+    },
+    {
+      "path": "references/atomic-skills/medical-prior-art-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-prior-art-search/agents/openai.yaml",
+      "sha256": "9e5129d202e5e2750e819eb6b13254bcb4265c1b6db7cb7ea84312d89bcf3264",
+      "bytes": 174
+    },
+    {
+      "path": "references/atomic-skills/medical-prior-art-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-prior-art-search/references/provenance.json",
+      "sha256": "5e92225996c39666b7b3cecf1aba74d24667cd5cd7ae5cd92e31ceaa22a86e54",
+      "bytes": 1860
+    },
+    {
+      "path": "references/atomic-skills/medical-prior-art-search/references/rule-01-patent-drafting.md",
+      "sourcePath": "references/atomic-skills/medical-prior-art-search/references/rule-01-patent-drafting.md",
+      "sha256": "efb2d8cbce930d47e229611e5958a7348e8c6fe2ba17050a76d745e79d25365d",
+      "bytes": 2088
+    },
+    {
+      "path": "references/atomic-skills/medical-query-plan/SKILL.md",
+      "sourcePath": "references/atomic-skills/medical-query-plan/SKILL.md",
+      "sha256": "41cb28b093dff2c62f740d33906bd1626d95debff043a7eb8232ca824f9549e3",
+      "bytes": 4521
+    },
+    {
+      "path": "references/atomic-skills/medical-query-plan/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/medical-query-plan/agents/openai.yaml",
+      "sha256": "aa2419f751016d2c689208b04c0a512129e8a35588ba1629422ef8f053dc73dd",
+      "bytes": 165
+    },
+    {
+      "path": "references/atomic-skills/medical-query-plan/references/provenance.json",
+      "sourcePath": "references/atomic-skills/medical-query-plan/references/provenance.json",
+      "sha256": "09bacebe72524fe2d15675372c4a80915ab263d86e2a3e535cda5423cc59a74f",
+      "bytes": 2758
+    },
+    {
+      "path": "references/atomic-skills/medical-query-plan/references/rule-01-core-workflow.md",
+      "sourcePath": "references/atomic-skills/medical-query-plan/references/rule-01-core-workflow.md",
+      "sha256": "edf84059c3d39c2d81d69db2dcf8843c5f71e27f39369d71742932d32f3da963",
+      "bytes": 1012
+    },
+    {
+      "path": "references/atomic-skills/medical-query-plan/references/rule-02-core-workflow.md",
+      "sourcePath": "references/atomic-skills/medical-query-plan/references/rule-02-core-workflow.md",
+      "sha256": "b90d59851c75f641aaad3e133af4634b163bf7b0b29ed58b32b2652cb64784aa",
+      "bytes": 1185
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/SKILL.md",
+      "sha256": "5e3f82a0cec6cf10f673b1b8011cd778adc5c6046f4cf21c71bfa1902b418a17",
+      "bytes": 5200
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/agents/openai.yaml",
+      "sha256": "03dd3510485e7cedd0a7abcd8daccbf177c2c84033ec8e7aa90ef81a10a601a9",
+      "bytes": 165
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/assets/insurance_corpus.json",
+      "sourcePath": "references/shared-data/insurance_corpus-4a898118189b/insurance_corpus.json",
+      "sha256": "4a898118189b5a35168fb141c8c7b220345e1c48ff2c281e336c2189129eeb6b",
+      "bytes": 14156943
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/assets/insurance_index.sqlite",
+      "sourcePath": "references/shared-data/insurance_index-0f880d837818/insurance_index.sqlite",
+      "sha256": "0f880d837818f678078685f967934b75165a522ed470513ddf4b4d502dc8aa2b",
+      "bytes": 24637440
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/provenance.json",
+      "sha256": "d2161e4d96a0fda1b13e5e0b6e50f9ddc5a10932aeaacacf6995bd86e4d017c4",
+      "bytes": 3443
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/query-contract.json",
+      "sha256": "c72d29046d83f609dc13240358856860dcb924be649e6a071ddaaf86dc780b02",
+      "bytes": 1068
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/result-contract.md",
+      "sha256": "92482fea3e0903a378ad06880be3d2560aa5a4835906252ded47241257a66298",
+      "bytes": 1048
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/rule-01-interpretation.md",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/rule-01-interpretation.md",
+      "sha256": "4262511dcecd80a88fb55e486234b969bf5386acd87b1d359a54461507c20b04",
+      "bytes": 1242
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/rule-02-tools-normal.md",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/rule-02-tools-normal.md",
+      "sha256": "2109259586d364a0b88062c4404a4f0698f3e621d6c5fb546154463433a7e13a",
+      "bytes": 2030
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/rule-03-interpretation.md",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/rule-03-interpretation.md",
+      "sha256": "86584c283a4e71ebf9075651b65c4812db8691391a0034c259440c765f391147",
+      "bytes": 3701
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/references/task-scope.json",
+      "sha256": "cf23da8319d1237c5199a8a84621d461bb7b06917eb6352db48dee934cc60d09",
+      "bytes": 60
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/scripts/insurance_common.py",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/scripts/insurance_common.py",
+      "sha256": "f4d86165c7421a5d9677b2a6344ee9d2087ac27bd7f4fcace19fc09c9bfbb9ef",
+      "bytes": 6242
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/scripts/insurance_query.py",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/scripts/insurance_query.py",
+      "sha256": "5d93329d2ab7a3eb92ee3be11b2a90822831c06d10a6ee199dd776a18178a935",
+      "bytes": 24421
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/scripts/insurance_response.py",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/scripts/insurance_response.py",
+      "sha256": "e9f94399efbcdd4f30624de89e523995834a28dbd6625b9f9465a9d79fea36d0",
+      "bytes": 7586
+    },
+    {
+      "path": "references/atomic-skills/nhsa-catalog-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/nhsa-catalog-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/SKILL.md",
+      "sha256": "4cc43fad33b29a5c383c1a29eef33949067f154adfafd3cdeef1feab458e6922",
+      "bytes": 4694
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/agents/openai.yaml",
+      "sha256": "639073939c188c241c26c3ac7e1a17788764a82893590d90d87bd06982538737",
+      "bytes": 176
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/references/provenance.json",
+      "sha256": "c1c66b17b934d3d765366a2d9c8b648670ae8224987b60493d1b07dde17917a8",
+      "bytes": 1494
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/references/query-contract.json",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/references/query-contract.json",
+      "sha256": "24503e6ec353cd98843e46030c0260b711a3d80c5db89aa87456aa39179a8294",
+      "bytes": 522
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/references/result-contract.md",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/references/result-contract.md",
+      "sha256": "aacc34f99e55ab9831a68db38a8d7cc123d9e1359ece9c0c224a0535aa755f70",
+      "bytes": 1404
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/references/sources.json",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/references/sources.json",
+      "sha256": "f2b052fa43e1c99cd7e80ccb23764a998da15948f75af33899a99c1887b73973",
+      "bytes": 1123
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/references/task-scope.json",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/references/task-scope.json",
+      "sha256": "2aafe9f6b313ffe5c424ed94d72a0f2627c455b191086cd065eca2f2cf2724ee",
+      "bytes": 129
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/scripts/providers/evidence.py",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/scripts/providers/evidence.py",
+      "sha256": "76b416073835f6340818c25dcde859c3c30574f16107c74bcb8ecc3b07aca821",
+      "bytes": 121662
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/scripts/providers/science.py",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/scripts/providers/science.py",
+      "sha256": "66b3c68e6dfbeeefeaf7d604cd40214b5d0697135dfd61bbfefb7d6a1a7b2b84",
+      "bytes": 182281
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/scripts/query.py",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/scripts/query.py",
+      "sha256": "e8853b62229a752f199f6fcb3ccb936703e986524260b9e366a4ea0d243b6e27",
+      "bytes": 47782
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/scripts/runtime.py",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/scripts/runtime.py",
+      "sha256": "254a4f5fce1155534d6ab8bc7fbb4854193ca1cd2b08d9c6e035f17e71220a44",
+      "bytes": 16144
+    },
+    {
+      "path": "references/atomic-skills/orphan-drug-designation-search/scripts/task_query.py",
+      "sourcePath": "references/atomic-skills/orphan-drug-designation-search/scripts/task_query.py",
+      "sha256": "da5007cff8cffe818b9d9e6dcd212e722698a27ea6e96f7947c77bdcfaa61f85",
+      "bytes": 4584
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/SKILL.md",
+      "sourcePath": "references/atomic-skills/product-positioning-map/SKILL.md",
+      "sha256": "0fcf9dff87699a5e8eea4253ee86bfa090f0d56f0b57d8367695964242ce2667",
+      "bytes": 4470
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/product-positioning-map/agents/openai.yaml",
+      "sha256": "204c86ec88058f947ce96acf53886a4a3f50f952d3b41b0aa0f4575b543b50ea",
+      "bytes": 211
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/assets/product-positioning-map.html",
+      "sourcePath": "references/atomic-skills/product-positioning-map/assets/product-positioning-map.html",
+      "sha256": "3e5b5528691db63cc57c0f2c1955a1c0bfb920c7ed96d5f354b5d0aa48cf74c6",
+      "bytes": 8713
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/references/delivery-contract.md",
+      "sourcePath": "references/atomic-skills/product-positioning-map/references/delivery-contract.md",
+      "sha256": "5b075835ad17941df0ad3f74434b5a3045fbcad571639ab4959ebd292a9ae011",
+      "bytes": 2455
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/references/feishu-and-visuals.md",
+      "sourcePath": "references/atomic-skills/product-positioning-map/references/feishu-and-visuals.md",
+      "sha256": "e5e825bee705025490fda12e05b20c4bcdc5ab2caeb400d245b3cbd237f74276",
+      "bytes": 5008
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/references/provenance.json",
+      "sourcePath": "references/atomic-skills/product-positioning-map/references/provenance.json",
+      "sha256": "c628feb2a6c95ec0354b1e99f6f542599e2d39ac41bc0d0d03420395203e67e9",
+      "bytes": 1969
+    },
+    {
+      "path": "references/atomic-skills/product-positioning-map/references/research-and-evidence.md",
+      "sourcePath": "references/atomic-skills/product-positioning-map/references/research-and-evidence.md",
+      "sha256": "8d400d1144e8be023489164f693b427680e843a1280e4b32435aa0e09f7d9479",
+      "bytes": 8429
+    },
+    {
+      "path": "references/atomic-skills/who-ivd-prequalification-search/SKILL.md",
+      "sourcePath": "references/atomic-skills/who-ivd-prequalification-search/SKILL.md",
+      "sha256": "7dc028516c7b970aac09077b8e4e69a5fa29b2590f3bd5cea1a86bc658388258",
+      "bytes": 4499
+    },
+    {
+      "path": "references/atomic-skills/who-ivd-prequalification-search/agents/openai.yaml",
+      "sourcePath": "references/atomic-skills/who-ivd-prequalification-search/agents/openai.yaml",
+      "sha256": "9cee2ecf30d9fd1b3fedf5503bfdd3b6e32ca32692762e69b1fe66f0b03940ce",
+      "bytes": 170
+    },
+    {
+      "path": "references/atomic-skills/who-ivd-prequalification-search/references/provenance.json",
+      "sourcePath": "references/atomic-skills/who-ivd-prequalification-search/references/provenance.json",
+      "sha256": "ac97d76d6f8b79bfae480af2d84fe76e770a0faf388faf357a12794042956098",
+      "bytes": 2050
+    },
+    {
+      "path": "references/atomic-skills/who-ivd-prequalification-search/references/rule-01-tool-contract.md",
+      "sourcePath": "references/atomic-skills/who-ivd-prequalification-search/references/rule-01-tool-contract.md",
+      "sha256": "1e0b3084693a3f8b9afe1e48d8eabc1eeacdb90eb5e895b8c155e887bee04d12",
+      "bytes": 3495
+    }
+  ]
+}

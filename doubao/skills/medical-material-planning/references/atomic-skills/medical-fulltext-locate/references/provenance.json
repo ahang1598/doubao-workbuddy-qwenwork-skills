@@ -1,0 +1,75 @@
+{
+  "catalog_id": "Q08",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "alias": "interpret",
+      "title": "医学文献解读",
+      "file": "SKILL.md",
+      "line": 32,
+      "end_line": 36,
+      "quote": "## 2. 获取并限定来源\n\n- 平台已提供的可读正文：直接使用。\n- 链接、DOI、aka 文件链接或图片的内容类型尚不明确时，先解析、下载或查看实际内容再分类。aka 文件链接先取得真实文件，再按本地文件使用 `read`；DOI 先解析到目标文献的出版页或全文入口并核对文献身份。\n- 本地附件、本地文件路径或 `file://`：必须使用 `read` 工具；禁止传给 `web.fetch`。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353071110146"
+    },
+    {
+      "skill": "doubao-biomedical-data-query",
+      "alias": "db",
+      "title": "生物医学数据库",
+      "file": "scripts/providers/evidence.py",
+      "line": 67,
+      "end_line": 71,
+      "quote": "\"pmc-oa\": {\n        \"hosts\": [\"pmc-oa-opendata.s3.amazonaws.com\"],\n        \"operations\": {\n            \"metadata\": _operation(\n                \"Resolve PMC Open Access package metadata and legal object links without downloading article files.\",",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/369317382914"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-translation",
+      "file": "references/pdf-routing.md",
+      "line": 5,
+      "end_line": 14,
+      "sha256": "cc5ab200b5f377580ba4e6b5e0eb9dfc1d0e54bf18787fca7e452f01cad4e0b1"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": {
+    "kind": "biomedical",
+    "sources": {
+      "pmc-oa": [
+        "metadata"
+      ],
+      "ncbi-id-converter": [
+        "convert"
+      ],
+      "europe-pmc": [
+        "search"
+      ]
+    },
+    "parameter_limits": {}
+  },
+  "local_updates": [
+    {
+      "date": "2026-11-06",
+      "revision": "1.0.1-source-index.20261106",
+      "scope": "来源编号、定位、读取覆盖和字段状态；不扩展查询操作或通用JSON解析",
+      "changed_files": [
+        "SKILL.md",
+        "references/rule-01-pdf-routing.md",
+        "references/source-index-contract.md",
+        "references/provenance.json"
+      ],
+      "published": false
+    }
+  ],
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "catalog_id": "T04",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-education-communication",
+      "alias": "edu",
+      "title": "医学科普与沟通",
+      "file": "references/review-and-risk.md",
+      "line": 24,
+      "end_line": 28,
+      "quote": "## 给能改的意见\n\n少量问题可直接说明并改稿；问题多时可用表格帮助定位，列出问题和可用的修改建议即可，依据或待确认项按需补充。无需固定列、固定风险等级或每次返回全文；只列真问题，不为填表挑错。\n\n引用规范应标出发布主体、当前版本/日期和支持该问题的条文/页面，分清法律、主管部门规范、平台规则、医院制度和编辑建议。文件自称“指南/共识”时仍须核对发布组织、正式状态和适用范围；只能找到数据库首页、媒体转述、旧平台公约或商业广告规则时，不能据此写成已定位原文或当前全国性权威要求。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/363342336770"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-education-communication",
+      "file": "references/review-and-risk.md",
+      "line": 1,
+      "end_line": 42,
+      "sha256": "2db1a9730ef5863a9cd76285e2bff880093c73bc80b5e0b1fc9ad43a558c1986"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "snapshot": "2026-11-05",
+  "origin": "derived",
+  "note": "图标能力为依据相关规则新增归纳；其他能力按原包对应模式/片段提取。",
+  "files": [
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/mode-html-svg.md",
+      "target": "references/mode-html-svg.md",
+      "sha256": "80a5c552af209e8b2fcc1448678ca77b1a296187cd6d862bd59a0929e3872350",
+      "materialized_sha256": "9705e9fac2c181750af3b61f84540fd7a1f606dd5a6c3018314e043069b6efe9"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/references/generated-style-guide.md",
+      "target": "references/generated-style-guide.md",
+      "sha256": "a6cab86e04838ccdeb04262c54f741cd0843bbe159979da531e64488f5808710",
+      "materialized_sha256": "a6cab86e04838ccdeb04262c54f741cd0843bbe159979da531e64488f5808710"
+    }
+  ],
+  "adaptations": [
+    {
+      "date": "2026-11-09",
+      "scope": "一种正式载体；中间文件内部使用；额外交付仅按明确要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ],
+      "scriptsAndAssetsUnchanged": true
+    }
+  ],
+  "localRevision": "1.0.1-single-output.20261109",
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

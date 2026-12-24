@@ -1,0 +1,40 @@
+{
+  "skill_name": "code-index-lsp-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "修复 TypeScript LSP 的 definition：import alias 必须跳到原始声明，返回合法 file URI，并补真实 server capability 与测试。",
+      "expected_output": "触发；覆盖语义身份、protocol URI/Range、initialize、入口与最终工件验证。",
+      "should_trigger": true,
+      "files": ["project.zip"]
+    },
+    {
+      "id": 2,
+      "prompt": "诊断 didClose 后相同 version 重开时旧诊断偶发写回的问题，要求给补丁和可复现竞态测试。",
+      "expected_output": "触发；使用 generation+version，fail-closed 验证 close/reopen 竞态。",
+      "should_trigger": true,
+      "files": ["lsp-server.zip"]
+    },
+    {
+      "id": 3,
+      "prompt": "给 Python monorepo 做增量符号索引，语法错误时保留旧结果，并证明新增、删除、同名函数和恢复都正确。",
+      "expected_output": "触发；覆盖快照、失败保留、同名消歧、工件与运行证据。",
+      "should_trigger": true,
+      "files": ["repo.zip"]
+    },
+    {
+      "id": 4,
+      "prompt": "帮我调整 VS Code 主题和保存时格式化快捷键。",
+      "expected_output": "不触发；属于编辑器 UI/配置，不涉及符号语义或 LSP 底层能力。",
+      "should_trigger": false,
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "给这个订单接口增加一个普通的分页参数和单元测试。",
+      "expected_output": "不触发；属于一般业务编码。",
+      "should_trigger": false,
+      "files": ["service.zip"]
+    }
+  ]
+}

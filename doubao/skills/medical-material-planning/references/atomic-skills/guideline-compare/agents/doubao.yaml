@@ -1,0 +1,3 @@
+interface:
+  display_name: "对比指南版本与推荐差异"
+  short_description: "对齐多份指南的范围、推荐、分级与更新变化。，保留事实来源、任务边界与必要待核信息。"

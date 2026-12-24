@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard 模板参考集</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #26333d;
+        background: #f1f4f8;
+        font:
+          14px/1.7 Inter,
+          'PingFang SC',
+          sans-serif;
+      }
+      main {
+        max-width: 1240px;
+        margin: auto;
+        padding: 48px 32px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 32px;
+        letter-spacing: -0.04em;
+        margin: 8px 0;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 0;
+      }
+      h3 {
+        font-size: 19px;
+        margin: 18px 22px 8px;
+      }
+      p {
+        margin: 8px 0;
+        color: #647383;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        font-weight: 650;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      a {
+        color: #375c86;
+        text-underline-offset: 4px;
+      }
+      .switch {
+        display: flex;
+        padding: 4px;
+        background: #e5ebf2;
+        border-radius: 24px;
+        gap: 3px;
+      }
+      button {
+        border: 0;
+        padding: 9px 18px;
+        border-radius: 20px;
+        background: transparent;
+        color: #586879;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: white;
+        color: #26333d;
+        box-shadow: 0 2px 8px #26333d10;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #527eaf;
+        outline-offset: 4px;
+      }
+      .intro {
+        max-width: 800px;
+        margin: 14px 0 36px;
+      }
+      .industry {
+        margin: 36px 0 46px;
+      }
+      .industry > p {
+        font-size: 12px;
+        margin-bottom: 18px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      article {
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px -30px #293a4b35;
+      }
+      article img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        background: #e7edf4;
+      }
+      article > p,
+      article > nav {
+        margin: 10px 22px;
+      }
+      article > nav {
+        display: flex;
+        gap: 20px;
+        margin: 22px;
+        flex-wrap: wrap;
+      }
+      article > p {
+        font-size: 13px;
+      }
+      .theme {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+      .meta {
+        font-size: 12px !important;
+        letter-spacing: 0.02em;
+      }
+      footer {
+        border-top: 1px solid #dce3eb;
+        padding-top: 20px;
+        color: #647383;
+        font-size: 12px;
+      }
+      body[data-mode='mobile'] article img {
+        object-fit: contain;
+        height: 440px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 28px 18px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        header {
+          gap: 12px;
+        }
+        article img {
+          height: 240px;
+        }
+        .intro {
+          margin-bottom: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body data-mode="desktop">
+    <main>
+      <header>
+        <div>
+          <span class="eyebrow">基础看板参考</span>
+          <h1>同一能力，不同阅读路径</h1>
+          <p>4 份基础模板 · 数据内嵌 · 统一筛选组件</p>
+        </div>
+        <div class="switch" role="group" aria-label="截图视口">
+          <button data-mode="desktop" aria-pressed="true">桌面</button
+          ><button data-mode="mobile" aria-pressed="false">手机</button>
+        </div>
+      </header>
+      <p class="intro">
+        先从数据结构与分析任务确定布局，再独立选择主题色。四份基础模板分别提供不同的阅读路径，可按当前任务参考与组合。点击截图打开完整模板，或查看
+        PNG 与四份基准的对照。
+      </p>
+      <section class="industry">
+        <h2>基础参考</h2>
+        <p>四份基础实现；分别参考趋势主导、指标先行、分段叙事与经营主辅布局。</p>
+        <div class="cards">
+          <article>
+            <a href="template-life-expectancy.html" aria-label="打开全球寿命观察"
+              ><img
+                src="template-life-expectancy.png"
+                data-desktop="template-life-expectancy.png"
+                data-mobile="template-life-expectancy-mobile.png"
+                alt="全球寿命观察截图"
+                loading="lazy"
+            /></a>
+            <h3>全球寿命观察</h3>
+            <p class="meta"><span class="theme" style="background: #9fbfdf"></span>#9FBFDF · soft</p>
+            <p>2,938 条寿命记录；首尾国家配对、发展状态差距与覆盖变化。</p>
+            <p>左侧大趋势承载长期变化，右侧小卡补充变化幅度、覆盖和教育，保持单一视觉中心。</p>
+            <p>浅蓝与中性阅读面营造平静氛围，让长期曲线和数字优先。</p>
+            <nav>
+              <a href="template-life-expectancy.html">打开模板</a
+              ><a
+                data-screenshot
+                href="template-life-expectancy.png"
+                data-desktop="template-life-expectancy.png"
+                data-mobile="template-life-expectancy-mobile.png"
+                >完整 PNG</a
+              ><a href="comparison.html?template=template-life-expectancy.html">对照四份基准</a>
+            </nav>
+          </article>
+          <article>
+            <a href="template-heart-failure.html" aria-label="打开心衰样本观察"
+              ><img
+                src="template-heart-failure.png"
+                data-desktop="template-heart-failure.png"
+                data-mobile="template-heart-failure-mobile.png"
+                alt="心衰样本观察截图"
+                loading="lazy"
+            /></a>
+            <h3>心衰样本观察</h3>
+            <p class="meta"><span class="theme" style="background: #7664c3"></span>#7664C3 · 鸢紫 · soft</p>
+            <p>299 条临床样本；事件数与占比、年龄和高血压状态交叉核对。</p>
+            <p>顶部三项指标先概览，下方宽幅条形图再看年龄组；随访天数不伪装成日历趋势。</p>
+            <p>鸢紫区分数据图形与浅色阅读面；事件状态由标签表达，主题色不暗示风险。</p>
+            <nav>
+              <a href="template-heart-failure.html">打开模板</a
+              ><a
+                data-screenshot
+                href="template-heart-failure.png"
+                data-desktop="template-heart-failure.png"
+                data-mobile="template-heart-failure-mobile.png"
+                >完整 PNG</a
+              ><a href="comparison.html?template=template-heart-failure.html">对照四份基准</a>
+            </nav>
+          </article>
+          <article>
+            <a href="template-meal-workout.html" aria-label="打开餐食与运动画像"
+              ><img
+                src="template-meal-workout.png"
+                data-desktop="template-meal-workout.png"
+                data-mobile="template-meal-workout-mobile.png"
+                alt="餐食与运动画像截图"
+                loading="lazy"
+            /></a>
+            <h3>餐食与运动画像</h3>
+            <p class="meta"><span class="theme" style="background: #d18368"></span>#D18368 · 杏橙 · soft</p>
+            <p>8,000 条餐食记录；热量与蛋白质密度、活动水平分层核对。</p>
+            <p>热量主区下方以运动、营养、样本三列并排呈现，辅助卡高 180px，数字与迷你图紧凑排列，明细承接核对。</p>
+            <p>杏橙串联餐食与运动各段；浅杏背景承接图形，单位和正文使用中性色。</p>
+            <nav>
+              <a href="template-meal-workout.html">打开模板</a
+              ><a
+                data-screenshot
+                href="template-meal-workout.png"
+                data-desktop="template-meal-workout.png"
+                data-mobile="template-meal-workout-mobile.png"
+                >完整 PNG</a
+              ><a href="comparison.html?template=template-meal-workout.html">对照四份基准</a>
+            </nav>
+          </article>
+          <article>
+            <a href="template-business-overview.html" aria-label="打开经营概览"
+              ><img
+                src="template-business-overview.png"
+                data-desktop="template-business-overview.png"
+                data-mobile="template-business-overview-mobile.png"
+                alt="经营概览截图"
+                loading="lazy"
+            /></a>
+            <h3>经营概览</h3>
+            <p class="meta"><span class="theme" style="background: #4f8f76"></span>#4F8F76 · soft</p>
+            <p>轻量销售示例；销售增量贡献、订单与客单变化、利润质量。</p>
+            <p>左侧三张辅助卡呈现增长、订单与利润，右侧主趋势承载销售规模，标题右侧合并筛选，明细承接核对。</p>
+            <p>草绿统一趋势与卡片，浅绿背景衬托白色阅读面，正负变化另用语义色表达。</p>
+            <nav>
+              <a href="template-business-overview.html">打开模板</a
+              ><a
+                data-screenshot
+                href="template-business-overview.png"
+                data-desktop="template-business-overview.png"
+                data-mobile="template-business-overview-mobile.png"
+                >完整 PNG</a
+              ><a href="comparison.html?template=template-business-overview.html">对照四份基准</a>
+            </nav>
+          </article>
+        </div>
+      </section>
+
+      <footer>四份基础模板内嵌各自示例数据，可独立复制 HTML；浏览器需要联网加载固定版本的图表与数据处理组件。</footer>
+    </main>
+    <script>
+      document.querySelectorAll('button[data-mode]').forEach((button) =>
+        button.addEventListener('click', () => {
+          const mode = button.dataset.mode
+          document.body.dataset.mode = mode
+          document
+            .querySelectorAll('button[data-mode]')
+            .forEach((option) => option.setAttribute('aria-pressed', String(option === button)))
+          document.querySelectorAll('img[data-desktop]').forEach((image) => (image.src = image.dataset[mode]))
+          document.querySelectorAll('a[data-screenshot]').forEach((link) => (link.href = link.dataset[mode]))
+        }),
+      )
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长柄为什么省力？</title>
+<style>
+:root {
+  --paper: #f1efdf;
+  --ink: #213a40;
+  --accent: #087985;
+  --warm: #b94f30;
+  --grid: #d5d7c8;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #d7dbd4; color: var(--ink); font-family: "Noto Sans SC","PingFang SC",sans-serif }
+article {
+  width: var(--page-width,1080px); height: var(--page-height,1920px);
+  background: var(--paper); margin: 0 auto 32px; padding: 50px 64px 42px;
+  display: grid; grid-template-rows: auto auto minmax(0,1fr) auto auto; gap: 46px;
+}
+header, footer { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; font-size: 27px; letter-spacing: 1px }
+header { border-bottom: 1px solid; padding-bottom: 20px }
+footer { border-top: 1px solid; padding-top: 18px; font-size: 25px }
+h1,h2,h3,p,figure { margin: 0 }
+h1,h2,h3 { font-family: "Noto Serif SC","Songti SC",serif; line-height: 1.2 }
+h1 { font-size: 120px } h2 { font-size: 94px } h3 { font-size: 62px; margin-bottom: 18px }
+figure {
+  margin-inline: -64px; display: grid; align-items: center;
+  background-image: linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);
+  background-size: 50px 50px;
+}
+figure svg { width: 100%; height: 100%; min-height: 0; display: block; font-family: "Noto Sans SC","PingFang SC",sans-serif; fill: var(--ink) }
+p { font-size: 42px; line-height: 1.55 }
+.notes p { padding-block: 16px; border-top: 1px solid #aab0a0 }
+.notes b { color: var(--accent); margin-right: .5em }
+</style>
+</head>
+<body>
+<!-- 可直接复制编辑。每页 figure 内是本题示意，换题时一并重画，并更新来源、图内标签和页码。 -->
+<article data-page data-page-role="cover" data-template="explainer-cover">
+<header><b>日常力学</b><span>工具与杠杆</span></header>
+<h1>扳手长一截，<br>为何更省力？</h1>
+<figure><svg viewBox="0 0 540 340" role="img" data-image-policy="diagram" data-image-reason="俯视扳手，标出转轴和手按的位置" aria-label="套在螺母上的扳手，施力点在远离螺母的柄端">
+  <path d="M75 94 L108 112 L141 153 L450 170 Q481 173 477 192 Q474 210 448 207 L137 186 Q99 215 62 187 Q37 167 48 134 L78 157 L102 144 L102 123Z" fill="#badad1" stroke="#235c61" stroke-width="4"/>
+  <polygon points="76,127 93,119 110,128 110,148 93,158 76,148" fill="#b99a6b" stroke="#5c523e" stroke-width="3"/>
+  <path d="M447 78V147m-12 -14 12 16 12 -16" stroke="#b94f30" fill="none" stroke-width="7"/>
+  <path d="M93 140v90h60" stroke="#486667" fill="none" stroke-width="2"/>
+  <text x="159" y="237" font-size="21">转轴</text><text x="387" y="57" font-size="21">手向下按</text>
+</svg></figure>
+<section><h3>先看手放在哪儿</h3><p>握在扳手末端，比握在螺母旁边容易转动。手离转轴的距离，怎样改变了这次用力的效果？</p></section>
+<footer><span>扳手俯视示意</span><span>01 / 04</span></footer>
+</article>
+<article data-page data-template="explainer-structure">
+<header><b>日常力学</b><span>受力位置</span></header>
+<h2>先找到转轴，<br>再量力臂。</h2>
+<figure><svg viewBox="0 0 540 330" role="img" data-image-policy="diagram" data-image-reason="标出转轴到作用线之间的垂直距离" aria-label="水平手柄受向下的力，水平力臂从转轴量到竖直作用线">
+  <rect x="64" y="170" width="404" height="22" rx="10" fill="#a7cbc3" stroke="#285d60" stroke-width="3"/>
+  <circle cx="89" cy="181" r="13" fill="#325457"/>
+  <path d="M427 88v65m-10 -14 10 15 10 -15" stroke="#b94f30" stroke-width="6" fill="none"/>
+  <path d="M427 159v102M89 206v55" stroke="#677f7d" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M89 249h338 M415 249v-12h12" fill="none" stroke="#087985" stroke-width="3"/>
+  <text x="364" y="65" font-size="22">作用线</text><text x="60" y="151" font-size="22">转轴</text><text x="219" y="285" font-size="24">力臂</text>
+</svg></figure>
+<section class="notes"><p><b>转轴</b>扳手和螺母一起绕螺母中心转动，以这里为量距离的起点。</p><p><b>力臂</b>把手施力的方向延长成一条直线。从转轴到这条线的最短距离，就是力臂。</p></section>
+<footer><span>图示条件 · 从扳手正上方看</span><span>02 / 04</span></footer>
+</article>
+<article data-page data-template="explainer-process">
+<header><b>日常力学</b><span>力矩比较</span></header>
+<h2>力臂加倍，<br>需要多大的力？</h2>
+<figure><svg viewBox="0 0 540 330" role="img" data-image-policy="diagram" data-image-reason="在同一尺度比较两组相等力矩的力与力臂" aria-label="10牛乘以10厘米与5牛乘以20厘米产生相等的力矩">
+  <g stroke="#087985" stroke-width="12"><path d="M78 132h128"/><path d="M78 266h256"/></g>
+  <g fill="#213a40"><circle cx="78" cy="132" r="10"/><circle cx="78" cy="266" r="10"/></g>
+  <g stroke="#b94f30" stroke-width="5" fill="none"><path d="M206 45v77m-8 -10 8 11 8 -11"/><path d="M334 219v38m-8 -10 8 11 8 -11"/></g>
+  <g font-size="21"><text x="222" y="78">10 牛</text><text x="350" y="235">5 牛</text><text x="85" y="169">10 厘米</text><text x="169" y="303">20 厘米</text></g>
+</svg></figure>
+<section class="notes"><p><b>同一颗螺母</b>转动力矩等于力乘以力臂。垂直按压时，10 牛乘以 0.1 米，力矩是 1 牛·米。</p><p><b>手向外移</b>力臂增加到 0.2 米，只需 5 牛就能产生相同力矩。两次比较都假设手柄足够硬。</p></section>
+<footer><span>理想条件下的计算示例</span><span>03 / 04</span></footer>
+</article>
+<article data-page data-template="explainer-conditions">
+<header><b>日常力学</b><span>适用条件</span></header>
+<h2>握在柄端，<br>方向也有关系。</h2>
+<figure><svg viewBox="0 0 540 330" role="img" data-image-policy="diagram" data-image-reason="对照垂直按压与沿手柄推的作用线" aria-label="在同一柄端垂直用力时力臂最长，沿手柄向转轴推时力臂为零">
+  <g stroke="#729995" stroke-width="14"><path d="M80 125h248"/><path d="M80 266h248"/></g>
+  <g fill="#213a40"><circle cx="80" cy="125" r="12"/><circle cx="80" cy="266" r="12"/></g>
+  <g stroke="#b94f30" stroke-width="6" fill="none"><path d="M328 55v57m-9 -13 9 14 9 -14"/><path d="M401 266h-62m12 -10 -14 10 14 10"/></g>
+  <g font-size="21"><text x="59" y="73">垂直按</text><text x="59" y="222">沿柄推</text></g>
+</svg></figure>
+<section class="notes"><p><b>垂直按</b>在同一个柄端施加同样大小的力，垂直手柄时力臂最长，转动效果最大。</p><p><b>沿柄推</b>如果作用线恰好穿过转轴，力臂为零。手柄再长，这个方向的力也不能让螺母转动。</p></section>
+<footer><span>物理依据 · OpenStax《Physics》杠杆实验</span><span>04 / 04</span></footer>
+</article>
+</body></html>

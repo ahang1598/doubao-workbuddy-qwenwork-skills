@@ -1,0 +1,7 @@
+{
+  "engine": "insurance",
+  "kinds": [
+    "catalog",
+    "rule"
+  ]
+}

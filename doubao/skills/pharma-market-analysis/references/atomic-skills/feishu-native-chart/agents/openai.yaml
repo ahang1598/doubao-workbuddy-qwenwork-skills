@@ -1,0 +1,3 @@
+interface:
+  display_name: "生成飞书原生图表卡片"
+  short_description: "把结构化数据生成可编辑的飞书图表助手 add-on block 并插入文档。 保留真实工具和交付边界。"

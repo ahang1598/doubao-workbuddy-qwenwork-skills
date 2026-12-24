@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="Ingestion Pipeline Architect — a Claude Code skill">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5A4"/>
+      <stop offset="0.5" stop-color="#0E7490"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#glow)"/>
+  <g fill="#ffffff" opacity="0.06">
+    <circle cx="1140" cy="64" r="120"/>
+    <circle cx="150" cy="300" r="96"/>
+    <circle cx="1010" cy="300" r="44"/>
+    <circle cx="74" cy="64" r="38"/>
+  </g>
+  <!-- pipeline motif: source nodes -> gates -> warehouse -->
+  <g opacity="0.16" stroke="#ffffff" stroke-width="3" fill="none">
+    <path d="M120 250 H360 a18 18 0 0 1 18 18 V282 H560"/>
+    <path d="M120 290 H300 a18 18 0 0 0 18 -18 V250 H560"/>
+    <path d="M720 270 H1160"/>
+  </g>
+  <g opacity="0.22" fill="#ffffff">
+    <circle cx="120" cy="250" r="7"/>
+    <circle cx="120" cy="290" r="7"/>
+    <rect x="560" y="256" width="160" height="28" rx="6"/>
+    <rect x="1132" y="246" width="48" height="48" rx="6"/>
+    <rect x="1132" y="258" width="48" height="6"/>
+    <rect x="1132" y="272" width="48" height="6"/>
+  </g>
+  <g transform="translate(640,62)">
+    <rect x="-160" y="-22" width="320" height="44" rx="22" fill="#ffffff" opacity="0.16"/>
+    <text x="0" y="6" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4" fill="#ffffff">CLAUDE CODE SKILL</text>
+  </g>
+  <text x="640" y="176" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="1" fill="#ffffff">Ingestion Pipeline Architect</text>
+  <rect x="470" y="198" width="340" height="6" rx="3" fill="url(#accent)"/>
+  <text x="640" y="250" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="500" fill="#E0F2FE">Design resilient source-to-warehouse pipelines — enforced as phase gates, not advice</text>
+</svg>

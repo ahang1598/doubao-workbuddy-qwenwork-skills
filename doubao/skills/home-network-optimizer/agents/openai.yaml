@@ -1,0 +1,4 @@
+interface:
+  display_name: "Home Network Optimizer"
+  short_description: "Safely optimize home routers, APs, Wi-Fi, and double NAT"
+  default_prompt: "Use $home-network-optimizer to preserve connectivity, collect topology evidence, and safely optimize my home router, AP, and Wi-Fi setup."

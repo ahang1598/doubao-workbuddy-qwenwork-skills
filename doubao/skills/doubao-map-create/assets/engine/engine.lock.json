@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "package": {
+    "name": "@shan-he/map-create-engine",
+    "version": "0.1.0"
+  },
+  "artifact": "engine.json.gz",
+  "sha256": "1c9742090f6e020f31256b22dea444146ebcaba9465a4f4bdd76488db2aea334",
+  "bytes": 261756
+}

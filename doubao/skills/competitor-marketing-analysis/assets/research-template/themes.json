@@ -1,0 +1,23 @@
+{
+  "version": "research-editorial-v1",
+  "default": "slate",
+  "shared": {
+    "ink": "#241C18", "ink-soft": "#5A4F47", "ink-faint": "#706258",
+    "paper": "#F6F1E7", "paper-2": "#EFE7D8", "card": "#FFFCF6", "line": "#E4D9C8",
+    "good": "#3E6B4F", "bad": "#A03B3B", "bad-tint": "#F6E7E7", "warn": "#87601E",
+    "on-dark": "#FFFCF6", "on-dark-soft": "#E7DCCE"
+  },
+  "palettes": {
+    "wine": {"primary":"#7C1D2E","primary-deep":"#4E101C","primary-soft":"#A9485C","primary-tint":"#F3E3E6","accent":"#B98A4A","accent-ink":"#88602D","accent-soft":"#E7D3AC","accent-tint":"#F5ECDC"},
+    "forest": {"primary":"#1F4D3F","primary-deep":"#123329","primary-soft":"#4E7D6B","primary-tint":"#E6F0EB","accent":"#A58C50","accent-ink":"#796335","accent-soft":"#DCD4B9","accent-tint":"#F0EFE4"},
+    "navy": {"primary":"#163A5F","primary-deep":"#0C2440","primary-soft":"#3F6E9E","primary-tint":"#E7EEF6","accent":"#728C9D","accent-ink":"#476574","accent-soft":"#CDDDE3","accent-tint":"#EAF0F2"},
+    "amber": {"primary":"#6E3B1F","primary-deep":"#47250F","primary-soft":"#A66A3E","primary-tint":"#F5EAE0","accent":"#AD825B","accent-ink":"#795236","accent-soft":"#E4CEB9","accent-tint":"#F4EADF"},
+    "slate": {"primary":"#384852","primary-deep":"#222E36","primary-soft":"#657B87","primary-tint":"#E9EFF1","accent":"#A18A69","accent-ink":"#756044","accent-soft":"#DDD2C0","accent-tint":"#F1ECE3"}
+  },
+  "query_rules": [
+    {"theme":"forest","terms":["敏感肌","天然","可持续","营养","健康","户外"]},
+    {"theme":"navy","terms":["科技","数码","汽车","家电","工业","金融","软件","B2B"]},
+    {"theme":"amber","terms":["食品","咖啡","茶饮","餐饮","家居","文旅"]},
+    {"theme":"wine","terms":["护肤","美妆","抗老","香水","礼赠"]}
+  ]
+}

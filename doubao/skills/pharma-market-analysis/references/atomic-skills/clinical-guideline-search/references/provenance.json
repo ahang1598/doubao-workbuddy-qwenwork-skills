@@ -1,0 +1,57 @@
+{
+  "catalog_id": "Q07",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-clinical-decision-support",
+      "alias": "clinical",
+      "title": "临床循证·豆包",
+      "file": "SKILL.md",
+      "line": 95,
+      "end_line": 96,
+      "quote": "- 优先检索最新中国临床指南、本土共识、国家/学会规范；医学安全主张须同时核对指南、药品说明书、监管或其他权威来源。\n- `full_report` 用 6 列内部 CSV 保留来源和期刊级别：`citation_number,original_title,journal_or_institution,year,url,journal_rank_2025`。新建时先 Read 模板，手动批量写入已有文件前先 Read 当前内容，再 Write；同轮检索结果筛选去重后批量追加，新增记录的 `journal_rank_2025` 先留空。拟纳入文献整理后运行一次 `node scripts/match-journal-rank.js --csv <literature-log.csv> --in-place`，由脚本读取期刊名称并写回该列，同时返回逐条匹配结果，直接用于正文和参考文献。脚本自身先读后写，无需另行 Read 或回读 CSV 获取匹配结果；后续新增需匹配的期刊时再按需执行。过程文件在任务结束后保留。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/350026767106"
+    },
+    {
+      "skill": "xiaohe-clinical-decision-support",
+      "alias": "xclinical",
+      "title": "临床循证·小荷",
+      "file": "SKILL.md",
+      "line": 31,
+      "end_line": 33,
+      "quote": "- 优先检索中国临床指南、本土共识、国家/学会规范；医学安全主张须同时核对指南、药品说明书、监管或其他权威来源。\n- `full_report` 每轮高相关候选必须先写入非空 literature-log CSV，再筛选、精读、写正文或绘图；`quick_answer` 可不建 CSV，但必须提供可点击权威来源。\n- 1-3 份高价值证据要定向读取正文或关键章节；检索与 Fetch 遵守 `evidence-standards.md` 的预算和停止条件。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/349016064514"
+    },
+    {
+      "skill": "doubao-answer-with-medical-evidence",
+      "alias": "patient",
+      "title": "患者循证咨询",
+      "file": "SKILL.md",
+      "line": 57,
+      "end_line": 57,
+      "quote": "3. 读取 [证据与工具](references/evidence-and-tools.md)。临床指南、国家/学会规范和专家共识先直接使用当前工具列表中的 `seed_medical_search` 检索，Query 加入 `filetype:guideline`；涉及药物时也先用 `seed_medical_search` 核对匹配说明书，Query 加入 `filetype:drug`。不使用 `tool_search` 查找或发现 `seed_medical_search`。完成相应的医学检索后，可按问题需要适度使用 `general_search` 补充发布机构官网、监管页、更新版本、正式原文入口或医学检索遗漏的其他权威信息。再用 `scholar_search` 查直接相关的系统综述或关键研究；可以按指南、说明书、监管信息和研究等不同证据目的发起多次聚焦查询，不要求一个 Query 覆盖全部资料。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/358579201282"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "file": "references/article-type-playbooks.md",
+      "line": 61,
+      "end_line": 83,
+      "sha256": "81bff195b639ae679fa17df85480a56088683251c62630136b003f53b0076783"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

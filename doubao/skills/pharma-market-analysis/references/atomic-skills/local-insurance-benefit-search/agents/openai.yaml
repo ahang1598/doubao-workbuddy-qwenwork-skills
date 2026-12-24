@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索地方医保待遇政策"
+  short_description: "按统筹区、险种和年份查询起付线、比例、限额及待遇条件。"

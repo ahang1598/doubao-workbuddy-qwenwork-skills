@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索临床指南与专家共识"
+  short_description: "定位指定疾病/场景的正式指南、共识与实际推荐条文。"

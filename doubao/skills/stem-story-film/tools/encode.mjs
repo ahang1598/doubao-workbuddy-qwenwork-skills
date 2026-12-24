@@ -1,0 +1,73 @@
+// 编码：逐帧 JPEG（f_00000.jpg …）+ WAV → MP4（H.264 + AAC）。
+// 有带 libx264 的 ffmpeg 就用 ffmpeg；没有就在 macOS 上用系统自带的 AVFoundation（encode.swift，第一次用时自动编译并缓存）。
+// 用法：node encode.mjs <framesDir> <fps> <audio.wav|-> <out.mp4> [--bitrate 6000000]
+import { spawnSync } from 'node:child_process';
+import { readdirSync, existsSync, mkdirSync, readFileSync, statSync, rmSync, realpathSync } from 'node:fs';
+import { homedir, platform, tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+
+export function findFfmpeg() {
+  for (const c of [process.env.FFMPEG_PATH, 'ffmpeg', '/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg'].filter(Boolean)) {
+    const r = spawnSync(c, ['-hide_banner', '-encoders'], { encoding: 'utf8', timeout: 10000 });
+    if (r.status === 0 && /libx264/.test(r.stdout)) return c;
+  }
+  return null;
+}
+// macOS：编译 encode.swift（按源码哈希缓存，源码不变就不重编）
+export function swiftEncoder() {
+  if (platform() !== 'darwin') return null;
+  const src = path.join(here, 'encode.swift');
+  const hash = createHash('sha1').update(readFileSync(src)).digest('hex').slice(0, 10);
+  // 编译结果按源码哈希缓存：先找已经编好的，再找能写的地方编（豆包工作这类沙箱里 ~/Library/Caches 可能写不进去，就编到临时目录；不写 skill 目录）
+  // 10-23 由 math-story-film 改名：旧名字下已经编好的也认，新编的放新名字下
+  const dirs = [path.join(homedir(), 'Library/Caches/stem-story-film'), path.join(homedir(), 'Library/Caches/math-story-film'), path.join(homedir(), 'Library/Caches/map-story-film'), path.join(homedir(), 'Library/Caches/vibe-knowledge-film'), path.join(tmpdir(), 'stem-story-film-encoder')];
+  for (const d of dirs) { const b = path.join(d, `encode-${hash}`); if (existsSync(b)) return b; }
+  for (const d of [dirs[0], dirs[dirs.length - 1]]) {
+    try { mkdirSync(d, { recursive: true }); } catch { continue; }
+    const bin = path.join(d, `encode-${hash}`);
+    const r = spawnSync('swiftc', ['-O', '-suppress-warnings', src, '-o', bin], { stdio: 'inherit' });
+    if (r.status === 0 && existsSync(bin)) return bin;
+  }
+  return null;
+}
+
+export function encode({ framesDir, fps, audio, out, bitrate = 6_000_000 }) {
+  const frames = readdirSync(framesDir).filter(f => /^f_\d{5}\.jpg$/.test(f)).sort();
+  const n = frames.length;
+  if (!n) throw new Error(`没有帧：${framesDir}`);
+  if (frames[n - 1] !== `f_${String(n - 1).padStart(5, '0')}.jpg`) throw new Error(`帧不连续（${n} 个文件，最后一个是 ${frames[n - 1]}），先把 frames 渲染完整`);
+  const hasAudio = audio && audio !== '-' && existsSync(audio);
+  mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+  const ff = findFfmpeg();
+  let r;
+  if (ff) {
+    r = spawnSync(ff, ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(framesDir, 'f_%05d.jpg'),
+      ...(hasAudio ? ['-i', audio] : []),
+      '-c:v', 'libx264', '-preset', 'fast', '-b:v', String(bitrate), '-maxrate', String(Math.round(bitrate * 1.5)), '-bufsize', String(bitrate * 2),
+      '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', String(fps * 2),
+      ...(hasAudio ? ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000'] : []), '-movflags', '+faststart', out], { stdio: 'inherit' });
+  } else {
+    const bin = swiftEncoder();
+    if (!bin) throw new Error('没有可用的编码器：装一个带 libx264 的 ffmpeg（或设置 FFMPEG_PATH），macOS 上也可以装 Xcode 命令行工具（xcode-select --install）');
+    r = spawnSync(bin, [framesDir, String(n), String(fps), hasAudio ? audio : '-', out, String(bitrate)], { stdio: 'inherit' });
+  }
+  if (r.status !== 0) throw new Error('编码失败');
+  // 沙箱里（豆包工作、Claude Code）AVFoundation 存文件会在旁边留下一个同样大的 <成片>.sb-xxxx 中间文件，删掉
+  const od = path.dirname(path.resolve(out)), ob = path.basename(out) + '.sb-';
+  for (const f of readdirSync(od)) if (f.startsWith(ob)) try { rmSync(path.join(od, f)); } catch {}
+  return { out, frames: n, seconds: n / fps, mb: +(statSync(out).size / 1e6).toFixed(1), encoder: ff ? 'ffmpeg' : 'AVFoundation' };
+}
+
+const realOf = p => { try { return realpathSync(path.resolve(p)); } catch { return path.resolve(p); } };
+if (process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.meta.url))) {   // 两边都取真实路径比：云电脑上技能目录是软链接
+  const argv = process.argv.slice(2);
+  const i = argv.indexOf('--bitrate');
+  const bitrate = i >= 0 ? Number(argv.splice(i, 2)[1]) : undefined;
+  const [framesDir, fps, audio, out] = argv;
+  if (!out) { console.error('用法：node encode.mjs <framesDir> <fps> <audio.wav|-> <out.mp4> [--bitrate 6000000]'); process.exit(2); }
+  console.log(encode({ framesDir, fps: Number(fps), audio, out, bitrate }));
+}

@@ -28,6 +28,7 @@
 """
 from __future__ import annotations
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import tempfile
 import hashlib
 import json
@@ -283,17 +284,17 @@ def apply(project, source, media):
 
 
 # ---- 造型、版本小节：todo 列出要写的字段，agent 填好后 fill 一次写进 cast 文件，check 查漏 ----
-# 固定段、风格句、变体前缀句、换光句由这里拼（原文同 references/shots/prompt-anatomy.md），agent 只写内容字段。
+# 固定段、风格句、变体前缀句、换光句由这里拼（原文同 references/assets/cast-character-prompts.md 与 cast-scene-prop-prompts.md），agent 只写内容字段。
 
 PLACEHOLDER = re.compile(r'<<[^<>\n]*>>')
 VARIANT = '{{%s}}是同一角色的基础形象，本图仍是同一个人。严格保留其骨相、五官比例、瞳色、肤色、体型与身份标记；只把以下部分换成当前形象：%s。上文没有提到的部分与基础形象一致。'
 RELIGHT = '{{%s}}是同一空间的母版画面。保持空间结构、墙地材质、陈设种类与位置、取景方位完全一致；'
 GUIDE = ('把每个空字符串、空列表填上内容，写完存成 JSON（可以分几个文件），再跑 project.py fill。'
          '「参考·」开头的是解析结果，只读，不用改。资产风格句、风格句从 README.md 复制。'
-         '角色：族裔肤色、骨相照 asset-extraction.md 第 4 节；身份标记一条一个、没有就留空列表；音色照第 5 节；'
-         '易混差异照 asset-extraction.md 第 3 节（和谁像、靠哪两三处拉开）；主体段照 character-sheet.md 第 4 节；造型.变化 只写和默认不同的部分（asset-extraction.md 2.3），跨年龄填 true；'
-         '非人：说话的动物、机器人、精怪本相这类不是人形穿衣的角色填 true，fill 会换成正面、侧面、背面三视图模板（character-sheet.md 第 2 节）。'
-         '场景：锚点物、默认初始状态照 asset-extraction.md 6.2，先看「参考·原文所见」；主体段照 scene-plate.md 第 2 节；'
+         '角色：族裔肤色、骨相照 cast-character-prompts.md 第 3 节；身份标记一条一个、没有就留空列表；音色照第 3 节；'
+         '易混差异照 cast-character-prompts.md 2.2（和谁像、靠哪两三处拉开）；主体段照第 5 节；造型.变化 只写和默认不同的部分（2.1），跨年龄填 true；'
+         '非人：说话的动物、机器人、精怪本相这类不是人形穿衣的角色填 true，fill 会换成正面、侧面、背面三视图模板（cast-character-prompts.md 4.1）。'
+         '场景：锚点物、默认初始状态照 cast-scene-prop-prompts.md 第 1 节，先看「参考·原文所见」；主体段照第 2 节；'
          '版本.光照 写本版本的光源技术句，状态、观感没变就留空，版本.主体段 是本版本完整主体段（光和状态按本版本）。')
 
 
@@ -733,10 +734,11 @@ def digest(d):
     return hashlib.sha256(json.dumps(d, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
 
-def canvas_nodes(project):
+def canvas_nodes(project, include_config=True):
     nodes, cursor = {}, None
+    extra = ['--config'] if include_config else []
     while True:
-        env = jn(project, 'node', 'list', '--full', '--config', '--limit', '100', *(['--cursor', cursor] if cursor else []))
+        env = jn(project, 'node', 'list', '--full', *extra, '--limit', '100', *(['--cursor', cursor] if cursor else []))
         if not env.get('ok'):
             raise SystemExit(json.dumps({'ok': False, 'error': env.get('error')}, ensure_ascii=False))
         data = env['data']
@@ -754,7 +756,11 @@ def canvas_sync(project, mode, force=False, relayout=False, layout_strategy='hor
     state_path = project / SYNC_FILE
     state = json.loads(read_text(state_path)) if state_path.exists() else {}
     items = canvas_items(project)
-    nodes, groups, doc = canvas_view(project)  # node list 一次带回每张卡的内容
+    if mode == 'diff':
+        # diff 只需要节点配置做对比，不必额外冷启动一次 canvas get --full
+        nodes, groups, doc = canvas_nodes(project, include_config=True), [], {}
+    else:
+        nodes, groups, doc = canvas_view(project)  # 并发拉取节点配置与画布文档
     report = {'pushed': [], 'unchanged': [], 'conflicts': [], 'canvas_changed': [], 'missing': [], 'errors': []}
     batch, pending, batch_keys, type_mismatch = [], {}, [], set()
     for it in items:
@@ -835,30 +841,73 @@ def canvas_sync(project, mode, force=False, relayout=False, layout_strategy='hor
         batch.append(entry)
         batch_keys.append(key)
         pending[key] = lh
-    if batch:
-        # 新建和更新的卡一条 node batch 写完：读一次画布、一个事务，要么全写要么都不写
-        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
-            json.dump({'nodes': batch}, f, ensure_ascii=False)
-        try:
-            env = jn(project, 'node', 'batch', '--input-file', f.name)
-        finally:
-            os.unlink(f.name)
-        if env.get('ok'):
-            for n in (env.get('data') or {}).get('nodes') or []:
-                if n['key'] in pending:
-                    state[n['key']] = pending[n['key']]
-                report['pushed'].append(n['key'])
-                if n.get('created'):
-                    nodes[n['key']] = {'key': n['key'], 'nodeId': n.get('nodeId'), 'type': n.get('type')}
-        else:
-            report['errors'].append({'keys': sorted(batch_keys), 'error': (env.get('error') or {}).get('message')})
     if mode == 'push':
         edges = _LAST_CANVAS_EDGES if (relayout and layout_strategy != 'grid') else None
-        report['groups'] = canvas_groups(
-            project, items, state, relayout, (nodes, groups, doc),
+        # 节点与分组优先合进同一次 node batch 事务：只冷启动一次 CLI、读一次画布、提交一次 Patch
+        nodes_for_plan = dict(nodes)
+        for it in items:
+            k = it['key']
+            if k in type_mismatch or k in nodes_for_plan:
+                continue
+            if any(b.get('key') == k for b in batch):
+                nodes_for_plan[k] = {'key': k, 'nodeId': f'__pending__:{k}', 'type': it['type']}
+        plan = _plan_canvas_groups(
+            project, items, state, relayout, (nodes_for_plan, groups, doc),
             skip_keys=type_mismatch, edges=edges, layout_strategy=layout_strategy,
         )
-        write_text(state_path, json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))
+        if plan['error']:
+            # 分组规划冲突时中止本轮写入：不提交节点、不改本地同步记录，画布和状态文件均保持操作前原状
+            report['groups'] = plan['done']
+        else:
+            planned = plan['planned']
+            if batch or planned:
+                if batch or len(planned) > 1:
+                    env = run_node_batch(project, batch, [p['spec'] for p in planned] if planned else None)
+                    if env.get('ok'):
+                        data = env.get('data') or {}
+                        for n in data.get('nodes') or []:
+                            if n['key'] in pending:
+                                state[n['key']] = pending[n['key']]
+                            report['pushed'].append(n['key'])
+                            if n.get('created'):
+                                nodes[n['key']] = {'key': n['key'], 'nodeId': n.get('nodeId'), 'type': n.get('type')}
+                        if planned:
+                            g_raw = data.get('groups')
+                            if isinstance(g_raw, list) and len(g_raw) == len(planned):
+                                group_envs = [{'ok': True, 'data': g} for g in g_raw]
+                            else:
+                                # 兼容仅返回 nodes 的旧 CLI 或 mock：退回逐组 arrange
+                                group_envs = _exec_planned_groups(project, planned, batch_ok=False)
+                            report['groups'] = _finalize_canvas_groups(
+                                project, plan, group_envs, relayout, None, edges, layout_strategy,
+                                nodes_override=nodes,
+                            )
+                        else:
+                            report['groups'] = _finalize_canvas_groups(
+                                project, plan, [], relayout, None, edges, layout_strategy,
+                                nodes_override=nodes,
+                            )
+                    else:
+                        if batch:
+                            report['errors'].append({'keys': sorted(batch_keys), 'error': (env.get('error') or {}).get('message')})
+                        if planned:
+                            err_msg = (env.get('error') or {}).get('message')
+                            report['groups'] = [*plan['done'], {'group': planned[0]['name'], 'action': 'arrange', 'ok': False, 'error': err_msg}]
+                        else:
+                            report['groups'] = plan['done']
+                else:
+                    group_envs = _exec_planned_groups(project, planned, batch_ok=False)
+                    report['groups'] = _finalize_canvas_groups(
+                        project, plan, group_envs, relayout, None, edges, layout_strategy,
+                        nodes_override=nodes,
+                    )
+            else:
+                report['groups'] = _finalize_canvas_groups(
+                    project, plan, [], relayout, None, edges, layout_strategy,
+                    nodes_override=nodes,
+                )
+            if report['pushed'] or (not report['errors'] and all(g.get('ok', True) for g in report.get('groups') or [] if g.get('action') != 'dissolve')):
+                write_text(state_path, json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))
     out = {k: v for k, v in report.items() if v}
     if mode == 'push':
         if report['canvas_changed']:
@@ -1000,19 +1049,24 @@ def episode_group_id(groups, name, member_ids):
 
 
 _LAST_CANVAS_EDGES = {}
+_LAST_CANVAS_URL = None
 
 
-def canvas_view(project):
-    """画布现状：有 key 的节点、分组、文档里每个节点的位置和尺寸（同时缓存 edges 避免重复请求）。"""
-    global _LAST_CANVAS_EDGES
-    nodes = canvas_nodes(project)
-    env = jn(project, 'canvas', 'get', '--full')
+def canvas_view(project, include_config=True):
+    """画布现状：并发拉取有 key 的节点与画布文档，缓存 edges 与 url 避免重复请求。"""
+    global _LAST_CANVAS_EDGES, _LAST_CANVAS_URL
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_nodes = pool.submit(canvas_nodes, project, include_config)
+        f_canvas = pool.submit(jn, project, 'canvas', 'get', '--full')
+        nodes = f_nodes.result()
+        env = f_canvas.result()
     if not env.get('ok'):
         raise SystemExit(json.dumps({'ok': False, 'error': env.get('error')}, ensure_ascii=False))
     data = env.get('data') or {}
     document = data.get('document') or {}
     doc = document.get('nodes') or {}
     _LAST_CANVAS_EDGES = document.get('edges') or {}
+    _LAST_CANVAS_URL = data.get('url')
     return nodes, list(document_groups(doc).values()), doc
 
 
@@ -1216,11 +1270,11 @@ def plan_shot_pipeline(keys, types, nodes, doc, origin_x, origin_y):
 _CURRENT_VIEW = None
 
 
-def arrange_group(project, name, keys, types, group_id, x, y):
-    nodes, doc = _CURRENT_VIEW or (None, None)
+def build_group_spec(name, keys, types, group_id, x, y, view=None):
+    nodes, doc = view or _CURRENT_VIEW or (None, None)
     is_episode = bool(SHOT_GROUP.fullmatch(name))
     is_shots = name == FULL_GROUP or is_episode
-    placements = plan_shot_pipeline(keys, types, nodes, doc, x, y) if (is_episode and nodes and doc) else None
+    placements = plan_shot_pipeline(keys, types, nodes, doc, x, y) if (is_episode and nodes and doc is not None) else None
     if placements is not None:
         spec = {'name': name, 'nodes': placements}
     else:
@@ -1232,6 +1286,24 @@ def arrange_group(project, name, keys, types, group_id, x, y):
             spec['cellWidth'], spec['cellHeight'] = max(w for w, _ in cells), max(h for _, h in cells)
     if group_id:
         spec['groupId'] = group_id
+    return spec
+
+
+def run_node_batch(project, batch_nodes, group_specs=None):
+    payload = {'nodes': list(batch_nodes)}
+    if group_specs:
+        payload['groups'] = list(group_specs)
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False)
+    try:
+        return jn(project, 'node', 'batch', '--input-file', f.name)
+    finally:
+        os.unlink(f.name)
+
+
+def arrange_group(project, name, keys, types, group_id, x, y, *, spec=None):
+    if spec is None:
+        spec = build_group_spec(name, keys, types, group_id, x, y)
     # JSON 走文件：放在命令行里经过 Windows 的 .cmd 包装时，引号会被 cmd.exe 吃掉
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
         json.dump(spec, f, ensure_ascii=False)
@@ -1265,6 +1337,15 @@ def _group_box_estimate(name, keys, types, nodes, doc):
         w, h = shot_frame_size(name, keys, nodes, doc)
         if w != float('inf') and h != float('inf'):
             return w, h
+        # 待建分镜节点（__pending__:*）或画布未返回宽高时，用 _card_size/SLOT 回退算 2D 组框尺寸，避免按 1D 高度低估导致相邻分镜组重叠
+        placements = plan_shot_pipeline(keys, types, nodes, doc, 0, 0)
+        if placements:
+            sizes = {k: _card_size(k, types, nodes, doc) for k in keys}
+            min_x = min(p['x'] for p in placements)
+            min_y = min(p['y'] for p in placements)
+            max_x = max(p['x'] + sizes[p['key']][0] for p in placements)
+            max_y = max(p['y'] + sizes[p['key']][1] for p in placements)
+            return (max_x - min_x) + 2 * GROUP_PADDING, (max_y - min_y) + 2 * GROUP_PADDING
     cols = SHOT_COLUMNS if (name == FULL_GROUP or SHOT_GROUP.fullmatch(name)) else ROW_SLOTS.get(name, ROW_SLOTS_DEFAULT)
     sizes = {k: _card_size(k, types, nodes, doc) for k in keys}
     if not sizes:
@@ -1546,7 +1627,8 @@ def push_shots(project, nodes_file):
     if not (project / '.jimeng/config.json').is_file():
         return {'ok': False, 'error': '先在剧目录用 jimeng-novel init 绑定画布'}
     expected = shot_groups(keys)
-    nodes, groups, _ = canvas_view(project)
+    view = canvas_view(project, include_config=False)
+    nodes, groups, doc = view
     for entry in entries:
         key = entry['key']
         kind = nodes[key].get('type') if key in nodes else entry.get('type')
@@ -1562,14 +1644,55 @@ def push_shots(project, nodes_file):
             episode_group_id(groups, name, {nodes[key]['nodeId'] for key in existing.get(name, [])})
     except ValueError as error:
         return {'ok': False, 'error': str(error)}
-    batch = jn(project, 'node', 'batch', '--input-file', str(nodes_file.resolve()))
+
+    # 预先按本轮节点与现有画布规划分组，将 nodes + groups 合进一次 node batch 事务提交
+    nodes_for_plan = dict(nodes)
+    for entry in entries:
+        k = entry['key']
+        if k not in nodes_for_plan:
+            nodes_for_plan[k] = {'key': k, 'nodeId': f'__pending__:{k}', 'type': entry.get('type')}
+    plan = _plan_canvas_groups(project, [], {}, view=(nodes_for_plan, groups, doc), shot_updates=expected)
+    if plan['error']:
+        return {'ok': False, 'groups': plan['done'], 'hint': '分镜分组规划冲突，处理后重试 canvas shots'}
+    planned = plan['planned']
+    group_specs = [p['spec'] for p in planned] if planned else None
+    batch = run_node_batch(project, entries, group_specs)
     if not batch['ok']:
         return batch
+    batch_data = batch.get('data') or {}
+    for item in batch_data.get('nodes') or []:
+        k, nid = item.get('key'), item.get('nodeId')
+        if k and nid:
+            prev = nodes.get(k) or {}
+            nodes[k] = {**prev, 'key': k, 'nodeId': nid, 'type': item.get('type') or prev.get('type')}
+            doc.setdefault(nid, {'id': nid})
 
-    view = canvas_view(project)
-    nodes, _, _ = view
-    if not set(keys) <= nodes.keys():
-        return {'ok': False, 'error': '分镜已写入，画布尚未读到全部节点；用原清单重试 canvas shots'}
+    # 单事务 node batch 已同步完成排组并带回 groups 结果时，直接本地校验成员，省掉 N 次 group arrange 与末次 canvas get
+    returned_groups = batch_data.get('groups')
+    if planned and isinstance(returned_groups, list) and len(returned_groups) == len(planned):
+        by_name = {g.get('name'): g for g in returned_groups if isinstance(g, dict)}
+        missing = []
+        for name, exp_keys in expected.items():
+            g = by_name.get(name)
+            if not g or not g.get('groupId'):
+                missing.extend(exp_keys)
+                continue
+            member_keys = {m.get('key') for m in (g.get('nodes') or []) if isinstance(m, dict) and m.get('key')}
+            member_ids = {m.get('nodeId') for m in (g.get('nodes') or []) if isinstance(m, dict) and m.get('nodeId')}
+            for k in exp_keys:
+                nid = (nodes.get(k) or {}).get('nodeId')
+                if k not in member_keys and (not nid or nid not in member_ids):
+                    missing.append(k)
+        if missing:
+            return {'ok': False, 'missing': missing, 'hint': '分镜尚未出现在对应集分组，用原清单重试 canvas shots'}
+        return {'ok': True, 'groups': expected, 'url': _LAST_CANVAS_URL, 'batch': batch_data}
+
+    # 兼容不回传 groups 的旧版 CLI 或 mock：沿用原有排组与 canvas get 核对路径
+    if not all(k in nodes and nodes[k].get('nodeId') for k in keys):
+        view = canvas_view(project, include_config=False)
+        nodes, _, _ = view
+        if not set(keys) <= nodes.keys():
+            return {'ok': False, 'error': '分镜已写入，画布尚未读到全部节点；用原清单重试 canvas shots'}
     report = canvas_groups(project, [], {}, view=view, shot_updates=expected)
     if not all(item['ok'] for item in report):
         return {'ok': False, 'groups': report, 'hint': '分镜已写入，处理分组错误后用原清单重试 canvas shots'}
@@ -1585,21 +1708,18 @@ def push_shots(project, nodes_file):
         missing.extend(key for key in keys if nodes[key]['nodeId'] not in member_ids)
     if missing:
         return {'ok': False, 'missing': missing, 'hint': '分镜尚未出现在对应集分组，用原清单重试 canvas shots'}
-    return {'ok': True, 'groups': expected, 'url': checked['data'].get('url'), 'batch': batch['data']}
+    return {'ok': True, 'groups': expected, 'url': checked['data'].get('url'), 'batch': batch_data}
 
 
-def canvas_groups(project, items, state, relayout=False, view=None, shot_updates=None, skip_keys=(),
-                  edges=None, layout_strategy='horizontal-directed-cluster'):
-    """分组：剧本（设定、大纲、各集剧本）、角色、场景；有道具图再加「道具」；分镜按集一组（「第1集分镜」：主干片段 S01→S0N 横排，分镜图挂正上方、局改版挂正下方，本集成片 E01/成片 排最末）；全剧合成 全剧/成片 进「全剧成片」排在各集之后。
-    常规 push 保留已有未变分组的手排位置，仅增量落位新组或原地扩组；传 --layout 时全量整理并在存在跨组连线时调用 CLI 内置 Web SDK 自动流水线布局（layout auto）。"""
-    global _CURRENT_VIEW
-    nodes, groups, doc = view or canvas_view(project)  # 推送开头读到的画布；这次新建的卡已补进 nodes
+def _plan_canvas_groups(project, items, state, relayout=False, view=None, shot_updates=None, skip_keys=(),
+                        edges=None, layout_strategy='horizontal-directed-cluster'):
+    """纯规划阶段：计算各组目标成员、坐标、避碰和 spec，供单事务 node batch 或 group arrange 执行。"""
+    nodes, groups, doc = view or canvas_view(project)
     skip = set(skip_keys)
     managed_keys = {it['key'] for it in items}
     types = {key: node.get('type') for key, node in nodes.items()}
     types.update({it['key']: it['type'] for it in items if it['key'] not in skip})
     group_names = {g['groupId']: g.get('name') for g in groups}
-    # parentId 与分组 children 都能标识已有归属。只允许显式提交的分镜跨组移动。
     parents = {member: g['groupId'] for g in groups for member in g['members']}
     parents.update({nid: card['parentId'] for nid, card in doc.items() if card.get('parentId')})
     wanted = {}
@@ -1607,7 +1727,6 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
         node = nodes.get(it['key'])
         if not (it['key'] not in skip and node and node.get('type') == it['type']):
             continue
-        # 已被用户放进其他自定义组（如「剧本组」「空间调度」「资产检查」）的卡不再强抢，只收散卡与本标准组已有卡
         parent_id = parents.get(node.get('nodeId'))
         if not parent_id or group_names.get(parent_id) == it['group']:
             wanted.setdefault(it['group'], []).append(it['key'])
@@ -1616,7 +1735,6 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
         group = card_groups.get(node.get('type'))
         if not group or key in managed_keys or key in skip or not re.fullmatch(r'cast/[^/]+\.[^/]+', key):
             continue
-        # 续作或直接在画布建的卡可以没有对应 md。只整理散卡和本组已有的卡，保留用户的其他分组。
         card = doc.get(node.get('nodeId'))
         if card and (not card.get('parentId') or group_names.get(card['parentId']) == group):
             wanted.setdefault(group, []).append(key)
@@ -1624,7 +1742,6 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
     for k, n in sorted(nodes.items()):
         if not (k.startswith(('cast/', 'prop/')) and k not in managed_keys and k not in skip and n.get('type') == 'image'):
             continue
-        card = doc.get(n.get('nodeId'))
         parent_id = parents.get(n.get('nodeId'))
         if not parent_id or group_names.get(parent_id) == '道具':
             props.append(k)
@@ -1642,10 +1759,8 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
     wanted.update(shot_wanted)
     ours = {k for keys in wanted.values() for k in keys}
     ours_ids = {nodes[k].get('nodeId') for k in ours if k in nodes}
-    # 我们的分组：名字是这几组之一（分镜删光后留下的空「第N集分镜」也算），成员都是我们的节点
     mine = [g for g in groups if (g.get('name') in wanted or SHOT_GROUP.fullmatch(g.get('name') or ''))
             and set(g.get('members') or []) <= ours_ids]
-    # 先确定实际会移动的分镜和组 ID。保留下来的同名组、自定义组也要占位。
     targets = {}
     for name, keys in episodes.items():
         if shot_updates is not None and name not in shot_updates:
@@ -1653,18 +1768,31 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
         try:
             group_id = episode_group_id(groups, name, {nodes[key]['nodeId'] for key in keys})
         except ValueError as error:
-            return [{'group': name, 'action': 'arrange', 'ok': False, 'error': str(error)}]
+            return {'error': True, 'done': [{'group': name, 'action': 'arrange', 'ok': False, 'error': str(error)}], 'planned': []}
         submitted = set((shot_updates or {}).get(name, ()))
         members = [key for key in keys if key in submitted or parents.get(nodes[key]['nodeId']) in (None, group_id)]
         targets[name] = (group_id, members)
-    done, keep = [], {}
+    done, keep, empty_to_dissolve = [], {}, []
     for g in mine:
         name = g.get('name')
         if name in wanted and name not in keep:
             keep[name] = g['groupId']
-        elif shot_updates is None and name not in episodes and not g.get('members'):  # 空分组 group arrange 管不到；有成员的旧分组，成员被移走后 CLI 自动删
-            env = jn(project, 'group', 'dissolve', '--group-id', g['groupId'])
-            done.append({'group': name, 'action': 'dissolve', 'ok': env.get('ok')})
+        elif shot_updates is None and name not in episodes and not g.get('members'):
+            empty_to_dissolve.append((name, g['groupId']))
+    # 先校验全部目标分组是否存在同名外部组冲突，再执行任何画布清理或状态更新
+    precheck_columns = (tuple(shot_wanted),) if shot_updates is not None else (*GROUP_COLUMNS, tuple(shot_wanted))
+    for group_names_in_column in precheck_columns:
+        for name in group_names_in_column:
+            if name not in wanted:
+                continue
+            if shot_updates is not None and name not in shot_updates:
+                continue
+            if name not in targets and keep.get(name) is None and name in group_names.values():
+                return {
+                    'error': True,
+                    'done': [{'group': name, 'action': 'arrange', 'ok': False, 'error': '同名分组含有其他节点，请先区分组名'}],
+                    'planned': [],
+                }
     mine_ids = {g['groupId'] for g in mine}
     unmanaged_root_map = {}
     for gid, v in doc.items():
@@ -1681,10 +1809,8 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
         moving = {gid for gid, _ in targets.values() if gid is not None}
         moving.update(nodes[key]['nodeId'] for _, members in targets.values() for key in members)
         roots = {nid: box for nid, frame in doc.items() if nid not in parents and (box := _node_box(frame)) is not None}
-        # 非目标集（含全剧成片）只提供位置，即使同名组有手工备注也不参与写入。
         fixed = {name: root_frames(nodes, roots, parents, keys) for name, keys in shot_wanted.items()
                  if name not in shot_updates}
-        # 从上游节点当前所在的组框起算，也支持没落过本地 md 的续作。
         upstream = [key for key, node in nodes.items()
                     if key.startswith(('cast/', 'prop/', 'story/')) or node.get('type') in ('role', 'scene')]
         frames = root_frames(nodes, roots, parents, upstream)
@@ -1699,7 +1825,6 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
     else:
         if relayout or 'layout_origin' not in state:
             if downstream_unmanaged:
-                # 若存在被我方托管组连线指向的下游自定义组，绝不把上游资产反推到其右侧；优先保持在原有起点区域并 2D 避碰
                 existing_boxes = [b for gid in mine_ids if (b := _node_box(doc.get(gid)))]
                 state['layout_origin'] = [
                     min((b['x'] for b in existing_boxes), default=0.0),
@@ -1710,7 +1835,6 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
                 state['layout_origin'] = [right_edge + FRAME_GAP, 0]
         x, top = state['layout_origin']
         columns = (*GROUP_COLUMNS, tuple(shot_wanted))
-    # 增量模式追踪已有未变分组与未托管外部框，防止新组或扩组与其重叠
     live_managed_boxes = {}
     for gid in mine_ids:
         b = _node_box(doc.get(gid))
@@ -1719,112 +1843,178 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
     managed_by_name = {}
     managed_group_ids = []
     doc_after = dict(doc)
-    prev_view = _CURRENT_VIEW
-    _CURRENT_VIEW = (nodes, doc)
-    try:
-        for group_names_in_column in columns:
-            column = [name for name in group_names_in_column if name in wanted]
-            if not column:
+    planned = []
+    planned_boxes = dict(live_managed_boxes)
+    for group_names_in_column in columns:
+        column = [name for name in group_names_in_column if name in wanted]
+        if not column:
+            continue
+        right, y = x, top
+        for name in column:
+            keys = wanted[name]
+            if name in fixed:
+                y = max([y] + [f['y'] + f['h'] + FRAME_GAP for f in fixed[name]])
                 continue
-            right, y = x, top
-            for name in column:
-                keys = wanted[name]
-                if name in fixed:
-                    y = max([y] + [f['y'] + f['h'] + FRAME_GAP for f in fixed[name]])
+            group_id = keep.get(name)
+            if name in targets:
+                group_id, keys = targets[name]
+                if not keys:
                     continue
-                group_id = keep.get(name)
-                if name in targets:
-                    group_id, keys = targets[name]
-                    if not keys:
-                        continue
-                elif group_id is None and name in group_names.values():
-                    done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': '同名分组含有其他节点，请先区分组名'})
-                    return done
-                group_doc = doc.get(group_id) if group_id else None
-                # 优先读取已被本轮前置分组推开后的实时坐标，避免用运行初的旧 doc 覆盖
-                group_box = live_managed_boxes.get(group_id) or (_node_box(group_doc) if group_doc is not None else None)
-                target_member_ids = {nodes[k]['nodeId'] for k in keys if k in nodes}
-                existing_member_ids = set(group_doc.get('children') or []) if isinstance(group_doc, dict) else None
-                # 增量保护：非 --layout 且成员集合未变时，跳过重排以完整保留用户手排的分组与卡片位置。
-                if not relayout and shot_updates is None and group_box is not None and existing_member_ids == target_member_ids:
-                    managed_group_ids.append(group_id)
-                    managed_by_name[name] = group_id
-                    live_managed_boxes[group_id] = group_box
-                    right = max(right, group_box['x'] + group_box['w'])
-                    y = max(y, group_box['y'] + group_box['h'] + FRAME_GAP)
-                    continue
-                if shot_updates is not None:
-                    # 已有分集组被用户手挪过时，优先在原地扩组；若原地会撞到障碍物（含同批刚排好的组）再退回避碰落位
-                    width, height = shot_frame_size(name, keys, nodes, doc)
-                    if group_box is not None and width != float('inf'):
-                        cand = {'x': group_box['x'], 'y': group_box['y'], 'w': width, 'h': height}
-                        other_roots = [b for nid, f in doc.items() if nid not in parents and nid not in moving and (b := _node_box(f))]
-                        other_roots.extend(b for k, b in live_managed_boxes.items() if k != group_id and k in managed_group_ids)
-                        if not any(_boxes_overlap(cand, o) for o in other_roots):
-                            gx, gy = group_box['x'], group_box['y']
-                        else:
-                            if obstacles:
-                                y = free_shot_y(x, y, width, height, obstacles)
-                            gx, gy = x, y
+            elif group_id is None and name in group_names.values():
+                done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': '同名分组含有其他节点，请先区分组名'})
+                return {'error': True, 'done': done, 'planned': []}
+            group_doc = doc.get(group_id) if group_id else None
+            group_box = planned_boxes.get(group_id) or (_node_box(group_doc) if group_doc is not None else None)
+            target_member_ids = {nodes[k]['nodeId'] for k in keys if k in nodes}
+            existing_member_ids = set(group_doc.get('children') or []) if isinstance(group_doc, dict) else None
+            if not relayout and shot_updates is None and group_box is not None and existing_member_ids == target_member_ids:
+                managed_group_ids.append(group_id)
+                managed_by_name[name] = group_id
+                live_managed_boxes[group_id] = group_box
+                planned_boxes[group_id] = group_box
+                right = max(right, group_box['x'] + group_box['w'])
+                y = max(y, group_box['y'] + group_box['h'] + FRAME_GAP)
+                continue
+            est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
+            if shot_updates is not None:
+                width, height = shot_frame_size(name, keys, nodes, doc)
+                if group_box is not None and width != float('inf'):
+                    cand = {'x': group_box['x'], 'y': group_box['y'], 'w': width, 'h': height}
+                    other_roots = [b for nid, f in doc.items() if nid not in parents and nid not in moving and (b := _node_box(f))]
+                    other_roots.extend(b for k, b in planned_boxes.items() if k != group_id and k in managed_group_ids)
+                    if not any(_boxes_overlap(cand, o) for o in other_roots):
+                        gx, gy = group_box['x'], group_box['y']
                     else:
                         if obstacles:
                             y = free_shot_y(x, y, width, height, obstacles)
                         gx, gy = x, y
-                elif not relayout and group_box is not None:
-                    est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
-                    cand = {'x': group_box['x'], 'y': group_box['y'], 'w': est_w, 'h': est_h}
-                    if any(_boxes_overlap(cand, lock) for lock in unmanaged_root_boxes):
-                        other_obs = [*unmanaged_root_boxes, *(b for k, b in live_managed_boxes.items() if k != group_id)]
-                        gx, gy = _find_free_origin(x, y, est_w, est_h, other_obs)
-                    else:
-                        gx, gy = group_box['x'], group_box['y']
-                elif not relayout:
-                    # 增量新建组：针对所有已有托管组和未托管外部节点做 2D 避碰，绝不撞在手排组或后续组上
-                    est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
-                    other_obs = [*unmanaged_root_boxes, *(b for k, b in live_managed_boxes.items() if k != group_id)]
+                else:
+                    if obstacles:
+                        y = free_shot_y(x, y, width, height, obstacles)
+                    gx, gy = x, y
+            elif not relayout and group_box is not None:
+                cand = {'x': group_box['x'], 'y': group_box['y'], 'w': est_w, 'h': est_h}
+                if any(_boxes_overlap(cand, lock) for lock in unmanaged_root_boxes):
+                    other_obs = [*unmanaged_root_boxes, *(b for k, b in planned_boxes.items() if k != group_id)]
                     gx, gy = _find_free_origin(x, y, est_w, est_h, other_obs)
-                elif downstream_unmanaged:
-                    # 下游有自定义组时在上方/左侧原地重排并做 2D 避碰：若纵向叠放撞到下方自定义组，优先顺延到右侧新列
-                    est_w, est_h = _group_box_estimate(name, keys, types, nodes, doc)
-                    placed_obs = [*unmanaged_root_boxes, *(live_managed_boxes[k] for k in managed_group_ids if k in live_managed_boxes)]
-                    cand = {'x': float(x), 'y': float(y), 'w': est_w, 'h': est_h}
-                    if any(_boxes_overlap(cand, o) for o in placed_obs):
-                        cand_right = {'x': float(right + FRAME_GAP), 'y': float(top), 'w': est_w, 'h': est_h}
-                        if not any(_boxes_overlap(cand_right, o) for o in placed_obs):
-                            gx, gy = cand_right['x'], cand_right['y']
-                        else:
-                            gx, gy = _find_free_origin(x, y, est_w, est_h, placed_obs)
+                else:
+                    gx, gy = group_box['x'], group_box['y']
+            elif not relayout:
+                other_obs = [*unmanaged_root_boxes, *(b for k, b in planned_boxes.items() if k != group_id)]
+                gx, gy = _find_free_origin(x, y, est_w, est_h, other_obs)
+            elif downstream_unmanaged:
+                placed_obs = [*unmanaged_root_boxes, *(planned_boxes[k] for k in managed_group_ids if k in planned_boxes)]
+                cand = {'x': float(x), 'y': float(y), 'w': est_w, 'h': est_h}
+                if any(_boxes_overlap(cand, o) for o in placed_obs):
+                    cand_right = {'x': float(right + FRAME_GAP), 'y': float(top), 'w': est_w, 'h': est_h}
+                    if not any(_boxes_overlap(cand_right, o) for o in placed_obs):
+                        gx, gy = cand_right['x'], cand_right['y']
                     else:
-                        gx, gy = x, y
+                        gx, gy = _find_free_origin(x, y, est_w, est_h, placed_obs)
                 else:
                     gx, gy = x, y
-                env = arrange_group(project, name, keys, types, group_id, gx, gy)
-                if not env.get('ok'):
-                    # 下一组接在这一组的框后面，这组没排成就停；重跑 push 会接着排
-                    done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': (env.get('error') or {}).get('message')})
-                    return done
-                d = env.get('data') or {}
-                gid = d.get('groupId') or group_id
-                f = d['frame']
-                new_box = {'x': float(f['x']), 'y': float(f['y']), 'w': float(f['width']), 'h': float(f['height'])}
-                if gid:
-                    managed_group_ids.append(gid)
-                    managed_by_name[name] = gid
-                    live_managed_boxes[gid] = new_box
-                    doc_after[gid] = {**(doc_after.get(gid) or {}), 'children': list(target_member_ids)}
-                    # 若增量扩组撞到了旁边未变的托管组，顺滑推开碰撞的下游托管组（对齐 Web pushCollidingSiblings）
-                    if not relayout and shot_updates is None:
-                        _push_colliding_managed(project, gid, new_box, live_managed_boxes, list(live_managed_boxes.keys()), unmanaged_root_boxes)
-                if d.get('changed') or (shot_updates and name in shot_updates):
-                    action = 'create' if d.get('created') else 'arrange'
-                    done.append({'group': name, 'groupId': gid, 'action': action, 'keys': len(keys), 'ok': True})
-                right = max(right, new_box['x'] + new_box['w'])
-                y = max(y, new_box['y'] + new_box['h'] + FRAME_GAP)
-            x = max(x, right + FRAME_GAP)
-    finally:
-        _CURRENT_VIEW = prev_view
-    # 仅在显式 --layout 且存在跨组依赖边、且不覆盖外部未托管节点时调用 Web SDK 有向流水线自动布局。
-    # 仅把「剧本 + 存在跨组连线的组」送进 SDK（排除全剧成片与无边道具/分集，防止被拽到最左），再做语义顺序兜底。
+            else:
+                gx, gy = x, y
+            spec = build_group_spec(name, keys, types, group_id, gx, gy, view=(nodes, doc))
+            planned.append({
+                'name': name, 'keys': keys, 'types': types, 'group_id': group_id,
+                'gx': gx, 'gy': gy, 'spec': spec,
+                'target_member_keys': list(keys),
+            })
+            v_gid = group_id or f'__planned__:{name}'
+            v_box = {'x': float(gx), 'y': float(gy), 'w': float(est_w), 'h': float(est_h)}
+            managed_group_ids.append(v_gid)
+            planned_boxes[v_gid] = v_box
+            right = max(right, v_box['x'] + v_box['w'])
+            y = max(y, v_box['y'] + v_box['h'] + FRAME_GAP)
+        x = max(x, right + FRAME_GAP)
+    return {
+        'error': False,
+        'done': done,
+        'planned': planned,
+        'empty_to_dissolve': empty_to_dissolve,
+        'nodes': nodes,
+        'doc': doc,
+        'doc_after': doc_after,
+        'live_managed_boxes': live_managed_boxes,
+        'managed_by_name': managed_by_name,
+        'managed_group_ids': [gid for gid in managed_group_ids if not str(gid).startswith('__planned__:')],
+        'unmanaged_root_boxes': unmanaged_root_boxes,
+        'has_unmanaged_roots': has_unmanaged_roots,
+    }
+
+
+def _exec_planned_groups(project, planned, batch_ok=True):
+    """执行规划好的分组列表：多组优先走单事务 node batch（nodes=[]），单组直接走 group arrange。"""
+    if not planned:
+        return []
+    if batch_ok and len(planned) > 1:
+        env = run_node_batch(project, [], [p['spec'] for p in planned])
+        if not env.get('ok'):
+            return [env]
+        g_raw = (env.get('data') or {}).get('groups')
+        if isinstance(g_raw, list) and len(g_raw) == len(planned):
+            return [{'ok': True, 'data': g} for g in g_raw]
+    out = []
+    for p in planned:
+        env = arrange_group(project, p['name'], p['keys'], p['types'], p['group_id'], p['gx'], p['gy'], spec=p.get('spec'))
+        out.append(env)
+        if not env.get('ok'):
+            break
+    return out
+
+
+def _finalize_canvas_groups(project, plan, group_envs, relayout=False, shot_updates=None,
+                            edges=None, layout_strategy='horizontal-directed-cluster', nodes_override=None):
+    done = list(plan['done'])
+    if plan['error']:
+        return done
+    nodes = nodes_override if nodes_override is not None else plan['nodes']
+    doc_after = dict(plan['doc_after'])
+    live_managed_boxes = dict(plan['live_managed_boxes'])
+    managed_by_name = dict(plan['managed_by_name'])
+    managed_group_ids = list(plan['managed_group_ids'])
+    unmanaged_root_boxes = plan['unmanaged_root_boxes']
+    has_unmanaged_roots = plan['has_unmanaged_roots']
+    arranged_gids = []
+    for p, env in zip(plan['planned'], group_envs):
+        name = p['name']
+        if not env.get('ok'):
+            done.append({'group': name, 'action': 'arrange', 'ok': False, 'error': (env.get('error') or {}).get('message')})
+            return done
+        d = env.get('data') or {}
+        gid = d.get('groupId') or p['group_id']
+        f = d['frame']
+        new_box = {'x': float(f['x']), 'y': float(f['y']), 'w': float(f['width']), 'h': float(f['height'])}
+        if gid:
+            if gid not in managed_group_ids:
+                managed_group_ids.append(gid)
+            managed_by_name[name] = gid
+            live_managed_boxes[gid] = new_box
+            member_ids = [nodes[k]['nodeId'] for k in p['target_member_keys'] if k in nodes and nodes[k].get('nodeId')]
+            doc_after[gid] = {**(doc_after.get(gid) or {}), 'children': member_ids}
+            arranged_gids.append(gid)
+        if d.get('changed') or (shot_updates and name in shot_updates):
+            action = 'create' if d.get('created') else 'arrange'
+            done.append({'group': name, 'groupId': gid, 'action': action, 'keys': len(p['keys']), 'ok': True})
+    if len(group_envs) < len(plan['planned']):
+        return done
+    # 主批次节点与分组全部确认成功后再清理空分组，避免 batch 失败时提前破坏画布状态
+    for name, gid in plan.get('empty_to_dissolve') or []:
+        env = jn(project, 'group', 'dissolve', '--group-id', gid)
+        entry = {'group': name, 'groupId': gid, 'action': 'dissolve', 'ok': bool(env.get('ok'))}
+        if not env.get('ok'):
+            err = (env.get('error') or {}).get('message')
+            if err:
+                entry['error'] = err
+        else:
+            live_managed_boxes.pop(gid, None)
+        done.append(entry)
+    if not relayout and shot_updates is None:
+        for gid in arranged_gids:
+            if gid in live_managed_boxes:
+                _push_colliding_managed(project, gid, live_managed_boxes[gid], live_managed_boxes,
+                                        list(live_managed_boxes.keys()), unmanaged_root_boxes)
     if relayout and shot_updates is None and layout_strategy != 'grid' and not has_unmanaged_roots:
         linked_gids = _group_edge_owners(managed_group_ids, doc_after, edges)
         if linked_gids:
@@ -1845,6 +2035,26 @@ def canvas_groups(project, items, state, relayout=False, view=None, shot_updates
                     done.append({'group': '*', 'action': 'layout_auto_skipped', 'strategy': layout_strategy,
                                  'warning': (auto_env.get('error') or {}).get('message'), 'ok': True})
     return done
+
+
+def canvas_groups(project, items, state, relayout=False, view=None, shot_updates=None, skip_keys=(),
+                  edges=None, layout_strategy='horizontal-directed-cluster'):
+    """分组：剧本（设定、大纲、各集剧本）、角色、场景；有道具图再加「道具」；分镜按集一组（「第1集分镜」：主干片段 S01→S0N 横排，分镜图挂正上方、局改版挂正下方，本集成片 E01/成片 排最末）；全剧合成 全剧/成片 进「全剧成片」排在各集之后。
+    常规 push 保留已有未变分组的手排位置，仅增量落位新组或原地扩组；多组排布优先合并为单次 node batch 事务；传 --layout 时全量整理并在存在跨组连线时调用 CLI 内置 Web SDK 自动流水线布局（layout auto）。"""
+    global _CURRENT_VIEW
+    resolved_view = view or canvas_view(project)
+    prev_view = _CURRENT_VIEW
+    _CURRENT_VIEW = (resolved_view[0], resolved_view[2])
+    try:
+        plan = _plan_canvas_groups(
+            project, items, state, relayout, resolved_view, shot_updates, skip_keys, edges, layout_strategy,
+        )
+        if plan['error']:
+            return plan['done']
+        group_envs = _exec_planned_groups(project, plan['planned'], batch_ok=True)
+        return _finalize_canvas_groups(project, plan, group_envs, relayout, shot_updates, edges, layout_strategy)
+    finally:
+        _CURRENT_VIEW = prev_view
 
 
 def main():

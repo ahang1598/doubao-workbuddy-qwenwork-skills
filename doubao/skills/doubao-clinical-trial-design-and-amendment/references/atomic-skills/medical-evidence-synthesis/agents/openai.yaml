@@ -1,0 +1,3 @@
+interface:
+  display_name: "综合多来源证据与解释冲突"
+  short_description: "对齐可比维度，综合一致点、分歧与证据边界。，保留事实来源、任务边界与必要待核信息。"

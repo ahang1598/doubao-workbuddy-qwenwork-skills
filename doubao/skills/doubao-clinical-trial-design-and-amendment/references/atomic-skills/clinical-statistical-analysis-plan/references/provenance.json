@@ -1,0 +1,23 @@
+{
+  "created": "2026-11-17",
+  "version": "0.1.1-task-visualization.20261117",
+  "sourceGuide": "references/sources.md",
+  "rendererCheckersCopiedFrom": "answer-interactive-visualization@1.1.1-inline-renderer.20261112",
+  "checkerFiles": {
+    "check_renderer.py": {
+      "bytes": 11331,
+      "sha256": "3c95a785661a7ad5b49a303ff4df53f5efe92b1f1578b70fb602b463f4f58035"
+    },
+    "check_output.py": {
+      "bytes": 2043,
+      "sha256": "4ecb720080966d5200c38a6129d2ee95eef040584b527443e29a9ff8ef67e336"
+    }
+  },
+  "notOfficialEndorsement": true,
+  "localUpdates": [
+    {
+      "version": "0.1.1-task-visualization.20261117",
+      "scope": "Task- and instruction-dependent visualizations; text-only remains valid; renderer check required only after inline selection."
+    }
+  ]
+}

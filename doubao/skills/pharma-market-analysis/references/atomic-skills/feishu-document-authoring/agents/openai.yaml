@@ -1,0 +1,3 @@
+interface:
+  display_name: "创建与更新飞书云文档"
+  short_description: "把已有内容写成可独立阅读、可追溯的飞书云文档，并安全更新指定范围。 保留真实工具和交付边界。"

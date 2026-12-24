@@ -1,0 +1,19 @@
+{
+ "title": "风格卡一览·第三批",
+ "subtitle": "教具、体育、像素、音效",
+ "form": "explain",
+ "look": "toy3d",
+ "bpm": 104,
+ "voice": false,
+ "scenes": [
+  { "shot": "card", "type": "title", "title": "第三批积木", "subtitle": "教具、体育、像素游戏、音效", "kicker": "风格卡一览", "dur": 3 },
+  { "shot": "card", "type": "words", "words": ["拍拍手", "跺跺脚", "【一起来】"], "beat": 0.58, "sub": "歌谣：一句一拍" , "sfx": [{ "at": 0.3, "kind": "clap" }, { "at": 0.9, "kind": "clap" }, { "at": 1.5, "kind": "clap" }] },
+  { "shot": "free", "id": "aids", "dur": 6, "sfx": [{ "at": 1.0, "kind": "click" }, { "at": 3.0, "kind": "ding" }] },
+  { "shot": "free", "id": "sports", "dur": 6, "sfx": [{ "at": 0.3, "kind": "whistle" }] },
+  { "shot": "free", "id": "game", "dur": 6, "sfx": [{ "at": 2.0, "kind": "coin" }, { "at": 4.2, "kind": "correct" }] },
+  { "shot": "free", "id": "toys", "dur": 5, "sfx": [{ "at": 1.2, "kind": "pop" }] },
+  { "shot": "card", "type": "poem", "title": "咏鹅", "author": "骆宾王", "verses": ["鹅，鹅，鹅，", "曲项向天歌。", "白毛浮绿水，", "红掌拨清波。"], "layout": "h" },
+  { "shot": "card", "type": "steps", "title": "过马路三步", "items": ["一停", "二看", "三通过"], "dur": 4.5 },
+  { "shot": "card", "type": "summary", "items": ["先选风格卡", "换一套配色", "实在没有再自己定"], "dur": 4 }
+ ]
+}

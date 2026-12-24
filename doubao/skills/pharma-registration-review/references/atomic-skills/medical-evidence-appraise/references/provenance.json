@@ -1,0 +1,54 @@
+{
+  "catalog_id": "E04",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "alias": "interpret",
+      "title": "医学文献解读",
+      "file": "references/article-type-playbooks.md",
+      "line": 5,
+      "end_line": 9,
+      "quote": "先沿原文章节和论证顺序理解内容，再选择一个主类型；确有交叉设计时补一个次类型。只检查与当前文章有关的项目，不要求逐项输出，也不得把下列“阅读重点、质量评价、避免误读”直接复制成文档标题。\n\n## 医学解读的共同坐标\n\n无论文章类型如何，先把结论放回它真正适用的医学语境：研究对象与临床场景、疾病阶段和基线风险、干预/暴露与比较对象、结局及时间窗、效应大小与不确定性、获益与伤害、实施条件与外推边界。写作时根据文章重点自然展开，不另做固定清单。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353071110146"
+    },
+    {
+      "skill": "doubao-medical-literature-search",
+      "alias": "lit",
+      "title": "文献检索·豆包",
+      "file": "references/evidence-sources-and-appraisal.md",
+      "line": 152,
+      "end_line": 158,
+      "quote": "## 5. 证据评价与 Oxford CEBM 2009 分级\n\n正式文档需要展示研究证据级别时统一使用 Oxford CEBM 2009；聊天 Quick Answer 和最终产物入口回复不展开该分级或分级说明。按临床问题类型使用 Oxford 原表；治疗/预防/病因/伤害问题可快速参照：\n\n### 研究价值判断\n\nOxford CEBM 2009 描述研究设计层级，期刊级别描述发表载体；两者都不能替代对当前检索问题的具体研究价值判断。筛选和利用关键研究时，将以下六个维度作为方法层思维，不计算总分、不设置固定权重，也不要求在正文逐项列成表格：",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/350229525506"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-interpretation",
+      "file": "references/article-type-playbooks.md",
+      "line": 1,
+      "end_line": 191,
+      "sha256": "81bff195b639ae679fa17df85480a56088683251c62630136b003f53b0076783"
+    },
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/evidence-sources-and-appraisal.md",
+      "line": 152,
+      "end_line": 198,
+      "sha256": "edff82554b1b70132638dd91ae92d2cf6e33c8c56764cdb1b23cd2afdc51e357"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

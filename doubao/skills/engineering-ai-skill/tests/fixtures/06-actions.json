@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "synthetic-detail-Q17",
+      "read_status": "verified",
+      "kind": "synthetic"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "length",
+      "value": "12.60",
+      "unit": "m",
+      "state": "Confirmed",
+      "sources": [
+        "s1"
+      ],
+      "semantics": {
+        "axis": "none",
+        "frame": "none",
+        "extent": "not_applicable",
+        "component_id": "SYN-X",
+        "revision": "R-A",
+        "quantity_kind": "length",
+        "role": "length"
+      }
+    }
+  ],
+  "calculations": [],
+  "categories": {
+    "civil": "Civil",
+    "lighting": "Lighting",
+    "drainage": "Drainage"
+  },
+  "items": [
+    {
+      "id": "A1",
+      "name": "Synthetic component A1",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "remove",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "length",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "same-J4",
+        "revision": "R-A"
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Synthetic component A2",
+      "category": "civil",
+      "component_id": "SYN-X",
+      "scope": "zone-A",
+      "activity": "transport",
+      "measure_rule": "synthetic-rule-R1",
+      "quantity_node": "length",
+      "source_key": {
+        "source_id": "s1",
+        "object_id": "same-J4",
+        "revision": "R-A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商消费手帐"
+  short_description: "识别订单所属平台，在已支持范围内用真实记录制作消费回看、日历与计划"
+  default_prompt: "使用 $ecommerce-consumption-journal，先识别订单平台，再用真实订单与商品图片制作可离线回看的消费手帐；不支持的平台直接说明。"

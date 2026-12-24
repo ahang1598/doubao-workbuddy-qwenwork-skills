@@ -1,0 +1,13 @@
+{
+  "format": "poster",
+  "title": "（替换：图名，如“张骞出使西域路线图”）",
+  "subtitle": "（替换：一句说明）",
+  "kind": "journey",
+  "theme": "ink",
+  "person": { "name": "（替换：主角）", "token": "（一个字）", "color": "red" },
+  "refs": ["（替换：史料出处，书名·卷次）"],
+  "scenes": [
+    { "type": "map", "go": ["p1", "p2", "p3"], "key": ["p1", "p3"],
+      "notes": [{ "at": "p2", "text": "（12 字以内）" }] }
+  ]
+}

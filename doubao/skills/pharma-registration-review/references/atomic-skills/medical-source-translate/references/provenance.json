@@ -1,0 +1,58 @@
+{
+  "catalog_id": "E09",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-translation",
+      "alias": "trans",
+      "title": "医学翻译",
+      "file": "SKILL.md",
+      "line": 62,
+      "end_line": 70,
+      "quote": "## 3. 分段忠实翻译\n\n按原文结构和顺序翻译，必须保持：\n\n- 数字、范围、单位、日期、剂量、给药途径和频次；\n- 分期、分级、侧别、阳性/阴性、存在/缺如；\n- 否定、可能性、因果、比较、时间先后和条件限制；\n- 疾病、解剖、术式、药物、检查、终点和统计学术语；\n- 表格行列、图题图注和图中可读文字；",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/353066512642"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-translation",
+      "file": "references/translation-quality.md",
+      "line": 1,
+      "end_line": 89,
+      "sha256": "fe744409bc079f353e40b7f6e126387b5acd4eca1f743d006e6bb06bb5bf899b"
+    },
+    {
+      "skill": "doubao-medical-literature-translation",
+      "file": "references/text-type-rules.md",
+      "line": 1,
+      "end_line": 41,
+      "sha256": "f72814555fab3911ded0516fb9103f3553a1b30544348626880371e5147181c8"
+    },
+    {
+      "skill": "doubao-medical-literature-translation",
+      "file": "references/pdf-routing.md",
+      "line": 1,
+      "end_line": 36,
+      "sha256": "cc5ab200b5f377580ba4e6b5e0eb9dfc1d0e54bf18787fca7e452f01cad4e0b1"
+    },
+    {
+      "skill": "doubao-medical-literature-translation",
+      "file": "references/zh-en-academic.md",
+      "line": 1,
+      "end_line": 79,
+      "sha256": "c0a579aca2b260b641253ebac39ac9b609d48f301dca1f2501ad53e1b8ca1336"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

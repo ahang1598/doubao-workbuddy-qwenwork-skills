@@ -1,0 +1,54 @@
+{
+  "catalog_id": "E01",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "alias": "lit",
+      "title": "文献检索·豆包",
+      "file": "references/core-workflow.md",
+      "line": 93,
+      "end_line": 99,
+      "quote": "## 3. 选择问题框架\n\n- 治疗、管理、预防问题：用 PICO/PICOTS。\n- 病因、危险因素、暴露问题：用 PECO。\n- 诊断问题：写清目标疾病、待评价检查、参考标准和诊断性能指标。\n- 领域/热点/范围综述：用 PCC（Population, Concept, Context）。\n- 论文写作：用“研究问题 + 论文段落用途 + 需要支撑的论点”。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/350229525506"
+    },
+    {
+      "skill": "xiaohe-medical-literature-search",
+      "alias": "xlit",
+      "title": "文献检索·小荷",
+      "file": "references/core-workflow.md",
+      "line": 67,
+      "end_line": 75,
+      "quote": "## 4. 关键词扩展\n\n每个子问题都做中英文扩展：\n\n- 疾病：中文名、英文名、缩写、旧称、分型、严重程度、MeSH/Emtree 近似词。\n- 症状/体征：同义词、常见描述、鉴别诊断方向。\n- 药物：通用名、商品名、靶点、药物类别、中英文名、适应证。\n- 干预/检查：技术名、别名、设备/方法名、路径或策略名。\n- 结局：临床终点、替代终点、安全事件、患者报告结局、诊断指标。",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/348848642562"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/core-workflow.md",
+      "line": 93,
+      "end_line": 103,
+      "sha256": "a353e1e4830201cf1746e9dedcaaeadf29add39fb127b21b4f362f8439b0b2f3"
+    },
+    {
+      "skill": "doubao-medical-literature-search",
+      "file": "references/core-workflow.md",
+      "line": 104,
+      "end_line": 116,
+      "sha256": "a353e1e4830201cf1746e9dedcaaeadf29add39fb127b21b4f362f8439b0b2f3"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "提取论文与指南结构化证据"
+  short_description: "从实际可读原文抽取设计、人群、终点、效应量及推荐条件。"

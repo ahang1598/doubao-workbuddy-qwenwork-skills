@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- 讲题外壳：题干条、实验区读数、讲解和选择题照这里写。课题是三角形面积，拖动顶点观察底、高、面积。示范题干条、拖动点、对象工具条、侧停讲解和选择题。
+     写完后运行 python3 <skill>/scripts/inline.py page.html -o 成品.html，@inline 标记换成文件全文。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角形的面积</title>
+<style>/*@inline base.css*/</style>
+</head>
+<body>
+<!--@inline icons.svg-->
+<div class="bd-viewport" id="viewport">
+  <div class="bd-canvas" id="canvas">
+    <header class="bd-titlebar">
+      <p class="bd-problem" id="problem"></p>
+    </header>
+    <main class="bd-stage">
+      <svg id="figure"><g id="scene"></g></svg>
+      <div class="bd-readings">
+        <span class="bd-reading"><span class="bd-reading-name">底</span><span class="bd-reading-value" id="r-base"></span><span class="bd-reading-unit">cm</span></span>
+        <span class="bd-reading"><span class="bd-reading-name">高</span><span class="bd-reading-value" id="r-height"></span><span class="bd-reading-unit">cm</span></span>
+        <span class="bd-reading bd-reading-emphasis"><span class="bd-reading-name">面积</span><span class="bd-reading-value" id="r-area"></span><span class="bd-reading-unit">cm²</span></span>
+      </div>
+      <div class="bd-mask bd-mask-side" id="explain" hidden>
+        <section class="bd-panel">
+          <header class="bd-panel-head"><h2 class="bd-panel-title">讲解</h2><button class="bd-btn bd-btn-icon" type="button" data-close></button></header>
+          <div class="bd-panel-progress"></div>
+          <div class="bd-panel-body"></div>
+          <footer class="bd-panel-foot"></footer>
+        </section>
+      </div>
+    </main>
+    <footer class="bd-controls">
+      <span class="bd-hint" id="hint"></span>
+      <div class="bd-actions">
+        <button class="bd-btn" type="button" id="explain-btn" aria-pressed="false"></button>
+        <button class="bd-btn" type="button" id="reset"></button>
+      </div>
+    </footer>
+  </div>
+</div>
+<script>/*@inline canvas.js*/</script>
+<script>/*@inline components.js*/</script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+
+// 参数表：A 的坐标，单位 cm。B = (0, 0)，C = (8, 0)。
+// ax：min −1.5，max 9.5，默认 3；越过 0 或 8 时高落在底边延长线上（钝角三角形）。
+// ay：min 0.5（退化前的最小高），max 7，默认 5。
+var INIT = { ax: 3, ay: 5 };
+var state = { ax: INIT.ax, ay: INIT.ay, lockHeight: false };
+
+// 模型：全部读数和图元由它算出，视图只读它。
+function model(s) {
+  var base = 8;
+  return { base: base, height: s.ay, area: base * s.ay / 2, foot: s.ax, obtuse: s.ax < 0 || s.ax > base };
+}
+
+// tex() 会转义标签，所以标签在 tex() 外面拼接
+$('problem').innerHTML = '<span class="bd-problem-tag">例 1</span>' + tex('△$ABC$ 中，$BC = 8$ cm。拖动顶点 $A$，观察') + '<strong>底、高和面积</strong>' + tex('怎样变化。');
+$('hint').innerHTML = icon('drag') + ' 拖动顶点 A，点一下 A 有更多操作';
+$('explain-btn').innerHTML = icon('explain') + '<span>讲解</span>';
+
+var svg = $('figure'), scene = $('scene'), L;
+// 对象工具条：只对顶点 A 有意义的动作放在 A 旁边。锁定高后 A 只能水平移动，用来看等底等高。
+var tool = toolbar(document.querySelector('.bd-stage'), svg, [
+  { name: 'lock', label: '锁定高', toggle: true },
+  { name: 'home', label: '回到初始' },
+], function (name, on) {
+  if (name === 'lock') state.lockHeight = on;
+  if (name === 'home') { state.ax = INIT.ax; state.ay = INIT.ay; draw(); tool.place(); }
+});
+var vertex = handle(svg, 'observe', function (x, y) {
+  tool.hide();
+  state.ax = Math.max(-1.5, Math.min(9.5, (x - L.X(0)) / L.unit));
+  if (!state.lockHeight) state.ay = Math.max(0.5, Math.min(7, (L.Y(0) - y) / L.unit));
+  draw();
+}, function (el) { tool.show(el); });
+
+function draw() {
+  var m = model(state);
+  $('r-base').textContent = fmt(m.base, 1);
+  $('r-height').textContent = fmt(m.height, 1);
+  $('r-area').textContent = fmt(m.area, 1);
+
+  // 图形主体是 A 的活动范围；讲解打开时 fit 自动让到面板左侧
+  L = fit(svg, [-1.5, 0, 9.5, 7]);
+  var X = L.X, Y = L.Y;
+  scene.textContent = '';
+  var A = [X(state.ax), Y(state.ay)], B = [X(0), Y(0)], C = [X(8), Y(0)], F = [X(m.foot), Y(0)];
+  // 焦点：所求面积
+  svgEl(scene, 'polygon', { points: [A, B, C].map(function (p) { return p.join(','); }).join(' ') }, 'bd-fill-observe');
+  // 上下文：底边；钝角时把底边延长到垂足
+  if (m.obtuse) svgEl(scene, 'line', { x1: m.foot < 0 ? F[0] : C[0], y1: B[1], x2: m.foot < 0 ? B[0] : F[0], y2: B[1] }, 'bd-aux bd-guide bd-dash');
+  svgEl(scene, 'line', { x1: B[0], y1: B[1], x2: C[0], y2: C[1] }, 'bd-main bd-subject');
+  // 焦点：高，虚线
+  svgEl(scene, 'line', { x1: A[0], y1: A[1], x2: F[0], y2: F[1] }, 'bd-main bd-focus bd-observe bd-dash');
+  var d = m.foot <= 4 ? 1 : -1;
+  svgEl(scene, 'path', { d: 'M' + (F[0] + 28 * d) + ',' + F[1] + ' v-28 h' + (-28 * d) }, 'bd-aux bd-guide');
+  // 标签：文字色，身份靠同色短线
+  svgEl(scene, 'text', { x: A[0], y: A[1] - 44, 'text-anchor': 'middle' }, 'bd-label', 'A');
+  svgEl(scene, 'text', { x: B[0] - 16, y: B[1] + 52, 'text-anchor': 'end' }, 'bd-label', 'B');
+  svgEl(scene, 'text', { x: C[0] + 16, y: C[1] + 52 }, 'bd-label', 'C');
+  svgEl(scene, 'line', { x1: F[0] + 36 * d, y1: (A[1] + F[1]) / 2 - 12, x2: F[0] + 76 * d, y2: (A[1] + F[1]) / 2 - 12 }, 'bd-key-observe');
+  svgEl(scene, 'text', { x: F[0] + 88 * d, y: (A[1] + F[1]) / 2, 'text-anchor': d > 0 ? 'start' : 'end' }, 'bd-label', '高 ' + fmtUnit(m.height, 1, 'cm'));
+  vertex.at(A[0], A[1]);
+}
+
+zoomable(document.querySelector('.bd-stage'));
+var quiz = { question: '顶点 $A$ 沿平行于 $BC$ 的直线移动，面积会怎样？', options: ['变大', '变小', '不变', '先变大再变小'], answer: 2, right: '底不变、高不变，面积 $S = \\frac{1}{2} * 底 * 高$ 不变。', wrong: '看读数：高没有变，底也没有变。' };
+// 讲解：翻页笔、Esc 和重置由组件自己接
+panel($('explain'), $('explain-btn'), [
+  { title: '题目', html: '<p class="bd-display">' + tex('$S = \\frac{1}{2} * BC * h$') + '</p><dl class="bd-terms"><dt>底</dt><dd>' + tex('$BC = 8$ cm') + '</dd><dt>高</dt><dd>' + tex('顶点 $A$ 到 $BC$ 的距离 $h$') + '</dd></dl>' },   // 一个主块（公式）加辅助说明（注释）
+  { title: '等底等高', html: '<p>' + tex('把 $A$ 左右拖动，高不变，面积读数不变。') + '</p><p class="bd-conclusion">' + tex('同底等高的三角形面积相等。') + '</p>' },
+  { title: '练一练', html: '<div id="quiz"></div>' },
+], function (i) {
+  if (i === 2) choice($('quiz'), quiz);
+  draw();
+});
+
+resetButton($('reset'), function () { state.ax = INIT.ax; state.ay = INIT.ay; state.lockHeight = false; draw(); });
+fitCanvas($('viewport'), $('canvas'), draw);
+</script>
+</body>
+</html>

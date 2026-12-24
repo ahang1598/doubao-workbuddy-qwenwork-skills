@@ -1,0 +1,37 @@
+{
+  "catalog_id": "R08",
+  "source_snapshot": "2026-11-04",
+  "original_sources": [
+    {
+      "skill": "doubao-medical-protocol-design",
+      "alias": "research",
+      "title": "医学科研助手",
+      "file": "references/ethics-data-governance-reporting.md",
+      "line": 45,
+      "end_line": 51,
+      "quote": "在方案中提前记录注册平台、方案/SAP 版本、修订、结果公开、作者/数据共享和负面结果传播。报告清单用于完整性，不是研究质量评分，也不能修复设计缺陷。\n\n以下为研究类型对应的规范与维护方入口；实际使用时核对当前版本、适用范围及目标期刊要求：\n\n| 研究 | 现行母版/补充 |\n|---|---|\n| 随机试验方案与结果 | [SPIRIT 2025](https://www.bmj.com/content/389/bmj-2024-081477)；[CONSORT 2025](https://www.bmj.com/content/389/bmj-2024-081123)；试验统计结合 [ICH E9/E9(R1)](https://www.ema.europa.eu/en/ich-e9-statistical-principles-clinical-trials-scientific-guideline) |",
+      "platform_url": "https://mcp.bytedance.net/admin/skill/358585359362"
+    }
+  ],
+  "rule_selections": [
+    {
+      "skill": "doubao-medical-protocol-design",
+      "file": "references/ethics-data-governance-reporting.md",
+      "line": 43,
+      "end_line": 62,
+      "sha256": "effb13c83e42281f88368655e52d9ad5eefb7e2249327c3484db827dae5f3cc6"
+    }
+  ],
+  "extraction_notes": [
+    "按独立任务重写入口；未复制父 Skill 的品牌身份、默认全文报告流程或跨 Skill 安装依赖。",
+    "本包内脚本与 assets 为功能依赖；数据库策略/操作和入口按本子任务收窄。",
+    "源资料中的相对参考链接改为说明性文本，实际执行资源均由 SKILL.md 本地链接。"
+  ],
+  "runtime": null,
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索医学资讯与会议动态"
+  short_description: "限定主题和时间发现学会、监管、会议与期刊的正式新动态。"

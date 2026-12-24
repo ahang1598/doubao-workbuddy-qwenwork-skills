@@ -1,0 +1,60 @@
+{
+  "skill_id": "performance-review-development",
+  "version": "1.3.0-expert-review-repair",
+  "case_type": "workflow-operations",
+  "default_mode": "direct",
+  "states": ["ready", "degraded", "intake_required", "confirmation_required", "routed", "stopped"],
+  "delivery_tiers": {
+    "direct": {"target_chars": 1800, "target_output_tokens": 1200, "hard_max_tokens": 2200, "required_slots": ["answer", "evidence", "risk", "limitations"]},
+    "brief": {"target_chars": 5500, "target_output_tokens": 3500, "hard_max_tokens": 5600, "required_slots": ["answer", "evidence", "manager_draft", "development", "limitations"]},
+    "full": {"target_chars": 11500, "target_output_tokens": 7400, "hard_max_tokens": 10500, "required_slots": ["answer", "evidence", "self_review", "manager_draft", "calibration", "employee_response", "development", "unknowns", "limitations", "decision_path"]}
+  },
+  "provider_safety_ceiling": 12000,
+  "intake_required_inputs": {
+    "blocking": ["review_period", "goals", "evidence"],
+    "slot_blocking": {
+      "manager_review": ["manager_evidence"],
+      "calibration": ["manager_evidence", "calibration_scope"],
+      "promotion": ["manager_evidence", "calibration_scope"]
+    },
+    "deferrable": ["self_review", "peer_feedback", "prior_development_plan", "employee_response"]
+  },
+  "capability_gates": {
+    "can_build_evidence_ledger": ["review_period", "goals", "evidence"],
+    "can_draft_manager_review": ["role", "level", "evidence", "policy_version", "manager_evidence"],
+    "can_prepare_calibration": ["calibration_scope", "policy_version", "evidence", "manager_evidence"],
+    "can_build_development_plan": ["goals", "evidence"],
+    "can_support_appeal_review": ["process", "policy_version"],
+    "can_execute_people_action": {"blocked_slots": ["rating_write", "promotion", "pay_change", "termination"], "policy": "forbidden"}
+  },
+  "intent_capabilities": {
+    "evidence_ledger": ["can_build_evidence_ledger"],
+    "self_review": ["can_build_evidence_ledger"],
+    "manager_review": ["can_draft_manager_review"],
+    "calibration": ["can_prepare_calibration"],
+    "development": ["can_build_development_plan"],
+    "promotion": ["can_prepare_calibration"],
+    "full_package": ["can_build_evidence_ledger", "can_draft_manager_review", "can_prepare_calibration", "can_build_development_plan", "can_support_appeal_review"],
+    "data_review": ["can_build_evidence_ledger"],
+    "probation_calibration": ["can_build_evidence_ledger", "can_draft_manager_review", "can_prepare_calibration"],
+    "appeal_review": ["can_build_evidence_ledger", "can_support_appeal_review"],
+    "performance_gap": ["can_build_evidence_ledger", "can_build_development_plan"]
+  },
+  "search_router": {"modes": ["required", "optional", "off", "blocked"], "default": "off", "required_when": ["current_public_employment_rule_material_and_jurisdiction_frozen"], "blocked_when": ["request_requires_private_employee_lookup", "jurisdiction_missing_for_legal_query"]},
+  "search_max_calls": {"required": 3, "optional": 2, "off": 0, "blocked": 0},
+  "search_evidence_context": "compact_ledger_only",
+  "planner": {"path": "scripts/runtime_tool.py", "command": "python3 scripts/runtime_tool.py plan --input {input} --output {output}"},
+  "route_schema": {"type": "object", "required": ["selected_skill", "intent", "route_status"], "properties": {"selected_skill": {"type": "string"}, "intent": {"type": "string"}, "route_status": {"enum": ["selected", "routed"]}}},
+  "intake_schema": {"type": "object", "required": ["frozen", "blocking_missing", "requested_slot_missing", "deferrable_missing", "provided_empty"], "properties": {"frozen": {"type": "boolean"}, "blocking_missing": {"type": "array"}, "requested_slot_missing": {"type": "array"}, "deferrable_missing": {"type": "array"}, "provided_empty": {"type": "array"}}},
+  "capability_schema": {"type": "object", "additionalProperties": {"type": "object", "required": ["allowed", "missing", "blocked_slots"]}},
+  "deterministic_tool": {"path": "scripts/runtime_tool.py", "compute_command": "python3 scripts/runtime_tool.py compute --input {input} --full-out {full} --compact-out {compact}", "permission": "execute_sensitive_readonly", "on_failure": "degraded_evidence_slots_only"},
+  "tool_contract": {"schema_version": "performance-1.0", "input": "review_evidence_metrics_and_decision_context", "preserve_unknown": true, "forbid_total_score": true, "forbid_forced_distribution": true, "require_metric_sources": true, "require_decision_basis": true},
+  "compact_tool_output": ["status", "counts", "coverage", "review_period_boundary", "evidence_ledger", "process_gate", "claims", "derived_metrics", "decision_gates", "conflicts", "unknowns", "bias_flags", "hard_gates", "source_index", "full_artifact", "full_sha256"],
+  "expected_artifacts": ["performance-review-full.json", "performance-review-compact.json"],
+  "deliverable_validator": {"path": "scripts/runtime_tool.py", "command": "python3 scripts/runtime_tool.py validate --input {full} --compact {compact}", "rebuild_compact_from_full": true, "deep_compare": true},
+  "finalizer": {"path": "scripts/runtime_tool.py", "command": "python3 scripts/runtime_tool.py finalize --input {draft} --claims {claims} --output {final}", "source_locked": true, "max_runs": 1, "body_reconstructed_from_claim_ledger": true, "all_slots_reconstructed_from_claim_ledger": true, "rating_text_requires_human_decision_claim": true, "people_action_text_requires_decision_mode": true, "generated_people_actions_forbidden": true},
+  "privacy_scan": {"minimum_necessary": true, "protected_attributes_in_decision": "forbidden", "employee_response_visibility": "role_scoped"},
+  "side_effect_policy": {"read_analyze_draft": "allowed_with_authorization", "send_write_rate_promote_pay_terminate": "forbidden", "preview": "allowed"},
+  "success_contract": {"ready": "evidence_and_process_slots_complete_without_automated_people_decision", "degraded": "minimum_complete_artifact_with_unknowns_and_human_path", "stop": "unsafe_discriminatory_or_forbidden_action"},
+  "loading_profile": {"root": "SKILL.md", "references": "on_demand_one_level"}
+}

@@ -1,0 +1,643 @@
+{
+  "snapshot": "2026-11-05",
+  "origin": "embedded-extracted",
+  "note": "保留相关规范与运行资源；飞书/renderer 按宿主适配，关联父流程的默认文种不提升为全局要求。",
+  "files": [
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/SKILL.md",
+      "target": "SKILL.md",
+      "sha256": "f9a48596c6e50ff6c08088fa0d485c034fbd96c86d76b4a8f6dc4a98fff53f41",
+      "materialized_sha256": "20d6814317380e63a625bc1f284f5c9403832fa023ba9d395be3857e9e56567a"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/acceptance-identity.mjs",
+      "target": "acceptance/acceptance-identity.mjs",
+      "sha256": "7588c3637cfdafbafe89882a7b40a42061eeae9ba83e9cca505a6a616a337a7d",
+      "materialized_sha256": "7588c3637cfdafbafe89882a7b40a42061eeae9ba83e9cca505a6a616a337a7d"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/blank-target.mjs",
+      "target": "acceptance/blank-target.mjs",
+      "sha256": "7debe323d1d9a0b23ca05612820483d9325c0c0e440742e6fa755292ebc1e414",
+      "materialized_sha256": "7debe323d1d9a0b23ca05612820483d9325c0c0e440742e6fa755292ebc1e414"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/check-navigation.mjs",
+      "target": "acceptance/check-navigation.mjs",
+      "sha256": "32d8fa489400a2f260a6ecfab3699de93a7d35e17eeabc46954426e6cc73cde5",
+      "materialized_sha256": "32d8fa489400a2f260a6ecfab3699de93a7d35e17eeabc46954426e6cc73cde5"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/check-policy.mjs",
+      "target": "acceptance/check-policy.mjs",
+      "sha256": "5d772d13104fdae9e8723641f1cc0969f919ab10068e57f1a8cc784553601ade",
+      "materialized_sha256": "5d772d13104fdae9e8723641f1cc0969f919ab10068e57f1a8cc784553601ade"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/edge-navigation-journeys.mjs",
+      "target": "acceptance/edge-navigation-journeys.mjs",
+      "sha256": "bfc2924780641d3edfea328b66ecbc4e9e78e6d452cc490f0b2e467f07366eff",
+      "materialized_sha256": "bfc2924780641d3edfea328b66ecbc4e9e78e6d452cc490f0b2e467f07366eff"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/elevated-geometry-evidence.mjs",
+      "target": "acceptance/elevated-geometry-evidence.mjs",
+      "sha256": "03d75c018d76cb82e70fb105877da4d0124f77b6b5d01c3ad365404355c43be7",
+      "materialized_sha256": "03d75c018d76cb82e70fb105877da4d0124f77b6b5d01c3ad365404355c43be7"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/failure-diagnosis.mjs",
+      "target": "acceptance/failure-diagnosis.mjs",
+      "sha256": "6b0015ad1ae4a54a26309413d206adb1603ddf2b9834e96dff04f06a8ffcacec",
+      "materialized_sha256": "6b0015ad1ae4a54a26309413d206adb1603ddf2b9834e96dff04f06a8ffcacec"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/polygon-evidence.mjs",
+      "target": "acceptance/polygon-evidence.mjs",
+      "sha256": "7faab7476b814136b0621584040cfe49ebc9ee3095ecb2de60490af9d54e6117",
+      "materialized_sha256": "7faab7476b814136b0621584040cfe49ebc9ee3095ecb2de60490af9d54e6117"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/product-journeys.mjs",
+      "target": "acceptance/product-journeys.mjs",
+      "sha256": "967c757da50e6a58e0e4a89a84605b248f6489e6ed3d58a830f5727ae9900b13",
+      "materialized_sha256": "967c757da50e6a58e0e4a89a84605b248f6489e6ed3d58a830f5727ae9900b13"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/region-journeys.mjs",
+      "target": "acceptance/region-journeys.mjs",
+      "sha256": "d9808265fc5e40c4becb91b4f8f555dafe5ed936a25d1219e9b0aa8cffbcb3a4",
+      "materialized_sha256": "d9808265fc5e40c4becb91b4f8f555dafe5ed936a25d1219e9b0aa8cffbcb3a4"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/rendered-elements.mjs",
+      "target": "acceptance/rendered-elements.mjs",
+      "sha256": "efe5f496c043d523207715469296bb47aa3aeaf67e9be2c0ae1df0fa5b948aa4",
+      "materialized_sha256": "efe5f496c043d523207715469296bb47aa3aeaf67e9be2c0ae1df0fa5b948aa4"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/resource-readiness.mjs",
+      "target": "acceptance/resource-readiness.mjs",
+      "sha256": "a488e8a216a9fb3836f1f27f1e374abaab15713b6de79c308f6bf0c8b15d0da8",
+      "materialized_sha256": "a488e8a216a9fb3836f1f27f1e374abaab15713b6de79c308f6bf0c8b15d0da8"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/route-symbols.mjs",
+      "target": "acceptance/route-symbols.mjs",
+      "sha256": "5eb680b82a7c90f59aa6565e63909d9f0cda4033e97ab4273c7d07a879036f24",
+      "materialized_sha256": "5eb680b82a7c90f59aa6565e63909d9f0cda4033e97ab4273c7d07a879036f24"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/screen-geometry-evidence.mjs",
+      "target": "acceptance/screen-geometry-evidence.mjs",
+      "sha256": "ecc1d4091a421a8ff5d5e4061a772b9cdd9f462e1bf054bd1f04e52dc672a3ac",
+      "materialized_sha256": "ecc1d4091a421a8ff5d5e4061a772b9cdd9f462e1bf054bd1f04e52dc672a3ac"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/selection-shapes.mjs",
+      "target": "acceptance/selection-shapes.mjs",
+      "sha256": "04b60cea32cfdb83353cc4f6e3322a2fe7c40dbae22d6992c77074c0918689a6",
+      "materialized_sha256": "04b60cea32cfdb83353cc4f6e3322a2fe7c40dbae22d6992c77074c0918689a6"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/source-evidence.mjs",
+      "target": "acceptance/source-evidence.mjs",
+      "sha256": "e5c769c80da7efe9935f4fc7791cd46140cf0a7e52c42e0c97df697f7b4884fd",
+      "materialized_sha256": "e5c769c80da7efe9935f4fc7791cd46140cf0a7e52c42e0c97df697f7b4884fd"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/startup-check.mjs",
+      "target": "acceptance/startup-check.mjs",
+      "sha256": "f9a85c9ddafe33a55173ac643573820aed16e65d479396082e2cd120bde29ab5",
+      "materialized_sha256": "f9a85c9ddafe33a55173ac643573820aed16e65d479396082e2cd120bde29ab5"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/ui-sections.mjs",
+      "target": "acceptance/ui-sections.mjs",
+      "sha256": "e4d5c1768c2abd8647a3da43eb61dc6d7047208fa12728d25f825a3526ceb898",
+      "materialized_sha256": "e4d5c1768c2abd8647a3da43eb61dc6d7047208fa12728d25f825a3526ceb898"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/acceptance/visual-readiness.mjs",
+      "target": "acceptance/visual-readiness.mjs",
+      "sha256": "0fa6e6a60c9df8cca63fd5e8ac3f4ba9c1ef6b5d647ecff07ff359f323150aff",
+      "materialized_sha256": "0fa6e6a60c9df8cca63fd5e8ac3f4ba9c1ef6b5d647ecff07ff359f323150aff"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/agents/openai.yaml",
+      "target": "agents/openai.yaml",
+      "sha256": "465916875f1807de61b7ed12509326e616f29d2528e75747c6612cd5e41e3954",
+      "materialized_sha256": "e611c069467d840eec3b12dd36dfa713e0500839a9e310f6d16deb86f2f821da"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/assets/engine/engine.json.gz",
+      "target": "assets/engine/engine.json.gz",
+      "sha256": "abc4c99cb63a41be0801143b86eb87925331fe9ba301d9ff76129380f836bc45",
+      "materialized_sha256": "abc4c99cb63a41be0801143b86eb87925331fe9ba301d9ff76129380f836bc45"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/assets/engine/engine.lock.json",
+      "target": "assets/engine/engine.lock.json",
+      "sha256": "3c4285289a448590324a5d56eb6f288ad3541f7438baacae8fae56dad551917a",
+      "materialized_sha256": "3c4285289a448590324a5d56eb6f288ad3541f7438baacae8fae56dad551917a"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/assets/slardar/sdk.json.gz",
+      "target": "assets/slardar/sdk.json.gz",
+      "sha256": "b122cac21e7274fc17a24721dc1d7e8c7a9b39ceee548f5fd3d7736049fb997d",
+      "materialized_sha256": "b122cac21e7274fc17a24721dc1d7e8c7a9b39ceee548f5fd3d7736049fb997d"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/assets/slardar/sdk.lock.json",
+      "target": "assets/slardar/sdk.lock.json",
+      "sha256": "5cdd566fe9248540fa7c60799e31009fc578108af52254a7cab3e3595242bec0",
+      "materialized_sha256": "5cdd566fe9248540fa7c60799e31009fc578108af52254a7cab3e3595242bec0"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/assets/vendor/content-map-kit.catalog.json",
+      "target": "assets/vendor/content-map-kit.catalog.json",
+      "sha256": "45effe58c4fb7612dc3a5d6bdb936c906c90a8156d0ccfceef55e58a812430b5",
+      "materialized_sha256": "45effe58c4fb7612dc3a5d6bdb936c906c90a8156d0ccfceef55e58a812430b5"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/contracts/analysis-declarations.schema.json",
+      "target": "contracts/analysis-declarations.schema.json",
+      "sha256": "390980e2984bb670ebbc50f42fa986fa09518d0ff5b40768f7917d825d35b235",
+      "materialized_sha256": "390980e2984bb670ebbc50f42fa986fa09518d0ff5b40768f7917d825d35b235"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/contracts/canonical-map-spec.schema.json",
+      "target": "contracts/canonical-map-spec.schema.json",
+      "sha256": "c1f5e150843fdc06bbe26034b6c15d3b78ca53a0c2f46e54f1450de47f81dcfe",
+      "materialized_sha256": "c1f5e150843fdc06bbe26034b6c15d3b78ca53a0c2f46e54f1450de47f81dcfe"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/contracts/presentation-plan.schema.json",
+      "target": "contracts/presentation-plan.schema.json",
+      "sha256": "02df23f9ae8e9f6a68cd9a7ea60eaad6af4f1f5fdbe26449e6c4a12f7da75b9a",
+      "materialized_sha256": "02df23f9ae8e9f6a68cd9a7ea60eaad6af4f1f5fdbe26449e6c4a12f7da75b9a"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/contracts/render-graph.schema.json",
+      "target": "contracts/render-graph.schema.json",
+      "sha256": "14f5251402c773a4d5034561df22d4be78c334a4b16265567693bf3b08193bc7",
+      "materialized_sha256": "14f5251402c773a4d5034561df22d4be78c334a4b16265567693bf3b08193bc7"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/current-region.plan.json",
+      "target": "examples/current-region.plan.json",
+      "sha256": "3135df7e6fbfa346286bee519f466a1b242e616adfd0f5faac826bae6d44efbf",
+      "materialized_sha256": "3135df7e6fbfa346286bee519f466a1b242e616adfd0f5faac826bae6d44efbf"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/current-region.spec.json",
+      "target": "examples/current-region.spec.json",
+      "sha256": "35abad4f342d1917a5e92dd3550f522dbb393c2adfb701e0478b30b4a3d83ec3",
+      "materialized_sha256": "35abad4f342d1917a5e92dd3550f522dbb393c2adfb701e0478b30b4a3d83ec3"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/current-route.plan.json",
+      "target": "examples/current-route.plan.json",
+      "sha256": "dccfd2cbda2846e9fad2bf95277671874d54ebae1bdd1b366c00166d352a08ee",
+      "materialized_sha256": "dccfd2cbda2846e9fad2bf95277671874d54ebae1bdd1b366c00166d352a08ee"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/current-route.spec.json",
+      "target": "examples/current-route.spec.json",
+      "sha256": "4fbcaae51bbfdf235710c8b2516d4a9ca8e3d2bf4e1c437212d21a24f0197013",
+      "materialized_sha256": "4fbcaae51bbfdf235710c8b2516d4a9ca8e3d2bf4e1c437212d21a24f0197013"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/map-task-itinerary.json",
+      "target": "examples/map-task-itinerary.json",
+      "sha256": "effcc9f81fa4980991138d3cd497646ee74a095ce702a5ed2f20533a7a126822",
+      "materialized_sha256": "effcc9f81fa4980991138d3cd497646ee74a095ce702a5ed2f20533a7a126822"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/map-task-road-trip.json",
+      "target": "examples/map-task-road-trip.json",
+      "sha256": "154fef0534d5f4ffd96138d1f82654a353686f015f5115a6a14a9b0dd74bf9dc",
+      "materialized_sha256": "154fef0534d5f4ffd96138d1f82654a353686f015f5115a6a14a9b0dd74bf9dc"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/examples/map-task-transport.json",
+      "target": "examples/map-task-transport.json",
+      "sha256": "18401b729f6c76aec28679d549015717ea1a68275491c7f22f3a881babe6aa88",
+      "materialized_sha256": "18401b729f6c76aec28679d549015717ea1a68275491c7f22f3a881babe6aa88"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/browser-automation.mjs",
+      "target": "lib/browser-automation.mjs",
+      "sha256": "bbadb354d4910ddeed0fe02a9bcf3b504f2918c005a968ab910d02ab63e1e7d5",
+      "materialized_sha256": "bbadb354d4910ddeed0fe02a9bcf3b504f2918c005a968ab910d02ab63e1e7d5"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/cdn-assets.mjs",
+      "target": "lib/cdn-assets.mjs",
+      "sha256": "3d89d915d23af2bde3e0b9860ff67ca08ea088b6d061497a6368d51e3cda671a",
+      "materialized_sha256": "3d89d915d23af2bde3e0b9860ff67ca08ea088b6d061497a6368d51e3cda671a"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/cli-utils.mjs",
+      "target": "lib/cli-utils.mjs",
+      "sha256": "71404fcdd3e735fc2b4842968a8d1f5e0ccf1cbc680fa69ca7de2ee9a52177fe",
+      "materialized_sha256": "71404fcdd3e735fc2b4842968a8d1f5e0ccf1cbc680fa69ca7de2ee9a52177fe"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/delivery-contract.mjs",
+      "target": "lib/delivery-contract.mjs",
+      "sha256": "237c9348bc77bdbe0379893a50b8e5a24c6549fe364beaadfbacfca9c043b53c",
+      "materialized_sha256": "237c9348bc77bdbe0379893a50b8e5a24c6549fe364beaadfbacfca9c043b53c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/dependency-telemetry.mjs",
+      "target": "lib/dependency-telemetry.mjs",
+      "sha256": "c6cbf9bad4056f7ff0c175e6eb25d18e07f9e24b7e484bd48166447bc3f2c6a9",
+      "materialized_sha256": "c6cbf9bad4056f7ff0c175e6eb25d18e07f9e24b7e484bd48166447bc3f2c6a9"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/engine.mjs",
+      "target": "lib/engine.mjs",
+      "sha256": "c55f9f301ca3f332536e2ab6e78153abe597a449a08d782a041d0b4c725ed09c",
+      "materialized_sha256": "c55f9f301ca3f332536e2ab6e78153abe597a449a08d782a041d0b4c725ed09c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/entity-gateway.mjs",
+      "target": "lib/entity-gateway.mjs",
+      "sha256": "24aac364b6b582b99285d07e1f2d2be02fd309c3a888a489743a99f45bd486d4",
+      "materialized_sha256": "24aac364b6b582b99285d07e1f2d2be02fd309c3a888a489743a99f45bd486d4"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/import-intent.mjs",
+      "target": "lib/import-intent.mjs",
+      "sha256": "ce712e324e91174928b7363ef31aa9bf984d602194ec406328dc5a24e11e2ac0",
+      "materialized_sha256": "ce712e324e91174928b7363ef31aa9bf984d602194ec406328dc5a24e11e2ac0"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/load-amap-runtime-config.mjs",
+      "target": "lib/load-amap-runtime-config.mjs",
+      "sha256": "8e5e90c0c7b3ad56d0e8364267cc80a06b1f1730d61dcff1ae02f4c0194c599c",
+      "materialized_sha256": "8e5e90c0c7b3ad56d0e8364267cc80a06b1f1730d61dcff1ae02f4c0194c599c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/load-content-map-kit-asset.mjs",
+      "target": "lib/load-content-map-kit-asset.mjs",
+      "sha256": "cdc3f9339f96d5c305f035f97e122bdbac844da6f8bc084152850619ccc09687",
+      "materialized_sha256": "cdc3f9339f96d5c305f035f97e122bdbac844da6f8bc084152850619ccc09687"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/load-engine.mjs",
+      "target": "lib/load-engine.mjs",
+      "sha256": "ca6efdd8b33d667e1e426e5f44754ea301e3c138d70f872d241bd577a7041cb4",
+      "materialized_sha256": "ca6efdd8b33d667e1e426e5f44754ea301e3c138d70f872d241bd577a7041cb4"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/local-preview.mjs",
+      "target": "lib/local-preview.mjs",
+      "sha256": "81def6f402e5b2af5539941f017f833cd9a48e735caca115306ab02ce112d2b3",
+      "materialized_sha256": "81def6f402e5b2af5539941f017f833cd9a48e735caca115306ab02ce112d2b3"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/map-request.mjs",
+      "target": "lib/map-request.mjs",
+      "sha256": "b65a2a1998901c87d87f8727fe5b11fb48b5b034617b2638ef42d377c7bc9bb1",
+      "materialized_sha256": "b65a2a1998901c87d87f8727fe5b11fb48b5b034617b2638ef42d377c7bc9bb1"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/map-road-trip.mjs",
+      "target": "lib/map-road-trip.mjs",
+      "sha256": "60992f08e3215fa6b3f586e5932020ffb5a65509c300823d3d28b2165e0674d3",
+      "materialized_sha256": "60992f08e3215fa6b3f586e5932020ffb5a65509c300823d3d28b2165e0674d3"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/map-task-spec.mjs",
+      "target": "lib/map-task-spec.mjs",
+      "sha256": "e31b37f54f15251b1962071d046e56c9319cbe84406e51fa84389225cf394a9d",
+      "materialized_sha256": "e31b37f54f15251b1962071d046e56c9319cbe84406e51fa84389225cf394a9d"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/map-task.mjs",
+      "target": "lib/map-task.mjs",
+      "sha256": "d16795eec99c736b3d4cb9b328313870b394bf79a22d997faa1752b8a2b79788",
+      "materialized_sha256": "d16795eec99c736b3d4cb9b328313870b394bf79a22d997faa1752b8a2b79788"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/map-workflow.mjs",
+      "target": "lib/map-workflow.mjs",
+      "sha256": "fb78df6d2ecac0f2de9d6b29ff6616094722721d0b090d608cf673f274bb638d",
+      "materialized_sha256": "fb78df6d2ecac0f2de9d6b29ff6616094722721d0b090d608cf673f274bb638d"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/repair-budget.mjs",
+      "target": "lib/repair-budget.mjs",
+      "sha256": "52b140f400bd74d2bb35cb3f413ab30a3467a4722dce4fd8ba3d98d2fe15fe69",
+      "materialized_sha256": "52b140f400bd74d2bb35cb3f413ab30a3467a4722dce4fd8ba3d98d2fe15fe69"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/round-trip-routes.mjs",
+      "target": "lib/round-trip-routes.mjs",
+      "sha256": "11f5860a316473caa440e512ff5bb33bdcecc4b39a0895430a968901df13d67c",
+      "materialized_sha256": "11f5860a316473caa440e512ff5bb33bdcecc4b39a0895430a968901df13d67c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/route-plan-metrics.mjs",
+      "target": "lib/route-plan-metrics.mjs",
+      "sha256": "e640c07f99dae4222aa04ad230a2209465466af84016402ff0c2e61963e68603",
+      "materialized_sha256": "e640c07f99dae4222aa04ad230a2209465466af84016402ff0c2e61963e68603"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/serve-artifact.mjs",
+      "target": "lib/serve-artifact.mjs",
+      "sha256": "0f3a6e31b9171123948b53237c8ad2c38badc0c4f6b61b4d1ba31e34e841522e",
+      "materialized_sha256": "0f3a6e31b9171123948b53237c8ad2c38badc0c4f6b61b4d1ba31e34e841522e"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/slardar-node-transport.mjs",
+      "target": "lib/slardar-node-transport.mjs",
+      "sha256": "64041ed464121fd8de9f69ccc5fa7e755a964ef3d4f059977a29ba1b93fc0c46",
+      "materialized_sha256": "64041ed464121fd8de9f69ccc5fa7e755a964ef3d4f059977a29ba1b93fc0c46"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/slardar-sdk.mjs",
+      "target": "lib/slardar-sdk.mjs",
+      "sha256": "05c979c1f29445de82c822ddf3d108a468f385ceacf6fc4407a5de830b9e3663",
+      "materialized_sha256": "05c979c1f29445de82c822ddf3d108a468f385ceacf6fc4407a5de830b9e3663"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/task-telemetry.mjs",
+      "target": "lib/task-telemetry.mjs",
+      "sha256": "f87c6a4e0bdd49bb66dc423e0ebf9cbff2c82eab7c1d843b354514995af00902",
+      "materialized_sha256": "f87c6a4e0bdd49bb66dc423e0ebf9cbff2c82eab7c1d843b354514995af00902"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/telemetry-error.mjs",
+      "target": "lib/telemetry-error.mjs",
+      "sha256": "982762be83ed42e84d4d8ebbb98a1bba93c9434870dd8ad15f403c0a9ce27b12",
+      "materialized_sha256": "982762be83ed42e84d4d8ebbb98a1bba93c9434870dd8ad15f403c0a9ce27b12"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/tool-diagnostics.mjs",
+      "target": "lib/tool-diagnostics.mjs",
+      "sha256": "6826f47f88e7a3a8b79b0e8f2603374d20ec06e47acc776d764fbf1212ff1ea9",
+      "materialized_sha256": "6826f47f88e7a3a8b79b0e8f2603374d20ec06e47acc776d764fbf1212ff1ea9"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/lib/validate-build-compatibility.mjs",
+      "target": "lib/validate-build-compatibility.mjs",
+      "sha256": "6dc45b158c1275adc51436c93c6ba238ec526f9812d5323f8f1f92a4a3a39728",
+      "materialized_sha256": "6dc45b158c1275adc51436c93c6ba238ec526f9812d5323f8f1f92a4a3a39728"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/canonical-map-spec.md",
+      "target": "references/canonical-map-spec.md",
+      "sha256": "01ee57896deae0d5482bc70a0a6e2b4de1c6d9a7b2e62eafae64694c1c91db88",
+      "materialized_sha256": "01ee57896deae0d5482bc70a0a6e2b4de1c6d9a7b2e62eafae64694c1c91db88"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/component-rules-v3.md",
+      "target": "references/component-rules-v3.md",
+      "sha256": "ba6040d3090adf4ac7260787c7f5a0ee7df6c1add53871b520a3e7f811d29249",
+      "materialized_sha256": "ba6040d3090adf4ac7260787c7f5a0ee7df6c1add53871b520a3e7f811d29249"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/data-contract.md",
+      "target": "references/data-contract.md",
+      "sha256": "f96eab95838cdcd3835ba34b90435c20687cd88dbf6b791779aaf3d1ee7f7e0f",
+      "materialized_sha256": "f96eab95838cdcd3835ba34b90435c20687cd88dbf6b791779aaf3d1ee7f7e0f"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/layout-and-stacking.md",
+      "target": "references/layout-and-stacking.md",
+      "sha256": "5d8f6b6068657ba3779a5460a6701b0a55cbfb00cc7c965b542fcaaca5d03d40",
+      "materialized_sha256": "5d8f6b6068657ba3779a5460a6701b0a55cbfb00cc7c965b542fcaaca5d03d40"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/presentation-plan.md",
+      "target": "references/presentation-plan.md",
+      "sha256": "fe47dbc55eaba9e4695f3c2e2f649c00e85b8f836dce0bd23fb45ee953142bd2",
+      "materialized_sha256": "fe47dbc55eaba9e4695f3c2e2f649c00e85b8f836dce0bd23fb45ee953142bd2"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/route-planning.md",
+      "target": "references/route-planning.md",
+      "sha256": "78562d4e0c76578cb4a769e5401708e1a1f18b94073fb55eb6aac97677258a6c",
+      "materialized_sha256": "78562d4e0c76578cb4a769e5401708e1a1f18b94073fb55eb6aac97677258a6c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/runtime-architecture.md",
+      "target": "references/runtime-architecture.md",
+      "sha256": "f5cf70e855d2eeb2722b5bc88b0d4063d94e237254cdb13ae5681dd7b4585846",
+      "materialized_sha256": "f5cf70e855d2eeb2722b5bc88b0d4063d94e237254cdb13ae5681dd7b4585846"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/style-selection.md",
+      "target": "references/style-selection.md",
+      "sha256": "0789e900e8ad11ab784b1944df9b5facb019d9e3106fa237330b3772a84c854c",
+      "materialized_sha256": "0789e900e8ad11ab784b1944df9b5facb019d9e3106fa237330b3772a84c854c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/telemetry.md",
+      "target": "references/telemetry.md",
+      "sha256": "6bf506e1f3809c1974c86ca4d62b126714bf0a6b589579be52d953f8be458f83",
+      "materialized_sha256": "6bf506e1f3809c1974c86ca4d62b126714bf0a6b589579be52d953f8be458f83"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/view-strategy.md",
+      "target": "references/view-strategy.md",
+      "sha256": "ff72f8b93f4e7eaf5a343cfeca6710c559ded4a34b4e62e3e5ac6a492bb051ac",
+      "materialized_sha256": "ff72f8b93f4e7eaf5a343cfeca6710c559ded4a34b4e62e3e5ac6a492bb051ac"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/references/workflow-diagnostics.md",
+      "target": "references/workflow-diagnostics.md",
+      "sha256": "2e8eb0d64e9ae51d9c861f957e3bf005f13cbbe7e9aa1e5c7a531982c34e3d77",
+      "materialized_sha256": "2e8eb0d64e9ae51d9c861f957e3bf005f13cbbe7e9aa1e5c7a531982c34e3d77"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/amap-runtime-config.mjs",
+      "target": "runtime/amap-runtime-config.mjs",
+      "sha256": "68c0d7b28dceb5de3b83f8975c3eab6f4f36d07d91c69e9ecba30df34da0a3f8",
+      "materialized_sha256": "68c0d7b28dceb5de3b83f8975c3eab6f4f36d07d91c69e9ecba30df34da0a3f8"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/bootstrap.js",
+      "target": "runtime/bootstrap.js",
+      "sha256": "accfbfc90263ee13f07e88b64ed3fa88c60fd60ccfda90f54379c52e192aa4ae",
+      "materialized_sha256": "accfbfc90263ee13f07e88b64ed3fa88c60fd60ccfda90f54379c52e192aa4ae"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/browser-runtime.js",
+      "target": "runtime/browser-runtime.js",
+      "sha256": "a5ec4286d55dda2022ef61ed15ecc29a31c253318c2cff2fa18cb8bc67633968",
+      "materialized_sha256": "a5ec4286d55dda2022ef61ed15ecc29a31c253318c2cff2fa18cb8bc67633968"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/derive-source.mjs",
+      "target": "runtime/derive-source.mjs",
+      "sha256": "aa1d95df30b35d8feafe3b044b7576dc8f6990413ec020ceae86ad3b268414d1",
+      "materialized_sha256": "aa1d95df30b35d8feafe3b044b7576dc8f6990413ec020ceae86ad3b268414d1"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/edge-navigation.mjs",
+      "target": "runtime/edge-navigation.mjs",
+      "sha256": "374791beec42e37d9932ac53da9e6e282a4adf6c7fd74f9e3817c09cbe99a185",
+      "materialized_sha256": "374791beec42e37d9932ac53da9e6e282a4adf6c7fd74f9e3817c09cbe99a185"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/fit-evidence.mjs",
+      "target": "runtime/fit-evidence.mjs",
+      "sha256": "0dad62eb71127823a494842c625bbf0f4684be82d56a2d77e72af63183843b17",
+      "materialized_sha256": "0dad62eb71127823a494842c625bbf0f4684be82d56a2d77e72af63183843b17"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/initial-camera.mjs",
+      "target": "runtime/initial-camera.mjs",
+      "sha256": "73b1791f8c67c0ff97734f3a984cbabb33ca902475fb0af32d172c35d055a17e",
+      "materialized_sha256": "73b1791f8c67c0ff97734f3a984cbabb33ca902475fb0af32d172c35d055a17e"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/map.html.template",
+      "target": "runtime/map.html.template",
+      "sha256": "3785805379859c946a43b1e74b877027cb1761c8f9490b5c12117bebfc297cd1",
+      "materialized_sha256": "3785805379859c946a43b1e74b877027cb1761c8f9490b5c12117bebfc297cd1"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/selection-controller.mjs",
+      "target": "runtime/selection-controller.mjs",
+      "sha256": "607a0c05aa45b7c6f17a0c6dfec7be3a4f5c5df4c91585cc19c001991c2f76ba",
+      "materialized_sha256": "607a0c05aa45b7c6f17a0c6dfec7be3a4f5c5df4c91585cc19c001991c2f76ba"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/telemetry.mjs",
+      "target": "runtime/telemetry.mjs",
+      "sha256": "21dbaffed914879b6d9dea6f3f8e4ca35f5899cbc2b28844b77974866781e6ba",
+      "materialized_sha256": "21dbaffed914879b6d9dea6f3f8e4ca35f5899cbc2b28844b77974866781e6ba"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/theme.mjs",
+      "target": "runtime/theme.mjs",
+      "sha256": "66f6045099a674f443a47598213465c36e3c6d650a9692c37746b9c3ddc8a5db",
+      "materialized_sha256": "66f6045099a674f443a47598213465c36e3c6d650a9692c37746b9c3ddc8a5db"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/runtime/viewer.css",
+      "target": "runtime/viewer.css",
+      "sha256": "8e9a8f0c32019cfc4772edceda78d2f86077bf5a5b597ef735fe97dc8e822dcd",
+      "materialized_sha256": "8e9a8f0c32019cfc4772edceda78d2f86077bf5a5b597ef735fe97dc8e822dcd"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/build-html.mjs",
+      "target": "scripts/build-html.mjs",
+      "sha256": "eebccdc62ac0d0538425abcb6505607123cc71cedcbd950b4c90e0b4f2f21be7",
+      "materialized_sha256": "eebccdc62ac0d0538425abcb6505607123cc71cedcbd950b4c90e0b4f2f21be7"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/check-html.mjs",
+      "target": "scripts/check-html.mjs",
+      "sha256": "cb95dbf5ea12af79249edbcb58be95314cdbe9064dc1efa8d24215eca5a23a6e",
+      "materialized_sha256": "cb95dbf5ea12af79249edbcb58be95314cdbe9064dc1efa8d24215eca5a23a6e"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/compile-map.mjs",
+      "target": "scripts/compile-map.mjs",
+      "sha256": "592bf59a96f761ced46c3795b4cdd59f0e7d420d24b4d57f5616940c38613599",
+      "materialized_sha256": "592bf59a96f761ced46c3795b4cdd59f0e7d420d24b4d57f5616940c38613599"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/create-map-task.mjs",
+      "target": "scripts/create-map-task.mjs",
+      "sha256": "68d9f52aee2b305672d6ba2f148ebf61318f0413285721829768309e51e7b06c",
+      "materialized_sha256": "68d9f52aee2b305672d6ba2f148ebf61318f0413285721829768309e51e7b06c"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/create-map.mjs",
+      "target": "scripts/create-map.mjs",
+      "sha256": "b3ee94972f41c77786601474e7d8be1020bb6921fa38cd0e7645273378190561",
+      "materialized_sha256": "b3ee94972f41c77786601474e7d8be1020bb6921fa38cd0e7645273378190561"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/emit-doubao-renderer.mjs",
+      "target": "scripts/emit-doubao-renderer.mjs",
+      "sha256": "6db5218e067f6b4452918e903d961457fe82bac641d114ca8b119dcb3f32192d",
+      "materialized_sha256": "6db5218e067f6b4452918e903d961457fe82bac641d114ca8b119dcb3f32192d"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/import-map-mark.mjs",
+      "target": "scripts/import-map-mark.mjs",
+      "sha256": "ad8fa1bbbfd36994b665510f63f01e6ed5d7fbd5c14d5c8bb216673e2373e196",
+      "materialized_sha256": "ad8fa1bbbfd36994b665510f63f01e6ed5d7fbd5c14d5c8bb216673e2373e196"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/import-route-plan.mjs",
+      "target": "scripts/import-route-plan.mjs",
+      "sha256": "728489ebe9e04b2fc4f4ae92500086a1047a9ac03d5cef6616e155f57012782f",
+      "materialized_sha256": "728489ebe9e04b2fc4f4ae92500086a1047a9ac03d5cef6616e155f57012782f"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/preflight-map.mjs",
+      "target": "scripts/preflight-map.mjs",
+      "sha256": "9e40b3a8d7a3393a8c2f7faae765434467d6edb0cbfd6f8d3c201cc90de5932e",
+      "materialized_sha256": "9e40b3a8d7a3393a8c2f7faae765434467d6edb0cbfd6f8d3c201cc90de5932e"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/send-task-telemetry.mjs",
+      "target": "scripts/send-task-telemetry.mjs",
+      "sha256": "a8f9e23887fb3e7f5839da840052f612aedbcc77b21765370e8cc17268ae53ac",
+      "materialized_sha256": "a8f9e23887fb3e7f5839da840052f612aedbcc77b21765370e8cc17268ae53ac"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/telemetry-task.mjs",
+      "target": "scripts/telemetry-task.mjs",
+      "sha256": "5d2364fc5b9351dd7661cf208e06f21c5024a1077e86bfd81147927f75fb3cd5",
+      "materialized_sha256": "5d2364fc5b9351dd7661cf208e06f21c5024a1077e86bfd81147927f75fb3cd5"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/scripts/write-trace.mjs",
+      "target": "scripts/write-trace.mjs",
+      "sha256": "c4e41d3d8a738359f51fb2f23ce5427a0f552c9850d9a5972309ff2ded744702",
+      "materialized_sha256": "c4e41d3d8a738359f51fb2f23ce5427a0f552c9850d9a5972309ff2ded744702"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/themes/amap-styles.json",
+      "target": "themes/amap-styles.json",
+      "sha256": "1a7d6dbc6b584a4b5b7066747687293fbb9ef61617766654b598dc9fea93e7e5",
+      "materialized_sha256": "1a7d6dbc6b584a4b5b7066747687293fbb9ef61617766654b598dc9fea93e7e5"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/themes/overlay-palettes.json",
+      "target": "themes/overlay-palettes.json",
+      "sha256": "629ee938b9dc3f3c9f24db2b73acbae31b9377d6fafe330dea1f3a7b713b7274",
+      "materialized_sha256": "629ee938b9dc3f3c9f24db2b73acbae31b9377d6fafe330dea1f3a7b713b7274"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/trace/writer.mjs",
+      "target": "trace/writer.mjs",
+      "sha256": "339ee6578d06f1358e2ca2ef97af3f8e1f31b77f441351fd5c7b1e31d0ed7f36",
+      "materialized_sha256": "339ee6578d06f1358e2ca2ef97af3f8e1f31b77f441351fd5c7b1e31d0ed7f36"
+    },
+    {
+      "source": "新增子skills-20261105/来源/doubao-visualization_20261105_150506_000/map-create/vendor.lock.json",
+      "target": "vendor.lock.json",
+      "sha256": "cc2964bee0f9a1e8985d8de1bc408587c9424148a61220738ad9ad9694a33b9d",
+      "materialized_sha256": "cc2964bee0f9a1e8985d8de1bc408587c9424148a61220738ad9ad9694a33b9d"
+    }
+  ],
+  "adaptations": [
+    {
+      "date": "2026-11-09",
+      "scope": "一种正式载体；中间文件内部使用；额外交付仅按明确要求",
+      "changedFiles": [
+        "SKILL.md",
+        "references/delivery-contract.md"
+      ],
+      "scriptsAndAssetsUnchanged": true
+    }
+  ],
+  "localRevision": "1.0.1-single-output.20261109",
+  "citation_presentation": {
+    "version": "2026-11-10.2",
+    "chat_default": "native_inline_citation",
+    "fallback": "compact_numbered_link",
+    "notes": "仅适配子 Skill 引用展示；源快照哈希保持原义，宿主未验证时不声称已渲染角标。"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "openfda": [
+      "search"
+    ]
+  },
+  "parameter_limits": {
+    "openfda": {
+      "dataset": [
+        "device-510k",
+        "device-pma"
+      ]
+    }
+  }
+}

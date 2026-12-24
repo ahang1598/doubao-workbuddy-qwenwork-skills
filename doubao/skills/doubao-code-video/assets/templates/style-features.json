@@ -1,0 +1,1176 @@
+{
+  "schema": "code-video-style-features/1",
+  "meaning": "Style-to-mechanism hints only. No template IDs, no mandatory bundle. Full creative decisions remain in the Markdown source.",
+  "styles": {
+    "caption-news": {
+      "signature": [
+        "layout.type",
+        "layout.annotation"
+      ],
+      "sourceDigest": "7798d7d24b4e11e238c1e9c556d3bab2c872d6c66ae033d9ac5de19e2f07a49c",
+      "heading": "字幕新闻",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "newsreel": {
+      "signature": [
+        "surface.film",
+        "surface.print"
+      ],
+      "sourceDigest": "987b3390ba6afdaa41b65145989013e5c3f048e27da91c46e7618fc918efc015",
+      "heading": "复古新闻影片",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "countdown": {
+      "signature": [
+        "rhythm.time",
+        "layout.compare"
+      ],
+      "sourceDigest": "e2035820a155864f0062464612113614b7fa7f9f73cd94bdf9bdfa6ed9513e63",
+      "heading": "实时倒计时分屏",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "city-symphony": {
+      "signature": [
+        "rhythm.time",
+        "camera.scale"
+      ],
+      "sourceDigest": "e98e12c888485f8f202be68318317de52e0f00ca633ed24d9130e74fe71be50d",
+      "heading": "延时交响",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "visual-investigation": {
+      "signature": [
+        "layout.annotation",
+        "layout.network"
+      ],
+      "sourceDigest": "639cdf2281ee3220f8f0a1812bded34a6f1a0274c57751bea23660fb420d7f8d",
+      "heading": "视觉调查",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "kino-montage": {
+      "signature": [
+        "surface.print",
+        "layout.geometry"
+      ],
+      "sourceDigest": "97c930f7905368d07021007b170f1427d5c2be0a072a7e5279878cecac2aa1ab",
+      "heading": "构成主义蒙太奇",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "telestrator": {
+      "signature": [
+        "layout.annotation",
+        "action.path"
+      ],
+      "sourceDigest": "b0024064fbb0b06637a540a49d1759180a89e3e23e600b647a9a1461afac6c5f",
+      "heading": "体育战术板",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "news-package": {
+      "signature": [
+        "layout.type",
+        "layout.container"
+      ],
+      "sourceDigest": "8137133a5760a47237c193ddcc1cf81f3896b0d23ac44d44762f9b6a74813225",
+      "heading": "电视新闻包装",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "satellite-briefing": {
+      "signature": [
+        "camera.scale",
+        "layout.annotation"
+      ],
+      "sourceDigest": "3554695190e055722223fe479fb886a7678dc1397960f71e1ca9a06acec138ea",
+      "heading": "卫星简报",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "briefing-board": {
+      "signature": [
+        "surface.wire",
+        "layout.annotation"
+      ],
+      "sourceDigest": "75eb15d396d17af11bae8eacee6764107f8699f46b1f53c7dc6960efb4737474",
+      "heading": "工程简报板",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "lidar-survey": {
+      "signature": [
+        "surface.particle",
+        "surface.volume"
+      ],
+      "sourceDigest": "872e86809134c036f6784bb6a96b6879c0c56719047ae42e9f4a37b313a39079",
+      "heading": "点云测绘",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "white-model": {
+      "signature": [
+        "surface.volume",
+        "surface.scan"
+      ],
+      "sourceDigest": "467627a3a21a288a60d4c4aced3420fcc1fce52237c932c038e208241df53820",
+      "heading": "白模投影",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "data-physical": {
+      "signature": [
+        "layout.data",
+        "surface.volume"
+      ],
+      "sourceDigest": "19f6f901c11cd3425fc00d1870c3337c3f643577bf224c72f67de88db0bf48fe",
+      "heading": "数据实物化",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "teardown": {
+      "signature": [
+        "action.split",
+        "layout.annotation"
+      ],
+      "sourceDigest": "7098862ca2cb57fac510465e490c9262c585bdb24bccfb9794be5c732a5d7a13",
+      "heading": "产品拆解",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "microscope": {
+      "signature": [
+        "camera.scale",
+        "camera.depth"
+      ],
+      "sourceDigest": "c1002b3e29e3c003eecbe2ccd606436ff9eb96cf99452748d7f090fd2efba125",
+      "heading": "显微叙事",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "archive-lighttable": {
+      "signature": [
+        "surface.print",
+        "layout.annotation"
+      ],
+      "sourceDigest": "dd1f0bca25de8103d3f61703b87209a4a2be173a70a08b970422a2b4ca6af1bb",
+      "heading": "档案灯台",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "crayon-book": {
+      "signature": [
+        "surface.grain",
+        "surface.stroke"
+      ],
+      "sourceDigest": "2d1fa32f84cb839462576e2c2efcca8fca4d0296a96886d745119d8f02f4959b",
+      "heading": "蜡笔儿童绘本",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "watercolor": {
+      "signature": [
+        "surface.ink",
+        "surface.stroke"
+      ],
+      "sourceDigest": "f0edfa797f3bc8ac7d5c2818f816f78cbb38a23303193d768ea617d6a9428431",
+      "heading": "水彩笔刷",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "ink-wash": {
+      "signature": [
+        "surface.ink",
+        "surface.stroke"
+      ],
+      "sourceDigest": "e4b4429e73fcf1c26cf0ad25219e2d5562e81c2de9f177e377cb777fa00ab913",
+      "heading": "中国水墨",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "impasto": {
+      "signature": [
+        "surface.stroke",
+        "surface.volume"
+      ],
+      "sourceDigest": "870d6763c4a5183abeab9a22a09044961f5bdb7c9a2dfee840d456a19e4c452a",
+      "heading": "油画厚涂",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "one-line": {
+      "signature": [
+        "surface.stroke",
+        "action.grow"
+      ],
+      "sourceDigest": "200b06495ee93701c4b3397b552fb71070a7ce93f1020ae0cb3e07e9cfbfa126",
+      "heading": "一笔画",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "whiteboard": {
+      "signature": [
+        "action.grow",
+        "layout.annotation"
+      ],
+      "sourceDigest": "51283788b090fc229980addd7514e9ba75e50b73744ae483716dec7f9140c53f",
+      "heading": "板书讲解",
+      "kind": "material",
+      "aliases": [
+        "白板讲解"
+      ],
+      "source": "references/视觉设计与风格.md"
+    },
+    "urban-sketch": {
+      "signature": [
+        "surface.stroke",
+        "surface.ink"
+      ],
+      "sourceDigest": "126f48b71a7f4ef91dff8f37dbd2961ca5c8aede949233a65d43c37f5879419a",
+      "heading": "钢笔淡彩",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "shadow-puppet": {
+      "signature": [
+        "surface.cutout",
+        "surface.light"
+      ],
+      "sourceDigest": "f23b82b530bffdc91178412704962476aeba8c1d4e3b9d999626cdc80bf19f94",
+      "heading": "皮影戏",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "ukiyoe": {
+      "signature": [
+        "surface.print",
+        "surface.ink"
+      ],
+      "sourceDigest": "6b2d2ac8a6eae13c645d1ec1230cde02b74259cad409e6ff86bc2a5d546812a7",
+      "heading": "浮世绘",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "papercut-red": {
+      "signature": [
+        "surface.cutout",
+        "layout.negative"
+      ],
+      "sourceDigest": "694521bafe62cc73bc47c37b95530b9f734e8f521befad38fa6ab1e3915a1798",
+      "heading": "窗花剪纸",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "paper-lantern": {
+      "signature": [
+        "surface.cutout",
+        "surface.light"
+      ],
+      "sourceDigest": "59e166182ea58f751c19e45f4dab775924f86b947730586e734403c5ef99db30",
+      "heading": "纸雕灯影",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "risograph": {
+      "signature": [
+        "surface.print",
+        "surface.ink"
+      ],
+      "sourceDigest": "595cffbf267a73d012d70405394b2c3d7aa62bde3916a71ac814d8d6d1ee6176",
+      "heading": "孔版印刷",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "halftone-dossier": {
+      "signature": [
+        "surface.halftone",
+        "surface.print"
+      ],
+      "sourceDigest": "db016649205ae4e11b2420046a58a9b3bbcd5cf61a7526af03a71bfcd2291f05",
+      "heading": "半调网点",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "woodcut": {
+      "signature": [
+        "surface.halftone",
+        "layout.negative"
+      ],
+      "sourceDigest": "7a67ee7da02681df213894719420503c1c7466dde340687dc0a10142c4398139",
+      "heading": "木刻版画",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "engraving": {
+      "signature": [
+        "surface.halftone",
+        "surface.stroke"
+      ],
+      "sourceDigest": "39ba85b25181883f4d1388731400833fd669d9b075b3b758e8d49a071945a383",
+      "heading": "铜版雕刻",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "silkscreen-poster": {
+      "signature": [
+        "surface.print",
+        "surface.ink"
+      ],
+      "sourceDigest": "22bc35903b512d9893dcb9bb4bd53584a4d7dfb6e56c0b3fefaa50e8eadf0327",
+      "heading": "丝印海报",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "swiss-motion": {
+      "signature": [
+        "layout.type",
+        "layout.hierarchy"
+      ],
+      "sourceDigest": "9b0752384d7078072277f57e7d811ee17a38d1cc4f9eb20d968aa282611f49eb",
+      "heading": "瑞士动态排版",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "op-art": {
+      "signature": [
+        "layout.negative",
+        "layout.geometry"
+      ],
+      "sourceDigest": "6a32946ff207b16b609f7782f2a6cbc57a07dd333a4fa44a900f3466ae353dcf",
+      "heading": "欧普艺术",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md",
+      "aliases": [
+        "Op Art",
+        "光效应艺术"
+      ],
+      "searchTerms": [
+        "视错觉",
+        "几何重复",
+        "光学艺术"
+      ]
+    },
+    "art-deco": {
+      "signature": [
+        "layout.geometry",
+        "surface.light"
+      ],
+      "sourceDigest": "712fa6eb71cc13588dadf3a3ecedb661b1618aed53910f6e59789f608ccf9b74",
+      "heading": "装饰艺术",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "blueprint": {
+      "signature": [
+        "surface.wire",
+        "layout.annotation"
+      ],
+      "sourceDigest": "a63a8872c5acd13bfab183856fa367f579f137f183b680bbebb26f759779c012",
+      "heading": "蓝图与工程制图",
+      "kind": "spatial",
+      "source": "references/视觉设计与风格.md"
+    },
+    "stained-glass": {
+      "signature": [
+        "surface.glass",
+        "surface.light"
+      ],
+      "sourceDigest": "a978f7f8c433009f137bd1492357bb75c678da0699a01b05da5f8c501aa1c40f",
+      "heading": "彩色玻璃窗",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "pictogram-motion": {
+      "signature": [
+        "layout.geometry",
+        "action.morph"
+      ],
+      "sourceDigest": "dad71b12c752f51ee2fd65ef391ffdf514944ef052da96f060113cbef740f24e",
+      "heading": "象形运动图形",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "ascii-crt": {
+      "signature": [
+        "surface.character",
+        "surface.pixel"
+      ],
+      "sourceDigest": "cb2abc0a76aefc8532551e33420f12c8be316fd9ef795242d9b80a3d648d8e83",
+      "heading": "字符终端与 CRT",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "dataviz": {
+      "signature": [
+        "layout.data",
+        "action.identity"
+      ],
+      "sourceDigest": "f948afa56f1ee4c363128434dd2a06f63670b0e0d94cedb132a407291e7eb5f6",
+      "heading": "数据叙事",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "iso-infographic": {
+      "signature": [
+        "camera.isometric",
+        "layout.annotation"
+      ],
+      "sourceDigest": "ae359bde3031fcc67a2da8c52e6a13c5e3e298bdf4fc9781663944c5773b8a46",
+      "heading": "等距图解",
+      "kind": "spatial",
+      "aliases": [
+        "等距信息图"
+      ],
+      "source": "references/视觉设计与风格.md"
+    },
+    "dark-keynote": {
+      "signature": [
+        "surface.volume",
+        "layout.type"
+      ],
+      "sourceDigest": "7c89d1fe55acbca4c763a043cd99f50a4c3c335653d802a5972dd7a9056a30c5",
+      "heading": "产品发布与界面编排",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "living-screencast": {
+      "signature": [
+        "layout.container",
+        "narrative.process"
+      ],
+      "sourceDigest": "06fedd8832fffdb3120a319d47766eccf1069613b68fbc474d548343c9638c58",
+      "heading": "活体实机录屏",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "hologram-hud": {
+      "signature": [
+        "surface.wire",
+        "surface.scan"
+      ],
+      "sourceDigest": "91028317b59001164fe7a636d4cf4ad6962ebeb073611e3c3fd6e4896b4bf9c6",
+      "heading": "全息界面",
+      "kind": "spatial",
+      "source": "references/视觉设计与风格.md"
+    },
+    "rubber-hose": {
+      "signature": [
+        "action.pose",
+        "action.contact"
+      ],
+      "sourceDigest": "a7ad460f6e8d4c53f82f279e1bf075df78ae732fa5d4c0636f816d091d57375a",
+      "heading": "橡皮管卡通",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "cel-animation": {
+      "signature": [
+        "surface.cel",
+        "action.pose"
+      ],
+      "sourceDigest": "2919becf4938d9e1bd9ebc39e2a1cd7f64b8af00cdea4b0a7c0f7852126d7785",
+      "heading": "赛璐璐动画",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md",
+      "aliases": [
+        "Cel animation",
+        "赛璐璐"
+      ],
+      "searchTerms": [
+        "硬边色层",
+        "角色色指定",
+        "分层绘景"
+      ]
+    },
+    "geometric-flat": {
+      "signature": [
+        "surface.cel",
+        "layout.geometry"
+      ],
+      "sourceDigest": "17f83610a5676d5f54b81345cf6444a8c0e6c1c76d0393755f39498d0ce42762",
+      "heading": "几何扁平插画",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md",
+      "aliases": [
+        "Geometric flat illustration",
+        "几何扁平"
+      ],
+      "searchTerms": [
+        "几何造型",
+        "细线色面",
+        "不对称构图"
+      ]
+    },
+    "pixel-rpg": {
+      "signature": [
+        "surface.pixel",
+        "action.pose"
+      ],
+      "sourceDigest": "ea6303e5f7e66b036df4c61e31dc0f72774ea4af1779488638b1dd1495455cf4",
+      "heading": "像素角色扮演",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "hd-2d": {
+      "signature": [
+        "surface.pixel",
+        "camera.depth"
+      ],
+      "sourceDigest": "ca7be3f4d545d4b7dd2d08d483c9e8a426bf6cb2e0e5c8bd7c714d604918911f",
+      "heading": "像素与三维融合",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "microgame": {
+      "signature": [
+        "narrative.process",
+        "rhythm.accent"
+      ],
+      "sourceDigest": "810e72b2b6157bc0cf1682de1556f457e6187d59ebe82ddb7b3340791ee540ae",
+      "heading": "微游戏快闪",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "game-show": {
+      "signature": [
+        "layout.container",
+        "rhythm.beat"
+      ],
+      "sourceDigest": "b68f66b9eb616b7f05e81101b7e7d7e6f743cc2fc525e73ccec99bb2db8ac37f",
+      "heading": "综艺节奏扁平",
+      "kind": "presentation",
+      "source": "references/视觉设计与风格.md"
+    },
+    "expressionism": {
+      "signature": [
+        "layout.geometry",
+        "camera.depth"
+      ],
+      "sourceDigest": "7940273e44f62f5ce61cd02919f1b5a6b12b8d249610f0935c656ebbf8cd7e29",
+      "heading": "表现主义",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md",
+      "aliases": [
+        "Expressionism"
+      ],
+      "searchTerms": [
+        "主观变形",
+        "戏剧明暗",
+        "倾斜空间"
+      ]
+    },
+    "surrealism": {
+      "signature": [
+        "camera.depth",
+        "surface.volume"
+      ],
+      "sourceDigest": "32dbdd04037c02c7bbaeb465530055bc1c72bcfe2222f883049d9663ce5e943b",
+      "heading": "超现实主义",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md",
+      "aliases": [
+        "Surrealism"
+      ],
+      "searchTerms": [
+        "空间悖论",
+        "梦境并置",
+        "反常尺度"
+      ]
+    },
+    "brick-toy": {
+      "signature": [
+        "surface.volume",
+        "layout.geometry"
+      ],
+      "sourceDigest": "c225e68e7e98da3f56a98a9171a997ea717ea62c8f476d7e1dda5c12ed0d6690",
+      "heading": "积木玩具",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "paper-popup": {
+      "signature": [
+        "action.fold",
+        "surface.cutout"
+      ],
+      "sourceDigest": "5a01d34b5f333c64a8793cf5f7b52b740b0dbee742b79ef9259917b9eafb1b25",
+      "heading": "纸片立体书",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "tilt-shift": {
+      "signature": [
+        "camera.scale",
+        "camera.depth"
+      ],
+      "sourceDigest": "853394a3079f37b5d125fb72bfaab5c66be074ee53c362360f465922237ccec9",
+      "heading": "移轴微缩",
+      "kind": "spatial",
+      "source": "references/视觉设计与风格.md"
+    },
+    "lowpoly-island": {
+      "signature": [
+        "camera.isometric",
+        "surface.volume"
+      ],
+      "sourceDigest": "8efb817a5f2f8d49d6e4a7fd21fd215c8013aff58267f159193eb2cc22118dc2",
+      "heading": "低多边形等距世界",
+      "kind": "spatial",
+      "source": "references/视觉设计与风格.md"
+    },
+    "glass-product": {
+      "signature": [
+        "surface.glass",
+        "surface.light"
+      ],
+      "sourceDigest": "a518052a7154dc049c5d426190310249bfc9e6b00487d05e1a4d491e52b5a026",
+      "heading": "玻璃质感产品",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "cel-boil": {
+      "heading": "逐帧手绘与线条沸腾",
+      "signature": [
+        "surface.stroke",
+        "surface.cel",
+        "action.pose"
+      ],
+      "sourceDigest": "720495825e03731764bb64b4940d7a3f5650d26c2ef3a79376c750a8d141adfd",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "collage-cutout": {
+      "heading": "拼贴剪贴",
+      "signature": [
+        "surface.cutout",
+        "surface.print",
+        "transition.occlude"
+      ],
+      "sourceDigest": "11ffc17e3b89bc3f2723ff841a90da13e55f88d19ad57cb19f7ee997186046eb",
+      "kind": "material",
+      "source": "references/视觉设计与风格.md"
+    },
+    "aurora-glass": {
+      "heading": "弥散渐变与玻璃拟态",
+      "signature": [
+        "surface.glass",
+        "surface.light",
+        "camera.depth"
+      ],
+      "sourceDigest": "012647a8196573f96dcdd206d9553762a6017d5caf20c35bf132cd9dafda871a",
+      "kind": "material",
+      "searchTerms": [
+        "弥散渐变",
+        "渐变玻璃",
+        "色场",
+        "aurora"
+      ],
+      "source": "references/视觉设计与风格.md"
+    },
+    "memphis-diorama": {
+      "heading": "孟菲斯微缩景观",
+      "signature": [
+        "camera.depth",
+        "layout.geometry",
+        "rhythm.loop"
+      ],
+      "sourceDigest": "b80f54714e69295be467b9fb9d30fd3315ebd1bc560ea393698d2676d6fdb746",
+      "kind": "spatial",
+      "source": "references/视觉设计与风格.md"
+    },
+    "synthwave": {
+      "signature": [
+        "surface.wire",
+        "surface.scan"
+      ],
+      "sourceDigest": "2c940dc94df32215a4b0277819eba8f02cae3c89b4506b0221a92c22abc717bb",
+      "heading": "Synthwave 复古未来",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "y2k": {
+      "signature": [
+        "surface.cutout",
+        "surface.print",
+        "transition.occlude"
+      ],
+      "sourceDigest": "40c0c4f9cc74d7843012a07f853c0f72b30d2702622897d1618c9f4d0d330c7d",
+      "heading": "Y2K 千禧未来",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "felt": {
+      "signature": [
+        "surface.cutout",
+        "surface.light"
+      ],
+      "sourceDigest": "13a3324cffd84a3019478fbd44b86e2fe99eb66558fccf0e29f89e6b0384204a",
+      "heading": "毛毡拼布",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    },
+    "voxel": {
+      "signature": [
+        "camera.isometric",
+        "surface.volume"
+      ],
+      "sourceDigest": "2bd1fa35054e2182490c990c91117457b7f4535babf2594806ed71aebca67b93",
+      "heading": "体素艺术",
+      "kind": "visual-style",
+      "source": "references/视觉设计与风格.md"
+    }
+  },
+  "methods": {
+    "flat-vector": {
+      "name": "扁平矢量",
+      "kind": "foundation",
+      "reference": "references/视觉设计与风格.md#扁平矢量",
+      "relatedStyles": [
+        "pictogram-motion",
+        "geometric-flat",
+        "swiss-motion"
+      ],
+      "use": "把物体拆成轮廓部件，指定接触点，完成推动、分组或按钮；先选本片画法。",
+      "aliases": [
+        "扁平矢量基础"
+      ],
+      "searchTerms": [
+        "扁平矢量",
+        "flat vector"
+      ]
+    },
+    "shape-morph": {
+      "name": "轮廓形变",
+      "aliases": [
+        "形变图形"
+      ],
+      "kind": "technique",
+      "reference": "references/动画构造.md#轮廓形变",
+      "relatedStyles": [],
+      "use": "配对前后轮廓的特征点，处理分裂合并、文字变图形和孔洞展开；不能匹配时改用拆片或遮挡。",
+      "searchTerms": [
+        "轮廓形变",
+        "路径形变",
+        "字图互换",
+        "负形接管",
+        "shape morph"
+      ]
+    },
+    "chalkboard": {
+      "name": "粉笔材料分支",
+      "aliases": [
+        "黑板粉笔"
+      ],
+      "kind": "material-variant",
+      "reference": "references/视觉设计与风格.md#粉笔材料分支",
+      "relatedStyles": [
+        "whiteboard"
+      ],
+      "use": "沿实际笔画显示粉末；只擦指定错字，保留有效前提，再在对应位置重写。",
+      "searchTerms": [
+        "粉笔",
+        "黑板",
+        "chalk"
+      ]
+    },
+    "printed-long-take": {
+      "name": "空间刻线与连续观察",
+      "aliases": [
+        "印刷长镜头"
+      ],
+      "kind": "combined-method",
+      "reference": "references/视觉设计与风格.md#空间刻线与连续观察",
+      "relatedStyles": [
+        "woodcut",
+        "engraving"
+      ],
+      "use": "刻线固定在物体上，镜头在同一场景连续移动；远处减少细线，文字保持清楚。",
+      "searchTerms": [
+        "印刷长镜头",
+        "空间刻线",
+        "连续刻线"
+      ]
+    },
+    "isometric-picture-book": {
+      "name": "等距绘本与行动规则",
+      "aliases": [
+        "等距绘本"
+      ],
+      "kind": "spatial-variant",
+      "reference": "references/视觉设计与风格.md#等距绘本与行动规则",
+      "relatedStyles": [
+        "iso-infographic"
+      ],
+      "use": "在同一场地运行人物等待、进入和离开；数字读取实际事件，比较时只改要测试的规则。",
+      "searchTerms": [
+        "等距绘本",
+        "等距人物",
+        "等距行动"
+      ]
+    },
+    "desktop-flythrough": {
+      "name": "桌面穿梭",
+      "kind": "scene-recipe",
+      "reference": "references/场景-创意短片.md#桌面穿梭",
+      "relatedStyles": [
+        "paper-popup",
+        "lowpoly-island",
+        "memphis-diorama"
+      ],
+      "use": "先完成真实操作，再把成果送到下一工具；卡片变立体和跨站移动都保持同一份内容。",
+      "searchTerms": [
+        "多工具",
+        "工具接力",
+        "跨站",
+        "桌面穿梭",
+        "tool relay"
+      ]
+    },
+    "layout-reflow": {
+      "name": "同一对象跨布局重排",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#同一对象跨布局重排",
+      "relatedStyles": [],
+      "use": "同一批对象按固定 ID 在两种真实布局间移动，图片裁切与文字排版独立处理。",
+      "aliases": [
+        "布局重排",
+        "跨布局移动",
+        "FLIP"
+      ],
+      "searchTerms": [
+        "重排",
+        "reflow",
+        "shared layout"
+      ]
+    },
+    "image-type-expansion": {
+      "name": "图像展开与文字让位",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#图像展开与文字让位",
+      "relatedStyles": [],
+      "use": "图像窗口扩大并分配周围空间，字形保持比例，展开图像接成下一舞台。",
+      "aliases": [
+        "文字让位",
+        "图片挤开文字"
+      ],
+      "searchTerms": [
+        "图像展开",
+        "图片展开",
+        "expanding typography"
+      ]
+    },
+    "proximity-response": {
+      "name": "邻近响应与让位",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#邻近响应与让位",
+      "relatedStyles": [],
+      "use": "按与作用中心的距离计算局部位移、朝向或字重，作用结束后恢复或形成新队形。",
+      "aliases": [
+        "邻近响应",
+        "周围让位"
+      ],
+      "searchTerms": [
+        "距离场响应",
+        "局部吸引",
+        "proximity"
+      ]
+    },
+    "kinetic-type": {
+      "name": "字形与路径编舞",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#字形与路径编舞",
+      "relatedStyles": [],
+      "use": "实际字形按弧长、逐项延迟和基线编排，支持真实字体轴，完成后仍有可读状态。",
+      "aliases": [
+        "字形编舞",
+        "文字编舞"
+      ],
+      "searchTerms": [
+        "逐字路径",
+        "可变字体",
+        "kinetic typography"
+      ]
+    },
+    "path-repeater": {
+      "name": "重复影像沿路径汇合",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#重复影像沿路径汇合",
+      "relatedStyles": [],
+      "use": "同一形象的副本按独立时间偏移沿路径出现，最后汇成一个主体或明确阵列。",
+      "aliases": [
+        "重复影像",
+        "路径残影"
+      ],
+      "searchTerms": [
+        "影像重复",
+        "连续副本",
+        "image trail",
+        "repeater"
+      ]
+    },
+    "grid-propagation": {
+      "name": "网格传播与逐片替换",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#网格传播与逐片替换",
+      "relatedStyles": [],
+      "use": "固定单元 ID 和裁切，按距离或行列传播，完整覆盖且最后一片完成后再接手。",
+      "aliases": [
+        "网格传播",
+        "逐片替换"
+      ],
+      "searchTerms": [
+        "网格波",
+        "网格翻转",
+        "grid wave",
+        "stagger grid"
+      ]
+    },
+    "layered-occlusion": {
+      "name": "分层遮挡与越过边界",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#分层遮挡与越过边界",
+      "relatedStyles": [],
+      "use": "准备透明分层与补底图，用同一主体状态改变 mask 和前后关系，越界时不重复主体。",
+      "aliases": [
+        "分层遮挡",
+        "越过画框"
+      ],
+      "searchTerms": [
+        "主体越界",
+        "图层穿行",
+        "layered parallax"
+      ]
+    },
+    "path-growth": {
+      "name": "路径生长与结构接力",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#路径生长与结构接力",
+      "relatedStyles": [],
+      "use": "同一弧长控制显影、端点与附着物，完成结构继续成为通路、坐标轴或骨架。",
+      "aliases": [
+        "路径生长",
+        "线条成景"
+      ],
+      "searchTerms": [
+        "结构接力",
+        "描线生长",
+        "path growth"
+      ]
+    },
+    "elastic-follow": {
+      "name": "牵引与弹性跟随",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#牵引与弹性跟随",
+      "relatedStyles": [],
+      "use": "主角目标带动有明确连接的对象，弹簧或固定步物理预计算后按帧读取。",
+      "aliases": [
+        "弹性跟随",
+        "牵引跟随"
+      ],
+      "searchTerms": [
+        "拉动队列",
+        "连接回弹",
+        "spring coupling"
+      ]
+    },
+    "surface-field": {
+      "name": "连续场与表面变形",
+      "kind": "technique",
+      "reference": "references/代码驱动画面运动.md#连续场与表面变形",
+      "relatedStyles": [],
+      "use": "连续场形成材料边界，网格或 UV 改变图像表面，明确最大幅度和恢复状态。",
+      "aliases": [
+        "连续场",
+        "表面变形"
+      ],
+      "searchTerms": [
+        "材料融合",
+        "纹理形变",
+        "metaballs",
+        "shader deformation"
+      ]
+    },
+    "ribbon-weave": {
+      "name": "图像拆带与空间编织",
+      "kind": "technique",
+      "reference": "references/动画构造.md#图像拆带与空间编织",
+      "relatedStyles": [],
+      "use": "独立带网格保留原图 UV，分离交错后准确归位；中间轮廓、前后关系和正反面一起设计。",
+      "aliases": [
+        "拆带编织",
+        "图像编织"
+      ],
+      "searchTerms": [
+        "曲带交错",
+        "图像拆带",
+        "ribbon weave"
+      ]
+    },
+    "fold-unroll": {
+      "name": "卷折剥离与曲面展开",
+      "kind": "technique",
+      "reference": "references/动画构造.md#卷折剥离与曲面展开",
+      "relatedStyles": [],
+      "use": "确定固定边、卷轴或分离前沿，用真实曲面处理背面、法线和影子，展平后对齐同一图像。",
+      "aliases": [
+        "卷折剥离",
+        "曲面展开"
+      ],
+      "searchTerms": [
+        "纸张卷起",
+        "表面剥离",
+        "fold unroll"
+      ]
+    },
+    "particle-reassembly": {
+      "name": "粒子与实例重组",
+      "kind": "technique",
+      "reference": "references/动画构造.md#粒子与实例重组",
+      "relatedStyles": [],
+      "use": "两态采样按固定 ID 配对，共用分解前沿释放成员，迁移后准确合拢到目标形象。",
+      "aliases": [
+        "粒子重组",
+        "实例重组"
+      ],
+      "searchTerms": [
+        "实体分解",
+        "点云重组",
+        "particle reassembly"
+      ]
+    },
+    "volumetric-type": {
+      "name": "立体字与字内空间",
+      "kind": "technique",
+      "reference": "references/动画构造.md#立体字与字内空间",
+      "relatedStyles": [],
+      "use": "实际字形带孔洞与厚度，字内场景和穿越主体共用深度，保留完整可读状态。",
+      "aliases": [
+        "立体字空间",
+        "字内空间"
+      ],
+      "searchTerms": [
+        "挤出字形",
+        "三维主词",
+        "volumetric type"
+      ]
+    },
+    "depth-reveal": {
+      "name": "深度扫描与结构显影",
+      "kind": "technique",
+      "reference": "references/动画构造.md#深度扫描与结构显影",
+      "relatedStyles": [],
+      "use": "原图与深度配准，扫描带和累计结果共用深度，完成后留下准确结构与表面。",
+      "aliases": [
+        "深度扫描",
+        "结构显影"
+      ],
+      "searchTerms": [
+        "深度显影",
+        "depth scan"
+      ]
+    },
+    "material-transfer": {
+      "name": "材料转印与表面改变",
+      "kind": "technique",
+      "reference": "references/动画构造.md#材料转印与表面改变",
+      "relatedStyles": [],
+      "use": "接触或传播累积状态分别改变颜色、粗糙度、法线与厚度，作用结束后保留痕迹。",
+      "aliases": [
+        "材料转印",
+        "表面改变"
+      ],
+      "searchTerms": [
+        "接触压印",
+        "油墨吸收",
+        "material transfer"
+      ]
+    },
+    "temporal-feedback": {
+      "name": "时间反馈与历史切片",
+      "kind": "technique",
+      "reference": "references/动画构造.md#时间反馈与历史切片",
+      "relatedStyles": [],
+      "use": "区分历史时间采样与逐步像素反馈，控制衰减和注入，保存可恢复的历史结果。",
+      "aliases": [
+        "时间反馈",
+        "历史切片"
+      ],
+      "searchTerms": [
+        "历史通道",
+        "像素反馈",
+        "temporal feedback"
+      ]
+    },
+    "structural-growth": {
+      "name": "结构生长与约束演化",
+      "kind": "technique",
+      "reference": "references/动画构造.md#结构生长与约束演化",
+      "relatedStyles": [],
+      "use": "定义连接、边界、资源与停止条件，让局部规则形成整体并发生可辨变化。",
+      "aliases": [
+        "结构生长",
+        "约束演化"
+      ],
+      "searchTerms": [
+        "分枝修复",
+        "约束铺砌",
+        "structural growth"
+      ]
+    },
+    "transit-map": {
+      "name": "线路与网络图解",
+      "kind": "technique",
+      "reference": "references/视觉设计与风格.md#地铁线路图",
+      "relatedStyles": [],
+      "use": "组织站点、线路、换乘与到达事件，表达连接、路径生长、拥塞和网络变化；叠加本片已选画法，示意线长不冒充实际距离。",
+      "aliases": [
+        "地铁线路图"
+      ],
+      "searchTerms": [
+        "地铁线路图",
+        "线路拓扑",
+        "换乘",
+        "路径跟随",
+        "网络图解"
+      ]
+    },
+    "circuit-board": {
+      "name": "电路板与信号图解",
+      "kind": "technique",
+      "reference": "references/视觉设计与风格.md#电路板",
+      "relatedStyles": [],
+      "use": "用端口、连通路径和到达事件组织信号传播、模块嵌套与故障定位；叠加本片已选画法，真实电气关系另需依据。",
+      "aliases": [
+        "电路板"
+      ],
+      "searchTerms": [
+        "电路板",
+        "电路",
+        "信号传播",
+        "节点",
+        "故障定位"
+      ]
+    },
+    "liquid-motion": {
+      "name": "液体表面与粘连形变",
+      "kind": "technique",
+      "reference": "references/视觉设计与风格.md#液态流动",
+      "relatedStyles": [],
+      "use": "需要液体并合、拉伸、断裂或沿面流动时调用；叠加本片已选画法，不作为独立视觉风格，不自动用于凝胶材质。",
+      "aliases": [
+        "液态流动"
+      ],
+      "searchTerms": [
+        "液体",
+        "并合",
+        "拉丝",
+        "断裂",
+        "流动",
+        "面积守恒"
+      ]
+    }
+  }
+}

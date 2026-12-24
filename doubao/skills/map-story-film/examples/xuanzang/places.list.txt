@@ -1,0 +1,22 @@
+# 玄奘西行地名名单：id | 片中名 | 查询词 | 年份 | 今地说明 | 类型
+changan | 长安 | 長安; 西安 | 629 | 今陕西西安
+liangzhou | 凉州 | 涼州; 武威 | 629 | 今甘肃武威
+guazhou | 瓜州 | 瓜州; 锁阳城 | 629 | 今甘肃瓜州县东南
+yiwu | 伊吾 | 伊吾; 哈密 | | 今新疆哈密
+gaochang | 高昌 | 高昌故城; 高昌 | | 今新疆吐鲁番东南
+quzhi | 屈支 | 龟兹; 库车 | | 今新疆库车
+daqingchi | 大清池 | 伊塞克湖; Issyk-Kul | | 今伊塞克湖 | feature
+suye | 素叶城 | 碎叶城; Suyab | | 今托克马克附近
+samojian | 飒秣建 | 撒马尔罕; Samarkand | | 今撒马尔罕
+fuhe | 缚喝 | 巴尔赫; Balkh | | 今阿富汗巴尔赫
+fanyanna | 梵衍那 | 巴米扬; Bamyan | | 今阿富汗巴米扬
+jiabishi | 迦毕试 | 贝格拉姆; Bagram; Kapisa | | 今阿富汗贝格拉姆一带
+nalanda | 那烂陀 | 那烂陀寺; Nalanda | | 今印度比哈尔邦
+qusha | 佉沙 | 喀什; Kashgar | | 今新疆喀什
+yutian | 于阗 | 于阗; 和田 | | 今新疆和田
+dunhuang | 敦煌 | 敦煌; 沙州 | 645 | 今甘肃敦煌
+# 山脉、沙漠：只写字不画点
+tianshan | 天山 | 天山山脉; 天山; Tian Shan | | | feature
+congling | 葱岭 | 帕米尔高原; Pamir Mountains | | 今帕米尔高原 | feature
+mohe | 莫贺延碛 | 莫贺延碛; 噶顺戈壁; Gashun Gobi | | | feature
+daxueshan | 大雪山 | 兴都库什山脉; Hindu Kush | | 今兴都库什山 | feature

@@ -1,0 +1,3 @@
+interface:
+  display_name: "检索药品批准与上市状态"
+  short_description: "核对药品批准文号、主体、批准事项与当前可核实状态。"

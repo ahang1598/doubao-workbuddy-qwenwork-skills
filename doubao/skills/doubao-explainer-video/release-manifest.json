@@ -1,0 +1,1732 @@
+{
+  "schemaVersion": 1,
+  "skillName": "doubao-explainer-video",
+  "releaseId": "code-video-20261113-r20",
+  "entrypoint": "SKILL.md",
+  "fileCount": 295,
+  "files": {
+    "SKILL.md": {
+      "sha256": "adae8b0022d1804abe73e4c956f05307fdfd7dda36536c44d10d4b8e0c2273cd",
+      "bytes": 23928,
+      "kind": "text"
+    },
+    "agents/openai.yaml": {
+      "sha256": "e7f3f1ce432df7ba9c17e1353c06db01991f0bd4f9b84bbc533aa7bab3ce2741",
+      "bytes": 374,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/README.md": {
+      "sha256": "9bc107086d5d0d82b28feda9bf6486898ff1d99c0cfa47bde8c20dd8debefcc5",
+      "bytes": 958,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/THIRD_PARTY_LICENSE.txt": {
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "bytes": 1081,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/package-lock.json": {
+      "sha256": "3b37e1ad5397c16d76cf86e75b1cf1dccbf4d321d8bbe79d94c493bab4a44c2e",
+      "bytes": 49240,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/package.json": {
+      "sha256": "37c5f41c2820770d11491834af890a02ed1507dca8d1ea433a4a107dacc9fd5e",
+      "bytes": 475,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/packages/qiju-v1/package-lock.json": {
+      "sha256": "ddbda301351e55870a26d9ba1ca4b22c5a5c72745e73f01693b8d1ddbd9baec1",
+      "bytes": 49536,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/packages/qiju-v1/package.json": {
+      "sha256": "275c01a5bad934840579f8e46470d5f59b1777f48241c93578b2a2a4fd9897fa",
+      "bytes": 489,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/scripts/build.mjs": {
+      "sha256": "4bbba7df839d69c0faed8ff6fda8ac8d077a5fd3c885262328ce61eb5c0c14e0",
+      "bytes": 2046,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/scripts/capture-controller.js": {
+      "sha256": "19593d4ae057e3017d49e158e127416aa16b76c5a359a9a93f80fe4734141f4e",
+      "bytes": 2600,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/scripts/contract.mjs": {
+      "sha256": "e8def04f58e55e4412610c166f3c5cbe4ae3121858c41acad491b824bbf8ecd6",
+      "bytes": 3980,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/scripts/render.mjs": {
+      "sha256": "3ba8c99eb6b485ebcaf0807b53242a079d6149c09f01c0b16ef62aa4b9c3fb45",
+      "bytes": 5725,
+      "kind": "text"
+    },
+    "assets/approved-video-runtime/tests/contract.test.mjs": {
+      "sha256": "ab1700bac94db749387c88754d8e966d595c2ee8c567b16c1eeb5f9b9462b44d",
+      "bytes": 2776,
+      "kind": "text"
+    },
+    "assets/art-direction/README.md": {
+      "sha256": "b54863f6d098d2eabc95c01f2454f9f91b1ba1e82a39444d59a476199ac3da30",
+      "bytes": 2477,
+      "kind": "text"
+    },
+    "assets/art-direction/frames/foil-type.png": {
+      "sha256": "06b167e41ca9146f419ef8d79061371c539038bb095694d06a3841a5143450f7",
+      "bytes": 144921,
+      "kind": "asset"
+    },
+    "assets/art-direction/frames/foil-type.svg": {
+      "sha256": "38a3cbbf8043bead6f28f420478a4910314539e9736f51d7752a6b01a3810cd2",
+      "bytes": 2317,
+      "kind": "text"
+    },
+    "assets/art-direction/frames/paper-canyon.png": {
+      "sha256": "b450ac4f96e68be5238dbe04efd2ad474dbfa98350426ddf1bf1c4e9a452df56",
+      "bytes": 215347,
+      "kind": "asset"
+    },
+    "assets/art-direction/frames/paper-canyon.svg": {
+      "sha256": "9ebaf991d6fae00bf0755c5bf14de6c7411e811d99d9147af8ca94ad78abcb14",
+      "bytes": 23656,
+      "kind": "text"
+    },
+    "assets/art-direction/frames/pleat.png": {
+      "sha256": "bf06a01754642cef7b25e52b6637087a4055c7194363b75c009d2502c70505f9",
+      "bytes": 119073,
+      "kind": "asset"
+    },
+    "assets/art-direction/svg/effects.mjs": {
+      "sha256": "c2556504a18e406ecd761848bb4c6ef4a036be77aef453f4a3d2eafc1b8a76a5",
+      "bytes": 9280,
+      "kind": "text"
+    },
+    "assets/art-direction/three/USAGE.md": {
+      "sha256": "320047f7b9a537d7db9980a4b02e6b662fbedd14c24be803423ba0c6f2da31db",
+      "bytes": 5989,
+      "kind": "text"
+    },
+    "assets/art-direction/three/example.html": {
+      "sha256": "a0223c7209fc7b205060958f638832d3a738fe093926bb7ff70d6bc1678c8d65",
+      "bytes": 4300,
+      "kind": "text"
+    },
+    "assets/art-direction/three/example.js": {
+      "sha256": "82ed7380f97063083315ce6e6e430093d9c7a9efed2f9e6b344eaba69c75ac57",
+      "bytes": 8083,
+      "kind": "text"
+    },
+    "assets/art-direction/three/preview-export.js": {
+      "sha256": "f96a2605584e60a575f10aeb42f42705c66103be9e4a7cff65686d19abb6d7e7",
+      "bytes": 5272,
+      "kind": "text"
+    },
+    "assets/art-direction/three/studio.mjs": {
+      "sha256": "d8121631626b7820de0cf5eb0e9081be06086aaf19bea10ba5e58706c78379be",
+      "bytes": 7632,
+      "kind": "text"
+    },
+    "assets/backends/manim/USAGE.md": {
+      "sha256": "50e6fbaf0963661ec0822298fc76eb22fa013ed7d327db410182e6c463ece432",
+      "bytes": 3063,
+      "kind": "text"
+    },
+    "assets/backends/manim/render-profile.json": {
+      "sha256": "dc15dcbc4bbbccb94eae29ef6bbe89fe69c9f562a0701668336a699486152128",
+      "bytes": 17,
+      "kind": "text"
+    },
+    "assets/backends/manim/requirements.txt": {
+      "sha256": "8160593cca1e946cee02124f6655111dfc4cac22b15b6478946478a34c44aec1",
+      "bytes": 221,
+      "kind": "text"
+    },
+    "assets/backends/manim/scene.py": {
+      "sha256": "be28b5b99426b18ad4fcbc24269af582ebd853e2013e92ddea7863a3ac932c02",
+      "bytes": 1425,
+      "kind": "text"
+    },
+    "assets/backends/manim/scripts/render.py": {
+      "sha256": "4d577b991f6f6ddc42ad33ab5fb6d541250ca937249ae8ae0a31db03a6a5fd87",
+      "bytes": 6116,
+      "kind": "text"
+    },
+    "assets/backends/manim/scripts/render_quality.py": {
+      "sha256": "1aef2aa09b7e956d3956aa50b800f25924db3a2c15c147eb530cbb7110c6f907",
+      "bytes": 2808,
+      "kind": "text"
+    },
+    "assets/backends/manim/tests/test_quality.py": {
+      "sha256": "49ce0fe4cd0d26da5fc338adcd6f4eb658cb7b63f0b8d3ab2e5d4e22e6466eb8",
+      "bytes": 1679,
+      "kind": "text"
+    },
+    "assets/backends/manim/video-config.json": {
+      "sha256": "0d6369bdcf019dfdceea915e2713889558648025f3d433edee04ee5574547cb8",
+      "bytes": 67,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/USAGE.md": {
+      "sha256": "0cc84feb89373ec7c393a7a9fca7d6e6bea22e522937ee58ac6a37547a7b1689",
+      "bytes": 3793,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/package-lock.json": {
+      "sha256": "3618c14aa3f5bd36763599b0ade36e786e961fa9896be4b4af3d49796defb604",
+      "bytes": 6421,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/package.json": {
+      "sha256": "79630062d2108c9357e71284bf1c5ded9494156ac07a442ee4a251816e866917",
+      "bytes": 320,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/render-profile.json": {
+      "sha256": "dc15dcbc4bbbccb94eae29ef6bbe89fe69c9f562a0701668336a699486152128",
+      "bytes": 17,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/requirements.txt": {
+      "sha256": "9f4ad62ddb37e99d873cf62878bef94ec0bca6609509971bb9aeafc208c19a4d",
+      "bytes": 151,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/scene.mjs": {
+      "sha256": "d4b01f223ef8bd86fbaa46b13b1d78b2c5a3d2c7232a74238041f491a1e3d398",
+      "bytes": 1656,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/scripts/encode.py": {
+      "sha256": "103f5e59ae950d9efc479a42ac0a1c986398a1200d400099760e378c53a1e7b9",
+      "bytes": 7303,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/scripts/quality.mjs": {
+      "sha256": "f92dfa99056f57ad3865ba31e25cdbbe5130b1afd3d3f8ca89973b4bbf3a023a",
+      "bytes": 2184,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/scripts/render.mjs": {
+      "sha256": "660855d7f0decdb8a382db7eef49ea4700d9cda1fbda33bb0618292a4923151b",
+      "bytes": 5313,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/scripts/render_quality.py": {
+      "sha256": "1aef2aa09b7e956d3956aa50b800f25924db3a2c15c147eb530cbb7110c6f907",
+      "bytes": 2808,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/tests/test_quality.py": {
+      "sha256": "da5318e1baefc2f9aa096fb6fe59458632633d55788c10b1569428a02872f8f8",
+      "bytes": 2448,
+      "kind": "text"
+    },
+    "assets/backends/native-canvas/video-config.json": {
+      "sha256": "0d6369bdcf019dfdceea915e2713889558648025f3d433edee04ee5574547cb8",
+      "bytes": 67,
+      "kind": "text"
+    },
+    "assets/backends/p5/BACKEND.md": {
+      "sha256": "6024b8a8092295a80b5ced35287940e6b11523bf2eade2d95b478771d86189c1",
+      "bytes": 3006,
+      "kind": "text"
+    },
+    "assets/backends/p5/examples/brush-api.test.mjs": {
+      "sha256": "c2e431addc34de93681492393db3c13430f9a094fea179b3fe4b9b00d344fa71",
+      "bytes": 501,
+      "kind": "text"
+    },
+    "assets/backends/p5/examples/brush-optional-modules.js": {
+      "sha256": "e0047a675ed091b23dc48328ae60522f884bc7680eea1ceaa04a4c6b8f18deba",
+      "bytes": 248,
+      "kind": "text"
+    },
+    "assets/backends/p5/examples/brush-scene.js": {
+      "sha256": "9efbdd2c532bf46a9c8b38956c7af60b29d2d15733ead03ee6b0b1253ed4743c",
+      "bytes": 3502,
+      "kind": "text"
+    },
+    "assets/backends/p5/package-lock.json": {
+      "sha256": "78872a9ae15bf730a97e0f15b673e0fff62b468b285271909c1b7ea0d48fcd49",
+      "bytes": 49520,
+      "kind": "text"
+    },
+    "assets/backends/p5/package.json": {
+      "sha256": "f38dfae3cf30d6e96cd7614a5da8ccae826a0e68e69355615f069b8eb16361d6",
+      "bytes": 433,
+      "kind": "text"
+    },
+    "assets/backends/p5/render-profile.json": {
+      "sha256": "dc15dcbc4bbbccb94eae29ef6bbe89fe69c9f562a0701668336a699486152128",
+      "bytes": 17,
+      "kind": "text"
+    },
+    "assets/backends/p5/src/scene.js": {
+      "sha256": "e50060f7032a046a8f0dcba3d2c85e60e96eaed16bad9b66833d027955d183e1",
+      "bytes": 2148,
+      "kind": "text"
+    },
+    "assets/backends/p5/video-config.json": {
+      "sha256": "0d6369bdcf019dfdceea915e2713889558648025f3d433edee04ee5574547cb8",
+      "bytes": 67,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/BACKEND.md": {
+      "sha256": "ab37c60875c3159172314f5d351fa65c4ffaf60a5a21a4a651489bcb84794ccb",
+      "bytes": 1902,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/examples/gsap-optional-modules.js": {
+      "sha256": "a1716c2d219a55e99de1c3164756eb1a72d647cd53a798fe908c36ca8865823b",
+      "bytes": 145,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/examples/gsap-scene.js": {
+      "sha256": "bd03ef92f115150e05eb8dbb55677d92667e8d7ace3da0b1355a87343cc83796",
+      "bytes": 2296,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/examples/gsap-scene.test.mjs": {
+      "sha256": "990a71bd2bcc514986a765ea7c705b85b4c90193288d71b9c1beb03ce122906f",
+      "bytes": 1170,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/package-lock.json": {
+      "sha256": "3b37e1ad5397c16d76cf86e75b1cf1dccbf4d321d8bbe79d94c493bab4a44c2e",
+      "bytes": 49240,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/package.json": {
+      "sha256": "51285a96dbb091bdbe83c43f81be734815e623152476a534fa326b95bd752aad",
+      "bytes": 414,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/render-profile.json": {
+      "sha256": "dc15dcbc4bbbccb94eae29ef6bbe89fe69c9f562a0701668336a699486152128",
+      "bytes": 17,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/src/scene.js": {
+      "sha256": "e8e885af87dd753a863c4568002640ebc7f49589c2deb55378a836490b7181a4",
+      "bytes": 2582,
+      "kind": "text"
+    },
+    "assets/backends/svg-canvas/video-config.json": {
+      "sha256": "0d6369bdcf019dfdceea915e2713889558648025f3d433edee04ee5574547cb8",
+      "bytes": 67,
+      "kind": "text"
+    },
+    "assets/backends/three/BACKEND.md": {
+      "sha256": "389d8cdaabcc594eefc13e4ad32144a8fa408d7ef4cbe46b456c440e33f6c661",
+      "bytes": 2042,
+      "kind": "text"
+    },
+    "assets/backends/three/package-lock.json": {
+      "sha256": "ddbda301351e55870a26d9ba1ca4b22c5a5c72745e73f01693b8d1ddbd9baec1",
+      "bytes": 49536,
+      "kind": "text"
+    },
+    "assets/backends/three/package.json": {
+      "sha256": "478a361bf34f5d4dc55bd978aa06c9a210907261314ec48918b140b99f2ecd10",
+      "bytes": 414,
+      "kind": "text"
+    },
+    "assets/backends/three/render-profile.json": {
+      "sha256": "dc15dcbc4bbbccb94eae29ef6bbe89fe69c9f562a0701668336a699486152128",
+      "bytes": 17,
+      "kind": "text"
+    },
+    "assets/backends/three/src/scene.js": {
+      "sha256": "96afc9d82f6585f04d8ce0ec553e0c3243734df8be07ffe3897931d1a75ac34b",
+      "bytes": 5048,
+      "kind": "text"
+    },
+    "assets/backends/three/src/three-layout.mjs": {
+      "sha256": "bd6025aeb941ee60be6371646c0ffbe0a8e95c88e357b72bf171bfca4fe4fbce",
+      "bytes": 18241,
+      "kind": "text"
+    },
+    "assets/backends/three/tests/three-layout.test.mjs": {
+      "sha256": "150bf1217c31892b940bace3987c641cd92f964e2181a5d5e21e6bd080d5bb7b",
+      "bytes": 14008,
+      "kind": "text"
+    },
+    "assets/backends/three/video-config.json": {
+      "sha256": "0d6369bdcf019dfdceea915e2713889558648025f3d433edee04ee5574547cb8",
+      "bytes": 67,
+      "kind": "text"
+    },
+    "assets/browser-runtime/.gitignore": {
+      "sha256": "a74f9e00db2f10dd8b06d947911023e729c08eed37dac45ca1b6a805f0079969",
+      "bytes": 29,
+      "kind": "text"
+    },
+    "assets/browser-runtime/README.md": {
+      "sha256": "ce09a8fc103f60976fb2281ed45dcd237f4d2f849cf7a742f2ff04a749cbdc86",
+      "bytes": 16381,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/browser-core.mjs": {
+      "sha256": "7db69918ef912124b26d170f1587c3b7522cd785a308535f9b064c998a1bf7d0",
+      "bytes": 11845,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/browser-entry.js": {
+      "sha256": "6bc498db86d31af7f0ec0fcc6432f3b06381ca982a45684c36be66788d9dff01",
+      "bytes": 403,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/build.mjs": {
+      "sha256": "a9a10a24b3e026e05812f631c5c03e4fe339d97b2d4422268ac12495bce4fef9",
+      "bytes": 7027,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/canvas-blit-audit.mjs": {
+      "sha256": "f478d73195851cf3d69a2592547292631b9f8d73a95a48e00ba0bde4348cbcfd",
+      "bytes": 6319,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/canvas-quality.mjs": {
+      "sha256": "581edb20198d606844e8815bf537a21dbb1e250e7747c8bcec69effd336db38f",
+      "bytes": 6087,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/config.mjs": {
+      "sha256": "1b64ae40d32e0330d39adfab967d6898370e650b7a66b5c5b776ff5abae34cce",
+      "bytes": 4433,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/page-errors.mjs": {
+      "sha256": "ddd4fc86d5c9b99e8038a4e7ff78b86239b6f66a021abe3aaab12bb7acd48d57",
+      "bytes": 1715,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/quality.mjs": {
+      "sha256": "fc444f1704bbd9f7d3863aa549978baaa8bf25eb3a9c6ff137efe6d8e4f4b530",
+      "bytes": 2414,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/receipt.mjs": {
+      "sha256": "30633985c463ed0ad09d233ff85125a6e5a3f558bfb72226221c5256e15377df",
+      "bytes": 2378,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/render-target-quality.mjs": {
+      "sha256": "3f76bd7fb00c28f84a8407bd2bf09af28213086460e780e9c946caaea058a76d",
+      "bytes": 2645,
+      "kind": "text"
+    },
+    "assets/browser-runtime/scripts/render.mjs": {
+      "sha256": "f9e065f61acfcb765990eeb63d31266a485603a549a5e7c64f86bb7266654a25",
+      "bytes": 15055,
+      "kind": "text"
+    },
+    "assets/browser-runtime/src/optional-modules.js": {
+      "sha256": "bbc167fb1f2e962ff3c8a969a815a46e713264d72b3d97b4b43e29f2c41790ba",
+      "bytes": 257,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/browser-errors.test.mjs": {
+      "sha256": "714b3f328d449700e9aca15487be0931411957886e4acd0f3f5841aceda1e3c9",
+      "bytes": 5312,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/build.test.mjs": {
+      "sha256": "42f3e996b23dcc191ee0abe49dab3add62f56b24b83cdad35253c485cf7c1f06",
+      "bytes": 5900,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/canvas-blit-audit.test.mjs": {
+      "sha256": "fda9c4056375b996a5a1d0b6f3aee17c70c2bca0021ae20bc3d637f4c984ead1",
+      "bytes": 9460,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/config.test.mjs": {
+      "sha256": "2a6d7d054f3b50df1d69898a077e14b9cfe516d469eda9a328d09005d5e2ef82",
+      "bytes": 2896,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/native-output.test.mjs": {
+      "sha256": "01c068a046943ee27eacd61d0a8f2b2692c5cab9a6a590701d694e8ad786226f",
+      "bytes": 7038,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/quality.test.mjs": {
+      "sha256": "e72a16ce933ee7556f3ab91db367cc620311d547dc27ed258c438b76d4c993ee",
+      "bytes": 6331,
+      "kind": "text"
+    },
+    "assets/browser-runtime/tests/runtime-fixture.mjs": {
+      "sha256": "deeebc155e7df7910e3e2b7391cd813744277a059f7000c2824187c8ac146b55",
+      "bytes": 2494,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/API.md": {
+      "sha256": "57d62c35e6e7197d8248b33d28b96b50c19050127161fac27c43311360c0ed40",
+      "bytes": 4887,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/examples/flow.json": {
+      "sha256": "a9db79e1cf1218f0648678046d2a45b2b998c03e42ce871e82c243c67311566f",
+      "bytes": 838,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/flow-plan.json": {
+      "sha256": "a9db79e1cf1218f0648678046d2a45b2b998c03e42ce871e82c243c67311566f",
+      "bytes": 838,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/flow-field.js": {
+      "sha256": "e0c9190947e886156f51e69659283746e0761055f9013db0a7543bf58790b91f",
+      "bytes": 11190,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/flow-plan.js": {
+      "sha256": "8dee817fcf3dc4295dde7d5cea3cc2ffa208e770a18a89a54dfdfc7d37ec02f0",
+      "bytes": 6572,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/flow-renderer.js": {
+      "sha256": "29aaef15870fd881b2fb95c0bb9735de5d45d5ef87962948fef22fa01c28201e",
+      "bytes": 1403,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/flow-stage.js": {
+      "sha256": "3fd044d5fc9f8da91ec5232e00cef4523b345e640eba8ea695233a70ec837173",
+      "bytes": 2618,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/flow-timeline.js": {
+      "sha256": "9438e6d3010ae50db2e40f6f8c983ccfd5c62d442231fbcad81ffbe61065f2f2",
+      "bytes": 4060,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/index.js": {
+      "sha256": "e6ccd816291995301bb591218cf2a9cb4f4e11d300561a4b007837918cd0b147",
+      "bytes": 291,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/package.json": {
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "bytes": 18,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/src/scene.js": {
+      "sha256": "a6da7e8c380b1684156299e364a39f568fdd9104a74ec63a82ad631d0d0927c2",
+      "bytes": 1604,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/tests/core.test.mjs": {
+      "sha256": "67e494916bfbd260a6421835349d139465ad0b8bf98ff08a0c142a017e5debec",
+      "bytes": 7538,
+      "kind": "text"
+    },
+    "assets/capabilities/flow-field-2d/video-config.json": {
+      "sha256": "176e9c5967f989660ba9e920d7b2e93350de3d6a570fe1f2b085f8f4cd7849ea",
+      "bytes": 68,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/API.md": {
+      "sha256": "a7672fc39ce2b99497e6d4d4c3037c1e23dd9165db2132a7573f1b0d7b39cf62",
+      "bytes": 7472,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/THIRD_PARTY_LICENSE.txt": {
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "bytes": 1081,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/examples/basic.json": {
+      "sha256": "3fc8d6032a0092e54bacc03e95999992851fd7722fdf91b16f244c5c5ea345c6",
+      "bytes": 3353,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/spatial-plan.json": {
+      "sha256": "3fc8d6032a0092e54bacc03e95999992851fd7722fdf91b16f244c5c5ea345c6",
+      "bytes": 3353,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/camera.js": {
+      "sha256": "8ade9e995c03d8f295bc28e85c9584eefc3277cda0f6f4b4bee941d46891ab40",
+      "bytes": 6381,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/config.js": {
+      "sha256": "32a708649d0081373416da22d126ec8cefbca8a68334c76fc631b10bbf7ddc38",
+      "bytes": 2201,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/frame-driver.js": {
+      "sha256": "09b3fdbef0f0c1213dd1c5a8d79649870d6c7229751d59bb1080a0a567e7e955",
+      "bytes": 1012,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/index.js": {
+      "sha256": "89424494ea6cb35ac802a3ac295d581ef1eec6026825e8c46f4bc697330624af",
+      "bytes": 480,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/materials.js": {
+      "sha256": "5d093df2bc3ee7e610643f0a7ca956fffcb3fc19ca59e812ff661f85e7535453",
+      "bytes": 3963,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/navigation.js": {
+      "sha256": "1ff48db6f5f592f8ec660b59cf4bc77c4df20ee7c9b98508f087d569d7b204cc",
+      "bytes": 8390,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/package.json": {
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "bytes": 18,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/scene-spec.js": {
+      "sha256": "2a74b5c3d3a4237d19ecfb9fdcb6cb983b8572c66ad45ccd690b2e2c88c4daa3",
+      "bytes": 9896,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/scene.js": {
+      "sha256": "6c93e23ca1a1e6a1e85091fc049d45f669b46096ad48a6d38a9a43a575a0213e",
+      "bytes": 161,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/src/video.js": {
+      "sha256": "c4a4aefac7a75dcb1e8aed3e12bbc5448ef0ffd973ab4e93b746fd700ccbefea",
+      "bytes": 6583,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/tests/camera.test.mjs": {
+      "sha256": "71ee2af22a0e1e6c9a5698a60941d68df3b91e05ee66a7b225d88e170938fc6d",
+      "bytes": 2919,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/tests/navigation.test.mjs": {
+      "sha256": "1a1217f539b7e6b13045747d65c9ca0c8e781f44cc2dafb76710a759ad7cfa5c",
+      "bytes": 2072,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/tests/scene.test.mjs": {
+      "sha256": "f36781cf454dca385a0dbfe40f4df35343e8f5a6262d88bc628663c7ba369dfd",
+      "bytes": 2837,
+      "kind": "text"
+    },
+    "assets/capabilities/spatial-scene-3d/video-config.json": {
+      "sha256": "176e9c5967f989660ba9e920d7b2e93350de3d6a570fe1f2b085f8f4cd7849ea",
+      "bytes": 68,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/PRODUCT_MOTION.md": {
+      "sha256": "aed00c348ed22eb25895c6e7d5cda2d7324bd191d85c01a82dfbb71fae534995",
+      "bytes": 7540,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/product-motion.json": {
+      "sha256": "50b1d31ef46e76e00da8940f498191a8561c0726bf90c2e9e25654bbfc51098c",
+      "bytes": 565,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/src/product-motion/assets.mjs": {
+      "sha256": "a61663851c60e5dce21b6bb8967a4265b62980dd837615a7003194f9d41a71b2",
+      "bytes": 28991,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/src/product-motion/effects.mjs": {
+      "sha256": "18add266d079c228ffb4090abcd90d7da02e7d579e86049a92082656d3c2a793",
+      "bytes": 12171,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/src/product-motion/motion.mjs": {
+      "sha256": "6ad96e56c262d7c1f61c389d4dbac0af8fa7bac6269514beb9afb96d1b563063",
+      "bytes": 13448,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/src/scene.js": {
+      "sha256": "5995cc49318d6376bf81e6d7c0d9b87af3650d66b5ab55a16234fbffd60caa4b",
+      "bytes": 11182,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/tests/assets.test.mjs": {
+      "sha256": "9f753d12b65f3b8a5dc16867fa2c4a654785b5e04f7583ee4e6a74c8087a6d4e",
+      "bytes": 13872,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/tests/effects.test.mjs": {
+      "sha256": "94e0ee95f7755a739d5bb4e89ef4a5ec2a25e1b21bba284c42128abee56b7636",
+      "bytes": 11946,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/tests/motion.test.mjs": {
+      "sha256": "583e0634bdec71071868f050132b4796d3fa99f0207439e9f6ea678bc7dbcea9",
+      "bytes": 8653,
+      "kind": "text"
+    },
+    "assets/capabilities/three-product-motion/video-config.json": {
+      "sha256": "02e27b36ee192173483f94bdd01f68bc31a3a5603efe3b5a1081063cf38fb668",
+      "bytes": 68,
+      "kind": "text"
+    },
+    "assets/composition-example.json": {
+      "sha256": "310e51ec947f6a6847378185bc070b6c126ee5244680a4a41d43fd5ee422ac0e",
+      "bytes": 950,
+      "kind": "text"
+    },
+    "assets/layout-runtime/geometry.py": {
+      "sha256": "521caeb8cb42304eb117c48fb0d9e66cd927e5188c7f80f94408422bc0b0751d",
+      "bytes": 11100,
+      "kind": "text"
+    },
+    "assets/layout-runtime/layout.d.mts": {
+      "sha256": "0de03f2308908898c4e776ddd8c551aa03c6fe54d51590566e818069f80b5fe3",
+      "bytes": 3707,
+      "kind": "text"
+    },
+    "assets/layout-runtime/layout.mjs": {
+      "sha256": "0dbb4832f598b42b76f7fff2e4d40519ac3bb524e0624dc0693f4ac8e8ed8656",
+      "bytes": 19988,
+      "kind": "text"
+    },
+    "assets/layout-runtime/layout.test.mjs": {
+      "sha256": "3f8e1c081f4973b57bf0096c060cc73af3a8539599cb544c6ff341c64c644fa3",
+      "bytes": 14539,
+      "kind": "text"
+    },
+    "assets/layout-runtime/text-content.test.mjs": {
+      "sha256": "16d318fc0b8ee626586d165f722fcc7d086a7ad56b74994168ae8e162fd7048e",
+      "bytes": 2851,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/USAGE.md": {
+      "sha256": "4070a75ab0555b4ba3ef1306f9d0695257b649147dfc0e2730ec2a33e4738b14",
+      "bytes": 7390,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/core.mjs": {
+      "sha256": "65e0a07f5b39b61aaf8e39c74176db2a273969e1e2fb031002220bba7477e52c",
+      "bytes": 6570,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/example-native.mjs": {
+      "sha256": "dfff6d8d7e4404c7ca4fba4ebf6d926b12d1167f41291121a9b466db53f5371d",
+      "bytes": 3385,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/example.html": {
+      "sha256": "1078f5ba904829577f1e994420c8447d3d9c3c788ed8ce48e4a093ac17afd816",
+      "bytes": 3002,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/handdrawn.mjs": {
+      "sha256": "6a80096492826de952c6775364e8ceffdd26061a4072d367932a9cf57a501ecb",
+      "bytes": 9940,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/index.mjs": {
+      "sha256": "ce250c04802b3f6d40acabdfd3a9a1c0ce91b2c793d3dfca438e5975a26d67e6",
+      "bytes": 282,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/neon.mjs": {
+      "sha256": "cfa2a9203df3e6eecb6b5165241740377425a6f052a44c5975c2cace0b93b551",
+      "bytes": 6579,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/packaging.mjs": {
+      "sha256": "af1d371a929c9f27aae91d1beaaef0c0ea96ba0b682262623af0f2b52338dad0",
+      "bytes": 6841,
+      "kind": "text"
+    },
+    "assets/promo-showcase/canvas/sample.mjs": {
+      "sha256": "6e36c645eaccddc36020c4db304a1ff58bcf85dbaa6e70cc783677a746990ac5",
+      "bytes": 1715,
+      "kind": "text"
+    },
+    "assets/promo-showcase/frames/handdrawn.png": {
+      "sha256": "2e3a84c2a644318af083a71b0f0e40e0aedb8a9e96f6f16bd181f1be47f9ae49",
+      "bytes": 345620,
+      "kind": "asset"
+    },
+    "assets/promo-showcase/frames/neon.png": {
+      "sha256": "2d8fc2ab6ba4a4108cfd170d8ab545b5d368a91cdfaba21c91fac39a5d407b40",
+      "bytes": 636005,
+      "kind": "asset"
+    },
+    "assets/promo-showcase/frames/question.png": {
+      "sha256": "e1d0643df5257b4236aee8dc81ec011477d6174c66eab5d4e81c9ee39a4dd1f0",
+      "bytes": 274407,
+      "kind": "asset"
+    },
+    "assets/promo-showcase/frames/sculpture.png": {
+      "sha256": "bcc492f3b6b1ae0eca17b17efcecf91608ba3ca66621004357ae9827f44ccc58",
+      "bytes": 405769,
+      "kind": "asset"
+    },
+    "assets/promo-showcase/three/USAGE.md": {
+      "sha256": "e468c5f62c97073427df5b1fcbfdbdd3cf56c462ac6b7ad4a3c8e1f561b36711",
+      "bytes": 1434,
+      "kind": "text"
+    },
+    "assets/promo-showcase/three/scene.mjs": {
+      "sha256": "b8e7fa3c4d4a05197618e19752402b1c458fcbd5f0ea466f868b781a60ec1792",
+      "bytes": 4126,
+      "kind": "text"
+    },
+    "assets/promo-showcase/three/scene.test.mjs": {
+      "sha256": "5ce15eb28c82986e47e661c6f41f866b91b4cc447fef965616d423a29139a71e",
+      "bytes": 1210,
+      "kind": "text"
+    },
+    "assets/promo-showcase/three/validation.json": {
+      "sha256": "5f46a9ea7c0607853dc798e0f6698a8c01fc749935a547c2b7cb9d0ff5ec639f",
+      "bytes": 836,
+      "kind": "text"
+    },
+    "assets/remotion-template/.gitignore": {
+      "sha256": "96f9219bb7e7c8c3e03dffb28ea0fb9c75c1c77e99e10a4098648ab15fe74a1c",
+      "bytes": 44,
+      "kind": "text"
+    },
+    "assets/remotion-template/README.md": {
+      "sha256": "ab311b929d3fccd0d9c9e6dd472e73bcc3db48f2650df4726deba4253815bafe",
+      "bytes": 18765,
+      "kind": "text"
+    },
+    "assets/remotion-template/audio-registry.json": {
+      "sha256": "bca0cf0291d1ea319637a9964213a5d3993230ea4a5c36af60658fd3c744cf5e",
+      "bytes": 41,
+      "kind": "text"
+    },
+    "assets/remotion-template/custom-renderers.json": {
+      "sha256": "c19e5527e45842c71bab040ca37cf19fd34de7c1c3910a38f33053337964c964",
+      "bytes": 44,
+      "kind": "text"
+    },
+    "assets/remotion-template/delivery-requirements.json": {
+      "sha256": "80a99b585d0576d22f50a210c9bfc5cc5fb20778a7725759caf96359144da71a",
+      "bytes": 53,
+      "kind": "text"
+    },
+    "assets/remotion-template/package-lock.json": {
+      "sha256": "351d3334d089a52d712ad8f0d007e2b1efdaac9f47a10ab105280d2d1489434d",
+      "bytes": 142458,
+      "kind": "text"
+    },
+    "assets/remotion-template/package.json": {
+      "sha256": "537ed3727c165b212ceba0c54d88cb015a5ac2decb660488422adcbc8f95cfd1",
+      "bytes": 1125,
+      "kind": "text"
+    },
+    "assets/remotion-template/public/fonts/NotoSansSC-Regular.otf": {
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "bytes": 16437364,
+      "kind": "asset"
+    },
+    "assets/remotion-template/public/fonts/OFL.txt": {
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "bytes": 4301,
+      "kind": "text"
+    },
+    "assets/remotion-template/remotion.config.ts": {
+      "sha256": "b644e7bbf094e88b401adfd7bbd9bdf7a0faca8f04f5e3afe362f6621955fd7c",
+      "bytes": 376,
+      "kind": "text"
+    },
+    "assets/remotion-template/render-profile.json": {
+      "sha256": "dc15dcbc4bbbccb94eae29ef6bbe89fe69c9f562a0701668336a699486152128",
+      "bytes": 17,
+      "kind": "text"
+    },
+    "assets/remotion-template/schemas/video-plan.schema.json": {
+      "sha256": "c87dfbf83e37f80a391f3cd39c2675c46a39769b76b23f57b471220a96a716fc",
+      "bytes": 21100,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/custom-renderers.mjs": {
+      "sha256": "718cfd0a6365c87fd8ad39ae1d5a204430632c5d9603f3f84f5958262bb44a4b",
+      "bytes": 11666,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/delivery-requirements.mjs": {
+      "sha256": "fc57fd8fecf9fef747d969dd3e5cf0ccb07e4780b9335e0a2a42f050f9ff1c1e",
+      "bytes": 7784,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/mark.mjs": {
+      "sha256": "0a1db76458fb0db2da871e314132ca4045bcf7a40b7dbaf91eba4465219475cc",
+      "bytes": 1102,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/master-audio.mjs": {
+      "sha256": "6f67c5b43c3daba0aacdefe16a941304097d6ff7cbae607417027cb99e227a70",
+      "bytes": 833,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/prepare.mjs": {
+      "sha256": "0a711a8054709427c0102288a03abd85283d4222e78705b3d262607e79737e09",
+      "bytes": 441,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/project.mjs": {
+      "sha256": "bc8516350cfee415172798dd89369f4b75aaefa532740cb0c3d841dac175d3bc",
+      "bytes": 28702,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/register-audio.mjs": {
+      "sha256": "274181cf9adbac28c38bdd1c485f0b041533ae454118b1ecedffbae79a3c8991",
+      "bytes": 848,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/render-native.mjs": {
+      "sha256": "ad00a6f06215fd9d66cc7ec1066cd2cb923fc0cb6dd2108d3e8f4cd1052f88d6",
+      "bytes": 6223,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/render-options.mjs": {
+      "sha256": "d22ab1894dd7a23863189408c6b0cc9dbcf3e08eec0011ee91215dc51da97bd8",
+      "bytes": 10781,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/render-quality.mjs": {
+      "sha256": "fbbd40f4dc72332a8430437004e06733c335bef69556c331d03fc4b938f54ead",
+      "bytes": 4197,
+      "kind": "text"
+    },
+    "assets/remotion-template/scripts/render.mjs": {
+      "sha256": "5000a0b49f361067d4df983770877da9c3c9c614b94558c4d65f295c2bcb5235",
+      "bytes": 7442,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/CaptionOverlay.tsx": {
+      "sha256": "adbe255beb167e9b6a9abbbeaf7f0f1db65507d893e20215578d30259bd2d08e",
+      "bytes": 4201,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/Root.tsx": {
+      "sha256": "e702cfc6f93b98727fef6fa6e53c4ef0d546c0724640d3ece18879d2afdbff54",
+      "bytes": 322,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/SceneFrame.tsx": {
+      "sha256": "9a50c9c5a327c6cdc2a786bc74dcdce57e8c9cea6dbc07ddf82ec15aa0919af9",
+      "bytes": 8167,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/SvgText.tsx": {
+      "sha256": "2a07b6300cc4a4cfb15b3462f9d19a224dcddd67d084d6123edb82bbcb2268b1",
+      "bytes": 3951,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/Video.tsx": {
+      "sha256": "b659453bb4235844c18f04c79ce5d4fcff7a6e4f8e259a1b83383bd873d8003a",
+      "bytes": 1760,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/Visual.tsx": {
+      "sha256": "e995760dd9b34a8fb721797db9e05d6039b7a15514fa53b4e85775c03404f7f6",
+      "bytes": 25360,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/captions.d.mts": {
+      "sha256": "98ff18182452f4645e3c40787036634b8aeae32fb4b351521a1efb35c27c3c1c",
+      "bytes": 884,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/captions.mjs": {
+      "sha256": "6b8f2a6c1d965d9b7e7a55825746da3fca8f5d9da81e1da3b72b49d401754234",
+      "bytes": 6025,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/custom-types.ts": {
+      "sha256": "5adf0f26691321123b8a6e40edb98eaceab21ee331ef31df0defbd9049a87c01",
+      "bytes": 771,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/design-tokens.json": {
+      "sha256": "6efd9895936c28e1fd9875be833f83214ad0e9c6d6bbe16663ebfda02644c46d",
+      "bytes": 946,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/fonts.ts": {
+      "sha256": "909e70a1100a655f017064ea59ea8552f1f2613a767d882e499d6e91fc7de378",
+      "bytes": 544,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/frame-state.d.mts": {
+      "sha256": "8613f4064988203c61ef4af2e856846739a358b483153b56d02f20d1a20048ca",
+      "bytes": 427,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/frame-state.mjs": {
+      "sha256": "76ce0bded1b5cd130b133f33fb641ad8c58675e4eb46d9ab8e4fca5e6c3da20e",
+      "bytes": 1433,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/index.ts": {
+      "sha256": "a58f804bf74bab68b4549aa5c715eb4a89ec5835206d198fc79b462b4fc71ef9",
+      "bytes": 89,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/music-volume.d.mts": {
+      "sha256": "0ac09ad4412e934061f3d2e70559356f19fb6b466176679e1c76839133b669c4",
+      "bytes": 146,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/music-volume.mjs": {
+      "sha256": "2af876274a73dbb1303a6b3e6e63a92f4204bf4ff4483e28fc510a01aeff1680",
+      "bytes": 475,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/theme.ts": {
+      "sha256": "f0d42e45d308296028f5548b1e9e516e5e2a196d5bc94ec6f1215eb5e649eeeb",
+      "bytes": 864,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/types.ts": {
+      "sha256": "1482cce66bc96d97b4f21d6c0590cb62b55296d159d70b07c07eef04b4d7eb17",
+      "bytes": 2650,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/visual-phases.d.mts": {
+      "sha256": "79ea883662e2b295095ef952fc678181121fc625f6829308db0fc738a4260df5",
+      "bytes": 432,
+      "kind": "text"
+    },
+    "assets/remotion-template/src/visual-phases.mjs": {
+      "sha256": "ef8f4908723fda619e373cdbf4cdfd36073fba8bc8ee385b92ffbe376ec487ee",
+      "bytes": 1778,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/captions.test.mjs": {
+      "sha256": "a78167d7f4f055d8b1f04709f976db2c53eedbda29ed6a08e635aead415096a9",
+      "bytes": 4031,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/custom-renderers.test.mjs": {
+      "sha256": "15301513354c0bf9556bb5a9b80295fcc06a3cae8bc647cb27a790946ff6a422",
+      "bytes": 12539,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/delivery-requirements.test.mjs": {
+      "sha256": "72da6d47b7e9217919103d5c50b0428221aa79768064a8cced4050b3d9eb1cd2",
+      "bytes": 13453,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/fixtures/video-plan.json": {
+      "sha256": "07c3196893eee805db7959ff0e2e06d1962e72b2b7cef056fe6ef50c916e2a6c",
+      "bytes": 2367,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/project.test.mjs": {
+      "sha256": "2ce085fe4658529b98e7ed6cdca5ec82c6556d5e605858b2ae910968a8be6475",
+      "bytes": 30647,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/render-native.test.mjs": {
+      "sha256": "ffbcec9739ff9a59d1f87e49b49cbe880c03a0db6c0a8ca3f0e9f7960000e476",
+      "bytes": 6946,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/render-options.test.mjs": {
+      "sha256": "6ee9a4f2f1365509084fe382d87e557bbcc8268066618b86b42d394a10f4f5ad",
+      "bytes": 10916,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/render-quality.test.mjs": {
+      "sha256": "15418a1edc5d51b395f3ffcdef5f72c22eb0417269c9938844a874be3cebf7db",
+      "bytes": 3505,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/render.test.mjs": {
+      "sha256": "6b3e651ee9cb525134309b2c979b71c19effe7266b3a73fa62a7d09a791351c2",
+      "bytes": 8840,
+      "kind": "text"
+    },
+    "assets/remotion-template/tests/visual-phases.test.mjs": {
+      "sha256": "25b0ef22caad5aedd6d8f9090daa87b4b32ac225b4620acc126528d40b662a88",
+      "bytes": 2271,
+      "kind": "text"
+    },
+    "assets/remotion-template/tsconfig.json": {
+      "sha256": "08bdc814419bde9a10d276694e8210fed03c1240cdfd04d1bda065162f1e0494",
+      "bytes": 416,
+      "kind": "text"
+    },
+    "assets/remotion-template/video-plan.json": {
+      "sha256": "07c3196893eee805db7959ff0e2e06d1962e72b2b7cef056fe6ef50c916e2a6c",
+      "bytes": 2367,
+      "kind": "text"
+    },
+    "assets/voice-profiles/default/profile.json": {
+      "sha256": "3d97e3b300bd1acc6f8ed532be0d14e04de9aa9d46007bec0dfde759ae250a2f",
+      "bytes": 1812,
+      "kind": "text"
+    },
+    "assets/voice-profiles/default/reference-doubao.m4a": {
+      "sha256": "da94666273173edc268af156a83979ffb9032bfd701fdeeb8f730dc29adc4be5",
+      "bytes": 991681,
+      "kind": "asset"
+    },
+    "references/backends/manim.md": {
+      "sha256": "d502968db5665db5a76a67953b0d95e918b50db5e8cad6d2fb26697c838628ae",
+      "bytes": 3163,
+      "kind": "text"
+    },
+    "references/backends/native-canvas.md": {
+      "sha256": "e1fbde97eed621acaaa3aa785115513b08763faa51e7546df1e51933bbac8b8c",
+      "bytes": 3288,
+      "kind": "text"
+    },
+    "references/backends/p5.md": {
+      "sha256": "5a07280d18fbd9fdae85a07709e9825df75ad95192b8a552a07ec10e8daca44b",
+      "bytes": 3843,
+      "kind": "text"
+    },
+    "references/backends/remotion.md": {
+      "sha256": "a65ed685a593c576b51e0221dc6d85b822b4bf7db65e493a878ef8b050af95b8",
+      "bytes": 3159,
+      "kind": "text"
+    },
+    "references/backends/svg-canvas.md": {
+      "sha256": "0017908733fbf478744001e904bd146a10cb7b3a6032534a4775633e84205ede",
+      "bytes": 3744,
+      "kind": "text"
+    },
+    "references/backends/three.md": {
+      "sha256": "0853cad4db34278fef55fd59a3b15d37c48c45524791c2933c087eb46dec44ad",
+      "bytes": 5017,
+      "kind": "text"
+    },
+    "references/capabilities/flow-field-2d.md": {
+      "sha256": "a52bf9e49e2f3102f0e21f6066be7c56eabb1a5140c89c347948c527b80ca1b6",
+      "bytes": 1237,
+      "kind": "text"
+    },
+    "references/capabilities/spatial-scene-3d.md": {
+      "sha256": "ff5ed5552d61f3558b57e5fa6f1f5d66eb46b3ff600616686f066fc82f3ecb85",
+      "bytes": 1999,
+      "kind": "text"
+    },
+    "references/capabilities/three-product-motion.md": {
+      "sha256": "2177b10fb7962b7dbd20f3c20029f5bcab1db50761289afdd77b5389176c8395",
+      "bytes": 4606,
+      "kind": "text"
+    },
+    "references/code-video-approved-source.md": {
+      "sha256": "e76036fffbc9ac22e50542ee06658e69fd445aa83c6ffa763c68c9aed741eae8",
+      "bytes": 4847,
+      "kind": "text"
+    },
+    "references/code-video-art-direction.md": {
+      "sha256": "6aaba43c20731443776556393a3c31bd1a9eb92cd6c2d8b98c6538209fc4b033",
+      "bytes": 6823,
+      "kind": "text"
+    },
+    "references/code-video-audio-delivery.md": {
+      "sha256": "b47cd8fc3459caf0d6f15e400ab4fee584526baf22bbb1421986567c7368f7f6",
+      "bytes": 17087,
+      "kind": "text"
+    },
+    "references/code-video-captions.md": {
+      "sha256": "1e9538ee88423842b5f9de931e921ad7ac3ca6fde04b928a1e695952031d07af",
+      "bytes": 7383,
+      "kind": "text"
+    },
+    "references/code-video-custom-template.md": {
+      "sha256": "44b91df4e273dea2a9a4d63ddbc2d7068fe413f6188d89072a4570e04dcf49d2",
+      "bytes": 4436,
+      "kind": "text"
+    },
+    "references/code-video-design.md": {
+      "sha256": "147efbfcc84f099b657456bfdaf8998a3c08c516e5d4eb638703598bff33d1c9",
+      "bytes": 5652,
+      "kind": "text"
+    },
+    "references/code-video-explanation.md": {
+      "sha256": "888baa41f48c9424d843812edb5059bd65711b8f94a7fc3122d6ee95989584af",
+      "bytes": 5548,
+      "kind": "text"
+    },
+    "references/code-video-hosts.md": {
+      "sha256": "c143e9b385c760daffd95a6bb92b00546b56bd8d7f37d876f76e3c9412173892",
+      "bytes": 3390,
+      "kind": "text"
+    },
+    "references/code-video-installation.md": {
+      "sha256": "d1b4641b1abb7c0ddc6ec7307f167187cd84cc4e587c6821e2554bddc4b5186f",
+      "bytes": 7684,
+      "kind": "text"
+    },
+    "references/code-video-layout.md": {
+      "sha256": "74189ee9fd01dc1982003ca73186d3011688c14c53fb095cbfa915d65facd3a3",
+      "bytes": 7799,
+      "kind": "text"
+    },
+    "references/code-video-motion-methods.md": {
+      "sha256": "f37622525e737bf065091f7acf76d3d2275b84b317e4baaf4f117b5d9d872fa7",
+      "bytes": 7508,
+      "kind": "text"
+    },
+    "references/code-video-motion-review.md": {
+      "sha256": "f35c20c9e10b4421a5c36a0efc00da74e4c82823e8b1e28a31933163958893a6",
+      "bytes": 7049,
+      "kind": "text"
+    },
+    "references/code-video-multi-backend.md": {
+      "sha256": "4927182110b805c01a2d85d5f8a3a62b584659263503a2e05da498d7f3772f37",
+      "bytes": 8721,
+      "kind": "text"
+    },
+    "references/code-video-output-quality.md": {
+      "sha256": "933b243e1556ed16b7f459b3d13eb6f42996f4a0ba639b271003be6a752da4f9",
+      "bytes": 4884,
+      "kind": "text"
+    },
+    "references/code-video-promo-showcase.md": {
+      "sha256": "46e5c42d5ce3b0a363050e6f62dad8a36ac3b887b3bf4a6f73ccefe975b7424d",
+      "bytes": 3328,
+      "kind": "text"
+    },
+    "references/code-video-reference-inspection.md": {
+      "sha256": "1e31505fcbc95982b1e1f250a643ab9ebceea214def29fbcd7df0baba8a2b640",
+      "bytes": 4103,
+      "kind": "text"
+    },
+    "references/code-video-reference-production.md": {
+      "sha256": "07d1bce410aad8acfa1ac197a3f13b6888bd3a81186f7fae195199ae63382616",
+      "bytes": 7173,
+      "kind": "text"
+    },
+    "references/code-video-remotion.md": {
+      "sha256": "6fd187cd7a189f26ef78af007f4eb43dccdcd2967007a7b14e96a4bb2159b89e",
+      "bytes": 6575,
+      "kind": "text"
+    },
+    "references/code-video-reusable-visuals.md": {
+      "sha256": "83432eccaed4600c596e46c5c43bae51fe0384cb34b6a5e2d53e961c038d94ed",
+      "bytes": 4932,
+      "kind": "text"
+    },
+    "references/code-video-routing.md": {
+      "sha256": "aac6d0082cfadcc42a65b80e284a2c64d1657011a83d4de83c16e3356a65b351",
+      "bytes": 4242,
+      "kind": "text"
+    },
+    "references/code-video-scene-packs.md": {
+      "sha256": "53bc5a384f1760c21ae51c2727c5e790c6eefcd57908c8f0eb29051bd067904d",
+      "bytes": 3594,
+      "kind": "text"
+    },
+    "references/code-video-short-narration.md": {
+      "sha256": "bee84bbb31e9db22dc029b959139274e09cf3ecb438acd03df49f76afe9a3bd3",
+      "bytes": 2477,
+      "kind": "text"
+    },
+    "references/code-video-shot-review.md": {
+      "sha256": "de1fc39e1e9ffd8abde381283df9f36c09c5bb237abe0563190cb60e4f9c24a1",
+      "bytes": 5280,
+      "kind": "text"
+    },
+    "references/code-video-sound-design.md": {
+      "sha256": "4f5ff43a92aa7ec7189b319db82e57f8266348f95c41b94b6dfdb6a92b1feaf5",
+      "bytes": 4803,
+      "kind": "text"
+    },
+    "references/code-video-speed.md": {
+      "sha256": "ecfade302dbdf5175de685f0bcdb3667d9596bdaac1f5bb3843242f99d28b823",
+      "bytes": 7712,
+      "kind": "text"
+    },
+    "references/code-video-three-layout.md": {
+      "sha256": "6539a69697f8e473c2902162a937230a66d32a16972921acc91a97f3160b7bdf",
+      "bytes": 5791,
+      "kind": "text"
+    },
+    "references/code-video-user-voice.md": {
+      "sha256": "2bbcc2229d916fe1e9ff45fa40c9f1f078a273b3e99786289904cfea3313056d",
+      "bytes": 7987,
+      "kind": "text"
+    },
+    "references/code-video-visual-upgrade.md": {
+      "sha256": "13a10614b787f8fd52077b4b528667e08ff5a59b295db33045f47c2fdd13c6d8",
+      "bytes": 4772,
+      "kind": "text"
+    },
+    "references/code-video-voice-requests.md": {
+      "sha256": "5b2e31bd7b50402a388d90e2441b07ab3dbd84fabf87338ee3ebd0b423c8a86c",
+      "bytes": 8316,
+      "kind": "text"
+    },
+    "references/examples/code-video-method-cases.md": {
+      "sha256": "4a300ead08218f98204fe6c4713e7d69f3507316f3a16cdaa454e1d9c7381241",
+      "bytes": 8795,
+      "kind": "text"
+    },
+    "references/examples/code-video-routing-cases.md": {
+      "sha256": "0a2702d77342dd674a80af550560f64479dd27647449bbacea9915ca21a5b7ee",
+      "bytes": 6013,
+      "kind": "text"
+    },
+    "references/examples/code-video-short-prompts.md": {
+      "sha256": "52a9d3e26ed186adebde3cb3e345b7c8ce4383807c44997d8beaeebfb120d8f7",
+      "bytes": 5456,
+      "kind": "text"
+    },
+    "references/examples/code-video-worked-example.md": {
+      "sha256": "5098e43623dd97f815f9743565bfaec757be931060b611d9598657a20ddb7cc0",
+      "bytes": 6140,
+      "kind": "text"
+    },
+    "scripts/approved_video_catalog.py": {
+      "sha256": "2dfcb10283f1c86506ce27d6dfdfa22d3ab73c89740e76abbd5ccec99c92e466",
+      "bytes": 6410,
+      "kind": "text"
+    },
+    "scripts/audio_master.py": {
+      "sha256": "2e936364fac0c81af885a3e7675f84b00732dd7a179020a4b8b84089b52331df",
+      "bytes": 3759,
+      "kind": "text"
+    },
+    "scripts/audit_install.py": {
+      "sha256": "5122ee44ed9a7a2ce31d3bc5ca210447e91533e6c1f29c89e939005dca8e8f43",
+      "bytes": 8803,
+      "kind": "text"
+    },
+    "scripts/backend_catalog.py": {
+      "sha256": "10578cbdc774212c8f26a3f29be2413aeb517df99cc1965f3df9fe2d3821ed7f",
+      "bytes": 2647,
+      "kind": "text"
+    },
+    "scripts/build_caption_track.py": {
+      "sha256": "27d6c45a127737e7af0148fae70bb245bbe132db697e1549f99d2c257a26f900",
+      "bytes": 6985,
+      "kind": "text"
+    },
+    "scripts/build_shot_review.py": {
+      "sha256": "4be5247ed1a123c0ba9e2bb1743402ba6f296d6f89bc2890c44214e78faa3ceb",
+      "bytes": 13190,
+      "kind": "text"
+    },
+    "scripts/build_voice_request.py": {
+      "sha256": "8e4ee138fc6ff1f467c357cd0dc9293c38a6c53e32e926646f86f9d06e082cf1",
+      "bytes": 17590,
+      "kind": "text"
+    },
+    "scripts/captions.py": {
+      "sha256": "de23f7e346c9cae3c21d269104fab30b5abfb7352bc8d3f176f3ab1d1f88cd0a",
+      "bytes": 12453,
+      "kind": "text"
+    },
+    "scripts/check_environment.py": {
+      "sha256": "880df5500a586d79bffbdd8cd9a05103fbea63295baacb8ab551cae72b4a65f1",
+      "bytes": 16572,
+      "kind": "text"
+    },
+    "scripts/check_layout.py": {
+      "sha256": "860c6e0422c18afcf7e76284cd8004fe73694b06e9dacf4d88d92e47e4b3e558",
+      "bytes": 3876,
+      "kind": "text"
+    },
+    "scripts/compose_media.py": {
+      "sha256": "93612e4cdfa3b09e83487e8f151e61cbc7715fad4965ddd988643578208e3bbc",
+      "bytes": 42862,
+      "kind": "text"
+    },
+    "scripts/delivery_requirements.py": {
+      "sha256": "c60c701408241e3fb79237a4c568a2392e7809d40df0e22962c448f3b43387e5",
+      "bytes": 4637,
+      "kind": "text"
+    },
+    "scripts/export_voice_plan.py": {
+      "sha256": "6f92008051adf70432909d5f26f80ce4db583e9c2eadd00bc23661a890c66823",
+      "bytes": 5012,
+      "kind": "text"
+    },
+    "scripts/init_approved_video.py": {
+      "sha256": "7f704e8ad001336fc0ae974888de309c2b6152fe9fe813042e3b96fccab8c893",
+      "bytes": 13068,
+      "kind": "text"
+    },
+    "scripts/init_backend.py": {
+      "sha256": "28f49af72b288bbdb6a28f5cb65302bfac18018ed43e4dd85e0d7f20398e9639",
+      "bytes": 10104,
+      "kind": "text"
+    },
+    "scripts/inspect_reference.py": {
+      "sha256": "2422b19c7c7e50f0fbc4fb088cfc64d2f604e1a88aa73f1fe020b07255cb1707",
+      "bytes": 21313,
+      "kind": "text"
+    },
+    "scripts/material_pack.py": {
+      "sha256": "f6c3760ee827796b134c115f839f371f7683da5d22ee1475448a8573a1b5a98d",
+      "bytes": 10888,
+      "kind": "text"
+    },
+    "scripts/release_manifest.py": {
+      "sha256": "9bf38e92de978dd2d8e35102a9c080951606e1a4f6dfeb3e7337cdf48bea1c87",
+      "bytes": 12443,
+      "kind": "text"
+    },
+    "scripts/render_quality.py": {
+      "sha256": "fe8fbc496e471c5f7858eeb661ca720a85b6db16a2fb75168b88cd091ddfee89",
+      "bytes": 1911,
+      "kind": "text"
+    },
+    "scripts/run_backend.py": {
+      "sha256": "69065050d9b548d2fc704bc1a4fd9f5d612c58fc3ffcdc58a5dca817207e4093",
+      "bytes": 28415,
+      "kind": "text"
+    },
+    "scripts/tests/release_fixtures.py": {
+      "sha256": "08dd0d72c2e73acf833e4462d668e1704c1d46733bec9335e69350f1136beba2",
+      "bytes": 3336,
+      "kind": "text"
+    },
+    "scripts/tests/test_approved_video.py": {
+      "sha256": "d68e93c6027cb9d0788e332b0867829e33ada146e30b9a22ea7cea9922aa093e",
+      "bytes": 20004,
+      "kind": "text"
+    },
+    "scripts/tests/test_audio_master.py": {
+      "sha256": "2de08c5c69f2646d74612f426ecc4121ba35f2c68d181d6d68dc3245ff99dc99",
+      "bytes": 2050,
+      "kind": "text"
+    },
+    "scripts/tests/test_audit_install.py": {
+      "sha256": "d490252cb0f366809c81a3308bfa411c4b806c820aa85e6aff8569506e0aa673",
+      "bytes": 10090,
+      "kind": "text"
+    },
+    "scripts/tests/test_backend_tools.py": {
+      "sha256": "3358ae471c2e722c08dcdec7546570e1d833b99ef9a2c6ed596e01ade83e8d8e",
+      "bytes": 23864,
+      "kind": "text"
+    },
+    "scripts/tests/test_build_caption_track.py": {
+      "sha256": "81e47ed53afe07628cbd0655586a86cde6ff74f5bae3a4bcbada919e443b502c",
+      "bytes": 3597,
+      "kind": "text"
+    },
+    "scripts/tests/test_build_shot_review.py": {
+      "sha256": "53cb596026c21b452649044cda5df81acbcc1b30e0e8dc65633063d572512cba",
+      "bytes": 11394,
+      "kind": "text"
+    },
+    "scripts/tests/test_build_voice_request.py": {
+      "sha256": "67d55faade022c6f05435699ebd6a031224a5dfe593dd11e6694dff449d1841a",
+      "bytes": 25592,
+      "kind": "text"
+    },
+    "scripts/tests/test_caption_font_metrics.py": {
+      "sha256": "0de5c22295f1244ee0b358d06cd6ddb4dfb7af8a077f19152a261f313cbc3c4b",
+      "bytes": 4628,
+      "kind": "text"
+    },
+    "scripts/tests/test_captions.py": {
+      "sha256": "c4b5b016abca1ecde0a084ff286ac7f46ba53fb59c0fe6369eca646c598330c7",
+      "bytes": 6027,
+      "kind": "text"
+    },
+    "scripts/tests/test_compose_media.py": {
+      "sha256": "0a197fdff35c1e68ad62754805d6c2fc7f289448f2907909c283e443fccba99b",
+      "bytes": 37312,
+      "kind": "text"
+    },
+    "scripts/tests/test_delivery_requirements.py": {
+      "sha256": "18e660276c8583d700dd04c6bd234e15aff19822c7c456de8837ee1d1b812deb",
+      "bytes": 4750,
+      "kind": "text"
+    },
+    "scripts/tests/test_export_voice_plan.py": {
+      "sha256": "9deb4c563fc71de495862ac973088ac5befe3db123d7ea534e26bd2c12b97f4c",
+      "bytes": 9599,
+      "kind": "text"
+    },
+    "scripts/tests/test_init_delivery.py": {
+      "sha256": "3e4d3325d9881108fdb7837e5c3c681dd574379fd629dd5089cacce7346b8063",
+      "bytes": 4419,
+      "kind": "text"
+    },
+    "scripts/tests/test_inspect_reference.py": {
+      "sha256": "10a93dda51883d30a27d2807cf2b113773ca1ad4d6a2b1d596ef7f07ddb5805e",
+      "bytes": 8711,
+      "kind": "text"
+    },
+    "scripts/tests/test_layout_geometry.py": {
+      "sha256": "433543a7d4be1e37ee5ded4c2dd953f9ac1685d2929be42a8155a19042216cae",
+      "bytes": 11938,
+      "kind": "text"
+    },
+    "scripts/tests/test_release_archive.py": {
+      "sha256": "f33c934c7f1bfc8f5896debb696adc39bf83e0a92387fa55573afc428bde0794",
+      "bytes": 1637,
+      "kind": "text"
+    },
+    "scripts/tests/test_render_quality.py": {
+      "sha256": "89f4fa8a744fa3bb2c62014b06e7c95ecd671f8e97c3957b81c47eaa196f10b4",
+      "bytes": 2152,
+      "kind": "text"
+    },
+    "scripts/tests/test_run_backend.py": {
+      "sha256": "8b21de43af7afe52d5462554c0fe6cc25bb855b2b60ed425d950e3a4b1b3b631",
+      "bytes": 27998,
+      "kind": "text"
+    },
+    "scripts/validate_bundle.py": {
+      "sha256": "b7eb60b592ccacb0db81435da6c070f88b4ce6246a69040e620fd2ee99261d19",
+      "bytes": 7352,
+      "kind": "text"
+    }
+  },
+  "groups": {
+    "common": [
+      "SKILL.md",
+      "assets/layout-runtime/geometry.py",
+      "assets/layout-runtime/layout.d.mts",
+      "assets/layout-runtime/layout.mjs",
+      "references/code-video-approved-source.md",
+      "references/code-video-captions.md",
+      "references/code-video-explanation.md",
+      "references/code-video-hosts.md",
+      "references/code-video-installation.md",
+      "references/code-video-layout.md",
+      "references/code-video-output-quality.md",
+      "references/code-video-reusable-visuals.md",
+      "references/code-video-routing.md",
+      "references/code-video-sound-design.md",
+      "references/code-video-visual-upgrade.md",
+      "scripts/approved_video_catalog.py",
+      "scripts/audio_master.py",
+      "scripts/audit_install.py",
+      "scripts/backend_catalog.py",
+      "scripts/build_caption_track.py",
+      "scripts/build_shot_review.py",
+      "scripts/build_voice_request.py",
+      "scripts/captions.py",
+      "scripts/check_environment.py",
+      "scripts/check_layout.py",
+      "scripts/compose_media.py",
+      "scripts/delivery_requirements.py",
+      "scripts/export_voice_plan.py",
+      "scripts/init_approved_video.py",
+      "scripts/init_backend.py",
+      "scripts/inspect_reference.py",
+      "scripts/material_pack.py",
+      "scripts/release_manifest.py",
+      "scripts/render_quality.py",
+      "scripts/run_backend.py",
+      "scripts/validate_bundle.py"
+    ],
+    "fonts": [
+      "assets/remotion-template/public/fonts/NotoSansSC-Regular.otf",
+      "assets/remotion-template/public/fonts/OFL.txt"
+    ],
+    "browser": [
+      "assets/browser-runtime/.gitignore",
+      "assets/browser-runtime/README.md",
+      "assets/browser-runtime/scripts/browser-core.mjs",
+      "assets/browser-runtime/scripts/browser-entry.js",
+      "assets/browser-runtime/scripts/build.mjs",
+      "assets/browser-runtime/scripts/canvas-blit-audit.mjs",
+      "assets/browser-runtime/scripts/canvas-quality.mjs",
+      "assets/browser-runtime/scripts/config.mjs",
+      "assets/browser-runtime/scripts/page-errors.mjs",
+      "assets/browser-runtime/scripts/quality.mjs",
+      "assets/browser-runtime/scripts/receipt.mjs",
+      "assets/browser-runtime/scripts/render-target-quality.mjs",
+      "assets/browser-runtime/scripts/render.mjs",
+      "assets/browser-runtime/src/optional-modules.js",
+      "assets/browser-runtime/tests/browser-errors.test.mjs",
+      "assets/browser-runtime/tests/build.test.mjs",
+      "assets/browser-runtime/tests/canvas-blit-audit.test.mjs",
+      "assets/browser-runtime/tests/config.test.mjs",
+      "assets/browser-runtime/tests/native-output.test.mjs",
+      "assets/browser-runtime/tests/quality.test.mjs",
+      "assets/browser-runtime/tests/runtime-fixture.mjs"
+    ],
+    "approved-runtime": [
+      "assets/approved-video-runtime/README.md",
+      "assets/approved-video-runtime/THIRD_PARTY_LICENSE.txt",
+      "assets/approved-video-runtime/package-lock.json",
+      "assets/approved-video-runtime/package.json",
+      "assets/approved-video-runtime/packages/qiju-v1/package-lock.json",
+      "assets/approved-video-runtime/packages/qiju-v1/package.json",
+      "assets/approved-video-runtime/scripts/build.mjs",
+      "assets/approved-video-runtime/scripts/capture-controller.js",
+      "assets/approved-video-runtime/scripts/contract.mjs",
+      "assets/approved-video-runtime/scripts/render.mjs",
+      "assets/approved-video-runtime/tests/contract.test.mjs"
+    ],
+    "backend:svg-canvas": [
+      "assets/backends/svg-canvas/BACKEND.md",
+      "assets/backends/svg-canvas/examples/gsap-optional-modules.js",
+      "assets/backends/svg-canvas/examples/gsap-scene.js",
+      "assets/backends/svg-canvas/examples/gsap-scene.test.mjs",
+      "assets/backends/svg-canvas/package-lock.json",
+      "assets/backends/svg-canvas/package.json",
+      "assets/backends/svg-canvas/render-profile.json",
+      "assets/backends/svg-canvas/src/scene.js",
+      "assets/backends/svg-canvas/video-config.json",
+      "references/backends/svg-canvas.md"
+    ],
+    "backend:remotion": [
+      "assets/remotion-template/.gitignore",
+      "assets/remotion-template/README.md",
+      "assets/remotion-template/audio-registry.json",
+      "assets/remotion-template/custom-renderers.json",
+      "assets/remotion-template/delivery-requirements.json",
+      "assets/remotion-template/package-lock.json",
+      "assets/remotion-template/package.json",
+      "assets/remotion-template/remotion.config.ts",
+      "assets/remotion-template/render-profile.json",
+      "assets/remotion-template/schemas/video-plan.schema.json",
+      "assets/remotion-template/scripts/custom-renderers.mjs",
+      "assets/remotion-template/scripts/delivery-requirements.mjs",
+      "assets/remotion-template/scripts/mark.mjs",
+      "assets/remotion-template/scripts/master-audio.mjs",
+      "assets/remotion-template/scripts/prepare.mjs",
+      "assets/remotion-template/scripts/project.mjs",
+      "assets/remotion-template/scripts/register-audio.mjs",
+      "assets/remotion-template/scripts/render-native.mjs",
+      "assets/remotion-template/scripts/render-options.mjs",
+      "assets/remotion-template/scripts/render-quality.mjs",
+      "assets/remotion-template/scripts/render.mjs",
+      "assets/remotion-template/src/CaptionOverlay.tsx",
+      "assets/remotion-template/src/Root.tsx",
+      "assets/remotion-template/src/SceneFrame.tsx",
+      "assets/remotion-template/src/SvgText.tsx",
+      "assets/remotion-template/src/Video.tsx",
+      "assets/remotion-template/src/Visual.tsx",
+      "assets/remotion-template/src/captions.d.mts",
+      "assets/remotion-template/src/captions.mjs",
+      "assets/remotion-template/src/custom-types.ts",
+      "assets/remotion-template/src/design-tokens.json",
+      "assets/remotion-template/src/fonts.ts",
+      "assets/remotion-template/src/frame-state.d.mts",
+      "assets/remotion-template/src/frame-state.mjs",
+      "assets/remotion-template/src/index.ts",
+      "assets/remotion-template/src/music-volume.d.mts",
+      "assets/remotion-template/src/music-volume.mjs",
+      "assets/remotion-template/src/theme.ts",
+      "assets/remotion-template/src/types.ts",
+      "assets/remotion-template/src/visual-phases.d.mts",
+      "assets/remotion-template/src/visual-phases.mjs",
+      "assets/remotion-template/tests/captions.test.mjs",
+      "assets/remotion-template/tests/custom-renderers.test.mjs",
+      "assets/remotion-template/tests/delivery-requirements.test.mjs",
+      "assets/remotion-template/tests/fixtures/video-plan.json",
+      "assets/remotion-template/tests/project.test.mjs",
+      "assets/remotion-template/tests/render-native.test.mjs",
+      "assets/remotion-template/tests/render-options.test.mjs",
+      "assets/remotion-template/tests/render-quality.test.mjs",
+      "assets/remotion-template/tests/render.test.mjs",
+      "assets/remotion-template/tests/visual-phases.test.mjs",
+      "assets/remotion-template/tsconfig.json",
+      "assets/remotion-template/video-plan.json",
+      "references/backends/remotion.md"
+    ],
+    "backend:p5": [
+      "assets/backends/p5/BACKEND.md",
+      "assets/backends/p5/examples/brush-api.test.mjs",
+      "assets/backends/p5/examples/brush-optional-modules.js",
+      "assets/backends/p5/examples/brush-scene.js",
+      "assets/backends/p5/package-lock.json",
+      "assets/backends/p5/package.json",
+      "assets/backends/p5/render-profile.json",
+      "assets/backends/p5/src/scene.js",
+      "assets/backends/p5/video-config.json",
+      "references/backends/p5.md"
+    ],
+    "backend:three": [
+      "assets/backends/three/BACKEND.md",
+      "assets/backends/three/package-lock.json",
+      "assets/backends/three/package.json",
+      "assets/backends/three/render-profile.json",
+      "assets/backends/three/src/scene.js",
+      "assets/backends/three/src/three-layout.mjs",
+      "assets/backends/three/tests/three-layout.test.mjs",
+      "assets/backends/three/video-config.json",
+      "references/backends/three.md",
+      "references/code-video-three-layout.md"
+    ],
+    "backend:manim": [
+      "assets/backends/manim/USAGE.md",
+      "assets/backends/manim/render-profile.json",
+      "assets/backends/manim/requirements.txt",
+      "assets/backends/manim/scene.py",
+      "assets/backends/manim/scripts/render.py",
+      "assets/backends/manim/scripts/render_quality.py",
+      "assets/backends/manim/tests/test_quality.py",
+      "assets/backends/manim/video-config.json",
+      "references/backends/manim.md"
+    ],
+    "backend:native-canvas": [
+      "assets/backends/native-canvas/USAGE.md",
+      "assets/backends/native-canvas/package-lock.json",
+      "assets/backends/native-canvas/package.json",
+      "assets/backends/native-canvas/render-profile.json",
+      "assets/backends/native-canvas/requirements.txt",
+      "assets/backends/native-canvas/scene.mjs",
+      "assets/backends/native-canvas/scripts/encode.py",
+      "assets/backends/native-canvas/scripts/quality.mjs",
+      "assets/backends/native-canvas/scripts/render.mjs",
+      "assets/backends/native-canvas/scripts/render_quality.py",
+      "assets/backends/native-canvas/tests/test_quality.py",
+      "assets/backends/native-canvas/video-config.json",
+      "references/backends/native-canvas.md"
+    ],
+    "capability:flow-field-2d": [
+      "assets/capabilities/flow-field-2d/API.md",
+      "assets/capabilities/flow-field-2d/examples/flow.json",
+      "assets/capabilities/flow-field-2d/flow-plan.json",
+      "assets/capabilities/flow-field-2d/src/flow-field.js",
+      "assets/capabilities/flow-field-2d/src/flow-plan.js",
+      "assets/capabilities/flow-field-2d/src/flow-renderer.js",
+      "assets/capabilities/flow-field-2d/src/flow-stage.js",
+      "assets/capabilities/flow-field-2d/src/flow-timeline.js",
+      "assets/capabilities/flow-field-2d/src/index.js",
+      "assets/capabilities/flow-field-2d/src/package.json",
+      "assets/capabilities/flow-field-2d/src/scene.js",
+      "assets/capabilities/flow-field-2d/tests/core.test.mjs",
+      "assets/capabilities/flow-field-2d/video-config.json",
+      "references/capabilities/flow-field-2d.md"
+    ],
+    "capability:spatial-scene-3d": [
+      "assets/capabilities/spatial-scene-3d/API.md",
+      "assets/capabilities/spatial-scene-3d/THIRD_PARTY_LICENSE.txt",
+      "assets/capabilities/spatial-scene-3d/examples/basic.json",
+      "assets/capabilities/spatial-scene-3d/spatial-plan.json",
+      "assets/capabilities/spatial-scene-3d/src/camera.js",
+      "assets/capabilities/spatial-scene-3d/src/config.js",
+      "assets/capabilities/spatial-scene-3d/src/frame-driver.js",
+      "assets/capabilities/spatial-scene-3d/src/index.js",
+      "assets/capabilities/spatial-scene-3d/src/materials.js",
+      "assets/capabilities/spatial-scene-3d/src/navigation.js",
+      "assets/capabilities/spatial-scene-3d/src/package.json",
+      "assets/capabilities/spatial-scene-3d/src/scene-spec.js",
+      "assets/capabilities/spatial-scene-3d/src/scene.js",
+      "assets/capabilities/spatial-scene-3d/src/video.js",
+      "assets/capabilities/spatial-scene-3d/tests/camera.test.mjs",
+      "assets/capabilities/spatial-scene-3d/tests/navigation.test.mjs",
+      "assets/capabilities/spatial-scene-3d/tests/scene.test.mjs",
+      "assets/capabilities/spatial-scene-3d/video-config.json",
+      "references/capabilities/spatial-scene-3d.md"
+    ],
+    "capability:three-product-motion": [
+      "assets/capabilities/three-product-motion/PRODUCT_MOTION.md",
+      "assets/capabilities/three-product-motion/product-motion.json",
+      "assets/capabilities/three-product-motion/src/product-motion/assets.mjs",
+      "assets/capabilities/three-product-motion/src/product-motion/effects.mjs",
+      "assets/capabilities/three-product-motion/src/product-motion/motion.mjs",
+      "assets/capabilities/three-product-motion/src/scene.js",
+      "assets/capabilities/three-product-motion/tests/assets.test.mjs",
+      "assets/capabilities/three-product-motion/tests/effects.test.mjs",
+      "assets/capabilities/three-product-motion/tests/motion.test.mjs",
+      "assets/capabilities/three-product-motion/video-config.json",
+      "references/capabilities/three-product-motion.md"
+    ]
+  }
+}

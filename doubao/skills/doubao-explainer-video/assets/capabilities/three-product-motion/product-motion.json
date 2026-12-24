@@ -1,0 +1,20 @@
+{
+  "title": "MAKE IDEAS MOVE",
+  "terminalCommand": "make something playful",
+  "terminalResult": "Creating a little motion...",
+  "browserTitle": "A small idea, in motion",
+  "buttonLabel": "Make it move",
+  "toastTitle": "Motion ready",
+  "toastMessage": "A small action. A visible result.",
+  "endCaption": "Built from shapes, brought to life.",
+  "actorColor": "#dc774c",
+  "effects": {
+    "quality": "balanced",
+    "depthOfField": false,
+    "motionSamples": 1,
+    "shutter": 0.45,
+    "aperture": 0.0007,
+    "maxBlur": 0.0045,
+    "exposure": 1.05
+  }
+}

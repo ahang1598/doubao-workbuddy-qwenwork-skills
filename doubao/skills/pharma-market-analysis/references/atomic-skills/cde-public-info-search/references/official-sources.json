@@ -1,0 +1,83 @@
+{
+  "checked_on": "2026-11-09",
+  "method": "Official navigation reading and authorized computer_use_tool browser navigation/page reading",
+  "entries": [
+    {
+      "id": "home",
+      "title": "CDE官网",
+      "url": "https://www.cde.org.cn/",
+      "observation": "homepage_navigation_read"
+    },
+    {
+      "id": "acceptance",
+      "title": "受理品种信息",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/9f9c74c73e0f8f56a8bfbc646055026d",
+      "observation": "authorized browser form and pagination observed locally; Doubao browser navigation/page-read reported success; actual per-query coverage must be verified",
+      "checked_on": "2026-11-09"
+    },
+    {
+      "id": "review_task",
+      "title": "审评任务公示",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/369ac7cfeb67c6000c33f85e6f374044",
+      "observation": "entry_resolved_no_parsed_records"
+    },
+    {
+      "id": "implicit_license",
+      "title": "临床试验默示许可",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/4b5255eb0a84820cef4ca3e8b6bbe20c",
+      "observation": "entry_resolved_no_parsed_records"
+    },
+    {
+      "id": "priority_review",
+      "title": "优先审评公示",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/2f78f372d351c6851af7431c7710a731",
+      "observation": "entry_resolved_no_parsed_records"
+    },
+    {
+      "id": "breakthrough",
+      "title": "突破性治疗公示",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/da6efd086c099b7fc949121166f0130c",
+      "observation": "entry_resolved_no_parsed_records"
+    },
+    {
+      "id": "raw_material",
+      "title": "原辅包登记信息",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/ba7aed094c29ae31467c0a35463a716e",
+      "observation": "entry_resolved_no_parsed_records"
+    },
+    {
+      "id": "guidance",
+      "title": "指导原则",
+      "url": "https://www.cde.org.cn/zdyz/index",
+      "observation": "entry_resolved_no_parsed_documents"
+    },
+    {
+      "id": "clinical_trial",
+      "title": "药物临床试验公示查询",
+      "url": "https://www.chinadrugtrials.org.cn/clinicaltrials.prosearch.dhtml",
+      "observation": "entry_resolved_no_parsed_records"
+    },
+    {
+      "id": "applicant_window",
+      "title": "申请人之窗",
+      "url": "https://wbca.cde.org.cn/wbca/CALogin",
+      "observation": "entry_resolved_not_logged_in"
+    },
+    {
+      "id": "listed_drug",
+      "title": "上市药品信息",
+      "url": "https://www.cde.org.cn/main/xxgk/listpage/b40868b5e21c038a6aa8b4319d21b07d",
+      "observation": "entry_resolved_no_parsed_records"
+    }
+  ],
+  "execution_model": "Authorized computer_use_tool browser form/pagination for CDE lists; official-source search/read for guidance, policy, CTR and specific remaining gaps",
+  "catalog_scope": "Discovery entries do not establish matched records or full coverage; verify actual rendered filters, records and pagination for every query",
+  "browser_tool": {
+    "name": "computer_use_tool",
+    "plane": "bu",
+    "host_library": "seed_browser_use",
+    "workflow": "references/computer-use-query.md",
+    "prerequisite": "current-task authorization; already authorized steps do not require repeated permission",
+    "verification_scope": "Doubao work-mode tool declaration and minimal navigation/page-read reported success; each actual search and pagination still requires execution evidence"
+  }
+}

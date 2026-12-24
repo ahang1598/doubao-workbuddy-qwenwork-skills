@@ -1,0 +1,236 @@
+{
+  "title": "生日悖论",
+  "subtitle": "{nHalf} 个人就够了",
+  "theme": "paper",
+  "textbook": "人教版初中数学 九年级 概率初步",
+  "assume": [
+    "一年按 365 天",
+    "每天出生的可能性一样",
+    "生日之间互不影响"
+  ],
+  "vars": {
+    "pDiff": "prod(k=0..22, (365-k)/365)",
+    "p23": "1 - pDiff",
+    "p50": "1 - prod(k=0..49, (365-k)/365)",
+    "p70": "1 - prod(k=0..69, (365-k)/365)",
+    "nHalf": "first(n=1..400, 1 - prod(k=0..n-1, (365-k)/365) >= 0.5)",
+    "pairs": "C(23, 2)",
+    "youPairs": "23 - 1",
+    "pMe": "1 - (364/365)^22",
+    "nMe": "first(n=1..2000, 1 - (364/365)^n >= 0.5)"
+  },
+  "refs": [
+    "人教版初中数学 九年级 概率初步",
+    "D. Bloom, A Birthday Problem, American Mathematical Monthly, 1973",
+    "Wikipedia: Birthday problem"
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "lines": [
+        "一个班 50 个人",
+        "有两个人同一天生日的概率多大？",
+        "答案是【{p50|%0}】，几乎一定有"
+      ],
+      "guess": {
+        "q": "50 人里，有两人同一天生日",
+        "options": [
+          "不到 20%",
+          "一半左右",
+          "{p50|%0}"
+        ],
+        "answer": 3,
+        "line": 2,
+        "reveal": 3
+      },
+      "crowd": {
+        "n": 50,
+        "line": 1
+      }
+    },
+    {
+      "type": "title"
+    },
+    {
+      "type": "bins",
+      "lines": [
+        "一年 365 天，先找 {nHalf} 个人",
+        "把他们的生日标在日历上",
+        "才 {nHalf} 个人，就撞上了"
+      ],
+      "bins": 365,
+      "items": 23,
+      "seed": 3,
+      "collide": true,
+      "hitAfter": 16,
+      "fill": {
+        "lines": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "type": "formula",
+      "lines": [
+        "反过来算：所有人生日都不一样",
+        "每多一个人，就要多避开一天",
+        "{nHalf} 个人连乘下来，只剩【{pDiff|%1}】",
+        "所以至少两人同一天：【{p23|%1}】"
+      ],
+      "steps": [
+        {
+          "tex": "P(\\text{全都不同})=\\frac{365}{365}\\times\\frac{364}{365}\\times\\frac{363}{365}\\times\\cdots\\times\\frac{343}{365}",
+          "line": 1
+        },
+        {
+          "tex": "=\\prod_{k=0}^{22}\\frac{365-k}{365}\\approx\\val{pDiff|%1}",
+          "line": 3
+        },
+        {
+          "tex": "P(\\text{至少两人同一天})=1-\\val{pDiff|%1}=\\hl{\\val{p23|%1}}",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "type": "plot",
+      "tex": {
+        "tex": "P(n)=1-\\prod_{k=0}^{n-1}\\frac{365-k}{365}",
+        "line": 1
+      },
+      "lines": [
+        "人数越多，这个概率涨得飞快",
+        "{nHalf} 人就过一半：{p23|%1}",
+        "50 人：{p50|%1}",
+        "70 人：{p70|%1}，几乎必然"
+      ],
+      "f": "1 - prod(k=0..n-1, (365-k)/365)",
+      "var": "n",
+      "from": 1,
+      "to": 80,
+      "yFmt": "%",
+      "xLabel": "人数",
+      "yLabel": "至少两人同一天的概率",
+      "hline": {
+        "y": 0.5,
+        "label": "一半"
+      },
+      "marks": [
+        {
+          "x": 23,
+          "label": "{nHalf} 人  {p23|%1}",
+          "line": 2
+        },
+        {
+          "x": 50,
+          "label": "50 人  {p50|%1}",
+          "line": 3
+        },
+        {
+          "x": 70,
+          "label": "70 人  {p70|%1}",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "type": "pairs",
+      "accent": true,
+      "lines": [
+        "直觉错在哪？我们总想着「和我撞」",
+        "和你有关的，只有 {youPairs} 对",
+        "可任意两人撞上都算，一共 {pairs} 对",
+        "{pairs} 次机会，撞上一次就够"
+      ],
+      "n": 23,
+      "you": true,
+      "youLine": 2,
+      "allLine": 3
+    },
+    {
+      "type": "bars",
+      "lines": [
+        "有人和你同一天：只有【{pMe|%1}】",
+        "有两人同一天：【{p23|%1}】",
+        "两者差了 {=p23/pMe|.1} 倍"
+      ],
+      "items": [
+        {
+          "label": "有人和你同一天",
+          "value": "pMe",
+          "fmt": "%1",
+          "line": 1
+        },
+        {
+          "label": "有两人同一天",
+          "value": "p23",
+          "fmt": "%1",
+          "line": 2,
+          "hl": true
+        }
+      ],
+      "max": 1
+    },
+    {
+      "type": "sim",
+      "lines": [
+        "不信的话，让电脑模拟 1000 个班",
+        "每班 {nHalf} 人，生日随机抽",
+        "有两人同一天的班：【{simRate|%1}】",
+        "和算出来的 {p23|%1} 很接近"
+      ],
+      "kind": "birthday",
+      "n": 23,
+      "trials": 1000,
+      "seed": 2026,
+      "result": "simRate",
+      "theory": "p23",
+      "run": {
+        "lines": [
+          1,
+          2
+        ]
+      },
+      "label": "每一格是一个 23 人的班",
+      "unit": "个班",
+      "hitLabel": "有人同一天"
+    },
+    {
+      "type": "hook",
+      "lines": [
+        "这里假设每天出生的可能性一样",
+        "现实里出生日期并不均匀",
+        "不均匀只会让撞上的可能更大",
+        "实际统计，过半仍然是 {nHalf} 人"
+      ],
+      "card": {
+        "type": "info",
+        "side": "center",
+        "title": "模型的前提",
+        "lines": [
+          "一年按 365 天",
+          "不算 2 月 29 日",
+          "每天出生的可能性一样",
+          "生日之间互不影响"
+        ],
+        "line": 1,
+        "until": 3
+      },
+      "big": {
+        "text": "均匀时，撞上的可能最小",
+        "sub": "D. Bloom 在 1973 年证明",
+        "line": 3
+      },
+      "assume": false
+    },
+    {
+      "type": "end",
+      "ask": "多少人里，才有一半可能有人和你同一天生日？",
+      "lines": [
+        "换个问法，答案大得多",
+        "先猜一个数，再动手算一算"
+      ]
+    }
+  ]
+}

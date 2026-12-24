@@ -1,0 +1,4656 @@
+{
+  "version": 2,
+  "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+  "commit": "1266a3ec4831289c4d893d42dd5102723658039a",
+  "license": "Apache-2.0",
+  "count": 60,
+  "preferredCount": 22,
+  "externalImports": [
+    "@remotion/motion-blur",
+    "react",
+    "remotion"
+  ],
+  "templates": [
+    {
+      "id": "assemble-then-type-flyin",
+      "group": "assemble-then-type-flyin",
+      "name": "assemble-then-type-flyin",
+      "task": "先让无字的边框、卡片和色块移动到最终布局，再按阅读顺序填入文字。骨架与文字分阶段开始，文字落定后保留完整页面供阅读。",
+      "summary": "先让无字的边框、卡片和色块移动到最终布局，再按阅读顺序填入文字。骨架与文字分阶段开始，文字落定后保留完整页面供阅读。",
+      "source": "source/demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx",
+      "component": "AssembleThenTypeFlyin",
+      "durationExport": "ASSEMBLE_THEN_TYPE_FLYIN_DURATION",
+      "sourceDurationFrames": 168,
+      "fps": 30,
+      "card": "动效策略.md#assemble-then-type-flyin--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 5.6,
+      "category": "effects",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "分阶段组装",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "骨架先出现",
+        "先搭骨架",
+        "布局成形",
+        "文字飞入",
+        "再填文字",
+        "先框后字",
+        "分阶段组装",
+        "assemble then type"
+      ],
+      "retrieval": {
+        "purposes": [
+          "metric_comparison"
+        ],
+        "materials": [
+          "data",
+          "text"
+        ],
+        "sourceConditions": [
+          "原例为骨架布局后填文字；数值比较需传入真实数值并安排对应位置，不自动生成统计图。"
+        ]
+      }
+    },
+    {
+      "id": "autolayout-gap-dial",
+      "number": 20,
+      "name": "autolayout-gap-dial",
+      "category": "interaction",
+      "task": "改变间距参数时，数字、测量线和元素坐标同帧更新，直接显示参数如何改变布局。示范半径、内边距或旋转时沿用同一做法，每个镜头集中解释一个参数。",
+      "timing": "数字与图形读取同一组参数，放大与回程各留确认时间",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#autolayout-gap-dial--优先适配",
+      "source": "source/demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx",
+      "component": "AutolayoutGapDial",
+      "durationExport": "AUTOLAYOUT_GAP_DIAL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "group": "autolayout-gap-dial",
+      "summary": "改变间距参数时，数字、测量线和元素坐标同帧更新，直接显示参数如何改变布局。示范半径、内边距或旋转时沿用同一做法，每个镜头集中解释一个参数。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "参数驱动布局",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "间距",
+        "内边距",
+        "参数驱动",
+        "间隔调整",
+        "调节布局",
+        "改变间距",
+        "gap dial",
+        "auto layout"
+      ],
+      "retrieval": {
+        "purposes": [
+          "parameter_change"
+        ],
+        "materials": [
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "basic-3d-scene",
+      "number": 30,
+      "name": "basic-3d-scene",
+      "category": "camera",
+      "task": "把章节卡放在不同的三维位置与朝向，相机逐站移动并对齐当前卡片，最后拉远展示整体。卡片与相机读取同一份姿态数据。",
+      "timing": "分别安排飞行时间与停留时间，供阅读时让相机正对内容",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#basic-3d-scene--优先适配",
+      "source": "source/demos/camera/basic-3d-scene/Basic3DScene.tsx",
+      "component": "Basic3DScene",
+      "durationExport": "BASIC_3D_SCENE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 225,
+      "sourceDurationSeconds": 7.5,
+      "group": "basic-3d-scene",
+      "summary": "把章节卡放在不同的三维位置与朝向，相机逐站移动并对齐当前卡片，最后拉远展示整体。卡片与相机读取同一份姿态数据。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "referenceSource": "source/demos/camera/basic-3d-scene/Basic3DScene.reference.tsx",
+      "referenceComponent": "Basic3DScene",
+      "referenceDurationExport": "BASIC_3D_SCENE_DURATION",
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "空间相机巡视",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/camera/basic-3d-scene/Basic3DScene.tsx",
+          "source/demos/camera/basic-3d-scene/Basic3DScene.reference.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "相机巡视",
+        "空间巡视",
+        "三维漫游",
+        "镜头巡游",
+        "逐站移动",
+        "卡片空间",
+        "camera tour"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collection_overview"
+        ],
+        "materials": [
+          "text",
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "beat-step-list-theme-cycle",
+      "group": "beat-step-list-theme-cycle",
+      "name": "beat-step-list-theme-cycle",
+      "task": "列表位移、选中胶囊和主题颜色共用同一拍点进度。每拍先完成一次短促切换，再稳定显示当前词；实际音轨确定后再设置拍长。",
+      "summary": "列表位移、选中胶囊和主题颜色共用同一拍点进度。每拍先完成一次短促切换，再稳定显示当前词；实际音轨确定后再设置拍长。",
+      "source": "source/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx",
+      "component": "BeatStepListThemeCycle",
+      "durationExport": "BEAT_STEP_LIST_THEME_CYCLE_DURATION",
+      "sourceDurationFrames": 140,
+      "fps": 30,
+      "card": "动效策略.md#beat-step-list-theme-cycle--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 4.666666666666667,
+      "category": "rhythm",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "逐项切换",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "跟随节拍",
+        "按节拍切换",
+        "每拍切换",
+        "节拍列表",
+        "踩点切换",
+        "beat step"
+      ],
+      "retrieval": {
+        "purposes": [
+          "sequence_focus"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "panel-to-canvas",
+      "number": 21,
+      "name": "panel-to-canvas",
+      "category": "interaction",
+      "task": "A方案把面板行连续移动并展开为画布卡片，位置、尺寸、圆角和布局共用进度。B方案从输入请求开始，按父子依赖先画连线、再逐层显示节点。",
+      "timing": "选中确认先于离开，飞行与源槽塌陷协调",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#panel-to-canvas--优先适配",
+      "source": "source/demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx",
+      "component": "PanelToCanvasMaterialize",
+      "durationExport": "PANEL_TO_CANVAS_MATERIALIZE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "group": "canvas-materialize-moves",
+      "summary": "A方案把面板行连续移动并展开为画布卡片，位置、尺寸、圆角和布局共用进度。B方案从输入请求开始，按父子依赖先画连线、再逐层显示节点。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "连续布局变形",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "面板展开",
+        "展开为画布",
+        "面板变画布",
+        "行变卡片",
+        "布局变形",
+        "panel to canvas"
+      ],
+      "retrieval": {
+        "purposes": [
+          "workflow",
+          "branching"
+        ],
+        "materials": [
+          "ui",
+          "text"
+        ],
+        "sourceConditions": [
+          "画布分支为父子依赖演示；按实际节点、边和阅读窗口改造，非通用流程引擎。"
+        ]
+      }
+    },
+    {
+      "id": "card-flip-reveal",
+      "number": 36,
+      "name": "card-flip-reveal",
+      "category": "transition",
+      "task": "一张卡正面展示对象或操作，背面展示它对应的结果；翻转把两者连接起来。多卡可依次翻面，每张的正反内容都必须能解释彼此关系。",
+      "timing": "侧棱最薄时交换，正反文字可读阶段各自留足",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#card-flip-reveal--优先适配",
+      "source": "source/demos/transition/card-flip-reveal/CardFlipReveal.tsx",
+      "component": "CardFlipReveal",
+      "durationExport": "CARD_FLIP_REVEAL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "group": "card-flip-reveal",
+      "summary": "一张卡正面展示对象或操作，背面展示它对应的结果；翻转把两者连接起来。多卡可依次翻面，每张的正反内容都必须能解释彼此关系。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "表面翻转",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/card-flip-reveal/CardFlipReveal.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "翻面",
+        "翻到背面",
+        "正反面",
+        "翻卡",
+        "卡片翻转",
+        "翻牌",
+        "flip card"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image",
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "circle-match-iris",
+      "number": 37,
+      "name": "circle-match-iris",
+      "category": "transition",
+      "task": "从画面内真实圆形对象的视觉圆心扩大圆形遮罩，让下一个场景中的相关圆形接在同一位置。圆心、半径和内容关系都要匹配。",
+      "timing": "先辨圆的意义再扩张，覆盖画幅后新景填满画面",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#circle-match-iris--优先适配",
+      "source": "source/demos/transition/circle-match-iris/CircleMatchIris.tsx",
+      "component": "CircleMatchIris",
+      "durationExport": "CIRCLE_MATCH_IRIS_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 165,
+      "sourceDurationSeconds": 5.5,
+      "group": "circle-match-iris",
+      "summary": "从画面内真实圆形对象的视觉圆心扩大圆形遮罩，让下一个场景中的相关圆形接在同一位置。圆心、半径和内容关系都要匹配。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "几何遮罩推进",
+        "sourceLooks": [
+          "lime"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/circle-match-iris/CircleMatchIris.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "圆形转场",
+        "圆形遮罩",
+        "圆孔扩大",
+        "圆心匹配",
+        "圆形匹配",
+        "iris transition"
+      ],
+      "searchRules": [
+        [
+          [
+            "圆形",
+            "圆孔",
+            "圆心"
+          ],
+          [
+            "扩大",
+            "放大",
+            "扩张",
+            "转场",
+            "接场"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "cast-ensemble",
+      "group": "collab-cursor-moves",
+      "name": "cast-ensemble",
+      "task": "用带固定姓名和颜色的多个光标表示协作成员。光标分别进入、指向内容或在真实插入点打字，最后聚到共同查看的区域；移动范围避开正文。",
+      "summary": "用带固定姓名和颜色的多个光标表示协作成员。光标分别进入、指向内容或在真实插入点打字，最后聚到共同查看的区域；移动范围避开正文。",
+      "source": "source/demos/interaction/collab-cursor-moves/CursorCastEnsemble.tsx",
+      "component": "CursorCastEnsemble",
+      "durationExport": "CURSOR_CAST_ENSEMBLE_DURATION",
+      "sourceDurationFrames": 156,
+      "fps": 30,
+      "card": "动效策略.md#cast-ensemble--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 5.2,
+      "category": "interaction",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "多人指示交互",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/collab-cursor-moves/CursorCastEnsemble.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "多人光标",
+        "多光标",
+        "协作指针",
+        "多人协作",
+        "cursor ensemble"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collaboration"
+        ],
+        "materials": [
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "doc-park-left-pill-deal",
+      "number": 19,
+      "name": "doc-park-left-pill-deal",
+      "category": "ui-entrance",
+      "task": "来源文档停在画面一侧，另一侧依次出现从文档提取的结论。每条结论的出现和阅读时间配合对应旁白，文档滚动时保持连续且不露空白。",
+      "timing": "原文必须仍可读，新项按含义到达而非固定慢速",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#doc-park-left-pill-deal--优先适配",
+      "source": "source/demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx",
+      "component": "DocParkLeftPillDeal",
+      "durationExport": "DOC_PARK_LEFT_PILL_DEAL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 174,
+      "sourceDurationSeconds": 5.8,
+      "group": "doc-park-left-pill-deal",
+      "summary": "来源文档停在画面一侧，另一侧依次出现从文档提取的结论。每条结论的出现和阅读时间配合对应旁白，文档滚动时保持连续且不露空白。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "来源与提取",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "Motion"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Motion.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "提取结论",
+        "提取要点",
+        "文档提取",
+        "来源与结论",
+        "文档靠左",
+        "来源对照",
+        "extract conclusions"
+      ],
+      "retrieval": {
+        "purposes": [
+          "document_summary"
+        ],
+        "materials": [
+          "document",
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "graze-face-tour",
+      "number": 35,
+      "name": "graze-face-tour",
+      "category": "camera",
+      "task": "相机以低角度沿界面近距离移动，文字或组件先悬在界面上方，再依次落到真实槽位。悬浮阶段投下对应软影，贴近表面时阴影收紧。",
+      "timing": "先读近景，再随观察路径完成贴合，变化不遮作用部位",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#graze-face-tour--优先适配",
+      "source": "source/demos/camera/graze-face-tour/GrazeFaceTour.tsx",
+      "component": "GrazeFaceTour",
+      "durationExport": "GRAZE_FACE_TOUR_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "group": "graze-face-tour",
+      "summary": "相机以低角度沿界面近距离移动，文字或组件先悬在界面上方，再依次落到真实槽位。悬浮阶段投下对应软影，贴近表面时阴影收紧。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "referenceSource": "source/demos/camera/graze-face-tour/GrazeFaceTour.reference.tsx",
+      "referenceComponent": "GrazeFaceTour",
+      "referenceDurationExport": "GRAZE_FACE_TOUR_DURATION",
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "空间相机巡视",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/camera/graze-face-tour/GrazeFaceTour.tsx",
+          "source/demos/camera/graze-face-tour/GrazeFaceTour.reference.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "低角度",
+        "掠过表面",
+        "贴地巡视",
+        "贴面巡视",
+        "界面掠过",
+        "graze face"
+      ],
+      "retrieval": {
+        "purposes": [
+          "screen_focus"
+        ],
+        "materials": [
+          "ui"
+        ],
+        "sourceConditions": [
+          "原例包含界面组件悬浮与落槽；只提供整张截图时按真实素材提取运镜，不虚构组件操作。"
+        ]
+      }
+    },
+    {
+      "id": "attention-bounce",
+      "number": 49,
+      "name": "attention-bounce",
+      "category": "effects",
+      "task": "让有明确情境的图标或物件原地弹跳，每次落地配压缩变形，最后落定并展开相关内容。高度、形变和相机推近共同服务于对该对象的注意。",
+      "timing": "准备、跳起、落地压缩、观众回应形成一次完整表演",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#attention-bounce--优先适配",
+      "source": "source/demos/effects/icon-performance-moves/AttentionBounce.tsx",
+      "component": "AttentionBounce",
+      "durationExport": "ATTENTION_BOUNCE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 156,
+      "sourceDurationSeconds": 5.2,
+      "group": "icon-performance-moves",
+      "summary": "让有明确情境的图标或物件原地弹跳，每次落地配压缩变形，最后落定并展开相关内容。高度、形变和相机推近共同服务于对该对象的注意。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "接触与回弹",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/effects/icon-performance-moves/AttentionBounce.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "原地弹跳",
+        "图标弹跳",
+        "落地压缩",
+        "弹跳吸引",
+        "注意力弹跳",
+        "attention bounce"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "list-stack-press",
+      "group": "list-stack-press",
+      "name": "list-stack-press",
+      "task": "每张卡落到堆叠上时，整摞轻微压下再回弹，计数器同步增加一格。先让卡片停止，再让回弹和高亮依次完成，表现接触和重量。",
+      "summary": "每张卡落到堆叠上时，整摞轻微压下再回弹，计数器同步增加一格。先让卡片停止，再让回弹和高亮依次完成，表现接触和重量。",
+      "source": "source/demos/ui-entrance/list-stack-press/ListStackPress.tsx",
+      "component": "ListStackPress",
+      "durationExport": "LIST_STACK_PRESS_DURATION",
+      "sourceDurationFrames": 88,
+      "fps": 30,
+      "card": "动效策略.md#list-stack-press--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 2.933333333333333,
+      "category": "ui-entrance",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "接触与回弹",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "PageCam2D"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/list-stack-press/ListStackPress.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/PageCam2D.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "堆叠回弹",
+        "压下回弹",
+        "整摞压下",
+        "落卡计数",
+        "卡片落摞",
+        "stack press"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "page-waterfall-wall",
+      "group": "page-waterfall-wall",
+      "name": "page-waterfall-wall",
+      "task": "把真实页面切片分列循环滚动，展示内容种类与数量。不同列可有不同速度或方向；需要观众读某一张时，单独停下或放大那张内容。",
+      "summary": "把真实页面切片分列循环滚动，展示内容种类与数量。不同列可有不同速度或方向；需要观众读某一张时，单独停下或放大那张内容。",
+      "source": "source/demos/ui-entrance/page-waterfall-wall/PageWaterfallWall.tsx",
+      "component": "PageWaterfallWall",
+      "durationExport": "PAGE_WATERFALL_WALL_DURATION",
+      "sourceDurationFrames": 150,
+      "fps": 30,
+      "card": "动效策略.md#page-waterfall-wall--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 5.0,
+      "category": "ui-entrance",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "内容墙滚动",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/page-waterfall-wall/PageWaterfallWall.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "瀑布流",
+        "内容墙",
+        "页面墙",
+        "多列滚动",
+        "页面滚动墙",
+        "waterfall wall"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collection_overview"
+        ],
+        "materials": [
+          "ui",
+          "document"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "product-card-progressive-assemble",
+      "number": 15,
+      "name": "product-card-progressive-assemble",
+      "category": "ui-entrance",
+      "task": "图片、标题、价格和正文按阅读顺序逐项出现，最后留下完整卡片供通读。价格变化只使用真实数据；字段数量、文字长度变化后重新安排各组时间。",
+      "timing": "跟随真实依赖填内容，价格等示例事实必须替换",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#product-card-progressive-assemble--优先适配",
+      "source": "source/demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx",
+      "component": "ProductCardProgressiveAssemble",
+      "durationExport": "PRODUCT_CARD_PROGRESSIVE_ASSEMBLE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 172,
+      "sourceDurationSeconds": 5.733333333333333,
+      "group": "product-card-progressive-assemble",
+      "summary": "图片、标题、价格和正文按阅读顺序逐项出现，最后留下完整卡片供通读。价格变化只使用真实数据；字段数量、文字长度变化后重新安排各组时间。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "分阶段组装",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "逐项组装",
+        "逐步组装",
+        "信息组装",
+        "组装卡片",
+        "产品卡组装",
+        "图片标题价格",
+        "progressive assemble"
+      ],
+      "retrieval": {
+        "purposes": [
+          "commerce"
+        ],
+        "materials": [
+          "commerce",
+          "image",
+          "text"
+        ],
+        "sourceConditions": [
+          "原例图片、价格与字段布局须替换；竖屏需重排，不能只缩小横屏整卡。"
+        ]
+      }
+    },
+    {
+      "id": "scanline-annotate-focus",
+      "group": "scanline-annotate-focus",
+      "name": "scanline-annotate-focus",
+      "task": "扫描线越过目标下缘后，取景框再收拢到目标边界，随后显示标签。触发时间从扫描路径与目标坐标计算，让扫描、标注和状态计数保持同一顺序。",
+      "summary": "扫描线越过目标下缘后，取景框再收拢到目标边界，随后显示标签。触发时间从扫描路径与目标坐标计算，让扫描、标注和状态计数保持同一顺序。",
+      "source": "source/demos/effects/scanline-annotate-focus/ScanlineAnnotateFocus.tsx",
+      "component": "ScanlineAnnotateFocus",
+      "durationExport": "SCANLINE_ANNOTATE_FOCUS_DURATION",
+      "sourceDurationFrames": 150,
+      "fps": 30,
+      "card": "动效策略.md#scanline-annotate-focus--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 5.0,
+      "category": "effects",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "扫描定位标注",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/effects/scanline-annotate-focus/ScanlineAnnotateFocus.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "扫描线",
+        "扫描标注",
+        "取景框",
+        "扫描定位",
+        "扫过目标",
+        "scan annotate"
+      ],
+      "retrieval": {
+        "purposes": [
+          "screen_focus",
+          "annotation"
+        ],
+        "materials": [
+          "ui",
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "freeze-annotate",
+      "number": 44,
+      "name": "freeze-annotate",
+      "category": "rhythm",
+      "task": "先播放动作，在需要解释的时刻停止素材时间，显示圈注或说明，读完后继续播放。用输出帧映射到素材帧实现暂停，声音按输出时间轴对齐。",
+      "timing": "素材时间暂停，注记留出阅读时间，再从同一帧恢复",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#freeze-annotate--优先适配",
+      "source": "source/demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx",
+      "component": "FreezeAnnotateReal",
+      "durationExport": "FREEZEANNOTATE_DUR",
+      "sourceFps": 30,
+      "sourceDurationFrames": 158,
+      "sourceDurationSeconds": 5.266666666666667,
+      "group": "speed-ramp-freeze",
+      "summary": "先播放动作，在需要解释的时刻停止素材时间，显示圈注或说明，读完后继续播放。用输出帧映射到素材帧实现暂停，声音按输出时间轴对齐。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "冻结后恢复",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "定格标注",
+        "暂停标注",
+        "画面暂停",
+        "停住",
+        "圈出",
+        "接着播",
+        "冻结讲解",
+        "freeze annotate"
+      ],
+      "retrieval": {
+        "purposes": [
+          "freeze_explain"
+        ],
+        "materials": [
+          "video"
+        ],
+        "sourceConditions": [
+          "主体应有可暂停并恢复的动作或素材；静态截图无需套素材冻结流程。"
+        ]
+      }
+    },
+    {
+      "id": "spotlight-hero-card",
+      "group": "spotlight-hero-card",
+      "name": "spotlight-hero-card",
+      "task": "用局部灯光引导观众看一张卡，再让它抬起、悬停并落回原位。卡片、阴影和注记使用同一相机变换，悬浮前后的位置与页面真实槽位对应。",
+      "summary": "用局部灯光引导观众看一张卡，再让它抬起、悬停并落回原位。卡片、阴影和注记使用同一相机变换，悬浮前后的位置与页面真实槽位对应。",
+      "source": "source/demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
+      "component": "SpotlightHeroCard",
+      "durationExport": "SPOTLIGHT_HERO_CARD_DURATION",
+      "sourceDurationFrames": 172,
+      "fps": 30,
+      "card": "动效策略.md#spotlight-hero-card--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 5.733333333333333,
+      "category": "opening",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "离面与接触阴影",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Look",
+          "Polish",
+          "PageCam2D"
+        ],
+        "restylePaths": [
+          "source/demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/PageCam2D.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "聚光灯",
+        "聚光卡片",
+        "灯光引导",
+        "主角卡片",
+        "聚光抬起",
+        "spotlight hero"
+      ],
+      "retrieval": {
+        "purposes": [
+          "focus_item"
+        ],
+        "materials": [
+          "ui",
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "theme-sweep-toggle",
+      "group": "theme-switch-moves",
+      "name": "theme-sweep-toggle",
+      "task": "主题切换保留同一页面的内容和布局，只改变真实主题颜色。A方案由开关触发斜向遮罩，B方案由命令面板收缩点触发圆形遮罩；遮罩起点和触发动作对应。",
+      "summary": "主题切换保留同一页面的内容和布局，只改变真实主题颜色。A方案由开关触发斜向遮罩，B方案由命令面板收缩点触发圆形遮罩；遮罩起点和触发动作对应。",
+      "source": "source/demos/interaction/theme-switch-moves/ThemeSweepToggle.tsx",
+      "component": "ThemeSweepToggle",
+      "durationExport": "THEME_SWEEP_TOGGLE_DURATION",
+      "sourceDurationFrames": 140,
+      "fps": 30,
+      "card": "动效策略.md#theme-sweep-toggle--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 4.666666666666667,
+      "category": "interaction",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "几何遮罩推进",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/theme-switch-moves/ThemeSweepToggle.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "主题切换",
+        "换肤",
+        "切换主题",
+        "颜色主题",
+        "主题扫过",
+        "theme toggle"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "letterform-zoom",
+      "number": 42,
+      "name": "letterform-zoom",
+      "category": "transition",
+      "task": "先在字形内部显示相关后景，再连续推进到字形内部，直到后景填满画幅。推进方向按实际字形测量，标题与后景在切换前就建立对应关系。",
+      "timing": "测实际字形与最小覆盖倍率，动作前后各留出阅读时间",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#letterform-zoom--优先适配",
+      "source": "source/demos/transition/transition-travel/LetterformZoom.tsx",
+      "component": "LetterformZoom",
+      "durationExport": "LETTERFORM_ZOOM_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "group": "transition-travel",
+      "summary": "先在字形内部显示相关后景，再连续推进到字形内部，直到后景填满画幅。推进方向按实际字形测量，标题与后景在切换前就建立对应关系。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "几何遮罩推进",
+        "sourceLooks": [
+          "ember"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/transition-travel/LetterformZoom.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "字形穿越",
+        "穿过文字",
+        "进入字形",
+        "推进字形",
+        "字内穿越",
+        "letterform zoom"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text",
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "letter-drop-physics",
+      "group": "type-entrance-moves",
+      "name": "letter-drop-physics",
+      "task": "字符沿独立轨迹下落，接触基线后衰减弹跳并带轻微倾斜，最后一起回正组成标题。下落、接触和回正分别可辨，最终文字稳定供阅读。",
+      "summary": "字符沿独立轨迹下落，接触基线后衰减弹跳并带轻微倾斜，最后一起回正组成标题。下落、接触和回正分别可辨，最终文字稳定供阅读。",
+      "source": "source/demos/typography/type-entrance-moves/LetterDropPhysics.tsx",
+      "component": "LetterDropPhysics",
+      "durationExport": "LETTER_DROP_PHYSICS_DURATION",
+      "sourceDurationFrames": 150,
+      "fps": 30,
+      "card": "动效策略.md#letter-drop-physics--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 5.0,
+      "category": "typography",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "接触与回弹",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish",
+          "Fixtures"
+        ],
+        "restylePaths": [
+          "source/demos/typography/type-entrance-moves/LetterDropPhysics.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Fixtures.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "字母落下",
+        "文字下落",
+        "落字",
+        "字符坠落",
+        "落下回弹",
+        "掉落文字",
+        "letter drop"
+      ],
+      "searchRules": [
+        [
+          [
+            "字母",
+            "字符",
+            "文字",
+            "标题"
+          ],
+          [
+            "落下",
+            "下落",
+            "掉落",
+            "坠落"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "blinds-slice",
+      "number": 43,
+      "name": "blinds-slice",
+      "category": "transition",
+      "task": "将画面切成等宽叶片，逐片翻转或擦除以显示下一页。新旧页面保持各自布局，等最后一片稳定后再移除分片遮罩。",
+      "timing": "末叶翻完才卸载遮罩，对象数改变重算延迟",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "card": "动效策略.md#blinds-slice--优先适配",
+      "source": "source/demos/transition/wipe-transitions/BlindsSlice.tsx",
+      "component": "BlindsSlice",
+      "durationExport": "BLINDS_SLICE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 132,
+      "sourceDurationSeconds": 4.4,
+      "group": "wipe-transitions",
+      "summary": "将画面切成等宽叶片，逐片翻转或擦除以显示下一页。新旧页面保持各自布局，等最后一片稳定后再移除分片遮罩。",
+      "fps": 30,
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "legacyReference": true,
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "表面翻转",
+        "sourceLooks": [
+          "paper"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/wipe-transitions/BlindsSlice.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "百叶窗",
+        "叶片翻转",
+        "分片翻转",
+        "切片转场",
+        "逐片擦除",
+        "blinds slice"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "word-relay-filmstrip",
+      "group": "word-relay-filmstrip",
+      "name": "word-relay-filmstrip",
+      "task": "右侧动词每换一次，左侧证据卡滚动一格并停下。动词与证据一一对应，词块中心对齐当前卡的中点；其余时间让观众看清内容。",
+      "summary": "右侧动词每换一次，左侧证据卡滚动一格并停下。动词与证据一一对应，词块中心对齐当前卡的中点；其余时间让观众看清内容。",
+      "source": "source/demos/typography/word-relay-filmstrip/WordRelayFilmstrip.tsx",
+      "component": "WordRelayFilmstrip",
+      "durationExport": "WORD_RELAY_FILMSTRIP_DURATION",
+      "sourceDurationFrames": 180,
+      "fps": 30,
+      "card": "动效策略.md#word-relay-filmstrip--优先适配",
+      "handoff": "以前一镜的实际结束状态开始；替换内容后检查最后一个动作是否完成，以及后一镜的位置、对象和曝光是否连续。",
+      "library": "motions",
+      "preferred": true,
+      "tags": [
+        "优先适配"
+      ],
+      "sourceDurationSeconds": 6.0,
+      "category": "typography",
+      "hasLiteralInputs": false,
+      "selection": {
+        "mechanismFamily": "词语与证据接力",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/word-relay-filmstrip/WordRelayFilmstrip.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "词语证据",
+        "动词证据",
+        "证据卡滚动",
+        "词卡对应",
+        "证据接力",
+        "filmstrip relay"
+      ],
+      "retrieval": {
+        "purposes": [
+          "sequence_focus"
+        ],
+        "materials": [
+          "text",
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "brand-ink-open",
+      "number": 1,
+      "name": "墨线与字标压印",
+      "category": "opening",
+      "task": "先展示标识和名称，等字形稳定、名称可读后再进入内容。适合需要先介绍品牌或署名的开场；停留长度按名称和副标的阅读需要安排。",
+      "timing": "先描形再压印，字数增加时重算末字落定和完整可读的画面",
+      "handoff": "将已落定字标留作下一镜标签或沿同一轮廓接主体",
+      "card": "动效策略.md#brand-ink-open",
+      "source": "source/demos/typography/brand-ink-open/BrandInkOpen.tsx",
+      "component": "BrandInkOpen",
+      "durationExport": "BRAND_INK_OPEN_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 104,
+      "sourceDurationSeconds": 3.466666666666667,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "brand-ink-open",
+      "referenceSource": "source/demos/typography/brand-ink-open/BrandInkOpen.tsx",
+      "referenceComponent": "BrandInkOpen",
+      "referenceDurationExport": "BRAND_INK_OPEN_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "标识描画",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand"
+        ],
+        "restylePaths": [
+          "source/demos/typography/brand-ink-open/BrandInkOpen.tsx",
+          "source/demos/_fixtures/Brand.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "标识描画",
+        "品牌开场",
+        "字标压印",
+        "标志描绘",
+        "品牌署名",
+        "brand open"
+      ],
+      "retrieval": {
+        "purposes": [
+          "brand_identity"
+        ],
+        "materials": [
+          "text",
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "crane-rise-reveal",
+      "number": 2,
+      "name": "由细节升起见全貌",
+      "category": "opening",
+      "task": "从一条可读记录的特写开始，相机向上、向后移动，逐步展示更多记录，最后显示完整页面或内容墙。局部记录与全景使用同一份布局，拉远时不替换内容。",
+      "timing": "特写可先读，拉升段保加减速，全景留定位时间",
+      "handoff": "结束状态全景直接交给机制、对照或多对象行动",
+      "card": "动效策略.md#crane-rise-reveal",
+      "source": "source/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx",
+      "component": "CraneRiseReveal",
+      "durationExport": "CRANE_RISE_REVEAL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 165,
+      "sourceDurationSeconds": 5.5,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "crane-rise-reveal",
+      "referenceSource": "source/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx",
+      "referenceComponent": "CraneRiseReveal",
+      "referenceDurationExport": "CRANE_RISE_REVEAL_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "空间相机巡视",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "由细节到全貌",
+        "拉远看整体",
+        "升起见全貌",
+        "从局部到整体",
+        "镜头升起",
+        "crane reveal"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collection_overview"
+        ],
+        "materials": [
+          "ui",
+          "document"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "letterspace-materialize",
+      "number": 3,
+      "name": "字距结晶显形",
+      "category": "opening",
+      "task": "所有字符的笔画同时开始绘制、同时完成。用连续路径控制描画进度，字符的位置保持不变；不要把笔画切成几块突然显示。",
+      "timing": "描画和收距分开，长句先分词组，不压短清楚可读的画面",
+      "handoff": "沿落定基线继续正文，或让词成为场内对象",
+      "card": "动效策略.md#letterspace-materialize",
+      "source": "source/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx",
+      "component": "LetterspaceMaterialize",
+      "durationExport": "LETTERSPACE_MATERIALIZE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 105,
+      "sourceDurationSeconds": 3.5,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "letterspace-materialize",
+      "referenceSource": "source/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx",
+      "referenceComponent": "LetterspaceMaterialize",
+      "referenceDurationExport": "LETTERSPACE_MATERIALIZE_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "笔画与笔迹生长",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "笔画生成",
+        "文字描画",
+        "描字",
+        "书写成字",
+        "笔画生长",
+        "字符描绘",
+        "draw text"
+      ],
+      "searchRules": [
+        [
+          [
+            "字符",
+            "文字",
+            "字形",
+            "笔画"
+          ],
+          [
+            "描画",
+            "绘制",
+            "写出",
+            "描绘"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "text-as-mask",
+      "number": 4,
+      "name": "字形成为观察窗",
+      "category": "opening",
+      "task": "把字形作为遮罩，让影像只在笔画内部显示；随后放大遮罩，直到内部影像覆盖画幅。字形遮罩与影像分层控制，避免影像随遮罩一起被放大。",
+      "timing": "字内观察必须有内容，穿越动作只占交接窗口",
+      "handoff": "取实际字体的实心笔画覆盖画幅后显示新景，避免空字腔漏底",
+      "card": "动效策略.md#text-as-mask",
+      "source": "source/demos/opening/text-as-mask/TextAsMask.tsx",
+      "component": "TextAsMask",
+      "durationExport": "TEXT_AS_MASK_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 165,
+      "sourceDurationSeconds": 5.5,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "text-as-mask",
+      "referenceSource": "source/demos/opening/text-as-mask/TextAsMask.tsx",
+      "referenceComponent": "TextAsMask",
+      "referenceDurationExport": "TEXT_AS_MASK_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "几何遮罩推进",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/opening/text-as-mask/TextAsMask.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "文字遮罩",
+        "字形遮罩",
+        "字内影像",
+        "文字里面",
+        "文字中显示",
+        "text mask"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text",
+          "image",
+          "video"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "brace-expand",
+      "number": 5,
+      "name": "括号撑开内容",
+      "category": "typography",
+      "task": "一对括号从中央向两侧移动，文字显示范围跟随括号间距扩大。文字本身保持固定位置和不透明度；裁切宽度直接读取括号的位置。",
+      "timing": "先辨容器，再撑开再读；长标题重算容器内边界和文字显示区域",
+      "handoff": "保留边界承接图解或让括号合成下一物件",
+      "card": "动效策略.md#brace-expand",
+      "source": "source/demos/typography/brace-expand/BraceExpand.tsx",
+      "component": "BraceExpand",
+      "durationExport": "BRACE_EXPAND_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 120,
+      "sourceDurationSeconds": 4.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "brace-expand",
+      "referenceSource": "source/demos/typography/brace-expand/BraceExpand.tsx",
+      "referenceComponent": "BraceExpand",
+      "referenceDurationExport": "BRACE_EXPAND_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "扩展裁切揭字",
+        "sourceLooks": [
+          "midnight"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/brace-expand/BraceExpand.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "括号撑开",
+        "括号展开",
+        "裁切揭字",
+        "括号揭示",
+        "括号两侧",
+        "brace expand"
+      ],
+      "retrieval": {
+        "purposes": [
+          "text_emphasis"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "lead-word-zoom-assemble",
+      "number": 6,
+      "name": "首词放大再组句",
+      "category": "typography",
+      "task": "先放大显示一个关键词，再把它缩到完整句子中的目标位置，其余词随后出现。缩放支点取关键词中心与文本基线的交点，避免收小时文字上下抖动。",
+      "timing": "首词的独立强调不能吞掉整句阅读阶段；删除样例末尾无关急推",
+      "handoff": "结束状态完整句的位置或重点词接下一段主体",
+      "card": "动效策略.md#lead-word-zoom-assemble",
+      "source": "source/demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx",
+      "component": "LeadWordZoomAssemble",
+      "durationExport": "LEAD_WORD_ZOOM_ASSEMBLE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 84,
+      "sourceDurationSeconds": 2.8,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "lead-word-zoom-assemble",
+      "referenceSource": "source/demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx",
+      "referenceComponent": "LeadWordZoomAssemble",
+      "referenceDurationExport": "LEAD_WORD_ZOOM_ASSEMBLE_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "关键词缩放归位",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "关键词缩放",
+        "关键词归位",
+        "大字归位",
+        "关键词变小",
+        "缩回句子",
+        "lead word"
+      ],
+      "retrieval": {
+        "purposes": [
+          "text_emphasis"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "marker-underline-title",
+      "number": 7,
+      "name": "马克笔追出关键词",
+      "category": "typography",
+      "task": "沿关键词下方绘制一条带粗细和边缘颗粒变化的笔迹。原演示用8–12f完成一笔；适配时按字宽调整，让划线贴近文字底部，方向与字体倾斜方向一致。",
+      "timing": "先让词可辨再划，粗细随材料，不把每句都划一遍",
+      "handoff": "保留重点词与标记作为后段的引用参考点",
+      "card": "动效策略.md#marker-underline-title",
+      "source": "source/demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx",
+      "component": "MarkerUnderlineTitle",
+      "durationExport": "MARKER_UNDERLINE_TITLE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 75,
+      "sourceDurationSeconds": 2.5,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "marker-underline-title",
+      "referenceSource": "source/demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx",
+      "referenceComponent": "MarkerUnderlineTitle",
+      "referenceDurationExport": "MARKER_UNDERLINE_TITLE_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "笔画与笔迹生长",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "下划线",
+        "划线",
+        "画一笔",
+        "一笔划过",
+        "划重点",
+        "荧光笔",
+        "文字下方",
+        "标题下方",
+        "underline",
+        "marker stroke"
+      ],
+      "searchRules": [
+        [
+          [
+            "标题",
+            "文字",
+            "关键词",
+            "字",
+            "词"
+          ],
+          [
+            "下方",
+            "下面",
+            "底部"
+          ],
+          [
+            "线",
+            "划",
+            "笔"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [
+          "text_emphasis",
+          "annotation"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "paper-title-card",
+      "number": 8,
+      "name": "纸面逐词压印",
+      "category": "typography",
+      "task": "在内容段落之间插入一句短文字，说明下一段的主题或收益。纸张和压印质感沿用本片美术；读完后进入对应内容。",
+      "timing": "逐词组压印后留完整可读的画面，延长时延阅读阶段而非逐字等比变慢",
+      "handoff": "纸底连续，关键词可移为标签；不要整卡淡出露空底",
+      "card": "动效策略.md#paper-title-card",
+      "source": "source/demos/typography/paper-title-card/PaperTitleCard.tsx",
+      "component": "PaperTitleCard",
+      "durationExport": "PAPER_TITLE_CARD_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 55,
+      "sourceDurationSeconds": 1.8333333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "paper-title-card",
+      "referenceSource": "source/demos/typography/paper-title-card/PaperTitleCard.tsx",
+      "referenceComponent": "PaperTitleCard",
+      "referenceDurationExport": "PAPER_TITLE_CARD_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "纸面标题停留",
+        "sourceLooks": [],
+        "sharedArtHelpers": [],
+        "restylePaths": [
+          "source/demos/typography/paper-title-card/PaperTitleCard.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "纸面标题",
+        "纸张标题",
+        "章节题卡",
+        "短句题卡",
+        "纸卡标题",
+        "paper title"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "pill-chip-slot-cycle-handled",
+      "number": 9,
+      "name": "句中词槽伸缩轮换",
+      "category": "typography",
+      "task": "中间词在胶囊内逐项滚动，胶囊宽度随实际词宽变化，两侧文字同步让位。上、下相邻词可淡显为列表提示；先加载字体并实测每项宽度。",
+      "timing": "最后一个词仍须完整读完，次数由实际内容决定",
+      "handoff": "句子的固定部分留在原处，末词带进具体演示",
+      "card": "动效策略.md#pill-chip-slot-cycle-handled",
+      "source": "source/demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx",
+      "component": "PillChipSlotCycleHandled",
+      "durationExport": "PILL_CHIP_SLOT_CYCLE_HANDLED_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "pill-chip-slot-cycle-handled",
+      "referenceSource": "source/demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx",
+      "referenceComponent": "PillChipSlotCycleHandled",
+      "referenceDurationExport": "PILL_CHIP_SLOT_CYCLE_HANDLED_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "逐项切换",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Motion"
+        ],
+        "restylePaths": [
+          "source/demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx",
+          "source/demos/_fixtures/Motion.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "胶囊滚动",
+        "胶囊切词",
+        "词槽轮换",
+        "胶囊宽度",
+        "词语滚动",
+        "pill slot"
+      ],
+      "retrieval": {
+        "purposes": [
+          "sequence_focus"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "title-demote-to-label",
+      "number": 10,
+      "name": "大标题降为场内标签",
+      "category": "typography",
+      "task": "居中标题先保持可读，再连续缩小并移到页面角落，成为本节标签。后续内容从标签对应的区域展开，标题文字在移动前后保持一致。",
+      "timing": "大字读清后降格，内容在降格中接力，单独取一式不用串播两式",
+      "handoff": "标签保留用于辨认对象的特征；主内容先建立再移交注意力",
+      "card": "动效策略.md#title-demote-to-label",
+      "source": "source/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx",
+      "component": "TitleDemoteToLabel",
+      "durationExport": "TITLE_DEMOTE_TO_LABEL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 246,
+      "sourceDurationSeconds": 8.2,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "title-demote-to-label",
+      "referenceSource": "source/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx",
+      "referenceComponent": "TitleDemoteToLabel",
+      "referenceDurationExport": "TITLE_DEMOTE_TO_LABEL_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "连续布局变形",
+        "sourceLooks": [
+          "paper"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "标题缩小",
+        "标题移到角落",
+        "标题变标签",
+        "标题归角",
+        "标题降级",
+        "demote title"
+      ],
+      "searchRules": [
+        [
+          [
+            "标题"
+          ],
+          [
+            "缩小",
+            "变小"
+          ],
+          [
+            "角落",
+            "标签",
+            "角上"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "text-on-path",
+      "number": 11,
+      "name": "沿路径组词落座",
+      "category": "typography",
+      "task": "可选三种文字入场：字符从裁切线下升起；分散的字符带模糊汇聚；字符沿曲线依序行进并摆正。曲线路径用弧长安排字间距，保持原来的字序。",
+      "timing": "到达后摆正可读；长句重算路径容量与末词落定",
+      "handoff": "末端路径变成图解连线或文字回到稳定阅读行",
+      "card": "动效策略.md#text-on-path",
+      "source": "source/demos/typography/type-assembly-moves/TextOnPath.tsx",
+      "component": "TextOnPath",
+      "durationExport": "TEXT_ON_PATH_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 160,
+      "sourceDurationSeconds": 5.333333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "text-on-path",
+      "referenceSource": "source/demos/typography/type-assembly-moves/TextOnPath.tsx",
+      "referenceComponent": "TextOnPath",
+      "referenceDurationExport": "TEXT_ON_PATH_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "路径排字",
+        "sourceLooks": [
+          "midnight"
+        ],
+        "sharedArtHelpers": [
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/type-assembly-moves/TextOnPath.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "沿曲线排字",
+        "曲线文字",
+        "沿路径排字",
+        "沿弧线",
+        "路径排字",
+        "text on path"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "word-relay-geometry",
+      "number": 12,
+      "name": "词义与几何接力",
+      "category": "typography",
+      "task": "把三个并列概念依次放在同一舞台，每个概念配能解释其含义的几何动作。最后一个概念若承担结论，可单独增加一次扫光或颜色强调。",
+      "timing": "词的阅读阶段与几何主变化错开，重叠只保必要接力",
+      "handoff": "末几何承担下一段对象，不能只换词配同一背景",
+      "card": "动效策略.md#word-relay-geometry",
+      "source": "source/demos/typography/word-relay-geometry/WordRelayGeometry.tsx",
+      "component": "WordRelayGeometry",
+      "durationExport": "WORD_RELAY_GEOMETRY_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 180,
+      "sourceDurationSeconds": 6.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "word-relay-geometry",
+      "referenceSource": "source/demos/typography/word-relay-geometry/WordRelayGeometry.tsx",
+      "referenceComponent": "WordRelayGeometry",
+      "referenceDurationExport": "WORD_RELAY_GEOMETRY_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "词语与证据接力",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/typography/word-relay-geometry/WordRelayGeometry.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "概念接力",
+        "概念配几何",
+        "词义几何",
+        "词语接力",
+        "geometry relay"
+      ],
+      "retrieval": {
+        "purposes": [
+          "sequence_focus"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "contact-shadow-lift",
+      "number": 13,
+      "name": "离面抬起与接触影",
+      "category": "ui-entrance",
+      "task": "卡片抬起时改变高度，并同步调整投影的大小、偏移和透明度；落回时恢复接触阴影。露出的底面必须完整，投影变化要能说明卡片与底面的距离。",
+      "timing": "抬升、悬停、归位分开，影子由同一高度状态驱动",
+      "handoff": "落回真实原位或交给另一接收者，避免双份主体",
+      "card": "动效策略.md#contact-shadow-lift",
+      "source": "source/demos/ui-entrance/element-body-moves/ContactShadowLift.tsx",
+      "component": "ContactShadowLift",
+      "durationExport": "CONTACT_SHADOW_LIFT_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "contact-shadow-lift",
+      "referenceSource": "source/demos/ui-entrance/element-body-moves/ContactShadowLift.tsx",
+      "referenceComponent": "ContactShadowLift",
+      "referenceDurationExport": "CONTACT_SHADOW_LIFT_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "离面与接触阴影",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/element-body-moves/ContactShadowLift.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "接触阴影",
+        "离面",
+        "抬起",
+        "抬高卡片",
+        "悬浮投影",
+        "contact shadow"
+      ],
+      "searchRules": [
+        [
+          [
+            "卡片",
+            "物体",
+            "对象"
+          ],
+          [
+            "抬起",
+            "悬浮",
+            "离面"
+          ],
+          [
+            "阴影",
+            "投影"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [
+          "focus_item"
+        ],
+        "materials": [
+          "ui",
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "card-stack",
+      "number": 14,
+      "name": "叠卡后展成扇面",
+      "category": "ui-entrance",
+      "task": "卡片先逐张堆成一摞，最后一张稳定后，再把整摞展开成扇面。先显示整体数量，再展示各张内容；入场与展开分别安排时间。",
+      "timing": "末项入场后才展开，数量改变重排错峰和阅读阶段",
+      "handoff": "保一张焦点进入下一镜，其余留成上下文",
+      "card": "动效策略.md#card-stack",
+      "source": "source/demos/ui-entrance/card-stack/CardStack.tsx",
+      "component": "CardStack",
+      "durationExport": "CARD_STACK_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "card-stack",
+      "referenceSource": "source/demos/ui-entrance/card-stack/CardStack.tsx",
+      "referenceComponent": "CardStack",
+      "referenceDurationExport": "CARD_STACK_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "堆叠展开",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/card-stack/CardStack.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "叠卡",
+        "扇面",
+        "堆成一摞",
+        "卡片展开",
+        "堆叠展开",
+        "扇形展开",
+        "card stack"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collection_overview"
+        ],
+        "materials": [
+          "image",
+          "text",
+          "people"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "radial-wave",
+      "number": 16,
+      "name": "空间波前逐点抵达",
+      "category": "ui-entrance",
+      "task": "从指定波源按距离依次点亮节点，第一道波结束后保持常亮；需要表现回应时再安排反向波。节点的开始时间由传播距离计算，不能随意打乱。",
+      "timing": "按距离求到达时间，点数改变后重算最远点收尾",
+      "handoff": "最后一波形成群体状态或收回源点接下一事件",
+      "card": "动效策略.md#radial-wave",
+      "source": "source/demos/ui-entrance/radial-wave/RadialWave.tsx",
+      "component": "RadialWave",
+      "durationExport": "RADIAL_WAVE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 114,
+      "sourceDurationSeconds": 3.8,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "radial-wave",
+      "referenceSource": "source/demos/ui-entrance/radial-wave/RadialWave.tsx",
+      "referenceComponent": "RadialWave",
+      "referenceDurationExport": "RADIAL_WAVE_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "距离传播",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Motion"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/radial-wave/RadialWave.tsx",
+          "source/demos/_fixtures/Motion.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "波纹传播",
+        "按距离",
+        "逐点点亮",
+        "波前",
+        "径向传播",
+        "波源",
+        "radial wave"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "data"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "row-embed",
+      "number": 17,
+      "name": "内容嵌回原来位置",
+      "category": "ui-entrance",
+      "task": "让浮起的内容行落到页面中的真实行槽，位置、尺寸和内容连续对应。落定时可短暂显示边缘高亮，随后由页面原位层继续显示。",
+      "timing": "贴近、压平、嵌入与阅读阶段分阶段；截图和布局须同次采集",
+      "handoff": "原位完成切换后卸载浮层，后段继续真实页面状态",
+      "card": "动效策略.md#row-embed",
+      "source": "source/demos/ui-entrance/row-embed/RowEmbed.tsx",
+      "component": "RowEmbed",
+      "durationExport": "ROW_EMBED_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 68,
+      "sourceDurationSeconds": 2.2666666666666666,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "row-embed",
+      "referenceSource": "source/demos/ui-entrance/row-embed/RowEmbed.tsx",
+      "referenceComponent": "RowEmbed",
+      "referenceDurationExport": "ROW_EMBED_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "连续布局变形",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "PageCam2D"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/row-embed/RowEmbed.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/PageCam2D.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "内容嵌入",
+        "内容行落位",
+        "落入行槽",
+        "嵌回页面",
+        "行槽",
+        "row embed"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "ui",
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "wireframe-draw-on",
+      "number": 18,
+      "name": "线框长成实体",
+      "category": "ui-entrance",
+      "task": "元素从第一帧就位于最终布局中，靠逐格点亮或线框扫描逐步显形。线框方案先描出结构，再显示实体；线框边界必须与实体对齐。",
+      "timing": "分组描线与实体化各有可读阶段；去掉无内容扫光也保形成机制",
+      "handoff": "实体完成状态接下一操作，实体显示后移除线框，避免双轮廓",
+      "card": "动效策略.md#wireframe-draw-on",
+      "source": "source/demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx",
+      "component": "WireframeDrawOn",
+      "durationExport": "WIREFRAME_DRAW_ON_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "wireframe-draw-on",
+      "referenceSource": "source/demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx",
+      "referenceComponent": "WireframeDrawOn",
+      "referenceDurationExport": "WIREFRAME_DRAW_ON_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "分阶段组装",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish",
+          "Fixtures"
+        ],
+        "restylePaths": [
+          "source/demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Fixtures.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "线框描绘",
+        "先线框后实体",
+        "线框扫描",
+        "逐格点亮",
+        "网格显形",
+        "wireframe"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "diagram-cascade",
+      "number": 22,
+      "name": "父节点引出层级结构",
+      "category": "interaction",
+      "task": "先显示父节点，再沿连线依次显示子节点，按真实依赖关系逐层展开。描线端点和引导亮点读取相同路径进度，避免亮点脱离线头。",
+      "timing": "连线抵达后子节点出现，深层分批，末层留出阅读时间",
+      "handoff": "某一子树变为下一段观察区，保父级归属",
+      "card": "动效策略.md#diagram-cascade",
+      "source": "source/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
+      "component": "DiagramCascadeBuild",
+      "durationExport": "DIAGRAM_CASCADE_BUILD_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 180,
+      "sourceDurationSeconds": 6.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "diagram-cascade",
+      "referenceSource": "source/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
+      "referenceComponent": "DiagramCascadeBuild",
+      "referenceDurationExport": "DIAGRAM_CASCADE_BUILD_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "依赖级联",
+        "sourceLooks": [
+          "aurora"
+        ],
+        "sharedArtHelpers": [
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "流程图",
+        "依赖关系",
+        "父子节点",
+        "连线展开",
+        "层级展开",
+        "节点级联",
+        "树状结构",
+        "diagram cascade"
+      ],
+      "searchRules": [
+        [
+          [
+            "节点",
+            "连线",
+            "流程",
+            "依赖"
+          ],
+          [
+            "逐层",
+            "依次",
+            "父子",
+            "级联"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [
+          "workflow",
+          "branching"
+        ],
+        "materials": [
+          "text",
+          "parts"
+        ],
+        "sourceConditions": [
+          "原例为父节点树结构；回环或多父节点关系须改连线路径和触发阶段。"
+        ]
+      }
+    },
+    {
+      "id": "type-and-filter",
+      "number": 23,
+      "name": "输入条件使集合收敛",
+      "category": "interaction",
+      "task": "依次展示输入词、筛选响应和目标选择，让观众看清每一步的结果。列表按真实匹配规则更新；筛选后保留项回到实际布局位置。",
+      "timing": "输入完成才按规则变化，长查询与多结果分别排时",
+      "handoff": "命中对象保留用于辨认对象的特征进入详情或推演，不再从初始全集重播",
+      "card": "动效策略.md#type-and-filter",
+      "source": "source/demos/interaction/type-and-filter/TypeAndFilter.tsx",
+      "component": "TypeAndFilter",
+      "durationExport": "TYPE_AND_FILTER_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 73,
+      "sourceDurationSeconds": 2.433333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "type-and-filter",
+      "referenceSource": "source/demos/interaction/type-and-filter/TypeAndFilter.tsx",
+      "referenceComponent": "TypeAndFilter",
+      "referenceDurationExport": "TYPE_AND_FILTER_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "输入筛选反馈",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "PageCam2D"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/type-and-filter/TypeAndFilter.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/PageCam2D.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "输入筛选",
+        "搜索筛选",
+        "输入后过滤",
+        "打字搜索",
+        "筛选反馈",
+        "type filter"
+      ],
+      "retrieval": {
+        "purposes": [
+          "search_filter"
+        ],
+        "materials": [
+          "ui",
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "picker-carousel-feature-cycle",
+      "number": 24,
+      "name": "固定焦点接住不同选项",
+      "category": "interaction",
+      "task": "焦点框固定，列表在框后逐项滚动并停稳，停稳项才表示被选中。用距离控制其他行的透明度、字号或颜色，让中心项清楚可读。",
+      "timing": "每次吸附后真停留，选项增加不能吞末项阅读阶段",
+      "handoff": "选定项离开队列成为下一段主角",
+      "card": "动效策略.md#picker-carousel-feature-cycle",
+      "source": "source/demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx",
+      "component": "PickerCarouselFeatureCycle",
+      "durationExport": "PICKER_CAROUSEL_FEATURE_CYCLE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 108,
+      "sourceDurationSeconds": 3.6,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "picker-carousel-feature-cycle",
+      "referenceSource": "source/demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx",
+      "referenceComponent": "PickerCarouselFeatureCycle",
+      "referenceDurationExport": "PICKER_CAROUSEL_FEATURE_CYCLE_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "逐项切换",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish",
+          "Motion"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Motion.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "选项轮播",
+        "列表轮播",
+        "焦点框固定",
+        "选项滚动",
+        "中心选项",
+        "picker carousel"
+      ],
+      "retrieval": {
+        "purposes": [
+          "sequence_focus"
+        ],
+        "materials": [
+          "text"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "hashtag-to-pill-materialize",
+      "number": 25,
+      "name": "文字实体化成标签",
+      "category": "interaction",
+      "task": "用一次直接切换把文字变成完整胶囊，再连续缩放移动到目标位置，最后直接切换到成品页面。保持“切换、移动、切换”的三段顺序，不在实体化阶段添加渐变。",
+      "timing": "先读词再实体化，缩移时按字宽调整胶囊与落点",
+      "handoff": "标签到真实所属对象旁后才揭示全貌",
+      "card": "动效策略.md#hashtag-to-pill-materialize",
+      "source": "source/demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx",
+      "component": "HashtagToPillMaterialize",
+      "durationExport": "HASHTAG_TO_PILL_MATERIALIZE_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 120,
+      "sourceDurationSeconds": 4.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "hashtag-to-pill-materialize",
+      "referenceSource": "source/demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx",
+      "referenceComponent": "HashtagToPillMaterialize",
+      "referenceDurationExport": "HASHTAG_TO_PILL_MATERIALIZE_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "连续布局变形",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "文字变胶囊",
+        "标签变胶囊",
+        "井号标签",
+        "实体化胶囊",
+        "hashtag pill"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text",
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "before-after-slider-scrub",
+      "number": 26,
+      "name": "同一基准下的前后擦比",
+      "category": "data",
+      "task": "把处理前后两版对齐叠放，用竖向分割杆揭示差异。先快速移到主要差异区域，再慢速回扫供比较；停下时保留两版的一部分。",
+      "timing": "先建立一侧基准，扫过关键差异后停留供阅读",
+      "handoff": "保结果侧或差异局部接下一段，不能把不同时刻伪作同条件",
+      "card": "动效策略.md#before-after-slider-scrub",
+      "source": "source/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx",
+      "component": "BeforeAfterSliderScrub",
+      "durationExport": "BEFORE_AFTER_SLIDER_SCRUB_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "before-after-slider-scrub",
+      "referenceSource": "source/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx",
+      "referenceComponent": "BeforeAfterSliderScrub",
+      "referenceDurationExport": "BEFORE_AFTER_SLIDER_SCRUB_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "前后对齐比较",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "Fixtures"
+        ],
+        "restylePaths": [
+          "source/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Fixtures.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "前后对比",
+        "前后比较",
+        "拖动对比",
+        "滑杆对比",
+        "分割杆",
+        "滑动比较",
+        "before after slider"
+      ],
+      "searchRules": [
+        [
+          [
+            "前后",
+            "两版",
+            "处理前",
+            "处理后"
+          ],
+          [
+            "滑杆",
+            "滑动",
+            "分割",
+            "拖动"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [
+          "visual_comparison"
+        ],
+        "materials": [
+          "image",
+          "ui"
+        ],
+        "sourceConditions": [
+          "需要前后版本对齐；价格或纯数值对比不等于可用滑杆揭示的图像差异。"
+        ]
+      }
+    },
+    {
+      "id": "unit-dot-swarm-regroup",
+      "number": 27,
+      "name": "单位点保持身份再分组",
+      "category": "data",
+      "task": "同一批点从散布状态聚成带标签的类别，再排成柱形或总量数字。保持每个点的编号和前后轨迹，点数与标签所代表的数量关系要明确。",
+      "timing": "点代表的单位与总数一致，各阶段留识别时间",
+      "handoff": "颜色和ID跨簇、柱、数字保持；下一段从已分组结果出发",
+      "card": "动效策略.md#unit-dot-swarm-regroup",
+      "source": "source/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx",
+      "component": "UnitDotSwarmRegroupV2",
+      "durationExport": "UNIT_DOT_SWARM_REGROUP_V2_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 192,
+      "sourceDurationSeconds": 6.4,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "unit-dot-swarm-regroup",
+      "referenceSource": "source/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx",
+      "referenceComponent": "UnitDotSwarmRegroupV2",
+      "referenceDurationExport": "UNIT_DOT_SWARM_REGROUP_V2_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "点群重组",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "按类别",
+        "类别归位",
+        "分类归位",
+        "分组",
+        "聚类",
+        "聚成",
+        "点群",
+        "点阵重组",
+        "同一批点",
+        "散点归类",
+        "regroup",
+        "cluster"
+      ],
+      "searchRules": [
+        [
+          [
+            "点",
+            "样本",
+            "单元",
+            "成员",
+            "元素"
+          ],
+          [
+            "归类",
+            "分类",
+            "分组",
+            "聚成",
+            "归位"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [
+          "distribution"
+        ],
+        "materials": [
+          "data"
+        ],
+        "sourceConditions": [
+          "原例点数、分类阈值、标签与终幕数字字形均有硬编码；真实数量须同步修改状态与几何，不能只换标签。"
+        ]
+      }
+    },
+    {
+      "id": "axis-rescale-shock",
+      "number": 28,
+      "name": "数据超界后重标坐标",
+      "category": "data",
+      "task": "先显示旧坐标范围内的曲线，再让真实新值超出旧上限，随后更新刻度并把曲线映射到新范围。新旧刻度、单位和数据值保持可核对，不能通过变轴夸大增长。",
+      "timing": "先看见超界，再同步换刻度、网格和旧线，不改数据本身",
+      "handoff": "结束状态新比例尺作为后段基准，删无关震屏与亮度冲击",
+      "card": "动效策略.md#axis-rescale-shock",
+      "source": "source/demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+      "component": "AxisRescaleShockV2",
+      "durationExport": "AXIS_RESCALE_SHOCK_V2_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 168,
+      "sourceDurationSeconds": 5.6,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "axis-rescale-shock",
+      "referenceSource": "source/demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+      "referenceComponent": "AxisRescaleShockV2",
+      "referenceDurationExport": "AXIS_RESCALE_SHOCK_V2_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "坐标重新映射",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "坐标轴",
+        "重标坐标",
+        "更新刻度",
+        "超出上限",
+        "冲出上限",
+        "数轴缩放",
+        "坐标范围",
+        "axis rescale"
+      ],
+      "retrieval": {
+        "purposes": [
+          "out_of_range"
+        ],
+        "materials": [
+          "data"
+        ],
+        "sourceConditions": [
+          "仅在真实新值超出旧坐标范围时使用，不能仅为表现增长制造变轴冲击。"
+        ]
+      }
+    },
+    {
+      "id": "timeline-travel",
+      "number": 29,
+      "name": "沿时间刻度旅行",
+      "category": "data",
+      "task": "相机沿有日期或版本标记的时间轴移动，各阶段卡片在对应刻度出现。可以用缓起、加速、减速突出当前阶段；停下后让当前阶段的内容可读。",
+      "timing": "过站速度与停留按信息量，关键站先到再读",
+      "handoff": "末站物件进入细节，或拉远把各站归回完整时间线",
+      "card": "动效策略.md#timeline-travel",
+      "source": "source/demos/data/timeline-travel/TimelineTravel.tsx",
+      "component": "TimelineTravel",
+      "durationExport": "TIMELINE_TRAVEL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 160,
+      "sourceDurationSeconds": 5.333333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "timeline-travel",
+      "referenceSource": "source/demos/data/timeline-travel/TimelineTravel.tsx",
+      "referenceComponent": "TimelineTravel",
+      "referenceDurationExport": "TIMELINE_TRAVEL_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "空间相机巡视",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish",
+          "Fixtures"
+        ],
+        "restylePaths": [
+          "source/demos/data/timeline-travel/TimelineTravel.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Fixtures.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "沿时间轴",
+        "时间轴移动",
+        "时间线漫游",
+        "版本历程",
+        "历史沿革",
+        "timeline travel"
+      ],
+      "retrieval": {
+        "purposes": [
+          "chronology"
+        ],
+        "materials": [
+          "text",
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "multiplane",
+      "number": 31,
+      "name": "前中后景差速揭示",
+      "category": "camera",
+      "task": "把画面拆成前、中、后层，相机移动时各层按深度产生不同位移。补全遮挡后会露出的区域，主要阅读层保持清晰。",
+      "timing": "固定深度产生视差，主角落定时减少辅层漂移",
+      "handoff": "主层保持位置或跟随共同相机进入下一空间",
+      "card": "动效策略.md#multiplane",
+      "source": "source/demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+      "component": "MultiplaneReal",
+      "durationExport": "MULTIPLANE_DUR",
+      "sourceFps": 30,
+      "sourceDurationFrames": 165,
+      "sourceDurationSeconds": 5.5,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "multiplane",
+      "referenceSource": "source/demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+      "referenceComponent": "MultiplaneReal",
+      "referenceDurationExport": "MULTIPLANE_DUR",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "分层视差",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "分层视差",
+        "前中后景",
+        "多层景深",
+        "多平面",
+        "远近层移动",
+        "parallax",
+        "multiplane"
+      ],
+      "searchRules": [
+        [
+          [
+            "前景",
+            "中景",
+            "后景",
+            "分层"
+          ],
+          [
+            "视差",
+            "不同位移",
+            "不同速度"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "exploded-view",
+      "number": 32,
+      "name": "部件展开再合体",
+      "category": "camera",
+      "task": "将页面或产品拆成独立构件，沿深度方向分开，展示组成与连接关系。每个构件保留原位置的对应关系；不要用一张整图假装可拆分的零件。",
+      "timing": "按作用顺序展开，悬停留供阅读结构，合体保接点",
+      "handoff": "合体后继续运行或选一层进入；不把平面截图拉开冒充内部机制",
+      "card": "动效策略.md#exploded-view",
+      "source": "source/demos/camera/space-camera-moves/ExplodedView.tsx",
+      "component": "ExplodedView",
+      "durationExport": "EXPLODED_VIEW_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 170,
+      "sourceDurationSeconds": 5.666666666666667,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "exploded-view",
+      "referenceSource": "source/demos/camera/space-camera-moves/ExplodedView.tsx",
+      "referenceComponent": "ExplodedView",
+      "referenceDurationExport": "EXPLODED_VIEW_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "构件空间拆解",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/camera/space-camera-moves/ExplodedView.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "拆开",
+        "拆解",
+        "拆成零件",
+        "分成各个部件",
+        "爆炸图",
+        "内部结构",
+        "构件分离",
+        "部件展开",
+        "分解结构",
+        "exploded view"
+      ],
+      "searchRules": [
+        [
+          [
+            "零件",
+            "部件",
+            "构件",
+            "结构"
+          ],
+          [
+            "分开",
+            "分离",
+            "拆",
+            "分解"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [
+          "component_relation"
+        ],
+        "materials": [
+          "parts",
+          "ui"
+        ],
+        "sourceConditions": [
+          "需要可分离构件与有依据的位置对应；整图不能直接拆出真实内部结构。"
+        ],
+        "requires": [
+          "independent-parts"
+        ]
+      }
+    },
+    {
+      "id": "bullet-time-freeze-orbit",
+      "number": 33,
+      "name": "动作暂停而观察继续",
+      "category": "camera",
+      "task": "在需要解释的动作时刻冻结主体，相机绕行展示该状态，再继续动作。冻结时刻与恢复时刻使用同一套素材时间映射，相机运动不改变被冻结的动作状态。",
+      "timing": "源动作冻结，相机另走时钟，恢复从原动作阶段继续",
+      "handoff": "恢复前回到可接姿态，避免偷跳素材时间",
+      "card": "动效策略.md#bullet-time-freeze-orbit",
+      "source": "source/demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx",
+      "component": "BulletTimeFreezeOrbit",
+      "durationExport": "BULLET_TIME_FREEZE_ORBIT_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 170,
+      "sourceDurationSeconds": 5.666666666666667,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "bullet-time-freeze-orbit",
+      "referenceSource": "source/demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx",
+      "referenceComponent": "BulletTimeFreezeOrbit",
+      "referenceDurationExport": "BULLET_TIME_FREEZE_ORBIT_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "冻结后恢复",
+        "sourceLooks": [
+          "midnight"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "冻结环绕",
+        "定格环绕",
+        "子弹时间",
+        "暂停绕行",
+        "主体定格",
+        "freeze orbit",
+        "bullet time"
+      ],
+      "retrieval": {
+        "purposes": [
+          "freeze_explain"
+        ],
+        "materials": [
+          "video"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "overhead-tabletop-drop",
+      "number": 34,
+      "name": "桌面巡游后落到关键物",
+      "category": "camera",
+      "task": "单页方案通过改变俯仰角把平躺页面转为正视；多页方案先俯拍横移巡视，再向目标页下降并转正。巡视与进入目标页分开安排，相机由一套曲线控制。",
+      "timing": "横移观察与俯降分开，落点要能看到关键行为",
+      "handoff": "焦点对象在到达目标位置后执行下一动作，不额外再入场一次",
+      "card": "动效策略.md#overhead-tabletop-drop",
+      "source": "source/demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx",
+      "component": "OverheadTabletopDrop",
+      "durationExport": "OVERHEAD_TABLETOP_DROP_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 140,
+      "sourceDurationSeconds": 4.666666666666667,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "overhead-tabletop-drop",
+      "referenceSource": "source/demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx",
+      "referenceComponent": "OverheadTabletopDrop",
+      "referenceDurationExport": "OVERHEAD_TABLETOP_DROP_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "空间相机巡视",
+        "sourceLooks": [
+          "graphite"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "俯拍",
+        "俯视转正",
+        "桌面下降",
+        "平躺转正",
+        "俯视横移",
+        "overhead tabletop"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collection_overview"
+        ],
+        "materials": [
+          "ui",
+          "document"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "line-carry-transition",
+      "number": 38,
+      "name": "线从旧内容长成新框",
+      "category": "transition",
+      "task": "从已有进度条、下划线或路线的末端继续绘线，相机跟随线移动到下一个场景。线可以围成新内容的边框，闭合后显示内容，线条绘制全程连续。",
+      "timing": "线的完成、跟随横移、围合与新内容分别排时",
+      "handoff": "用真实反复出现的主题线承接，不额外叠扫描光带；框内内容提前准备",
+      "card": "动效策略.md#line-carry-transition",
+      "source": "source/demos/transition/line-carry-transition/LineCarryTransition.tsx",
+      "component": "LineCarryTransition",
+      "durationExport": "LINE_CARRY_TRANSITION_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 190,
+      "sourceDurationSeconds": 6.333333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "line-carry-transition",
+      "referenceSource": "source/demos/transition/line-carry-transition/LineCarryTransition.tsx",
+      "referenceComponent": "LineCarryTransition",
+      "referenceDurationExport": "LINE_CARRY_TRANSITION_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "线条连续接场",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/line-carry-transition/LineCarryTransition.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "线条接场",
+        "延线接续",
+        "跟随线条",
+        "线头接场",
+        "沿线转场",
+        "线条转场",
+        "line carry"
+      ],
+      "searchRules": [
+        [
+          [
+            "线条",
+            "线头",
+            "路线",
+            "下划线"
+          ],
+          [
+            "继续画",
+            "延伸",
+            "跟随",
+            "下一场",
+            "接场",
+            "接续"
+          ]
+        ]
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "text",
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "mosaic-reframe",
+      "number": 39,
+      "name": "同一组对象重排构图",
+      "category": "transition",
+      "task": "同一组内容依次排成网格、重点突出的一大多小布局和对角排列。每张内容保留固定ID，位置和宽高连续变化，明确展示排序与主次的变化。",
+      "timing": "先辨原排布，位置先到、尺寸与旋转随后收敛，各态留观察",
+      "handoff": "末焦点进入详情或全组保作结尾，重排不是换一套无关图片",
+      "card": "动效策略.md#mosaic-reframe",
+      "source": "source/demos/transition/mosaic-reframe/MosaicReframe.tsx",
+      "component": "MosaicReframe",
+      "durationExport": "MOSAIC_REFRAME_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 214,
+      "sourceDurationSeconds": 7.133333333333334,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "mosaic-reframe",
+      "referenceSource": "source/demos/transition/mosaic-reframe/MosaicReframe.tsx",
+      "referenceComponent": "MosaicReframe",
+      "referenceDurationExport": "MOSAIC_REFRAME_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "连续布局变形",
+        "sourceLooks": [
+          "sand"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/mosaic-reframe/MosaicReframe.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "网格重排",
+        "网格变布局",
+        "一大多小",
+        "马赛克重排",
+        "对角排列",
+        "图片重排",
+        "mosaic reframe"
+      ],
+      "retrieval": {
+        "purposes": [
+          "collection_overview",
+          "focus_item",
+          "component_relation"
+        ],
+        "materials": [
+          "image",
+          "people",
+          "parts"
+        ],
+        "sourceConditions": [
+          "原例为12张内容及固定布局；数量、重点对象改变时须同步重算全部布局与阶段。"
+        ]
+      }
+    },
+    {
+      "id": "ink-bleed-reveal",
+      "number": 40,
+      "name": "墨渗边界揭示新内容",
+      "category": "transition",
+      "task": "用不规则扩散遮罩逐步揭示新画面，边界带纸张吸墨的细碎变化。适合纸面、绘画或档案段落；新旧画面都保持实际内容和连续曝光。",
+      "timing": "渗边分阶段生长，完成后关掉滤镜保清晰",
+      "handoff": "同一mask互补覆盖，底层始终有内容，不露无意空白",
+      "card": "动效策略.md#ink-bleed-reveal",
+      "source": "source/demos/transition/print-texture-transitions/InkBleedReveal.tsx",
+      "component": "InkBleedReveal",
+      "durationExport": "INK_BLEED_REVEAL_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 130,
+      "sourceDurationSeconds": 4.333333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "ink-bleed-reveal",
+      "referenceSource": "source/demos/transition/print-texture-transitions/InkBleedReveal.tsx",
+      "referenceComponent": "InkBleedReveal",
+      "referenceDurationExport": "INK_BLEED_REVEAL_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "不规则材质遮罩",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "Fixtures"
+        ],
+        "restylePaths": [
+          "source/demos/transition/print-texture-transitions/InkBleedReveal.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Fixtures.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "墨渗",
+        "墨迹扩散",
+        "吸墨",
+        "渗透显影",
+        "水墨显现",
+        "ink bleed"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "mask-wipe",
+      "number": 41,
+      "name": "场内窗口扩张接管",
+      "category": "transition",
+      "task": "用场内遮挡物、快速甩镜或窗口扩大连接前后镜头。窗口方案从真实窗口开始，扩大到画幅四边后显示完整新场景；普通转场保持内容和连续曝光，也可以直接切镜。",
+      "timing": "从真实窗口起步，新内容覆盖画幅四边后移除旧场景",
+      "handoff": "外框退出而新内容保同位置，不能先卸载旧场景漏底",
+      "card": "动效策略.md#mask-wipe",
+      "source": "source/demos/transition/shot-transitions/PortalWipeV2.tsx",
+      "component": "PortalWipeV2",
+      "durationExport": "PORTAL_WIPE_V2_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 140,
+      "sourceDurationSeconds": 4.666666666666667,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "mask-wipe",
+      "referenceSource": "source/demos/transition/shot-transitions/PortalWipeV2.tsx",
+      "referenceComponent": "PortalWipeV2",
+      "referenceDurationExport": "PORTAL_WIPE_V2_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "几何遮罩推进",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/transition/shot-transitions/PortalWipeV2.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "遮挡转场",
+        "窗口扩大",
+        "甩镜",
+        "窗口转场",
+        "遮罩擦除",
+        "mask wipe"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image",
+          "video"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "comic-panel-split",
+      "number": 45,
+      "name": "同一主体切出漫画分格",
+      "category": "rhythm",
+      "task": "把同一动作的整体、细节和反应分配到多个格子，按节奏依次出现。最后可扩大一个格子覆盖全屏；各格应能共同解释同一个事件。",
+      "timing": "分格建立后读关系，末格扩张接主视图",
+      "handoff": "末格内容保留用于辨认对象的特征成为全屏，斜边覆盖完整无闪线",
+      "card": "动效策略.md#comic-panel-split",
+      "source": "source/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx",
+      "component": "ComicPanelSplit",
+      "durationExport": "COMIC_PANEL_SPLIT_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 156,
+      "sourceDurationSeconds": 5.2,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "comic-panel-split",
+      "referenceSource": "source/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx",
+      "referenceComponent": "ComicPanelSplit",
+      "referenceDurationExport": "COMIC_PANEL_SPLIT_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "多格分镜",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "漫画分格",
+        "多格分镜",
+        "同主体分格",
+        "格子展开",
+        "分屏细节",
+        "comic panel"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image",
+          "video"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "jump-cut-punch-in",
+      "number": 46,
+      "name": "同构图逐级跳切逼近",
+      "category": "rhythm",
+      "task": "围绕同一个目标，用几次直接切换逐级放大构图，不做中间补间。各档放大保持相同中心，让观众持续看同一处细节。",
+      "timing": "每次跳切必须提供更近观察，末级留够阅读阶段",
+      "handoff": "最后局部继续动作或回同一全貌，无关对象不混用",
+      "card": "动效策略.md#jump-cut-punch-in",
+      "source": "source/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx",
+      "component": "JumpCutPunchIn",
+      "durationExport": "JUMP_CUT_PUNCH_IN_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 135,
+      "sourceDurationSeconds": 4.5,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "jump-cut-punch-in",
+      "referenceSource": "source/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx",
+      "referenceComponent": "JumpCutPunchIn",
+      "referenceDurationExport": "JUMP_CUT_PUNCH_IN_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "跳切放大",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Polish",
+          "Fixtures"
+        ],
+        "restylePaths": [
+          "source/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/Fixtures.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "跳切放大",
+        "逐级放大",
+        "跳切推近",
+        "直接切近",
+        "突然拉近",
+        "punch in"
+      ],
+      "retrieval": {
+        "purposes": [
+          "screen_focus",
+          "focus_item"
+        ],
+        "materials": [
+          "ui",
+          "image",
+          "people"
+        ],
+        "sourceConditions": [
+          "原例使用演示界面和固定放大中心；真实截图需重设目标坐标与构图。"
+        ]
+      }
+    },
+    {
+      "id": "sakuga-timing-shift",
+      "number": 47,
+      "name": "曝光节奏从顿挫到连续",
+      "category": "rhythm",
+      "task": "先用量化帧号驱动动作，例如每3帧更新一次形成逐格感；切换后改用原始帧号逐帧更新。动作路径连续，切换改变的是动作更新频率。",
+      "timing": "按秒与fps量化姿态曝光，高潮切到连续计算",
+      "handoff": "全片仍逐帧输出；时间风格改变不跳过必要接触",
+      "card": "动效策略.md#sakuga-timing-shift",
+      "source": "source/demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx",
+      "component": "SakugaTimingShift",
+      "durationExport": "SAKUGA_TIMING_SHIFT_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 150,
+      "sourceDurationSeconds": 5.0,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "sakuga-timing-shift",
+      "referenceSource": "source/demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx",
+      "referenceComponent": "SakugaTimingShift",
+      "referenceDurationExport": "SAKUGA_TIMING_SHIFT_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "动作采样率切换",
+        "sourceLooks": [
+          "paper"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "逐格感",
+        "帧率切换",
+        "抽帧",
+        "曝光节奏",
+        "顿挫转流畅",
+        "动作采样",
+        "timing shift"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "video"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "impact-burst-kit",
+      "number": 48,
+      "name": "冲击波抵达才响应",
+      "category": "effects",
+      "task": "可选夸张透视入场、重物落地或冲击传播三种动作。落地反馈与接触同帧开始；传播方案按邻物与落点的距离计算受力时刻，再让邻物位移并回弹。",
+      "timing": "主接触、波前、邻物反应、落定各自明确",
+      "handoff": "保位移后的真实状态；删全屏反色、白闪和无因果震屏",
+      "card": "动效策略.md#impact-burst-kit",
+      "source": "source/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
+      "component": "ImpactBurstKit",
+      "durationExport": "IMPACT_BURST_KIT_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 140,
+      "sourceDurationSeconds": 4.666666666666667,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "impact-burst-kit",
+      "referenceSource": "source/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
+      "referenceComponent": "ImpactBurstKit",
+      "referenceDurationExport": "IMPACT_BURST_KIT_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "接触与回弹",
+        "sourceLooks": [
+          "porcelain"
+        ],
+        "sharedArtHelpers": [
+          "Brand",
+          "Look",
+          "Polish"
+        ],
+        "restylePaths": [
+          "source/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Look.tsx",
+          "source/demos/_fixtures/Polish.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "冲击传播",
+        "重物落地",
+        "碰撞冲击",
+        "冲击波",
+        "砸下",
+        "透视冲入",
+        "impact burst"
+      ],
+      "retrieval": {
+        "purposes": [],
+        "materials": [
+          "image"
+        ],
+        "sourceConditions": []
+      }
+    },
+    {
+      "id": "outro-group-photo-launch",
+      "number": 50,
+      "name": "旧元素回场形成合影",
+      "category": "outro",
+      "task": "把前文展示过的代表元素重新聚到一起，最后显示名称、标识或结束语。聚合顺序延续前文关系，结尾强弱按本片目的安排，不要求每片都以最高强度收尾。",
+      "timing": "逐批归位后留整体阅读阶段，慢收束可替代发布会灯光",
+      "handoff": "把前文对象与结论放在同一关系里，结束在完成构图",
+      "card": "动效策略.md#outro-group-photo-launch",
+      "source": "source/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+      "component": "OutroGroupPhotoLaunch",
+      "durationExport": "OUTRO_GROUP_PHOTO_LAUNCH_DURATION",
+      "sourceFps": 30,
+      "sourceDurationFrames": 145,
+      "sourceDurationSeconds": 4.833333333333333,
+      "library": "motions",
+      "preferred": false,
+      "tags": [],
+      "group": "outro-group-photo-launch",
+      "referenceSource": "source/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+      "referenceComponent": "OutroGroupPhotoLaunch",
+      "referenceDurationExport": "OUTRO_GROUP_PHOTO_LAUNCH_DURATION",
+      "hasLiteralInputs": true,
+      "selection": {
+        "mechanismFamily": "元素聚合收束",
+        "sourceLooks": [],
+        "sharedArtHelpers": [
+          "Brand",
+          "Polish",
+          "PageCam2D"
+        ],
+        "restylePaths": [
+          "source/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+          "source/demos/_fixtures/Brand.tsx",
+          "source/demos/_fixtures/Polish.tsx",
+          "source/demos/_fixtures/PageCam2D.tsx"
+        ],
+        "appearanceScope": "Source demo styling; project --style does not automatically replace inner colors, type, materials or geometry."
+      },
+      "searchTerms": [
+        "元素回场",
+        "结尾合影",
+        "聚合收束",
+        "片尾聚合",
+        "回收前文",
+        "结束合影",
+        "group photo outro"
+      ],
+      "retrieval": {
+        "purposes": [
+          "brand_identity"
+        ],
+        "materials": [
+          "image",
+          "ui"
+        ],
+        "sourceConditions": []
+      }
+    }
+  ],
+  "upstreamFilesSha256": {
+    "demos/typography/brand-ink-open/BrandInkOpen.tsx": "54d4533d13e387edf577b7cd813e988222cd12d21f5f177280fb13c3a7dbf8fc",
+    "demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+    "demos/opening/crane-rise-reveal/CraneRiseReveal.tsx": "c55ac11efab78af5625cf6a82a4e8556d4e76224b05d5300f65e6f587ade1648",
+    "demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+    "demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+    "demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx": "37f9933fb756cd3cf1b1c0ae552d8fe883184bc69b10afa6814aba900d20fff7",
+    "demos/opening/text-as-mask/TextAsMask.tsx": "0915a383f148c43792221c009df2b452a99478534486dde14162864ae6a209f9",
+    "demos/typography/brace-expand/BraceExpand.tsx": "63a252124f377ff5e7c700b27bffd981a1e5116144bfb406c6e80ffb964eba25",
+    "demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx": "7f344745da762ad9eb5f3073963adda41e16dffec707b46b397eaac6a9c4ab35",
+    "demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx": "09d2e594365fcfe59afa937665a31b7702fd17b86d083756a9d0cff7e664c362",
+    "demos/typography/paper-title-card/PaperTitleCard.tsx": "2d0fb1fa6533e11e0ae2b86e1af0b5c406f177bdc0d9e078c6ca22c29b3e41fe",
+    "demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx": "6bd53f3fda0de8b60e6476a23f02165137d3865dfd09f08d6eb805ae0734c472",
+    "demos/_fixtures/Motion.tsx": "961a9ce2401e38b5fe22fce7f44d84fc656d76aad0b178082e447feb01494421",
+    "demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx": "5448cdf76c9eb57ebc4de46ae0f2e9bd399275e9600181afb26fe5dfbf0eeff5",
+    "demos/typography/type-assembly-moves/TextOnPath.tsx": "8d7e6c0ba0d3c78ed9d70a8a544b7b489b0fc8942036318ee45ea1272c5a8da8",
+    "demos/typography/word-relay-geometry/WordRelayGeometry.tsx": "3c756dc6cf83b96b674caeefede30b0beb8a131f971f8c2d40231af5aafeb3b4",
+    "demos/ui-entrance/element-body-moves/ContactShadowLift.tsx": "c7b2d04b3c34a35075687ba1ed6147e8728087f3d4bac79edf3bbfb459e8a24b",
+    "demos/ui-entrance/card-stack/CardStack.tsx": "c02e6c060cee3145384f151eaed89018a60275a1430bd34d31aecac9b33a5a7d",
+    "demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx": "4ff466dfbb2071f8fc90b71e8d3e8db882f8a9397034ccfd6ac418a487b8b993",
+    "demos/ui-entrance/radial-wave/RadialWave.tsx": "e0c954b2c9d400f68933e7f58c1edd2120493271f46a768fe638b3c8cba6809c",
+    "demos/ui-entrance/row-embed/RowEmbed.tsx": "b2ba109f25afede1ffc98f507ad97cd3ef2180ea8a5532b1c860a393e5985b2a",
+    "demos/_fixtures/PageCam2D.tsx": "36b3b90680df7e99f0ced02f135181d7037f74c33a4f425cc01f7a110d20f69a",
+    "demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+    "demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx": "92f8928e96ce5a98fcd110ddc285e08ef3e88adec55c721703606f8f1dc7b078",
+    "demos/_fixtures/Fixtures.tsx": "e35c3ca4acaa29f745d46661d6e65fee7159eae32a3481649811c9e09317ce87",
+    "demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx": "d56f8da45386fdfd2604f7739dc0d43ac378b7c27b8c2d1376f8b3529851006e",
+    "demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx": "8afd9b942c790f91c4ae9d8a508419e817717d474244dcceafa997c1480cf313",
+    "demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx": "1d13ae39162e472da6e115c9ecf50aac2b1b6aad0cae8b6b382df24a7c29ccf7",
+    "demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx": "463078282639d24ee2a56c35cfa4ef857f27b0821d3128bb914de7680fb6ea42",
+    "demos/interaction/type-and-filter/TypeAndFilter.tsx": "94a5e9496b3dd877d8f6e3d2cc99fd7cb0fa31c9aca485665ac82522731486e7",
+    "demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx": "4cc0529e29cb45ec5fd74e40429f25fbb11f1b1afe497d0ac03511b300a02a9f",
+    "demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx": "dd82a94f8493744b0314e5d3e3274d67e4966eab5488495ca972b701da74e7e5",
+    "demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx": "ce1f3ada646c2649c2029a1fb1abbd9436667f328b40baf1ebcdc88d4a8b1f0d",
+    "demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx": "74a158876239314dbd9c633219b37b86a7a40a915ee12613b6d09d6fb08c9330",
+    "demos/data/chart-live-moves/AxisRescaleShockV2.tsx": "30d6c0f033f23b8ba801107560c8af95d50e6affd19ef01652466bd2cd53e863",
+    "demos/data/timeline-travel/TimelineTravel.tsx": "2512f3702cafba6c6f10feee65639a78c612b67ef9d0253ca75c917b6bad0d73",
+    "demos/camera/basic-3d-scene/Basic3DScene.tsx": "2d4ace04bb9762a2cb5e2145bee035b52b094684f1104bec00c0823c506f0d7a",
+    "demos/camera/depth-layer-moves/MultiplaneReal.tsx": "e8e37c70be5ff62eaba0000b82886b7c0411a47d9a9fbb8c94e7fee5278017b3",
+    "demos/camera/space-camera-moves/ExplodedView.tsx": "1e33668457721ab90f8d99135dd5d44fd508a20ca0b573f195b790bf5f60706e",
+    "demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx": "dff8c86593812fcfb6a40806c4e5afc7e28bc96e797ea1766d8b0157469c2e74",
+    "demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx": "c0c8be56ff994e021ca803e0f4277c1199740202bc8e88845cb56b0566f6c882",
+    "demos/camera/graze-face-tour/GrazeFaceTour.tsx": "9b2848f27d04f8609fffa6fb9a19103feb3e53409399a7c5d32cb959f8a11cfd",
+    "demos/transition/card-flip-reveal/CardFlipReveal.tsx": "14b2c471993adb40100e41d3c817d9fc566e379ec88876b51e195682f44bca4e",
+    "demos/transition/circle-match-iris/CircleMatchIris.tsx": "a9b0104f0fd70e310ea1e1cbccab54f665f240a7abbaa79ec0865b121562de25",
+    "demos/transition/line-carry-transition/LineCarryTransition.tsx": "34f5a0f1c78ba5f136f2dd04b9c05455fa5797bfaf1bc998ae3d87bb8d75a701",
+    "demos/transition/mosaic-reframe/MosaicReframe.tsx": "b01d5e7040bce1afca3ecea4e85f3f710e8a3c7c44a583c5d4574851263570a8",
+    "demos/transition/print-texture-transitions/InkBleedReveal.tsx": "dcf6ef855d5fe655fdf2649e25ed33053ec7076d8078c3afc08caab921724be1",
+    "demos/transition/shot-transitions/PortalWipeV2.tsx": "9f7b738bc2c49d58f18cd8f877dd37c37b9d60cdfcd6702b9f243f99f6959908",
+    "demos/transition/transition-travel/LetterformZoom.tsx": "413a545a03a67066857e329298f0a3f70635512c9f91f0dbedf8404bd0a02891",
+    "demos/transition/wipe-transitions/BlindsSlice.tsx": "65a85647f8b86df7cad7c01af58a2cbc70bd6cceb118dc0b76dd7347856aa2cc",
+    "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx": "418f0a71f80d2c42aa763ecab6ea3103c75279bffed03d0222afb9c6d11ee880",
+    "demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx": "6ac154099690f69d7000c5952bba4bd75cc2b7c4e5498a31fb89df23c3358fbd",
+    "demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx": "a193238c06a5bc111e7e5c80af6f43339aaa328c0714449e5b30bbf0858bbec8",
+    "demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx": "ba661838158885ec7914e7e2bb9b7f06f82c5a9b23bc2f628e1e936affed4055",
+    "demos/effects/slam-entrance-moves/ImpactBurstKit.tsx": "f1c8e291bfdea6b698948323b03449d33e91e3dbc12c05d76089141ed64b9242",
+    "demos/effects/icon-performance-moves/AttentionBounce.tsx": "ae0d36ce0b7276dba1637212d1b3eb43654727317fbc1ec4517453940926ef12",
+    "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx": "bc14b09d049bc2e2e8d6ec0db83c141e8c83416950a56ae3114e7868559d507b",
+    "template/public/textures/live/card1.png": "91e5ff3d3a786eea1ac42f2cb3c6083fae6c3ddf214b80dfa9a7e70d250948f9",
+    "template/public/textures/live/card10.png": "615736608714f4d4162fa2bd1abd557252c933bec5d32ca0975079bdac593f63",
+    "template/public/textures/live/card2.png": "ea6f1bc6b774bbd81be54ea63d8c15a0025f47adfeeedd8529b002832ff70e49",
+    "template/public/textures/live/card3.png": "f470890a3aef61bb1ae361c881380458edb33782f374aac161256d5d49c7a837",
+    "template/public/textures/live/card4-hires.png": "2d31a711702e7c4a4aea939717338141dbc81c490facea9691705f003e904b26",
+    "template/public/textures/live/card4.png": "26dff0fc4e4efe529c4002ef9703b827ba9d9a00d05cbcc9136bc88d385134ad",
+    "template/public/textures/live/card5.png": "7e548f79350cbc9a8a4f53db550401bacd85b2221112d175378bf46c5090feb1",
+    "template/public/textures/live/card6.png": "8564331618c779e4d459ecff26aad00c50cc6b2b33973eda6874493ad40b016c",
+    "template/public/textures/live/card7.png": "e4ad44f3356db77b671386eb29581bd1ad78c277ef8852fa814b6c7e9f7cdcd7",
+    "template/public/textures/live/card8.png": "fcec883f6fb03ff2313d91f7b647af20fa59451580af387a34d0a1f5088d1b45",
+    "template/public/textures/live/card9.png": "72151c3f2a580398cea7c809a967fa6c9b7aaa0c878f4cd531915cf5785a00ba",
+    "template/public/textures/live/detail-full.png": "44168775d500ad1b833b56d892812784012dcd1a7393a65bb9905a867ccfc347",
+    "template/public/textures/live/float-filter.png": "592dc0e030129698cd3eefd2ae7ba722d6116af853aa05c4e4660ad118886226",
+    "template/public/textures/live/float-search.png": "53839d02801f6bc2b2b6e7c801cd73ea0edb20b748d248f3ba845dfba835f222",
+    "template/public/textures/live/float-section.png": "7036a66956a0014545e88a39d19747b225f97cda4dd43c4c13ecefcecd433a62",
+    "template/public/textures/live/float-stats.png": "8a100bd4419c3711dcd2e590a0e122d6c91930670d5bfef1e8c48b979a798cdd",
+    "template/public/textures/live/projects-empty.png": "40541655ee1b44d56e75185bb68826e237d22f37534f1489ed6579f6f09e3f33",
+    "template/public/textures/live/projects-full.png": "b62878daa071387c4fdb478103fbd7f39efb872890dbfdd9d3cbe6f0012afa93",
+    "template/public/textures/live/nav.png": "1023b7ac913e4b74ffc913e57bca88c086c7722d7efc9dac36ed8dd6de5cab59",
+    "template/public/textures/live/paper1.png": "50e288d82440174bae60d8ed1c4fbc5c87d24025e06b5c4061d6bb523eb1a906",
+    "template/public/textures/live/paper3.png": "2f410e9871033a16caeee984a1bacc250727a86c96fde39e9fcc0981e87a2a16",
+    "template/public/textures/live/wbr-full.png": "81dff5de3e90ffd8759d77716c189b90d0b88290070a5e0e137ffa3b47ef4189"
+  },
+  "preferredUpstreamSourceHashes": {
+    "source/demos/camera/basic-3d-scene/Basic3DScene.tsx": "2d4ace04bb9762a2cb5e2145bee035b52b094684f1104bec00c0823c506f0d7a",
+    "source/demos/camera/graze-face-tour/GrazeFaceTour.tsx": "9b2848f27d04f8609fffa6fb9a19103feb3e53409399a7c5d32cb959f8a11cfd"
+  },
+  "sourceHashes": {
+    "source/demos/transition/transition-travel/LetterformZoom.tsx": "413a545a03a67066857e329298f0a3f70635512c9f91f0dbedf8404bd0a02891",
+    "source/demos/transition/mosaic-reframe/MosaicReframe.tsx": "b01d5e7040bce1afca3ecea4e85f3f710e8a3c7c44a583c5d4574851263570a8",
+    "source/demos/transition/print-texture-transitions/InkBleedReveal.tsx": "dcf6ef855d5fe655fdf2649e25ed33053ec7076d8078c3afc08caab921724be1",
+    "source/demos/transition/wipe-transitions/BlindsSlice.tsx": "65a85647f8b86df7cad7c01af58a2cbc70bd6cceb118dc0b76dd7347856aa2cc",
+    "source/demos/transition/card-flip-reveal/CardFlipReveal.tsx": "14b2c471993adb40100e41d3c817d9fc566e379ec88876b51e195682f44bca4e",
+    "source/demos/transition/circle-match-iris/CircleMatchIris.tsx": "a9b0104f0fd70e310ea1e1cbccab54f665f240a7abbaa79ec0865b121562de25",
+    "source/demos/transition/line-carry-transition/LineCarryTransition.tsx": "34f5a0f1c78ba5f136f2dd04b9c05455fa5797bfaf1bc998ae3d87bb8d75a701",
+    "source/demos/transition/shot-transitions/PortalWipeV2.tsx": "9f7b738bc2c49d58f18cd8f877dd37c37b9d60cdfcd6702b9f243f99f6959908",
+    "source/demos/camera/depth-layer-moves/MultiplaneReal.tsx": "9233e2dfd0c7301d2cb14166641bd675badf4d172a52551a0c364ac2c70e0f81",
+    "source/demos/camera/graze-face-tour/GrazeFaceTour.reference.tsx": "9b2848f27d04f8609fffa6fb9a19103feb3e53409399a7c5d32cb959f8a11cfd",
+    "source/demos/camera/graze-face-tour/GrazeFaceTour.tsx": "fc17cd192eb40f67c6dc9f964891a764224018223c75f140b91972e442b9c0cc",
+    "source/demos/camera/space-camera-moves/ExplodedView.tsx": "1e33668457721ab90f8d99135dd5d44fd508a20ca0b573f195b790bf5f60706e",
+    "source/demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx": "c0c8be56ff994e021ca803e0f4277c1199740202bc8e88845cb56b0566f6c882",
+    "source/demos/camera/basic-3d-scene/Basic3DScene.reference.tsx": "2d4ace04bb9762a2cb5e2145bee035b52b094684f1104bec00c0823c506f0d7a",
+    "source/demos/camera/basic-3d-scene/Basic3DScene.tsx": "8e41ea72abf2cec60ee38c4ac4ec2b635e3e6bf0c85077a2a2f7b8dba583ffe8",
+    "source/demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx": "dff8c86593812fcfb6a40806c4e5afc7e28bc96e797ea1766d8b0157469c2e74",
+    "source/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx": "c55ac11efab78af5625cf6a82a4e8556d4e76224b05d5300f65e6f587ade1648",
+    "source/demos/opening/text-as-mask/TextAsMask.tsx": "0915a383f148c43792221c009df2b452a99478534486dde14162864ae6a209f9",
+    "source/demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx": "9cbd6248c7bc104b8ed1687048a3e1356ce1ca055ebbdbb3d2bebcc5a95def27",
+    "source/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx": "37f9933fb756cd3cf1b1c0ae552d8fe883184bc69b10afa6814aba900d20fff7",
+    "source/demos/_textures/live-layout.json": "dd99140e7806f0de58c91f98a4a5c2ef0b3e793817b46529e4f9e23b57186869",
+    "source/demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx": "92f8928e96ce5a98fcd110ddc285e08ef3e88adec55c721703606f8f1dc7b078",
+    "source/demos/ui-entrance/page-waterfall-wall/VerticalTicker.tsx": "e4f90b838559beae465c6bb08736c00097bb0107d6dd4a378f64308e2acf1bae",
+    "source/demos/ui-entrance/page-waterfall-wall/PageWaterfallWall.tsx": "42b380c4d604224a80ed49dbcedd79bf12957aba8342b3cd7283480deae73bfd",
+    "source/demos/ui-entrance/radial-wave/RadialWave.tsx": "e0c954b2c9d400f68933e7f58c1edd2120493271f46a768fe638b3c8cba6809c",
+    "source/demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx": "d56f8da45386fdfd2604f7739dc0d43ac378b7c27b8c2d1376f8b3529851006e",
+    "source/demos/ui-entrance/element-body-moves/ContactShadowLift.tsx": "c7b2d04b3c34a35075687ba1ed6147e8728087f3d4bac79edf3bbfb459e8a24b",
+    "source/demos/ui-entrance/list-stack-press/ListStackPress.tsx": "a08c9a12ebc797f03883b5e87a651e2fcbfab9782f2da7a39f2c12afef4d6556",
+    "source/demos/ui-entrance/row-embed/RowEmbed.tsx": "91933b80e791954ab66f2fb29d392e5b11c3a3a991090c5b41ef029bd638166e",
+    "source/demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx": "4ff466dfbb2071f8fc90b71e8d3e8db882f8a9397034ccfd6ac418a487b8b993",
+    "source/demos/ui-entrance/card-stack/CardStack.tsx": "c02e6c060cee3145384f151eaed89018a60275a1430bd34d31aecac9b33a5a7d",
+    "source/demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx": "09d2e594365fcfe59afa937665a31b7702fd17b86d083756a9d0cff7e664c362",
+    "source/demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx": "6bd53f3fda0de8b60e6476a23f02165137d3865dfd09f08d6eb805ae0734c472",
+    "source/demos/typography/word-relay-geometry/WordRelayGeometry.tsx": "3c756dc6cf83b96b674caeefede30b0beb8a131f971f8c2d40231af5aafeb3b4",
+    "source/demos/typography/type-assembly-moves/TextOnPath.tsx": "8d7e6c0ba0d3c78ed9d70a8a544b7b489b0fc8942036318ee45ea1272c5a8da8",
+    "source/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx": "5448cdf76c9eb57ebc4de46ae0f2e9bd399275e9600181afb26fe5dfbf0eeff5",
+    "source/demos/typography/word-relay-filmstrip/WordRelayFilmstrip.tsx": "1ae56135370ff353b1d20c3fb62d0839da0f6aec68a91dbed1f74f0e38de5041",
+    "source/demos/typography/brand-ink-open/BrandInkOpen.tsx": "54d4533d13e387edf577b7cd813e988222cd12d21f5f177280fb13c3a7dbf8fc",
+    "source/demos/typography/paper-title-card/PaperTitleCard.tsx": "2d0fb1fa6533e11e0ae2b86e1af0b5c406f177bdc0d9e078c6ca22c29b3e41fe",
+    "source/demos/typography/brace-expand/BraceExpand.tsx": "63a252124f377ff5e7c700b27bffd981a1e5116144bfb406c6e80ffb964eba25",
+    "source/demos/typography/type-entrance-moves/LetterDropPhysics.tsx": "40e134562cd661e63db28c7025195e98da9a67daa303ac36ae239dc61d57f1b5",
+    "source/demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx": "7f344745da762ad9eb5f3073963adda41e16dffec707b46b397eaac6a9c4ab35",
+    "source/demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx": "ba661838158885ec7914e7e2bb9b7f06f82c5a9b23bc2f628e1e936affed4055",
+    "source/demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx": "65543705abde6a79f4787c39407958eb9789bc9d77eebff3552ee5ea71c8fe55",
+    "source/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx": "b8e9b1f2f4f73847ebdfa488a8dd348f2de47f84d951717acfc85f7af885e8dd",
+    "source/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx": "a193238c06a5bc111e7e5c80af6f43339aaa328c0714449e5b30bbf0858bbec8",
+    "source/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx": "6ac154099690f69d7000c5952bba4bd75cc2b7c4e5498a31fb89df23c3358fbd",
+    "source/demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+    "source/demos/_fixtures/Fixtures.tsx": "e35c3ca4acaa29f745d46661d6e65fee7159eae32a3481649811c9e09317ce87",
+    "source/demos/_fixtures/Motion.tsx": "961a9ce2401e38b5fe22fce7f44d84fc656d76aad0b178082e447feb01494421",
+    "source/demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+    "source/demos/_fixtures/Brand.tsx": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+    "source/demos/_fixtures/PageCam2D.tsx": "36b3b90680df7e99f0ced02f135181d7037f74c33a4f425cc01f7a110d20f69a",
+    "source/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx": "f1c8e291bfdea6b698948323b03449d33e91e3dbc12c05d76089141ed64b9242",
+    "source/demos/effects/scanline-annotate-focus/ScanlineAnnotateFocus.tsx": "ef09c34e150c8a34ddb32e762f653ed245746f18d1ab12fa0681d5b6e9f1d0e2",
+    "source/demos/effects/icon-performance-moves/AttentionBounce.tsx": "ae0d36ce0b7276dba1637212d1b3eb43654727317fbc1ec4517453940926ef12",
+    "source/demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx": "ada3917b46dd4d3aae63b8bd2c8188845daa6acb068169d4e999b252d7147f9b",
+    "source/demos/data/timeline-travel/TimelineTravel.tsx": "2512f3702cafba6c6f10feee65639a78c612b67ef9d0253ca75c917b6bad0d73",
+    "source/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx": "ce1f3ada646c2649c2029a1fb1abbd9436667f328b40baf1ebcdc88d4a8b1f0d",
+    "source/demos/data/chart-live-moves/AxisRescaleShockV2.tsx": "30d6c0f033f23b8ba801107560c8af95d50e6affd19ef01652466bd2cd53e863",
+    "source/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx": "74a158876239314dbd9c633219b37b86a7a40a915ee12613b6d09d6fb08c9330",
+    "source/demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx": "dd82a94f8493744b0314e5d3e3274d67e4966eab5488495ca972b701da74e7e5",
+    "source/demos/interaction/theme-switch-moves/ThemeSweepToggle.tsx": "2d71682b85d45aff9f00cb09c3847636381bd8ec109aaa62f2882ad75d0512b5",
+    "source/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx": "463078282639d24ee2a56c35cfa4ef857f27b0821d3128bb914de7680fb6ea42",
+    "source/demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx": "1d13ae39162e472da6e115c9ecf50aac2b1b6aad0cae8b6b382df24a7c29ccf7",
+    "source/demos/interaction/type-and-filter/TypeAndFilter.tsx": "0a0d491b5a942b9aaa5f2527528996f36d0f809a2f627aa4be1ae96834b50623",
+    "source/demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx": "8afd9b942c790f91c4ae9d8a508419e817717d474244dcceafa997c1480cf313",
+    "source/demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx": "4cc0529e29cb45ec5fd74e40429f25fbb11f1b1afe497d0ac03511b300a02a9f",
+    "source/demos/interaction/collab-cursor-moves/CursorCastEnsemble.tsx": "dee8daf6e0c01cf7d4e281f3616166efecac25d681f48ee9d83cefd3915276a3",
+    "source/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx": "6e6d945d34c2cdeb57c9cad45a5f6ee47d9216b3b6f8f1c44f9acdcd516d0a5a"
+  },
+  "textureFreeMotions": {
+    "ids": [
+      "assemble-then-type-flyin",
+      "autolayout-gap-dial",
+      "basic-3d-scene",
+      "beat-step-list-theme-cycle",
+      "panel-to-canvas",
+      "card-flip-reveal",
+      "circle-match-iris",
+      "cast-ensemble",
+      "doc-park-left-pill-deal",
+      "graze-face-tour",
+      "attention-bounce",
+      "product-card-progressive-assemble",
+      "scanline-annotate-focus",
+      "theme-sweep-toggle",
+      "letterform-zoom",
+      "letter-drop-physics",
+      "blinds-slice",
+      "brand-ink-open",
+      "crane-rise-reveal",
+      "letterspace-materialize",
+      "brace-expand",
+      "lead-word-zoom-assemble",
+      "marker-underline-title",
+      "paper-title-card",
+      "pill-chip-slot-cycle-handled",
+      "title-demote-to-label",
+      "text-on-path",
+      "word-relay-geometry",
+      "contact-shadow-lift",
+      "card-stack",
+      "radial-wave",
+      "wireframe-draw-on",
+      "diagram-cascade",
+      "picker-carousel-feature-cycle",
+      "hashtag-to-pill-materialize",
+      "before-after-slider-scrub",
+      "unit-dot-swarm-regroup",
+      "axis-rescale-shock",
+      "timeline-travel",
+      "exploded-view",
+      "bullet-time-freeze-orbit",
+      "overhead-tabletop-drop",
+      "line-carry-transition",
+      "mosaic-reframe",
+      "ink-bleed-reveal",
+      "mask-wipe",
+      "comic-panel-split",
+      "jump-cut-punch-in",
+      "sakuga-timing-shift",
+      "impact-burst-kit"
+    ],
+    "sources": {
+      "adapter.tsx": "5a5ddd9bbb44555e8eef4638f703364a70597af8ad846883f3d87130af93a902",
+      "runtime.ts": "ec56b0dff4555515fad48dd070cfd9b4e7638a0c87da22dd145fffcd2a3f3cae",
+      "source/demos/_fixtures/Brand.tsx": "1dabfb7704d0f6938188df3b16073fcaf075f22a27b6b818f948881f724f9e1c",
+      "source/demos/_fixtures/Fixtures.tsx": "bcf2c7fb21bb1fb8deb2aba04b6fc4db2537adc1a73491ab9dcd3ebc36c1e17d",
+      "source/demos/_fixtures/Look.tsx": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+      "source/demos/_fixtures/Motion.tsx": "7f729be7ea8183878f6b6c7c3fe6b47072b0d56029c8e2f1512c87e4fb258054",
+      "source/demos/_fixtures/Polish.tsx": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+      "source/demos/camera/basic-3d-scene/Basic3DScene.reference.tsx": "2d4ace04bb9762a2cb5e2145bee035b52b094684f1104bec00c0823c506f0d7a",
+      "source/demos/camera/basic-3d-scene/Basic3DScene.tsx": "8e41ea72abf2cec60ee38c4ac4ec2b635e3e6bf0c85077a2a2f7b8dba583ffe8",
+      "source/demos/camera/graze-face-tour/GrazeFaceTour.reference.tsx": "9b2848f27d04f8609fffa6fb9a19103feb3e53409399a7c5d32cb959f8a11cfd",
+      "source/demos/camera/graze-face-tour/GrazeFaceTour.tsx": "fc17cd192eb40f67c6dc9f964891a764224018223c75f140b91972e442b9c0cc",
+      "source/demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx": "6a64af16cafe0946fdb0cb80d60560f3321a7a910bcb57e28d7cbb6463e7b0f8",
+      "source/demos/camera/space-camera-moves/ExplodedView.tsx": "1e33668457721ab90f8d99135dd5d44fd508a20ca0b573f195b790bf5f60706e",
+      "source/demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx": "dff8c86593812fcfb6a40806c4e5afc7e28bc96e797ea1766d8b0157469c2e74",
+      "source/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx": "ce1f3ada646c2649c2029a1fb1abbd9436667f328b40baf1ebcdc88d4a8b1f0d",
+      "source/demos/data/chart-live-moves/AxisRescaleShockV2.tsx": "30d6c0f033f23b8ba801107560c8af95d50e6affd19ef01652466bd2cd53e863",
+      "source/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx": "74a158876239314dbd9c633219b37b86a7a40a915ee12613b6d09d6fb08c9330",
+      "source/demos/data/timeline-travel/TimelineTravel.tsx": "2512f3702cafba6c6f10feee65639a78c612b67ef9d0253ca75c917b6bad0d73",
+      "source/demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx": "ada3917b46dd4d3aae63b8bd2c8188845daa6acb068169d4e999b252d7147f9b",
+      "source/demos/effects/icon-performance-moves/AttentionBounce.tsx": "ae0d36ce0b7276dba1637212d1b3eb43654727317fbc1ec4517453940926ef12",
+      "source/demos/effects/scanline-annotate-focus/ScanlineAnnotateFocus.tsx": "f5757e89f28ef0f2c8689bc33fb8b0a5e5bf5b68210ea1600b5735e42987ac2d",
+      "source/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx": "f1c8e291bfdea6b698948323b03449d33e91e3dbc12c05d76089141ed64b9242",
+      "source/demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx": "8afd9b942c790f91c4ae9d8a508419e817717d474244dcceafa997c1480cf313",
+      "source/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx": "463078282639d24ee2a56c35cfa4ef857f27b0821d3128bb914de7680fb6ea42",
+      "source/demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx": "1d13ae39162e472da6e115c9ecf50aac2b1b6aad0cae8b6b382df24a7c29ccf7",
+      "source/demos/interaction/collab-cursor-moves/CursorCastEnsemble.tsx": "dee8daf6e0c01cf7d4e281f3616166efecac25d681f48ee9d83cefd3915276a3",
+      "source/demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx": "a121ef9433d0bd4fd21cc6a68026bfd906713bd90eafeb5f2395f3db5a29263c",
+      "source/demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx": "4cc0529e29cb45ec5fd74e40429f25fbb11f1b1afe497d0ac03511b300a02a9f",
+      "source/demos/interaction/theme-switch-moves/ThemeSweepToggle.tsx": "2d71682b85d45aff9f00cb09c3847636381bd8ec109aaa62f2882ad75d0512b5",
+      "source/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx": "c55ac11efab78af5625cf6a82a4e8556d4e76224b05d5300f65e6f587ade1648",
+      "source/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx": "ec6c6dac65dff9b75e241fc6c5b83d9c973d4a801fb715e4cc015a0579413150",
+      "source/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx": "b8e9b1f2f4f73847ebdfa488a8dd348f2de47f84d951717acfc85f7af885e8dd",
+      "source/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx": "6ac154099690f69d7000c5952bba4bd75cc2b7c4e5498a31fb89df23c3358fbd",
+      "source/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx": "a193238c06a5bc111e7e5c80af6f43339aaa328c0714449e5b30bbf0858bbec8",
+      "source/demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx": "ba661838158885ec7914e7e2bb9b7f06f82c5a9b23bc2f628e1e936affed4055",
+      "source/demos/transition/card-flip-reveal/CardFlipReveal.tsx": "14b2c471993adb40100e41d3c817d9fc566e379ec88876b51e195682f44bca4e",
+      "source/demos/transition/circle-match-iris/CircleMatchIris.tsx": "a9b0104f0fd70e310ea1e1cbccab54f665f240a7abbaa79ec0865b121562de25",
+      "source/demos/transition/line-carry-transition/LineCarryTransition.tsx": "34f5a0f1c78ba5f136f2dd04b9c05455fa5797bfaf1bc998ae3d87bb8d75a701",
+      "source/demos/transition/mosaic-reframe/MosaicReframe.tsx": "b01d5e7040bce1afca3ecea4e85f3f710e8a3c7c44a583c5d4574851263570a8",
+      "source/demos/transition/print-texture-transitions/InkBleedReveal.tsx": "dcf6ef855d5fe655fdf2649e25ed33053ec7076d8078c3afc08caab921724be1",
+      "source/demos/transition/shot-transitions/PortalWipeV2.tsx": "9f7b738bc2c49d58f18cd8f877dd37c37b9d60cdfcd6702b9f243f99f6959908",
+      "source/demos/transition/transition-travel/LetterformZoom.tsx": "413a545a03a67066857e329298f0a3f70635512c9f91f0dbedf8404bd0a02891",
+      "source/demos/transition/wipe-transitions/BlindsSlice.tsx": "65a85647f8b86df7cad7c01af58a2cbc70bd6cceb118dc0b76dd7347856aa2cc",
+      "source/demos/typography/brace-expand/BraceExpand.tsx": "63a252124f377ff5e7c700b27bffd981a1e5116144bfb406c6e80ffb964eba25",
+      "source/demos/typography/brand-ink-open/BrandInkOpen.tsx": "54d4533d13e387edf577b7cd813e988222cd12d21f5f177280fb13c3a7dbf8fc",
+      "source/demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx": "2f32391be28a25804cab2fb34100d4f2c683e3d8f2cec7d48048930f2509f883",
+      "source/demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx": "09d2e594365fcfe59afa937665a31b7702fd17b86d083756a9d0cff7e664c362",
+      "source/demos/typography/paper-title-card/PaperTitleCard.tsx": "2d0fb1fa6533e11e0ae2b86e1af0b5c406f177bdc0d9e078c6ca22c29b3e41fe",
+      "source/demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx": "6bd53f3fda0de8b60e6476a23f02165137d3865dfd09f08d6eb805ae0734c472",
+      "source/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx": "5448cdf76c9eb57ebc4de46ae0f2e9bd399275e9600181afb26fe5dfbf0eeff5",
+      "source/demos/typography/type-assembly-moves/TextOnPath.tsx": "8d7e6c0ba0d3c78ed9d70a8a544b7b489b0fc8942036318ee45ea1272c5a8da8",
+      "source/demos/typography/type-entrance-moves/LetterDropPhysics.tsx": "40e134562cd661e63db28c7025195e98da9a67daa303ac36ae239dc61d57f1b5",
+      "source/demos/typography/word-relay-geometry/WordRelayGeometry.tsx": "3c756dc6cf83b96b674caeefede30b0beb8a131f971f8c2d40231af5aafeb3b4",
+      "source/demos/ui-entrance/card-stack/CardStack.tsx": "c02e6c060cee3145384f151eaed89018a60275a1430bd34d31aecac9b33a5a7d",
+      "source/demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx": "1d8b48b0a4ebf0ffe2ab01a4b0eb048d3edea9b7f3ef98765dd8765f37dcd48f",
+      "source/demos/ui-entrance/element-body-moves/ContactShadowLift.tsx": "c7b2d04b3c34a35075687ba1ed6147e8728087f3d4bac79edf3bbfb459e8a24b",
+      "source/demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx": "4ff466dfbb2071f8fc90b71e8d3e8db882f8a9397034ccfd6ac418a487b8b993",
+      "source/demos/ui-entrance/radial-wave/RadialWave.tsx": "e0c954b2c9d400f68933e7f58c1edd2120493271f46a768fe638b3c8cba6809c",
+      "source/demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx": "92f8928e96ce5a98fcd110ddc285e08ef3e88adec55c721703606f8f1dc7b078",
+      "timing-profiles.json": "d3ec770b16cab245442a7068bc6a51460133c279dcdfd0f3724c9246b12b1b69"
+    }
+  },
+  "retrieval": {
+    "version": 1,
+    "purposeDefinitions": [
+      {
+        "id": "screen_focus",
+        "label": "界面局部说明",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "界面",
+              "页面",
+              "截图",
+              "网页",
+              "仪表盘",
+              "screen",
+              "screenshot",
+              "UI"
+            ],
+            [
+              "聚焦",
+              "区域",
+              "细节",
+              "功能",
+              "重点",
+              "放大",
+              "看清",
+              "focus",
+              "detail"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "collection_overview",
+        "label": "多对象整体组织",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "成员",
+              "团队",
+              "头像",
+              "人物",
+              "图片",
+              "照片",
+              "卡片",
+              "条目",
+              "记录",
+              "部件",
+              "items",
+              "portraits"
+            ],
+            [
+              "整体",
+              "分工",
+              "排列",
+              "依次",
+              "介绍",
+              "网格",
+              "负责人",
+              "排成",
+              "overview",
+              "grid"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "focus_item",
+        "label": "整体与重点切换",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "聚焦",
+              "突出",
+              "放大",
+              "重点",
+              "特写",
+              "负责人",
+              "focus"
+            ],
+            [
+              "整体",
+              "区域",
+              "细节",
+              "负责人",
+              "局部",
+              "头像",
+              "图片",
+              "卡片",
+              "overview"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "component_relation",
+        "label": "组成与部件关系",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "部件",
+              "构件",
+              "零件",
+              "组成",
+              "模块",
+              "parts",
+              "components"
+            ],
+            [
+              "配合",
+              "对应",
+              "结构",
+              "内部",
+              "组成",
+              "组合",
+              "构成",
+              "拆",
+              "展开",
+              "relation"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "workflow",
+        "label": "步骤与流程",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "流程",
+              "步骤",
+              "申请",
+              "审核",
+              "任务",
+              "节点",
+              "workflow",
+              "process"
+            ],
+            [
+              "进度",
+              "步骤",
+              "先后",
+              "走向",
+              "分支",
+              "通过",
+              "依赖",
+              "依次",
+              "workflow",
+              "process"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "branching",
+        "label": "分支与依赖",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "流程",
+              "步骤",
+              "审核",
+              "节点",
+              "关系",
+              "依赖",
+              "workflow"
+            ],
+            [
+              "分支",
+              "两种走向",
+              "补材料",
+              "依赖",
+              "父子",
+              "层级",
+              "branch"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "distribution",
+        "label": "数量分组与贡献",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "渠道",
+              "类别",
+              "分类",
+              "构成",
+              "占比",
+              "各占",
+              "比例",
+              "人数",
+              "份额",
+              "贡献",
+              "分组",
+              "分布",
+              "来源",
+              "distribution",
+              "share"
+            ],
+            [
+              "各",
+              "不同",
+              "分别",
+              "数量",
+              "贡献",
+              "占比",
+              "比例",
+              "分组",
+              "分布",
+              "distribution",
+              "share"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "metric_comparison",
+        "label": "数值变化比较",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "销售",
+              "成交",
+              "订单",
+              "营收",
+              "收入",
+              "总量",
+              "销量",
+              "数值",
+              "业绩",
+              "revenue"
+            ],
+            [
+              "变化",
+              "增长",
+              "增幅",
+              "本周",
+              "上周",
+              "上个月",
+              "这个月",
+              "对比",
+              "比较",
+              "compare"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "commerce",
+        "label": "商品与价格信息",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "价格",
+              "原价",
+              "活动价",
+              "现价",
+              "优惠",
+              "折扣",
+              "商品",
+              "促销",
+              "售价",
+              "price",
+              "discount"
+            ],
+            [
+              "原价",
+              "活动价",
+              "现价",
+              "优惠",
+              "折扣",
+              "购买",
+              "促销",
+              "price",
+              "discount"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "visual_comparison",
+        "label": "对齐的前后效果",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "前后",
+              "两版",
+              "改前",
+              "改后",
+              "原图",
+              "处理前",
+              "处理后",
+              "before",
+              "after"
+            ],
+            [
+              "图片",
+              "照片",
+              "画面",
+              "版本",
+              "效果",
+              "对比",
+              "before",
+              "after"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "document_summary",
+        "label": "来源与结论对应",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "文档",
+              "文章",
+              "报告",
+              "原文",
+              "材料",
+              "document",
+              "article"
+            ],
+            [
+              "摘要",
+              "提取",
+              "结论",
+              "要点",
+              "总结",
+              "summary"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "sequence_focus",
+        "label": "逐项介绍与当前项",
+        "role": "support",
+        "rules": [
+          [
+            [
+              "逐项",
+              "依次",
+              "当前",
+              "顺序",
+              "进度",
+              "sequence"
+            ],
+            [
+              "功能",
+              "步骤",
+              "内容",
+              "项目",
+              "进度",
+              "介绍",
+              "选择",
+              "item"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "text_emphasis",
+        "label": "文字与结论强调",
+        "role": "support",
+        "rules": [
+          [
+            [
+              "标题",
+              "关键词",
+              "结论",
+              "优惠",
+              "价格",
+              "文字",
+              "文案",
+              "keyword"
+            ],
+            [
+              "突出",
+              "强调",
+              "重点",
+              "显眼",
+              "吸引",
+              "emphasis"
+            ]
+          ],
+          [
+            [
+              "下划线",
+              "划重点",
+              "笔迹",
+              "underline"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "annotation",
+        "label": "局部标注",
+        "role": "support",
+        "rules": [
+          [
+            [
+              "标注",
+              "圈出",
+              "标签",
+              "注释",
+              "取景框",
+              "annotate"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "brand_identity",
+        "label": "品牌与名称建立",
+        "role": "support",
+        "rules": [
+          [
+            [
+              "标识",
+              "品牌名",
+              "品牌标志",
+              "logo",
+              "署名",
+              "字标"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "chronology",
+        "label": "日期与版本演进",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "时间轴",
+              "日期",
+              "版本",
+              "年代",
+              "历史",
+              "timeline"
+            ],
+            [
+              "演进",
+              "沿",
+              "依次",
+              "变化",
+              "版本",
+              "时间轴",
+              "timeline"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "parameter_change",
+        "label": "参数与布局联动",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "间距",
+              "内边距",
+              "半径",
+              "参数",
+              "padding",
+              "gap"
+            ],
+            [
+              "调整",
+              "改变",
+              "调节",
+              "变化",
+              "参数",
+              "change"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "search_filter",
+        "label": "输入与筛选响应",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "输入",
+              "搜索",
+              "检索",
+              "search"
+            ],
+            [
+              "筛选",
+              "结果",
+              "匹配",
+              "过滤",
+              "filter"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "collaboration",
+        "label": "多人协作指向",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "多人",
+              "协作",
+              "成员",
+              "共同",
+              "collaboration"
+            ],
+            [
+              "光标",
+              "指针",
+              "编辑",
+              "输入",
+              "cursor"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "freeze_explain",
+        "label": "动作暂停与恢复",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "定格",
+              "冻结",
+              "暂停",
+              "停住",
+              "freeze"
+            ],
+            [
+              "动作",
+              "画面",
+              "素材",
+              "视频",
+              "标注",
+              "继续",
+              "恢复",
+              "resume"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "out_of_range",
+        "label": "超出旧量程后重映射",
+        "role": "primary",
+        "rules": [
+          [
+            [
+              "坐标轴",
+              "刻度",
+              "量程",
+              "上限",
+              "axis"
+            ],
+            [
+              "超出",
+              "冲出",
+              "突破",
+              "重新",
+              "重设",
+              "rescale"
+            ]
+          ]
+        ]
+      }
+    ],
+    "materialSignals": {
+      "ui": [
+        "界面",
+        "页面",
+        "截图",
+        "网页",
+        "仪表盘",
+        "screen",
+        "screenshot",
+        "UI"
+      ],
+      "data": [
+        "数据",
+        "数值",
+        "销售",
+        "成交",
+        "渠道",
+        "数量",
+        "占比",
+        "增长",
+        "营收"
+      ],
+      "people": [
+        "团队",
+        "成员",
+        "头像",
+        "人物",
+        "负责人",
+        "portrait"
+      ],
+      "parts": [
+        "部件",
+        "零件",
+        "构件",
+        "组成",
+        "模块",
+        "parts"
+      ],
+      "commerce": [
+        "商品",
+        "价格",
+        "原价",
+        "活动价",
+        "优惠",
+        "折扣",
+        "购买"
+      ],
+      "document": [
+        "文档",
+        "文章",
+        "报告",
+        "原文"
+      ],
+      "text": [
+        "标题",
+        "文字",
+        "文案",
+        "结论",
+        "关键词",
+        "标签"
+      ],
+      "image": [
+        "图片",
+        "照片",
+        "商品图",
+        "头像",
+        "截图"
+      ],
+      "video": [
+        "录屏",
+        "视频素材",
+        "实拍",
+        "动作素材"
+      ]
+    }
+  }
+}

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>手绘分镜模板</title>
+<style>
+@font-face { font-family: "CaveatLocal"; src: url("./fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; }
+html,body{margin:0;padding:0;background:#B7C6D9;overflow:hidden}
+canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<script>
+const W = 1280, H = 720, FPS = 25, DUR = 20.4;   // DUR 要与 CUES 末条一致，多留 0.3s 尾巴
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+/* ---------------- math / random ---------------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = p => 1 - Math.pow(1 - clamp(p), 3);          // easeOutCubic
+const easeInOut = p => { p = clamp(p); return p < .5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2; };
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function noise(seed){
+  const r = mulberry32(seed); const a = r()*6.283, b = r()*6.283, c = r()*6.283;
+  return s => Math.sin(s*0.95+a)*0.68 + Math.sin(s*2.17+b)*0.24 + Math.sin(s*4.31+c)*0.10;
+}
+
+/* ---------------- palette ---------------- */
+const INK = '#22304A';
+const RED = '#D2453C';
+const NAVY = '#2B2A3D';
+const PAPER = '#B7C6D9';
+const CLOTH = ['#F2A6A2','#B49AE8','#F3C24E','#A9DCC7','#E3C79C','#C7D8EC'];
+
+/* ---------------- rough path helpers ---------------- */
+// 采样一条从 (x1,y1) 到 (x2,y2) 的直线，沿法线做低频抖动
+function roughLine(pts, x1, y1, x2, y2, nf, amp){
+  const dx = x2-x1, dy = y2-y1, len = Math.hypot(dx,dy);
+  const nx = -dy/len, ny = dx/len;
+  const steps = Math.max(3, Math.round(len/5));
+  for (let i = 1; i <= steps; i++){
+    const u = i/steps, s = (pts.arc + u*len)/70;
+    const off = nf(s)*amp;
+    pts.push({x: x1+dx*u + nx*off, y: y1+dy*u + ny*off});
+  }
+  pts.arc += len;
+}
+function roughArc(pts, cx, cy, r, a0, a1, nf, amp){
+  const steps = Math.max(3, Math.round(Math.abs(a1-a0)*r/5));
+  for (let i = 1; i <= steps; i++){
+    const u = i/steps, a = a0 + (a1-a0)*u;
+    const s = (pts.arc + u*Math.abs(a1-a0)*r)/70;
+    const off = nf(s)*amp;
+    pts.push({x: cx + (r+off)*Math.cos(a), y: cy + (r+off)*Math.sin(a)});
+  }
+  pts.arc += Math.abs(a1-a0)*r;
+}
+function roughRect(x, y, w, h, r, seed, amp = 1.6){
+  const nf = noise(seed);
+  const p0 = {x: x+r, y: y, arc: 0};
+  const pts = [p0];
+  pts.arc = 0;
+  roughLine(pts, x+r, y, x+w-r, y, nf, amp);
+  roughArc(pts, x+w-r, y+r, r, -Math.PI/2, 0, nf, amp);
+  roughLine(pts, x+w, y+r, x+w, y+h-r, nf, amp);
+  roughArc(pts, x+w-r, y+h-r, r, 0, Math.PI/2, nf, amp);
+  roughLine(pts, x+w-r, y+h, x+r, y+h, nf, amp);
+  roughArc(pts, x+r, y+h-r, r, Math.PI/2, Math.PI, nf, amp);
+  roughLine(pts, x, y+h-r, x, y+r, nf, amp);
+  roughArc(pts, x+r, y+r, r, Math.PI, Math.PI*1.5, nf, amp);
+  pts.len = pts.arc;
+  return pts;
+}
+function roughCurve(x1, y1, x2, y2, bow, seed, amp = 1.0){
+  const nf = noise(seed);
+  const mx = (x1+x2)/2, my = (y1+y2)/2;
+  const dx = x2-x1, dy = y2-y1, len = Math.hypot(dx,dy);
+  const cx = mx - dy/len*bow*len, cy = my + dx/len*bow*len;
+  const pts = [{x: x1, y: y1, arc: 0}];
+  pts.arc = 0;
+  const steps = 44;
+  for (let i = 1; i <= steps; i++){
+    const u = i/steps;
+    const bx = (1-u)*(1-u)*x1 + 2*(1-u)*u*cx + u*u*x2;
+    const by = (1-u)*(1-u)*y1 + 2*(1-u)*u*cy + u*u*y2;
+    const s = pts.arc/70;
+    pts.push({ x: bx + nf(s)*amp, y: by + nf(s+2)*amp });
+    if (i > 1) pts.arc += Math.hypot(bx - pts[i-1].x, by - pts[i-1].y);
+  }
+  pts.len = pts.arc;
+  return pts;
+}
+function strokePath(ctx, pts, progress, color, width, alpha = 1){
+  const p = clamp(progress);
+  if (p <= 0) return null;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  if (p < 1){ ctx.setLineDash([pts.len*p, 1e6]); }
+  ctx.stroke();
+  ctx.restore();
+  return tipAt(pts, p);
+}
+function tipAt(pts, p){
+  const target = pts.len * p;
+  let acc = 0;
+  for (let i = 1; i < pts.length; i++){
+    const d = Math.hypot(pts[i].x - pts[i-1].x, pts[i].y - pts[i-1].y);
+    if (acc + d >= target){
+      const u = d === 0 ? 0 : (target - acc)/d;
+      return { x: pts[i-1].x + (pts[i].x - pts[i-1].x)*u, y: pts[i-1].y + (pts[i].y - pts[i-1].y)*u,
+               a: Math.atan2(pts[i].y - pts[i-1].y, pts[i].x - pts[i-1].x) };
+    }
+    acc += d;
+  }
+  const l = pts[pts.length-1];
+  return { x: l.x, y: l.y, a: 0 };
+}
+function fillRough(ctx, pts, fill, alpha = 1){
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = fill;
+  ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+/* ---------------- text / caption ---------------- */
+const CN = '"Noto Sans CJK SC", sans-serif';
+const HAND = '"CaveatLocal", cursive';
+function measure(txt, font){ ctx.save(); ctx.font = font; const w = ctx.measureText(txt).width; ctx.restore(); return w; }
+function writeText(txt, x, y, font, color, progress, align = 'left', alpha = 1){
+  const p = ease(progress);
+  if (p <= 0) return;
+  const w = measure(txt, font);
+  const left = align === 'center' ? x - w/2 : align === 'right' ? x - w : x;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'middle';
+  ctx.beginPath(); ctx.rect(left - 3, y - 34, (w + 6)*p, 68); ctx.clip();
+  ctx.fillText(txt, left, y);
+  ctx.restore();
+}
+function popIn(t, t0, dur = 0.45){
+  const p = clamp((t - t0)/dur);
+  return { p: ease(p), s: 0.86 + 0.14*ease(p) };
+}
+
+/* ---------------- 手绘元素 ---------------- */
+function card(x, y, w, h, r, fill, progress, seed, opt = {}){
+  const pts = roughRect(x, y, w, h, r, seed, opt.amp || 2.2);
+  if (opt.shadow !== false){
+    ctx.save();
+    ctx.shadowColor = 'rgba(45,60,85,0.20)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
+    fillRough(ctx, pts, fill, opt.alpha === undefined ? 1 : opt.alpha);
+    ctx.restore();
+  } else {
+    fillRough(ctx, pts, fill, opt.alpha === undefined ? 1 : opt.alpha);
+  }
+  const tip = strokePath(ctx, pts, progress, INK, opt.width || 2.6, opt.strokeAlpha === undefined ? 1 : opt.strokeAlpha);
+  if (opt.double !== false){
+    const pts2 = roughRect(x, y, w, h, r, seed + 977, (opt.amp || 2.2)*1.35);
+    strokePath(ctx, pts2, progress, INK, (opt.width || 2.6)*0.75, 0.34);
+  }
+  return tip;
+}
+function arrow(x1, y1, x2, y2, bow, progress, seed, opt = {}){
+  const pts = roughCurve(x1, y1, x2, y2, bow, seed, opt.amp || 1.0);
+  const color = opt.color || INK, width = opt.width || 2.6;
+  const tip = strokePath(ctx, pts, progress, color, width, opt.alpha);
+  const p = clamp(progress);
+  if (p > 0.9 && tip){
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const L = opt.head || 11;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.globalAlpha = opt.alpha === undefined ? 1 : opt.alpha;
+    [[a + 2.5, 1], [a - 2.5, 1]].forEach(([ang]) => {
+      ctx.beginPath();
+      ctx.moveTo(tip.x, tip.y);
+      ctx.lineTo(tip.x + L*Math.cos(ang), tip.y + L*Math.sin(ang));
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+  return tip;
+}
+function pencil(x, y, angle, alpha, scale = 1){
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y); ctx.rotate(angle); ctx.scale(scale, scale);
+  // 笔杆（尖端指向路径切向的反方向）
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(26, -7); ctx.lineTo(30, -3.5); ctx.lineTo(4.5, 2.4);
+  ctx.closePath();
+  ctx.fillStyle = '#F4C24E'; ctx.fill();
+  ctx.strokeStyle = '#B9862E'; ctx.lineWidth = 1.2; ctx.stroke();
+  // 笔尖
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(4.5, 2.4); ctx.lineTo(0.5, 4.2); ctx.closePath();
+  ctx.fillStyle = '#3B4A66'; ctx.fill();
+  // 帽
+  ctx.beginPath(); ctx.moveTo(26, -7); ctx.lineTo(30, -3.5); ctx.lineTo(31.5, -6.5); ctx.lineTo(27.6, -10);
+  ctx.closePath(); ctx.fillStyle = '#E8787E'; ctx.fill();
+  ctx.restore();
+}
+function person(cx, cy, s, cloth, skin = '#F4CBA6', opt = {}){
+  const p = opt.progress === undefined ? 1 : clamp(opt.progress);
+  if (p <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = p;
+  // 身体（肩膀 + 躯干）
+  const bw = 21*s, bh = 26*s;
+  ctx.beginPath();
+  ctx.roundRect(cx - bw/2, cy + 12*s, bw, bh, [7*s, 7*s, 5*s, 5*s]);
+  ctx.fillStyle = cloth; ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2.0; ctx.stroke();
+  // 头
+  ctx.beginPath(); ctx.arc(cx, cy + 4*s, 12*s, 0, Math.PI*2);
+  ctx.fillStyle = skin; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.0; ctx.stroke();
+  // 五官
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(cx - 4.3*s, cy + 1.5*s, 1.35*s, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 4.3*s, cy + 1.5*s, 1.35*s, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy + 7.5*s, 3.2*s, 0.25, Math.PI - 0.25); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.restore();
+}
+function headsetPerson(cx, cy, s, cloth){
+  person(cx, cy, s, cloth);
+  ctx.save();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(cx, cy + 3*s, 14.5*s, Math.PI*1.07, Math.PI*1.93); ctx.stroke(); // 耳机梁
+  ctx.beginPath(); ctx.arc(cx - 14.2*s, cy + 4*s, 3.4*s, 0, 7); ctx.fillStyle = INK; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 14.2*s, cy + 4*s, 3.4*s, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx - 13*s, cy + 8*s); ctx.quadraticCurveTo(cx - 8*s, cy + 16*s, cx - 3*s, cy + 12*s);
+  ctx.lineWidth = 1.8; ctx.stroke(); // 麦克
+  ctx.restore();
+}
+function windowCard(x, y, w, h, fill, progress, seed, opt = {}){
+  const a = opt.alpha === undefined ? 1 : opt.alpha;
+  const pts = roughRect(x, y, w, h, 8, seed, 2.2);
+  ctx.save();
+  ctx.shadowColor = 'rgba(45,60,85,0.20)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
+  fillRough(ctx, pts, fill, a);
+  ctx.restore();
+  const tip = strokePath(ctx, pts, progress, INK, 2.4, a);
+  const pts2 = roughRect(x, y, w, h, 8, seed + 977, 3.0);
+  strokePath(ctx, pts2, progress, INK, 1.8, 0.32*a);
+  if (progress > 0.02 && progress < 0.98 && tip){
+    pencil(tip.x, tip.y, tip.a + Math.PI*0.9, 0.85*a, 0.95);
+  }
+  // 窗口标题栏三点
+  if (progress > 0.55){
+    const a = clamp((progress - 0.55)/0.2);
+    ctx.save(); ctx.globalAlpha = a * (opt.alpha === undefined ? 1 : opt.alpha);
+    ctx.fillStyle = 'rgba(38,51,78,0.55)';
+    for (let i = 0; i < 3; i++){
+      ctx.beginPath(); ctx.arc(x + 12 + i*8, y + 11, 2.2, 0, 7); ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(38,51,78,0.35)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x + 6, y + 19); ctx.lineTo(x + w - 6, y + 19); ctx.stroke();
+    ctx.restore();
+  }
+}
+function roomCard(x, y, w, h, progress, seed, fillTask){
+  card(x, y, w, h, 10, '#2E3854', progress, seed, { width: 2.4, amp: 1.6, double: false, shadow: false });
+  if (progress < 0.5) return;
+  const a = clamp((progress - 0.5)/0.35);
+  ctx.save(); ctx.globalAlpha = a;
+  // 内部迷你窗口
+  ctx.fillStyle = 'rgba(255,255,255,0.10)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.30)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(x + 16, y + 16, w - 32, h - 58, 6); ctx.fill(); ctx.stroke();
+  // 小人
+  person(x + w/2, y + h/2 - 4, 0.95, '#8FA6D8', '#F4CBA6');
+  // 进度条
+  const bw = w - 44;
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath(); ctx.roundRect(x + 22, y + h - 30, bw, 6, 3); ctx.fill();
+  ctx.fillStyle = '#9BDCC0';
+  ctx.beginPath(); ctx.roundRect(x + 22, y + h - 30, bw*clamp(fillTask), 6, 3); ctx.fill();
+  ctx.restore();
+}
+function chip(x, y, w, h, label, progress, seed, opt = {}){
+  const pts = roughRect(x, y, w, h, 9, seed, 1.6);
+  fillRough(ctx, pts, opt.fill || '#FBEBD0', opt.alpha === undefined ? 1 : opt.alpha);
+  strokePath(ctx, pts, progress, INK, 2.0, opt.alpha);
+  writeText(label, x + w/2, y + h/2 + 1, '700 15px ' + CN, INK, clamp((progress - 0.35)/0.4), 'center', opt.alpha);
+}
+function cross(x, y, s, progress, alpha = 1){
+  const p = clamp(progress);
+  if (p <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = RED; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+  const l = s * ease(p);
+  ctx.beginPath(); ctx.moveTo(x - l, y - l); ctx.lineTo(x - l + 2*l*clamp(p*2), y - l + 2*l*clamp(p*2)); ctx.stroke();
+  if (p > 0.5){
+    const l2 = s * ease(p*2 - 1);
+    ctx.beginPath(); ctx.moveTo(x + l2, y - l2); ctx.lineTo(x + l2 - 2*l2, y - l2 + 2*l2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------------- 背景（只画一次） ---------------- */
+const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+(function buildBG(){
+  const g = bg.getContext('2d');
+  g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+  const r = mulberry32(7);
+  // 纸纹横刷
+  for (let i = 0; i < 190; i++){
+    const y = r()*H, x = -40 + r()*W;
+    const w = 120 + r()*520, h = 2 + r()*9;
+    const light = r() > 0.45;
+    g.fillStyle = light ? 'rgba(255,255,255,0.055)' : 'rgba(120,140,170,0.045)';
+    g.save();
+    g.translate(x, y); g.rotate((r()-0.5)*0.045);
+    g.beginPath(); g.roundRect(0, 0, w, h, h/2); g.fill();
+    g.restore();
+  }
+  // 细微颗粒
+  for (let i = 0; i < 2200; i++){
+    const x = r()*W, y = r()*H;
+    g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(90,110,140,0.05)';
+    g.fillRect(x, y, 1.6, 1.6);
+  }
+  // 四角略暗
+  const vg = g.createRadialGradient(W/2, H/2, H*0.35, W/2, H/2, H*0.95);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(60,80,110,0.16)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+})();
+
+/* ---------------- 时间表（每支片子只改这里 + 两幕正文） ---------------- */
+const T = {
+  cardsA: 0.20, headA: 0.80, personA: 1.70, tagA: 2.40,
+  shrink: [7.60, 8.30], divider: 8.10,
+  ghostTop: 8.20, ghostBot: 8.50, labelTwo: 8.45,
+  card1: 9.60, card1Label: 9.90, chip1: 10.40, chip2: 10.90,
+  room1: 13.20, room2: 14.00, arr: [14.20, 14.70],
+  final: 17.40,
+};
+
+/* ---------- 第一幕 ----------
+   约定：所有元素都靠 T 里的绝对时间 + writeText/strokePath 的 progress 驱动，
+   不要用 t 直接做位置插值，否则帧渲染（__seek）和实时预览会不一致。 */
+function drawSceneA(t, alpha = 1){
+  writeText('Session', 300, 108, '600 30px ' + HAND, INK, (t - 0.05)/0.5, 'left', alpha);
+  writeText('一个房间，一本流水账', 302, 138, '700 15px ' + CN, 'rgba(38,51,78,0.72)', (t - 0.3)/0.6, 'left', alpha);
+
+  const base = { x: 300, y: 166, w: 210, h: 132 };
+  for (let i = 0; i < 3; i++){
+    const p = (t - (T.cardsA + i*0.30))/0.55;
+    if (p > 0) windowCard(base.x + i*70, base.y + i*56, base.w, base.h, CLOTH[i], p, 100 + i, { alpha });
+  }
+
+  writeText('一个会话，只能一件一件干', 640, 62, '900 28px ' + CN, RED, (t - T.headA)/1.0, 'center', alpha);
+
+  const pp = clamp((t - T.personA)/0.5);
+  if (pp > 0){
+    person(950, 300, 1.5, '#9B8BC4', '#F4CBA6', { progress: ease(pp), alpha });
+    writeText('你', 936, 392, '900 22px ' + CN, RED, (t - T.personA - 0.25)/0.4, 'left', alpha);
+  }
+
+  if (t > T.tagA){
+    const label = '5 个窗口，来回切';
+    writeText(label, 300, 548, '900 23px ' + CN, RED, (t - T.tagA)/0.7, 'left', alpha);
+    const w = measure(label, '900 23px ' + CN);
+    strokePath(ctx, roughRect(300, 566, w, 2, 1, 22, 1.2), (t - T.tagA)/0.7, 'rgba(210,69,60,0.65)', 2.4, alpha);
+  }
+}
+
+/* ---------- 第二幕 ---------- */
+function drawSceneB(t){
+  const dpt = roughRect(70, 322, 1140, 0.1, 1, 301, 0.8);
+  if (t > T.divider) strokePath(ctx, dpt, (t - T.divider)/0.9, 'rgba(38,51,78,0.45)', 2.0);
+
+  const ghA = 1 - clamp((t - T.card1)/0.5);
+  if (t > T.ghostTop){
+    const g1 = roughRect(460, 64, 360, 186, 12, 302, 1.0);
+    strokePath(ctx, g1, (t - T.ghostTop)/0.6, 'rgba(38,51,78,0.20)', 1.6, ghA);
+    writeText('第一层', 640, 232, '700 15px ' + CN, 'rgba(38,51,78,0.32)', (t - T.ghostTop - 0.2)/0.4, 'center', ghA);
+  }
+  const ghB = 1 - clamp((t - T.room1)/0.5);
+  if (t > T.ghostBot){
+    const g2 = roughRect(260, 360, 760, 180, 12, 303, 1.0);
+    strokePath(ctx, g2, (t - T.ghostBot)/0.6, 'rgba(38,51,78,0.20)', 1.6, ghB);
+    writeText('第二层', 640, 528, '700 15px ' + CN, 'rgba(38,51,78,0.32)', (t - T.ghostBot - 0.2)/0.4, 'center', ghB);
+  }
+  writeText('拆成两层', 118, 286, '900 24px ' + CN, RED, (t - T.labelTwo)/0.9, 'left');
+
+  if (t < T.card1) return;
+
+  /* 第一层卡片：一条路径画完，笔尖跟着走 */
+  const rp = (t - T.card1)/0.95;
+  const tip = card(460, 70, 360, 180, 14, '#F3C24E', rp, 311, { width: 2.8, amp: 2.4 });
+  if (rp > 0 && rp < 1 && tip) pencil(tip.x, tip.y, tip.a + Math.PI, 0.95, 1.15);
+  writeText('Router', 492, 118, '600 46px ' + HAND, INK, (t - T.card1Label)/0.7, 'left');
+  writeText('第一层 · 常驻前台', 494, 162, '700 16px ' + CN, INK, (t - T.card1Label - 0.2)/0.7, 'left');
+  headsetPerson(774, 112, 1.1, '#8FB7E8');
+
+  chip(478, 190, 100, 44, '接住你', (t - T.chip1)/0.5, 321);
+  chip(586, 190, 108, 44, '记住全局', (t - T.chip2)/0.5, 322);
+
+  /* 第二层 */
+  writeText('Worker', 150, 348, '600 34px ' + HAND, INK, (t - 12.90)/0.6, 'left');
+  writeText('执行层 · 任务并行', 242, 352, '700 14px ' + CN, 'rgba(38,51,78,0.78)', (t - 13.05)/0.6, 'left');
+
+  [[271, T.room1, 'A'], [535, T.room2, 'B']].forEach(([x, t0, tag], i) => {
+    const p = (t - t0)/0.8;
+    if (p <= 0) return;
+    roomCard(x, 376, 210, 150, p, 351 + i, clamp((t - t0 - 0.4)/1.3));
+    writeText('会话隔离', x + 105, 542, '700 13px ' + CN, 'rgba(38,51,78,0.5)', (t - t0 - 0.5)/0.5, 'center');
+    writeText(tag, x + 20, 396, '600 18px ' + HAND, 'rgba(255,255,255,0.5)', (t - t0 - 0.45)/0.4, 'left');
+  });
+
+  T.arr.forEach((t0, i) => {
+    if (t < t0) return;
+    const tx = [376, 640][i];
+    arrow(640, 258, tx, 370, i === 0 ? 0.08 : 0.0, (t - t0)/0.55, 361 + i, { width: 2.3 });
+  });
+
+  if (t > T.final){
+    const fin = '前台守住连续，小黑屋保证并发';
+    writeText(fin, 640, 588, '900 30px ' + CN, RED, (t - T.final)/1.5, 'center');
+    const w = measure(fin, '900 30px ' + CN);
+    strokePath(ctx, roughRect(640 - w/2, 616, w, 2, 1, 381, 0.6), (t - T.final - 0.9)/0.7, 'rgba(210,69,60,0.55)', 2.2);
+  }
+}
+
+/* ---------- 字幕（CUE 用 vo-timing.sh 的静音切点校准） ---------- */
+const CUES = [
+  [0.00, 2.20, '问题不在模型，在结构。'],
+  [2.20, 4.60, '一个会话，一次只能干一件事。'],
+  [4.60, 7.40, '你开五个窗口，先宕机的是自己。'],
+  [7.40, 10.20, '拆法只有一句话：拆成两层。'],
+  [10.20, 13.10, '第一层，路由层。'],
+  [13.10, 17.00, '第二层，执行层，一个任务一间房。'],
+  [17.00, 20.10, '前台守住连续，小黑屋保证并发。'],
+];
+function drawCaption(t){
+  const idx = CUES.findIndex(c => t >= c[0] && t < c[1]);
+  if (idx < 0) return;
+  const [s, e, txt] = CUES[idx];
+  const a = Math.min(clamp((t - s)/0.22), clamp((e - t)/0.18));
+  if (a <= 0) return;
+  const font = '900 27px ' + CN;
+  const w = measure(txt, font) + 62, h = 52;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(40,40,58,0.94)';
+  ctx.beginPath(); ctx.roundRect(W/2 - w/2, 636, w, h, 12); ctx.fill();
+  ctx.restore();
+  writeText(txt, W/2, 636 + h/2 + 1, font, '#FFFFFF', 1, 'center', a);
+}
+
+/* ---------------- 主渲染 ---------------- */
+function render(t){
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(bg, 0, 0);
+
+  // 第一幕整体缩成左上角"上一幕"缩略图（记忆锚点）
+  const sp = easeInOut(clamp((t - T.shrink[0])/(T.shrink[1] - T.shrink[0])));
+  const s = 1 + (0.21 - 1)*sp;
+  const ax = 300*(1 - sp) + 24*sp, ay = 62*(1 - sp) + 18*sp;   // 内容锚点 (300,62) → (24,18)
+  ctx.save();
+  ctx.translate(ax - 300*s, ay - 62*s);
+  ctx.scale(s, s);
+  drawSceneA(t, 1);
+  ctx.restore();
+  if (sp > 0.99){
+    ctx.save();
+    ctx.strokeStyle = 'rgba(38,51,78,0.28)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(14, 4, 192, 128, 8); ctx.stroke();
+    ctx.fillStyle = 'rgba(38,51,78,0.45)';
+    ctx.font = '700 10px ' + CN; ctx.textAlign = 'center';
+    ctx.fillText('上一幕', 110, 144);
+    ctx.restore();
+  }
+
+  if (t > T.divider - 0.4) drawSceneB(t);
+  drawCaption(t);
+}
+
+/* ---------------- 驱动（帧渲染靠 __seek，别改） ---------------- */
+window.__duration = DUR;
+window.__seek = (sec) => { render(Math.max(0, Math.min(DUR, sec))); };
+window.__ready = false;
+
+const frameMode = location.hash.indexOf('t=') >= 0;
+Promise.all([
+  document.fonts.load('900 27px "Noto Sans CJK SC"'),
+  document.fonts.load('700 27px "Noto Sans CJK SC"'),
+  document.fonts.load('600 40px "CaveatLocal"'),
+  document.fonts.load('400 15px "CaveatLocal"'),
+]).then(() => document.fonts.ready).then(() => {
+  window.__ready = true;
+  if (frameMode){
+    render(0);
+  } else {
+    const t0 = performance.now();
+    (function loop(){
+      render(((performance.now() - t0)/1000) % DUR);
+      requestAnimationFrame(loop);
+    })();
+  }
+});
+</script>
+</body>
+</html>

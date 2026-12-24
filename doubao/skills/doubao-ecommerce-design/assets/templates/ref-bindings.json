@@ -1,0 +1,140 @@
+{
+  "version": 3,
+  "usage": "先由当前品类设计指南 取得 ref_key，再筛选 CSS 与 SVG 候选。映射只表示可进入候选集，不表示必须应用；最终由 最终 HTML 按自然语言 Design Brief 的对象、作用和参考继承范围绑定真实消费者。",
+  "naming_contract": {
+    "category_ref_key": "category_refs 的键是品类设计指南、CSS 与 SVG 共用的稳定名称",
+    "template_id": "CSS catalog.entries[].id 与 SVG catalog.entries[].id 是唯一机器名，不使用展示标题做关联键",
+    "display_name": "各 catalog entries[].name 是给 Agent 和检查输出使用的唯一中文展示名",
+    "resolution": "category_ref_key → CSS default_ref_keys/entry_overrides 或 SVG ref_keys → catalog id + name + implementation path",
+    "binding_meaning": "命中只进入候选集；最终采用项必须在 最终 HTML 绑定真实消费者、正文依赖和覆盖值"
+  },
+  "category_refs": {
+    "ecommerce-detail-page": {
+      "label": "电商详情页／A+",
+      "spec": "references/style/coding/ecommerce-design-guide.md",
+      "visual": "references/style/coding/ecommerce-design-guide.md"
+    }
+  },
+  "css": {
+    "catalog": "assets/templates/css/catalog.json",
+    "default_ref_keys": [
+      "ecommerce-detail-page"
+    ],
+    "entry_overrides": {
+      "layout.route-flow": [
+        "ecommerce-detail-page"
+      ],
+      "layout.annotated-figure": [
+        "ecommerce-detail-page"
+      ],
+      "combination.clear-light": [
+        "ecommerce-detail-page"
+      ],
+      "surface.diffuse-field": [
+        "ecommerce-detail-page"
+      ],
+      "palette.neon-cyan": [
+        "ecommerce-detail-page"
+      ],
+      "surface.screen-grain": [
+        "ecommerce-detail-page"
+      ],
+      "surface.neon-edge": [
+        "ecommerce-detail-page"
+      ],
+      "shape.sparkle": [
+        "ecommerce-detail-page"
+      ],
+      "combination.retro-pop-collage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.luminous-sphere": [
+        "ecommerce-detail-page"
+      ],
+      "combination.science-blue-white": [
+        "ecommerce-detail-page"
+      ],
+      "combination.botanical-green-gold": [
+        "ecommerce-detail-page"
+      ],
+      "combination.industrial-silver-panel": [
+        "ecommerce-detail-page"
+      ],
+      "combination.oriental-vermilion-scent": [
+        "ecommerce-detail-page"
+      ],
+      "combination.playful-product-editorial": [
+        "ecommerce-detail-page"
+      ],
+      "combination.osmanthus-poetic-light": [
+        "ecommerce-detail-page"
+      ],
+      "combination.woody-scent-editorial": [
+        "ecommerce-detail-page"
+      ],
+      "combination.camera-ui-explainer": [
+        "ecommerce-detail-page"
+      ],
+      "combination.ocean-orbit-campaign": [
+        "ecommerce-detail-page"
+      ],
+      "combination.theatre-collage-guide": [
+        "ecommerce-detail-page"
+      ],
+      "combination.clay-craft-office": [
+        "ecommerce-detail-page"
+      ],
+      "combination.clay-parenting-collage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.personified-fashion-stage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.pop-campaign-ranking": [
+        "ecommerce-detail-page"
+      ],
+      "combination.clinical-cyan-evidence": [
+        "ecommerce-detail-page"
+      ],
+      "combination.black-orange-product-stage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.craft-denim-cocoa": [
+        "ecommerce-detail-page"
+      ],
+      "combination.craft-butter-rose": [
+        "ecommerce-detail-page"
+      ],
+      "combination.craft-pink-cocoa": [
+        "ecommerce-detail-page"
+      ],
+      "combination.craft-ivory-red": [
+        "ecommerce-detail-page"
+      ],
+      "layout.product-performance-longpage": [
+        "ecommerce-detail-page"
+      ],
+      "layout.editorial-lookbook-longpage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.mist-green-performance-longpage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.cream-sport-editorial-longpage": [
+        "ecommerce-detail-page"
+      ],
+      "layout.numbered-media-longpage": [
+        "ecommerce-detail-page"
+      ],
+      "combination.warm-bakery-story-longpage": [
+        "ecommerce-detail-page"
+      ],
+      "layout.sensory-macro-longpage": [
+        "ecommerce-detail-page"
+      ]
+    }
+  },
+  "svg": {
+    "catalog": "assets/svg/catalog.json"
+  }
+}

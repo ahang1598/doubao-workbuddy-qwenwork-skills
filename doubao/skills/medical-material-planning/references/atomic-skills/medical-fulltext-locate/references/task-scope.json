@@ -1,0 +1,15 @@
+{
+  "engine": "biomedical",
+  "sources": {
+    "pmc-oa": [
+      "metadata"
+    ],
+    "ncbi-id-converter": [
+      "convert"
+    ],
+    "europe-pmc": [
+      "search"
+    ]
+  },
+  "parameter_limits": {}
+}

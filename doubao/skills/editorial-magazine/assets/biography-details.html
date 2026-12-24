@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>人物生平 · 三张多图详情模板</title><style>
+:root{--paper:#FFFFFF;--ink:#302B2B;--accent:#A43457;--on-accent:#FFF9F5;--rule:color-mix(in srgb,var(--accent) 20%,transparent)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-weight:300;font-family:"Noto Sans SC","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}h1,h2,h3,p,figure{margin:0}article.bio-detail{width:var(--page-width,1080px);height:var(--page-height,1920px);padding:30px 54px;position:relative;background:var(--paper);margin:0 auto 36px}.serif{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif}/* Photo-led detail pages: inherit the main page's palette and type system. */
+.bio-detail{font-weight:300;color:var(--ink);background:var(--paper)}
+.bio-detail h1,.bio-detail h2,.bio-detail h3{font-weight:400}
+.bio-detail p{font-size:22px;line-height:1.5;text-align:left}
+.bio-detail .bd-mast{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:12px;font-size:18px;letter-spacing:2px}
+.bio-detail .bd-heading{margin:24px 0 26px}
+.bio-detail .bd-kicker{font-size:14px;letter-spacing:3px;color:var(--accent);margin-bottom:9px}
+.bio-detail .bd-heading h1{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;font-size:56px;line-height:1.18;color:var(--accent);letter-spacing:1px}
+.bio-detail .bd-deck{font-size:21px;line-height:1.5;margin-top:12px}
+.bio-detail .bd-label{font-size:17px;line-height:1.4;color:var(--accent);font-weight:400;letter-spacing:1px}
+.bio-detail .bd-footer{position:absolute;bottom:25px;left:54px;right:54px;display:flex;justify-content:space-between;font-size:16px;border-top:1px solid var(--rule);padding-top:12px}
+.bio-detail figure{margin:0;min-width:0}
+.bio-detail figure>:is(img,.bd-photo){width:100%;display:block;object-fit:cover}
+.bio-detail figcaption{padding-top:12px}
+.bio-detail figcaption h2{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;font-size:28px;line-height:1.35;color:var(--accent);margin:5px 0 7px}
+.bio-detail figcaption p{font-size:21px;line-height:1.5}
+.bio-detail .bd-summary{border-top:1px solid var(--rule);padding-top:15px;margin-top:20px;font-size:21px;line-height:1.5}
+/* 02 — one large environment photograph, then two distinct life chapters. */
+.bio-detail .bd-album-hero>:is(img,.bd-photo){height:510px;object-position:center 45%}
+.bio-detail .bd-album-hero figcaption{display:grid;grid-template-columns:285px 1fr;gap:25px;padding:15px 0 19px;border-bottom:1px solid var(--rule)}
+.bio-detail .bd-album-hero figcaption h2{margin-top:5px}
+.bio-detail .bd-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.bio-detail .bd-photo-pair :is(img,.bd-photo){height:275px}
+/* 03 — editable book-cover compositions and a full scene photograph. */
+.bio-detail .bd-feature-work{display:grid;grid-template-columns:360px 1fr;gap:30px}
+.bio-detail .bd-book{background:var(--paper);border:1px solid var(--rule);box-shadow:5px 5px 0 color-mix(in srgb,var(--accent) 8%,white);position:relative;min-width:0;color:var(--ink)}
+.bio-detail .bd-book .bd-book-top{padding:22px 24px 18px}
+.bio-detail .bd-book h2{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;font-size:44px;line-height:1.25;color:var(--accent);letter-spacing:3px;margin:10px 0 12px}
+.bio-detail .bd-book .bd-book-top>p{font-size:15px;letter-spacing:1px}
+.bio-detail .bd-book :is(img,.bd-photo){display:block;width:100%;height:250px;object-fit:cover}
+.bio-detail .bd-book .bd-book-bottom{font-size:15px;padding:16px 24px;display:flex;justify-content:space-between;border-top:5px solid var(--accent)}
+.bio-detail .bd-work-scene>:is(img,.bd-photo){height:330px}
+.bio-detail .bd-work-scene figcaption h2{font-size:29px;margin-top:6px}
+.bio-detail .bd-work-scene figcaption p{margin-top:9px}
+.bio-detail .bd-work-index{margin:26px 0 18px;border-top:1px solid var(--rule);padding-top:13px;display:flex;justify-content:space-between;font-size:18px;color:var(--accent)}
+.bio-detail .bd-work-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bio-detail .bd-work-item{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.bio-detail .bd-work-item .bd-book-top{padding:17px 18px 14px}
+.bio-detail .bd-work-item .bd-book h2{font-size:30px;letter-spacing:1px;margin:6px 0}
+.bio-detail .bd-work-item .bd-book :is(img,.bd-photo){height:180px}
+.bio-detail .bd-work-item .bd-book-bottom{font-size:13px;padding:12px 16px}
+.bio-detail .bd-work-note{padding-top:7px}
+.bio-detail .bd-work-note h3{font-size:23px;line-height:1.35;color:var(--accent);margin:8px 0 13px}
+.bio-detail .bd-work-note p{font-size:20px;line-height:1.6}
+/* 04 — a large gathering and three small views into the person's world. */
+.bio-detail .bd-world-hero>:is(img,.bd-photo){height:455px}
+.bio-detail .bd-world-hero figcaption{display:grid;grid-template-columns:280px 1fr;gap:26px;padding:14px 0 18px;border-bottom:1px solid var(--rule)}
+.bio-detail .bd-world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.bio-detail .bd-world-grid :is(img,.bd-photo){height:265px}
+.bio-detail .bd-world-grid .bd-cutout{object-fit:contain;object-position:center bottom}
+.bio-detail .bd-world-grid figcaption h2{font-size:25px}
+.bio-detail .bd-world-grid figcaption p{font-size:20px;line-height:1.5}
+.bio-detail .bd-close{display:flex;gap:28px;align-items:baseline;margin-top:24px;padding-top:15px;border-top:2px solid var(--accent)}
+.bio-detail .bd-close span{font-size:15px;color:var(--accent);white-space:nowrap}
+.bio-detail .bd-close p{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;color:var(--accent);font-size:29px;line-height:1.4}
+
+.bio-detail .bd-photo{background-size:cover;background-position:center;background-repeat:no-repeat}
+.bio-detail .bd-photo-street{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTM2IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCA2MDAgODAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48dGl0bGU+6Zi25q61IC8g5Zyw54K554Wn54mH5Y2g5L2NPC90aXRsZT48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iI2U0ZTdlNSIvPjxwYXRoIGQ9Ik0wIDY1MCBMMTgwIDQyMCBMMzEwIDU4MCBMNDMwIDM2MCBMNjAwIDU5MCBMNjAwIDgwMCBMMCA4MDBaIiBmaWxsPSIjYmFjNmJmIi8+PGNpcmNsZSBjeD0iNDEwIiBjeT0iMjAwIiByPSI1NSIgZmlsbD0iI2QxZDhjZSIvPjx0ZXh0IHg9IjMwMCIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzQ2NTY0ZSI+6Zi25q61IC8g5Zyw54K554Wn54mHPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQ2NTY0ZSI+6K+35pu/5o2i5pys5qyh57Sg5p2QPC90ZXh0Pjwvc3ZnPg==")}
+.bio-detail .bd-photo-interview{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTM2IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCA2MDAgODAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48dGl0bGU+6YeH6K6/IC8g5L2c5ZOB54Wn54mH5Y2g5L2NPC90aXRsZT48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iI2U0ZTdlNSIvPjxwYXRoIGQ9Ik0wIDY1MCBMMTgwIDQyMCBMMzEwIDU4MCBMNDMwIDM2MCBMNjAwIDU5MCBMNjAwIDgwMCBMMCA4MDBaIiBmaWxsPSIjYmFjNmJmIi8+PGNpcmNsZSBjeD0iNDEwIiBjeT0iMjAwIiByPSI1NSIgZmlsbD0iI2QxZDhjZSIvPjx0ZXh0IHg9IjMwMCIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzQ2NTY0ZSI+6YeH6K6/IC8g5L2c5ZOB54Wn54mHPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQ2NTY0ZSI+6K+35pu/5o2i5pys5qyh57Sg5p2QPC90ZXh0Pjwvc3ZnPg==")}
+.bio-detail .bd-photo-desk{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTM2IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCA2MDAgODAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48dGl0bGU+5bel5L2c546w5Zy654Wn54mH5Y2g5L2NPC90aXRsZT48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iI2U0ZTdlNSIvPjxwYXRoIGQ9Ik0wIDY1MCBMMTgwIDQyMCBMMzEwIDU4MCBMNDMwIDM2MCBMNjAwIDU5MCBMNjAwIDgwMCBMMCA4MDBaIiBmaWxsPSIjYmFjNmJmIi8+PGNpcmNsZSBjeD0iNDEwIiBjeT0iMjAwIiByPSI1NSIgZmlsbD0iI2QxZDhjZSIvPjx0ZXh0IHg9IjMwMCIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzQ2NTY0ZSI+5bel5L2c546w5Zy654Wn54mHPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQ2NTY0ZSI+6K+35pu/5o2i5pys5qyh57Sg5p2QPC90ZXh0Pjwvc3ZnPg==")}
+.bio-detail .bd-photo-gathering{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTM2IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCA2MDAgODAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48dGl0bGU+5rS75YqoIC8g5ZCI5b2x54Wn54mH5Y2g5L2NPC90aXRsZT48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0iI2U0ZTdlNSIvPjxwYXRoIGQ9Ik0wIDY1MCBMMTgwIDQyMCBMMzEwIDU4MCBMNDMwIDM2MCBMNjAwIDU5MCBMNjAwIDgwMCBMMCA4MDBaIiBmaWxsPSIjYmFjNmJmIi8+PGNpcmNsZSBjeD0iNDEwIiBjeT0iMjAwIiByPSI1NSIgZmlsbD0iI2QxZDhjZSIvPjx0ZXh0IHg9IjMwMCIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzQ2NTY0ZSI+5rS75YqoIC8g5ZCI5b2x54Wn54mHPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMzc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQ2NTY0ZSI+6K+35pu/5o2i5pys5qyh57Sg5p2QPC90ZXh0Pjwvc3ZnPg==")}
+/* The legend, captions and footer take their natural height. Photographs share the rest. */
+article.bio-detail {
+  display: grid;
+  row-gap: 24px;
+  grid-template-rows: auto auto minmax(0, 1.3fr) minmax(0, 1fr) auto;
+}
+article.bio-detail:has(.bd-feature-work), article[data-template="biography-works"] {
+  grid-template-rows: auto auto minmax(0, 1.45fr) auto minmax(0, 1fr) auto auto;
+}
+article.bio-detail:has(.bd-world-hero), article[data-template="biography-impact"] {
+  grid-template-rows: auto auto minmax(0, 1.38fr) minmax(0, 1fr) auto auto;
+}
+.bio-detail .bd-heading { margin: 0; }
+.bio-detail .bd-heading h1 { font-size: 64px; }
+.bio-detail .bd-deck, .bio-detail figcaption p { font-size: 24px; line-height: 1.46; }
+.bio-detail .bd-footer { position: static; }
+.bio-detail :is(.bd-photo-pair, .bd-world-grid, .bd-close, .bd-summary, .bd-work-index) { margin: 0; }
+.bio-detail :is(.bd-album-hero, .bd-photo-pair figure, .bd-world-hero, .bd-world-grid figure, .bd-work-scene) {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0;
+}
+.bio-detail :is(.bd-album-hero, .bd-photo-pair figure, .bd-world-hero, .bd-world-grid figure, .bd-work-scene) > :is(img, .bd-photo) {
+  height: 100%; min-height: 0;
+}
+.bio-detail :is(.bd-book, .bd-work-pair, .bd-feature-work, .bd-work-item) { min-height: 0; }
+.bio-detail .bd-book { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.bio-detail .bd-book > :is(img, .bd-photo), .bio-detail .bd-work-item .bd-book > :is(img, .bd-photo) {
+  height: 100%; min-height: 0;
+}
+.bio-detail .bd-work-item { align-items: stretch; }
+/* White works page: one photograph and two short catalogue entries. */
+article[data-template="biography-works"] {
+  background:#fff;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto auto;
+}
+[data-template="biography-works"] .bd-work-scene {
+  display:grid; grid-template-rows:minmax(0,1fr) auto; min-height:0;
+}
+[data-template="biography-works"] .bd-work-item { display:block; background:#fff }
+[data-template="biography-works"] .bd-work-note h3 { font-size:36px }
+[data-template="biography-works"] .bd-work-note p { font-size:25px; line-height:1.5 }
+</style></head><body>
+<!-- 模板只含轻量矢量占位。正式交付须替换图片与示例文字，重新校准裁切、抠图轮廓及标注。 -->
+<!-- 虚构人物、年代、作品与样稿；肖像占位。正式制作替换为有依据的人物资料。 -->
+<article class="bio-detail" data-page="" data-template="biography-journey"><div class="bd-mast"><span>人物档案 / 林序</span><span>02 · 一路走来</span></div><header class="bd-heading"><p class="bd-kicker">LIFE IN CHAPTERS</p><h1>从街巷出发，在书页相遇</h1><p class="bd-deck">三个工作阶段，串起林序从观察生活到整理记忆的路径。</p></header>
+<figure class="bd-album-hero"><div aria-label="场景图片占位：林序重访小城街巷" class="bd-photo bd-photo-street" role="img"></div><figcaption><div><span class="bd-label">2010—2016 / 走进地方</span><h2>先认识一条街</h2></div><p>进入地方刊物后，她从熟悉的街巷开始采访。居民与商户讲述的不是同一种过去，也让她意识到：记录需要保留差异，而不是急着给出答案。</p></figcaption></figure>
+<div class="bd-photo-pair"><figure><div aria-label="场景图片占位：林序访问手艺人" class="bd-photo bd-photo-interview" role="img"></div><figcaption><span class="bd-label">2017—2021 / 持续回访</span><h2>把一次访问，变成长期观察</h2><p>独立工作室成立后，团队跟随手艺人的日常，把材料、动作与等待都放进故事。下一次回访，也可能改变上一次的判断。</p></figcaption></figure><figure><div aria-label="场景图片占位：林序编排照片与笔记" class="bd-photo bd-photo-desk" role="img"></div><figcaption><span class="bd-label">2022—2026 / 整理与重访</span><h2>旧材料，也是新的起点</h2><p>她重新编目照片与笔记，补充地点和时间。过去完成的书，逐渐成为理解当下生活的索引；仍有疑问的地方，留待再次核对。</p></figcaption></figure></div><footer class="bd-footer"><span>虚构人物与作品 · 图片为矢量占位 · 仅演示版式</span><span>03 / 05</span></footer></article><article class="bio-detail" data-page="" data-template="biography-works"><div class="bd-mast"><span>人物档案 / 林序</span><span>03 · 留下的作品</span></div><header class="bd-heading"><p class="bd-kicker">SELECTED WORKS</p><h1>把生活，编成可以回看的书</h1><p class="bd-deck">从地方记忆到劳动现场，再到档案重访：三部虚构作品的阅读线索。</p></header>
+<figure class="bd-work-scene"><div aria-label="场景图片占位：整理照片、笔记与书稿" class="bd-photo bd-photo-desk" role="img"></div><figcaption><span class="bd-label">重点作品 / 2020</span><h2>让过程成为主角</h2><p>这部作品关注手艺人的日常：材料如何选择，工具怎样保养，经验又如何在调整中积累。连续回访，让成果背后的时间被看见。</p><p>现场观察 → 材料核对 → 组织阅读</p></figcaption></figure>
+<div class="bd-work-index"><span>另两部作品 / 同一个问题，不同的观察尺度</span><span>2016—2025</span></div>
+<section class="bd-work-pair"><div class="bd-work-item"><div class="bd-work-note"><span class="bd-label">2016</span><h3>街角的声音</h3><p>并置居民与商户的口述，标明访问时间。读到街巷的变化，也读到每个人记忆中的差异。</p></div></div><div class="bd-work-item"><div class="bd-work-note"><span class="bd-label">2025</span><h3>城市里的回声</h3><p>把旧照片、早期笔记与当下生活放在一起。新增注释回应遗漏，也保留仍无定论的问题。</p></div></div></section>
+<footer class="bd-footer"><span>虚构人物与作品 · 图片为矢量占位 · 仅演示版式</span><span>04 / 05</span></footer></article><article class="bio-detail" data-page="" data-template="biography-impact"><div class="bd-mast"><span>人物档案 / 林序</span><span>04 · 人物与世界</span></div><header class="bd-heading"><p class="bd-kicker">BEYOND THE PAGE</p><h1>故事，被更多人接着讲</h1><p class="bd-deck">读者、协作者与日常生活，让出版之后的记录继续生长。</p></header>
+<figure class="bd-world-hero"><div aria-label="场景图片占位：林序参与地方阅读小组" class="bd-photo bd-photo-gathering" role="img"></div><figcaption><div><span class="bd-label">与读者 / 地方阅读</span><h2>一张照片，多种记忆</h2></div><p>有人认出街角，有人补充人名，也有人提出不同的讲述。阅读小组让书页回到具体的人身边，旧记录因此获得新的解释。</p></figcaption></figure>
+<div class="bd-world-grid"><figure><img alt="场景图片占位：与协作者共同阅读" class="bd-cutout" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjU0IiBoZWlnaHQ9IjEyNTQiIHZpZXdCb3g9IjAgMCA2MDAgODAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48dGl0bGU+5Lq654mp5rS75Yqo6L6F5Zu+5Y2g5L2NPC90aXRsZT48ZWxsaXBzZSBjeD0iMzAwIiBjeT0iMTkwIiByeD0iMTA1IiByeT0iMTM1IiBmaWxsPSIjZTRlN2U1Ii8+PHBhdGggZD0iTTIzMCAzMTAgUTEwMCAzMzAgODUgNDcwIEw0MCA3OTAgTDU2MCA3OTAgTDUxNSA0NzAgUTUwMCAzMzAgMzcwIDMxMFoiIGZpbGw9IiNlNGU3ZTUiIHN0cm9rZT0iIzhiOTY5MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzAwIiB5PSI1MTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmaWxsPSIjNDY1NjRlIj7kurrnianmtLvliqjovoXlm748L3RleHQ+PHRleHQgeD0iMzAwIiB5PSI1NTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDY1NjRlIj7or7fmm7/mjaLpgI/mmI7lm77niYc8L3RleHQ+PC9zdmc+"/><figcaption><span class="bd-label">01 / 协作</span><h2>一起读，再修订</h2><p>摄影、文字和设计相互补充。出版之前，相关段落会带回参与者身边，再次确认事实与使用范围。</p></figcaption></figure><figure><div aria-label="场景图片占位：面对面的访问" class="bd-photo bd-photo-interview" role="img"></div><figcaption><span class="bd-label">02 / 倾听</span><h2>给不同说法留位置</h2><p>持续回访，也允许材料保留空白。面对无法对齐的记忆，她区分亲历与转述，不替受访者补上结论。</p></figcaption></figure><figure><div aria-label="场景图片占位：重返地方现场" class="bd-photo bd-photo-street" role="img"></div><figcaption><span class="bd-label">03 / 日常</span><h2>回到最初的现场</h2><p>截至2026年，林序仍在整理旧记录。街巷和人的生活持续变化，新的问题也在熟悉的地方出现。</p></figcaption></figure></div>
+<div class="bd-close"><span>编辑概括 · 非人物引语</span><p>留下故事，也留下继续追问的线索。</p></div><footer class="bd-footer"><span>虚构人物与作品 · 图片为矢量占位 · 仅演示版式</span><span>05 / 05</span></footer></article></body></html>

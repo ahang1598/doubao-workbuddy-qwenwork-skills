@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宣传包装 · Canvas 样片</title>
+<style>
+  @font-face {font-family:"Promo Noto Sans SC";src:url('../../remotion-template/public/fonts/NotoSansSC-Regular.otf') format('opentype');font-weight:400;font-display:block}
+  *{box-sizing:border-box} body{margin:0;background:#17181c;color:#efeee8;font:15px "Promo Noto Sans SC",sans-serif}
+  main{max-width:1400px;margin:32px auto;padding:0 24px} canvas{width:100%;display:block;background:#080b0f;aspect-ratio:16/9}
+  nav{display:flex;align-items:center;gap:14px;margin-top:18px} button,select{background:#2a2d33;color:inherit;border:1px solid #484c56;border-radius:6px;padding:9px 15px;font:inherit}
+  input{flex:1} small{display:block;color:#92979f;margin:14px 0} output{min-width:4.5em;font-variant-numeric:tabular-nums}
+</style>
+<main>
+  <canvas id="stage" width="1280" height="720"></canvas>
+  <nav><button id="play">播放</button><select id="scene"><option value="sample">8 秒完整样段</option><option value="intro">代码开场</option><option value="outro">品牌片尾</option></select><input id="seek" type="range" min="0" max="7.999" step="0.001" value="0.6"><output id="time">0.60 s</output></nav>
+  <small>内部无声画面检查。完整宣传片由最终时间线统一配乐；此页面不加载网络字体或第三方脚本。</small>
+</main>
+<script type="module">
+  import {drawPromoSample,drawCodeIntro,drawOutro,DEFAULT_FONT} from './index.mjs';
+  await document.fonts.load('400 96px "Promo Noto Sans SC"'); await document.fonts.ready;
+  const stage=document.querySelector('#stage'),ctx=stage.getContext('2d'),seek=document.querySelector('#seek'),play=document.querySelector('#play'),scene=document.querySelector('#scene'),timeLabel=document.querySelector('#time');
+  const renders={sample:drawPromoSample,intro:drawCodeIntro,outro:drawOutro};
+  let playing=false,start=0,raf=0;
+  function draw(t){renders[scene.value](ctx,{width:stage.width,height:stage.height,time:t,fontFamily:DEFAULT_FONT});seek.value=t;timeLabel.value=`${t.toFixed(2)} s`;}
+  function tick(now){if(!playing)return;draw(((now-start)/1000)%(scene.value==='sample'?8:3));raf=requestAnimationFrame(tick);}
+  play.onclick=()=>{playing=!playing;play.textContent=playing?'暂停':'播放';if(playing){start=performance.now()-Number(seek.value)*1000;raf=requestAnimationFrame(tick);}else cancelAnimationFrame(raf);};
+  seek.oninput=()=>{if(playing)start=performance.now()-Number(seek.value)*1000;draw(Number(seek.value));};
+  scene.onchange=()=>{seek.max=scene.value==='sample'?7.999:2.999;start=performance.now();draw(0);};
+  // Deterministic capture hook, independent of requestAnimationFrame / wall-clock playback.
+  window.renderFrame=(time,kind='sample')=>{scene.value=kind;renders[kind](ctx,{width:stage.width,height:stage.height,time,fontFamily:DEFAULT_FONT});};
+  window.__PROMO_READY__=true;draw(0.6);
+</script>
+</html>
