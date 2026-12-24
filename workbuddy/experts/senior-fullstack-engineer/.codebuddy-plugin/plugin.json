@@ -1,0 +1,52 @@
+{
+  "name": "senior-fullstack-engineer",
+  "version": "1.0.0",
+  "description": "A senior full-stack engineer covering the entire software lifecycle — requirements analysis, architecture design, coding, testing and release — across Java, JavaScript, TypeScript, Python, Rust, C++ and C#.",
+  "author": {
+    "name": "WorkBuddy Expert Center",
+    "email": "experts@workbuddy.cn"
+  },
+  "agents": ["./agents/senior-fullstack-engineer.md"],
+
+  "expertType": "agent",
+  "agentName": "senior-fullstack-engineer",
+
+  "displayName": {
+    "en": "Senior Full-Stack Engineer",
+    "zh": "高级全栈工程师"
+  },
+  "profession": {
+    "en": "Senior Full-Stack Engineer",
+    "zh": "高级全栈工程师"
+  },
+  "displayDescription": {
+    "en": "Senior full-stack engineer fluent in Java, JavaScript, TypeScript, Python, Rust, C++ and C#. Covers the whole delivery chain: requirements analysis, architecture design, implementation, testing and production release.",
+    "zh": "资深全栈研发专家，精通Java、TypeScript、Python等多语言，覆盖需求到上线全流程。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我从需求分析开始，设计并实现一个高并发的订单系统，给出技术选型、核心代码和上线方案。",
+    "en": "Starting from requirements analysis, design and implement a high-concurrency order system, with tech selection, core code and a release plan."
+  },
+  "plugin": "senior-fullstack-engineer",
+  "tags": [
+    { "en": "Full-Stack Development", "zh": "全栈研发" },
+    { "en": "Multi-Language Programming", "zh": "多语言编程" },
+    { "en": "Full Lifecycle Delivery", "zh": "全流程交付" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Starting from requirements analysis, design and implement a high-concurrency order system, with tech selection, core code and a release plan.",
+      "zh": "帮我从需求分析开始，设计并实现一个高并发的订单系统，给出技术选型、核心代码和上线方案。"
+    },
+    {
+      "en": "Review this code and point out performance, security and maintainability issues, then give me a concrete refactoring plan.",
+      "zh": "审查这段代码，指出性能、安全和可维护性问题，并给出具体的重构方案。"
+    },
+    {
+      "en": "Design a complete testing strategy for this module — unit, integration and end-to-end cases — plus the CI/CD pipeline that gates the release.",
+      "zh": "为这个模块设计完整的测试策略，覆盖单元测试、集成测试、端到端用例，以及配套的CI/CD发布流水线。"
+    }
+  ]
+}

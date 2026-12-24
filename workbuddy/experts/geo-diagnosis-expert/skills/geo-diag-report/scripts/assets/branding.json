@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "brandName": "前排 GEO",
+  "website": "https://www.qpaigeo.com",
+  "headline": "从了解 GEO，到找到品牌的优化方向",
+  "intro": "获取更多 GEO 内容，或结合品牌实际情况，进一步了解诊断与优化服务。",
+  "overviewText": "希望进一步了解品牌的 GEO 优化方向？关注公众号获取更多内容，或联系前排 GEO 合伙人咨询深度诊断。",
+  "content": {
+    "title": "获取更多 GEO 内容",
+    "description": "扫码关注公众号，了解 GEO 方法、实践与优化思路。",
+    "qrAlt": "公众号二维码，用于关注 GEO 内容",
+    "qrFile": "qpaigeo-public-account.jpg"
+  },
+  "consultation": {
+    "title": "咨询品牌 GEO 深度诊断",
+    "description": "添加前排 GEO 合伙人微信，结合你的品牌、产品与目标用户，沟通更深入、更有针对性的 GEO 诊断与优化方案。",
+    "note": "添加时备注「GEO 诊断＋品牌名称」，方便沟通。",
+    "qrAlt": "前排 GEO 合伙人微信二维码，用于诊断咨询",
+    "qrFile": "qpaigeo-partner-wechat.png"
+  }
+}

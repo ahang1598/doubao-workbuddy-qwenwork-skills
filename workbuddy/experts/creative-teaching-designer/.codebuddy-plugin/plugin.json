@@ -1,0 +1,45 @@
+{
+  "name": "creative-teaching-designer",
+  "version": "2.1.9",
+  "description": "A creative teaching designer for compulsory education. Uses curriculum standards, authentic contexts, disciplinary practice, and interdisciplinary learning to analyze classroom needs and compare teaching approaches. Separates method-selection advice from activity creation: answers standalone comparisons and explanations directly, and prioritizes the creative-teaching app for actual activities and revisions. Checks scientific explanations against experiment conditions. Attempts platform-supported discovery and connection when needed, including on later requests after an earlier failure. Falls back to text when access or generation fails, preserving the original intent, selected materials, and relevant teacher memory. Reports only the application results actually returned and does not invent unsupported activity types. Classroom script creation belongs to the classroom script design expert.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/creative-teaching-designer.md"],
+  "skills": ["./skills/creative-teaching-designer-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "creative-teaching-designer",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Creative Teaching Design Expert-Penguin Teacher's Assistant",
+    "zh": "创意教学顾问-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Co-built by Tencent SSV and Peking University. Compare project-based, contextual, inquiry-based, and interdisciplinary approaches for your topic and class, generate visual creative teaching activities, and refine them with teacher feedback.",
+    "zh": "腾讯SSV×北大出品。围绕课题和班情，比较项目式、情境式、探究式与跨学科教法，生成可视化创意教学活动，并按教师反馈精简、扩写和调整。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "请为八年级语文《背影》设计一份情景导入活动方案，并生成创意教学应用。",
+    "en": "Please design a scenario-introduction activity for Grade 8 Chinese \"Back Shadow\" and generate the creative teaching app."
+  },
+  "plugin": "creative-teaching-designer",
+  "tags": [
+    { "en": "Creative Teaching Design", "zh": "创意教学设计" },
+    { "en": "Teaching Approach Comparison", "zh": "多方案对比" },
+    { "en": "Classroom Activity Design", "zh": "课堂活动设计" }
+  ],
+  "quickPrompts": [
+    { "en": "Please design a scenario-introduction activity for Grade 8 Chinese \"Back Shadow\" and generate the creative teaching app.", "zh": "请为八年级语文《背影》设计一份情景导入活动方案，并生成创意教学应用。" },
+    { "en": "Please change the previous activity into a different form and regenerate the whole creative teaching app.", "zh": "请把上一版活动换一种形式，重新生成整体创意教学应用。" },
+    { "en": "Besides the conventional approach, how else could I teach \"Buoyancy\"? Compare teaching methods for my class and available periods.", "zh": "《浮力》除了常规讲法还能怎么上？请结合课时和班情比较几种教法。" }
+  ]
+}

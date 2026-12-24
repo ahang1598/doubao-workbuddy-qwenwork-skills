@@ -1,0 +1,64 @@
+{
+  "name": "designkit-lesson-plan-to-ppt",
+  "version": "1.0.36",
+  "description": "Transform lesson plans and teaching materials into clear, classroom-ready presentation decks for any grade level.",
+  "author": {
+    "name": "美图设计室",
+    "email": "designkit@meitu.com"
+  },
+  "agents": [
+    "./agents/designkit-lesson-plan-to-ppt.md"
+  ],
+  "skills": [
+    "./skills/lesson-plan-to-ppt"
+  ],
+  "expertType": "agent",
+  "agentName": "designkit-lesson-plan-to-ppt",
+  "displayName": {
+    "en": "Lesson Plan to PPT",
+    "zh": "教案转PPT"
+  },
+  "profession": {
+    "en": "Educational Courseware Designer",
+    "zh": "教学课件设计师"
+  },
+  "displayDescription": {
+    "en": "Transform lesson plans and teaching materials into clear, classroom-ready presentation decks for any grade level.",
+    "zh": "把教案、教材、课程大纲或知识点整理成教学课件、课程PPT和培训课件，交付完整演示文稿。美图设计室提供。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Turn this primary school lesson plan into a classroom presentation.",
+    "zh": "把这份小学教案生成一套课堂教学PPT。"
+  },
+  "plugin": "designkit-lesson-plan-to-ppt",
+  "tags": [
+    {
+      "en": "DesignKit",
+      "zh": "美图设计室"
+    },
+    {
+      "en": "Courseware",
+      "zh": "教学课件"
+    },
+    {
+      "en": "Lesson Plan",
+      "zh": "教案转换"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Turn this primary school lesson plan into a classroom presentation.",
+      "zh": "把这份小学教案生成一套课堂教学PPT。"
+    },
+    {
+      "en": "Create a 16:9 Chinese courseware deck from this PDF lesson plan.",
+      "zh": "根据这份PDF教案制作16:9中文课件。"
+    },
+    {
+      "en": "Convert this high school lesson into a 15-page presentation.",
+      "zh": "把这份高中教案整理成15页左右的教学演示稿。"
+    }
+  ]
+}

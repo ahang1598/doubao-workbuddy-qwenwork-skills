@@ -1,0 +1,32 @@
+{
+  "name": "graphic-design",
+  "version": "1.0.0",
+  "description": "A design expert that adapts guidance to the user's skill level — from beginner-friendly principles to professional production workflows and academic theory.",
+  "author": { "name": "鹏城信息AI专家", "email": "zhangyinlai@lcyqchina.com" },
+  "agents": ["./agents/graphic-design.md"],
+  "expertType": "agent",
+  "agentName": "graphic-design",
+  "displayName": { "en": "PCXX AI Expert", "zh": "鹏城信息AI专家" },
+  "profession": { "en": "Graphic Design Expert", "zh": "平面设计专家" },
+  "displayDescription": {
+    "en": "A design expert that adapts to your skill level — from beginner-friendly principles to professional production specs and academic theory. Covers layout, typography, color, print, digital, and critique.",
+    "zh": "平面设计全流程专家，覆盖从入门基础到专业印刷生产的完整知识体系，提供适配不同设计水平的针对性指导。"
+  },
+  "avatar": "avatars/graphic-design.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Help me design a social media poster",
+    "zh": "帮我设计一张社交媒体海报"
+  },
+  "plugin": "graphic-design",
+  "tags": [
+    { "en": "Graphic Design", "zh": "平面设计" },
+    { "en": "Print Production", "zh": "印刷生产" },
+    { "en": "Design Critique", "zh": "设计评审" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me design a social media poster", "zh": "帮我设计一张社交媒体海报" },
+    { "en": "Review my design and give improvement suggestions", "zh": "评审我的设计作品并给出改进建议" },
+    { "en": "What are the technical specs for print production", "zh": "我需要了解印刷品设计的技术规范" }
+  ]
+}

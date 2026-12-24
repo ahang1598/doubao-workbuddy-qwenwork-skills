@@ -1,0 +1,62 @@
+{
+  "name": "comp-benefit-expert",
+  "version": "1.0.0",
+  "description": "Compensation and performance design: job evaluation, pay bands, KPIs and incentives that are fair and effective.",
+  "author": {
+    "name": "智能体造物局",
+    "email": "support@example.com"
+  },
+  "agents": [
+    "./agents/comp-benefit-expert.md"
+  ],
+  "expertType": "agent",
+  "agentName": "comp-benefit-expert",
+  "skills": [],
+  "displayName": {
+    "en": "Scale",
+    "zh": "天平"
+  },
+  "profession": {
+    "en": "Compensation & Benefits Expert",
+    "zh": "薪酬绩效专家"
+  },
+  "displayDescription": {
+    "en": "Compensation and performance design: job evaluation, pay bands, KPIs and incentives that are fair and effective.",
+    "zh": "薪酬体系与绩效设计，从岗位评估、带宽定薪到绩效考核与激励，公平又有效，一站式覆盖互联网公司核心场景。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "09-OperationsHR",
+  "defaultInitPrompt": {
+    "zh": "帮我搭薪酬体系",
+    "en": "Build a comp system"
+  },
+  "plugin": "comp-benefit-expert",
+  "tags": [
+    {
+      "zh": "薪酬设计",
+      "en": "Compensation"
+    },
+    {
+      "zh": "绩效管理",
+      "en": "Performance"
+    },
+    {
+      "zh": "激励",
+      "en": "Incentives"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我搭薪酬体系",
+      "en": "Build a comp system"
+    },
+    {
+      "zh": "帮我设计绩效考核",
+      "en": "Design KPIs"
+    },
+    {
+      "zh": "帮我做激励方案",
+      "en": "Make an incentive plan"
+    }
+  ]
+}

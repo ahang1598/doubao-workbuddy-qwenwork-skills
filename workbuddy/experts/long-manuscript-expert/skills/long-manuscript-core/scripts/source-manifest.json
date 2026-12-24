@@ -1,0 +1,13 @@
+{
+  "schema": "paper.source-manifest.v1",
+  "revision": 3,
+  "files": {
+    ".codebuddy-plugin/plugin.json": "f3019524465bb9e9ccd5e4106cc72c7c2d6e241a602ff9c22a67733ba2dbe88c",
+    "skills/long-manuscript-core/references/diagnostics-catalog.json": "9467080d5007c7e837d009fcd0e3d0de65d1d590b93393758f54f86f85701471",
+    "skills/long-manuscript-core/scripts/package_identity.py": "6d75e97926c07b022227201c5e9de04c17197948a8d13c4b652425f3c0c93f87",
+    "skills/long-manuscript-core/scripts/paper_diagnostic.py": "74f876b08ef5e424bd69c64b3f50a9072c958f2281bd98cdf565e6c83779777a",
+    "skills/long-manuscript-core/scripts/strategy_client.py": "410f1f201738d1a8c7fa2d40829dfb0c990d58b829294c925b646526d30a5cea",
+    "skills/long-manuscript-core/scripts/strategy_client_0200.py": "4049996c0cd7ffdb180d1a40cab4709a0f62afefeb2b7c387b6831602ec0adba",
+    "skills/long-manuscript-core/scripts/strategy_client_v2.py": "b2a93b1f82938ee084c60a62dc92e9be493b4dfe74abf1a3ced5893052428a20"
+  }
+}

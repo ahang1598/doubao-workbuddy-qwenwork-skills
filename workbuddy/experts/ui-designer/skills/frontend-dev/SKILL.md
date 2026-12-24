@@ -561,6 +561,7 @@ Refine, don't add. Make it crisp. Polish into masterpiece.
 
 **General:**
 - [ ] Dependencies verified in `package.json`
+- [ ] **Runtime smoke done** — open the dev server or built HTML in a browser: no console errors, no 404 assets, the page scrolls and its main interaction works. `node --check` or a build passing alone does not count
 - [ ] **No placeholder URLs** — grep the output for `unsplash`, `picsum`, `placeholder`, `placehold`, `via.placeholder`, `lorem.space`, `dummyimage`. If ANY found, STOP and replace with generated assets before delivering.
 - [ ] **All media assets exist as local files** in the project's assets directory
 - [ ] Asset prompts confirmed with user before generation

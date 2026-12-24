@@ -1,0 +1,1651 @@
+[
+  {
+    "id": "quantum-computing",
+    "title": "量子计算",
+    "icon": "🖥️",
+    "spatialScale": -3,
+    "temporalScale": 2,
+    "applicationScale": 1,
+    "category": "信息技术",
+    "description": "超越经典计算机的新算力",
+    "detailedInfo": "量子计算机使用量子比特进行计算，与传统计算机的二进制比特不同，量子比特可以同时处于0和1的叠加态。这使得量子计算机能够并行处理大量可能性，在密码破解、药物研发、金融建模等领域具有巨大潜力。2024年，谷歌宣布实现\"量子霸权\"，在特定问题上超越超级计算机。量子计算被认为是继人工智能之后的下一代革命性技术。",
+    "keywords": [
+      "量子计算"
+    ],
+    "relatedPoints": [
+      "quantum"
+    ]
+  },
+  {
+    "id": "quantum-communication",
+    "title": "量子通信",
+    "icon": "📡",
+    "spatialScale": 2,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "绝对安全的信息传输",
+    "detailedInfo": "量子通信利用量子纠缠和量子密钥分发技术，实现理论上不可破解的通信安全。中国在该领域处于世界领先地位，2016年发射了世界首颗量子科学实验卫星\"墨子号\"，建立了北京-上海的量子保密通信干线。量子通信技术可应用于银行、政府、军事等需要高度安全的领域。未来，量子网络将连接全球，构建量子互联网。",
+    "keywords": [
+      "量子通信"
+    ],
+    "relatedPoints": [
+      "quantum"
+    ]
+  },
+  {
+    "id": "quantum-materials",
+    "title": "量子材料",
+    "icon": "🔬",
+    "spatialScale": -2,
+    "temporalScale": 1,
+    "applicationScale": 0,
+    "category": "物理学",
+    "description": "新奇的量子物态",
+    "detailedInfo": "量子材料是指其性质由量子效应主导的新型材料。超导体在低温下零电阻导电，应用于磁悬浮列车、核磁共振；拓扑绝缘体表面导电而内部绝缘，可用于量子计算；量子点是纳米级半导体颗粒，能发出纯净的光，应用于高端显示器。量子材料的发现和研究正在推动电子、能源、医疗等领域的技术革命。",
+    "keywords": [
+      "量子材料"
+    ],
+    "relatedPoints": [
+      "quantum"
+    ]
+  },
+  {
+    "id": "chemical-reaction",
+    "title": "化学反应",
+    "icon": "🧪",
+    "spatialScale": -2,
+    "temporalScale": 0,
+    "applicationScale": 1,
+    "category": "化学",
+    "description": "物质转化的奥秘",
+    "detailedInfo": "化学反应是原子重新排列组合的过程。从燃烧、生锈到生命活动，化学反应无处不在。催化剂可以加速反应速率，酶是生物体内的催化剂。理解化学反应规律，让我们能够制造新材料、开发新药物，甚至合成生命的基石。",
+    "keywords": [
+      "化学反应"
+    ],
+    "relatedPoints": [
+      "molecule"
+    ]
+  },
+  {
+    "id": "periodic-table",
+    "title": "元素周期表",
+    "icon": "📊",
+    "spatialScale": -2,
+    "temporalScale": -1,
+    "applicationScale": -2,
+    "category": "化学",
+    "description": "化学元素的地图",
+    "detailedInfo": "元素周期表是化学元素的\"地图\"，按原子序数排列所有已知元素。门捷列夫在1869年发现元素性质呈周期性变化规律，创制了元素周期表。周期表的横行叫周期，纵列叫族。同族元素性质相似，如同一家族的成员。氢(H)、碳(C)、氧(O)、铁(Fe)、金(Au)等118种元素构成了我们周围的一切物质。元素周期表是化学的核心工具，帮助科学家预测元素性质和发现新元素。",
+    "keywords": [
+      "元素周期表"
+    ],
+    "relatedPoints": [
+      "atom"
+    ]
+  },
+  {
+    "id": "animal-behavior",
+    "title": "动物行为学",
+    "icon": "🦁",
+    "spatialScale": 0,
+    "temporalScale": 0,
+    "applicationScale": 1,
+    "category": "生命科学",
+    "description": "动物的行为密码",
+    "detailedInfo": "动物行为学研究动物在自然环境中的行为，包括觅食、求偶、筑巢、迁徙、社会行为等。动物通过声音、气味、动作、颜色等方式交流。蜜蜂跳舞指示花蜜方向，狼群协作捕猎，候鸟迁徙数千公里。动物行为帮助它们适应环境、延续物种。人类可以从动物行为中学到合作、沟通等智慧。",
+    "keywords": [
+      "动物行为"
+    ],
+    "relatedPoints": [
+      "evolution"
+    ]
+  },
+  {
+    "id": "human-body",
+    "title": "人体系统",
+    "icon": "🫀",
+    "spatialScale": -1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "精密的生命机器",
+    "detailedInfo": "人体由多个系统协同工作：循环系统输送血液和养分，呼吸系统进行气体交换，神经系统传递信息，免疫系统抵御疾病。每个系统都由器官、组织、细胞组成，通过复杂的调控机制维持身体的平衡。了解人体系统有助于我们更好地保护健康。",
+    "keywords": [
+      "人体"
+    ],
+    "relatedPoints": [
+      "cell"
+    ]
+  },
+  {
+    "id": "chemical-engineering",
+    "title": "化学工程",
+    "icon": "🏭🧪",
+    "spatialScale": 1,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "从实验室到工厂",
+    "detailedInfo": "化学工程是将化学反应从实验室放大到工厂生产的学科。化学工程师设计反应器、分离设备，优化生产流程。从石油提炼、化肥生产到制药、塑料制造，化学工程无处不在。绿色化工追求低能耗、低污染的生产方式，生物化工利用微生物生产化学品。化学工程是工业革命的核心力量。",
+    "keywords": [
+      "化学工程"
+    ],
+    "relatedPoints": [
+      "chemical-reaction"
+    ]
+  },
+  {
+    "id": "molecular-biology",
+    "title": "分子生物学",
+    "icon": "🧬",
+    "spatialScale": -2,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "生命的分子奥秘",
+    "detailedInfo": "分子生物学研究生命现象的分子基础，探索DNA如何指导蛋白质合成。中心法则揭示了遗传信息的流动：DNA→RNA→蛋白质。分子生物学技术让我们能够复制DNA（PCR）、测定DNA序列、分析基因表达。它是现代生物技术的理论基础，推动了医学、农业、法医学的革命性发展。",
+    "keywords": [
+      "分子生物学"
+    ],
+    "relatedPoints": [
+      "dna"
+    ]
+  },
+  {
+    "id": "genetic-engineering",
+    "title": "基因工程",
+    "icon": "✂️🧬",
+    "spatialScale": -2,
+    "temporalScale": 3,
+    "applicationScale": 3,
+    "category": "生命科学",
+    "description": "编辑生命的剪刀",
+    "detailedInfo": "基因工程是直接修改生物基因的技术。CRISPR-Cas9被称为\"基因剪刀\"，能精确定位并编辑基因，成本极低。科学家用基因工程培育抗虫作物、生产胰岛素、治疗遗传病。基因编辑也引发伦理争议：是否应该编辑人类胚胎？这项技术正在改变医学、农业和生物研究的面貌。",
+    "keywords": [
+      "基因工程"
+    ],
+    "relatedPoints": [
+      "dna"
+    ]
+  },
+  {
+    "id": "nano-medicine",
+    "title": "纳米医学",
+    "icon": "💊🔬",
+    "spatialScale": -2,
+    "temporalScale": 3,
+    "applicationScale": 3,
+    "category": "生命科学",
+    "description": "纳米尺度的精准治疗",
+    "detailedInfo": "纳米医学将纳米技术应用于医学领域。纳米药物载体能精准地将药物送达病变部位，减少副作用；纳米机器人可以在血管中巡逻，清除血栓；纳米诊断技术能检测到单个癌细胞。纳米材料还可用于组织工程、人工器官。纳米医学正在改变癌症治疗、药物递送和疾病诊断的方式。",
+    "keywords": [
+      "纳米医学"
+    ],
+    "relatedPoints": [
+      "nanotechnology"
+    ]
+  },
+  {
+    "id": "biomedical-engineering",
+    "title": "生物医学工程",
+    "icon": "🏥⚙️",
+    "spatialScale": 0,
+    "temporalScale": 3,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "工程与医学的融合",
+    "detailedInfo": "生物医学工程将工程学原理应用于医学领域。人工心脏、人工关节、起搏器等医疗器械让无数患者重获新生；医学影像技术（CT、MRI、超声）让医生能看清人体内部；生物传感器实时监测血糖、心率。从可穿戴健康设备到手术机器人，生物医学工程正在改变医疗方式。",
+    "keywords": [
+      "生物医学工程"
+    ],
+    "relatedPoints": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "number-system",
+    "title": "数系",
+    "icon": "🔢",
+    "spatialScale": 0,
+    "temporalScale": -1,
+    "applicationScale": -3,
+    "category": "数学",
+    "description": "数的家族",
+    "detailedInfo": "数系从自然数发展到整数、有理数、实数、复数。每种数系都是为解决实际问题而产生的：负数用于表示相反方向，分数用于分配，无理数源于几何问题，复数则能解决所有代数方程。数系的发展体现了数学的抽象思维和应用价值。",
+    "keywords": [
+      "自然数"
+    ],
+    "relatedPoints": [
+      "algebra"
+    ]
+  },
+  {
+    "id": "al-khwarizmi",
+    "title": "花拉子米",
+    "icon": "🔢",
+    "spatialScale": 1,
+    "temporalScale": -3,
+    "applicationScale": -3,
+    "category": "数学",
+    "description": "代数之父",
+    "detailedInfo": "花拉子米是9世纪波斯数学家、天文学家，被誉为\"代数之父\"。他的著作《代数学》首次系统研究了方程的解法，\"代数\"一词就来自这本书的阿拉伯语标题。他还推广了印度-阿拉伯数字（0-9），\"算法\"(algorithm)一词就源于他名字的拉丁文译名。花拉子米的工作对数学发展产生了深远影响，架起了东西方数学的桥梁。",
+    "keywords": [
+      "花拉子米"
+    ],
+    "relatedPoints": [
+      "algebra"
+    ]
+  },
+  {
+    "id": "ai-agent",
+    "title": "智能体",
+    "icon": "🤖",
+    "spatialScale": 1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "能自主行动的AI助手",
+    "detailedInfo": "智能体(Agent)是能够自主感知环境、做出决策并执行任务的AI系统。与传统AI不同，智能体不仅能回答问题，还能主动帮用户完成复杂任务。比如，一个旅行智能体可以帮你规划行程、订机票酒店、发送提醒。GPTs、AutoGPT等智能体应用已广泛使用。多个智能体还能协作完成更复杂的任务，如一个智能体负责规划，另一个负责执行，第三个负责检查结果。",
+    "keywords": [
+      "智能体"
+    ],
+    "relatedPoints": [
+      "ai"
+    ]
+  },
+  {
+    "id": "embodied-ai",
+    "title": "具身智能",
+    "icon": "🦾",
+    "spatialScale": 1,
+    "temporalScale": 2,
+    "applicationScale": 1,
+    "category": "信息技术",
+    "description": "有身体的AI",
+    "detailedInfo": "具身智能是指拥有物理身体的AI系统，让AI不仅能\"思考\"，还能在现实世界中\"行动\"。人形机器人是具身智能的典型形态，特斯拉的Optimus、Figure 01等机器人已经能完成叠衣服、倒咖啡等任务。具身智能结合了AI大脑和机器人身体，未来将广泛应用于家庭服务、医疗护理、工业生产等领域。让AI像人类一样感知和操作物理世界，是具身智能的核心挑战。",
+    "keywords": [
+      "具身智能"
+    ],
+    "relatedPoints": [
+      "ai"
+    ]
+  },
+  {
+    "id": "forensic-science",
+    "title": "法医科学",
+    "icon": "🔍",
+    "spatialScale": -1,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "科学断案",
+    "detailedInfo": "法医科学是用科学方法解决法律问题的学科，帮助破案和伸张正义。指纹、DNA、血迹分析是最常用的法医技术，每个人的指纹和DNA都是独一无二的。法医还可以通过牙齿、骨骼、毛发等物证确定死者身份和死亡原因。现代法医使用高科技设备，如光谱仪分析微量物证、电子显微镜观察细微痕迹。法医科学让\"真相大白\"成为可能。",
+    "keywords": [
+      "法医"
+    ],
+    "relatedPoints": [
+      "dna"
+    ]
+  },
+  {
+    "id": "flight-principles",
+    "title": "飞行原理",
+    "icon": "✈️",
+    "spatialScale": 1,
+    "temporalScale": 0,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "征服天空的科学",
+    "detailedInfo": "飞行原理是让物体在空气中飞行的科学基础。飞机靠机翼产生升力：机翼上表面弯曲、下表面平直，空气流过时产生压力差，形成向上的升力。发动机提供推力克服阻力。1903年莱特兄弟发明第一架动力飞机，开启了航空时代。现代飞机可以超音速飞行，无人机、火箭、航天器都在飞行原理的基础上发展。人类征服天空的梦想从此成为现实。",
+    "keywords": [
+      "飞行"
+    ],
+    "relatedPoints": [
+      "physics-basics"
+    ]
+  },
+  {
+    "id": "earth-atmosphere",
+    "title": "大气层",
+    "icon": "☁️",
+    "spatialScale": 2,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "地球科学",
+    "description": "保护生命的气体层",
+    "detailedInfo": "地球大气层从下到上分为对流层、平流层、中间层、热层、外层。对流层是天气现象发生的地方，平流层含有臭氧层，保护我们免受紫外线伤害。大气层调节地球温度，温室效应使地球适宜生命生存。人类活动正在改变大气成分，引起气候变化。",
+    "keywords": [
+      "大气"
+    ],
+    "relatedPoints": [
+      "weather"
+    ]
+  },
+  {
+    "id": "water-cycle",
+    "title": "水循环",
+    "icon": "💧",
+    "spatialScale": 2,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "地球科学",
+    "description": "地球水的永恒旅行",
+    "detailedInfo": "水循环是水在地球表面、大气和地下之间不断循环的过程。太阳蒸发海洋和地表水，水蒸气上升冷却凝结成云，降水回到地面，通过河流回归海洋。水循环维持着地球的水资源平衡，驱动着天气系统。了解水循环有助于水资源管理和环境保护。",
+    "keywords": [
+      "水循环"
+    ],
+    "relatedPoints": [
+      "earth-atmosphere"
+    ]
+  },
+  {
+    "id": "earth-structure",
+    "title": "地球结构",
+    "icon": "🌍",
+    "spatialScale": 1,
+    "temporalScale": -3,
+    "applicationScale": 1,
+    "category": "地球科学",
+    "description": "我们的家园内部",
+    "detailedInfo": "地球从内到外分为地核、地幔、地壳三层。地核温度高达6000°C，主要由铁镍组成。地幔缓慢流动，驱动板块运动。地壳是最外层的固体外壳，大陆地壳较厚，海洋地壳较薄。了解地球结构有助于预测地震、开发地热能源。",
+    "keywords": [
+      "地球"
+    ],
+    "relatedPoints": [
+      "plate-tectonics"
+    ]
+  },
+  {
+    "id": "plate-tectonics",
+    "title": "板块构造",
+    "icon": "🌋",
+    "spatialScale": 2,
+    "temporalScale": -1,
+    "applicationScale": -2,
+    "category": "地球科学",
+    "description": "大陆漂移的动力",
+    "detailedInfo": "地球表面由多个板块组成，漂浮在地幔上缓慢移动。板块碰撞形成山脉，分离形成裂谷。地震和火山多发生在板块边界。大陆漂移说解释了为什么大陆形状可以拼合、为什么生物化石分布有规律。板块运动改变了地球的面貌，影响了生命演化。",
+    "keywords": [
+      "板块"
+    ],
+    "relatedPoints": [
+      "earth-structure"
+    ]
+  },
+  {
+    "id": "mineral-resources",
+    "title": "矿物资源",
+    "icon": "💎⛏️",
+    "spatialScale": 2,
+    "temporalScale": -1,
+    "applicationScale": 1,
+    "category": "地球科学",
+    "description": "地球的宝藏",
+    "detailedInfo": "矿物资源是地球亿万年来形成的宝贵财富。金属矿物如铁、铜、金、稀土是工业的基础；能源矿物如煤、石油、天然气提供动力；非金属矿物如石英、石墨用于高科技产业。采矿技术从露天开采发展到地下开采、深海采矿。合理开发和保护矿物资源，实现可持续发展，是人类面临的重要课题。",
+    "keywords": [
+      "矿物"
+    ],
+    "relatedPoints": [
+      "bronze-smelting"
+    ]
+  },
+  {
+    "id": "rocks-minerals",
+    "title": "岩石与矿物",
+    "icon": "🪨💎",
+    "spatialScale": 1,
+    "temporalScale": -2,
+    "applicationScale": 1,
+    "category": "地球科学",
+    "description": "地球的骨骼",
+    "detailedInfo": "岩石是构成地球地壳的固体物质，由一种或多种矿物组成。岩石分三大类：岩浆岩（如花岗岩、玄武岩）由岩浆冷却形成；沉积岩（如石灰岩、砂岩）由沉积物压实形成；变质岩（如大理石、片麻岩）由高温高压改造形成。矿物是天然形成的无机固体，有固定的化学成分和晶体结构。钻石、红宝石、翡翠是珍贵的宝石矿物。研究岩石矿物帮助了解地球历史和寻找资源。",
+    "keywords": [
+      "岩石"
+    ],
+    "relatedPoints": [
+      "mineral-resources"
+    ]
+  },
+  {
+    "id": "geological-time",
+    "title": "地质年代",
+    "icon": "🏔️",
+    "spatialScale": -2,
+    "temporalScale": -2,
+    "applicationScale": -3,
+    "category": "地球科学",
+    "description": "地球的历史时钟",
+    "detailedInfo": "地质年代是地球历史的划分方式，从古老到年轻分为：冥古宙、太古宙、元古宙、显生宙。显生宙又分为古生代、中生代、新生代。化石是划分地质年代的重要依据。地球有46亿年历史，人类只存在于最后几百万年。了解地质年代帮助我们理解地球演化。",
+    "keywords": [
+      "地质年代"
+    ],
+    "relatedPoints": [
+      "plate-tectonics"
+    ]
+  },
+  {
+    "id": "planet-earth",
+    "title": "行星地球",
+    "icon": "🌎",
+    "spatialScale": 2,
+    "temporalScale": 3,
+    "applicationScale": 1,
+    "category": "天文学",
+    "description": "我们的蓝色星球",
+    "detailedInfo": "地球是太阳系中唯一已知存在生命的行星。它距离太阳适中，有液态水和适宜的大气层。地球自转产生昼夜，公转产生四季。月球是地球唯一的天然卫星，影响着潮汐。地球的特殊条件使其成为生命的摇篮，保护地球就是保护我们的家园。",
+    "keywords": [
+      "地球"
+    ],
+    "relatedPoints": [
+      "solar-system"
+    ]
+  },
+  {
+    "id": "climate-change",
+    "title": "气候变化",
+    "icon": "🌡️",
+    "spatialScale": 1,
+    "temporalScale": 3,
+    "applicationScale": 1,
+    "category": "地球科学",
+    "description": "地球在变暖",
+    "detailedInfo": "气候变化是当前最严峻的环境问题之一。人类活动排放的温室气体（CO₂、甲烷）导致全球平均气温上升。冰川融化、海平面上升、极端天气增多是气候变化的影响。减缓气候变化需要减少碳排放、发展可再生能源、保护森林。",
+    "keywords": [
+      "气候变化"
+    ],
+    "relatedPoints": [
+      "earth-atmosphere"
+    ]
+  },
+  {
+    "id": "black-hole",
+    "title": "黑洞",
+    "icon": "🕳️",
+    "spatialScale": 3,
+    "temporalScale": 0,
+    "applicationScale": -1,
+    "category": "天文学",
+    "description": "宇宙中最神秘的天体",
+    "detailedInfo": "黑洞是引力极强的天体，连光都无法逃脱。当大质量恒星死亡时，核心塌缩形成恒星级黑洞；星系中心存在超大质量黑洞，质量可达太阳的数十亿倍。黑洞的边界叫\"事件视界\"，一旦越过就无法返回。2019年，人类首次拍摄到黑洞的照片，证实了爱因斯坦广义相对论的预言。黑洞虽然\"黑\"，但周围物质会被加热发光，形成壮观的吸积盘。",
+    "keywords": [
+      "黑洞"
+    ],
+    "relatedPoints": [
+      "stars"
+    ]
+  },
+  {
+    "id": "gravitational-waves",
+    "title": "引力波",
+    "icon": "〰️",
+    "spatialScale": 3,
+    "temporalScale": 1,
+    "applicationScale": -1,
+    "category": "天文学",
+    "description": "时空的涟漪",
+    "detailedInfo": "引力波是时空弯曲产生的波动，由爱因斯坦在1916年预言。当两个黑洞或中子星碰撞合并时，会产生剧烈的引力波。2015年，LIGO探测器首次探测到引力波，证实了爱因斯坦的理论，开创了引力波天文学。引力波让我们能够\"听\"到宇宙中的剧烈事件，为探索宇宙开辟了新窗口。三位科学家因此获得2017年诺贝尔物理学奖。",
+    "keywords": [
+      "引力波"
+    ],
+    "relatedPoints": [
+      "black-hole"
+    ]
+  },
+  {
+    "id": "solstice-equinox",
+    "title": "至点与分点",
+    "icon": "🌅",
+    "spatialScale": 2,
+    "temporalScale": -2,
+    "applicationScale": 2,
+    "category": "天文学",
+    "description": "季节的标记",
+    "detailedInfo": "至点是太阳直射点到达最北或最南的时刻，夏至白昼最长，冬至白昼最短。分点是太阳直射赤道的时刻，春分和秋分昼夜等长。这些时刻由地球自转轴倾斜和公转决定，是古代制定历法的依据。中国的二十四节气就是根据这些天文时刻划分的，指导农业生产。夏至日，北极圈内出现极昼；冬至日，南极圈内出现极昼。",
+    "keywords": [
+      "至点"
+    ],
+    "relatedPoints": [
+      "ancient-astronomy"
+    ]
+  },
+  {
+    "id": "solar-system",
+    "title": "太阳系",
+    "icon": "🌞",
+    "spatialScale": 3,
+    "temporalScale": 0,
+    "applicationScale": 1,
+    "category": "天文学",
+    "description": "我们的宇宙家园",
+    "detailedInfo": "太阳系由太阳和围绕它运行的天体组成，包括八大行星、矮行星、小行星、彗星等。太阳是一颗恒星，质量占太阳系总质量的99.86%。行星分为类地行星（水星、金星、地球、火星）和类木行星（木星、土星、天王星、海王星）。探索太阳系帮助我们了解地球的起源和生命的可能性。",
+    "keywords": [
+      "太阳系"
+    ],
+    "relatedPoints": [
+      "sun"
+    ]
+  },
+  {
+    "id": "space-exploration",
+    "title": "太空探索",
+    "icon": "🛸",
+    "spatialScale": 3,
+    "temporalScale": 2,
+    "applicationScale": 1,
+    "category": "工程学",
+    "description": "星际之旅",
+    "detailedInfo": "太空探索是人类探索宇宙的壮举。火箭技术克服地球引力，将航天器送入太空。空间站是人类在太空的实验室。火星探测器寻找生命痕迹。未来，人类可能建立月球基地、登陆火星、开发小行星资源。太空探索拓展了人类的视野和可能性。",
+    "keywords": [
+      "太空"
+    ],
+    "relatedPoints": [
+      "solar-system"
+    ]
+  },
+  {
+    "id": "3d-printing",
+    "title": "3D打印",
+    "icon": "🖨️",
+    "spatialScale": -1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "逐层构建的制造革命",
+    "detailedInfo": "3D打印通过逐层堆积材料制造三维物体，又称增材制造。它可以打印塑料、金属、陶瓷甚至生物组织。从快速原型到定制化生产，3D打印改变了传统制造模式。医疗领域打印骨骼植入物、药物甚至器官雏形。未来可能在太空打印建筑、在家庭打印日常用品。",
+    "keywords": [
+      "3D打印"
+    ],
+    "relatedPoints": [
+      "materials"
+    ]
+  },
+  {
+    "id": "virtual-reality",
+    "title": "虚拟现实",
+    "icon": "🥽",
+    "spatialScale": 0,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "沉浸式数字世界",
+    "detailedInfo": "虚拟现实(VR)通过头戴设备创造沉浸式三维数字环境，让用户身临其境。增强现实(AR)将数字信息叠加到真实世界。VR/AR应用于游戏娱乐、虚拟旅游、远程协作。教育领域用VR进行虚拟实验、历史重现。元宇宙概念将VR与社交结合，创造持久的虚拟社区。",
+    "keywords": [
+      "虚拟现实"
+    ],
+    "relatedPoints": [
+      "ai"
+    ]
+  },
+  {
+    "id": "autonomous-driving",
+    "title": "自动驾驶",
+    "icon": "🚗",
+    "spatialScale": 1,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "智能出行的未来",
+    "detailedInfo": "自动驾驶汽车使用摄像头、雷达、激光雷达感知环境，AI系统做出驾驶决策。从辅助驾驶(L2)到完全自动驾驶(L5)，技术逐步成熟。自动驾驶提高道路安全、减少拥堵、解放驾驶时间。但也面临法规、伦理、责任认定等挑战。未来出行将更安全、高效。",
+    "keywords": [
+      "自动驾驶"
+    ],
+    "relatedPoints": [
+      "ai"
+    ]
+  },
+  {
+    "id": "smart-manufacturing",
+    "title": "智能制造",
+    "icon": "🏭",
+    "spatialScale": 1,
+    "temporalScale": 1,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "工业4.0的核心",
+    "detailedInfo": "智能制造融合物联网、大数据、AI和机器人，实现生产过程智能化。智能工厂设备互联、数据实时分析、生产自主优化。数字孪生创建虚拟工厂进行仿真测试。柔性生产满足个性化需求。智能制造提高效率、降低成本、减少浪费，是制造业转型升级的关键。",
+    "keywords": [
+      "智能制造"
+    ],
+    "relatedPoints": [
+      "robotics"
+    ]
+  },
+  {
+    "id": "smart-agriculture",
+    "title": "智慧农业",
+    "icon": "🌾",
+    "spatialScale": 2,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "科技赋能农业",
+    "detailedInfo": "智慧农业用物联网、无人机、AI等技术实现精准种植。传感器监测土壤温湿度、光照，自动灌溉施肥；无人机喷洒农药、监测病虫害；卫星遥感评估作物长势。垂直农场在室内层叠种植，节水节地。智慧农业提高产量、减少污染、应对气候变化。",
+    "keywords": [
+      "智慧农业"
+    ],
+    "relatedPoints": [
+      "iot"
+    ]
+  },
+  {
+    "id": "ocean-exploration",
+    "title": "海洋探索",
+    "icon": "🌊",
+    "spatialScale": 2,
+    "temporalScale": 1,
+    "applicationScale": 1,
+    "category": "地球科学",
+    "description": "蓝色星球的深处",
+    "detailedInfo": "海洋覆盖地球71%的面积，但95%仍未被探索。深潜器下潜到马里亚纳海沟，发现奇特的深海生物。水下机器人绘制海底地图，发现矿产和能源资源。海洋监测系统追踪洋流、温度、生态变化。探索海洋有助于理解气候变化、发现新药物、开发海洋资源。",
+    "keywords": [
+      "海洋"
+    ],
+    "relatedPoints": [
+      "space-exploration"
+    ]
+  },
+  {
+    "id": "climate-engineering",
+    "title": "气候工程",
+    "icon": "🌡️🔧",
+    "spatialScale": 2,
+    "temporalScale": 2,
+    "applicationScale": 1,
+    "category": "地球科学",
+    "description": "主动调节地球气候",
+    "detailedInfo": "气候工程是通过技术手段干预地球气候系统的学科。太阳辐射管理通过反射阳光降温，如在平流层喷洒气溶胶；碳移除技术从大气中捕获CO₂并封存。这些技术可能缓解全球变暖，但也存在风险和不确定性。气候工程需要国际合作和谨慎评估。",
+    "keywords": [
+      "气候工程"
+    ],
+    "relatedPoints": [
+      "climate-change"
+    ]
+  },
+  {
+    "id": "bronze-smelting",
+    "title": "青铜冶炼",
+    "icon": "🏺",
+    "spatialScale": 0,
+    "temporalScale": -3,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "青铜时代的辉煌",
+    "detailedInfo": "青铜是铜和锡的合金，熔点低、硬度高、易于铸造。中国商周时期青铜技术达到巅峰，创造了鼎、尊、爵等精美器物。青铜器不仅是实用器具，更是礼器和艺术品，展现了古代工匠的高超技艺和审美追求。",
+    "keywords": [
+      "青铜"
+    ],
+    "relatedPoints": [
+      "iron-smelting"
+    ]
+  },
+  {
+    "id": "iron-smelting",
+    "title": "铁器锻造",
+    "icon": "⚔️",
+    "spatialScale": 0,
+    "temporalScale": -2,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "铁器时代的开端",
+    "detailedInfo": "铁比青铜更坚硬、更常见，但冶炼温度要求更高。中国春秋战国时期掌握铸铁技术，比欧洲早一千多年。铁制农具提高了农业效率，铁制兵器改变了战争形态。锻造技术让铁器更加坚韧，推动了社会生产力的发展。",
+    "keywords": [
+      "铁器"
+    ],
+    "relatedPoints": [
+      "bronze-smelting"
+    ]
+  },
+  {
+    "id": "silk-weaving",
+    "title": "丝绸纺织",
+    "icon": "🧵",
+    "spatialScale": -1,
+    "temporalScale": -3,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "丝路之源",
+    "detailedInfo": "丝绸是中国古代最伟大的发明之一，传说黄帝的妻子嫘祖发明了养蚕缫丝。蚕丝是天然的蛋白质纤维，柔软光滑、光泽美丽。丝绸纺织技术包括养蚕、缫丝、织造、染色等复杂工艺。丝绸之路因丝绸贸易而兴盛，连接了东西方文明。",
+    "keywords": [
+      "丝绸"
+    ],
+    "relatedPoints": [
+      "papermaking"
+    ]
+  },
+  {
+    "id": "ancient-agriculture",
+    "title": "古代农业",
+    "icon": "🌾",
+    "spatialScale": 2,
+    "temporalScale": -3,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "文明的基石",
+    "detailedInfo": "农业的出现是人类文明的开端，让人们从游猎转向定居。中国古代农业技术先进，发明了犁、耧车等农具，建设了都江堰等大型水利工程，形成了精耕细作的农业体系。农业发展催生了天文历法、数学、文字等文明成果。",
+    "keywords": [
+      "农业"
+    ],
+    "relatedPoints": [
+      "iron-smelting"
+    ]
+  },
+  {
+    "id": "ancient-architecture",
+    "title": "古代建筑",
+    "icon": "🏛️",
+    "spatialScale": 1,
+    "temporalScale": -2,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "凝固的历史",
+    "detailedInfo": "中国古代建筑以木结构为主，发明了斗拱、榫卯等独特的建筑技术。长城、故宫、都江堰、赵州桥等伟大工程展现了古代建筑智慧。建筑不仅满足居住需求，更体现了哲学思想、等级制度和审美追求，是人类文明的物质载体。",
+    "keywords": [
+      "建筑"
+    ],
+    "relatedPoints": [
+      "ancient-agriculture"
+    ]
+  },
+  {
+    "id": "traditional-medicine",
+    "title": "中医中药",
+    "icon": "🏥",
+    "spatialScale": 0,
+    "temporalScale": -2,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "古老的医学智慧",
+    "detailedInfo": "中医是中华文明的瑰宝，以阴阳五行理论为基础，通过望闻问切诊断疾病。《黄帝内经》《本草纲目》是中医经典著作。针灸、推拿、草药等治疗方法延续至今，为人类健康做出贡献。中医强调整体观和预防为主的理念。",
+    "keywords": [
+      "中医"
+    ],
+    "relatedPoints": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "ancient-astronomy",
+    "title": "天文历法",
+    "icon": "🌟",
+    "spatialScale": 3,
+    "temporalScale": -2,
+    "applicationScale": 2,
+    "category": "天文学",
+    "description": "仰望星空的智慧",
+    "detailedInfo": "中国是世界上天文学发展最早的国家之一，有世界上最早的日食、彗星、超新星记载。古人通过观测天象制定历法指导农业生产，发明了浑仪、简仪等天文仪器。二十四节气是古代天文学的伟大创造，至今仍在指导农业生产。",
+    "keywords": [
+      "天文"
+    ],
+    "relatedPoints": [
+      "solar-system"
+    ]
+  },
+  {
+    "id": "ancient-navigation",
+    "title": "航海技术",
+    "icon": "⛵",
+    "spatialScale": 2,
+    "temporalScale": -2,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "扬帆远航的壮举",
+    "detailedInfo": "中国古代航海技术先进，发明了指南针、水密隔舱、平衡舵等关键技术。明代郑和七下西洋，率领当时世界上最大的船队到达非洲东海岸。航海促进了文化交流和贸易往来，连接了世界各地的文明。",
+    "keywords": [
+      "航海"
+    ],
+    "relatedPoints": [
+      "compass"
+    ]
+  },
+  {
+    "id": "environmental-science",
+    "title": "环境科学",
+    "icon": "🌍",
+    "spatialScale": 2,
+    "temporalScale": 3,
+    "applicationScale": 2,
+    "category": "地球科学",
+    "description": "保护我们的家园",
+    "detailedInfo": "环境科学研究人类与环境的关系，探索解决环境问题的方法。环境污染、生态破坏、资源短缺是当前面临的主要环境问题。环境科学结合了生物学、化学、物理学、地理学等多学科知识，为环境保护提供科学依据。可持续发展是环境科学的核心理念。",
+    "keywords": [
+      "环境科学"
+    ],
+    "relatedPoints": [
+      "ecosystem"
+    ]
+  },
+  {
+    "id": "environmental-pollution",
+    "title": "环境污染与治理",
+    "icon": "🏭",
+    "spatialScale": 1,
+    "temporalScale": 3,
+    "applicationScale": 2,
+    "category": "地球科学",
+    "description": "守护蓝天碧水",
+    "detailedInfo": "环境污染包括大气污染、水污染、土壤污染、噪声污染等。工业排放、汽车尾气、农药化肥、生活垃圾是主要污染源。治理污染需要源头控制、过程净化、末端治理相结合。中国实施了\"蓝天保卫战\"、河长制等环保行动，空气质量和水环境明显改善。",
+    "keywords": [
+      "环境污染"
+    ],
+    "relatedPoints": [
+      "environmental-science"
+    ]
+  },
+  {
+    "id": "sustainable-development",
+    "title": "可持续发展",
+    "icon": "♻️",
+    "spatialScale": 2,
+    "temporalScale": 3,
+    "applicationScale": 3,
+    "category": "地球科学",
+    "description": "为未来负责",
+    "detailedInfo": "可持续发展是\"既满足当代人的需要，又不对后代人满足其需要的能力构成危害\"的发展模式。它包括经济可持续、社会可持续、环境可持续三个方面。绿色经济、循环经济、低碳生活是可持续发展的重要实践。联合国可持续发展目标(SDGs)为全球发展指明了方向。",
+    "keywords": [
+      "可持续发展"
+    ],
+    "relatedPoints": [
+      "environmental-science"
+    ]
+  },
+  {
+    "id": "ecological-civilization",
+    "title": "生态文明",
+    "icon": "🌿",
+    "spatialScale": 2,
+    "temporalScale": 3,
+    "applicationScale": 3,
+    "category": "地球科学",
+    "description": "人与自然和谐共生",
+    "detailedInfo": "生态文明是人类文明发展的新阶段，强调人与自然和谐共生。建设生态文明需要树立尊重自然、顺应自然、保护自然的理念。退耕还林、湿地保护、国家公园建设是生态文明建设的具体实践。\"绿水青山就是金山银山\"体现了生态文明的核心思想。",
+    "keywords": [
+      "生态文明"
+    ],
+    "relatedPoints": [
+      "environmental-science"
+    ]
+  },
+  {
+    "id": "waste-treatment",
+    "title": "垃圾分类与处理",
+    "icon": "🗑️",
+    "spatialScale": 0,
+    "temporalScale": 3,
+    "applicationScale": 2,
+    "category": "地球科学",
+    "description": "变废为宝",
+    "detailedInfo": "垃圾分类是将垃圾按可回收、有害、厨余、其他等分类投放。分类后的垃圾分别进行回收利用、无害化处理、焚烧发电、填埋等。垃圾减量化、资源化、无害化是垃圾处理的三大原则。垃圾分类是每个公民的环保责任，让垃圾变成资源。",
+    "keywords": [
+      "垃圾分类"
+    ],
+    "relatedPoints": [
+      "environmental-science"
+    ]
+  },
+  {
+    "id": "remote-sensing",
+    "title": "遥感技术",
+    "icon": "🛰️",
+    "spatialScale": 3,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "地球科学",
+    "description": "从太空看地球",
+    "detailedInfo": "遥感是利用卫星、飞机等平台上的传感器远距离探测地表的技术。遥感卫星可以监测农作物长势、森林火灾、城市扩张、海洋污染等。气象卫星每天传回云图，帮助预测天气；北斗卫星提供精确的定位服务。遥感技术让我们能够\"俯瞰\"整个地球。",
+    "keywords": [
+      "遥感"
+    ],
+    "relatedPoints": [
+      "space-exploration"
+    ]
+  },
+  {
+    "id": "bridge-engineering",
+    "title": "桥梁工程",
+    "icon": "🌉",
+    "spatialScale": 1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "连接两岸的工程奇迹",
+    "detailedInfo": "桥梁是人类跨越江河峡谷的工程杰作。梁桥、拱桥、斜拉桥、悬索桥各有特点。中国的港珠澳大桥是世界最长的跨海大桥，南京长江大桥是中国人自主设计建造的第一座长江大桥。现代桥梁采用高强度钢材、智能监测系统，既坚固又美观。桥梁不仅是交通设施，更是建筑艺术。",
+    "keywords": [
+      "桥梁"
+    ],
+    "relatedPoints": [
+      "ancient-architecture"
+    ]
+  },
+  {
+    "id": "structural-engineering",
+    "title": "结构工程",
+    "icon": "🏗️",
+    "spatialScale": 1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "让建筑屹立不倒",
+    "detailedInfo": "结构工程研究建筑和桥梁的结构设计，确保其安全、经济、美观。工程师要计算建筑承受的荷载（自重、风、地震），选择合适的材料和结构形式。摩天大楼采用钢结构核心筒，抗震建筑采用阻尼器减震。结构工程让高楼大厦屹立不倒、大桥跨越江河。",
+    "keywords": [
+      "结构工程"
+    ],
+    "relatedPoints": [
+      "bridge-engineering"
+    ]
+  },
+  {
+    "id": "hydraulic-engineering",
+    "title": "水利工程",
+    "icon": "🌊",
+    "spatialScale": 1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "治水兴利",
+    "detailedInfo": "水利工程是治理水害、开发水利的工程。都江堰是中国古代水利工程的杰作，两千多年来一直灌溉着成都平原。现代水利工程包括水库、大坝、水电站、灌溉系统等。三峡大坝是世界最大的水利枢纽工程，具有防洪、发电、航运等综合效益。水利工程保障了农业生产和城市用水。",
+    "keywords": [
+      "水利工程"
+    ],
+    "relatedPoints": [
+      "ancient-agriculture"
+    ]
+  },
+  {
+    "id": "modern-medicine",
+    "title": "现代医学",
+    "icon": "🏥",
+    "spatialScale": 0,
+    "temporalScale": 2,
+    "applicationScale": 3,
+    "category": "生命科学",
+    "description": "守护健康的科学",
+    "detailedInfo": "现代医学结合基础医学、临床医学、预防医学，为人类健康服务。医学影像技术（CT、MRI、超声）让医生能看清人体内部；微创手术通过小孔完成复杂手术；靶向药物精准攻击癌细胞。健康大数据、远程医疗、AI辅助诊断正在改变医疗模式。预防医学强调健康生活方式，防患于未然。",
+    "keywords": [
+      "现代医学"
+    ],
+    "relatedPoints": [
+      "biomedical-engineering"
+    ]
+  },
+  {
+    "id": "nuclear-energy",
+    "title": "核能",
+    "icon": "⚛️",
+    "spatialScale": -3,
+    "temporalScale": 1,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "原子核的能量",
+    "detailedInfo": "核能是原子核分裂或聚变释放的巨大能量。核裂变是重原子核分裂，应用于核电站和原子弹；核聚变是轻原子核融合，是太阳发光的原理，也是未来清洁能源的希望。核电占全球发电约10%，是一种低碳能源。核安全、核废料处理是核能发展的重要课题。可控核聚变被认为是人类能源的终极解决方案。",
+    "keywords": [
+      "核能"
+    ],
+    "relatedPoints": [
+      "atom"
+    ]
+  },
+  {
+    "id": "mechanical-engineering",
+    "title": "机械工程",
+    "icon": "🔧",
+    "spatialScale": 0,
+    "temporalScale": 0,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "机器的设计与制造",
+    "detailedInfo": "机械工程是研究机械系统和设备的设计、制造、运行的工程学科。从齿轮、轴承到复杂的发动机、机器人，机械工程无处不在。机械设计要考虑强度、刚度、磨损等因素；机械制造涉及铸造、锻造、机加工、焊接等工艺；现代机械工程融合了电子、控制、计算机技术，形成机电一体化。汽车、飞机、机床、家电都是机械工程的产物。智能制造正在改变传统机械工业。",
+    "keywords": [
+      "机械工程"
+    ],
+    "relatedPoints": [
+      "robotics"
+    ]
+  },
+  {
+    "id": "electrical-engineering",
+    "title": "电气工程",
+    "icon": "⚡",
+    "spatialScale": 1,
+    "temporalScale": 0,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "电能的生产与应用",
+    "detailedInfo": "电气工程研究电能的产生、传输、分配和利用。发电厂将其他能源（煤、水、核、风、太阳）转化为电能；变压器升高电压减少输电损耗；电网将电力输送到千家万户。电动机将电能转化为机械能，驱动风扇、电梯、电动车。电力电子技术让电能转换更加灵活高效。智能电网利用信息技术优化电力调度。电气工程是现代社会的能源基础。",
+    "keywords": [
+      "电气工程"
+    ],
+    "relatedPoints": [
+      "electromagnetism"
+    ]
+  },
+  {
+    "id": "aerospace-engineering",
+    "title": "航空航天工程",
+    "icon": "🚀",
+    "spatialScale": 2,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "征服天空与太空",
+    "detailedInfo": "航空航天工程研究飞行器和航天器的设计、制造与运行。航空工程涉及飞机、直升机、无人机等大气层内飞行器；航天工程涉及火箭、卫星、空间站等太空飞行器。空气动力学研究飞行器在大气中的受力和运动；推进系统提供飞行动力；材料科学提供轻质高强度的结构材料。中国的C919大飞机、长征火箭、天宫空间站都是航空航天工程的杰出成就。",
+    "keywords": [
+      "航空航天"
+    ],
+    "relatedPoints": [
+      "space-exploration"
+    ]
+  },
+  {
+    "id": "food-science",
+    "title": "食品科学",
+    "icon": "🍎",
+    "spatialScale": -1,
+    "temporalScale": 0,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "从农田到餐桌的科学",
+    "detailedInfo": "食品科学研究食品的加工、保藏、营养和安全。食品加工技术包括干燥、冷冻、发酵、灭菌等，延长食品保质期。食品添加剂改善食品的色、香、味、形，但需要严格控制。食品安全检测技术确保食品无害。营养学研究食物成分与健康的关系。现代食品科学还关注功能性食品、人造肉等前沿领域。食品工业是最大的制造业部门之一。",
+    "keywords": [
+      "食品科学"
+    ],
+    "relatedPoints": [
+      "biotechnology"
+    ]
+  },
+  {
+    "id": "optical-engineering",
+    "title": "光学工程",
+    "icon": "🔭",
+    "spatialScale": -1,
+    "temporalScale": 1,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "光技术的工程应用",
+    "detailedInfo": "光学工程是将光学原理应用于实际工程的学科。光学仪器包括显微镜、望远镜、相机、投影仪等。光学测量技术精度可达纳米级，用于芯片制造检测。激光加工技术可以切割、焊接、打孔各种材料。光电传感器将光信号转换为电信号，应用于自动化检测。显示技术从CRT发展到LCD、OLED，屏幕越来越薄、色彩越来越丰富。光学工程是信息时代的关键技术。",
+    "keywords": [
+      "光学工程"
+    ],
+    "relatedPoints": [
+      "optics"
+    ]
+  },
+  {
+    "id": "probability-statistics",
+    "title": "概率与统计",
+    "icon": "🎲",
+    "spatialScale": 0,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "数学",
+    "description": "从数据中发现规律",
+    "detailedInfo": "概率论研究随机事件发生的可能性，统计学则从数据中提取信息。从抛硬币到天气预报，从民意调查到医学试验，概率统计无处不在。正态分布是最常见的概率分布，描述了大量自然现象。统计推断让我们能够从样本推测总体，是科学研究的核心工具。大数据时代，概率统计更是数据科学的基础。",
+    "keywords": [
+      "概率"
+    ],
+    "relatedPoints": [
+      "algorithm"
+    ]
+  },
+  {
+    "id": "number-theory",
+    "title": "数论基础",
+    "icon": "🔢",
+    "spatialScale": 0,
+    "temporalScale": -2,
+    "applicationScale": 1,
+    "category": "数学",
+    "description": "整数的美妙世界",
+    "detailedInfo": "数论研究整数的性质，被誉为\"数学皇后\"。质数是数论的核心，只能被1和自身整除。欧几里得证明了质数有无穷多个，至今人们仍在寻找更大的质数。哥德巴赫猜想、孪生质数猜想等难题吸引着无数数学家。数论曾经被认为是\"最无用\"的纯数学，却在密码学中找到了重要应用：RSA加密算法依赖大质数分解的困难性。",
+    "keywords": [
+      "质数"
+    ],
+    "relatedPoints": [
+      "algebra"
+    ]
+  },
+  {
+    "id": "graph-theory",
+    "title": "图论",
+    "icon": "🕸️",
+    "spatialScale": 1,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "数学",
+    "description": "网络世界的数学",
+    "detailedInfo": "图论研究由点和线组成的图形，是网络科学的基础。哥尼斯堡七桥问题开创了图论：能否一次走遍七座桥且每座只走一次？欧拉证明了这是不可能的。今天，图论应用广泛：地图导航寻找最短路径，社交网络分析人际关系，互联网搜索引擎分析网页链接。图着色问题、旅行商问题等都是经典的图论难题。",
+    "keywords": [
+      "图论"
+    ],
+    "relatedPoints": [
+      "algorithm"
+    ]
+  },
+  {
+    "id": "complex-analysis",
+    "title": "复变函数",
+    "icon": "🌀",
+    "spatialScale": 0,
+    "temporalScale": -1,
+    "applicationScale": 0,
+    "category": "数学",
+    "description": "复数世界的微积分",
+    "detailedInfo": "复变函数研究复数的函数，复数包含实部和虚部。虽然\"虚数\"听起来很抽象，但复变函数在工程中有广泛应用。交流电路分析、流体力学、量子力学都依赖复数。复数可以让一些计算变得简单：比如旋转可以用复数乘法表示。复变函数的积分理论优美而深刻，是数学分析的重要分支。",
+    "keywords": [
+      "复数"
+    ],
+    "relatedPoints": [
+      "calculus"
+    ]
+  },
+  {
+    "id": "game-theory",
+    "title": "博弈论",
+    "icon": "🎮",
+    "spatialScale": 0,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "数学",
+    "description": "策略与决策的科学",
+    "detailedInfo": "博弈论研究策略互动中的决策问题。囚徒困境是经典案例：两个囚犯各自理性选择，结果却不如合作。\"纳什均衡\"描述了博弈的稳定状态。博弈论应用于经济学、国际关系、进化生物学等领域。拍卖设计、定价策略、政治谈判都可以用博弈论分析。约翰·纳什因博弈论贡献获得诺贝尔经济学奖。",
+    "keywords": [
+      "博弈论"
+    ],
+    "relatedPoints": [
+      "probability-statistics"
+    ]
+  },
+  {
+    "id": "chaos-theory",
+    "title": "混沌理论",
+    "icon": "🦋",
+    "spatialScale": 1,
+    "temporalScale": 1,
+    "applicationScale": 0,
+    "category": "数学",
+    "description": "蝴蝶效应与复杂系统",
+    "detailedInfo": "混沌理论研究看似随机实则确定的现象。\"蝴蝶效应\"形象地说明：蝴蝶扇动翅膀可能引发远方风暴。微小变化可以导致巨大差异，这就是混沌系统的敏感依赖性。天气系统是典型的混沌系统，这就是为什么长期天气预报如此困难。混沌理论还应用于心跳节律、流体湍流、股票市场等复杂系统的分析。",
+    "keywords": [
+      "混沌"
+    ],
+    "relatedPoints": [
+      "fractal"
+    ]
+  },
+  {
+    "id": "golden-ratio",
+    "title": "黄金分割",
+    "icon": "✨",
+    "spatialScale": 0,
+    "temporalScale": -3,
+    "applicationScale": 1,
+    "category": "数学",
+    "description": "自然与艺术之美",
+    "detailedInfo": "'黄金分割比约等于1.618，是最美的比例。古希腊人发现这个比例在建筑和雕塑中具有和谐之美。帕特农神庙、达芬奇的画作都运用了黄金分割。自然界中，向日葵籽的排列、贝壳的螺旋、菠萝的鳞片都呈现黄金比例。斐波那契数列（1",
+    "keywords": [
+      "黄金分割"
+    ],
+    "relatedPoints": [
+      "geometry"
+    ]
+  },
+  {
+    "id": "particle-physics",
+    "title": "粒子物理",
+    "icon": "⚛️",
+    "spatialScale": -3,
+    "temporalScale": 0,
+    "applicationScale": -1,
+    "category": "物理学",
+    "description": "物质的终极构成",
+    "detailedInfo": "粒子物理探索物质的最基本组成。标准模型描述了17种基本粒子：夸克、轻子、玻色子。质子和中子由更小的夸克组成，电子是轻子的一种。希格斯玻色子\"上帝粒子\"赋予其他粒子质量。大型强子对撞机(LHC)是研究粒子物理的大科学装置，粒子在27公里环形隧道中以接近光速碰撞。粒子物理帮助我们理解宇宙的起源和演化。",
+    "keywords": [
+      "粒子物理"
+    ],
+    "relatedPoints": [
+      "atom"
+    ]
+  },
+  {
+    "id": "condensed-matter",
+    "title": "凝聚态物理",
+    "icon": "💎",
+    "spatialScale": -2,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "物理学",
+    "description": "固体与液体的奇妙世界",
+    "detailedInfo": "凝聚态物理研究固体和液体中大量粒子的集体行为。半导体是凝聚态物理最重要的应用，芯片革命由此诞生。超导体在低温下零电阻导电，可用于磁悬浮列车和核磁共振。量子材料展现出奇异的量子效应，可能带来下一代电子器件。液晶、磁性材料、纳米材料都是凝聚态物理的研究对象。这是物理学中最大的分支，也是应用最广泛的领域。",
+    "keywords": [
+      "凝聚态"
+    ],
+    "relatedPoints": [
+      "semiconductor"
+    ]
+  },
+  {
+    "id": "fluid-mechanics",
+    "title": "流体力学",
+    "icon": "🌊",
+    "spatialScale": 1,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "物理学",
+    "description": "流动的奥秘",
+    "detailedInfo": "流体力学研究液体和气体的运动规律。从血液流动到大气环流，从飞机升力到深海洋流，流体力学无处不在。伯努利原理解释了飞机如何获得升力：流速快的地方压强低。层流和湍流是两种不同的流动状态，湍流是物理学最复杂的问题之一。计算流体力学(CFD)用计算机模拟流体运动，应用于汽车设计、天气预报、心血管手术规划。",
+    "keywords": [
+      "流体力学"
+    ],
+    "relatedPoints": [
+      "flight"
+    ]
+  },
+  {
+    "id": "nuclear-physics",
+    "title": "核物理",
+    "icon": "☢️",
+    "spatialScale": -3,
+    "temporalScale": 0,
+    "applicationScale": 1,
+    "category": "物理学",
+    "description": "原子核的能量",
+    "detailedInfo": "核物理研究原子核的结构和变化。核裂变是重原子核分裂，释放巨大能量，应用于核电站和原子弹。核聚变是轻原子核融合，是太阳发光的原理，有望成为未来的清洁能源。放射性是原子核自发衰变，用于医学诊断和治疗、考古测年。核物理还帮助我们理解恒星演化、元素合成等宇宙过程。",
+    "keywords": [
+      "核物理"
+    ],
+    "relatedPoints": [
+      "atom"
+    ]
+  },
+  {
+    "id": "plasma-physics",
+    "title": "等离子体",
+    "icon": "⚡",
+    "spatialScale": 0,
+    "temporalScale": 1,
+    "applicationScale": 1,
+    "category": "物理学",
+    "description": "物质的第四态",
+    "detailedInfo": "等离子体是物质的第四态，由带电粒子组成。宇宙中99%的可见物质都是等离子体：太阳、恒星、星云都是等离子体。霓虹灯、等离子电视、极光也是等离子体现象。核聚变反应需要将氢加热到等离子体状态。等离子体切割技术用于工业加工，等离子体消毒技术用于医疗。等离子体物理是未来能源和空间技术的关键。",
+    "keywords": [
+      "等离子体"
+    ],
+    "relatedPoints": [
+      "nuclear-physics"
+    ]
+  },
+  {
+    "id": "special-relativity",
+    "title": "狭义相对论",
+    "icon": "🚀",
+    "spatialScale": 3,
+    "temporalScale": -1,
+    "applicationScale": 0,
+    "category": "物理学",
+    "description": "光速与时空",
+    "detailedInfo": "狭义相对论是爱因斯坦1905年提出的理论，基于两个原理：光速不变和物理定律在所有惯性系中相同。由此推导出时间膨胀效应：高速运动的时钟变慢。双生子佯谬描述了太空旅行者返回后比地球同胞年轻的现象。质能方程E=mc²揭示了质量是能量的另一种形式。狭义相对论是现代物理学的基石，GPS导航必须考虑其效应。",
+    "keywords": [
+      "狭义相对论"
+    ],
+    "relatedPoints": [
+      "relativity"
+    ]
+  },
+  {
+    "id": "standard-model",
+    "title": "标准模型",
+    "icon": "🔲",
+    "spatialScale": -3,
+    "temporalScale": 0,
+    "applicationScale": -3,
+    "category": "物理学",
+    "description": "粒子物理的终极理论",
+    "detailedInfo": "标准模型是粒子物理的基本理论框架，统一描述了除引力外的三种基本相互作用：电磁力、弱核力、强核力。它包含12种物质粒子（6种夸克、6种轻子）和4种传递力的玻色子，加上希格斯玻色子共17种基本粒子。标准模型成功预言了众多粒子，但仍有未解之谜：暗物质、暗能量、引力如何纳入等，这些是物理学前沿的研究方向。",
+    "keywords": [
+      "标准模型"
+    ],
+    "relatedPoints": [
+      "particle-physics"
+    ]
+  },
+  {
+    "id": "organic-chemistry",
+    "title": "有机化学",
+    "icon": "🧬",
+    "spatialScale": -2,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "化学",
+    "description": "碳的奇妙世界",
+    "detailedInfo": "有机化学研究含碳化合物，碳原子能形成复杂的链状和环状结构。生命体的分子——蛋白质、核酸、碳水化合物——都是有机化合物。药物设计、塑料合成、香料制造都依赖有机化学。有机合成被称为\"分子建筑学\"，化学家可以创造出自然界不存在的分子。诺贝尔奖多次授予有机化学领域的重要发现。",
+    "keywords": [
+      "有机化学"
+    ],
+    "relatedPoints": [
+      "molecule"
+    ]
+  },
+  {
+    "id": "inorganic-chemistry",
+    "title": "无机化学",
+    "icon": "⚗️",
+    "spatialScale": -2,
+    "temporalScale": 0,
+    "applicationScale": 2,
+    "category": "化学",
+    "description": "非碳化合物的世界",
+    "detailedInfo": "无机化学研究除有机化合物以外的所有化合物。金属、矿物、陶瓷、半导体材料都属于无机化学范畴。催化剂大多是无机化合物，用于汽车尾气处理、石油炼制、化肥生产。配位化学研究金属与有机配体的结合，在催化、医药、材料中有重要应用。无机新材料如锂离子电池正极材料，推动了新能源革命。",
+    "keywords": [
+      "无机化学"
+    ],
+    "relatedPoints": [
+      "molecule"
+    ]
+  },
+  {
+    "id": "polymer-chemistry",
+    "title": "高分子化学",
+    "icon": "🔗",
+    "spatialScale": -1,
+    "temporalScale": 0,
+    "applicationScale": 3,
+    "category": "化学",
+    "description": "巨大分子的世界",
+    "detailedInfo": "高分子是由大量小分子连接而成的巨大分子。塑料、橡胶、纤维、蛋白质都是高分子。合成高分子彻底改变了现代生活：聚乙烯用于塑料袋，尼龙用于衣物，聚酯用于饮料瓶。生物高分子如DNA、蛋白质是生命的物质基础。高分子化学家可以设计分子结构，创造具有特定性能的新材料，如可降解塑料、形状记忆材料等。",
+    "keywords": [
+      "高分子"
+    ],
+    "relatedPoints": [
+      "plastic"
+    ]
+  },
+  {
+    "id": "chemical-bonding",
+    "title": "化学键理论",
+    "icon": "⚛️",
+    "spatialScale": -3,
+    "temporalScale": -1,
+    "applicationScale": -2,
+    "category": "化学",
+    "description": "原子如何结合成分子",
+    "detailedInfo": "化学键理论解释原子如何通过电子相互作用形成分子。共价键是原子共享电子对，是最常见的化学键。离子键是正负离子间的静电吸引，如食盐。金属键让金属具有良好的导电性和延展性。氢键、范德华力等分子间作用力虽然较弱，但对生物分子结构至关重要。量子力学为化学键理论提供了深刻的理论基础。",
+    "keywords": [
+      "化学键"
+    ],
+    "relatedPoints": [
+      "atom"
+    ]
+  },
+  {
+    "id": "crystal-chemistry",
+    "title": "晶体化学",
+    "icon": "💎",
+    "spatialScale": -2,
+    "temporalScale": 0,
+    "applicationScale": 1,
+    "category": "化学",
+    "description": "原子的有序排列",
+    "detailedInfo": "晶体化学研究晶体中原子、离子的排列规律。晶体具有规则的几何外形，因为其内部粒子有序排列。钻石、食盐、雪花都是晶体。X射线衍射技术可以测定晶体结构，是发现DNA双螺旋结构的关键技术。晶体缺陷影响材料性能，有时是坏事（影响半导体纯度），有时是好事（赋予宝石色彩）。晶体工程可以设计具有特定功能的新型材料。",
+    "keywords": [
+      "晶体"
+    ],
+    "relatedPoints": [
+      "molecule"
+    ]
+  },
+  {
+    "id": "nuclear-fusion",
+    "title": "核聚变",
+    "icon": "☀️",
+    "spatialScale": -3,
+    "temporalScale": 2,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "终极清洁能源",
+    "detailedInfo": "核聚变是轻原子核融合成重原子核并释放巨大能量的过程，是太阳发光发热的原理。与核裂变相比，核聚变燃料（氢的同位素氘、氚）几乎取之不尽，产物没有放射性废物，是理想的清洁能源。实现可控核聚变需要将燃料加热到上亿度形成等离子体，并用强磁场约束。国际热核聚变实验堆（ITER）是全球最大的人造太阳项目。2025年，中国紧凑型聚变能实验装置（BEST）取得关键突破。科学家预测，2030年前后有望实现核聚变发电演示，本世纪中叶可能实现商业化。",
+    "keywords": [
+      "核聚变"
+    ],
+    "relatedPoints": [
+      "nuclear-energy"
+    ]
+  },
+  {
+    "id": "hydrogen-energy",
+    "title": "氢能",
+    "icon": "💧⚡",
+    "spatialScale": 0,
+    "temporalScale": 2,
+    "applicationScale": 3,
+    "category": "工程学",
+    "description": "21世纪的终极能源",
+    "detailedInfo": "氢能是通过氢气燃烧或燃料电池发电产生的清洁能源，燃烧产物只有水，零碳排放。氢能产业链包括制氢、储氢、运氢、用氢四个环节。绿氢（可再生能源电解水制氢）是最清洁的制氢方式。氢燃料电池汽车续航长、加氢快，是新能源汽车的重要方向。中国氢能产业规模全球第一，燃料电池汽车累计销量近4万辆。氢能还可用于钢铁冶炼、化工生产等重工业脱碳。2025年，国家三部门部署开展氢能综合应用试点，氢能产业进入规模化发展快车道。",
+    "keywords": [
+      "氢能"
+    ],
+    "relatedPoints": [
+      "energy"
+    ]
+  },
+  {
+    "id": "synthetic-biology",
+    "title": "合成生物学",
+    "icon": "🧬🧪",
+    "spatialScale": -2,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "设计和创造新生命系统",
+    "detailedInfo": "合成生物学是生物学与工程学的交叉学科，通过设计和构建新的生物系统来实现特定功能。科学家可以像编写软件一样\"编写\"DNA，让微生物生产药物、燃料、材料。AI正在加速合成生物学的发展，帮助预测蛋白质结构、设计代谢通路。合成生物制造的生物塑料、生物燃料、生物药物正在产业化。2025年，中国生物制造产业规模达1.1万亿元，生物发酵产品产量占全球70%以上。合成生物学被视为\"第三次生物技术革命\"。",
+    "keywords": [
+      "合成生物学"
+    ],
+    "relatedPoints": [
+      "biotechnology"
+    ]
+  },
+  {
+    "id": "6g-communication",
+    "title": "6G通信",
+    "icon": "📡📶",
+    "spatialScale": 3,
+    "temporalScale": 2,
+    "applicationScale": 3,
+    "category": "信息技术",
+    "description": "空天地一体化网络",
+    "detailedInfo": "6G是第六代移动通信技术，预计2030年前后商用。相比5G，6G将实现更快的速度（峰值速率100Gbps）、更低的时延（0.1毫秒）、更广的连接（每平方公里千万级设备）。6G最大的特点是\"空天地一体化\"：地面基站、高空平台、低轨卫星协同组网，实现全球无缝覆盖。6G将支撑元宇宙、全息通信、远程手术等创新应用。中国已在6G关键技术领域开展系统性研发，太赫兹通信、智能超表面等技术取得突破。6G将开启万物智联的新时代。",
+    "keywords": [
+      "6G"
+    ],
+    "relatedPoints": [
+      "telecommunications"
+    ]
+  },
+  {
+    "id": "commercial-spaceflight",
+    "title": "商业航天",
+    "icon": "🚀🌍",
+    "spatialScale": 3,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "开启太空经济新时代",
+    "detailedInfo": "商业航天是由私营企业主导的航天活动，正在改变传统国家主导的航天模式。SpaceX的猎鹰火箭实现可重复使用，大幅降低发射成本；星链计划部署数万颗卫星提供全球互联网服务；星舰火箭瞄准火星移民计划。中国商业航天蓬勃发展，民营火箭成功入轨，卫星互联网纳入新基建。低空经济成为新增长点，无人机物流、空中出租车、太空旅游正在变为现实。2025年被称为\"人形机器人量产元年\"，商业航天与AI、机器人技术融合，推动人类成为\"多行星物种\"。",
+    "keywords": [
+      "商业航天"
+    ],
+    "relatedPoints": [
+      "space-exploration"
+    ]
+  },
+  {
+    "id": "digital-twin",
+    "title": "数字孪生",
+    "icon": "🌐🔄",
+    "spatialScale": 1,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "虚实融合的镜像世界",
+    "detailedInfo": "数字孪生是物理实体在虚拟世界中的数字化镜像，通过传感器实时同步数据，实现虚拟与现实的互动。工厂的数字孪生可以模拟生产流程、优化效率；城市的数字孪生用于交通管理、应急响应；人体的数字孪生辅助医疗诊断、手术规划。数字孪生与元宇宙概念融合，创造持久的虚拟空间。在智能制造领域，数字孪生是工业4.0的核心技术，实现\"先仿真后生产\"。数字孪生让物理世界变得可预测、可优化、可控制。",
+    "keywords": [
+      "数字孪生"
+    ],
+    "relatedPoints": [
+      "virtual-reality"
+    ]
+  },
+  {
+    "id": "collaborative-sensing",
+    "title": "协同感知",
+    "icon": "👁️🔗",
+    "spatialScale": 1,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "万物互联的智慧神经",
+    "detailedInfo": "协同感知技术将分布式传感器、可靠网络和边缘算法结合，实现情境感知和集体决策。在城市交通中，交通信号灯与摄像头、环境传感器协同工作，智能调节车流、减少拥堵。在农业领域，无人机、地面传感器和卫星协同监测作物长势。协同感知的效能远超单个设备，是智慧城市、智能交通、环境监测的核心技术。AI大模型正在提升协同感知的数据处理能力。",
+    "keywords": [
+      "协同感知"
+    ],
+    "relatedPoints": [
+      "iot"
+    ]
+  },
+  {
+    "id": "generative-watermark",
+    "title": "生成式水印",
+    "icon": "🔏🤖",
+    "spatialScale": 0,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "信息技术",
+    "description": "AI内容的防伪印章",
+    "detailedInfo": "生成式水印技术在AI生成的内容中嵌入隐形、不可篡改的标记，帮助验证内容真伪、追溯来源。OpenAI、谷歌、Meta等公司已将此技术整合到平台中。在像素层面，可以在图像中写入\"我来自AI\"的隐形签名，肉眼不可见但计算机可识别。这项技术有助于打击虚假信息、保护知识产权，是建立数字信任的关键技术。随着AI生成内容的爆发式增长，生成式水印将成为数字内容治理的基础设施。",
+    "keywords": [
+      "生成式水印"
+    ],
+    "relatedPoints": [
+      "ai"
+    ]
+  },
+  {
+    "id": "glp1-medicine",
+    "title": "GLP-1类药物",
+    "icon": "💊🧠",
+    "spatialScale": -2,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "神经退行性疾病的新希望",
+    "detailedInfo": "GLP-1受体激动剂最初是治疗糖尿病和肥胖症的创新药物，近期在阿尔茨海默病、帕金森病等神经退行性疾病治疗中展现出令人振奋的前景。它能有效减轻脑部炎症、清除致病性异常蛋白，这两种病理过程是诱发神经退行性疾病的关键因素。中国有超过1000万阿尔茨海默病患者，GLP-1类药物带来突破性治疗选择。这类药物入选世界经济论坛2025年十大新兴技术，技术就绪度最高，有望在未来3-5年显著改善患者生活质量。",
+    "keywords": [
+      "GLP-1"
+    ],
+    "relatedPoints": [
+      "modern-medicine"
+    ]
+  },
+  {
+    "id": "biochemical-sensing",
+    "title": "自主生化传感",
+    "icon": "📊💓",
+    "spatialScale": -2,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "守护健康的电子哨兵",
+    "detailedInfo": "自主生化传感是能全天候自动监测特定生化指标的电子设备，可实时检测疾病标志物、环境污染物、食品安全等。动态血糖仪是成功应用的典范，糖尿病患者通过皮下传感器实时监测血糖，告别频繁采血。新一代生化传感器结合无线传输和自供电技术，可实现真正意义上的实时动态监控。从更年期健康管理到心脏病预警，从水质监测到食品安全检测，自主生化传感为人类健康和安全保驾护航。",
+    "keywords": [
+      "生化传感"
+    ],
+    "relatedPoints": [
+      "iot"
+    ]
+  },
+  {
+    "id": "structural-battery",
+    "title": "结构电池复合材料",
+    "icon": "🔋🏗️",
+    "spatialScale": 0,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "工程学",
+    "description": "储能与承重一体化",
+    "detailedInfo": "结构电池复合材料将结构支撑与能源存储功能融为一体，让汽车车身、飞机机翼本身成为电池。这种材料既能承受机械载荷，又能存储和释放电能，大大减轻重量、提升续航。电动汽车使用结构电池可增加续航里程20%以上。航空航天领域对减重需求迫切，结构电池是理想解决方案。这项技术入选世界经济论坛2025年十大新兴技术，代表了材料科学与能源技术的融合创新，将推动交通工具革命性变革。",
+    "keywords": [
+      "结构电池"
+    ],
+    "relatedPoints": [
+      "materials"
+    ]
+  },
+  {
+    "id": "osmotic-power",
+    "title": "渗透能发电",
+    "icon": "🌊⚡",
+    "spatialScale": 1,
+    "temporalScale": 2,
+    "applicationScale": 1,
+    "category": "工程学",
+    "description": "海水盐差发电",
+    "detailedInfo": "渗透能发电利用海水和淡水之间的盐度差产生电能，是一种清洁可再生的新型能源。当淡水通过半透膜与海水接触时，渗透压差可以驱动涡轮发电。全球河流入海口的理论渗透能储量巨大，相当于数千座核电站的发电能力。新型膜材料和纳米技术的突破正在提升渗透能发电的效率。挪威、荷兰等国已建设示范电站。渗透能发电稳定可靠、不受天气影响，是海洋能源开发的重要方向。",
+    "keywords": [
+      "渗透能"
+    ],
+    "relatedPoints": [
+      "energy"
+    ]
+  },
+  {
+    "id": "space-colonization",
+    "title": "太空移民",
+    "icon": "🚀🌙",
+    "spatialScale": 3,
+    "temporalScale": 3,
+    "applicationScale": -1,
+    "category": "天文学",
+    "description": "人类成为多行星物种",
+    "detailedInfo": "太空移民是人类在地球之外的星球建立永久居住地的宏伟计划。火星是最具可行性的目标：有稀薄大气、存在水冰、昼夜周期接近地球。SpaceX的星舰火箭正在为实现这一目标加速研发，计划在2030年代将首批人类送上火星。月球基地是太空移民的跳板，NASA的阿尔忒弥斯计划正在建设月球空间站。太空移民面临辐射防护、生命维持、心理适应等巨大挑战。如果成功，人类将不再被束缚于单一星球，文明的延续将更有保障。",
+    "keywords": [
+      "太空移民"
+    ],
+    "relatedPoints": [
+      "commercial-spaceflight"
+    ]
+  },
+  {
+    "id": "artificial-organ",
+    "title": "人造器官",
+    "icon": "🫀🔧",
+    "spatialScale": -1,
+    "temporalScale": 2,
+    "applicationScale": 2,
+    "category": "生命科学",
+    "description": "实验室培育的替代器官",
+    "detailedInfo": "人造器官是利用生物工程、3D打印、干细胞技术在实验室培育的功能性器官。人工心脏、人工肾脏、人工肝脏等技术日趋成熟，已有患者植入人工心脏并存活多年。3D生物打印技术可以打印出具有血管网络的组织结构。干细胞技术让医生可以用患者自身细胞培育器官，避免免疫排斥。人造器官有望解决器官移植短缺问题，每年拯救数百万等待器官移植的患者。这项技术正在从实验室走向临床应用。",
+    "keywords": [
+      "人造器官"
+    ],
+    "relatedPoints": [
+      "biotechnology"
+    ]
+  },
+  {
+    "id": "anti-aging",
+    "title": "抗衰老技术",
+    "icon": "⏳🧬",
+    "spatialScale": -2,
+    "temporalScale": 2,
+    "applicationScale": 1,
+    "category": "生命科学",
+    "description": "延长人类健康寿命",
+    "detailedInfo": "抗衰老技术研究如何延缓、停止甚至逆转衰老过程。衰老的分子机制包括端粒缩短、表观遗传变化、蛋白质错误折叠等。科学家发现，通过清除衰老细胞、激活长寿基因、补充NAD+等方法，可以延长实验动物的寿命和健康期。雷帕霉素、二甲双胍等药物正在进行人体抗衰老试验。基因编辑技术可能修复导致衰老的基因缺陷。抗衰老技术的终极目标是让人类健康地活到100岁以上，甚至突破寿命极限。",
+    "keywords": [
+      "抗衰老"
+    ],
+    "relatedPoints": [
+      "biotechnology"
+    ]
+  }
+]

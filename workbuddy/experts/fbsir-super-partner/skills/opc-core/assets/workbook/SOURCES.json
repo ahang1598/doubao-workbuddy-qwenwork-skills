@@ -1,0 +1,22 @@
+[
+  {
+    "name": "openpyxl",
+    "version": "3.1.5",
+    "file": "openpyxl-3.1.5-py2.py3-none-any.whl",
+    "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "source": "https://pypi.org/project/openpyxl/3.1.5/",
+    "licenseFiles": [
+      "openpyxl-3.1.5.dist-info/LICENCE.rst"
+    ]
+  },
+  {
+    "name": "et-xmlfile",
+    "version": "2.0.0",
+    "file": "et_xmlfile-2.0.0-py3-none-any.whl",
+    "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "source": "https://pypi.org/project/et-xmlfile/2.0.0/",
+    "licenseFiles": [
+      "et_xmlfile-2.0.0.dist-info/LICENCE.rst"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "name": "民事诉讼可视化",
+  "name_en": "civil-litigation-visualization",
+  "description": "将事实材料、关系说明、攻防策略或数据信息，自动判断最合适的图表类型并输出可直接渲染的Mermaid图表或Markdown结构化表格，支持证据锚点绑定、断点矛盾识别和受众差异化适配。",
+  "version": "2.5.0",
+  "blueprint": "bp-fact-evidence-organization-v1",
+  "risk_level": "L1",
+  "release_level": "LIMITED",
+  "knowledge_cutoff": "2026-06-17",
+  "created": "2026-04-24",
+  "author": "深圳法大大网络科技有限公司",
+  "target_users": ["执业律师", "律师助理", "法务人员"],
+  "applicable_scope": {
+    "jurisdiction": "中华人民共和国",
+    "practice_area": "民商事诉讼",
+    "case_types": ["合同纠纷", "侵权纠纷", "公司纠纷", "劳动争议", "房产纠纷"]
+  },
+  "output_types": ["html", "mermaid", "markdown", "json"],
+  "legal_basis": [
+    "民事诉讼法第66-73条（证据种类与举证）",
+    "民事诉讼法第144条（证据保全）",
+    "民诉法解释第104-106条（证据审核认定）",
+    "民事诉讼证据规定第85-88条（证明力大小）"
+  ],
+  "governance": {
+    "risk_level": "L1",
+    "degrade_mechanism": "SOFT_DEGRADED",
+    "legal_review_required": false
+  },
+  "files": [
+    "SKILL.md",
+    "meta/manifest.json",
+    "meta/dependencies.md",
+    "meta/known-limitations.md",
+    "references/input-spec.md",
+    "references/output-spec.md",
+    "references/workflow-detail.md",
+    "references/legal-references.md",
+    "references/html-format-spec.md",
+    "rules/chart-selection-rules.md",
+    "rules/mermaid-style-rules.md",
+    "rules/mermaid-color-mapping.md",
+    "rules/evidence-strength-framework.md",
+    "rules/template-enforcement-rules.md",
+    "templates/README.md",
+    "templates/chart-templates.md",
+    "templates/components/README.md",
+    "templates/components/c01-basic-table.md",
+    "templates/components/c09-timeline.md",
+    "templates/components/c12-risk-matrix.md",
+    "templates/components/c13-flow-chart.md",
+    "templates/components/c15-evidence-chain.md",
+    "templates/components/c16-fact-evidence-map.md",
+    "templates/components/c17-subject-relation.md",
+    "assets/html-template.html",
+    "scripts/mermaid-color-validator.py"
+  ]
+}

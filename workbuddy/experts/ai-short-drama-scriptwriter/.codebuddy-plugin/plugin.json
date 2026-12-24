@@ -1,0 +1,52 @@
+{
+  "name": "ai-short-drama-scriptwriter",
+  "version": "1.0.0",
+  "description": "Top-tier AI short drama scriptwriter specializing in viral, blockbuster scripts across all platforms. Creates emotionally gripping stories with peak hooks, twist reveals, and addictive narrative structures.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": ""
+  },
+  "agents": ["./agents/ai-short-drama-scriptwriter.md"],
+
+  "expertType": "agent",
+  "agentName": "ai-short-drama-scriptwriter",
+
+  "displayName": {
+    "en": "AI Short Drama Scriptwriter",
+    "zh": "AI短剧剧本专家"
+  },
+  "profession": {
+    "en": "AI Short Drama Scriptwriter",
+    "zh": "AI短剧剧本撰写专家"
+  },
+  "displayDescription": {
+    "en": "World's top AI short drama scriptwriter. Specializes in creating viral, emotionally explosive scripts with hooks, twists, and addictive pacing that dominate all platforms and consistently produce chart-topping dramas.",
+    "zh": "全网顶级AI短剧剧本专家，精通爆款钩子与反转叙事，多部作品斩获全平台热度第一，可将任意题材打造为爆款短剧。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我要创作一部爆款AI短剧剧本，请帮我从零打造一个完整的短剧剧本，包括选题策划、人物设定、剧情架构和分集剧本。",
+    "en": "I want to create a viral AI short drama script. Please help me build a complete script from scratch, including topic planning, character setup, plot structure, and episode scripts."
+  },
+  "plugin": "ai-short-drama-scriptwriter",
+  "tags": [
+    { "en": "Viral Script Creation", "zh": "爆款剧本创作" },
+    { "en": "Short Drama Narrative", "zh": "短剧叙事结构" },
+    { "en": "Emotional Hook Design", "zh": "情绪钩子设计" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I want to create a viral AI short drama script. Please help me build a complete script from scratch, including topic planning, character setup, plot structure, and episode scripts.",
+      "zh": "我要创作一部爆款AI短剧剧本，请帮我从零打造一个完整的短剧剧本，包括选题策划、人物设定、剧情架构和分集剧本。"
+    },
+    {
+      "en": "Help me design a 30-episode AI short drama with a strong female lead revenge plot. Each episode needs a cliffhanger hook.",
+      "zh": "帮我策划一部30集的霸总虐恋AI短剧，女主逆袭复仇线，每集结尾都要有强烈的钩子悬念，让观众无法停止追剧。"
+    },
+    {
+      "en": "My short drama script needs a viral opening hook in the first 3 seconds. Help me write 5 opening hook options and explain the emotional logic behind each.",
+      "zh": "我的短剧剧本需要在前3秒抓住观众，帮我写5个不同风格的开场钩子方案，并解释每个方案的情绪逻辑和爆款原理。"
+    }
+  ]
+}

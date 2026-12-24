@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "brand-promo-video-generator",
+  "源压缩包SHA256": "74979e04f384f732d4f07ddbe6195b17fe1a4674147bdf1e6a3319bbdb95ca3b",
+  "原文章节": {
+    "brand-promo-video-generator/SKILL.md": "---\nname: brand-promo-video-generator\ndescription: 将已授权品牌标识、产品图、界面截图、官网素材或清晰创意制作成新品、网站、App、小店或社交推广短片，包含品牌事实、故事脊柱、精确节拍、图像锚、视频和可选声音。适用于快速宣传素材；不用于虚构产品功能、仿造未授权标识或长篇剧情片。\n---\n\n# Brand Promo Video Generator\n\n从简报直接生成一条清晰、好看、可展示的品牌宣传短片，只使用 Kling 原生能力。\n\n## 输入与事实\n\n确认品牌/项目、推广对象、受众、平台、时长、画幅、核心信息、CTA、语言、声音和提供资产。URL 不能直接作为生成输入，请用户上传关键截图。\n\nLogo、产品、UI、功能、数字和口号必须来自授权资产或用户明确陈述。缺素材时可做原创概念品牌，但要标注概念性质。\n\n## 故事脊柱\n\n- 软件/AI：意图 → 能力 → 执行 → 可见结果 → 品牌收束。\n- 实体产品：Hero → 交互 → 功能/材质 → 场景 → 结果 → 品牌收束。\n- 服务/项目：问题 → 方法 → 证据 → 成果 → 承诺。\n\n每个节拍只做一个主动作，文字停留必须足够阅读。\n\n## 工作流\n\n1. 建立品牌事实表、来源角色和禁改项。\n2. 选择故事脊柱，写逐秒节拍：主体、动作、资产、证明、文案、转场和声音。\n3. 需要首帧、Hero 或 End Card 时调用 image_to_image 或 text_to_image。\n4. 有单张锚图调用 image_to_video，填写 asset_name、task_type: image_to_video、input_image 和 prompt；多张参考改用 multi_image_to_video 与 reference_images。无锚图调用 text_to_video，填写 asset_name、prompt，并按旁白/音乐/环境声需求显式设置 enable_audio。未指定且非能力所需时省略模型；4.0 图生视频不传 enable_audio。\n5. READY 后展示并检查 Logo、产品/UI、事实、节奏、文案、CTA、声音和品牌一致性。\n\n## 完成标准\n\n开头说明推广对象，中段提供可见价值，结尾回收品牌与 CTA；身份资产无漂移，成片 READY 并已展示。\n"
+  },
+  "原文章节SHA256": {
+    "brand-promo-video-generator/SKILL.md": "e7451ef944eeccce334b65c25b6c9ebe162d5e6caa247eff5397fbf4e1609c4e"
+  }
+}

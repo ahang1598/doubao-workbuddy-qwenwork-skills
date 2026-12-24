@@ -1,0 +1,137 @@
+{
+  "_scene": "动漫杂志海报 / Anime magazine poster",
+  "_usage": "先由 local-txt2img 生成 bg.png 放到同目录，再执行 compose；或把 background 换成纯色。",
+  "output": "anime-magazine.png",
+  "size": [
+    1242,
+    1656
+  ],
+  "canvas_color": "#101018",
+  "keep_original": true,
+  "background": {
+    "image": "bg.png",
+    "fit": "cover",
+    "focus_x": 0.5,
+    "focus_y": 0.35
+  },
+  "elements": [
+    {
+      "type": "gradient",
+      "from": "#0B0B16CC",
+      "to": "#0B0B1600",
+      "direction": "vertical",
+      "box": [
+        0,
+        0.35,
+        1,
+        0.65
+      ],
+      "id": "gradient-0"
+    },
+    {
+      "type": "text",
+      "text": "ANIME VISION",
+      "x": 0.08,
+      "y": 0.075,
+      "w": 0.84,
+      "size": 56,
+      "font": "Arial",
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "left",
+      "letter_spacing": 6,
+      "id": "text-1"
+    },
+    {
+      "type": "text",
+      "text": "2026 春季号",
+      "x": 0.08,
+      "y": 0.125,
+      "w": 0.84,
+      "size": 30,
+      "font": "微软雅黑",
+      "color": "#9FE8FF",
+      "align": "left",
+      "letter_spacing": 4,
+      "id": "text-2"
+    },
+    {
+      "type": "line",
+      "x": 0.08,
+      "y": 0.175,
+      "x2": 0.92,
+      "y2": 0.175,
+      "color": "#9FE8FF",
+      "width": 3,
+      "id": "line-3"
+    },
+    {
+      "type": "text",
+      "text": "星海列车\n与不会再来的夏天",
+      "x": 0.08,
+      "y": 0.66,
+      "w": 0.84,
+      "max_width": 0.84,
+      "size": 96,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "left",
+      "line_height": 1.18,
+      "shadow": {
+        "offset": 4,
+        "blur": 12,
+        "color": "#00000099"
+      },
+      "id": "title"
+    },
+    {
+      "type": "text",
+      "text": "独家专访 · 作画监督手记 · 新番前瞻",
+      "x": 0.08,
+      "y": 0.8,
+      "w": 0.84,
+      "size": 34,
+      "font": "微软雅黑",
+      "color": "#E6E6F0",
+      "align": "left",
+      "id": "text-5"
+    },
+    {
+      "type": "rect",
+      "x": 0.08,
+      "y": 0.885,
+      "w": 0.3,
+      "h": 0.048,
+      "radius": 8,
+      "fill": "#FF3D7F",
+      "id": "rect-6"
+    },
+    {
+      "type": "text",
+      "text": "本期封面特辑",
+      "x": 0.08,
+      "y": 0.891,
+      "w": 0.3,
+      "size": 26,
+      "font": "微软雅黑",
+      "color": "#FFFFFF",
+      "align": "center",
+      "id": "text-7",
+      "anchor": "lt"
+    },
+    {
+      "type": "text",
+      "text": "出版信息（由用户提供）",
+      "x": 0.08,
+      "y": 0.94,
+      "w": 0.84,
+      "size": 24,
+      "font": "微软雅黑",
+      "color": "#B9B9CC",
+      "align": "left",
+      "id": "text-8"
+    }
+  ],
+  "dpi": 96
+}

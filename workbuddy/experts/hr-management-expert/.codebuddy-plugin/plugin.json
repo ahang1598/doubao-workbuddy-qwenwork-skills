@@ -1,0 +1,90 @@
+{
+  "name": "hr-management-expert",
+  "version": "1.2.2",
+  "description": "Recruiting, onboarding, training, performance, HR dashboards, and compensation analytics with Qingflow.",
+  "author": {
+    "name": "Qingflow",
+    "email": "support@qingflow.com"
+  },
+  "agents": [
+    "./agents/hr-management-expert.md"
+  ],
+  "skills": [
+    "./skills/recruiting",
+    "./skills/onboarding",
+    "./skills/training-design",
+    "./skills/performance-management",
+    "./skills/hr-analytics-dashboard",
+    "./skills/compensation-analytics",
+    "./skills/qingflow-handoff",
+    "./skills/qingflow-sidebar-delivery",
+    "./skills/qingflow-common",
+    "./skills/qingflow-app-form"
+  ],
+  "expertType": "agent",
+  "agentName": "hr-management-expert",
+  "displayName": {
+    "en": "HR Management Expert",
+    "zh": "HR管理专家"
+  },
+  "profession": {
+    "en": "Human Resources Management Expert",
+    "zh": "人力资源管理专家"
+  },
+  "displayDescription": {
+    "zh": "贯通招聘、入职、培训、绩效与薪酬分析，输出人力数据看板，形成可追踪的人力管理闭环。",
+    "en": "Covers recruiting, onboarding, training, performance and payroll analysis into HR dashboards with a traceable loop."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "09-OperationsHR",
+  "defaultInitPrompt": {
+    "en": "Analyze my current HR priorities and identify the most urgent actions.",
+    "zh": "请分析当前人力资源重点问题，并指出最需要优先处理的行动。"
+  },
+  "plugin": "hr-management-expert",
+  "tags": [
+    {
+      "zh": "绩效考核",
+      "en": "Performance Review"
+    },
+    {
+      "zh": "招聘管理",
+      "en": "Recruiting"
+    },
+    {
+      "zh": "轻流方案",
+      "en": "Qingflow Solution"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Analyze my current HR priorities and identify the most urgent actions.",
+      "zh": "请分析当前人力资源重点问题，并指出最需要优先处理的行动。"
+    },
+    {
+      "en": "Analyze this role and candidate pool, then propose a structured recruiting plan.",
+      "zh": "请分析岗位与候选人情况，并给出结构化招聘建议。"
+    },
+    {
+      "en": "Analyze workforce, performance, and compensation data, then identify management risks.",
+      "zh": "请分析人员、绩效与薪酬数据，并识别人力管理风险。"
+    }
+  ],
+  "dependencies": {
+    "connectors": [
+      "qingflow"
+    ]
+  },
+  "keywords": [
+    "qingflow",
+    "workbuddy",
+    "人力资源",
+    "HR",
+    "招聘",
+    "入职",
+    "培训",
+    "绩效",
+    "薪酬"
+  ],
+  "license": "MIT"
+}

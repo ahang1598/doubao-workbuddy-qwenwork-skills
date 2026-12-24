@@ -1,0 +1,120 @@
+{
+  "type_id": "T15",
+  "type_name": "通知有专门知识的人出庭申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "expert_name",
+    "expert_qualifications",
+    "expert_purpose"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "申请通知有专门知识的人{expert_name}（工作单位：{expert_workplace}，职称/资质：{expert_qualifications}）出庭，就{expert_purpose}提出意见。",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、案由）",
+    "2. 涉及的专业问题或鉴定意见概述",
+    "3. 有专门知识的人的基本信息（姓名、专业资质、工作单位）",
+    "4. 出庭就鉴定意见/专业问题提出意见的具体内容",
+    "5. 该人具备相关专业知识资质的说明"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第八十二条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——有专门知识的人出庭就专业问题提出意见的权利"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第一百二十二条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "程序依据——申请程序和费用承担"
+    }
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "举证期限届满前提出",
+      "deadline_rule": "以法院指定的举证期限为准",
+      "consequence": "逾期可能被法院驳回"
+    },
+    {
+      "constraint": "人数限制",
+      "deadline_rule": "当事人可以申请一至二名具有专门知识的人出庭",
+      "consequence": "超过两人法院可能不予准许"
+    },
+    {
+      "constraint": "费用承担",
+      "deadline_rule": "相关费用由提出申请的当事人负担",
+      "consequence": "需自行承担出庭相关费用"
+    }
+  ],
+  "hard_reject_conditions": [],
+  "script_calls": [],
+  "expert_purpose_options": [
+    {
+      "purpose": "对鉴定意见进行质证",
+      "description": "就鉴定人的资质、鉴定程序、鉴定方法等提出专业意见"
+    },
+    {
+      "purpose": "对专业问题提出意见",
+      "description": "就案件涉及的专门性问题（非鉴定事项）提出专业分析意见"
+    }
+  ],
+  "required_risks": [
+    {
+      "level": "L2",
+      "type": "举证期限风险",
+      "description": "需在举证期限届满前提出申请"
+    },
+    {
+      "level": "L2",
+      "type": "资质审查风险",
+      "description": "有专门知识的人的专业资质可能被对方质疑"
+    },
+    {
+      "level": "L1",
+      "type": "意见效力风险",
+      "description": "具有专门知识的人在法庭上的意见视为当事人的陈述，证明力有限"
+    },
+    {
+      "level": "L1",
+      "type": "费用风险",
+      "description": "相关费用由提出申请的当事人负担"
+    }
+  ],
+  "required_materials": [
+    {"name": "通知有专门知识的人出庭申请书原件", "quantity": "1份"},
+    {"name": "有专门知识的人的资质证明", "quantity": "学历证书、职称证书、执业证书等"}
+  ],
+  "optional_materials": [
+    {"name": "有专门知识的人的书面意见初稿", "note": "提前准备拟在庭审中发表的专业意见"},
+    {"name": "相关领域的学术论文或专著", "note": "增强专家的专业权威性"}
+  ],
+  "missing_items_prompts": [
+    "□ 有专门知识的人姓名",
+    "□ 专业资质信息（学历/职称/执业资格/工作单位）",
+    "□ 出庭目的（对鉴定意见质证/对专业问题提出意见）",
+    "□ 涉及的鉴定意见或专业问题概述",
+    "□ 举证期限届满日期",
+    "⚠️ 限1-2名（超过两人法院可能不予准许）"
+  ],
+  "must_review_conditions": [
+    "涉及多个鉴定意见需要交叉质证时",
+    "专业问题超出常见专业领域时",
+    "对方也申请了有专门知识的人出庭时"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第八十二条以及《最高人民法院关于适用〈民事诉讼法〉的解释》第一百二十二条制定，供当事人在举证期限届满前，向人民法院申请通知有专门知识的人出庭用。当事人可以申请一至二名具有专门知识的人出庭，代表当事人对鉴定意见进行质证，或者对案件事实所涉及的专业问题提出意见。具有专门知识的人在法庭上就专业问题提出的意见，视为当事人的陈述。"
+}

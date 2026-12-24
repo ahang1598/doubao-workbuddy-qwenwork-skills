@@ -1,0 +1,174 @@
+<h1>民事起诉状</h1>
+<p style="text-align:center">（船舶碰撞损害责任纠纷）</p>
+<table>
+    <tbody>
+        <tr>
+            <th colspan="2" rowspan="1"><span style="font-size:10.5px"><strong>说明：</strong></span><br/><span style="font-size:10.5px"><strong>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</strong></span><br/><span style="font-size:10.5px"><strong>1.起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</strong></span><br/><span style="font-size:10.5px"><strong>2.本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</strong></span><br/><span style="font-size:10.5px"><strong>3.本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本表中勾选项可以在对应项打"√"；您认为另有重要内容需要列明的，可以另附页填写。</strong></span><br/><span style="font-size:10.5px"><strong>4.本表word电子版填写时，相关栏目可复制粘贴或扩容，但不得改变要素内容、格式设置。例如，多原告、多被告或多委托诉讼代理人等情况，可根据实际情况复制粘贴；需填写文字较多时，可根据实际对栏目进行扩容等。</strong></span><br/><span style="font-size:10.5px"><strong>★特别提示★</strong></span><br/><span style="font-size:10.5px"><strong>诉讼参加人应遵守诚信原则如实认真填写表格。</strong></span><br/><span style="font-size:10.5px"><strong>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法追究责任。</strong></span></th>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>当事人信息</strong></u></span></td>
+        </tr>
+        <!-- {{#each plaintiffs}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>原告</u></span><br/><span style="font-size:10.5px"><u>（自然人）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u> 女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期：${birth_year} 年 ${birth_month} 月 ${birth_day} 日                         民族：${nationality}</u></span><span style="font-size:10.5px"><u>工作单位：${work_unit}                       职务：${duty}                               联系电话：${phone}</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）：${address}</u></span><span style="font-size:10.5px"><u>经常居住地：${residence}</u></span><span style="font-size:10.5px"><u>证件类型：${id_type}</u></span><span style="font-size:10.5px"><u>证件号码：${id_number}</u></span><span style="font-size:10.5px"><u>身份：船舶所有人${ship_identity_owner_checked}    光船承租人${ship_identity_charterer_checked}    船舶保险人${ship_identity_insurer_checked}    其他<u>${ship_identity_other}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男</u></span><span style="font-size:10.5px"><u> 女</u></span><span style="font-size:10.5px"><u>出生日期：                年         月         日                         民族：</u></span><span style="font-size:10.5px"><u>工作单位：                       职务：                               联系电话：</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）：</u></span><span style="font-size:10.5px"><u>经常居住地：</u></span><span style="font-size:10.5px"><u>证件类型：</u></span><span style="font-size:10.5px"><u>证件号码：</u></span><span style="font-size:10.5px"><u>身份：船舶所有人□    光船承租人□    船舶保险人□    其他<u>                     </u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>原告</u></span><br/><span style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span style="font-size:10.5px"><u>注册地 / 登记地：${reg_address}</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：${legal_rep}      职务：${legal_rep_duty}      联系电话：${legal_rep_phone}</u></span><span style="font-size:10.5px"><u>统一社会信用代码：${uscc}</u></span><span style="font-size:10.5px"><u>类型：${entity_type_checked}</u></span><span style="font-size:10.5px"><u>所有制性质：${ownership_checked}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>名称：</u></span><span style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span style="font-size:10.5px"><u>注册地 / 登记地：</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：             职务：       联系电话：</u></span><span style="font-size:10.5px"><u>统一社会信用代码：</u></span><span style="font-size:10.5px"><u>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span><u>                </u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>原告</u></span><br/><span style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>外资情况：有${foreign_investment_has_checked}</u></span><span style="font-size:10.5px"><u>${foreign_investment_type_checked}    其他形式<u>${foreign_investment_other}</u></u></span><span style="font-size:10.5px"><u>无${foreign_investment_no_checked}</u></span><span style="font-size:10.5px"><u>身份：船舶所有人${ship_identity_legal_owner_checked}    光船承租人${ship_identity_legal_charterer_checked}    船舶保险人${ship_identity_legal_insurer_checked}    其他<u>${ship_identity_legal_other}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>外资情况：有□</u></span><span style="font-size:10.5px"><u>中外合资经营企业□    中外合作经营企业□ 外商独资企业□    其他形式<u>                     </u></u></span><span style="font-size:10.5px"><u>无□</u></span><span style="font-size:10.5px"><u>身份：船舶所有人□    光船承租人□    船舶保险人□    其他<u>                     </u></span><!-- {{/if}} --></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each agents}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>委托诉讼代理人</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${has_agent_checked}</u></span><span style="font-size:10.5px"><u>  姓名：${name}</u></span><span style="font-size:10.5px"><u>  单位：${unit}               职务：${duty}                  联系电话：${phone}</u></span><span style="font-size:10.5px"><u>  代理权限：一般授权${authority_general_checked}    特别授权${authority_special_checked} <u>${authority_detail_1}</u><u>${authority_detail_2}</u></u></span><span style="font-size:10.5px"><u>无${no_agent_checked}</u></span></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each defendants}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>被告</u></span><br/><span style="font-size:10.5px"><u>（自然人）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u> 女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期：           年       月        日             民族：${nationality}</u></span><span style="font-size:10.5px"><u>工作单位：${work_unit}               职务：${duty}                      联系电话：${phone}</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）：${address}</u></span><span style="font-size:10.5px"><u>经常居住地：${residence}</u></span><span style="font-size:10.5px"><u>证件类型：${id_type}</u></span><span style="font-size:10.5px"><u>证件号码：${id_number}</u></span><span style="font-size:10.5px"><u>身份：船舶所有人${ship_identity_owner_checked}   光船承租人${ship_identity_charterer_checked}   船舶保险人${ship_identity_insurer_checked}   其他<u>${ship_identity_other}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男</u></span><span style="font-size:10.5px"><u> 女</u></span><span style="font-size:10.5px"><u>出生日期：           年       月        日             民族：</u></span><span style="font-size:10.5px"><u>工作单位：               职务：                      联系电话：</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）：</u></span><span style="font-size:10.5px"><u>经常居住地：</u></span><span style="font-size:10.5px"><u>证件类型：</u></span><span style="font-size:10.5px"><u>证件号码：</u></span><span style="font-size:10.5px"><u>身份：船舶所有人□   光船承租人□   船舶保险人□   其他<u>                 </u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>被告</u></span><br/><span style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span style="font-size:10.5px"><u>注册地 / 登记地：${reg_address}</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：${legal_rep}     职务：${legal_rep_duty}     联系电话：${legal_rep_phone}</u></span><span style="font-size:10.5px"><u>统一社会信用代码：${uscc}</u></span><span style="font-size:10.5px"><u>类型：${entity_type_checked}</u></span><span style="font-size:10.5px"><u>所有制性质：${ownership_checked}</u></span><span style="font-size:10.5px"><u>外资情况：有${foreign_investment_has_checked}</u></span><span style="font-size:10.5px"><u>${foreign_investment_type_checked}</u></span><span style="font-size:10.5px"><u>其他形式<u>${foreign_investment_other_1}</u><u>${foreign_investment_other_2}</u></u></span><span style="font-size:10.5px"><u>无${foreign_investment_no_checked}</u></span><span style="font-size:10.5px"><u>身份：船舶所有人${ship_identity_legal_owner_checked}   光船承租人${ship_identity_legal_charterer_checked}   船舶保险人${ship_identity_legal_insurer_checked}   其他<u>${ship_identity_legal_other}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>名称：</u></span><span style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span style="font-size:10.5px"><u>注册地 / 登记地：</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：        职务：     联系电话：</u></span><span style="font-size:10.5px"><u>统一社会信用代码：</u></span><span style="font-size:10.5px"><u>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span><u>                </u></u></span><span style="font-size:10.5px"><u>外资情况：有□</u></span><span style="font-size:10.5px"><u>中外合资经营企业□   中外合作经营企业□</u></span><span style="font-size:10.5px"><u>外商独资企业□   其他形式<u>         </u><u>        </u></u></span><span style="font-size:10.5px"><u>无□</u></span><span style="font-size:10.5px"><u>身份：船舶所有人□   光船承租人□   船舶保险人□   其他<u>                 </u></span><!-- {{/if}} --></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each third_parties}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>第三人</u></span><br/><span style="font-size:10.5px"><u>（自然人）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u> 女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期：           年       月        日             民族：${nationality}</u></span><span style="font-size:10.5px"><u>工作单位：${work_unit}               职务：${duty}                      联系电话：${phone}</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）：${address}</u></span><span style="font-size:10.5px"><u>经常居住地：${residence}</u></span><span style="font-size:10.5px"><u>证件类型：${id_type}</u></span><span style="font-size:10.5px"><u>证件号码：${id_number}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男</u></span><span style="font-size:10.5px"><u> 女</u></span><span style="font-size:10.5px"><u>出生日期：           年       月        日             民族：</u></span><span style="font-size:10.5px"><u>工作单位：               职务：                      联系电话：</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）：</u></span><span style="font-size:10.5px"><u>经常居住地：</u></span><span style="font-size:10.5px"><u>证件类型：</u></span><span style="font-size:10.5px"><u>证件号码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>第三人</u></span><br/><span style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span style="font-size:10.5px"><u>注册地 / 登记地：${reg_address}</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：${legal_rep}     联系电话：${legal_rep_phone}</u></span><span style="font-size:10.5px"><u>统一社会信用代码：${uscc}</u></span><span style="font-size:10.5px"><u>类型：${entity_type_checked}</u></span><span style="font-size:10.5px"><u>所有制性质：${ownership_checked}</u></span><span style="font-size:10.5px"><u>外资情况：有${foreign_investment_has_checked}</u></span><span style="font-size:10.5px"><u>${foreign_investment_type_checked}</u></span><span style="font-size:10.5px"><u>外商独资企业□   其他形式<u>${foreign_investment_other_1}</u><u>${foreign_investment_other_2}</u></u></span><span style="font-size:10.5px"><u>无${foreign_investment_no_checked}</u></span><!-- {{else}} --><span style="font-size:10.5px"><u>名称：</u></span><span style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span style="font-size:10.5px"><u>注册地 / 登记地：</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：        联系电话：</u></span><span style="font-size:10.5px"><u>统一社会信用代码：</u></span><span style="font-size:10.5px"><u>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span><u>                </u></u></span><span style="font-size:10.5px"><u>外资情况：有□</u></span><span style="font-size:10.5px"><u>中外合资经营企业□   中外合作经营企业□</u></span><span style="font-size:10.5px"><u>外商独资企业□   其他形式<u>         </u><u>        </u></u></span><span style="font-size:10.5px"><u>无□</u></span><!-- {{/if}} --></td>
+        </tr>
+        <!-- {{/each}} -->
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>诉讼请求</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><span style="text-align:justify">1. 是否主张船舶价值损<br/>失（含修理费等）及 利息</span></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_ship_value_loss_yes_checked}${claim_ship_value_loss_no_checked}</u></span><span style="font-size:10.5px"><u>损失项目及金额：${claim_ship_value_loss_amount} 元（人民币，下同；如外币需特别注明）截至 ${claim_ship_value_interest_year} 年</u></span><span style="font-size:10.5px"><u>月${claim_ship_value_interest_month} 日止，欠利息 ${claim_ship_value_interest_amount} 元；</u></span><span style="font-size:10.5px"><u>计算方式：${claim_ship_value_calc_method}</u></span><span style="font-size:10.5px"><u>是否请求支付至实际清偿之日止：${claim_ship_value_until_yes_checked}${claim_ship_value_until_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify">2. 是否主张船上财产损<br/>失（船载货物、渔船<br/>捕捞设备、网具）及 利息</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_property_loss_yes_checked}${claim_property_loss_no_checked}</u></span><span style="font-size:10.5px"><u>损失项目及金额：${claim_property_loss_items} 截至 ${claim_property_interest_year} 年         月         日止，欠利息 ${claim_property_interest_amount} 元；</u></span><span style="font-size:10.5px"><u>计算方式：${claim_property_calc_method}</u></span><span style="font-size:10.5px"><u>是否请求支付至实际清偿之日止：${claim_property_until_yes_checked}${claim_property_until_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify">3. 是否主张救助费、沉<br/>船打捞清除费、拖航<br/>费、共同海损分摊等 及利息</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_rescue_cost_yes_checked}${claim_rescue_cost_no_checked}</u></span><span style="font-size:10.5px"><u>损失项目及金额：${claim_rescue_loss_items} 截至 ${claim_rescue_interest_year} 年         月         日止，欠利息 ${claim_rescue_interest_amount} 元；</u></span><span style="font-size:10.5px"><u>计算方式：${claim_rescue_calc_method}</u></span><span style="font-size:10.5px"><u>是否请求支付至实际清偿之日止：${claim_rescue_until_yes_checked}${claim_rescue_until_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify">4. 是否主张本航次租金<br/>或运费损失、船期损<br/>失及利息</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_freight_loss_yes_checked}${claim_freight_loss_no_checked}</u></span><span style="font-size:10.5px"><u>损失项目及金额：${claim_freight_loss_items} 截至 ${claim_freight_interest_year} 年         月         日止，欠利息 ${claim_freight_interest_amount} 元；</u></span><span style="font-size:10.5px"><u>计算方式：${claim_freight_calc_method}</u></span><span style="font-size:10.5px"><u>是否请求支付至实际清偿之日止：${claim_freight_until_yes_checked}${claim_freight_until_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><span style="font-size:10.5px">5. 是否主张船上人身伤<br/>亡损失及利息</span></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_personal_injury_yes_checked}${claim_personal_injury_no_checked}</u></span><span style="font-size:10.5px"><u>损失项目及金额：${claim_personal_injury_loss_items} 截至 ${claim_personal_injury_interest_year} 年         月         日止，欠利息 ${claim_personal_injury_interest_amount} 元；</u></span><span style="font-size:10.5px"><u>计算方式：${claim_personal_injury_calc_method}</u></span><span style="font-size:10.5px"><u>是否请求支付至实际清偿之日止：${claim_personal_injury_until_yes_checked}${claim_personal_injury_until_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">6. 是否主张诉讼费用</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_litigation_cost_yes_checked} ${claim_litigation_cost_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">7. 其他损失</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>项目：${claim_other_item_name}</u></span><span style="font-size:10.5px"><u>费用：${claim_other_item_amount}               元</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">8. 标的总额</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_total_amount} 元（暂计至 ${claim_total_date_year} 年        月         日）</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>约定管辖和诉前保全</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">1. 有无仲裁、法院管 辖约定</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${jurisdiction_has_yes_checked}    合同条款及内容：${jurisdiction_clause_content}</u></span><span style="font-size:10.5px"><u>无${jurisdiction_has_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><br/><span style="font-size:10.5px">2. 是否已经诉前保全</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${pre_preservation_yes_checked}    保全法院：${pre_preservation_court}              保全时间：${pre_preservation_time}</u></span><span style="font-size:10.5px"><u>保全案号：${pre_preservation_case_no}</u></span><span style="font-size:10.5px"><u>否${pre_preservation_no_checked}</u></span><span style="font-size:10.5px">（如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>涉外及涉港澳台</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">1. 是否涉外</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${is_foreign_yes_checked}        涉及国家：${foreign_countries}</u></span><span style="font-size:10.5px"><u>否${is_foreign_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">2. 是否涉港澳台</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${is_hkmt_yes_checked}        涉港${hk_yes_checked}        澳澳${macau_yes_checked}        涉台${taiwan_yes_checked}</u></span><span style="font-size:10.5px"><u>否${is_hkmt_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>事实与理由</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">1. 请求依据</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>合同约定：${fact_request_basis_contract} 法律规定：${fact_request_basis_law}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><span style="font-size:10.5px">2. 碰撞船舶情况</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>本船船名：${fact_own_ship_name}                       对方船船名：${fact_opponent_ship_name}</u></span><span style="font-size:10.5px"><u>本船国籍：${fact_own_ship_nationality}                       对方船国籍：${fact_opponent_ship_nationality}</u></span><span style="font-size:10.5px"><u>本船所有人：${fact_own_ship_owner}                   对方船所有人：${fact_opponent_ship_owner}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">3. 责任认定情况</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${liability_has_yes_checked}（调查机关、责任主体及责任大小等：${fact_liability_determination_detail}） 无${liability_has_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">4. 有无填写《海事事<br/>故调查表》</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${maritime_form_filled_yes_checked} 无${maritime_form_filled_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">5. 船舶价值</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${fact_ship_value} 元</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><span style="font-size:10.5px">6. 船舶修理情况</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${ship_repair_has_yes_checked}    修船地点：${fact_repair_location}              修理项目：${fact_repair_items}</u></span><span style="font-size:10.5px"><u>应付修船费用：${fact_repair_cost_payable} 元        已实际支付修船费用：${fact_repair_cost_paid} 元</u></span><span style="font-size:10.5px"><u>无${ship_repair_has_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">7. 其他损失的依据</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${other_loss_basis_yes_checked}    依据名称：${fact_other_loss_basis_name}</u></span><span style="font-size:10.5px"><u>无${other_loss_basis_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify">8. 其他需要说明的内容<br/>（如海上保险合同赔偿<br/>金支付凭证、权益转<br/>让书、非本表列明损<br/>失的法律依据等，可<br/>另附页）</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${fact_other_content}</u></span><span style="font-size:10.5px"><br/></span><span style="font-size:10.5px"><u>有${fact_other_content_has_yes_checked}</u></span><span style="font-size:10.5px"><br/></span><span style="font-size:10.5px"><br/></span><span style="font-size:10.5px"><u>无${fact_other_content_has_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:right">9. 证据清单（可另附页）</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${evidence_catalog}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>对纠纷解决方式的意愿</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify">是否了解调解作为非诉<br/>讼纠纷解决方式，能<br/>及时、高效、低成本、<br/>不伤和气地解决纠纷</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><br/><span style="font-size:10.5px"><u>了解${mediation_knows_yes_checked}    不了解${mediation_knows_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><br/><br/><br/><br/><br/><br/><br/><span style="font-size:10.5px">是否了解先行调解解<br/>决纠纷的好处</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify"><u>1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院 将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审 理、执行周期相对较长。</u></span><span style="font-size:10.5px"><u>了解${med_benefit_1_yes_checked}    不了解${med_benefit_1_no_checked}</u></span><span style="font-size:10.5px" style="text-align:justify"><u>2. 选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的 不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。</u></span><span style="font-size:10.5px"><u>了解${med_benefit_2_yes_checked}    不了解${med_benefit_2_no_checked}</u></span><span style="font-size:10.5px" style="text-align:justify"><u>3. 首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调 解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。</u></span><span style="font-size:10.5px"><u>了解${med_benefit_3_yes_checked}    不了解${med_benefit_3_no_checked}</u></span><span style="font-size:10.5px" style="text-align:justify"><u>4. 依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经 当事人同意不得公开。</u></span><span style="font-size:10.5px"><u>了解${med_benefit_4_yes_checked}    不了解${med_benefit_4_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">是否了解先行调解解<br/>决纠纷的好处</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有 强制执行效力。</u></span><span style="font-size:10.5px"><u>了解${med_benefit_5_yes_checked}    不了解${med_benefit_5_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br/><span style="font-size:10.5px">是否考虑先行调解</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${mediation_consider_yes_checked} 否${mediation_consider_no_checked}</u></span><span style="font-size:10.5px"><u>暂不确定，想要了解更多内容${mediation_consider_unsure_checked}</u></span></td>
+        </tr>
+    </tbody>
+</table>
+<p><span style="font-size:15px">具状人（签字、盖章）：</span><span style="font-size:15px"> </span><span style="font-size:15px">日期：</span></p>

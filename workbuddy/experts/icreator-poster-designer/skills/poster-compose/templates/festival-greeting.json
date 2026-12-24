@@ -1,0 +1,118 @@
+{
+  "_scene": "节日祝福海报 / Festival greeting poster",
+  "_usage": "先由 local-txt2img 生成 bg.png 放到同目录，再执行 compose。",
+  "output": "festival-greeting.png",
+  "size": [
+    1080,
+    1440
+  ],
+  "canvas_color": "#7A1010",
+  "keep_original": true,
+  "background": {
+    "image": "bg.png",
+    "fit": "cover",
+    "focus_x": 0.5,
+    "focus_y": 0.4
+  },
+  "elements": [
+    {
+      "type": "gradient",
+      "from": "#00000055",
+      "to": "#00000005",
+      "direction": "vertical",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "id": "gradient-0"
+    },
+    {
+      "type": "text",
+      "text": "新 春 快 乐",
+      "x": 0.5,
+      "y": 0.34,
+      "w": 0.86,
+      "max_width": 0.86,
+      "size": 132,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#FFD75E",
+      "align": "center",
+      "letter_spacing": 6,
+      "shadow": {
+        "offset": 5,
+        "blur": 14,
+        "color": "#5A0000BB"
+      },
+      "id": "title",
+      "anchor": "mm"
+    },
+    {
+      "type": "line",
+      "x": 0.3,
+      "y": 0.435,
+      "x2": 0.7,
+      "y2": 0.435,
+      "color": "#FFD75E",
+      "width": 3,
+      "id": "line-2"
+    },
+    {
+      "type": "text",
+      "text": "岁岁常欢愉  年年皆胜意",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.86,
+      "size": 46,
+      "font": "微软雅黑",
+      "color": "#FFF3D6",
+      "align": "center",
+      "letter_spacing": 3,
+      "id": "text-3",
+      "anchor": "mt"
+    },
+    {
+      "type": "text",
+      "text": "愿新的一年，所盼皆成真，所行皆坦途。",
+      "x": 0.5,
+      "y": 0.585,
+      "w": 0.78,
+      "size": 30,
+      "font": "微软雅黑",
+      "color": "#FFE9C7",
+      "align": "center",
+      "line_height": 1.6,
+      "id": "text-4",
+      "anchor": "mt"
+    },
+    {
+      "type": "text",
+      "text": "—— XX 公司  敬贺",
+      "x": 0.5,
+      "y": 0.86,
+      "w": 0.86,
+      "size": 34,
+      "font": "微软雅黑",
+      "color": "#FFD75E",
+      "align": "center",
+      "id": "text-5",
+      "anchor": "mt"
+    },
+    {
+      "type": "text",
+      "text": "丙午年 · 正月初一",
+      "x": 0.5,
+      "y": 0.92,
+      "w": 0.86,
+      "size": 24,
+      "font": "微软雅黑",
+      "color": "#FFE9C7",
+      "align": "center",
+      "id": "text-6",
+      "anchor": "mt"
+    }
+  ],
+  "dpi": 96
+}

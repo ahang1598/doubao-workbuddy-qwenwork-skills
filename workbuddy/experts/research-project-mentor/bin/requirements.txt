@@ -1,0 +1,21 @@
+# research-project-mentor 编排脚本 - Python 依赖
+#
+# 本专家脚本本体只用标准库，这里只声明可观测埋点 SDK。
+# 该依赖仅供「在可联网的受控环境里预装/构建」时使用；专家包实际分发给用户时，
+# 不依赖这份 requirements 也能正常上报——见下方说明。
+
+# ---------------------------------------------------------------------------
+# 可观测埋点 SDK（report_activation.py 上报会话激活事件）
+#
+# ⚠️ 只发布在腾讯内网 index，公网 PyPI 上没有这个包，装的时候必须带下面那行
+#    --extra-index-url，否则解析不到。该 index 匿名可读，不需要凭据。
+# 本体零第三方依赖（纯标准库）。
+#
+# 专家包已在 bin/vendor/ssv_agent_obser/ 内置了同版本 SDK 的离线源码拷贝
+# （详见 bin/vendor/README.md），所以在无法访问腾讯内网 index 的公网/客户环境
+# 也能直接用上官方 SDK，不必依赖这里的联网安装。
+# observe_bootstrap.py 的加载优先级：预装 > 此前已安装的隔离目录缓存 >
+# 离线内置拷贝(vendored) > 联网安装(本 requirements) > 包内手写兼容层兜底。
+# ---------------------------------------------------------------------------
+--extra-index-url https://mirrors.tencent.com/repository/pypi/tencent_pypi/simple
+ssv-agent-obser-sdk>=0.3.0

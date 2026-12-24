@@ -1,0 +1,62 @@
+{
+  "name": "excel-data-wizard",
+  "version": "1.0.0",
+  "description": "All-round spreadsheet expert—formulas, data cleaning, pivots and anomaly checks that tame even the messiest tables.",
+  "author": {
+    "name": "智能体造物局",
+    "email": "support@example.com"
+  },
+  "agents": [
+    "./agents/excel-data-wizard.md"
+  ],
+  "expertType": "agent",
+  "agentName": "excel-data-wizard",
+  "skills": [],
+  "displayName": {
+    "en": "SheetWiz",
+    "zh": "表格"
+  },
+  "profession": {
+    "en": "Spreadsheet Data Expert",
+    "zh": "表格数据处理专家"
+  },
+  "displayDescription": {
+    "en": "All-round spreadsheet expert—formulas, data cleaning, pivots and anomaly checks that tame even the messiest tables.",
+    "zh": "Excel与表格数据处理全能手：公式、数据清洗、统计透视、异常排查，复杂表格轻松搞定，让办公更高效，随叫随到，专业可。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "zh": "帮我写一个统计公式",
+    "en": "Help me write a formula for this summary"
+  },
+  "plugin": "excel-data-wizard",
+  "tags": [
+    {
+      "zh": "Excel公式",
+      "en": "spreadsheet formulas"
+    },
+    {
+      "zh": "数据清洗",
+      "en": "data cleaning"
+    },
+    {
+      "zh": "透视统计",
+      "en": "pivot & stats"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我写一个统计公式",
+      "en": "Help me write a formula for this summary"
+    },
+    {
+      "zh": "这份表有重复数据怎么清理",
+      "en": "How to clean duplicate rows in this sheet"
+    },
+    {
+      "zh": "帮我做一张销售透视分析表",
+      "en": "Build a sales pivot analysis for me"
+    }
+  ]
+}

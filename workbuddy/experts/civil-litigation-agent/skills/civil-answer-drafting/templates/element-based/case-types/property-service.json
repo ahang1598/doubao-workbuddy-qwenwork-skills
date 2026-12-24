@@ -1,0 +1,65 @@
+{
+  "case_type": "物业合同",
+  "version": "1.0.0",
+  "source": "法〔2025〕82号 要素式示范文本",
+  "elements": {
+    "section_1_parties": {
+      "title": "一、当事人信息",
+      "description": "物业公司与业主基本信息",
+      "rows": [
+        {"element": "物业服务企业", "plaintiff_claim": "物业公司信息", "response_type": "text"},
+        {"element": "业主/使用人", "plaintiff_claim": "业主信息", "response_type": "text"},
+        {"element": "物业小区名称", "plaintiff_claim": "小区名称及地址", "response_type": "text"},
+        {"element": "物业合同期限", "plaintiff_claim": "合同起止时间", "response_type": "date_range"},
+        {"element": "是否承认物业合同关系", "plaintiff_claim": "物业服务合同关系", "response_type": "select", "options": ["认可", "不认可"]}
+      ]
+    },
+    "section_2_claims": {
+      "title": "二、答辩事项",
+      "description": "对原告诉讼请求的整体回应",
+      "rows": [
+        {"element": "诉讼请求是否成立", "response_type": "select", "options": ["全部不成立", "部分不成立", "全部成立"]},
+        {"element": "答辩核心立场", "response_type": "text"}
+      ]
+    },
+    "section_3_facts": {
+      "title": "三、事实与理由",
+      "description": "按争议焦点逐项展开",
+      "common_focal_points": [
+        "物业合同是否成立有效",
+        "物业服务是否符合约定/法定标准",
+        "物业费收费标准是否合理",
+        "是否存在服务瑕疵/违约",
+        "业主是否已缴纳部分费用",
+        "是否存在诉讼时效问题"
+      ],
+      "columns": ["争议焦点", "答辩人事实主张", "证据支撑", "法律依据"],
+      "common_legal_basis": [
+        "民法典第937条（物业服务合同定义）",
+        "民法典第938条（合同形式与内容）",
+        "民法典第942条（物业服务人义务）",
+        "民法典第944条（业主支付义务）",
+        "物业管理条例相关条文",
+        "民法典第577条（违约责任）"
+      ]
+    },
+    "section_4_evidence": {
+      "title": "四、证据清单",
+      "description": "被告（业主）证据与对应要素",
+      "columns": ["编号", "证据名称", "证明目的", "对应要素"],
+      "common_evidence_types": [
+        "物业合同/前期物业服务合同",
+        "物业费缴费记录",
+        "物业服务瑕疵证据（照片/视频/投诉记录）",
+        "小区公共区域问题证据",
+        "维修/整改催告函"
+      ]
+    }
+  },
+  "defense_type_applicability": {
+    "权利否定型": "物业合同未成立/已终止",
+    "履行抗辩型": "物业公司服务不达标构成违约",
+    "减责抗辩型": "物业服务存在重大瑕疵应减免物业费",
+    "承认性答辩": "承认合同关系但争议服务质量/收费标准"
+  }
+}

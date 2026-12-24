@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "@mtuser/pt-passport": "file:mtuser-pt-passport-0.1.4.tgz"
+    "@mtuser/pt-passport": "file:mtuser-pt-passport-1.1.0.tgz"
   }
 }

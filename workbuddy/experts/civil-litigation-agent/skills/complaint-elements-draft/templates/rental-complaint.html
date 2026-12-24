@@ -1,0 +1,289 @@
+<h1>民事起诉状</h1>
+<p>（房屋租赁合同纠纷）</p>
+<p><br/></p>
+<table>
+    <tbody>
+        <tr>
+            <td colspan="2" rowspan="1">说明： 为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。 1.
+                起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。 2. 本表所列内容是您提起诉讼以及人民法院查明案件事实所需，请务必如实填写。 3.
+                本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√";您认为另有重要内容需要列明的，可以另附页填写。 4. 本表 word
+                电子版填写时，相关栏目可复制粘贴或扩容，但不得改变要素内容、格式设置。例 如，多原告、多被告或多委托诉讼代理人等情况，可根据实际情况复制粘贴；需填写文字较多时， 可根据实际对栏目进行扩容等。 ★特别提示★
+                诉讼参加人应遵守诚信原则如实认真填写表格。 如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">当事人信息</td>
+        </tr>
+        <!-- 原告列表（支持多个），每组包含自然人和法人两行 -->
+        <!-- {{#each plaintiffs}} -->
+        <tr>
+            <td colspan="1" rowspan="1">原告（自然人）</td>
+            <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} -->姓名：${name} <br>性别：男${gender_male}□ 女${gender_female}□
+                <br>出生日期：${birth_year}年${birth_month}月${birth_day}日
+                <br>民族：${nationality}
+                <br>工作单位：${work_unit}<br>职务：${duty}<br>联系电话：${phone}
+                <br>住所地（户籍所在地）：${address} <br>经常居住地：${residence} <br>证件号码：${id_number}
+                <br>证件类型：${id_type}<!-- {{else}} -->姓名：
+                <br>性别：男□ 女□
+                <br>出生日期：年月日
+                <br>民族：
+                <br>工作单位：<br>职务：<br>联系电话：
+                <br>住所地（户籍所在地）： <br>经常居住地： <br>证件号码：
+                <br>证件类型：<!-- {{/if}} -->
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">原告（法人、非法人组织）</td>
+            <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} -->名称：${name}
+                <br>住所地（主要办事机构所在地）：${entity_address} <br>注册地 / 登记地：${reg_address} <br>法定代表人 /
+                负责人：${legal_rep} <br>职务：${legal_rep_duty} <br>联系电话：${legal_rep_phone}
+                <br>统一社会信用代码：${uscc} <br>类型：${entity_type_checked}所有制性质：${ownership_checked}<!-- {{else}} -->名称：
+                <br>住所地（主要办事机构所在地）： <br>注册地 / 登记地： <br>法定代表人 /
+                负责人： <br>职务： <br>联系电话：
+                <br>统一社会信用代码： <br>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> <br>所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span> <!-- {{/if}} -->
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- 委托诉讼代理人列表（支持多个） -->
+        <!-- {{#each agents}} -->
+        <tr>
+            <td colspan="1" rowspan="1">委托诉讼代理人</td>
+            <td colspan="1" rowspan="1">有${has_agent_checked}□ 无${no_agent_checked}□ <br>姓名：${name} <br>单位：${unit}
+                <br>职务：${duty} <br>联系电话：${phone} <br>代理权限：一般授权${authority_general_checked}□ 特别授权${authority_special_checked}□
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- 被告列表（支持多个），每组包含自然人和法人两行 -->
+        <!-- {{#each defendants}} -->
+        <tr>
+            <td colspan="1" rowspan="1">被告（自然人）</td>
+            <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} -->姓名：${name} <br>性别：男${gender_male}□ 女${gender_female}□
+                <br>出生日期：${birth_year}年${birth_month}月${birth_day}日
+                <br>民族：${nationality}
+                <br>工作单位：${work_unit}<br>职务：${duty}<br>联系电话：${phone}
+                <br>住所地（户籍所在地）：${address} <br>经常居住地：${residence} <br>证件类型：${id_type}
+                <br>证件号码：${id_number}<!-- {{else}} -->姓名：
+                <br>性别：男□ 女□
+                <br>出生日期：年月日
+                <br>民族：
+                <br>工作单位：<br>职务：<br>联系电话：
+                <br>住所地（户籍所在地）： <br>经常居住地： <br>证件类型：
+                <br>证件号码：<!-- {{/if}} -->
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">被告（法人、非法人组织）</td>
+            <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} -->名称：${name}
+                <br>住所地（主要办事机构所在地）：${entity_address} <br>注册地 / 登记地：${reg_address} <br>法定代表人 /
+                负责人：${legal_rep} <br>职务：${legal_rep_duty} <br>联系电话：${legal_rep_phone}
+                <br>统一社会信用代码：${uscc} <br>类型：${entity_type_checked}所有制性质：${ownership_checked}<!-- {{else}} -->名称：
+                <br>住所地（主要办事机构所在地）： <br>注册地 / 登记地： <br>法定代表人 /
+                负责人： <br>职务： <br>联系电话：
+                <br>统一社会信用代码： <br>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> <br>所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span> <!-- {{/if}} -->
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- 第三人列表（支持多个），每组包含自然人和法人两行 -->
+        <!-- {{#each third_parties}} -->
+        <tr>
+            <td colspan="1" rowspan="1">第三人     （自然人）</td>
+            <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} -->姓名：${name} <br>性别：男${gender_male}□ 女${gender_female}□
+                <br>出生日期：${birth_year}年${birth_month}月${birth_day}日
+                <br>民族：${nationality}
+                <br>工作单位：${work_unit}<br>职务：${duty}<br>联系电话：${phone}
+                <br>住所地（户籍所在地）：${address} <br>经常居住地：${residence} <br>证件类型：${id_type}
+                <br>证件号码：${id_number}<!-- {{else}} -->姓名：
+                <br>性别：男□ 女□
+                <br>出生日期：年月日
+                <br>民族：
+                <br>工作单位：<br>职务：<br>联系电话：
+                <br>住所地（户籍所在地）： <br>经常居住地： <br>证件类型：
+                <br>证件号码：<!-- {{/if}} -->
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">第三人<br>（法人、非法人组织）</td>
+            <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} -->名称：${name}
+                <br>住所地（主要办事机构所在地）：${entity_address} <br>注册地 / 登记地：${reg_address} <br>法定代表人 /
+                负责人：${legal_rep} <br>职务：${legal_rep_duty} <br>联系电话：${legal_rep_phone}
+                <br>统一社会信用代码：${uscc} <br>类型：${entity_type_checked}所有制性质：${ownership_checked}<!-- {{else}} -->名称：
+                <br>住所地（主要办事机构所在地）： <br>注册地 / 登记地： <br>法定代表人 /
+                负责人： <br>职务： <br>联系电话：
+                <br>统一社会信用代码： <br>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> <br>所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span> <!-- {{/if}} -->
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size: 24px;"><strong>诉讼请求
+                    </strong></span><br>（原告为出租方时，填写第 1 项、第 2 项、第 5 项、第 6 项、第 7 项；<br>原告为承租方时， 填写第 3 项、第 8 项；第 4 项、第 9
+                项至第 12 项为共同项）</td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">（可完整表述诉讼请求；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">1. 支付租金（元）</td>
+            <td colspan="1" rowspan="1">到期未付租金：${claim_rent_amount}元（人民币，下同；如外币需特别注明）
+                明细：${claim_rent_detail}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">2. 迟延支付租金的利息 （违约金）</td>
+            <td colspan="1" rowspan="1">
+                截至${claim_interest_end_year}年${claim_interest_end_month}月${claim_interest_end_day}日止，迟延支付租金的利息${claim_interest_amount}元、违约金
+                自${default_start_year}年${default_start_month}月${default_start_day}日之后的逾期利息、违约金，以${claim_rent_amount}元为基数按
+                照${claim_interest_rate}标准计算； 计算方式：${claim_interest_calc_method} 是否请求支付至实际清偿之日止：是□ 否□
+                明细：${claim_interest_detail}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">3. 交付房屋</td>
+            <td colspan="1" rowspan="1">是□ 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">4. 请求解除合同</td>
+            <td colspan="1" rowspan="1">是□
+                确认合同于${claim_terminate_year}年${claim_terminate_month}月${claim_terminate_day}日解除 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">5. 返还租赁物，并赔偿 因解除合同而受到的 损失</td>
+            <td colspan="1" rowspan="1">是□ 内容：${claim_return_content} 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">6. 支付房屋占有使用费</td>
+            <td colspan="1" rowspan="1">是□ 内容：${claim_usage_fee_content} 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">7. 支付水电费等费用</td>
+            <td colspan="1" rowspan="1">是□ 内容：${claim_utilities_content} 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">8. 返还押金</td>
+            <td colspan="1" rowspan="1">是□ 金额：${claim_deposit_amount} 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">9. 是否主张实现债权的 费用</td>
+            <td colspan="1" rowspan="1">是□ 内容：${claim_debt_cost_content} 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">10. 是否主张诉讼费用</td>
+            <td colspan="1" rowspan="1">是□ 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">11. 其他请求</td>
+            <td colspan="1" rowspan="1">${claim_other}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">12. 标的总额</td>
+            <td colspan="1" rowspan="1">${claim_total}元</td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">约定管辖和诉前保全</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">1. 有无仲裁、法院管辖 约定</td>
+            <td colspan="1" rowspan="1">有□ 合同条款及内容：${jurisdiction_clause_content} 无□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">2. 是否已经诉前保全</td>
+            <td colspan="1" rowspan="1">是${preservation_yes}□ 保全法院：${preservation_court} 保全时间：${preservation_date}
+                保全案号：${preservation_case_number} 否${preservation_no}□ （如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">事实与理由</td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">1. 合同的签订情况（名 称、编号、签订时间、 地点等）</td>
+            <td colspan="1" rowspan="1">
+                合同名称：${contract_name}，编号：${contract_number}，签订时间：${contract_sign_date}，签订地点：${contract_sign_place}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">2. 签订主体</td>
+            <td colspan="1" rowspan="1">出租人：${lessor_name} 承租人：${lessee_name}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">3. 租赁标的物情况（坐 落位置、面积、产权情 况等）</td>
+            <td colspan="1" rowspan="1">
+                房屋坐落：${property_address}，面积：${property_area}平方米，产权情况：${property_ownership}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">4. 合同约定的租赁期限</td>
+            <td colspan="1" rowspan="1">
+                自${lease_start_year}年${lease_start_month}月${lease_start_day}日起至${lease_end_year}年${lease_end_month}月${lease_end_day}日止
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">5. 合同约定的租金及支 付方式</td>
+            <td colspan="1" rowspan="1">租金：${monthly_rent}元 / 月；总价${total_rent}元： 以现金□ 转账□ 票据□（写明票据类型） 其他□
+                方式 一次性□ 分期□ 支付 分期方式：${rent_payment_cycle}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">6. 其他费用约定（物业 费、水电燃气费用等）</td>
+            <td colspan="1" rowspan="1">出租人负担：${other_fees_lessor} 承租人负担：${other_fees_lessee}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">7. 合同约定的违约责任</td>
+            <td colspan="1" rowspan="1">${contract_breach_clause}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">8. 是否约定合同解除的 条件</td>
+            <td colspan="1" rowspan="1">是□ 具体内容：${termination_clause} 否□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">9. 租赁物交付时间</td>
+            <td colspan="1" rowspan="1">于${delivery_year}年${delivery_month}月${delivery_day}日交付租赁物</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">10. 押金约定情况</td>
+            <td colspan="1" rowspan="1">有□
+                押金数额：${deposit_amount}，${deposit_year}年${deposit_month}月${deposit_day}日已支付押金。 无□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">11. 租金支付情况</td>
+            <td colspan="1" rowspan="1">
+                自${rent_paid_period_start}年${rent_paid_period_end}月${rent_paid_day}日至${rent_paid_end_year}年${rent_paid_end_month}月${rent_paid_end_day}日，按约定交纳租金，已付租金${rent_paid_amount}元，逾期但已付租金${rent_overdue_paid_amount}元
+                明细：${rent_paid_detail}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">12. 逾期未付租金情况</td>
+            <td colspan="1" rowspan="1">
+                自${default_start_year}年${default_start_month}月${default_start_day}日起开始欠付租金，截至${default_end_year}年${default_end_month}月${default_end_day}日，欠付
+                租金${unpaid_rent_amount}元</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">13. 其他需要说明的内 容（可另附页）</td>
+            <td colspan="1" rowspan="1">${other_content}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">14. 请求依据</td>
+            <td colspan="1" rowspan="1">合同约定：${claim_contract_basis} 法律规定：${claim_legal_basis}</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">15. 证据清单（可另附 页）</td>
+            <td colspan="1" rowspan="1">${evidence_list}</td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1">对纠纷解决方式的意愿</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">是否了解调解作为非诉 讼纠纷解决方式，能 及时、高效、低成本、 不伤和气地解决纠纷</td>
+            <td colspan="1" rowspan="1">了解□ 不了解□</td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">是否了解先行调解解 决纠纷的好处</td>
+            <td colspan="1" rowspan="1">1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院 将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审
+                理、执行周期相对较长。 <br>了解□ 不了解□ <br>2. 选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的 不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。 <br>了解□ 不了解□
+                <br>3. 首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调 解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。 <br>了解□ 不了解□ <br>4.
+                依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经 当事人同意不得公开。 <br>了解□ 不了解□ <br>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有 强制执行效力。
+                <br>了解□ 不了解□
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">是否考虑先行调解</td>
+            <td colspan="1" rowspan="1">是□ 否□ <br>暂不确定，想要了解更多内容□</td>
+        </tr>
+    </tbody>
+</table>
+<p><br/></p>
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>

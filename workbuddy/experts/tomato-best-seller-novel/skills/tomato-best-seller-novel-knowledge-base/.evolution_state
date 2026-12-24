@@ -1,0 +1,20 @@
+{
+  "snapshot": "2026-09",
+  "level": "L2",
+  "last_evolved": "2026-09-11",
+  "references": 48,
+  "scripts": 22,
+  "changelog_entry": "v2.0.0",
+  "evolution_rounds": 2,
+  "capabilities": [
+    "bestseller-gene-surgery",
+    "hit-rate-prediction",
+    "publishable-serial-prose",
+    "read-through-engineering",
+    "ip-monetization-dual-wheel"
+  ],
+  "evolution_tracks": 8,
+  "evolution_checks": 12,
+  "policy_alert": "2026-09 为知识库口径；番茄 2026-09 福利焕新为过渡期，10 月 1 日旧版下线、新版全面生效；每月 1 号 0:00-1:00 执行八路联网核验后更新口径",
+  "notes": "v2.0.0 新增：22 份 references（27-48 号）、8 个脚本（live_research / track_radar / reader_persona / datalab / hook_density / ip_adaptation / consistency_ledger / chapter_forge）、增强联网真实抓取能力、进化路数 5→8、核验项 8→12、层级上限 L6→L9"
+}

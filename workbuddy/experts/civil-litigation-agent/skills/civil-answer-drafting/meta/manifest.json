@@ -1,0 +1,96 @@
+{
+  "name": "民事答辩状内容生成",
+  "name_en": "civil-answer-drafting",
+  "description": "当被告律师需准备民事答辩状时使用。支持一审/二审/再审三大审级。分析对方请求、设计抗辩路径、按争点生成答辩状草稿并标注证据支撑和补证事项。采用双维度法条路由确保法条引用准确可追溯。",
+  "version": "8.3.1",
+  "blueprint": "legal-document-generator",
+  "requires_legal_retrieval": true,
+  "risk_level": "L2",
+  "release_level": "LIMITED",
+  "knowledge_cutoff": "2026-03-01",
+  "created": "2024-01-01",
+  "author": "深圳法大大网络科技有限公司",
+  "target_users": ["中国执业律师", "诉讼团队"],
+  "applicable_scope": {
+    "jurisdiction": "中国大陆（不含港澳台）",
+    "case_types": ["合同纠纷", "侵权纠纷", "劳动争议", "婚姻家庭", "民间借贷", "物业合同", "交通事故", "其他"],
+    "procedure": "民事一审/二审/再审",
+    "hearing_stages": ["first_instance", "second_instance", "retrial"]
+  },
+  "output_types": [
+    "答辩状草稿（标准文书格式，接近终稿）",
+    "撰写/修改指引（逐条解析+空缺项+决策项+进度表）",
+    "答辩分析底稿（纯分析内容，内部参谋）",
+    "要素式答辩状（结构化表格，法〔2025〕82号）",
+    "抗辩分析报告",
+    "证据映射表",
+    "质证意见",
+    "补证建议",
+    "风险提示"
+  ],
+  "output_format": {
+    "supported": ["traditional", "element-based", "both"],
+    "default": "traditional",
+    "element_based_case_types": ["合同纠纷", "侵权纠纷", "劳动争议", "民间借贷", "物业合同", "交通事故"]
+  },
+  "render_format": {
+    "supported": ["markdown", "html", "both"],
+    "default": "markdown",
+    "scope": "仅影响输出A（答辩状草稿），输出B/C/D始终为Markdown",
+    "html_standard": "法发〔2016〕13号 + 律所共识排版"
+  },
+  "legal_basis": [
+    "《中华人民共和国民法典》（2021年1月1日）",
+    "《中华人民共和国民事诉讼法》（2023年修正）",
+    "《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》（2022年修正）",
+    "《最高人民法院关于民事诉讼证据的若干规定》（2019年修正）",
+    "《民事起诉状、答辩状示范文本（试行）》（2024年3月）",
+    "法〔2025〕82号（全面推广要素式起诉状答辩状，2025年7月14日）"
+  ],
+  "defense_types": {
+    "entity": ["权利否定型", "履行抗辩型", "免责抗辩型", "减责抗辩型"],
+    "procedure": ["程序性抗辩"],
+    "admit": ["承认性答辩"],
+    "counterclaim": ["反诉性抗辩"]
+  },
+  "strategy_attitudes": ["全面否定型", "重点攻击型", "技术防御型"],
+  "governance": {
+    "review_required": true,
+    "review_role": "执业律师",
+    "output_type": "草稿",
+    "disclaimer": "本答辩状为草稿，仅供律师审核确认，不直接提交。",
+    "risk_levels": {
+      "L1": "辅助参考，可直接生成",
+      "L2": "专业底稿，需标注风险提示",
+      "L3": "高敏感，可能触发 SOFT_DEGRADED"
+    },
+    "soft_degraded": {
+      "supported": true,
+      "min_skeleton": ["C_MissingFacts", "D_Governance", "G_NextSteps"],
+      "optional_blocks": ["A_Scope", "B_Blueprint", "E_Evaluation", "F_Traceability"],
+      "degrade_strengths": ["S1", "S2", "S3"]
+    }
+  },
+  "files": [
+    "SKILL.md",
+    "meta/manifest.json",
+    "meta/dependencies.md",
+    "meta/known-limitations.md",
+    "references/input-spec.md",
+    "references/output-spec.md",
+    "references/workflow-detail.md",
+    "references/quality-standards.md",
+    "references/legal-references.md",
+    "rules/risk-framework.md",
+    "rules/jurisdiction-rules/mainland-china.md",
+    "templates/element-based/field-mapping.json",
+    "templates/element-based/case-types/contract-dispute.json",
+    "templates/element-based/case-types/tort-dispute.json",
+    "templates/element-based/case-types/labor-dispute.json",
+    "templates/element-based/case-types/loan-dispute.json",
+    "templates/element-based/case-types/property-service.json",
+    "templates/element-based/case-types/traffic-accident.json",
+    "templates/html/answer-template.html",
+    "references/html-format-spec.md"
+  ]
+}

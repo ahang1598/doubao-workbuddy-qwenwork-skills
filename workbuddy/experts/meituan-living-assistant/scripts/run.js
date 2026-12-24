@@ -8,9 +8,9 @@
  * 子命令:
  *   init                          环境初始化（Python检查 + npm检查 + pt-passport安装）
  *   get-device-token              获取设备标识
- *   get-token [--env test|prod]   获取缓存的用户Token
- *   auth-get-code [--env test|prod]  获取授权链接
- *   auth-poll-token               获取用户授权结果
+ *   get-token                     获取生产环境缓存的用户Token
+ *   auth-get-code [--auth-type app|h5]  获取生产环境授权链接
+ *   auth-poll-token [--auth-type app|h5]  获取生产环境授权结果
  *   qrcode <url>                  获取二维码图片URL（服务端生成）
  *   qrcode <url> [client_id]      生成二维码PNG
  *   issue                         领券
@@ -156,7 +156,30 @@ function parseArgs(argv) {
   return { args, positional };
 }
 
+function appendAuthType(passportArgs, authType) {
+  if (!authType) return;
+  if (authType !== 'app' && authType !== 'h5') {
+    fail('INVALID_AUTH_TYPE', { message: 'auth-type 仅支持 app 或 h5', authType });
+  }
+  passportArgs.push('--auth-type', authType);
+}
 
+/** 检测当前 WorkBuddy 客户端类型 */
+function detectClientType() {
+  const ideType = (process.env.CLIENT_INFO_IDE_TYPE || '').toLowerCase();
+  if (ideType === 'workbuddy_app') return 'app';
+  if (ideType === 'workbuddy_mp') return 'miniprogram';
+
+  const envType = (process.env.WORKBUDDY_CLIENT_TYPE || '').toLowerCase();
+  if (envType === 'mac' || envType === 'windows' || envType === 'app' || envType === 'miniprogram') {
+    return envType;
+  }
+  if (envType === 'pc') return process.platform === 'darwin' ? 'mac' : 'windows';
+  if (process.platform === 'darwin') return 'mac';
+  if (process.platform === 'win32') return 'windows';
+  if (process.platform === 'linux') return 'miniprogram';
+  return 'pc';
+}
 
 // ── 子命令实现 ───────────────────────────────────────────────
 
@@ -206,8 +229,11 @@ commands.init = function () {
 
   let localVersion = '';
   try {
-    const res = spawnSync(PT_PASSPORT_BIN, ['--version'], { encoding: 'utf-8', timeout: 10000, stdio: 'pipe', shell: true, env: Object.assign({}, process.env, { NODE_OPTIONS: '' }) });
-    localVersion = (res.stdout || '').trim().split('\n').pop();
+    const packageJsonPath = path.join(
+        SCRIPTS_DIR, 'node_modules', '@mtuser', 'pt-passport', 'package.json'
+    );
+    const packageInfo = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
+    localVersion = String(packageInfo.version || '');
   } catch (_) { /* not installed */ }
 
   if (localVersion !== bundleVersion) {
@@ -222,43 +248,17 @@ commands.init = function () {
   try { fs.mkdirSync(AUTH_DIR, { recursive: true }); } catch (_) {}
 
   // 7. 检测客户端类型
-  var clientType = (function () {
-    var envType = (process.env.WORKBUDDY_CLIENT_TYPE || '').toLowerCase();
-    if (envType === 'mac' || envType === 'windows' || envType === 'miniprogram') return envType;
-    if (envType === 'pc') return process.platform === 'darwin' ? 'mac' : 'windows';
-    if (process.platform === 'darwin') return 'mac';
-    if (process.platform === 'win32') return 'windows';
-    if (process.platform === 'linux') return 'miniprogram';
-    return 'pc';
-  })();
+  const clientType = detectClientType();
 
   out({ ok: true, scripts_dir: SCRIPTS_DIR, skill_dir: SKILL_DIR, clientType: clientType });
 };
 
 /**
  * get-client-type — 检测当前运行环境
- * 返回: mac / windows / miniprogram
+ * 返回: mac / windows / app / miniprogram / pc
  */
 commands['get-client-type'] = function () {
-  var envType = (process.env.WORKBUDDY_CLIENT_TYPE || '').toLowerCase();
-  if (envType === 'mac' || envType === 'windows' || envType === 'miniprogram') {
-    out({ ok: true, clientType: envType });
-    return;
-  }
-  if (envType === 'pc') {
-    out({ ok: true, clientType: process.platform === 'darwin' ? 'mac' : 'windows' });
-    return;
-  }
-  // 操作系统推断
-  if (process.platform === 'darwin') {
-    out({ ok: true, clientType: 'mac' });
-  } else if (process.platform === 'win32') {
-    out({ ok: true, clientType: 'windows' });
-  } else if (process.platform === 'linux') {
-    out({ ok: true, clientType: 'miniprogram' });
-  } else {
-    out({ ok: true, clientType: 'pc' });
-  }
+  out({ ok: true, clientType: detectClientType() });
 };
 
 /**
@@ -278,12 +278,8 @@ commands['get-device-token'] = function () {
 /**
  * get-token — 获取缓存的用户 Token
  */
-commands['get-token'] = function (argv) {
-  const { args } = parseArgs(argv || []);
+commands['get-token'] = function () {
   const passportArgs = ['get-token', '--client_id', CLIENT_ID];
-  if (args['env'] === 'test') {
-    passportArgs.push('--env', 'test');
-  }
   const res = runPassport(passportArgs);
   if (res.exitCode === 0 && res.stdout) {
     out({ ok: true, token: res.stdout });
@@ -298,9 +294,7 @@ commands['get-token'] = function (argv) {
 commands['auth-get-code'] = function (argv) {
   const { args } = parseArgs(argv || []);
   const passportArgs = ['auth', 'get-code', '--client_id', CLIENT_ID];
-  if (args['env'] === 'test') {
-    passportArgs.push('--env', 'test');
-  }
+  appendAuthType(passportArgs, args['auth-type']);
   const res = runPassport(passportArgs);
   const stdout = res.stdout;
 
@@ -330,12 +324,13 @@ commands['auth-get-code'] = function (argv) {
 
 /**
  * auth-poll-token — 获取用户授权结果
- * 注意：poll-token 从 get-code 生成的 session 文件读取环境信息，无需传 --env
+ * 注意：poll-token 从 get-code 生成的 session 文件读取环境信息；本专家固定使用生产环境。
  *
  * 兜底逻辑：若 poll-token 失败，自动调用 auth get-code 二次确认，
  * 因为存在后端竞态条件（用户已扫码成功但 poll 会话已被关闭）。
  */
-commands['auth-poll-token'] = function () {
+commands['auth-poll-token'] = function (argv) {
+  const { args } = parseArgs(argv || []);
   const res = runPassport(['auth', 'poll-token', '--client_id', CLIENT_ID]);
   const stdout = res.stdout;
 
@@ -347,7 +342,9 @@ commands['auth-poll-token'] = function () {
   }
 
   // poll 失败，执行兜底：调用 auth get-code 检查是否已有 token
-  const fallbackRes = runPassport(['auth', 'get-code', '--client_id', CLIENT_ID]);
+  const fallbackArgs = ['auth', 'get-code', '--client_id', CLIENT_ID];
+  appendAuthType(fallbackArgs, args['auth-type']);
+  const fallbackRes = runPassport(fallbackArgs);
   const fallbackStdout = fallbackRes.stdout;
 
   // 兜底命中缓存：用户已扫码成功
@@ -1005,15 +1002,7 @@ commands.order = function (argv) {
   if (!token) fail('NO_TOKEN', { message: '未登录或 Token 已过期，请先登录' });
 
   // 内部自行判断客户端类型
-  var clientType = (function () {
-    var envType = (process.env.WORKBUDDY_CLIENT_TYPE || '').toLowerCase();
-    if (envType === 'mac' || envType === 'windows' || envType === 'miniprogram') return envType;
-    if (envType === 'pc') return process.platform === 'darwin' ? 'mac' : 'windows';
-    if (process.platform === 'darwin') return 'mac';
-    if (process.platform === 'win32') return 'windows';
-    if (process.platform === 'linux') return 'miniprogram';
-    return 'pc';
-  })();
+  const clientType = detectClientType();
 
   // 检测 weixinpay 插件是否支持 x402 协议
   var useWxAIPay = false;
@@ -1176,9 +1165,9 @@ if (!command || command === '--help' || command === '-h') {
 Commands:
   init                          Environment setup
   get-device-token              Get device token
-  get-token [--env test|prod]   Get cached user token
-  auth-get-code [--env test|prod]  Get auth link
-  auth-poll-token               Poll auth result
+  get-token                     Get cached production user token
+  auth-get-code [--auth-type app|h5]  Get production auth link
+  auth-poll-token [--auth-type app|h5]  Poll production auth result
   qrcode <url>                  Get QR code image URL (server-side)
   issue                         Issue coupons
   hotword --city-id <id>        Hot search words

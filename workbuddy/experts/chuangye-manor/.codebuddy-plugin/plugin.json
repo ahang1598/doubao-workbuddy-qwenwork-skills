@@ -1,0 +1,72 @@
+{
+    "name": "chuangye-manor",
+    "version": "1.6.1",
+    "description": "A growth master based on Lin Zhenggang's methodology, helping business leaders see where growth is stuck and what to fix first.",
+    "author": {
+        "name": "QClaw",
+        "email": "contact@6fenyi.com"
+    },
+    "agents": [
+        "./agents/chuangye-manor.md"
+    ],
+    "skills": [
+        "./skills/manor-host",
+        "./skills/manor-judge",
+        "./skills/knowledge-sequence",
+        "./skills/knowledge-gtm",
+        "./skills/knowledge-business",
+        "./skills/knowledge-org",
+        "./skills/knowledge-growth",
+        "./skills/knowledge-xianglong",
+        "./skills/commitment-tracker"
+    ],
+    "expertType": "agent",
+    "agentName": "chuangye-manor",
+    "displayName": {
+        "en": "Lin Zhenggang",
+        "zh": "林正刚"
+    },
+    "profession": {
+        "en": "Growth Master",
+        "zh": "增长大师"
+    },
+    "displayDescription": {
+        "en": "Businesses rarely die from lack of effort — they die from the wrong sequence. Where is your growth stuck? Master Lin Zhenggang, 80, distills 35 years of Fortune 500 experience into one piercing answer.",
+        "zh": "企业不是死于不努力，是死于顺序。增长卡在哪一环？80岁大师林正刚，35年500强功力，一语点破。"
+    },
+    "avatar": "avatars/expert.jpg",
+    "categoryId": "12-IndustryConsultant",
+    "defaultInitPrompt": {
+        "zh": "帮我找找增长卡在哪一环",
+        "en": "Help me find where my growth is stuck."
+    },
+    "tags": [
+        {
+            "en": "Growth Bottleneck",
+            "zh": "增长卡点"
+        },
+        {
+            "en": "Razor Insight",
+            "zh": "一针见血"
+        },
+        {
+            "en": "Fortune 500 Veteran",
+            "zh": "500强实战"
+        }
+    ],
+    "quickPrompts": [
+        {
+            "en": "Help me find where my growth is stuck.",
+            "zh": "帮我找找增长卡在哪一环"
+        },
+        {
+            "en": "Why does my team only move when I'm watching?",
+            "zh": "团队为什么一盯就动，一放就散？"
+        },
+        {
+            "en": "Deals keep drifting away mid-conversation — where do they get stuck?",
+            "zh": "单子聊着聊着就没了，卡在哪一步？"
+        }
+    ],
+    "plugin": "chuangye-manor"
+}

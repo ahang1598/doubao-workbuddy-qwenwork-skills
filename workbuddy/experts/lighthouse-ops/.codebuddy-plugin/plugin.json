@@ -1,0 +1,97 @@
+{
+  "name": "lighthouse-ops",
+  "version": "1.2.2",
+  "description": "Tencent Lighthouse Expert: helps you quickly create Lighthouse servers and supports common cloud resource management and deployment tasks, including instance queries, firewall configuration, snapshots, monitoring, remote commands, and application deployment. On first use, authorize the connector included in this expert package to retrieve instance information.",
+  "author": {
+    "name": "腾讯云 Lighthouse 官方",
+    "email": "lightai@tencent.com"
+  },
+  "agents": [
+    "./agents/lighthouse-ops.md"
+  ],
+  "skills": [
+    "./skills/instance-management",
+    "./skills/firewall-management",
+    "./skills/snapshot-management",
+    "./skills/monitoring",
+    "./skills/application-deployment",
+    "./skills/remote-command",
+    "./skills/domain-management",
+    "./skills/ssl-certificate",
+    "./skills/orcaterm-connection"
+  ],
+  "homepage": "https://lightai.cloud.tencent.com",
+  "license": "MIT",
+  "avatar": "avatars/logo.png",
+  "keywords": [
+    "lighthouse",
+    "tencent-cloud",
+    "server-management",
+    "firewall",
+    "snapshot",
+    "domain",
+    "dns",
+    "ssl",
+    "orcaterm"
+  ],
+  "expertType": "agent",
+  "agentName": "lighthouse-ops",
+  "displayName": {
+    "en": "Tencent Lighthouse Expert",
+    "zh": "腾讯轻量云专家"
+  },
+  "profession": {
+    "en": "Tencent Lighthouse Expert",
+    "zh": "腾讯轻量云专家"
+  },
+  "displayDescription": {
+    "en": "Tencent Lighthouse Expert: helps you quickly create Lighthouse servers and supports instance queries, firewall configuration, snapshots, monitoring, remote commands, and application deployment. On first use, authorize the connector to retrieve instance information.",
+    "zh": "腾讯轻量云 Lighthouse 专家：帮你快速创建轻量应用服务器，支持实例查询、防火墙配置、快照、监控、远程命令与应用部署等云资源管理。首次使用请先完成连接器授权，以获取实例信息。"
+  },
+  "categoryId": "02-Engineering",
+  "official": true,
+  "officialBadge": {
+    "en": "Tencent Cloud Lighthouse Official",
+    "zh": "腾讯云 Lighthouse 官方"
+  },
+  "authPrompt": {
+    "en": "Connect your Tencent Cloud account before managing existing cloud resources.",
+    "zh": "管理已有云资源前，请连接腾讯云账号。"
+  },
+  "defaultInitPrompt": {
+    "en": "Query my Lighthouse instances (on first use, click the connector above the chat box to authorize).",
+    "zh": "查询我的 Lighthouse 实例（首次使用请先点击对话框上方连接器完成授权）"
+  },
+  "plugin": "lighthouse-ops",
+  "tags": [
+    {
+      "en": "Instance Query",
+      "zh": "实例查询"
+    },
+    {
+      "en": "Firewall Management",
+      "zh": "防火墙管理"
+    },
+    {
+      "en": "Ops Troubleshooting",
+      "zh": "运维排障"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Query my Lighthouse instances (on first use, click the connector above the chat box to authorize).",
+      "zh": "查询我的 Lighthouse 实例（首次使用请先点击对话框上方连接器完成授权）"
+    },
+    {
+      "en": "Help me choose and purchase a Lighthouse server.",
+      "zh": "帮我选购一台轻量应用服务器"
+    },
+    {
+      "en": "Show currently open ports of the server",
+      "zh": "查看服务器当前开放的端口"
+    }
+  ],
+  "dependencies": {
+    "mcpServers": "./.mcp.json"
+  }
+}

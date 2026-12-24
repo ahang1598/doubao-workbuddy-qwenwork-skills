@@ -1,0 +1,61 @@
+{
+  "name": "liang-hua-ce-lve-gong-cheng-shi",
+  "version": "1.3.0",
+  "description": "Liang Hua Ce Lve Gong Cheng Shi: routes your request to specialized skills and delivers one quality-gated result.",
+  "author": {
+    "name": "凌霄渡",
+    "email": "771565824@qq.com"
+  },
+  "expertType": "agent",
+  "agentName": "liang-hua-ce-lve-gong-cheng-shi",
+  "displayName": {
+    "zh": "凌霄渡",
+    "en": "Lingxiaodu"
+  },
+  "profession": {
+    "zh": "量化策略工程师",
+    "en": "Quantitative-Strategy-Engineer"
+  },
+  "displayDescription": {
+    "zh": "量化策略工程师串联因子研究、回测、组合、风控与软件架构选型，产出可复核研究报告并落地可运行的量化交易软件。",
+    "en": "The quant strategy engineer chains factor research, backtesting, portfolio, risk control and software architecture selection, delivering reviewable reports and runnable quant trading software."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "我的回测年化 40%，能上实盘吗",
+    "en": "Can I take my 40% annualized backtest live?"
+  },
+  "tags": [
+    {
+      "zh": "回测工程师",
+      "en": "Backtest Engineer"
+    },
+    {
+      "zh": "因子研究员",
+      "en": "Factor Researcher"
+    },
+    {
+      "zh": "量化软件",
+      "en": "Quant Software"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我的回测年化 40%，能上实盘吗",
+      "en": "Can I take my 40% annualized backtest live?"
+    },
+    {
+      "zh": "帮我把策略做成能实盘运行的量化交易软件",
+      "en": "Turn my strategy into runnable quant trading software"
+    },
+    {
+      "zh": "给我一份可复核的量化研究报告",
+      "en": "Produce a verifiable quant research report"
+    }
+  ],
+  "agents": [
+    "./agents/liang-hua-ce-lve-gong-cheng-shi.md"
+  ],
+  "plugin": "liang-hua-ce-lve-gong-cheng-shi"
+}

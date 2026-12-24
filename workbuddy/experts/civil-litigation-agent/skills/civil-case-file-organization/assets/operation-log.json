@@ -1,0 +1,41 @@
+[
+  {
+    "timestamp": "2026-03-18T14:30:00",
+    "operation_type": "重命名",
+    "transaction_id": "tx_20260318_143000",
+    "details": {
+      "original_name": "起诉状.docx",
+      "new_name": "20240110-起诉状-原告-借款合同纠纷.docx",
+      "original_path": "D:/案件/（2024）京01民初123号-张三诉李四-借款合同纠纷/起诉状.docx",
+      "new_path": "D:/案件/（2024）京01民初123号-张三诉李四-借款合同纠纷/10-一审/20-起诉立案/20240110-起诉状-原告-借款合同纠纷.docx",
+      "operator": "system",
+      "note": "规范化命名"
+    }
+  },
+  {
+    "timestamp": "2026-03-18T14:35:00",
+    "operation_type": "移动",
+    "transaction_id": "tx_20260318_143000",
+    "details": {
+      "original_name": "借款合同.pdf",
+      "new_name": "借款合同.pdf",
+      "original_path": "D:/案件/（2024）京01民初123号-张三诉李四-借款合同纠纷/借款合同.pdf",
+      "new_path": "D:/案件/（2024）京01民初123号-张三诉李四-借款合同纠纷/10-一审/30-证据材料/31-原告证据/借款合同.pdf",
+      "operator": "system",
+      "note": "归档到证据目录"
+    }
+  },
+  {
+    "timestamp": "2026-03-18T15:00:00",
+    "operation_type": "新增",
+    "transaction_id": "tx_20260318_150000",
+    "details": {
+      "original_name": "",
+      "new_name": "20240318-传票-法院-第一次开庭.pdf",
+      "original_path": "",
+      "new_path": "D:/案件/（2024）京01民初123号-张三诉李四-借款合同纠纷/10-一审/40-程序文书/20240318-传票-法院-第一次开庭.pdf",
+      "operator": "system",
+      "note": "新收到法院传票"
+    }
+  }
+]

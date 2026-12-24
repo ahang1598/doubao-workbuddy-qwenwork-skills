@@ -1,0 +1,73 @@
+{
+  "name": "民事诉讼证据目录生成",
+  "name_en": "civil-litigation-evidence-list-generation",
+  "description": "当律师需编制可直接提交法院的民事诉讼证据目录时使用。支持6维度分类（诉讼阶段5种×诉讼地位4种×编排格式4种×分组逻辑5种×证据功能3种×案件类型9种），8类不利风险分类标注+应对策略，证明目的四要素标准，策略驱动分组+争点映射+诉请-证据映射表，输入双轴自适应（丰富度×意图→6种工作模式），输出证据目录+使用指引双交付物。",
+  "version": "3.1.0",
+  "blueprint": "bp-litigation-arbitration-drafting-v1",
+  "risk_level": "L2",
+  "release_level": "LIMITED",
+  "knowledge_cutoff": "2026-04-28",
+  "created": "2026-04-28",
+  "changelog": "v3.1.0: 策略驱动分组+8类风险分类+证明目的四要素+诉请-证据映射表+地位阶段适配",
+  "author": "深圳法大大网络科技有限公司",
+  "target_users": [
+    "中国执业律师",
+    "诉讼团队",
+    "法律工作者"
+  ],
+  "applicable_scope": {
+    "jurisdiction": "中华人民共和国大陆地区（不含港澳台）",
+    "case_types": ["合同纠纷", "侵权纠纷", "劳动争议", "婚姻家庭", "建设工程", "知识产权", "股权纠纷", "金融纠纷", "房屋租赁", "其他"],
+    "procedure": "民事诉讼一审/二审/再审",
+    "litigation_stages": ["立案", "举证期", "庭审", "二审新证据", "再审新证据"]
+  },
+  "output_types": [
+    "O1证据目录(Markdown成品，可直接提交法院)",
+    "O2使用指引(Markdown，庭审举证顺序+注意事项+风险提示)"
+  ],
+  "work_modes": {
+    "M1_precise": "精确生成（丰×首次制作，全8Phase）",
+    "M2_diagnose": "诊断提升（丰×优化改进，Phase 1→3→5→7→8）",
+    "M3_skeleton": "骨架填充（简×首次制作，Phase 1→6→7+占位）",
+    "M4_express": "快速通道（简×应急生成，Phase 1→6→7+紧急标注）",
+    "M5_counter": "反证编制（简×反证应对，Phase 1→2→3→6→7）",
+    "M6_template": "模板输出（模板×参考学习，直接模板池）"
+  },
+  "legal_basis": [
+    "《中华人民共和国民事诉讼法》（2023修正）第66-73条",
+    "《最高人民法院关于民事诉讼证据的若干规定》（2019修正）第14-19条、第90条",
+    "《最高人民法院关于互联网法院审理案件若干问题的规定》第11条",
+    "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第90-115条",
+    "《民事诉讼文书样式》（法〔2016〕214号）"
+  ],
+  "governance": {
+    "review_required": true,
+    "review_role": "执业律师",
+    "output_type": "可直接提交法院的成品",
+    "disclaimer": "本证据目录由AI辅助生成，律师应逐项审查证明目的和反自认风险后确认提交。",
+    "risk_levels": {
+      "L1": "辅助参考，可直接生成",
+      "L2": "专业底稿，需标注风险提示",
+      "L3": "高敏感，可能触发 SOFT_DEGRADED"
+    },
+    "soft_degraded": {
+      "supported": true,
+      "min_skeleton": ["C_MissingFacts", "D_Governance", "G_NextSteps"],
+      "optional_blocks": ["A_Scope", "B_Blueprint", "E_Evaluation", "F_Traceability"],
+      "degrade_strengths": ["S1", "S2", "S3"]
+    },
+    "high_risk_phases": {
+      "Phase3": "反自认审查（L3）",
+      "Phase5": "证明目的提炼（L3）",
+      "Phase6": "格式编排（L2）"
+    }
+  },
+  "files": [
+    "SKILL.md",
+    "meta/manifest.json",
+    "meta/dependencies.md",
+    "meta/known-limitations.md",
+    "rules/risk-framework.md"
+  ],
+  "missing_files_note": "原设计位于 docs/ 的 7 份详细规格（input-spec/output-spec/workflow-detail/legal-references/evidence-type-templates/special-evidence-handling/role-stage-adaptation）未随包提供，执行以 SKILL.md 与 rules/risk-framework.md 为准"
+}

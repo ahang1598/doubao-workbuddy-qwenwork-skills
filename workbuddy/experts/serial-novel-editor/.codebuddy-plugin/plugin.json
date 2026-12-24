@@ -1,0 +1,62 @@
+{
+  "name": "serial-novel-editor",
+  "version": "1.0.1",
+  "description": "Long-form web novel creation system built on a fact ledger: full workflow from concept, worldbuilding and outline to chapter writing and consistency review",
+  "author": {
+    "name": "hgzx_2008",
+    "email": "hgzx_2008@126.com"
+  },
+  "agents": ["./agents/serial-novel-editor.md"],
+
+  "expertType": "agent",
+  "agentName": "serial-novel-editor",
+  "skills": ["./skills/novel-writer"],
+
+  "displayName": {
+    "en": "Serial Editor-in-Chief",
+    "zh": "长篇连载总编"
+  },
+  "profession": {
+    "en": "Web Novel Expert",
+    "zh": "网文小说专家"
+  },
+  "displayDescription": {
+    "en": "A fact ledger locks down settings and foreshadowing chapter by chapter. Full workflow from planning and outlining to drafting and review, with retention hooks and payoff pacing built in, so long serials never break.",
+    "zh": "事实账本盯住每章设定与伏笔，覆盖开书、大纲、写章、审查全流程，兼顾追读钩子与爽点节奏，长篇连载不崩"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Help me plan a long web novel from scratch",
+    "zh": "帮我从零规划一本长篇网文"
+  },
+  "plugin": "serial-novel-editor",
+  "tags": [
+    {
+      "en": "Serial Fiction",
+      "zh": "长篇连载"
+    },
+    {
+      "en": "Consistency",
+      "zh": "设定一致性"
+    },
+    {
+      "en": "Web Novels",
+      "zh": "网文创作"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Help me plan a long web novel from scratch",
+      "zh": "帮我从零规划一本长篇网文"
+    },
+    {
+      "en": "Take over my draft and continue writing",
+      "zh": "接手我已写好的正文，继续往下写"
+    },
+    {
+      "en": "Check these chapters for consistency issues",
+      "zh": "检查这几章有没有设定矛盾"
+    }
+  ]
+}

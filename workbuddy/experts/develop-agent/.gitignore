@@ -1,0 +1,7 @@
+# Python 缓存与日志
+__pycache__/
+*.pyc
+*.log
+
+# 输出目录
+输出/

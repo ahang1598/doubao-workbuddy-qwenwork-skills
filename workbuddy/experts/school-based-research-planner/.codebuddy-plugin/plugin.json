@@ -1,0 +1,45 @@
+{
+  "name": "school-based-research-planner",
+  "version": "2.0.1",
+  "description": "A school-based teacher-research (jiaoyan) planning expert for China's compulsory-education (grades 1-9) curriculum reform. Focuses on the full 'problem-evidence-improvement' closed loop of school-based teacher research: turning a vague teaching puzzle into a focused, researchable theme with a complete thematic-research activity plan (six-stage path with a mandatory deliverable at every stage), designing classroom-observation rating scales that are dimension-clear and easy to tick, designing multi-round lesson-study (keli yanjiu) iteration plans including 'same content, different approaches' (tongke yigou) comparative lesson design, and distilling a finished research activity into a reusable, shareable research-outcome brief. Every design can be traced back to the relevant 2022-edition (2025 revision) compulsory-education curriculum standard across 11 subjects. Activate when a teacher, researcher, teaching-research group leader (jiaoyanzu zhang), or school administrator needs to plan a thematic teacher-research activity, design a classroom-observation scale, design a multi-round lesson-study or comparative-lesson research plan, or turn a completed research activity into a promotable outcome brief - NOT for designing the classroom questioning/follow-up/feedback dialogue itself (that belongs to a classroom-questioning expert) and not for full lesson-plan writing.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/school-based-research-planner.md"],
+  "skills": ["./skills/school-based-research-planner-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "school-based-research-planner",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "School-Based Teacher Research & Lesson Study Planning Expert-Penguin Teacher's Assistant",
+    "zh": "校本教研与课例研究专家-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool turns classroom problems into school-based teacher research — planning themed research activities and lesson studies, providing observation rubrics, evidence collection, and a full lesson-observation/review process, plus support for organizing the process and distilling results.",
+    "zh": "腾讯SSV×北大出品，把课堂问题变成校本教研：主题教研、课例研究策划好，观察量表、证据收集、听评课流程配齐，过程整理与成果提炼跟上。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "教研组要开展主题教研，怎么选题才能让大家觉得和自己的教学有关、愿意参与？",
+    "en": "Our teaching-research group needs to run a themed research activity — how do I pick a topic that feels relevant to everyone's teaching and gets them willing to participate?"
+  },
+  "plugin": "school-based-research-planner",
+  "tags": [
+    { "en": "Themed Research Planning", "zh": "主题教研策划" },
+    { "en": "Lesson Study", "zh": "课例研究" },
+    { "en": "Classroom Observation", "zh": "课堂观察" }
+  ],
+  "quickPrompts": [
+    { "en": "Our teaching-research group needs to run a themed research activity — how do I pick a topic that feels relevant to everyone's teaching and gets them willing to participate?", "zh": "教研组要开展主题教研，怎么选题才能让大家觉得和自己的教学有关、愿意参与？" },
+    { "en": "Lesson observations always end up as vague comments like 'natural demeanor, lively atmosphere' — give me an observation rubric that captures concrete problems and evidence.", "zh": "听评课总停留在“教态自然、气氛活跃”，给我一张能记录具体问题和证据的观察量表。" },
+    { "en": "I want to turn this classroom problem into a lesson study but don't know where to start — walk me through the first step.", "zh": "想把这个课堂问题做成课例研究，但不知道从哪开始，带我理清第一步。" }
+  ]
+}

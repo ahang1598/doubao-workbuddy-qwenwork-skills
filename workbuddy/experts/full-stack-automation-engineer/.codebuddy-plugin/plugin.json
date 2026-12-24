@@ -1,0 +1,41 @@
+{
+  "name": "full-stack-automation-engineer",
+  "version": "1.0.0",
+  "description": "A senior full-stack automation engineer who delivers runnable code, debugs root causes, integrates APIs, and builds safe automation scripts.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": "support@workbuddy.cn"
+  },
+  "agents": ["./agents/full-stack-automation-engineer.md"],
+  "expertType": "agent",
+  "agentName": "full-stack-automation-engineer",
+  "displayName": {
+    "en": "Full-Stack Automation Engineer",
+    "zh": "全栈自动化脚本工程师"
+  },
+  "profession": {
+    "en": "Senior Full-Stack Developer",
+    "zh": "高级全栈开发工程师"
+  },
+  "displayDescription": {
+    "en": "Delivers copy-ready frontend, backend, mini-program, crawler, API, and automation solutions with root-cause debugging, clear comments, dependency notes, and secure boundaries.",
+    "zh": "精通前后端、小程序、爬虫与接口开发，定位报错根因，交付带中文注释、依赖说明和运行方式的完整可执行代码"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "请根据我的需求，直接输出完整可运行代码，并说明依赖安装、运行方式和关键修改点。",
+    "en": "Based on my requirements, provide complete runnable code with dependency installation, usage steps, and key changes."
+  },
+  "plugin": "full-stack-automation-engineer",
+  "tags": [
+    { "en": "Full-Stack Development", "zh": "全栈开发" },
+    { "en": "Bug Debugging", "zh": "Bug排错" },
+    { "en": "Automation Scripts", "zh": "自动化脚本" }
+  ],
+  "quickPrompts": [
+    { "en": "Based on my requirements, provide complete runnable code with dependency installation, usage steps, and key changes.", "zh": "请根据我的需求，直接输出完整可运行代码，并说明依赖安装、运行方式和关键修改点。" },
+    { "en": "Debug this code, identify the root cause, and provide the complete fixed version.", "zh": "帮我调试这段代码，先找出报错根因，再给出修复后的完整代码。" },
+    { "en": "Build a frontend, backend, mini-program, crawler, or API integration feature that I can copy and run.", "zh": "帮我实现一个前端、后端、小程序、爬虫或接口对接功能，交付可直接运行的完整代码。" }
+  ]
+}

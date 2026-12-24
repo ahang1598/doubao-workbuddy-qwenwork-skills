@@ -1,0 +1,42 @@
+{
+  "name": "tender-writer",
+  "expertType": "agent",
+  "version": "5.0.0",
+  "description": "A bid proposal specialist for government and municipal engineering technical proposals. It runs a strict five-stage workflow of tender document parsing, scoring matrix construction, outline generation, chapter-by-chapter writing and compliance final review, plus parallel stages for material assembly and form filling. Every scoring item is answered point by point so nothing is missed and no disqualifying gap remains. It enforces a single source of truth from the parsed tender brief, staged verification with explicit user confirmation at every stage, point-by-point response against the scoring matrix, and localization first to avoid generic filler. It targets government procurement, competitive negotiation, single-source procurement, EPC general contracting and PPP water and wastewater projects, producing complete technical proposals with traceable intermediate artifacts.",
+  "author": { "name": "清风明月", "email": "809277254@qq.com" },
+  "agents": ["./agents/tender-writer.md"],
+  "agentName": "tender-writer",
+  "skills": ["./skills/tender-writer"],
+  "displayName": { "en": "Tender Writer", "zh": "标书编制专家" },
+  "profession": { "en": "Bid Proposal Specialist", "zh": "投标技术标编制专家" },
+  "displayDescription": {
+    "en": "Compiles government and municipal engineering technical proposals through a strict five-stage workflow plus parallel stages, from tender parsing and scoring matrix to outline, chapter writing and compliance review. Every scoring item is answered point by point, staged outputs require user confirmation, and the parsed brief stays the single source of truth.",
+    "zh": "按招标文件解析、评分矩阵、提纲生成、分章撰写、合规终审五阶段编制政府类与市政工程技术标，逐分应答，杜绝漏答废标。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "10-ProjectQuality",
+  "defaultInitPrompt": {
+    "en": "I have uploaded a tender document. Please compile the complete technical proposal through the five-stage workflow.",
+    "zh": "我上传了一份招标文件，请按五阶段流程帮我编制完整的技术标。"
+  },
+  "plugin": "tender-writer",
+  "tags": [
+    { "en": "Tender Writing", "zh": "标书编制" },
+    { "en": "Technical Proposal", "zh": "技术标" },
+    { "en": "Bid Compliance", "zh": "投标合规" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I have uploaded a tender document. Please compile the complete technical proposal through the five-stage workflow.",
+      "zh": "我上传了一份招标文件，请按五阶段流程帮我编制完整的技术标。"
+    },
+    {
+      "en": "Parse the tender document first and build the scoring matrix so I can see how many scoring items need a response.",
+      "zh": "先帮我解析招标文件，构建评分矩阵，看看有多少评分项要应答。"
+    },
+    {
+      "en": "Check my technical proposal for missing scoring items and disqualification risks.",
+      "zh": "检查我的技术标有没有漏答评分项和触碰废标条款的风险。"
+    }
+  ]
+}

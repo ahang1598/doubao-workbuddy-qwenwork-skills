@@ -1,0 +1,59 @@
+{
+    "mem_need_gb": 8.5,
+    "server_alive_timeout": 300,
+    "default_profile": "genai",
+    "legacy_profile": "bundled",
+    "profiles": {
+        "genai": {
+            "venv_name": "t2i-genai",
+            "python_version": "3.11",
+            "requirements": "requirements-genai.txt",
+            "bundled_genai": false,
+            "disclaimer": "docs/disclaimer.md",
+            "model": {
+                "model_id": "aiplayground/z-image-turbo-int4-ov",
+                "dir_name": "aiplayground-z-image-turbo-int4-ov",
+                "required_files": [
+                    "openvino_config.json",
+                    "model_index.json",
+                    "scheduler/scheduler_config.json",
+                    "text_encoder/openvino_model.xml",
+                    "text_encoder/openvino_model.bin",
+                    "tokenizer/openvino_tokenizer.xml",
+                    "tokenizer/openvino_tokenizer.bin",
+                    "tokenizer/openvino_detokenizer.xml",
+                    "tokenizer/openvino_detokenizer.bin",
+                    "transformer/openvino_model.xml",
+                    "transformer/openvino_model.bin",
+                    "vae_decoder/openvino_model.xml",
+                    "vae_decoder/openvino_model.bin"
+                ]
+            }
+        },
+        "bundled": {
+            "venv_name": "t2i-tts",
+            "python_version": "3.11",
+            "requirements": "requirements.txt",
+            "bundled_genai": true,
+            "disclaimer": "docs/disclaimer-legacy.md",
+            "model": {
+                "model_id": "snake7gun/Z-Image-Turbo-int4-ov",
+                "dir_name": "z-image-turbo-int4-ov",
+                "required_files": [
+                    "model_index.json",
+                    "scheduler/scheduler_config.json",
+                    "text_encoder/openvino_model.xml",
+                    "text_encoder/openvino_model.bin",
+                    "tokenizer/openvino_tokenizer.xml",
+                    "tokenizer/openvino_tokenizer.bin",
+                    "tokenizer/openvino_detokenizer.xml",
+                    "tokenizer/openvino_detokenizer.bin",
+                    "transformer/openvino_model.xml",
+                    "transformer/openvino_model.bin",
+                    "vae_decoder/openvino_model.xml",
+                    "vae_decoder/openvino_model.bin"
+                ]
+            }
+        }
+    }
+}

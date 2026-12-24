@@ -1,0 +1,584 @@
+{
+  "contract_status": "historical_disabled",
+  "current_package_version": "2026.12.1709",
+  "status_note": "Historical OPC.19 contract only. Public services and web navigation are paused. Use existing local materials. Future queries require renewed explicit authorization.",
+  "schema": "opc-bridge-api/v1",
+  "product_id": "fbsir-super-partner",
+  "version": "2026.10.22+opc.19",
+  "base_url": "https://api2.u3w.com/opc",
+  "base_url_status": "configured_target_availability_requires_current_service_receipt",
+  "local_listener": "127.0.0.1:18766",
+  "headers": {
+    "product": "X-OPC-Product",
+    "version": "X-OPC-Version",
+    "session": "X-WorkBuddy-Session",
+    "authorization": "Bearer <OPC client token>"
+  },
+  "method": "POST",
+  "content_type": "application/json",
+  "maximum_body_bytes": 65536,
+  "mutation": "operation_id is stable across retries; same actor+id+body returns first receipt; differing body returns 409. expected_version is mandatory for updates.",
+  "service_types": [
+    "talent_review",
+    "hands_delivery",
+    "network_intro"
+  ],
+  "context_roles": [
+    "founder",
+    "requester",
+    "contributor",
+    "collaborator",
+    "reviewer",
+    "organizer"
+  ],
+  "material_contract": {
+    "read_status": "readable",
+    "version": "nonempty reference string such as v1",
+    "reader_refs": "exact owner account_reference plus supply.provider_ref alias; material readers must include every scope reader",
+    "purpose": "must exactly equal scope.purpose",
+    "sha256": "optional lowercase 64 hex",
+    "read_status_meaning": "readable means the sender actually read the authorized source; it does not prove that a receiver has file bytes"
+  },
+  "result_axes": {
+    "delivery_status": {
+      "writer": "provider answer with artifact_ref/artifact_version/readback_confirmed",
+      "values": [
+        "not_started",
+        "partial",
+        "delivered",
+        "not_delivered"
+      ]
+    },
+    "acceptance_status": {
+      "writer": "api/outcome/save",
+      "values": [
+        "not_requested",
+        "pending",
+        "accepted",
+        "accepted_with_conditions",
+        "partially_accepted",
+        "revision_requested",
+        "rejected",
+        "disputed",
+        "unknown"
+      ]
+    },
+    "adoption_status": {
+      "writer": "api/outcome/save",
+      "values": [
+        "not_asked",
+        "pending",
+        "adopted",
+        "adopted_with_changes",
+        "not_adopted",
+        "deferred",
+        "unknown"
+      ]
+    },
+    "payment_status": {
+      "writer": "api/outcome/save records reported facts only",
+      "values": [
+        "not_in_scope",
+        "not_agreed",
+        "quoted",
+        "agreed_unpaid",
+        "reported_paid",
+        "refund_reported",
+        "disputed",
+        "unknown"
+      ]
+    }
+  },
+  "outcome_sources": [
+    "user_reported",
+    "selected_document"
+  ],
+  "response_project_binding": {
+    "request_submit_get_update_outcome": [
+      "request_id",
+      "context_id",
+      "project_ref",
+      "state",
+      "version",
+      "outcomes"
+    ],
+    "handoff_create_get_readback": [
+      "handoff_id",
+      "request_id",
+      "context_id",
+      "project_ref",
+      "version"
+    ],
+    "project_ref_source": "immutable original request snapshot; authorized handoff readers receive references only and do not gain request/context access",
+    "operation_get": "original mutation receipt with same project snapshot; client checks against current project before archiving"
+  },
+  "routes": {
+    "api/pair/prepare": {
+      "auth": false,
+      "fields": [
+        "proof_hash",
+        "workbuddy_session"
+      ]
+    },
+    "api/pair/status": {
+      "auth": false,
+      "fields": [
+        "pair_id",
+        "client_proof"
+      ]
+    },
+    "api/pair/accept": {
+      "auth": false,
+      "fields": [
+        "pair_id",
+        "client_proof",
+        "workbuddy_session",
+        "expected_member",
+        "user_confirmed"
+      ]
+    },
+    "api/identity": {
+      "auth": true,
+      "fields": []
+    },
+    "api/context/save": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "expert_id",
+        "project_ref",
+        "roles",
+        "intents"
+      ],
+      "update_fields": [
+        "context_id",
+        "expected_version"
+      ]
+    },
+    "api/context/get": {
+      "auth": true,
+      "fields": [
+        "context_id"
+      ]
+    },
+    "api/supply/query": {
+      "auth": false,
+      "fields": [
+        "service_type?"
+      ],
+      "response": {
+        "product_id": "fbsir-super-partner",
+        "supplies": [
+          {
+            "supply_id": "supply_<opaque>",
+            "supply_version": 2,
+            "rule_version": 1,
+            "provider_ref": "supplier:supply_<opaque>"
+          }
+        ],
+        "availability": "available|no_confirmed_supply",
+        "native_work_available": true
+      },
+      "result": "published currently usable supply only; empty by default",
+      "maximum_results": 100,
+      "over_limit": {
+        "http_status": 409,
+        "error": "supply_query_limit_exceeded",
+        "meaning": "No partial list returned. Narrow service_type; pagination requires a later explicit contract."
+      }
+    },
+    "api/supply/get": {
+      "auth": false,
+      "fields": [
+        "supply_id"
+      ],
+      "response": {
+        "supply_id": "supply_<opaque>",
+        "supply_version": 2,
+        "rule_version": 1,
+        "provider_ref": "supplier:supply_<opaque>"
+      },
+      "result": "single public supply object, not array; 404 if unavailable; provider_ref is supply-specific reader alias resolved on submission, not internal member ID"
+    },
+    "api/request/submit": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "context_id",
+        "context_version",
+        "supply_id",
+        "supply_version",
+        "rule_version",
+        "service_type",
+        "scope",
+        "share_confirmed"
+      ],
+      "scope_fields": [
+        "scope_version",
+        "purpose",
+        "summary",
+        "deliverables",
+        "acceptance_criteria",
+        "exclusions",
+        "deadline",
+        "revision_rounds",
+        "readers",
+        "materials",
+        "terms",
+        "provider_confirmed"
+      ],
+      "terms_fields": [
+        "fees",
+        "ip",
+        "confidentiality",
+        "cancellation",
+        "exit"
+      ],
+      "materials_fields": [
+        "reference",
+        "version",
+        "readers",
+        "purpose",
+        "source",
+        "read_status"
+      ],
+      "type_specific": {
+        "hands_delivery": [
+          "milestones",
+          "access_revocation"
+        ],
+        "network_intro": [
+          "party_consents",
+          "disclosure_scope",
+          "introduction_method"
+        ]
+      },
+      "scope_field_types": {
+        "scope_version": "nonempty text, e.g. v1; not integer and independent of supply_version",
+        "purpose": "nonempty text",
+        "summary": "nonempty text",
+        "deliverables": "nonempty string array",
+        "acceptance_criteria": "nonempty string array",
+        "exclusions": "single nonempty text; not array",
+        "deadline": "nonempty text from actual agreement or explicit pending status",
+        "revision_rounds": "integer 0..10 from actual scope",
+        "readers": "actual account_reference plus actual supply provider_ref alias",
+        "materials": "array of actual authorized materials; may be empty if none shared",
+        "terms": "fees/ip/confidentiality/cancellation/exit each nonempty actual text",
+        "provider_confirmed": "true only with actual requester basis, still pending provider acceptance"
+      },
+      "material_field_types": {
+        "reference": "opaque reference matching ^[A-Za-z0-9_.:-]{1,160}$, e.g. material:brief-v001; not a local path or upload",
+        "version": "nonempty version reference, e.g. v004",
+        "readers": "authorized actual scope readers",
+        "purpose": "exact scope purpose",
+        "source": "actual source description, nonempty text",
+        "read_status": "readable only after actual read; missing file omitted",
+        "sha256": "optional actual lowercase64hex"
+      },
+      "local_preflight": "SDK checks the common scope/material shape before journal and network; no service authority or readability inferred. Stop on first error and inspect typed contract. Unknown result always reconciles original operation, never new action_ref."
+    },
+    "api/request/get": {
+      "auth": true,
+      "fields": [
+        "request_id"
+      ]
+    },
+    "api/request/list": {
+      "auth": true,
+      "fields": []
+    },
+    "api/request/supplement": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "request_id",
+        "expected_version",
+        "message",
+        "materials",
+        "share_confirmed"
+      ]
+    },
+    "api/request/withdraw": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "request_id",
+        "expected_version",
+        "reason",
+        "user_confirmed"
+      ]
+    },
+    "api/operation/get": {
+      "auth": true,
+      "fields": [
+        "operation_id"
+      ]
+    },
+    "api/profile/propose": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "field",
+        "value",
+        "purpose",
+        "readers",
+        "source",
+        "source_kind"
+      ],
+      "source_kinds": [
+        "user_statement",
+        "observation",
+        "inference"
+      ]
+    },
+    "api/profile/confirm": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "proposal_id",
+        "expected_version",
+        "user_confirmed",
+        "supersedes?"
+      ]
+    },
+    "api/profile/get": {
+      "auth": true,
+      "fields": [
+        "purpose"
+      ],
+      "result": "only confirmed non-revoked fields for exact purpose"
+    },
+    "api/profile/revoke": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "fact_id",
+        "expected_version",
+        "user_confirmed"
+      ]
+    },
+    "api/handoff/create": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "request_id",
+        "expected_version",
+        "purpose",
+        "summary",
+        "materials",
+        "allowed_readers",
+        "allowed_actions",
+        "exclusions",
+        "expires_at",
+        "user_confirmed"
+      ]
+    },
+    "api/handoff/get": {
+      "auth": true,
+      "fields": [
+        "handoff_id"
+      ]
+    },
+    "api/handoff/readback": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "handoff_id",
+        "expected_version",
+        "materials_readable",
+        "user_confirmed"
+      ]
+    },
+    "api/outcome/save": {
+      "auth": true,
+      "fields": [
+        "operation_id",
+        "request_id",
+        "expected_version",
+        "axis",
+        "status",
+        "evidence_refs",
+        "source",
+        "user_confirmed"
+      ]
+    }
+  },
+  "attribution": {
+    "optional_payload_field": "attribution",
+    "allowed": [
+      "intent_ref",
+      "intent_version",
+      "task_ref",
+      "local_event_id",
+      "artifact_ref",
+      "artifact_version",
+      "manifest_sha256",
+      "build_id",
+      "host_build"
+    ],
+    "evidence": "client_declared",
+    "server_only": [
+      "product_id",
+      "service_version",
+      "service_build",
+      "binding_id",
+      "actor",
+      "operation_id",
+      "event_id"
+    ]
+  },
+  "browser_routes": [
+    "/opc/",
+    "/opc/login",
+    "/opc/callback",
+    "/opc/pair/<pair_id>",
+    "/opc/requests",
+    "/opc/request/<request_id>",
+    "/opc/staff",
+    "/opc/staff/resources",
+    "/opc/staff/routing",
+    "/opc/bindings"
+  ],
+  "public_states": {
+    "identity_unconfigured": "identity_not_configured",
+    "no_supply": "no_confirmed_supply",
+    "request": [
+      "submitted",
+      "accepted",
+      "needs_material",
+      "declined",
+      "answered",
+      "withdrawn"
+    ]
+  },
+  "exclusions": [
+    "payment execution",
+    "refund execution",
+    "automatic sending",
+    "mentor object access",
+    "native work requiring service login"
+  ],
+  "operation_recovery_order": "Existing journal: validate original scope/input/project, query original operation first, check returned project, then only on explicit operation_not_found inspect current dependencies and retry with same ID. New writes retain all preflight checks.",
+  "service_version_admission": {
+    "current": "2026.10.20+opc.15",
+    "optional_reviewed_predecessor": "2026.10.20+opc.12",
+    "requires_explicit_configuration": true,
+    "binding_version_exact": true,
+    "reviewed_predecessors": [
+      "2026.10.20+opc.12",
+      "2026.10.20+opc.13"
+    ]
+  },
+  "handoff_contract": {
+    "allowed_actions": {
+      "type": "nonempty_array_of_strings",
+      "values": [
+        "read",
+        "review",
+        "reply"
+      ],
+      "minimum_read_only": [
+        "read"
+      ],
+      "not_valid": [
+        "read_summary",
+        "read_reference"
+      ],
+      "does_not_expand_actor_authority": true
+    },
+    "binding": {
+      "request_id": "actual original request ID",
+      "expected_version_create": "integer from current request-get.version",
+      "expected_version_readback": "integer from current handoff-get.version",
+      "purpose": "exactly equal to original request.scope.purpose",
+      "allowed_readers": "nonempty subset of original scope.readers, including sender; same-person handoff uses identity.account_reference only",
+      "material_readers": "must authorize every allowed handoff reader",
+      "project_ref": "read from actual handoff receipt; compare with selected original project"
+    },
+    "expires_at": {
+      "unit": "Unix_seconds",
+      "finite_number_required": true,
+      "lower_bound_exclusive": "server_now",
+      "maximum_seconds_after_server_now": 2592000,
+      "actual_authorization_deadline_must_not_be_extended": true
+    },
+    "material_semantics": {
+      "source_read_status": "readable",
+      "source_evidence_required": "source actually read and allowed for current purpose and readers",
+      "file_bytes_transmitted_by_handoff_api": false,
+      "receiver_materials_readable": "boolean reported only after actual receiver checks",
+      "when_receiver_has_summary_and_reference_but_not_material_bytes": false,
+      "source_readable_and_receiver_false_can_coexist": true,
+      "partial": "local explanation for incomplete material delivery; not a handoff API status string",
+      "readback_source": "reader_reported",
+      "readback_proves_adoption": false
+    },
+    "sdk_write_authorization": {
+      "required_for_create_and_readback": [
+        "user_authorized",
+        "authorization_basis_ref",
+        "action_ref"
+      ],
+      "user_authorized": "true only with current explicit authorization for this exact action",
+      "user_confirmed": "true only with valid consent for the handoff or actual receiver report",
+      "operation_id_owner": "default SDK generates and journals operation_id; do not invent or rotate it on unknown results",
+      "reconcile_first": "operation-get original operation ID before any uncertain retry",
+      "rejected_changed_input": "after explicit rejection and operation_not_found, a corrected distinct action needs a stated correction basis; it is not same-input retry",
+      "no_field_guessing": true
+    },
+    "handoff_create_sdk_template": {
+      "user_authorized": true,
+      "authorization_basis_ref": "$authorization_basis_ref",
+      "action_ref": "$unique_action_ref",
+      "request_id": "$request_id",
+      "expected_version": "$request_version",
+      "purpose": "$purpose",
+      "summary": "$selected_summary",
+      "materials": [
+        {
+          "reference": "$material_reference",
+          "version": "$material_version",
+          "readers": [
+            "$account_reference"
+          ],
+          "purpose": "$purpose",
+          "source": "$actually_read_source_description",
+          "read_status": "readable"
+        }
+      ],
+      "allowed_readers": [
+        "$account_reference"
+      ],
+      "allowed_actions": [
+        "read"
+      ],
+      "exclusions": "$original_exclusions",
+      "expires_at": "$expires_at_seconds",
+      "user_confirmed": true
+    },
+    "handoff_readback_sdk_template": {
+      "user_authorized": true,
+      "authorization_basis_ref": "$authorization_basis_ref",
+      "action_ref": "$unique_action_ref",
+      "handoff_id": "$handoff_id",
+      "expected_version": "$handoff_version",
+      "materials_readable": false,
+      "user_confirmed": true
+    },
+    "template_usage": "Replace every dollar placeholder with verified current values and native JSON types. Never execute a literal template. If no authorized source was actually read, use materials=[] rather than inventing readability. No automatic message or link sending.",
+    "outcomes": "Handoff/readback do not update acceptance, adoption or payment; use actual independent evidence for any outcome action."
+  },
+  "version_compatibility": {
+    "package_client_version": null,
+    "historical_package_client_version": "2026.10.21+opc.18",
+    "legacy_sdk_current_version_declaration_enabled": false,
+    "service_runtime_version": "2026.10.20+opc.15",
+    "service_build_required": "opc-wecom-development-20261021-a53 or a later explicitly compatible build",
+    "admission_rule": "New client must be explicitly admitted; preserve prior client versions and exact binding version checks",
+    "existing_project_client_config": "Older .opc/client.json is not silently rewritten; native project work remains available, selected service migration requires a separate explicit configuration plan",
+    "existing_binding": "Never forget or overwrite an old binding automatically; new version starts a new native session and new binding only if the user selects service use",
+    "existing_unknown_operation": "Reconcile with original version/session/binding/operation; do not re-submit in the new session",
+    "live_status": "A manifest or local compatibility test does not prove current deployed admission"
+  }
+}

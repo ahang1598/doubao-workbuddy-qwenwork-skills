@@ -1,0 +1,121 @@
+{
+  "_scene": "横版封面 / Wide cover (16:9)",
+  "_usage": "16:9 横版，用于 PPT 封面、公众号头图、网站 banner。版式是左右分栏：文字压在左侧约 55%，右侧留给背景视觉，所以背景图的主体应偏右（生成背景时在提示词里写明 subject on the right），focus_x 也相应右移。文字全部左对齐、anchor 用 lt/lm/lb。 换行用 --set 时值要写成 JSON 字符串（外层带双引号）才会被解析成真换行，例如 --set 'title.text=\"第一行\n第二行\"'；不加引号会原样输出 \n。",
+  "output": "wide-cover.png",
+  "size": [
+    1920,
+    1080
+  ],
+  "canvas_color": "#0E1420",
+  "keep_original": true,
+  "background": {
+    "image": "bg.png",
+    "fit": "cover",
+    "focus_x": 0.68,
+    "focus_y": 0.5
+  },
+  "elements": [
+    {
+      "type": "gradient",
+      "from": "#0B1018F7",
+      "to": "#0B101800",
+      "direction": "horizontal",
+      "box": [
+        0,
+        0,
+        0.72,
+        1
+      ],
+      "id": "gradient-0"
+    },
+    {
+      "type": "line",
+      "x": 0.07,
+      "y": 0.26,
+      "x2": 0.115,
+      "y2": 0.26,
+      "color": "#F2B441",
+      "width": 6,
+      "id": "line-1"
+    },
+    {
+      "type": "text",
+      "text": "[栏目 / 主办方]",
+      "x": 0.07,
+      "y": 0.315,
+      "w": 0.5,
+      "size": 30,
+      "font": "微软雅黑",
+      "color": "#F2B441",
+      "align": "left",
+      "letter_spacing": 5,
+      "id": "text-2",
+      "anchor": "lt"
+    },
+    {
+      "type": "text",
+      "text": "[主标题]",
+      "x": 0.07,
+      "y": 0.4,
+      "w": 0.52,
+      "max_width": 0.52,
+      "max_height": 0.24,
+      "size": 104,
+      "min_size": 60,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "left",
+      "line_height": 1.28,
+      "letter_spacing": 2,
+      "shadow": {
+        "offset": 3,
+        "blur": 14,
+        "color": "#000000AA"
+      },
+      "id": "title",
+      "anchor": "lt"
+    },
+    {
+      "type": "text",
+      "text": "[一到两行副标题，交代主题或看点]",
+      "x": 0.07,
+      "y": 0.665,
+      "w": 0.46,
+      "max_width": 0.46,
+      "size": 34,
+      "font": "微软雅黑",
+      "color": "#C8D2E0",
+      "align": "left",
+      "line_height": 1.65,
+      "id": "text-4",
+      "anchor": "lt"
+    },
+    {
+      "type": "text",
+      "text": "[时间]  ·  [地点 / 讲者]",
+      "x": 0.07,
+      "y": 0.845,
+      "w": 0.46,
+      "size": 28,
+      "font": "微软雅黑",
+      "color": "#8E9BAE",
+      "align": "left",
+      "letter_spacing": 2,
+      "id": "text-5",
+      "anchor": "lt"
+    },
+    {
+      "type": "image",
+      "src": "logo.png",
+      "x": 0.945,
+      "y": 0.875,
+      "h": 0.075,
+      "anchor": "rm",
+      "fit": "contain",
+      "id": "logo",
+      "visible": false
+    }
+  ],
+  "dpi": 96
+}

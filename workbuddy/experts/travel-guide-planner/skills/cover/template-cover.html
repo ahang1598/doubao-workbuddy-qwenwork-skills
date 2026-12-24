@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封面叠字模板</title>
+<!--
+用法：把 <style> 里 .p-cover 开头这一段 + 下面的 <section class="p-cover"> 整段，
+拷进攻略 HTML，放在 <body> 最前面（作为 P1）。
+替换 8 处占位符：__IMG_B64__ __MARK__ __TITLE1__ __TITLE2__ __SUB__ __CHIP1__ __CHIP2__ __CHIP3__ __STAMP__
+只改文字，不改版式——字号和留白位置是按底图预留区算的。
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{margin:0;background:#F6F1E6}
+.p-cover{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;
+  background:#F2EDE1}
+.p-cover .cover-frame{position:relative;width:min(94vw,calc(92dvh*0.667));aspect-ratio:2/3;
+  background:url('data:image/webp;base64,__IMG_B64__') center/cover no-repeat;
+  box-shadow:0 18px 60px rgba(70,55,30,.24)}
+.p-cover .cover-frame:before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(247,242,230,.15),transparent 40%)}
+.p-cover .cv-tape{position:absolute;top:1.2%;left:44%;width:15%;height:20px;
+  background:linear-gradient(90deg,rgba(253,230,138,.75),rgba(252,211,77,.85));
+  transform:rotate(3deg);box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.p-cover .cv-mark{position:absolute;top:4.5%;left:8%;font-size:clamp(9px,2.4vw,13px);
+  letter-spacing:.32em;color:#8A7A5E;font-weight:700}
+.p-cover .cv-title{position:absolute;top:10%;left:7%;transform:rotate(-2.5deg);width:86%}
+.p-cover .cv-title .hm{display:inline-block;white-space:nowrap;
+  background:linear-gradient(180deg,transparent 58%,#FCD34D 58%,#FCD34D 92%,transparent 92%);
+  font-family:"STKaiti","KaiTi","Kaiti SC",serif;font-weight:900;
+  font-size:clamp(48px,15vw,86px);line-height:1.1;color:#20303B;letter-spacing:.04em}
+.p-cover .cv-title .hm.two{font-size:clamp(34px,9.5vw,54px);margin-left:8%}
+.p-cover .cv-sub{position:absolute;top:31%;left:8%;font-family:"STKaiti","KaiTi",serif;
+  font-size:clamp(13px,3.6vw,21px);color:#4A5A63;transform:rotate(-1deg);white-space:nowrap}
+.p-cover .cv-sub b{color:#C2410C}
+.p-cover .cv-info{position:absolute;top:37%;left:7%;right:7%;display:flex;gap:6px;flex-wrap:wrap}
+.p-cover .cv-chip{background:rgba(255,255,255,.82);border:1px solid rgba(138,122,94,.28);
+  border-radius:20px;padding:5px 11px;font-size:clamp(9px,2.5vw,13px);font-weight:700;
+  color:#5B4A32;backdrop-filter:blur(3px)}
+.p-cover .cv-chip.hl{background:#0891B2;color:#fff;border-color:#0891B2}
+.p-cover .cv-stamp{position:absolute;right:5%;bottom:5%;width:clamp(60px,18vw,96px);
+  height:clamp(60px,18vw,96px);border:2px dashed rgba(8,145,178,.55);border-radius:50%;
+  display:grid;place-items:center;transform:rotate(9deg);color:#0E7490;font-weight:900;
+  text-align:center;font-size:clamp(9px,2.5vw,13px);line-height:1.35;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(3px)}
+</style>
+</head>
+<body>
+<section class="p-cover"><div class="cover-frame">
+  <div class="cv-tape"></div>
+  <div class="cv-mark">__MARK__</div>
+  <div class="cv-title"><span class="hm">__TITLE1__</span><br><span class="hm two">__TITLE2__</span></div>
+  <div class="cv-sub">__SUB__</div>
+  <div class="cv-info">
+    <span class="cv-chip hl">__CHIP1__</span>
+    <span class="cv-chip">__CHIP2__</span>
+    <span class="cv-chip">__CHIP3__</span>
+  </div>
+  <div class="cv-stamp">__STAMP__</div>
+</div></section>
+</body>
+</html>

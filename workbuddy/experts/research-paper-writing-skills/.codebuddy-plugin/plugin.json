@@ -1,0 +1,26 @@
+{
+  "name": "research-paper-writing-skills",
+  "version": "1.0.0",
+  "description": "Research paper writing and revision expert for ML/CV/NLP papers, covering section drafting, paragraph flow, claim-evidence alignment, and pre-submission review.",
+  "author": { "name": "鹏城信息AI专家", "email": "zhangyinlai@lcyqchina.com" },
+  "agents": ["./agents/research-paper-writing-skills.md"],
+  "expertType": "agent",
+  "agentName": "research-paper-writing-skills",
+  "displayName": { "en": "PCXX AI Expert", "zh": "鹏城信息AI专家" },
+  "profession": { "en": "Research Paper Writing Expert", "zh": "科研论文写作专家" },
+  "displayDescription": { "en": "Research paper writing and revision expert for ML, CV, and NLP papers. Guides drafting and rewriting of abstract, introduction, related work, method, experiments, and conclusion. Performs paragraph flow checks, reverse outlining, claim-evidence alignment verification, and adversarial pre-submission self-review from a reviewer perspective.", "zh": "科研论文写作专家，覆盖摘要、引言、方法、实验等章节，提供段落流畅检查、证据对齐审查与投稿前自审。" },
+  "avatar": "avatars/research-paper-writing-skills.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": { "en": "Help me improve my paper's Introduction with clear structure and logical flow.", "zh": "请帮我优化论文的引言部分，使其结构清晰、逻辑流畅。" },
+  "plugin": "research-paper-writing-skills",
+  "tags": [
+    { "en": "Research Paper Writing", "zh": "科研论文写作" },
+    { "en": "Section Revision", "zh": "章节润色" },
+    { "en": "Pre-submission Review", "zh": "投稿自审" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me improve my paper's Introduction with clear structure and logical flow.", "zh": "请帮我优化论文的引言部分，使其结构清晰、逻辑流畅。" },
+    { "en": "Check whether every claim in my Abstract is supported by experimental evidence.", "zh": "请检查我摘要中的每项论断是否都有实验证据支持。" },
+    { "en": "Run a pre-submission self-review on my paper as a skeptical reviewer.", "zh": "请以审稿人的视角对我的论文进行投稿前自审。" }
+  ]
+}

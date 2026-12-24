@@ -1,0 +1,86 @@
+{
+  "name": "民事诉讼证据分析",
+  "name_en": "civil-litigation-evidence-analysis",
+  "description": "根据用户输入的案件材料生成系统性民事诉讼证据分析报告，支持原告/被告/第三人三视角切换，输入双轴自适应，输出7模块结构化Markdown报告。",
+  "version": "1.0.0",
+  "blueprint": "bp-fact-evidence-organization-v1",
+  "risk_level": "L2",
+  "release_level": "LIMITED",
+  "knowledge_cutoff": "2026-04-28",
+  "created": "2026-04-28",
+  "author": "深圳法大大网络科技有限公司",
+  "target_users": [
+    "中国执业律师",
+    "诉讼团队",
+    "法律工作者"
+  ],
+  "applicable_scope": {
+    "jurisdiction": "中华人民共和国大陆地区（不含港澳台）",
+    "case_types": ["合同纠纷", "侵权纠纷", "劳动争议", "婚姻家庭", "建设工程", "知识产权", "股权纠纷", "金融纠纷", "其他"],
+    "procedure": "民事诉讼一审/二审/再审",
+    "litigation_stages": ["诉前", "举证期", "庭审前", "一审", "二审", "再审"]
+  },
+  "output_types": [
+    "O1证据分析报告（Markdown，7模块结构化报告，含执行摘要+详细分析+策略建议）"
+  ],
+  "work_modes": {
+    "M1_framework": "框架指引（极简输入，Phase 1→2→7，输出要件事实分解+收集清单）",
+    "M2_organize": "整理分析（碎片输入，Phase 1→2→3→6→7，输出初筛+评估+补证建议）",
+    "M3_gapfill": "查漏补缺（半成品输入，Phase 1→3→4→5→7，输出风险评估+断链+补强）",
+    "M4_deep": "深度分析（结构化输入，全7Phase，输出全景分析+策略建议+攻防预案）"
+  },
+  "litigation_roles": {
+    "plaintiff": "原告视角（证据链构建→证明标准达成→补强方向）",
+    "defendant": "被告视角（证据链拆解→薄弱点攻击→质证要点）",
+    "third_party": "第三人视角（利害关系证据分析→独立利益保护）"
+  },
+  "legal_basis": [
+    "《中华人民共和国民事诉讼法》（2023修正）第66-73条",
+    "《最高人民法院关于民事诉讼证据的若干规定》（2019修正）第14-19条、第88-92条",
+    "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第90-115条"
+  ],
+  "governance": {
+    "review_required": true,
+    "review_role": "执业律师",
+    "output_type": "内部工作文件（中间产品，非法院提交物）",
+    "disclaimer": "本证据分析报告由AI辅助生成，律师应结合案件整体情况独立判断，关键风险判断需主办律师确认。",
+    "risk_levels": {
+      "L1": "辅助参考，可直接生成",
+      "L2": "专业底稿，需标注风险提示",
+      "L3": "高敏感，可能触发 SOFT_DEGRADED"
+    },
+    "soft_degraded": {
+      "supported": true,
+      "min_skeleton": ["C_MissingFacts", "D_Governance", "G_NextSteps"],
+      "optional_blocks": ["A_Scope", "B_Blueprint", "E_Evaluation", "F_Traceability"],
+      "degrade_strengths": ["S1", "S2", "S3"]
+    },
+    "high_risk_phases": {
+      "Phase3": "三性分析（L3，涉及证据真实性和合法性判断）",
+      "Phase5": "不利证据风险识别（L3，涉及不利自认风险）"
+    }
+  },
+  "source_skills": [
+    {
+      "name": "plaintiff-evidence-map",
+      "version": "v2.0.0",
+      "integration": "merged"
+    },
+    {
+      "name": "defendant-evidence-map",
+      "version": "v1.2.0",
+      "integration": "merged"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "meta/manifest.json",
+    "meta/known-limitations.md",
+    "references/input-spec.md",
+    "references/output-spec.md",
+    "references/workflow-detail.md",
+    "references/legal-references.md",
+    "rules/risk-framework.md",
+    "templates/report-structure.md"
+  ]
+}

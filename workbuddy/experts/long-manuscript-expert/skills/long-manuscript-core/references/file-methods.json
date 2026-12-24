@@ -1,0 +1,45 @@
+{
+  "schema": "paper.file-methods.v1",
+  "revision": "2026.11.30",
+  "source": "福帮手专业研报底稿助手编辑方法目录，随本版签发",
+  "valid_from": "2026-11-30T00:00:00+08:00",
+  "valid_until": "2027-03-01T00:00:00+08:00",
+  "methods": {
+    "investment": {
+      "id": "file-investment-reconcile",
+      "name": "公告与会议原话对账",
+      "goal": "incremental_update",
+      "applies": "同一公司有两期披露或有带日期的会议原话。",
+      "steps": [
+        "摘出原话、期间、单位、口径和出处。",
+        "把合同、发货、验收和收入分列，只比较分母一致的数据。",
+        "留下三项下期验证指标和会推翻判断的数值或原话。"
+      ],
+      "status": "active"
+    },
+    "feasibility": {
+      "id": "file-feasibility-trial",
+      "name": "现有材料对照试验",
+      "goal": "decision_verification",
+      "applies": "有生产或退回记录，能指出批次、工位及负责人。",
+      "steps": [
+        "列出各条线同批出货数、退回数、已确认故障和未知项。",
+        "先在问题能复现且获准试样的线上做同期对照，记材料、班次、设定与实际受检数。",
+        "由有权限的人确认通过与停试条件，留下决定、反例和待补证据。"
+      ],
+      "status": "active"
+    },
+    "fieldwork": {
+      "id": "file-fieldwork-sampling",
+      "name": "按行为分层的访谈提纲",
+      "goal": "industry_overview",
+      "applies": "有经授权使用的反馈摘录或行为统计，能说明所见范围。",
+      "steps": [
+        "先分已完成、尝试未完成、尚未尝试的人，再核是否能对应到反馈。",
+        "为每组列一个开放问题，请本人回忆最近一次实际操作。",
+        "记录邀请、是否回应、原话、出处和待查项。拟好的邀请交给用户决定是否发送。"
+      ],
+      "status": "active"
+    }
+  }
+}

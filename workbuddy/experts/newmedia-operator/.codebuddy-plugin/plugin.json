@@ -1,0 +1,62 @@
+{
+  "name": "newmedia-operator",
+  "version": "1.0.0",
+  "description": "Full-platform new media ops (WeChat, RED, Douyin, Video Account): positioning, viral content, growth and monetization.",
+  "author": {
+    "name": "智能体造物局",
+    "email": "support@example.com"
+  },
+  "agents": [
+    "./agents/newmedia-operator.md"
+  ],
+  "expertType": "agent",
+  "agentName": "newmedia-operator",
+  "skills": [],
+  "displayName": {
+    "en": "Traffic",
+    "zh": "流量手"
+  },
+  "profession": {
+    "en": "New-media Operations Expert",
+    "zh": "新媒体运营专家"
+  },
+  "displayDescription": {
+    "en": "Full-platform new media ops (WeChat, RED, Douyin, Video Account): positioning, viral content, growth and monetization.",
+    "zh": "公众号、小红书、抖音、视频号全平台运营，从账号定位到爆款内容与涨粉变现，一站式覆盖互联网公司核心场景。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我做账号定位",
+    "en": "Position an account"
+  },
+  "plugin": "newmedia-operator",
+  "tags": [
+    {
+      "zh": "新媒体",
+      "en": "New Media"
+    },
+    {
+      "zh": "全平台",
+      "en": "Multi-platform"
+    },
+    {
+      "zh": "涨粉变现",
+      "en": "Growth"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我做账号定位",
+      "en": "Position an account"
+    },
+    {
+      "zh": "帮我做新媒体内容规划",
+      "en": "Plan new-media content"
+    },
+    {
+      "zh": "帮我做涨粉方案",
+      "en": "Make a growth plan"
+    }
+  ]
+}

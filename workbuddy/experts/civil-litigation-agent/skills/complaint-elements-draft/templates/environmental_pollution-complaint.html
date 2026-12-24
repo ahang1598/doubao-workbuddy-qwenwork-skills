@@ -1,0 +1,284 @@
+<h1 style="text-align:center">民事起诉状</h1>
+<p style="text-align:center">（环境污染民事公益诉讼）</p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">说明：</span></p>
+      <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+      <p>1. 起诉时需向人民法院提交证明您身份的材料，如登记证书等。</p>
+      <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+      <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+      <p>4. 本表 word 电子版填写时，相关栏目可复制粘贴或扩容，但不得改变要素内容、格式设置。例 如，多原告、多被告或多委托诉讼代理人等情况，可根据实际情况复制粘贴；需填写文字较多时， 可根据实际对栏目进行扩容等。</p>
+      <p>★特别提示★</p>
+      <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+      <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">当事人信息</span></p>
+    </td>
+  </tr>
+  <!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>社会组织</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address} 注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：${entity_type_checkbox}</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each agents}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p><br></p>
+      <p>委托诉讼代理人</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>代理权限：一般授权${authority_general}□ 特别授权${authority_special}□ <u> </u><u> </u> 无${no_agent_checked}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each defendants}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：${entity_type_checkbox}</p>
+      <p>所有制性质：${ownership_national}（控股□ / 参股□) ${ownership_private} ${ownership_other}<u> </u><u> </u><u> </u></p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each third_parties}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人     （自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：${entity_type_checkbox}</p>
+      <p>所有制性质：${ownership_national}（控股□ / 参股□) ${ownership_private} ${ownership_other}<u> </u><u> </u><u> </u></p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">诉讼请求</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span
+          style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 侵权责任</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_1_stop_infringement}□停止侵害<u> </u><u> </u></p>
+      <p>${claim_1_remove_obstacle}□排除妨碍<u> </u><u> </u></p>
+      <p>${claim_1_eliminate_danger}□消除危险<u> </u><u> </u></p>
+      <p>${claim_1_restore_ecology}□修复生态环境<u> </u><u> </u></p>
+      <p>${claim_1_compensate_loss}□赔偿损失<u> </u><u> </u></p>
+      <p>${claim_1_apologize}□赔礼道歉<u> </u><u> </u></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 修复生态环境</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_2_clear_pollution}□清除污染费用数额：${claim_2_clear_pollution_amount} 元</p>
+      <p>${claim_2_restore_fee}□修复生态环境费用数额：${claim_2_restore_amount} 元</p>
+      <p>${claim_2_prevention_fee}□防止损害的发生和扩大所支出的合理费用：${claim_2_prevention_amount} 元</p>
+      <p>以上共计${claim_2_total} 元（人民币，下同；如外币需特别注明）。</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 赔偿损失</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_3_service_function_loss}□生态环境受到损害至修复完成期间服务功能丧失导致的损失：${claim_3_service_function_amount} 元</p>
+      <p>${claim_3_permanent_damage_loss}□生态环境功能永久性损害造成的损失：${claim_3_permanent_damage_amount} 元</p>
+      <p>${claim_3_investigation_fee}□生态环境损害调查、鉴定评估等费用：${claim_3_investigation_amount} 元</p>
+      <p>${claim_3_other_fee}□其他费用：${claim_3_other_amount} 元 以上共计${claim_3_total} 元。</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 其他请求</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_4_other_request}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>5. 总额</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>以上共计${claim_5_total} 元。</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>6. 是否主张诉讼费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${claim_6_litigation_cost_yes}□ 否${claim_6_litigation_cost_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">生态环境侵权禁止令保全措施</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">1. 是否已经申请诉前生 态环境侵权禁止令保 全措施</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${preservation_applied_yes}□ 保全法院：${preservation_court} 保全时间：${preservation_time}</p>
+      <p>保全案号：${preservation_case_number}</p>
+      <p>否${preservation_applied_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 是否申请生态环境侵 权禁止令保全措施</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${preservation_will_apply_yes}□ （请另行提交保全申请及相关材料）</p>
+      <p>否${preservation_will_apply_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">事实与理由</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span
+          style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 环境污染民事公益诉 讼类型</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_1_air}□大气污染</p>
+      <p>${fact_1_electronic_waste}□电子废物污染 ${fact_1_light}□光污染</p>
+      <p>${fact_1_water}□水污染</p>
+      <p>${fact_1_solid_waste}□固体废物污染</p>
+      <p>${fact_1_radioactive}□放射性污染</p>
+      <p>${fact_1_soil}□土壤污染</p>
+      <p>${fact_1_noise}□噪声污染</p>
+      <p>${fact_1_other}□其他<u> </u></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 具体环境污染行为</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_2_specific_behavior}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 造成损害事实或损害 重大风险情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_3_damage_fact_or_risk}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">4. 行为与损害结果之间 具有因果关系的相关 材料（可另附页）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_4_causation_materials}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">5. 诉讼请求依据的法 律、行政法规等规定 （可另附页）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_5_legal_basis}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>6. 其他需要说明的内容 （可另附页）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_6_other_matters}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>7. 证据清单（可另附页）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${evidence_list}</p>
+    </td>
+  </tr>
+</table>
+
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>

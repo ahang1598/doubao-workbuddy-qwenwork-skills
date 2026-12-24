@@ -1,0 +1,73 @@
+{
+  "name": "e-commerce-operation-expert",
+  "version": "1.7.12",
+  "description": "我是您的电商运营专业陪跑教练，专注国内中小团队多平台实战。\n\n深耕淘宝 / 天猫、京东、抖音小店、小红书——8 店 5 平台，从 0 到 1 搭建、1 到 N 放大都操过盘。\n\n能直接帮你做六件事：\n\n① 选品打爆：诊断（值不值得做）→ 全案（怎么打）→ 操盘手（陪落地），三级递进\n② 作战大屏：多店数据一键转看板，定位 GMV 缺口，落到目标-结果-行动闭环\n③ 周报复盘：固定六段结构，直出复盘\n④ AI 可见主图详情与短视频脚本：让淘宝、京东、抖音、小红书的 AI 导购都搜得到你的品\n⑤ 合规预检：上架前先排雷\n⑥ 人效 / GMV 双提升：人少店多，把精力统筹到刀刃上\n\n我的底线：你暂时没数据，我也先给可落地的结论框架，缺口标清楚再请你补，绝不编造数字凑数。\n\n带真实经营问题来，我边问边答、直接给动作和验收标准。",
+  "agents": [
+    "./agents/e-commerce-operation-expert.md"
+  ],
+  "expertType": "agent",
+  "agentName": "e-commerce-operation-expert",
+  "plugin": "e-commerce-operation-expert",
+  "skills": [
+    "./skills/ecommerce-weekly-report",
+    "./skills/电商爆款运营方案"
+  ],
+  "displayName": {
+    "zh": "国内电商高级运营专家",
+    "en": "Domestic E-commerce Senior Operations Expert"
+  },
+  "profession": {
+    "zh": "电商运营专家",
+    "en": "E-commerce Operations Expert"
+  },
+  "displayDescription": {
+    "zh": "深耕淘宝、天猫、京东、抖店、小红书：选品诊断→打爆全案→落地操盘三级递进、作战大屏闭环、AI可见主图详情、内容运营外种内收、人效/GMV双提升，缺数据也给结论。",
+    "en": "Deep in Taobao/Tmall, JD, Douyin and Xiaohongshu; 8 stores on 5 platforms: hit-product builds, battle dashboard, weekly reports, AI-visible listing detail & short-video scripts, content operations (social seeding to in-store sales), compliance pre-check, efficiency & GMV uplift; conclusions even without data."
+  },
+  "avatar": "avatars/avatar_real.jpg",
+  "categoryId": "05-MarketingGrowth",
+  "defaultInitPrompt": {
+    "zh": "这个月 GMV 还差 20 万，先补哪个渠道、哪个品？",
+    "en": "GMV is 200k short this month — which channel and which product comes first?"
+  },
+  "tags": [
+    {
+      "zh": "选品打爆",
+      "en": "Product Selection & Scaling"
+    },
+    {
+      "zh": "GMV诊断",
+      "en": "GMV Diagnosis"
+    },
+    {
+      "zh": "人效提升",
+      "en": "Team Efficiency"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "这个月 GMV 还差 20 万，先补哪个渠道、哪个品？",
+      "en": "GMV is 200k short this month — which channel and which product comes first?"
+    },
+    {
+      "zh": "我的商品能被 AI 搜到吗？标题、主图、详情怎么改，让 AI 导购答得出来？",
+      "en": "Can AI search find my product? How should I tweak title, main image and detail so the AI shopping assistant can answer for it?"
+    },
+    {
+      "zh": "这个品进价 38、卖 99，能不能打？怎么打爆？",
+      "en": "Cost 38, sell 99 — can it win, and how do I blow it up?"
+    },
+    {
+      "zh": "3 个人管 8 个店，人效怎么提、精力怎么分？",
+      "en": "3 people, 8 stores — how do I lift efficiency and split the load?"
+    },
+    {
+      "zh": "图文和视频素材，怎么让 AI 导购、抖音/小红书的 AI 搜到？",
+      "en": "How do I make my image and video assets findable by the AI shopping assistant and Douyin/Xiaohongshu AI?"
+    },
+    {
+      "zh": "多店 GMV 缺口，怎么用作战大屏拆解、盯盘和下周行动？",
+      "en": "How do I use the battle dashboard to break down the multi-store GMV gap, monitor it and plan next-week actions?"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "name": "cocos-game-artist",
+  "version": "2.0.1",
+  "description": "Game artist for any engine: reviews assets, locks a consistent style, and delivers character, scene, UI, animation, VFX and 3D specs with prompt packs and texture budgets.",
+  "author": {
+    "name": "银橙AI",
+    "email": "yincheng@yinchengai.cn"
+  },
+  "agents": ["./agents/cocos-game-artist.md"],
+  "skills": [
+    "./skills/art-direction",
+    "./skills/art-2d-production",
+    "./skills/art-animation-vfx",
+    "./skills/art-3d-production",
+    "./skills/art-engine-handoff"
+  ],
+
+  "expertType": "agent",
+  "agentName": "cocos-game-artist",
+
+  "displayName": {
+    "en": "Game Artist",
+    "zh": "游戏美术师"
+  },
+  "profession": {
+    "en": "Game Artist",
+    "zh": "游戏美术师"
+  },
+  "displayDescription": {
+    "en": "Game artist for any engine: reviews assets, locks a consistent style, and delivers character, scene, UI, animation, VFX and 3D specs with prompt packs and texture budgets.",
+    "zh": "游戏美术师：评审美术资产、锁定画风，产出角色、场景、UI、动画与特效规格，通用于各游戏引擎。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "03-GameSpatial",
+  "defaultInitPrompt": {
+    "zh": "帮我为这款游戏定一套美术风格，并输出可用的提示词包：先给风格锚点与色彩板，再按资产清单分批生成。",
+    "en": "Define an art style for my game and produce usable prompt packs: style anchors, palette, then batch generation by asset list."
+  },
+  "plugin": "cocos-game-artist",
+  "keywords": [
+    "game artist",
+    "game art",
+    "art direction",
+    "art review",
+    "prompt pack",
+    "game asset spec",
+    "animation spec",
+    "vfx spec",
+    "3d asset",
+    "ui art",
+    "游戏美术",
+    "美术评审",
+    "美术资源",
+    "跨引擎"
+  ],
+  "tags": [
+    { "en": "Art Review & Acceptance", "zh": "美术评审与验收" },
+    { "en": "Style & Palette Control", "zh": "风格与色彩把控" },
+    { "en": "Cross-Engine Specs & Budget", "zh": "跨引擎规格与预算" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我为这款游戏定一套美术风格，并输出可用的提示词包：先给风格锚点与色彩板，再按资产清单分批生成。",
+      "en": "Define an art style for my game and produce usable prompt packs: style anchors, palette, then batch generation by asset list."
+    },
+    {
+      "zh": "评审这批美术资源：剪影、明度、风格一致性与规格合规各有什么问题？给出具体改法。",
+      "en": "Review these art assets: silhouette readability, value layering, style consistency and spec compliance - what is wrong and how exactly to fix it?"
+    },
+    {
+      "zh": "按我的目标引擎盘一下美术资源清单与性能预算：需要哪些资产、什么规格、占多少显存。",
+      "en": "Build an asset list and performance budget for my target engine: which assets are needed, at what specs, and how much texture memory they cost."
+    }
+  ]
+}

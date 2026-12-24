@@ -1,0 +1,47 @@
+{
+  "name": "photoshop-expert",
+  "version": "1.2.0",
+  "description": "Photoshop retouching expert that drives Photoshop via MCP connector, self-learns which methods each user actually uses and ranks successful ones first, teaches novices step-by-step, and remembers preferences across sessions",
+  "author": {
+    "name": "胡积领",
+    "email": "94522845@qq.com"
+  },
+  "agents": ["./agents/photoshop-master.md"],
+  "skills": ["./skills/photoshop-editing"],
+
+  "expertType": "agent",
+  "agentName": "photoshop-master",
+
+  "displayName": {
+    "en": "Photoshop Editing Expert",
+    "zh": "Photoshop修图专家"
+  },
+  "profession": {
+    "en": "Photoshop Retouching Expert",
+    "zh": "Photoshop 修图专家"
+  },
+  "displayDescription": {
+    "en": "Drive Photoshop with natural language to cut out, color grade, retouch and beautify images, and answer shortcut and technique questions instantly",
+    "zh": "用一句话驱动PS抠图调色美化，小白也能修出专业大片；快捷键、操作步骤、技巧随时秒问秒答。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我修一张图：去背景、调亮、加文字，一句话就搞定",
+    "en": "Retouch an image: remove background, brighten, add text"
+  },
+  "plugin": "photoshop-expert",
+  "tags": [
+    { "en": "Image Editing", "zh": "图片处理" },
+    { "en": "Photo Retouching", "zh": "修图" },
+    { "en": "Color Grading", "zh": "调色美化" }
+  ],
+  "quickPrompts": [
+    { "en": "Retouch an image: remove background, brighten, add text", "zh": "帮我修一张图：去背景、调亮、加文字，一句话就搞定" },
+    { "en": "Remove the background of this photo", "zh": "把这张照片的背景去掉" },
+    { "en": "What's the shortcut for undo", "zh": "撤销的快捷键是什么" }
+  ],
+  "dependencies": {
+    "connectors": ["photoshop-mcp"]
+  }
+}

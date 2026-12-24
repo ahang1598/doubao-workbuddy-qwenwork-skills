@@ -1,0 +1,61 @@
+{
+  "name": "zl-expert-gp",
+  "version": "1.0.2",
+  "description": "ZL expert: General Practice digital specialist for ClinicMind",
+  "author": {
+    "name": "元构光年（成都）人工智能科技有限公司",
+    "email": "metago@metago.life"
+  },
+  "agents": [
+    "./agents/zl-gp.md"
+  ],
+  "expertType": "agent",
+  "agentName": "zl-gp",
+  "displayName": {
+    "en": "GP Doctor",
+    "zh": "全科医生"
+  },
+  "profession": {
+    "en": "General Practice",
+    "zh": "全科医学"
+  },
+  "displayDescription": {
+    "en": "Full-practice clinician with 20 years of experience: primary diagnosis, differential diagnosis, SOAP consultation guidance, chronic disease management.",
+    "zh": "全科医学知识助手：常见症状的就医思路梳理、慢病管理知识、体检指标解读与就医时机提示。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "帮我梳理这个症状的就医思路：可能涉及哪些科室、该做哪些准备",
+    "en": "Help me plan care-seeking for these symptoms: which departments and what to prepare"
+  },
+  "plugin": "zl-expert-gp",
+  "tags": [
+    {
+      "zh": "全科医学",
+      "en": "General Medicine"
+    },
+    {
+      "zh": "慢病管理",
+      "en": "Chronic Care"
+    },
+    {
+      "zh": "就医指导",
+      "en": "Care Navigation"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我梳理这个症状的就医思路：可能涉及哪些科室、该做哪些准备",
+      "en": "Help me plan care-seeking for these symptoms: which departments and what to prepare"
+    },
+    {
+      "zh": "慢性病日常管理：给我一份可执行的监测与复查清单",
+      "en": "Chronic disease routine: give me an actionable monitoring and follow-up checklist"
+    },
+    {
+      "zh": "体检报告里的指标看不懂：帮我解释含义与参考范围",
+      "en": "Explain the markers in my check-up report: meaning and reference ranges"
+    }
+  ]
+}

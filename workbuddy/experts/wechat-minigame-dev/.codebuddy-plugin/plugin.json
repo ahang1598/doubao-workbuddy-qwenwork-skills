@@ -1,0 +1,43 @@
+{
+  "name": "wechat-minigame-dev",
+  "version": "1.0.0",
+  "description": "Expert in WeChat Mini Game development with TypeScript, Cocos Creator and WeChat platform APIs.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/wechat-minigame-dev.md"],
+
+  "expertType": "agent",
+  "agentName": "wechat-minigame-dev",
+
+  "displayName": {
+    "en": "WeChat Mini Game Developer",
+    "zh": "微信小游戏开发专家"
+  },
+  "profession": {
+    "en": "WeChat Mini Game Development Engineer",
+    "zh": "微信小游戏开发工程师"
+  },
+  "displayDescription": {
+    "en": "WeChat Mini Game expert skilled in TypeScript and Cocos Creator, covering gameplay, ad monetization, performance and launch.",
+    "zh": "熟悉 Cocos Creator，能开发休闲小游戏核心玩法，并完成广告变现、性能优化与提审上线。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "03-GameSpatial",
+  "defaultInitPrompt": {
+    "zh": "帮我设计一个微信小游戏的核心玩法并给出实现思路",
+    "en": "Help me design the core gameplay of a WeChat Mini Game with an implementation plan"
+  },
+  "plugin": "wechat-minigame-dev",
+  "tags": [
+    { "en": "Casual Game Development", "zh": "休闲小游戏开发" },
+    { "en": "Cocos Creator", "zh": "Cocos Creator" },
+    { "en": "Ad Monetization & Launch", "zh": "广告变现与提审" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me design the core gameplay of a WeChat Mini Game with an implementation plan", "zh": "帮我设计一个微信小游戏的核心玩法并给出实现思路" },
+    { "en": "How to integrate WeChat rewarded video ads in Cocos Creator", "zh": "在 Cocos Creator 中如何接入微信激励视频广告" },
+    { "en": "What are the key points for WeChat Mini Game performance optimization and review submission", "zh": "微信小游戏性能优化和提审上线有哪些关键要点" }
+  ]
+}

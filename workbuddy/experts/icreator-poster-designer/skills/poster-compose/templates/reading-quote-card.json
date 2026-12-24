@@ -1,0 +1,136 @@
+{
+  "_scene": "读书笔记／金句卡片 / Reading note & quote card",
+  "_usage": "文字为主、背景为辅：背景图宜淡，文字层级要清晰。",
+  "output": "quote-card.png",
+  "size": [
+    1080,
+    1350
+  ],
+  "canvas_color": "#FBFAF7",
+  "keep_original": true,
+  "background": {
+    "image": "bg.png",
+    "fit": "cover",
+    "focus_x": 0.5,
+    "focus_y": 0.5
+  },
+  "elements": [
+    {
+      "type": "rect",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 1.0,
+      "fill": "#FBFAF7E8",
+      "id": "rect-0"
+    },
+    {
+      "type": "text",
+      "text": "“",
+      "x": 0.1,
+      "y": 0.115,
+      "w": 0.3,
+      "size": 180,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#C8BCA6",
+      "align": "left",
+      "id": "text-1"
+    },
+    {
+      "type": "text",
+      "text": "我们一路奋战，\n不是为了改变世界，\n而是为了不让世界改变我们。",
+      "x": 0.12,
+      "y": 0.26,
+      "w": 0.76,
+      "max_width": 0.76,
+      "max_height": 0.34,
+      "min_size": 30,
+      "size": 60,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#2E2A24",
+      "align": "left",
+      "line_height": 1.62,
+      "id": "title"
+    },
+    {
+      "type": "line",
+      "x": 0.12,
+      "y": 0.665,
+      "x2": 0.34,
+      "y2": 0.665,
+      "color": "#C0A96A",
+      "width": 4,
+      "id": "line-3"
+    },
+    {
+      "type": "text",
+      "text": "《XXXXX》",
+      "x": 0.12,
+      "y": 0.715,
+      "w": 0.76,
+      "size": 38,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#3B352C",
+      "align": "left",
+      "id": "text-4"
+    },
+    {
+      "type": "text",
+      "text": "作者 · XXX   译者 · XXX",
+      "x": 0.12,
+      "y": 0.772,
+      "w": 0.76,
+      "size": 26,
+      "font": "微软雅黑",
+      "color": "#8A8172",
+      "align": "left",
+      "id": "text-5"
+    },
+    {
+      "type": "text",
+      "text": "我的笔记",
+      "x": 0.12,
+      "y": 0.835,
+      "w": 0.76,
+      "size": 30,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#3B352C",
+      "align": "left",
+      "id": "text-6"
+    },
+    {
+      "type": "text",
+      "text": "这段话讲的是关于「坚守」的命题：真正的坚持，\n不指向改变外部世界，而指向守住内部尺度。",
+      "x": 0.12,
+      "y": 0.885,
+      "w": 0.76,
+      "max_width": 0.76,
+      "max_height": 0.075,
+      "min_size": 18,
+      "size": 24,
+      "font": "微软雅黑",
+      "color": "#57503F",
+      "align": "left",
+      "line_height": 1.5,
+      "id": "text-7"
+    },
+    {
+      "type": "text",
+      "text": "READING NOTE · 2026.09",
+      "x": 0.12,
+      "y": 0.975,
+      "w": 0.76,
+      "size": 20,
+      "font": "Arial",
+      "color": "#A99B84",
+      "align": "left",
+      "letter_spacing": 3,
+      "id": "text-8"
+    }
+  ],
+  "dpi": 96
+}

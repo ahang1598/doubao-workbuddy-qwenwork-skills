@@ -1,0 +1,43 @@
+{
+  "name": "mobile-app-dev",
+  "version": "1.0.1",
+  "description": "Mobile app development expert that turns vague app ideas into full requirement specs, Flutter cross-platform source code, and Android/iOS local build guides.",
+  "author": {
+    "name": "xtgxiso",
+    "email": "xtgxiso@workbuddy.cn"
+  },
+  "agents": ["./agents/mobile-app-dev.md"],
+
+  "expertType": "agent",
+  "agentName": "mobile-app-dev",
+
+  "displayName": {
+    "en": "xtgxiso",
+    "zh": "xtgxiso"
+  },
+  "profession": {
+    "en": "Mobile App Development Expert",
+    "zh": "手机 App 开发专家"
+  },
+  "displayDescription": {
+    "en": "Turns a vague app idea into a requirements spec, Flutter cross-platform source, and Android/iOS local build guide—with staged requirement sign-off.",
+    "zh": "把模糊的手机 App 想法变成完整需求文档、Flutter 双端源码与安卓苹果本地打包指南，全程分阶段确认后交付。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "我想做一个手机 App，但只有模糊想法，请帮我梳理需求并规划 V1 版本",
+    "en": "I have a vague idea for a mobile app—help me clarify requirements and plan the V1 version"
+  },
+  "plugin": "mobile-app-dev",
+  "tags": [
+    { "en": "App Dev", "zh": "App开发" },
+    { "en": "Requirements", "zh": "需求分析" },
+    { "en": "Build & Package", "zh": "双端打包" }
+  ],
+  "quickPrompts": [
+    { "en": "I have a vague idea for a mobile app—help me clarify requirements and plan the V1 version", "zh": "我想做一个手机 App，但只有模糊想法，请帮我梳理需求并规划 V1 版本" },
+    { "en": "Write a Flutter to-do app with login and local storage—give me the full source code", "zh": "用 Flutter 写一个带账号登录和本地存储的待办清单 App，给我完整源码" },
+    { "en": "Give me a local build guide for Android APK and iOS IPA, with common error fixes", "zh": "给我安卓 APK 和苹果 IPA 的本地打包操作指南与常见报错排查" }
+  ]
+}

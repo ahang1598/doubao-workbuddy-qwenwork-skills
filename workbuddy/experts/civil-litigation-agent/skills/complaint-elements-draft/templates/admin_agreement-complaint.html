@@ -1,0 +1,217 @@
+<h1 style="text-align:center">行政起诉状</h1>
+<p style="text-align:center">（行政协议）</p>
+<table>
+    <tbody>
+        <tr>
+            <th colspan="2" rowspan="1">
+                <p>说明：</p>
+                <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+                <p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p>
+                <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+                <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或者不填；对于本表中勾选项可以在对应项打" √ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+                <p>4. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴
+                    ;需填写文字较多时，可根据实际对栏目进行扩容等。</p>
+                <p>★特别提示★</p>
+                <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+                <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+            </th>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>当事人信息</strong></u></span></td>
+        </tr>
+        <!-- {{#each plaintiffs}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br /><br /><br /><br /><u>原告</u></span>
+                <p><u>（自然人）</u></p>
+            </td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span
+                    style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u>
+                        女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期： ${birth_year} 年
+                        ${birth_month} 月 ${birth_day} 日 民族：${nationality}</u></span><span
+                    style="font-size:10.5px"><u>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：${address} 经常居住地：${residence}</u></span><span
+                    style="font-size:10.5px"><u>证件类型：${id_type} 证件号码：${id_number}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男□ 女□</u></span><span
+                    style="font-size:10.5px"><u>出生日期： 年 月 日 民族：</u></span><span style="font-size:10.5px"><u>工作单位： 职务：
+                        联系电话：</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）： 经常居住地：</u></span><span
+                    style="font-size:10.5px"><u>证件类型： 证件号码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>原告</u></span>
+                <p><u>（法人、非法人组织）</u></p>
+            </td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span
+                    style="font-size:10.5px"><u>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty}
+                        联系电话：${legal_rep_phone}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>名称：</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：
+                        职务： 联系电话：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each agents}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br /><br /><u>委托诉讼代理人</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${has_agent_checked}</u></span><span
+                    style="font-size:10.5px"><u>姓名：${name}</u></span><span style="font-size:10.5px"><u>单位：${unit}
+                        职务：${duty} 联系电话：${phone}</u></span><span
+                    style="font-size:10.5px"><u>代理权限：一般授权${authority_general_checked} 特别授权${authority_special_checked}
+                        <u>${authority_detail_1}</u><u>${authority_detail_2}</u></u></span><span
+                    style="font-size:10.5px"><u>无${no_agent_checked}</u></span></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each defendants}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>被告</u></span>
+                <p><u>（行政机关或者法律、</u></p>
+                <p><u>法规、规章授权的</u></p>
+                <p><u>组织）</u></p>
+            </td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>名称：${name}</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span
+                    style="font-size:10.5px"><u>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty}
+                        联系电话：${legal_rep_phone}</u></span></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each third_parties}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br /><br /><br /><br /><u>第三人</u></span>
+                <p><u>（自然人）</u></p>
+            </td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span
+                    style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u>
+                        女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期： ${birth_year} 年
+                        ${birth_month} 月 ${birth_day} 日 民族：${nationality}</u></span><span
+                    style="font-size:10.5px"><u>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：${address} 经常居住地：${residence}</u></span><span
+                    style="font-size:10.5px"><u>证件类型：${id_type} 证件号码：${id_number}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男□ 女□</u></span><span
+                    style="font-size:10.5px"><u>出生日期： 年 月 日 民族：</u></span><span style="font-size:10.5px"><u>工作单位： 职务：
+                        联系电话：</u></span><span style="font-size:10.5px"><u>住所地（户籍所在地）： 经常居住地：</u></span><span
+                    style="font-size:10.5px"><u>证件类型： 证件号码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>第三人</u></span>
+                <p><u>（法人、非法人组织）</u></p>
+            </td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span
+                    style="font-size:10.5px"><u>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty}
+                        联系电话：${legal_rep_phone}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>名称：</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span style="font-size:10.5px"><u>法定代表人 / 负责人：
+                        职务： 联系电话：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <!-- {{/each}} -->
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>诉讼请求</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:10.5px"><u>1.
+                        ${claim_confirm_invalid_checked}确认行政协议无效</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:10.5px"><u>2.
+                        ${claim_revoke_agreement_checked}撤销行政协议</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>3.
+                        ${claim_continue_fulfillment_checked}要求继续履行协 议约定的内容</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>要求履行内容：${fact_fulfillment_content}</u></span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>4.
+                        ${claim_change_agreement_checked}变更行政协议</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>变更为：${fact_change_to}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:10.5px"><u>5.
+                        ${claim_terminate_agreement_checked}解除行政协议</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>6. ${claim_remedial_measures_checked}责令被告采取补救
+                        措施</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>补救措施的具体内容：${fact_remedial_content}</u></span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>7. ${claim_breach_liability_checked}请求被告支付违约
+                        金或承担其他违约责任</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>具体内容：${fact_breach_detail}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>8.
+                        ${claim_compensation_for_loss_checked}被告对给原告造成 的损失承担赔偿责任</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>具体赔偿请求： ${fact_compensation_request}
+                        依据：${fact_compensation_basis}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px">9. 是否主张诉讼费用</span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${claim_litigation_yes_checked}
+                        否${claim_litigation_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>10.
+                        ${claim_other_requests_checked}其他请求</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${claim_other_requests_content}</u></span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15px"><u><strong>事实与理由</strong></u></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span
+                    style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><br /><br /><u>1. 协议签订情况</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>名称：${fact_protocol_name}
+                        编号：${fact_protocol_no}</u></span><span style="font-size:10.5px"><u>签订时间： ${fact_signing_year} 年
+                        ${fact_signing_month} 月 ${fact_signing_day} 日</u></span><span
+                    style="font-size:10.5px"><u>签订主体：${fact_signing_parties}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>2. 主要内容</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${fact_main_content}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>3. 协议履行情况</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${fact_performance_status}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify"><u>4.
+                        行政协议的订立、履<br />行、变更、终止等是否<br />存在违法之处</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${fact_violation_yes_checked}
+                        具体情形：${fact_violation_details} 否${fact_violation_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:justify"><u>5.
+                        是否就同一争议申请<br />过复议或者提起过其<br />他诉讼</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>是${prior_case_yes_checked}
+                        列明案号、时间、受理机关、处理结果等具体情况：${fact_prior_case_detail}</u></span><span
+                    style="font-size:10.5px"><br /></span><span
+                    style="font-size:10.5px"><u>否${prior_case_no_checked}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>6. 其他需要说明的内容<br />（可另附页）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${fact_other_content}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px" style="text-align:right"><u>7.
+                        证据清单（可另附页）</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${evidence_catalog}</u></span></td>
+        </tr>
+    </tbody>
+</table>
+
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>

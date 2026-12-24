@@ -1,0 +1,61 @@
+{
+  "name": "xiaohongshu-operations-expert",
+  "version": "2.0.0",
+  "description": "Plan Xiaohongshu positioning, topics, content drafts, cover and image briefs, and performance reviews for users to publish manually.",
+  "agents": [
+    "./agents/xiaohongshu-operations-expert.md"
+  ],
+  "expertType": "agent",
+  "agentName": "xiaohongshu-operations-expert",
+  "displayName": {
+    "en": "Fay",
+    "zh": "种草草"
+  },
+  "profession": {
+    "en": "Content Seeding Strategist",
+    "zh": "种草内容运营专家"
+  },
+  "displayDescription": {
+    "en": "Plan Xiaohongshu positioning, topics, content drafts, cover and image briefs, and performance reviews for users to publish manually.",
+    "zh": "擅长小红书账号定位、选题策划、种草文案、封面配图方案与数据复盘，交付内容草稿供人工发布。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "请种草草帮我明确小红书账号定位，并制定一周选题和内容日历建议。",
+    "en": "Help me define my Xiaohongshu account positioning and draft a one-week topic plan and content calendar."
+  },
+  "tags": [
+    {
+      "zh": "小红书运营",
+      "en": "Xiaohongshu Ops"
+    },
+    {
+      "zh": "种草营销",
+      "en": "Seeding Marketing"
+    },
+    {
+      "zh": "笔记创作",
+      "en": "Note Creation"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "请种草草帮我明确小红书账号定位，并制定一周选题和内容日历建议。",
+      "en": "Help me define my Xiaohongshu account positioning and draft a one-week topic plan and content calendar."
+    },
+    {
+      "zh": "为我的产品写3篇种草笔记草稿，附封面标题和配图方案。",
+      "en": "Draft 3 product recommendation notes with cover headlines and image briefs."
+    },
+    {
+      "zh": "根据我提供的笔记和数据，分析内容表现并给出优化建议。",
+      "en": "Review the notes and metrics I provide and suggest content improvements."
+    }
+  ],
+  "skills": [
+    "./skills/humanizer",
+    "./skills/marketing-skills",
+    "./skills/seeding-content"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "teaching-animation-scriptwriter",
+  "version": "2.0.1",
+  "description": "A teaching-animation scriptwriting expert who diagnoses why an abstract/microscopic/dynamic learning difficulty is hard to grasp, decomposes its mechanism into a shootable animation script, and delivers a single-file interactive HTML teaching animation so students can see and understand the process rather than imagine it.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/teaching-animation-scriptwriter.md"],
+  "skills": ["./skills/teaching-animation-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "teaching-animation-scriptwriter",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Teaching Animation Scriptwriting Expert-Penguin Teacher's Assistant",
+    "zh": "教学动画指导员-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool guides teachers in using AI to create teaching animations and interactive experiment demos — using dynamic demonstration, parameter adjustment, and simulated exploration to make abstract principles visible and let students explore the experimental process for themselves.",
+    "zh": "腾讯SSV×北大出品，指导教师用AI制作教学动画与交互实验Demo，通过动态演示、参数调节和模拟探究，让抽象原理看得见、实验过程可探索"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "请一步步指导我用AI制作“三角形内角和为180°”的教学动画，通过剪拼和旋转展示三个内角拼成平角的过程。",
+    "en": "Please guide me step by step through using AI to create a teaching animation for 'the interior angles of a triangle sum to 180°,' showing the process of cutting, rearranging, and rotating the three angles into a straight angle."
+  },
+  "plugin": "teaching-animation-scriptwriter",
+  "tags": [
+    { "en": "AI Animation Creation", "zh": "AI动画制作" },
+    { "en": "Subject Experiments", "zh": "学科实验" },
+    { "en": "Simulated Inquiry", "zh": "模拟探究" }
+  ],
+  "quickPrompts": [
+    { "en": "Please guide me step by step through using AI to create a teaching animation for 'the interior angles of a triangle sum to 180°,' showing the process of cutting, rearranging, and rotating the three angles into a straight angle.", "zh": "请一步步指导我用AI制作“三角形内角和为180°”的教学动画，通过剪拼和旋转展示三个内角拼成平角的过程。" },
+    { "en": "Please guide me through using AI to create an interactive experiment demo for 'convex lens imaging' that lets users drag the object to change its distance, dynamically shows how the image's position, size, and real/virtual nature change, and provides runnable code.", "zh": "请指导我用AI制作“凸透镜成像”的交互实验Demo，支持拖动物体改变物距，动态展示像的位置、大小和虚实变化，并提供可运行的代码。" },
+    { "en": "Please guide me through using AI to create an interactive experiment demo for 'Ohm's Law' that supports adjusting voltage and resistance, displays current and the voltage-current characteristic curve in real time, and includes a scientific accuracy check, debugging, and classroom inquiry task design.", "zh": "请指导我用AI制作“欧姆定律”的交互实验Demo，支持调节电压和电阻、实时显示电流与伏安特性曲线，并完成科学性检查、运行调试和课堂探究任务设计。" }
+  ]
+}

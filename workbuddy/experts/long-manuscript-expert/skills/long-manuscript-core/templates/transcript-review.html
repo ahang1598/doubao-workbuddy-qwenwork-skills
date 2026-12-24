@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>$title · 原话核对</title>
+<style>
+:root{color-scheme:light;font:16px/1.75 Inter,"PingFang SC","Microsoft YaHei",sans-serif;color:#162d33;background:#f3f5f3}
+*{box-sizing:border-box}
+body{margin:0}main{max-width:52rem;margin:auto;padding:2rem 1rem 4rem}
+header,section{background:white;border:1px solid #d4ddda;border-radius:.6rem;padding:clamp(1rem,4vw,2.25rem);margin:0 0 1rem}
+h1,h2,h3,p{margin:0 0 .7rem}h1{font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.3;overflow-wrap:anywhere}
+h2{font-size:1.35rem;color:#154d49}h3{font-size:.9rem;color:#485b60;margin-top:1rem}
+p,blockquote{overflow-wrap:anywhere;white-space:pre-wrap}
+nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin-top:1.1rem}a{color:#075d58;text-underline-offset:.2em}
+.listening{border-top:1px solid #d4ddda;margin-top:1.2rem;padding-top:1rem}
+label{font-weight:650;display:block}input{display:block;max-width:100%;margin:.4rem 0;font:inherit}
+audio{display:block;width:min(100%,32rem);margin:.7rem 0 0}
+#status,.speaker{color:#4c6062;font-size:.9rem}.sources{list-style:none;padding:0;margin:0}
+.sources li{padding:.7rem 0;border-top:1px solid #e4ebe8}
+.clip,time{font:600 .92rem/1.4 ui-monospace,monospace;color:#075953}
+.clip{border:1px solid #acc9c4;border-radius:.35rem;padding:.35rem .5rem;background:#ecf8f5;cursor:pointer;min-height:2.25rem}
+.clip:disabled{cursor:default;color:#425c59;background:#f0f4f2;border-color:#dce4df}
+.clip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b55e18;outline-offset:2px}
+blockquote{margin:.4rem 0 0;padding:0 0 0 .72rem;border-left:3px solid #83aaa3}.note{margin-top:.6rem;padding:.65rem .8rem;background:#f6f5ee}
+.note strong{margin-right:.35rem}section{scroll-margin-top:.75rem}
+</style>
+</head>
+<body>
+<main data-sha="$digest" data-bytes="$size">
+<header><h1>$title · 原话核对</h1><p>$count 项整理内容，共 $parts 段转写原句。</p>
+$prices$controls<nav aria-label="核对事项">$navigation</nav></header>
+$sections
+</main>
+<script>
+(() => {
+  const picker = document.getElementById('recording');
+  if (!picker) return;
+  const player = document.getElementById('player');
+  const status = document.getElementById('status');
+  const source = document.querySelector('main').dataset;
+  const clips = Array.from(document.querySelectorAll('.clip'));
+  let resource = '', selection = 0, endAt = null, stopTimer;
+  function resetStop() {
+    clearTimeout(stopTimer);
+    endAt = null;
+  }
+  function enable(value) {
+    for (const clip of clips) clip.disabled = !value || Number(clip.dataset.start) >= player.duration * 1000;
+  }
+  function checkEnd() {
+    clearTimeout(stopTimer);
+    if (endAt === null || player.paused || player.seeking) return;
+    const remaining = endAt - player.currentTime;
+    if (remaining <= .025) {
+      player.pause();
+      resetStop();
+    } else {
+      stopTimer = setTimeout(checkEnd, Math.max(20, Math.min(300, remaining * 1000 / Math.max(.1, player.playbackRate))));
+    }
+  }
+  picker.addEventListener('change', async () => {
+    const ticket = ++selection, file = picker.files[0];
+    player.pause();
+    resetStop(); enable(false);
+    player.removeAttribute('src'); player.load();
+    if (resource) URL.revokeObjectURL(resource);
+    resource = '';
+    if (!file) {status.textContent = '选好本机的原录音后，点时间码即可回听。'; return;}
+    try {
+      if (file.size !== Number(source.bytes)) {status.textContent = '文件与制稿时所选录音不同，请重新选择原件。';return;}
+      if (!window.crypto || !window.crypto.subtle) {status.textContent = '此预览无法核对录音，请用本机浏览器打开核稿页。';return;}
+      status.textContent = '正在本机核对录音…';
+      const bytes = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      if (ticket !== selection) return;
+      const hash = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,'0')).join('');
+      if (hash !== source.sha) {status.textContent = '文件与制稿时所选录音不同，请重新选择原件。';return;}
+      resource = URL.createObjectURL(file);
+      player.src = resource;
+      player.load();
+    } catch {
+      if (ticket === selection) status.textContent = '本机未能读到录音，可以重新选择原文件。';
+    }
+  });
+  player.addEventListener('loadedmetadata', () => {
+    if (!resource || player.currentSrc !== resource) return;
+    enable(true);
+    status.textContent = '已核对原录音。点时间码可从该段起点播放，并在段末暂停。';
+  });
+  player.addEventListener('error', () => {
+    if (resource && player.currentSrc === resource) {enable(false);status.textContent = '当前浏览器无法播放这种录音格式。';}
+  });
+  for (const clip of clips) clip.addEventListener('click', async () => {
+    if (clip.disabled) return;
+    const start = Number(clip.dataset.start) / 1000;
+    endAt = Math.min(Number(clip.dataset.end) / 1000, player.duration);
+    player.currentTime = start;
+    if (endAt <= start) {player.pause();resetStop();return;}
+    try {await player.play(); checkEnd();}
+    catch {status.textContent = '已定位原句，可用播放器的播放键开始。';}
+  });
+  for (const name of ['playing','seeked','timeupdate','ratechange']) player.addEventListener(name, checkEnd);
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted && resource) URL.revokeObjectURL(resource);
+  });
+})();
+</script>
+</body>
+</html>

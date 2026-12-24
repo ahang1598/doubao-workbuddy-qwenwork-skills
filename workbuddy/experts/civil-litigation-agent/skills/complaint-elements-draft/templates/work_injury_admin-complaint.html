@@ -1,0 +1,113 @@
+<p><span style="font-size:22px"><strong>行政起诉状</strong></span></p>
+<p><span style="font-size:18px">（工伤保险资格或者待遇认定）</span></p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1"><p><span style="font-size:10.5px">说明：</span></p><p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p><p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p><p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p><p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或者不填；对于 本表中勾选项可以在对应项打" √ ";您认为另有重要内容需要列明的，可以另附页填写。</p><p>4. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴 ; 需填写文字较多时，可 根据实际对栏目进行扩容等。</p><p>★特别提示★</p><p>诉讼参加人应遵守诚信原则如实认真填写表格。</p><p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p></th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">当事人信息</span></p></td>
+  </tr>
+<!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p>原告</p><p>（自然人）</p></td>
+    <td colspan="1" rowspan="1"><p>姓名：${name}</p><p>性别：男${gender_male_checked}□    女${gender_female_checked}□</p><p>出生日期：${birth_year}年${birth_month}月${birth_day}日                 民族：${nationality}</p><p>工作单位：${work_unit}                                  职务：${duty}              联系电话：${phone}</p><p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p><p>证件类型：${id_type} 证件号码：${id_number}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>原告</p><p>（法人、非法人组织）</p></td>
+    <td colspan="1" rowspan="1"><p>名称：${name}</p><p>住所地（主要办事机构所在地）：${entity_address}</p><p>法定代表人 / 负责人：${legal_rep}              职务：${legal_rep_duty}              联系电话：${legal_rep_phone}</p></td>
+  </tr>
+<!-- {{/each}} -->
+<!-- {{#each agents}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p>委托诉讼代理人</p></td>
+    <td colspan="1" rowspan="1"><p>有${has_agent_checked}□</p><p>姓名：${name}</p><p>单位：${unit}                                  职务：${duty}              联系电话：${phone}</p><p>代理权限：一般授权${authority_general_checked}□    特别授权${authority_special_checked}□  <u>${authority_other1}</u><u>${authority_other2}</u></p><p>无${no_agent_checked}□</p></td>
+  </tr>
+<!-- {{/each}} -->
+<!-- {{#each defendants}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p>被告</p><p>（行政机关或者法律、</p><p>法规、规章授权的</p><p>组织）</p></td>
+    <td colspan="1" rowspan="1"><p>名称：${name}</p><p>住所地（主要办事机构所在地）：${entity_address}</p><p>法定代表人 / 负责人：${legal_rep}              职务：${legal_rep_duty}              联系电话：${legal_rep_phone}</p></td>
+  </tr>
+<!-- {{/each}} -->
+<!-- {{#each third_parties}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p>第三人     （自然人）</p></td>
+    <td colspan="1" rowspan="1"><p>姓名：${name}</p><p>性别：男${gender_male_checked}□    女${gender_female_checked}□</p><p>出生日期：${birth_year}年${birth_month}月${birth_day}日                民族：${nationality}</p><p>工作单位：${work_unit}                                  职务：${duty}              联系电话：${phone}</p><p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p><p>证件类型：${id_type} 证件号码：${id_number}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>第三人</p><p>（法人、非法人组织）</p></td>
+    <td colspan="1" rowspan="1"><p>名称：${name}</p><p>住所地（主要办事机构所在地）：${entity_address}</p><p>法定代表人 / 负责人：${legal_rep}               职务：${legal_rep_duty}              联系电话：${legal_rep_phone}</p></td>
+  </tr>
+<!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">诉讼请求</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>1. □撤销认定工伤决定</p></td>
+    <td colspan="1" rowspan="1"><p>${claim_revoke_recognition_decision_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>2. □撤销不予认定工伤 决定</p></td>
+    <td colspan="1" rowspan="1"><p>${claim_revoke_nonrecognition_decision_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 是否主张诉讼费用</p></td>
+    <td colspan="1" rowspan="1"><p>${claim_litigation_cost_yes_checked}□是 ${claim_litigation_cost_no_checked}□否</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>4. □其他请求</p></td>
+    <td colspan="1" rowspan="1"><p>${claim_other}</p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">事实与理由</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>1. 职工与用人单位是否 存在劳动关系</p></td>
+    <td colspan="1" rowspan="1"><p>${fact_labor_relation_exists_yes_checked}□是 ${fact_labor_relation_exists_no_checked}□否</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">2. 本案起诉前已经就是 否存在劳动关系申请劳 动仲裁或提起民事诉讼</p></td>
+    <td colspan="1" rowspan="1"><p>${fact_prior_labor_arbitration_litigation_yes_checked}□是 ${fact_prior_labor_arbitration_litigation_no_checked}□否</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 职工工作岗位</p></td>
+    <td colspan="1" rowspan="1"><p>${fact_employee_position}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">4. 职工发生事故伤害或 者被诊断、鉴定为职 业病时间</p></td>
+    <td colspan="1" rowspan="1"><p><br></p><p>${fact_incident_year}年        ${fact_incident_month}月         ${fact_incident_day}日</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">5. 行政机关作出认定工 伤决定书或者不予认 定工伤决定书的文号 及时间</p></td>
+    <td colspan="1" rowspan="1"><p><br></p><p>文号：${fact_work_injury_decision_doc_no}</p><p>时间：${fact_work_injury_decision_year}年        ${fact_work_injury_decision_month}月         ${fact_work_injury_decision_day}日</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">6. 当事人收到关于工 伤决定等文书的时间 （如未收到关于工伤决 定等文书，请填写提 出履责申请的时间）</p></td>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p>${fact_receive_document_year}年        ${fact_receive_document_month}月         ${fact_receive_document_day}日</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>7. 工伤决定是否存在违 法之处</p></td>
+    <td colspan="1" rowspan="1"><p>${fact_illegal_existence_yes_checked}□是    具体情形：${fact_illegal_specific_situation} ${fact_illegal_existence_no_checked}□否</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">8. 是否就同一争议申请 过复议或者提起过其 他诉讼</p></td>
+    <td colspan="1" rowspan="1"><p>${fact_prior_review_litigation_yes_checked}□是    列明案号、时间、受理机关、处理结果等具体情况：${fact_prior_detail} ${fact_prior_review_litigation_no_checked}□否</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>9. 其他需要说明的内容 （可另附页）</p></td>
+    <td colspan="1" rowspan="1"><p>${fact_other}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>10. 证据清单（可另附 页）</p></td>
+    <td colspan="1" rowspan="1"><p>${evidence_list}</p></td>
+  </tr>
+</table>
+<p><span style="font-size:15px">具状人（签字、盖章</span><span style="font-size:15px">）：</span><span style="font-size:15px"> </span><span style="font-size:15px">${plaintiff_name}</span><span style="font-size:15px">日期：</span><span style="font-size:15px">${filing_date}</span></p>
+<p><br></p>

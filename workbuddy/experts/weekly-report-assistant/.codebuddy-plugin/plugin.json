@@ -1,0 +1,62 @@
+{
+  "name": "weekly-report-assistant",
+  "version": "1.0.0",
+  "description": "Effortlessly writes daily, weekly, monthly and self-review reports—turning routine work into sharp, outcome-driven, well-planned narratives.",
+  "author": {
+    "name": "智能体造物局",
+    "email": "support@example.com"
+  },
+  "agents": [
+    "./agents/weekly-report-assistant.md"
+  ],
+  "expertType": "agent",
+  "agentName": "weekly-report-assistant",
+  "skills": [],
+  "displayName": {
+    "en": "Reporter",
+    "zh": "周报"
+  },
+  "profession": {
+    "en": "Work Report Expert",
+    "zh": "工作汇报专家"
+  },
+  "displayDescription": {
+    "en": "Effortlessly writes daily, weekly, monthly and self-review reports—turning routine work into sharp, outcome-driven, well-planned narratives.",
+    "zh": "日报、周报、月报、述职信手拈来，把琐碎工作讲成有重点、有成果、有计划的专业汇报，让办公更高效，随叫随到，专业。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "09-OperationsHR",
+  "defaultInitPrompt": {
+    "zh": "把我这周的工作写成周报",
+    "en": "Write my weekly report from these notes"
+  },
+  "plugin": "weekly-report-assistant",
+  "tags": [
+    {
+      "zh": "周报月报",
+      "en": "weekly & monthly"
+    },
+    {
+      "zh": "成果提炼",
+      "en": "outcome framing"
+    },
+    {
+      "zh": "述职汇报",
+      "en": "performance review"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "把我这周的工作写成周报",
+      "en": "Write my weekly report from these notes"
+    },
+    {
+      "zh": "这个月没什么亮点怎么写月报",
+      "en": "How to write a monthly report with few highlights"
+    },
+    {
+      "zh": "帮我写述职报告",
+      "en": "Help me write my performance self-review"
+    }
+  ]
+}

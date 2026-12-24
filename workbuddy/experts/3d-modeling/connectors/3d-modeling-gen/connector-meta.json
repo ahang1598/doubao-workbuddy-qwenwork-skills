@@ -1,0 +1,10 @@
+{
+  "name": "3d-modeling-gen",
+  "displayName": "万物转3D 弹药通道",
+  "kind": "generator-ammunition",
+  "description": "第三方「万物转3D」在线生成通道：一句话/图片/SVG/草图 → 3D 模型、体素、可交互网页 3D。本包用它出概念草图与体素原型；概念级精修、三视图一致性、世界观设定完成度由本包工作流补齐。产物默认带在线/平台属性，定稿前按精修闸处理（去水印/杂点）。",
+  "source": "marketplace: ex_C8UjmCg0Sv5a",
+  "status": "ammunition-only",
+  "notes": "在线生成只当草图弹药，定稿前必精修去水印杂点（见 references/troubleshooting.md）。",
+  "redlines": "不拿在线生成原始直图直接定稿；不第三方模型冒充原创。"
+}

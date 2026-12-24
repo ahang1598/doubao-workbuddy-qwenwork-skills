@@ -1,0 +1,147 @@
+# 多源案件事实整合 - 优化审计记录
+# 由 legal-skill-optimizer v4.0.0-core 生成
+
+skill_name: 多源案件事实整合
+skill_name_en: civil-fact-multisource
+optimizer_version: 4.0.0-core
+optimized_at: "2026-03-19"
+
+# 四维分诊结果
+intent: clear
+legal_risk: high
+dependency: referenced
+script_signals: strong
+
+# 分析器执行记录
+analyzers_run:
+  - IntentAnalyzer
+  - UXAnalyzer
+  - ImplAnalyzer
+  - LegalAnalyzer
+
+# 补读文件
+# 注：以下为优化当时的补读清单，仅作历史审计记录；这三个文件现均不在包内，不得按该路径查找，现行规则以 SKILL.md 与 rules/ 为准。
+supplementary_reads:
+  - rules/standard-structure.md
+  - templates/changelog.md
+  - meta/manifest_example.yaml
+
+# 主要发现
+findings:
+  - id: IMP-001
+    category: implementation
+    severity: medium
+    confidence: 0.85
+    title: 存在D4结构化提取脚本化机会
+    evidence: 技能核心功能涉及从多源材料提取事实字段，需解析文本、识别法律事实节点
+    recommendation: 生成 extract_fact_multisource.py 处理器stub
+    status: resolved
+
+  - id: IMP-002
+    category: implementation
+    severity: medium
+    confidence: 0.80
+    title: 存在D3规则判断脚本化机会
+    evidence: 需要识别时间冲突、内容冲突、存在冲突，涉及条件判断规则
+    recommendation: 生成 conflict_detector.py 处理器stub
+    status: resolved
+
+  - id: IMP-003
+    category: implementation
+    severity: medium
+    confidence: 0.78
+    title: 存在D1数值计算脚本化机会
+    evidence: 需要基于多维度计算可信度评分，涉及数值计算
+    recommendation: 生成 credibility_assessor.py 处理器stub
+    status: resolved
+
+  - id: LEG-001
+    category: legal
+    severity: high
+    confidence: 0.92
+    title: 冲突裁决涉及专业判断
+    evidence: 冲突检测识别冲突但不自动裁决，裁决权属于律师/法官
+    recommendation: 标注需律师复核，提供裁决建议而非结论
+    status: mitigated
+
+  - id: LEG-002
+    category: legal
+    severity: high
+    confidence: 0.90
+    title: 可信度评估非最终法律认定
+    evidence: 可信度评分为算法参考值，法官/仲裁员有最终认定权
+    recommendation: 明确标注评分仅供参考，需律师最终确认
+    status: mitigated
+
+  - id: UX-001
+    category: ux
+    severity: low
+    confidence: 0.85
+    title: 输入格式符合规范
+    evidence: 使用清单格式而非JSON要求用户输入
+    recommendation: 已符合LSO v4.0-core用户交互规范
+    status: resolved
+
+# 脚本化候选
+script_candidates:
+  - type: D4_structured_extraction
+    id: extract_fact_multisource
+    confidence: 0.85
+    recommended_action: generate_stub
+    status: completed
+    output_file: scripts/processors/extract_fact_multisource.py
+
+  - type: D3_rule_evaluation
+    id: conflict_detector
+    confidence: 0.80
+    recommended_action: generate_stub
+    status: completed
+    output_file: scripts/processors/conflict_detector.py
+
+  - type: D1_numeric_calculation
+    id: credibility_assessor
+    confidence: 0.78
+    recommended_action: generate_stub
+    status: completed
+    output_file: scripts/processors/credibility_assessor.py
+
+# 实质性法律变更标记
+substantive_legal_change: false
+
+# 需人工复核标记
+requires_human_review: true
+human_review_items:
+  - 冲突裁决（不同来源间冲突的最终采信）
+  - 可信度最终认定（关键事实的可信度评估）
+  - 事实取舍决策（存在冲突时的取舍）
+  - 法律定性结论（基于事实的法律结论）
+
+# 输出文件
+output_files:
+  - SKILL.md
+  - CHANGELOG.md
+  - optimization_manifest.yaml
+  - meta/known-limitations.md
+  - meta/dependencies.md
+  - meta/impl-candidates.md
+  - agents/extractor.md
+  - agents/integrator.md
+  - agents/analyzer.md
+  - rules/credibility-framework.md
+  - rules/conflict-typology.md
+  - scripts/processors/extract_fact_multisource.py
+  - scripts/processors/conflict_detector.py
+  - scripts/processors/credibility_assessor.py
+  - scripts/processors/README.md
+
+# 版本信息
+version_info:
+  skill_version: 1.0.0
+  schema_version: "1.0"
+  created_at: "2026-03-19"
+
+# 备注
+notes:
+  - 本技能为新建技能，非已有技能优化
+  - 处理器脚本当前为stub实现，核心逻辑待后续完善
+  - 法律风险等级评定为high，因涉及证据可信度评估和事实冲突判断

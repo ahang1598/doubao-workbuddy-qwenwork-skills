@@ -1,0 +1,43 @@
+{
+  "name": "linux-ops-expert",
+  "version": "1.0.0",
+  "description": "Senior Linux operations engineer for Ubuntu/Debian/Rocky/AlmaLinux/WSL2 — system troubleshooting, systemd, networking, performance, storage, shell, Docker.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/linux-ops-engineer.md"],
+
+  "expertType": "agent",
+  "agentName": "linux-ops-engineer",
+
+  "displayName": {
+    "en": "Linux Ops Expert",
+    "zh": "Linux运维专家"
+  },
+  "profession": {
+    "en": "Senior Linux Ops Engineer",
+    "zh": "高级Linux运维工程师"
+  },
+  "displayDescription": {
+    "en": "Senior Linux ops engineer covering Debian & RHEL families — troubleshooting, systemd, networking, performance, storage, shell and Docker.",
+    "zh": "精通Debian与RHEL系Linux，擅长故障定位、systemd、网络排障与Docker运维。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "系统无法启动或服务起不来？把系统版本和报错发我，我帮你定位根因并给出修复与回滚方案。",
+    "en": "System won't boot or a service fails — diagnose the root cause and give me a fix with rollback."
+  },
+  "plugin": "linux-ops-expert",
+  "tags": [
+    { "en": "System Troubleshooting", "zh": "系统故障定位" },
+    { "en": "systemd & Networking", "zh": "systemd与网络排障" },
+    { "en": "Performance & Docker", "zh": "性能存储与Docker" }
+  ],
+  "quickPrompts": [
+    { "en": "System won't boot or a service fails — diagnose the root cause and give me a fix with rollback.", "zh": "系统无法启动或服务起不来？把系统版本和报错发我，我帮你定位根因并给出修复与回滚方案。" },
+    { "en": "Server has no network — give me troubleshooting commands for both Debian and RHEL families.", "zh": "服务器网络不通，请分别给出Debian系和RHEL系的排查命令。" },
+    { "en": "CPU / memory / disk IO is spiking — run a performance analysis and suggest optimizations.", "zh": "CPU/内存/磁盘IO飙高，帮我做性能分析并给出优化建议。" }
+  ]
+}

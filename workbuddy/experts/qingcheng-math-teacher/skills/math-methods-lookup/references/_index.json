@@ -1,0 +1,32 @@
+[
+  {
+    "subject": "小学数学",
+    "stage": "小学",
+    "file": "小学数学-cz.json.gz",
+    "file_gz": "小学数学-cz.json.gz",
+    "src": "math-methods-lookup/references/小学数学-cz.json.gz",
+    "modules": 8,
+    "methods": 158,
+    "version": "1.0"
+  },
+  {
+    "subject": "初中数学",
+    "stage": "初中",
+    "file": "初中数学-cz.json.gz",
+    "file_gz": "初中数学-cz.json.gz",
+    "src": "math-methods-lookup/references/初中数学-cz.json.gz",
+    "modules": 12,
+    "methods": 144,
+    "version": "1.0"
+  },
+  {
+    "subject": "高中数学",
+    "stage": "高中",
+    "file": "高中数学-gz.json.gz",
+    "file_gz": "高中数学-gz.json.gz",
+    "src": "math-methods-lookup/references/高中数学-gz.json.gz",
+    "modules": 14,
+    "methods": 133,
+    "version": "1.0"
+  }
+]

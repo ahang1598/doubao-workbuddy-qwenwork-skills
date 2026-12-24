@@ -1,0 +1,71 @@
+{
+  "case_type": "交通事故",
+  "version": "1.0.0",
+  "source": "法〔2025〕82号 要素式示范文本",
+  "elements": {
+    "section_1_parties": {
+      "title": "一、当事人信息",
+      "description": "交通事故各方当事人基本信息",
+      "rows": [
+        {"element": "肇事方信息", "plaintiff_claim": "肇事方信息", "response_type": "text"},
+        {"element": "受害方信息", "plaintiff_claim": "受害方信息", "response_type": "text"},
+        {"element": "事故发生时间", "plaintiff_claim": "事故发生日期时间", "response_type": "datetime"},
+        {"element": "事故发生地点", "plaintiff_claim": "事故发生地点", "response_type": "text"},
+        {"element": "是否承认交通事故发生", "plaintiff_claim": "事故事实主张", "response_type": "select", "options": ["认可", "不认可", "部分认可"]},
+        {"element": "事故认定书", "plaintiff_claim": "交警事故认定书内容", "response_type": "text"},
+        {"element": "保险信息", "plaintiff_claim": "交强险/商业险信息", "response_type": "text"}
+      ]
+    },
+    "section_2_claims": {
+      "title": "二、答辩事项",
+      "description": "对原告诉讼请求的整体回应",
+      "rows": [
+        {"element": "诉讼请求是否成立", "response_type": "select", "options": ["全部不成立", "部分不成立", "全部成立"]},
+        {"element": "答辩核心立场", "response_type": "text"},
+        {"element": "保险公司是否应先行赔付", "response_type": "select", "options": ["是", "否"]}
+      ]
+    },
+    "section_3_facts": {
+      "title": "三、事实与理由",
+      "description": "按争议焦点逐项展开",
+      "common_focal_points": [
+        "交通事故是否发生及经过",
+        "事故责任划分是否合理",
+        "损害后果是否与事故有因果关系",
+        "各项赔偿金额是否合理（医疗费/误工费/护理费/残疾赔偿金等）",
+        "保险公司是否应在限额内赔付",
+        "是否有过错相抵情形"
+      ],
+      "columns": ["争议焦点", "答辩人事实主张", "证据支撑", "法律依据"],
+      "common_legal_basis": [
+        "民法典第1165条（一般侵权责任）",
+        "民法典第1173条（过错相抵）",
+        "民法典第1179条（人身损害赔偿项目）",
+        "民法典第1182条（侵害人身权益赔偿）",
+        "民法典第1213条（机动车事故责任承担）",
+        "道路交通安全法第76条（事故责任划分）",
+        "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释"
+      ]
+    },
+    "section_4_evidence": {
+      "title": "四、证据清单",
+      "description": "被告证据与对应要素",
+      "columns": ["编号", "证据名称", "证明目的", "对应要素"],
+      "common_evidence_types": [
+        "交通事故认定书",
+        "现场照片/视频",
+        "保险单（交强险/商业三者险）",
+        "医疗费用票据",
+        "鉴定意见（伤残/误工期/护理期）",
+        "收入证明（误工费争议时）",
+        "维修费用凭证（财产损失争议时）"
+      ]
+    }
+  },
+  "defense_type_applicability": {
+    "权利否定型": "事故非被告所致/原告损失与事故无因果关系",
+    "免责抗辩型": "原告故意/不可抗力",
+    "减责抗辩型": "受害人过错/违章在先（过错相抵）",
+    "承认性答辩": "承认事故但争议责任划分/赔偿金额"
+  }
+}

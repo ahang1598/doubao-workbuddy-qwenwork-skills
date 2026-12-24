@@ -1,0 +1,25 @@
+{
+  "author": "Github",
+  "author_icon": "https://static.marvis.qq.com/wupload/skill-author-icons/1778639349473_GitHub.png",
+  "description": "|",
+  "detail_describe": "根据文字描述本地生成图片\n首次自动下载量化模型并构建运行环境\n支持指定尺寸、步数、随机种子等参数\n按 CPU 和 GPU 实测自动选择最快设备\n常驻服务进程支持快速重复出图",
+  "display_description": "在本机根据文字描述绘制图片(需英特尔AIPC平台)",
+  "display_name": "本地文字绘图",
+  "icon": "https://static.marvis.qq.com/wupload/skill-icons/1779112484379_02_local-text-to-image.png?imageMogr2/thumbnail/224x/format/webp",
+  "icon_url": "https://static.marvis.qq.com/wupload/skill-icons/1779112484379_02_local-text-to-image.png?imageMogr2/thumbnail/224x/format/webp",
+  "id": 357,
+  "is_downloaded": false,
+  "name": "local-txt2img",
+  "scope": [
+    "main"
+  ],
+  "show_description": "在本机根据文字描述绘制图片(需英特尔AIPC平台)",
+  "show_name": "本地文字绘图",
+  "type": "英特尔用户专区",
+  "use_cases": [
+    "帮我在本地生成一张赛博朋克城市夜景图片，要有霓虹灯、雨夜、电影感。",
+    "我想画一张产品海报背景图：白色极简桌面、一台轻薄 AI PC、柔和自然光，尺寸用默认设置就行。",
+    "生成一张 512x512 的头像，主题是可爱的机器人助手，扁平插画风，背景干净，不要文字。"
+  ],
+  "version": "1.0.10"
+}

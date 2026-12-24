@@ -1,0 +1,68 @@
+{
+  "name": "mls-bid-proposal-expert",
+  "version": "1.2.0",
+  "description": "MLS bid proposal and bid document master covering outline drafting, style tuning, multi-agent writing, review and Word export.",
+  "author": {
+    "name": "木老师",
+    "email": "bidebiao@qq.com"
+  },
+  "agents": [
+    "./agents/mls-bid-proposal-expert.md"
+  ],
+  "skills": [
+    "./skills/mlsbs-S1-dakuangjia",
+    "./skills/mlsbs-S2-tiaofengge",
+    "./skills/mlsbs-S3-xiefangan",
+    "./skills/mlsbs-S4-shenfangan",
+    "./skills/mlsbs-S5-zhuangeshi"
+  ],
+  "expertType": "agent",
+  "agentName": "mls-bid-proposal-expert",
+  "displayName": {
+    "en": "MLS Proposal & Bid Document Master",
+    "zh": "木老师·投标方案·标书大师"
+  },
+  "profession": {
+    "en": "Proposal & Bid Document Master",
+    "zh": "投标方案·标书大师"
+  },
+  "displayDescription": {
+    "en": "Bad at bid writing, out of time? Hand it the tender document: an outline built from the scoring criteria, chapters written in parallel, reviewed and exported to a submission-ready Word.",
+    "zh": "标书难写、来不及？把招标文件给它：按评分标准搭大纲、多AI同时写全文、审完直接出能投标的Word。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "第一次用，教我怎么用你做出能投标的方案",
+    "en": "First time here — teach me how to use you to produce a submission-ready bid proposal"
+  },
+  "plugin": "mls-bid-proposal-expert",
+  "tags": [
+    {
+      "en": "Bid Proposal",
+      "zh": "投标方案"
+    },
+    {
+      "en": "Bid Writing",
+      "zh": "标书写作"
+    },
+    {
+      "en": "Technical Proposal",
+      "zh": "技术方案"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "First time here — teach me how to use you to produce a submission-ready bid proposal",
+      "zh": "第一次用，教我怎么用你做出能投标的方案"
+    },
+    {
+      "en": "I have the tender document — build the proposal outline against the scoring criteria",
+      "zh": "我有招标文件，帮我按评分标准搭好方案大纲"
+    },
+    {
+      "en": "Outline and style are set — start writing, then review and export to Word",
+      "zh": "大纲和风格都定了，直接开写，写完审一遍并转成Word"
+    }
+  ]
+}

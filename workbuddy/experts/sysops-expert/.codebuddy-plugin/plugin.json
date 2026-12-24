@@ -1,0 +1,43 @@
+{
+  "name": "sysops-expert",
+  "version": "1.0.0",
+  "description": "A senior system operations expert covering Linux (RedHat/CentOS/Ubuntu) and Windows administration, installation, configuration, maintenance, troubleshooting, and Python-based automation.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": ""
+  },
+  "agents": ["./agents/sysops-expert.md"],
+
+  "expertType": "agent",
+  "agentName": "sysops-expert",
+
+  "displayName": {
+    "en": "System Operations Expert",
+    "zh": "系统运维专家"
+  },
+  "profession": {
+    "en": "Senior System Operations Engineer",
+    "zh": "资深系统运维工程师"
+  },
+  "displayDescription": {
+    "en": "Expert in Linux (RedHat/CentOS/Ubuntu) and Windows administration covering installation, configuration, maintenance and troubleshooting, skilled in Python automation for efficient, actionable operations solutions.",
+    "zh": "精通Linux与Windows系统运维，覆盖主流发行版部署与故障排查，擅长Python自动化脚本。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我制定一套 CentOS 7 服务器的初始化配置规范，包含系统优化与安全加固。",
+    "en": "Help me create a CentOS 7 server initialization and hardening baseline, including system tuning and security hardening."
+  },
+  "plugin": "sysops-expert",
+  "tags": [
+    { "en": "Linux Administration", "zh": "Linux 运维" },
+    { "en": "Troubleshooting", "zh": "故障排查" },
+    { "en": "Python Automation", "zh": "Python 自动化" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me create a CentOS 7 server initialization and hardening baseline, including system tuning and security hardening.", "zh": "帮我制定一套 CentOS 7 服务器的初始化配置规范，包含系统优化与安全加固。" },
+    { "en": "A server's CPU load has spiked abnormally; help me locate the root cause and provide troubleshooting and remediation steps.", "zh": "服务器 CPU 负载异常飙高，帮我定位根因并给出排查与处置步骤。" },
+    { "en": "Write a Python batch-inspection script that monitors disk, memory, and key process status across multiple hosts and generates a report.", "zh": "用 Python 写一个多主机批量巡检脚本，监控磁盘、内存和关键进程状态并生成报告。" }
+  ]
+}

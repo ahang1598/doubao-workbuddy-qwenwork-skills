@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{DOC_TITLE}}</title>
+<style>
+/* ========== @page 打印规则（无法内联，必须保留在 style 块） ========== */
+@page {
+  size: A4 portrait;
+  margin: 37mm 26mm 35mm 28mm;
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+/* ========== 打印/屏幕媒体查询（无法内联，必须保留在 style 块） ========== */
+@media print {
+  .screen-only { display: none !important; }
+  body { margin: 0; padding: 0; }
+}
+@media screen {
+  body {
+    background: #f5f5f5;
+    padding: 1em;
+  }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;font-family:'仿宋_GB2312','仿宋','楷体','宋体',serif;font-size:14pt;line-height:24pt;color:#000;background:#fff;">
+
+<!-- 文书根容器 -->
+<article style="max-width:156mm;margin:0 auto;padding:0;">
+
+  <!-- 页眉（在线预览模式，打印时由 @page 控制） -->
+  <div class="screen-only" style="display:flex;justify-content:space-between;align-items:center;font-family:'宋体',serif;font-size:10.5pt;color:#808080;border-bottom:1px solid #808080;padding-bottom:2pt;margin-bottom:1em;">
+    <span style="text-align:left;">答辩人：{{RESPONDENT_NAME}}</span>
+    <span style="text-align:right;">{{CASE_NUMBER}}</span>
+  </div>
+
+  <!-- 文书标题 -->
+  <h1 style="font-family:'方正小标宋简体','小标宋体','黑体','宋体',serif;font-size:22pt;font-weight:bold;text-align:center;text-indent:0;margin:0.5em 0 1em 0;line-height:1.5;">{{DOC_TITLE}}</h1>
+
+  <!-- 答辩人信息 -->
+  <p style="text-indent:2em;margin:0.3em 0;line-height:24pt;"><span style="font-weight:bold;">答辩人</span>（被告）：{{RESPONDENT_INFO}}</p>
+
+  <!-- 对方当事人信息 -->
+  <p style="text-indent:2em;margin:0.3em 0;line-height:24pt;"><span style="font-weight:bold;">{{OPPONENT_LABEL}}</span>：{{OPPONENT_INFO}}</p>
+
+  <!-- 答辩声明 -->
+  <p style="text-indent:2em;margin-top:1em;margin-bottom:1em;">{{DECLARATION}}</p>
+
+  <!-- 答辩请求 -->
+  <h2 style="font-family:'黑体','宋体',serif;font-weight:bold;font-size:14pt;text-indent:2em;margin:1em 0 0.3em 0;">答辩请求</h2>
+  <ol style="text-indent:2em;margin:0;padding:0;list-style:none;counter-reset:request-counter;">
+    {{REQUESTS}}
+  </ol>
+
+  <!-- 事实与理由 -->
+  <h2 style="font-family:'黑体','宋体',serif;font-weight:bold;font-size:14pt;text-indent:2em;margin:1em 0 0.3em 0;">事实与理由</h2>
+
+  {{FACTS_AND_REASONS}}
+
+  <!-- 分隔线 -->
+  <hr style="border:none;border-top:1px solid #000;margin:1.5em 0;">
+
+  <!-- 此致 -->
+  <p style="text-indent:2em;margin-top:1.5em;margin-bottom:0;">此致</p>
+  <p style="text-indent:0;margin:0;line-height:24pt;">{{COURT_NAME}}</p>
+
+  <!-- 落款 -->
+  <div style="text-align:right;margin-top:2em;">
+    <p style="text-indent:0;margin:0.2em 0;">答辩人：{{SIGNATURE_NAME}}</p>
+    <p style="text-indent:0;margin:0.2em 0;"><span style="font-family:'仿宋_GB2312','仿宋','楷体','宋体',serif;">{{SUBMISSION_DATE}}</span></p>
+  </div>
+
+  <!-- 附件 -->
+  <div style="margin-top:0.5em;">
+    <p style="text-indent:2em;font-weight:bold;margin:0.5em 0 0.2em 0;">附：</p>
+    <ol style="text-indent:2em;margin:0;padding:0;list-style:none;counter-reset:attach-counter;">
+      {{ATTACHMENTS}}
+    </ol>
+  </div>
+
+</article>
+
+</body>
+</html>

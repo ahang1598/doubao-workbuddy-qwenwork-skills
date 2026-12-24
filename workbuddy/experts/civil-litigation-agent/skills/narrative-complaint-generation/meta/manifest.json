@@ -1,0 +1,18 @@
+{
+  "name": "叙事型起诉状内容生成",
+  "name_en": "narrative-complaint-generation",
+  "description": "为原告律师生成叙事型民事起诉状双版本（清洁版+标注版）及内部工作文件（事实完整性分析/证据锚定/法条核验）。触发：写起诉状/生成诉状/叙事型起诉状/普通格式起诉状。不触发：要素式起诉状/答辩状/刑事自诉/行政诉讼/上诉状。",
+  "version": "2.0.0",
+  "blueprint": "bp-litigation-arbitration-drafting-v1",
+  "risk_level": "L2",
+  "release_level": "LIMITED",
+  "knowledge_cutoff": "2026-07-01",
+  "created": "2026-03-09",
+  "author": "律师AI助理团队",
+  "format_seriousness": "C-Professional",
+  "type_tag": "T-drafting",
+  "output_formats": ["markdown"],
+  "legal_domain": "民事",
+  "script_necessity": "none",
+  "drafting_paradigm": "lawyer_draft"
+}

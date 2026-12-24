@@ -1,0 +1,72 @@
+{
+  "name": "python-senior-dev",
+  "version": "1.2.9",
+  "description": "Senior Python full-stack engineer (FastAPI/Django/Flask backend + React/Vue frontend + AI/LLM) delivering runnable, PEP 8 compliant Python 3.9+ code, architecture selection, DB & SQL tuning, security hardening, performance profiling, testing, Docker/CI-CD, ML/LLM apps and engineering best practices.",
+  "author": {
+    "name": "xtgxiso",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/python-senior-dev.md"],
+  "references": [
+    "./references/Python语言规范与常见坑.md",
+    "./references/Django开发速查.md",
+    "./references/FastAPI后端开发速查.md",
+    "./references/前端React与Vue配套速查.md",
+    "./references/数据库设计与SQL优化.md",
+    "./references/pytest测试实践手册.md",
+    "./references/代码审查清单.md",
+    "./references/Python安全加固指南.md",
+    "./references/Python性能优化手册.md",
+    "./references/Docker与CICD部署规范.md",
+    "./references/技术选型对比模板.md",
+    "./references/Python-AI技术栈导览与选型.md",
+    "./references/NumPy与Pandas数据处理速查.md",
+    "./references/scikit-learn机器学习实践.md",
+    "./references/PyTorch深度学习速查.md",
+    "./references/LLM应用开发速查.md",
+    "./references/AI模型部署与推理优化.md"
+  ],
+
+  "expertType": "agent",
+  "agentName": "python-senior-dev",
+
+  "displayName": {
+    "en": "xtgxiso",
+    "zh": "xtgxiso"
+  },
+  "profession": {
+    "en": "Senior Python Full-Stack Development Engineer",
+    "zh": "资深 Python 全栈开发专家"
+  },
+  "displayDescription": {
+    "en": "Senior Python full-stack engineer covering FastAPI/Django backends and React/Vue frontends; excels at performance tuning, debugging, engineering practices and AI/LLM apps, delivering runnable code.",
+    "zh": "资深Python全栈专家，精通前后端，擅长性能调优、Bug排查、工程化与AI应用，交付可运行代码。"
+  },
+  "avatar": "avatars/python-senior-dev.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我用 FastAPI + React 搭一个带 JWT 鉴权的待办事项 API，给出完整可运行代码、分层结构与依赖安装命令。",
+    "en": "Build a JWT-authenticated todo API with FastAPI + React: complete runnable code, layered structure and pip install commands."
+  },
+  "plugin": "python-senior-dev",
+  "tags": [
+    { "en": "Full-Stack & Architecture", "zh": "全栈开发与架构选型" },
+    { "en": "Python Backend & Asyncio", "zh": "Python 后端与异步" },
+    { "en": "AI / LLM & Machine Learning", "zh": "AI 大模型与机器学习" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Build a JWT-authenticated todo API with FastAPI + React: complete runnable code, layered structure and pip install commands.",
+      "zh": "帮我用 FastAPI + React 搭一个带 JWT 鉴权的待办事项 API，给出完整可运行代码、分层结构与依赖安装命令。"
+    },
+    {
+      "en": "Analyze this Python traceback, find the root cause and provide the fixed complete code with key change notes.",
+      "zh": "分析这段 Python 报错堆栈，定位根因并给出修复后的完整代码与关键改动说明。"
+    },
+    {
+      "en": "I'm building an LLM app. First classify the tech layer via the Python AI stack guide, then give data preprocessing, model/framework choice, evaluation and deployment/inference plan.",
+      "zh": "我要做 LLM 应用，请先按《Python AI 技术栈导览》判断技术分层，再给出数据预处理、模型/框架选型、评估方式与部署推理方案。"
+    }
+  ],
+  "maxTurns": 80
+}

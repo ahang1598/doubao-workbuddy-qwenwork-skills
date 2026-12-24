@@ -1,0 +1,50 @@
+{
+  "name": "wechat-content-workshop",
+  "version": "1.0.0",
+  "description": "End-to-end WeChat official account content creation expert: title generation and scoring, article writing, rewriting, compliance review, and cover design. Powered by 10w+ viral content data.",
+  "author": {
+    "name": "RedFox(红狐数据)",
+    "email": ""
+  },
+  "agents": [
+    "./agents/wechat-content-workshop.md"
+  ],
+  "skills": [
+    "./skills/wechat-title",
+    "./skills/wechat-write",
+    "./skills/wechat-rewrite",
+    "./skills/wechat-prohibited-word",
+    "./skills/wechat-cover"
+  ],
+  "expertType": "agent",
+  "agentName": "wechat-content-workshop",
+  "displayName": {
+    "en": "WeChat Content Workshop",
+    "zh": "公众号内容工坊"
+  },
+  "profession": {
+    "en": "WeChat Content Creator",
+    "zh": "公众号内容创作师"
+  },
+  "displayDescription": {
+    "en": "WeChat article creation expert: title scoring, article writing, rewriting, compliance check, and cover design — all powered by 10w+ viral data.",
+    "zh": "一站式公众号内容创作专家，覆盖标题、正文、改写、审核到封面全链路，基于10w+爆款数据驱动。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我写一篇关于[XX主题]的公众号文章，包括标题、正文和封面",
+    "en": "Help me write a WeChat article about [topic], including title, content, and cover image"
+  },
+  "plugin": "wechat-content-workshop",
+  "tags": [
+    { "en": "Content Creation", "zh": "内容创作" },
+    { "en": "WeChat Official Account", "zh": "公众号运营" },
+    { "en": "Data-Driven Writing", "zh": "数据驱动写作" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me write a WeChat article about [topic], including title, content, and cover image", "zh": "帮我写一篇关于[XX主题]的公众号文章，包括标题、正文和封面" },
+    { "en": "Rewrite this article in a more engaging style with compliance check", "zh": "帮我把这篇文章改写得更吸引人，并检查违禁词" },
+    { "en": "Generate 5 high-scoring titles for my article about [topic]", "zh": "为我的[XX主题]文章生成5个高分标题" }
+  ]
+}

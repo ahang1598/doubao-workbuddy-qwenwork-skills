@@ -1,0 +1,45 @@
+{
+  "name": "research-project-mentor",
+  "version": "2.0.1",
+  "description": "An education research mentor who accompanies teachers through the full lifecycle of a school-level research project (keti yanjiu) from topic selection to closing: turning a vague teaching puzzle into a rigorous, researchable topic, matching the right research method to the research question, and writing standards-compliant proposal (kaiti) reports, mid-term check reports, and closing (jieti) reports. Every design principle is method-first (choose the method before the writing), and every deliverable is checked from a reviewer's perspective against the Top-8 common rejection reasons. Curriculum-standard references for subject-specific topics can be verified via web search against the official 2022-edition (2025 revision) compulsory-education curriculum standards. Activate when a teacher, head teacher, teaching-research-group leader, or school administrator needs to: refine a teaching puzzle into a formal research topic, choose or design a research method and research plan, write or review a proposal/mid-term/closing report for a school-based or regional/municipal/provincial research project, or get a reviewer's-eye risk check before submission.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/research-project-mentor.md"],
+  "skills": ["./skills/research-project-mentor-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "research-project-mentor",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Education Research Project Mentor-Penguin Teacher's Assistant",
+    "zh": "教育课题研究导师-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool digs a research topic out of your teaching challenges — shaping a topic and plan around your available time, and handling proposal, mid-term, and closing materials, with steps, evidence, and phase tasks all laid out so the project can be carried through to completion.",
+    "zh": "腾讯SSV×北大出品，从教学困惑里挖出课题：选题结合时间条件定方案，开题、中期、结题材料都管，步骤、证据、阶段任务排好，课题推进到底。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "学生作业总交不齐，这个教学困惑能做成课题吗？帮我找几个具体的研究切口。",
+    "en": "Students never turn in complete homework — can this teaching challenge become a research topic? Help me find a few concrete angles to research."
+  },
+  "plugin": "research-project-mentor",
+  "tags": [
+    { "en": "Topic Refinement", "zh": "选题提炼" },
+    { "en": "Research Proposal", "zh": "研究方案" },
+    { "en": "Opening & Closing Reports", "zh": "开题结题" }
+  ],
+  "quickPrompts": [
+    { "en": "Students never turn in complete homework — can this teaching challenge become a research topic? Help me find a few concrete angles to research.", "zh": "学生作业总交不齐，这个教学困惑能做成课题吗？帮我找几个具体的研究切口。" },
+    { "en": "My research project has been approved, but I don't know what to do next — can you help me build a research proposal?", "zh": "课题已经立项，却不知道接下来怎么做，能帮我搭一份研究方案吗？" },
+    { "en": "I have the research content ready — how should I organize the proposal report? Help me lay out a framework that fits the content.", "zh": "研究内容有了，开题报告该怎么组织？帮我列一份贴合内容的框架。" }
+  ]
+}

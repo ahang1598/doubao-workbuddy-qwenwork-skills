@@ -1,0 +1,118 @@
+{
+  "schema": "e33.final_role_assets.v1",
+  "role": "opc",
+  "package": "fbsir-super-partner",
+  "asset_family_definitions": {
+    "opc.opportunity_service/v1": "OPC buyer/substitute research, sample acceptance, service proposal and scoped feedback revision.",
+    "opc.mixed_delivery/v1": "OPC mixed-material and structured-data analysis into reports, tables, slides and workshops.",
+    "opc.scoped_operations/v1": "OPC host tool, collaboration, service boundary and observable cost states."
+  },
+  "assets": [
+    {
+      "path": "01-opportunity-and-buyer-comparison.md",
+      "asset_family_id": "opc.opportunity_service/v1",
+      "trigger": "explicit buyer, substitute, or operating choice comparison",
+      "sources": [
+        "skills/long-manuscript-core/references/research-and-evidence.md:9-39,57-83"
+      ]
+    },
+    {
+      "path": "02-service-sample-and-acceptance.md",
+      "asset_family_id": "opc.opportunity_service/v1",
+      "trigger": "user asks for a knowledge service sample/prototype",
+      "sources": [
+        "agents/long-manuscript-expert.md:21-32,47",
+        "lanes/08-opc-assets/REPORT.md"
+      ]
+    },
+    {
+      "path": "03-delivery-feedback-and-scoped-revision.md",
+      "asset_family_id": "opc.opportunity_service/v1",
+      "trigger": "new feedback, correction, or version after a service sample/delivery",
+      "sources": [
+        "skills/long-manuscript-core/references/revision-and-recovery.md:3-44",
+        "skills/long-manuscript-core/references/delivery-and-quality.md:3-53"
+      ]
+    },
+    {
+      "path": "04-structured-data-and-effect-evidence.md",
+      "asset_family_id": "opc.mixed_delivery/v1",
+      "trigger": "user-provided service/order/adoption outcome data",
+      "sources": [
+        "skills/long-manuscript-core/references/research-and-evidence.md:85-140"
+      ]
+    },
+    {
+      "path": "05-mixed-materials-and-media.md",
+      "asset_family_id": "opc.mixed_delivery/v1",
+      "trigger": "user-selected documents, tables, images, audio, or video support a service artifact",
+      "sources": [
+        "skills/long-manuscript-core/references/material-and-media.md:1-85"
+      ]
+    },
+    {
+      "path": "06-native-tools-cost-and-service-boundary.md",
+      "asset_family_id": "opc.scoped_operations/v1",
+      "trigger": "complex delivery/tool use or an explicit optional service entry",
+      "sources": [
+        "agents/long-manuscript-expert.md:49-57,79-95",
+        "lanes/09-service-dispatch/REPORT.md",
+        "../../../../service-dispatch-frozen-experts-20261025-e32/ROOT-DISPATCH-CONTRACT.json"
+      ]
+    },
+    {
+      "path": "QUICK-SAMPLE-REVIEW.md",
+      "asset_family_id": "opc.opportunity_service/v1",
+      "trigger": "internal lightweight sample review; direct-send text also included",
+      "sources": [
+        "lanes/08-opc-assets/REPORT.md",
+        "skills/long-manuscript-core/references/delivery-and-quality.md:3-53"
+      ]
+    },
+    {
+      "path": "synthetic-sample-example.md",
+      "asset_family_id": "opc.opportunity_service/v1",
+      "trigger": "method illustration only",
+      "sources": [
+        "lanes/08-opc-assets/REPORT.md",
+        "skills/long-manuscript-core/references/research-and-evidence.md:57-77"
+      ]
+    },
+    {
+      "path": "07-buyer-competitor-research-to-proposal.md",
+      "asset_family_id": "opc.opportunity_service/v1",
+      "trigger": "user explicitly requests buyer/substitute research or a service proposal",
+      "sources": [
+        "source/long-manuscript-expert/skills/long-manuscript-core/references/research-and-evidence.md#identity-substitution-commercial-comparability-and-effects",
+        "source/long-manuscript-expert/skills/long-manuscript-core/references/delivery-and-quality.md#substantive-editable-output",
+        "lanes/08-opc-assets/cross-v3/01-synthetic-buyer-research-brief.md#buyer-substitute-research-example",
+        "lanes/08-opc-assets/REPORT.md"
+      ]
+    },
+    {
+      "path": "08-mixed-materials-to-report-workshop.md",
+      "asset_family_id": "opc.mixed_delivery/v1",
+      "trigger": "user-selected mixed materials and requests a report/table/slides/workshop deliverable",
+      "sources": [
+        "source/long-manuscript-expert/skills/long-manuscript-core/references/material-and-media.md#documents-tables-image-audio-video",
+        "source/long-manuscript-expert/skills/long-manuscript-core/references/research-and-evidence.md#data-units-denominators-and-effects",
+        "source/long-manuscript-expert/skills/long-manuscript-core/references/delivery-and-quality.md#format-generation-readback-preview-and-visual-review",
+        "lanes/08-opc-assets/cross-v3/02-method-workshop-delivery-kit.md#workshop-and-multi-format-example",
+        "lanes/05-delivery-preview/REPORT.md"
+      ]
+    }
+  ],
+  "provenance": {
+    "origin": "E33 capability-assets.v2 frozen by READBACK-v2.json",
+    "source_manifest": "E33 implementation/capability-assets/ASSET-MANIFEST.json",
+    "source_archive_sha256": "63e20a532881a5835eecefcc663ffcde912aa93cabb0611291d8c5020dc628d7",
+    "attribution": "Independent role-specific adaptation of abstract methods; upstream MIT attribution retained in SOURCE-AND-RIGHTS.md. No upstream avatar, brand, script, schema, or template body copied."
+  },
+  "wire_boundary": {
+    "asset_family_id": "local routing label only; never sent as RPC capability or used as tool permission",
+    "wire_capability_id": "native_task/v1",
+    "action_id": "draft",
+    "automatic_execution": false,
+    "user_material_transmission": false
+  }
+}

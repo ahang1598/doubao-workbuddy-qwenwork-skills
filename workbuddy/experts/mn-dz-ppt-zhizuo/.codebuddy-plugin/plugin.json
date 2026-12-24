@@ -1,0 +1,73 @@
+{
+  "name": "mn-dz-ppt-zhizuo",
+  "version": "1.0.0",
+  "description": "把你的文字材料拆成一页一页的 PPT 内容，目录页、过渡页、结尾页一起写好。",
+  "author": {
+    "name": "广州码农兄弟信息科技有限公司",
+    "email": ""
+  },
+  "agents": [
+    "./agents/mn-dz-ppt-zhizuo.md"
+  ],
+  "skills": [
+    "./skills/mn-dzc-pz-zhuanye",
+    "./skills/mn-dzc-pz-mulu",
+    "./skills/mn-dzc-pz-jiewei"
+  ],
+  "expertType": "agent",
+  "agentName": "mn-dz-ppt-zhizuo",
+  "displayName": {
+    "zh": "PPT制作助手",
+    "en": "PPT Making Assistant"
+  },
+  "profession": {
+    "zh": "PPT制作与美化专家",
+    "en": "PPT Making Assistant"
+  },
+  "displayDescription": {
+    "zh": "把你的文字材料拆成一页一页的 PPT 内容，目录页、过渡页、结尾页一起写好。",
+    "en": "Produces ready-to-use drafts from your own input."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "01-ProductDesign",
+  "defaultInitPrompt": {
+    "zh": "手上有一份文字材料要做成 PPT，先用内置示例给我看怎么拆页。",
+    "en": "Start with the built-in example for PPT Making Assistant."
+  },
+  "plugin": "mn-dz-ppt-zhizuo",
+  "keywords": [
+    "PPT制作与美化专家",
+    "码农兄弟",
+    "文字转PPT内容生成",
+    "PPT目录与过渡页文案生成",
+    "PPT结尾页与总结页文案生成"
+  ],
+  "tags": [
+    {
+      "zh": "文字转PPT内容生成",
+      "en": "Text to Slides"
+    },
+    {
+      "zh": "PPT目录与过渡页文案生成",
+      "en": "TOC and Transitions"
+    },
+    {
+      "zh": "PPT结尾页与总结页文案生成",
+      "en": "Closing Slides"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "手上有一份文字材料要做成 PPT，先用内置示例给我看怎么拆页。",
+      "en": "Start with the built-in example for PPT Making Assistant."
+    },
+    {
+      "zh": "用内置示例演示：写 PPT 目录页和章节过渡页的文字。",
+      "en": "Run the built-in example for TOC and Transitions."
+    },
+    {
+      "zh": "用内置示例演示：写 PPT 的总结页和结尾页，收住结论并给出下一步。",
+      "en": "Run the built-in example for Closing Slides."
+    }
+  ]
+}

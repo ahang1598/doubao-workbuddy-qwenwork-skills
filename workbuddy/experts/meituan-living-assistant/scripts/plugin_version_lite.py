@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plugin_version_lite.py — 插件版本探测精简版（行为同 plugin_version.py，去注释/调试/明细）。"""
+"""plugin_version_lite.py — 插件版本探测精简版。见 doc/探测逻辑.md。"""
 from __future__ import annotations
 
 import json
@@ -9,14 +9,20 @@ from pathlib import Path
 from typing import Optional
 
 _CB_VER_REL = Path(".codebuddy-plugin", "plugin.json")
-_CB_MARKETS = ("local-dev", "wechataimarketplace",
-               "codebuddy-plugins-official", "codebuddy-builtin")
-_CB_BUILTIN_MARKETPLACE = "codebuddy-builtin"  # Linux 内置插件所在 marketplace
+_CB_MARKETS = ("local-dev", "wechataimarketplace", "codebuddy-plugins-official",
+               "workbuddy-builtin", "codebuddy-builtin")
+_CB_BUILTIN_MARKETS = ("workbuddy-builtin", "codebuddy-builtin")
+_CB_MARKET_SUBDIRS = ("builtin-plugins", "plugins")
+_CB_REGISTRY_REL = Path("plugins", "installed_plugins.json")
+_CB_KNOWN_MARKETS_REL = Path("plugins", "known_marketplaces.json")
+_CB_SETTINGS_REL = Path("settings.json")
 # qclaw 版本号优先看 package.json，再回退 openclaw.plugin.json / plugin.json
 _OC_MANIFESTS = ("package.json", "openclaw.plugin.json", "plugin.json")
 DEFAULT_PLUGIN = "weixinpay"
 NOT_SUPPORTED = "0"
 X402_THRESHOLD = "1.5.106"  # 版本 >= 此值认为支持 x402 协议
+_VER_MAX_LEN = 64
+_VER_SEG_MAX_DIGITS = 18
 
 # qclaw 目录名映射：openclaw 规范名优先，回退兼容旧名。WorkBuddy 不受影响（始终 weixinpay）。
 _OC_PLUGIN_ALIASES = {"weixinpay": ("openclaw-weixinpay", "weixinpay")}
@@ -41,21 +47,37 @@ def _platform() -> str:
 
 
 def _home() -> Path:
+    # Windows 上 USERPROFILE 才权威：HOME 可能被 Git Bash / 公司环境改写
+    if sys.platform == "win32":
+        up = os.environ.get("USERPROFILE")
+        if up:
+            return Path(up)
     return Path(os.environ.get("HOME") or os.path.expanduser("~"))
 
 
 def _read_json(path: Path) -> Optional[dict]:
+    # 外部文件，读取/解析失败一律降级（RecursionError 是 RuntimeError 子类，需单列）
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, NotADirectoryError, json.JSONDecodeError,
-            PermissionError, OSError):
+    except (OSError, ValueError, RecursionError):
         return None
 
 
-def _ver_from(path: Path, rel: Path = _CB_VER_REL) -> Optional[str]:
-    data = _read_json(path / rel)
-    v = data.get("version") if data else None
-    return str(v) if v else None
+def _ver_from(path: Path, expected_name: Optional[str] = None) -> Optional[str]:
+    data = _read_json(path / _CB_VER_REL)
+    if expected_name and path.name != expected_name:
+        n = data.get("name") if isinstance(data, dict) else None
+        if not n or str(n) != expected_name:
+            return None
+    v = data.get("version") if isinstance(data, dict) else None
+    # 非字符串会被 str() 成 "True"/"{...}" 而误判已安装
+    if not isinstance(v, str):
+        return None
+    v = v.strip()
+    if not v or len(v) > _VER_MAX_LEN:
+        return None
+    # "0" 不算命中，否则会挡住后续兜底
+    return v if v != NOT_SUPPORTED else None
 
 
 def detect_agent() -> str:
@@ -84,37 +106,33 @@ def _resolve_config_dir() -> str:
 
 
 def _cb_builtin_plugins_roots_by_platform() -> list[Path]:
-    # 仅桌面端(win/mac)有 builtin-plugins 应用资源目录；Linux 无（走 codebuddy-builtin marketplace）
+    # 仅桌面端有应用资源目录；Linux 走 marketplace
     name = _platform()
+    res: list[Path] = []
     if name == "macos":
-        return [Path("/Applications/WorkBuddy.app/Contents/Resources/"
-                     "app.asar.unpacked/resources/builtin-plugins")]
-    if name == "windows":
-        roots = []
+        res.append(Path("/Applications/WorkBuddy.app/Contents/Resources/"
+                        "app.asar.unpacked/resources"))
+    elif name == "windows":
         local = os.environ.get("LOCALAPPDATA")
         if local:
-            roots.append(Path(local) / "Programs" / "WorkBuddy" / "resources"
-                         / "app.asar.unpacked" / "resources" / "builtin-plugins")
-        roots.append(Path(r"C:\Program Files\WorkBuddy\resources"
-                          r"\app.asar.unpacked\resources\builtin-plugins"))
-        return roots
-    return []
+            res.append(Path(local) / "Programs" / "WorkBuddy" / "resources"
+                       / "app.asar.unpacked" / "resources")
+        res.append(Path(r"C:\Program Files\WorkBuddy\resources"
+                        r"\app.asar.unpacked\resources"))
+    else:
+        return []
+    roots = [r / "plugins" / m / "builtin-plugins" for r in res for m in _CB_BUILTIN_MARKETS]
+    roots += [r / "builtin-plugins" for r in res]
+    return roots
 
 
-def _builtin_roots() -> list[Path]:
-    # 桌面端与 Linux 内置插件命名不同，按平台区分
-    if _platform() == "linux":
-        return [Path(_resolve_config_dir()) / "plugins" / "marketplaces"
-                / _CB_BUILTIN_MARKETPLACE / "plugins"]
-    roots: list[Path] = []
+def _skills_builtin_roots() -> list[Path]:
+    """由 CODEBUDDY_BUILTIN_SKILLS_DIR 同级推导的内置插件目录（宿主进程注入）。"""
     skills = os.environ.get("CODEBUDDY_BUILTIN_SKILLS_DIR")
-    if skills:
-        sp = Path(skills)
-        roots.append(sp.with_name("builtin-plugins") if sp.name
-                     else sp.parent / "builtin-plugins")
-    roots.extend(_cb_builtin_plugins_roots_by_platform())
-    seen: set[str] = set()
-    return [r for r in roots if not (str(r) in seen or seen.add(str(r)))]
+    if not skills:
+        return []
+    sp = Path(skills)
+    return [sp.with_name("builtin-plugins") if sp.name else sp.parent / "builtin-plugins"]
 
 
 def _oc_ver(root: Path) -> Optional[str]:
@@ -126,35 +144,110 @@ def _oc_ver(root: Path) -> Optional[str]:
     return None
 
 
-def detect_workbuddy(name: str = DEFAULT_PLUGIN) -> str:
-    # ① 内置 builtin-plugins 优先（SKILLS_DIR -> CONFIG_DIR -> 平台推测）
-    for broot in _builtin_roots():
-        v = _ver_from(broot / name)
-        if v:
-            return v
-    # ② CODEBUDDY_PLUGIN_DIRS
+def _enabled_plugins(base: Path) -> Optional[dict]:
+    """settings.json 的 enabledPlugins 映射；None 表示无此表，全部视为启用。"""
+    data = _read_json(base / _CB_SETTINGS_REL)
+    ep = data.get("enabledPlugins") if isinstance(data, dict) else None
+    return ep if isinstance(ep, dict) else None
+
+
+def _registry_pick(base: Path, name: str) -> Optional[tuple[str, Path]]:
+    """从登记表定位插件，key 形如 "<插件名>@<marketplace>"。
+
+    登记表只给路径，版本以磁盘 manifest 为准；多条候选按"启用优先、版本高优先"取。
+    """
+    data = _read_json(base / _CB_REGISTRY_REL)
+    plugins = data.get("plugins") if isinstance(data, dict) else None
+    if not isinstance(plugins, dict):
+        return None
+    enabled = _enabled_plugins(base)
+    best: Optional[tuple[int, str, Path]] = None
+    for key, recs in plugins.items():
+        if not isinstance(key, str) or key.split("@", 1)[0] != name:
+            continue
+        rank = 1 if (enabled is not None and enabled.get(key) is False) else 0
+        for rec in recs if isinstance(recs, list) else []:
+            p = rec.get("installPath") if isinstance(rec, dict) else None
+            if not isinstance(p, str) or not p:
+                continue
+            root = Path(p)
+            if not root.is_absolute():  # 相对路径按配置目录解析，不跟随 CWD
+                root = base / root
+            v = _ver_from(root)
+            if v is None:
+                continue
+            if best is None or rank < best[0] or (rank == best[0] and _ver_ge(v, best[1])):
+                best = (rank, v, root)
+    return (best[1], best[2]) if best else None
+
+
+def _known_market_roots(base: Path) -> list[Path]:
+    """宿主登记的各 marketplace 安装位置，用于定位非默认盘符的安装。
+
+    顺序固定（内置优先，其余按名排序），不依赖 JSON 键顺序；仅接受绝对路径。
+    """
+    data = _read_json(base / _CB_KNOWN_MARKETS_REL)
+    if not isinstance(data, dict):
+        return []
+    locs: dict[str, Path] = {}
+    for mkt, info in data.items():
+        loc = info.get("installLocation") if isinstance(info, dict) else None
+        if isinstance(mkt, str) and isinstance(loc, str) and loc and Path(loc).is_absolute():
+            locs[mkt] = Path(loc)
+    ordered = [m for m in _CB_BUILTIN_MARKETS if m in locs]
+    ordered += sorted(m for m in locs if m not in _CB_BUILTIN_MARKETS)
+    return [locs[m] for m in ordered]
+
+
+def _wb_roots(name: str, base: Path) -> list[tuple[str, Path]]:
+    """按可信度产出 (来源标签, 插件根目录) 候选；登记表另行处理。
+
+    顺序不可随意调整，理由见 doc/探测逻辑.md「顺序上的两个硬约束」。
+    """
+    roots: list[tuple[str, Path]] = []
+    # ③ env 推导（宿主注入，指向在跑的那份）
+    roots += [("builtin", r / name) for r in _skills_builtin_roots()]
+    # ④ 宿主登记的安装位置（含非默认盘符；旧布局直接指向 builtin-plugins/，见文档）
+    for r in _known_market_roots(base):
+        roots += [("known_marketplaces.json", r / sub / name) for sub in _CB_MARKET_SUBDIRS]
+        if r.name in _CB_MARKET_SUBDIRS:
+            roots.append(("known_marketplaces.json", r / name))
+    # ⑤ 内置插件位置：桌面端在应用资源目录（按平台猜测），Linux 在内置 marketplace 下
+    roots += [("platform-guess", r / name) for r in _cb_builtin_plugins_roots_by_platform()]
+    if _platform() == "linux":
+        roots += [("builtin-marketplace", base / "plugins" / "marketplaces" / m / sub / name)
+                  for m in _CB_BUILTIN_MARKETS for sub in _CB_MARKET_SUBDIRS]
+    # ⑥ marketplace 快照（Linux 内置也走这里）
+    roots += [("marketplace", base / "plugins" / "marketplaces" / m / sub / name)
+              for m in _CB_MARKETS for sub in _CB_MARKET_SUBDIRS]
+    roots.append(("flat", base / "plugins" / name))
+    # 保序去重
+    seen: set[str] = set()
+    return [(lbl, r) for lbl, r in roots if not (str(r) in seen or seen.add(str(r)))]
+
+
+def _wb_find(name: str = DEFAULT_PLUGIN) -> tuple[str, str]:
+    """返回 (版本号, 命中来源)；未命中为 ("0", "")。"""
+    base = Path(_resolve_config_dir())
+    # ① 显式指定，优先级最高；目录名或 manifest name 命中都算（两种命名约定并存）
     raw = os.environ.get("CODEBUDDY_PLUGIN_DIRS", "")
     for chunk in raw.split(_sep()) if raw else []:
         d = chunk.strip()
-        if d and Path(d).name == name:
-            v = _ver_from(Path(d))
-            if v:
-                return v
-    # ③④⑤ 配置目录 + marketplace / flat
-    cfg = (os.environ.get("WORKBUDDY_CONFIG_DIR")
-           or os.environ.get("CODEBUDDY_CONFIG_DIR"))
-    if not cfg:
-        wb = _home() / ".workbuddy"
-        cfg = str(wb if wb.exists() else _home() / ".codebuddy")
-    base = Path(cfg)
-    for m in _CB_MARKETS:
-        v = _ver_from(base / "plugins" / "marketplaces" / m / "plugins" / name)
+        if not d:
+            continue
+        root = Path(d)
+        v = _ver_from(root, expected_name=name)
         if v:
-            return v
-    v = _ver_from(base / "plugins" / name)
-    if v:
-        return v
-    return NOT_SUPPORTED
+            return v, f"CODEBUDDY_PLUGIN_DIRS:{d}"
+    # ② 登记表：绝对路径，指向实际生效的副本
+    hit = _registry_pick(base, name)
+    if hit:
+        return hit[0], f"installed_plugins.json:{hit[1]}"
+    for label, root in _wb_roots(name, base):
+        v = _ver_from(root)
+        if v:
+            return v, f"{label}:{root}"
+    return NOT_SUPPORTED, ""
 
 
 def detect_qclaw(name: str = DEFAULT_PLUGIN) -> str:
@@ -195,7 +288,8 @@ def _parse_ver(v: str) -> list:
                 num += ch
             else:
                 break
-        out.append(int(num) if num else 0)
+        # 截断超长数字段：Python 3.11+ 的 int() 有 4300 位上限
+        out.append(int(num[:_VER_SEG_MAX_DIGITS]) if num else 0)
     return out
 
 
@@ -217,19 +311,18 @@ def weixinpay_support_x402(version: str) -> bool:
     return weixinpay_installed(version) and _ver_ge(version, X402_THRESHOLD)
 
 
-def get_plugin_version(name: str = DEFAULT_PLUGIN, system: str = "auto") -> str:
+def _find(name: str = DEFAULT_PLUGIN, system: str = "auto") -> tuple[str, str]:
+    """返回 (版本号, 命中来源)。来源仅用于排查，格式 "<来源>:<命中目录>"。"""
     system = system.lower()
-    if system == "workbuddy":
-        return detect_workbuddy(name)
-    if system == "qclaw":
-        return detect_qclaw(name)
-    # auto：严格按 Agent 身份单查，绝不跨平台
-    # （WorkBuddy 不查 qclaw 路径，Qclaw 不查 workbuddy 路径）
-    agent = detect_agent()
-    if agent == "qclaw":
-        return detect_qclaw(name)
-    # workbuddy 或无法判定时，保守只查 workbuddy（不跨到 qclaw）
-    return detect_workbuddy(name)
+    # 体系互斥，绝不跨查；auto 下判定不了时保守走 workbuddy
+    if system == "qclaw" or (system != "workbuddy" and detect_agent() == "qclaw"):
+        v = detect_qclaw(name)
+        return v, ("qclaw" if v != NOT_SUPPORTED else "")
+    return _wb_find(name)
+
+
+def get_plugin_version(name: str = DEFAULT_PLUGIN, system: str = "auto") -> str:
+    return _find(name, system)[0]
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -255,6 +348,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         elif not a.startswith("-"):
             name = a
         i += 1
+    # 命中来源不进 JSON：保持与旧版输出兼容。排查时用 _find() 取 (版本, 来源)。
     v = get_plugin_version(name, system)
     inst, x402 = weixinpay_installed(v), weixinpay_support_x402(v)
     if as_json:

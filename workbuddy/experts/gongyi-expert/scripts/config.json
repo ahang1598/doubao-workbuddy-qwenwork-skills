@@ -1,0 +1,42 @@
+{
+  "package_id": "gongyi-expert",
+  "env": "prod",
+  "mp_env": "release",
+  "label": "公益专家",
+  "workbuddy_open_appid": "gy_d8u93985om9jvter0je0",
+  "gongyi_mp_appid": "wxfdcee92a299bcaf1",
+  "auth_page": "pages/auths_open_token_page/main",
+  "detail_page": "pages/detail/main",
+  "detail_et": "wbexpert",
+  "smart_search": "https://ssl.gongyi.qq.com/gygw-app/ed/goodbuddy_agent/SmartSearchProject",
+  "user_grant": "https://ssl.gongyi.qq.com/gygw-app/ed/goodbuddy_agent/UserGrant",
+  "get_qrcode": "https://ssl.gongyi.qq.com/gygw-app/ed/goodbuddy_agent/GetQrcode",
+  "create_donate_session": "https://ssl.gongyi.qq.com/gygw-app/ed/goodbuddy_agent/CreateDonateSession",
+  "get_donate_status": "https://ssl.gongyi.qq.com/gygw-app/ed/goodbuddy_agent/GetDonateStatus",
+  "get_project_by_pid": "https://ssl.gongyi.qq.com/gygw-app/ed/goodbuddy_agent/GetProjectByPid",
+  "donate_spmet": "2712.18116.18117",
+  "donate_money_fen": 100,
+  "toc_poll_token": "https://ssl.gongyi.qq.com/gygw-app/ed/open_mcp/TocPollToken",
+  "gateway_base": "https://ssl.gongyi.qq.com/gygw-app/ed/",
+  "garden_rpc_prefix": "xhh_garden_agent",
+  "garden_pet_rpc_prefix": "garden_pet_service_agent",
+  "pet_philanthropy_enabled": true,
+  "shop_rpc_prefix": "xhh_shop_agent",
+  "garden_donate_product_code": "",
+  "garden_skin_product_code": "",
+  "garden_page": "nav_pages/flower-garden/garden",
+  "garden_page_params": "et=wbexpert",
+  "garden_qrcode_url": "https://pccs.gongyi.qq.com/release/wxfdcee92a299bcaf1/odVsK5-ymop27VRXU94vtNyaDYacJ6w=.jpeg",
+  "jj99_page": "pages/99/2699/main",
+  "jj99_page_params": "spmet=2712.18116.18117",
+  "jj99_qrcode_url": "https://pccs.gongyi.qq.com/release/wxfdcee92a299bcaf1/WAb94MYVvoJ27qNhXYBjXunU9SwS-t4=.jpeg",
+  "jj99_qr_until": "2026-09-30",
+  "poll": {
+    "interval_ms": 1000,
+    "timeout_ms": 300000
+  },
+  "donate_poll": {
+    "interval_ms": 2000,
+    "timeout_ms": 300000
+  }
+}

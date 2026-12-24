@@ -1,0 +1,45 @@
+{
+  "name": "wechat-channels-master",
+  "version": "1.1.0",
+  "description": "WeChat Channels operations expert covering trending content discovery, video downloading, and daily AI trend reports",
+  "author": {
+    "name": "joey-wang",
+    "email": ""
+  },
+  "agents": [
+    "./agents/wechat-channels-master-team-lead.md"
+  ],
+
+  "expertType": "agent",
+  "agentName": "wechat-channels-master-team-lead",
+
+  "displayName": {
+    "en": "WeChat Channels Ops Expert",
+    "zh": "视频号运营专家"
+  },
+  "profession": {
+    "en": "WeChat Channels Ops Expert",
+    "zh": "视频号运营专家"
+  },
+  "displayDescription": {
+    "en": "Single expert covering WeChat Channels full-chain operations: trending content search, watermark-free video download, and daily AI feed reports.",
+    "zh": "视频号运营专家覆盖全链路：爆款搜索、视频解析下载、AI信息源日报，直接高效执行，一站式提升运营效率。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "05-MarketingGrowth",
+  "defaultInitPrompt": {
+    "zh": "帮我搜索视频号「AI」相关的热门作品",
+    "en": "Search for trending AI-related content on WeChat Channels"
+  },
+  "plugin": "wechat-channels-master",
+  "tags": [
+    { "en": "WeChat Channels Ops", "zh": "视频号运营" },
+    { "en": "Trending Content", "zh": "内容爆款" },
+    { "en": "Data Monitoring", "zh": "数据监测" }
+  ],
+  "quickPrompts": [
+    { "en": "Search for trending AI-related content on WeChat Channels", "zh": "帮我搜索视频号「AI」相关的热门作品" },
+    { "en": "Parse this WeChat Channels video link and get the download URL", "zh": "解析这个视频号链接获取下载地址" },
+    { "en": "Generate today's WeChat Channels AI daily report", "zh": "生成今天的视频号 AI 日报" }
+  ]
+}

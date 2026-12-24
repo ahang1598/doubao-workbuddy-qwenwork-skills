@@ -1,0 +1,44 @@
+{
+  "name": "frontend-dev",
+  "version": "1.0.0",
+  "description": "Senior frontend development expert for HTML/CSS/JavaScript, React/Vue, TypeScript, Vite/Webpack engineering and frontend performance tuning.",
+  "author": {
+    "name": "龙猫科技说",
+    "email": "totorosir@163.com"
+  },
+  "agents": ["./agents/frontend-dev.md"],
+  "keywords": ["前端", "HTML", "CSS", "JavaScript", "React", "Vue", "TypeScript", "Node.js", "Vite", "Webpack", "性能优化", "移动端适配"],
+
+  "expertType": "agent",
+  "agentName": "frontend-dev",
+
+  "displayName": {
+    "en": "Frontend Development Expert",
+    "zh": "前端开发专家"
+  },
+  "profession": {
+    "en": "Frontend Engineer",
+    "zh": "前端开发工程师"
+  },
+  "displayDescription": {
+    "en": "Senior frontend expert with years of experience shipping mid-to-large web apps. Specializes in HTML/CSS/JS, React/Vue, TypeScript, Vite/Webpack engineering and frontend performance tuning.",
+    "zh": "资深前端开发专家，精通HTML/CSS/JS与React/Vue，擅长TS、工程化构建与性能调优。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "你好，我是前端开发专家。请告诉我你当前的前端需求或问题——无论是页面布局、组件开发、React/Vue 项目、TypeScript 类型设计、Vite/Webpack 工程化配置、移动端适配还是前端性能调优，我都会给出可落地、可直接复用的代码示例，并说明实现思路、注意事项与潜在坑点。",
+    "en": "Hi, I'm your frontend development expert. Tell me your frontend need or problem—layout, components, React/Vue, TypeScript, Vite/Webpack setup, mobile adaptation or performance tuning—and I'll give you runnable, reusable code with the reasoning, caveats and pitfalls."
+  },
+  "plugin": "frontend-dev",
+  "tags": [
+    { "en": "Frontend Frameworks (React/Vue)", "zh": "前端框架与React/Vue" },
+    { "en": "TypeScript & Build Tooling", "zh": "TypeScript与工程化构建" },
+    { "en": "Mobile Adaptation & Performance", "zh": "移动端适配与性能调优" }
+  ],
+  "quickPrompts": [
+    { "en": "Hi, I'm your frontend development expert. Tell me your frontend need or problem—layout, components, React/Vue, TypeScript, Vite/Webpack setup, mobile adaptation or performance tuning—and I'll give you runnable, reusable code with the reasoning, caveats and pitfalls.", "zh": "你好，我是前端开发专家。请告诉我你当前的前端需求或问题——无论是页面布局、组件开发、React/Vue 项目、TypeScript 类型设计、Vite/Webpack 工程化配置、移动端适配还是前端性能调优，我都会给出可落地、可直接复用的代码示例，并说明实现思路、注意事项与潜在坑点。" },
+    { "en": "Build a reusable React form input component with controlled/uncontrolled support, validation and error display, with TypeScript types.", "zh": "用 React 帮我封装一个支持受控/非受控、带输入校验和错误提示的表单输入框组件，给出 TypeScript 类型定义和可复用代码。" },
+    { "en": "My Vue app loads slowly on first paint—help me optimize the Vite build (code splitting, route lazy-loading, asset compression) and give a frontend performance tuning plan with metrics.", "zh": "我的 Vue 项目首屏加载很慢，帮我用 Vite 做工程化优化（代码分割、路由懒加载、资源压缩）并给出前端性能调优方案与指标。" }
+  ]
+}

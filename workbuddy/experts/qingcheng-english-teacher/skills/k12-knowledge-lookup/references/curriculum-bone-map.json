@@ -1,0 +1,167 @@
+{
+  "asset": "curriculum-alignment-bone",
+  "version": "1.0",
+  "description": "UKS知识点 ↔ 18科官方课标 学科级骨架(独立资产,不嵌入各科gz)。与课标对标技能(curriculum-alignment)联动:查询知识点时若需课标依据,用subject路由到对应课标科。",
+  "uks_count": 9458,
+  "kb_count": 1631,
+  "uks_to_kb_subject_rule": {
+    "物理": "物理",
+    "化学": "化学",
+    "生物": "生物",
+    "地理": "地理",
+    "浙教版初中科学": "科学",
+    "信息科技": "信息技术",
+    "科技通识": "通用技术",
+    "初中数学": "数学",
+    "高中数学": "数学",
+    "初中历史": "历史",
+    "初中语文": "语文",
+    "初中道德与法治": "道德与法治",
+    "高中历史": "历史",
+    "高中语文": "语文",
+    "高中政治": "思想政治",
+    "小学语文": "语文",
+    "小学道德与法治": "道德与法治",
+    "英语": "英语",
+    "小学数学": "数学",
+    "小学科学": "科学",
+    "小学音乐": "艺术",
+    "小学美术": "艺术",
+    "小学体育与健康": "体育与健康"
+  },
+  "subject_alignment": {
+    "体育与健康": {
+      "kb_count": 32,
+      "uks_subjects": [
+        "小学体育与健康"
+      ],
+      "uks_count": 102
+    },
+    "信息技术": {
+      "kb_count": 54,
+      "uks_subjects": [
+        "信息科技"
+      ],
+      "uks_count": 894
+    },
+    "劳动": {
+      "kb_count": 29,
+      "uks_subjects": [],
+      "uks_count": 0
+    },
+    "化学": {
+      "kb_count": 104,
+      "uks_subjects": [
+        "化学"
+      ],
+      "uks_count": 808
+    },
+    "历史": {
+      "kb_count": 89,
+      "uks_subjects": [
+        "初中历史",
+        "高中历史"
+      ],
+      "uks_count": 246
+    },
+    "地理": {
+      "kb_count": 105,
+      "uks_subjects": [
+        "地理"
+      ],
+      "uks_count": 947
+    },
+    "思想政治": {
+      "kb_count": 63,
+      "uks_subjects": [
+        "高中政治"
+      ],
+      "uks_count": 137
+    },
+    "数学": {
+      "kb_count": 254,
+      "uks_subjects": [
+        "初中数学",
+        "高中数学",
+        "小学数学"
+      ],
+      "uks_count": 1449
+    },
+    "物理": {
+      "kb_count": 167,
+      "uks_subjects": [
+        "物理"
+      ],
+      "uks_count": 1056
+    },
+    "生物": {
+      "kb_count": 117,
+      "uks_subjects": [
+        "生物"
+      ],
+      "uks_count": 982
+    },
+    "科学": {
+      "kb_count": 228,
+      "uks_subjects": [
+        "浙教版初中科学",
+        "小学科学"
+      ],
+      "uks_count": 1445
+    },
+    "美术": {
+      "kb_count": 8,
+      "uks_subjects": [],
+      "uks_count": 0
+    },
+    "艺术": {
+      "kb_count": 48,
+      "uks_subjects": [
+        "小学音乐",
+        "小学美术"
+      ],
+      "uks_count": 185
+    },
+    "英语": {
+      "kb_count": 86,
+      "uks_subjects": [
+        "英语"
+      ],
+      "uks_count": 425
+    },
+    "语文": {
+      "kb_count": 124,
+      "uks_subjects": [
+        "初中语文",
+        "高中语文",
+        "小学语文"
+      ],
+      "uks_count": 517
+    },
+    "通用技术": {
+      "kb_count": 76,
+      "uks_subjects": [
+        "科技通识"
+      ],
+      "uks_count": 51
+    },
+    "道德与法治": {
+      "kb_count": 17,
+      "uks_subjects": [
+        "初中道德与法治",
+        "小学道德与法治"
+      ],
+      "uks_count": 214
+    },
+    "音乐": {
+      "kb_count": 30,
+      "uks_subjects": [],
+      "uks_count": 0
+    }
+  },
+  "stats": {
+    "uks_mapped_to_subject_defined": 9458,
+    "uks_domain_matched": 3823,
+    "cover_rate": 100.0
+  }
+}

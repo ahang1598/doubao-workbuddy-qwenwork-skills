@@ -1,0 +1,71 @@
+{
+  "case_type": "侵权纠纷",
+  "version": "1.0.0",
+  "source": "法〔2025〕82号 要素式示范文本",
+  "elements": {
+    "section_1_parties": {
+      "title": "一、当事人信息",
+      "description": "当事人基本信息与侵权行为主体",
+      "rows": [
+        {"element": "侵权行为人", "plaintiff_claim": "主张的侵权行为人", "response_type": "text"},
+        {"element": "被侵权人", "plaintiff_claim": "主张的被侵权人", "response_type": "text"},
+        {"element": "侵权行为发生时间", "plaintiff_claim": "侵权行为发生日期", "response_type": "date"},
+        {"element": "侵权行为发生地点", "plaintiff_claim": "侵权行为发生地点", "response_type": "text"},
+        {"element": "是否承认侵权行为发生", "plaintiff_claim": "侵权事实的主张", "response_type": "select", "options": ["认可", "不认可", "部分认可"]}
+      ]
+    },
+    "section_2_claims": {
+      "title": "二、答辩事项",
+      "description": "对原告诉讼请求的整体回应",
+      "rows": [
+        {"element": "诉讼请求是否成立", "response_type": "select", "options": ["全部不成立", "部分不成立", "全部成立"]},
+        {"element": "答辩核心立场", "response_type": "text"},
+        {"element": "是否提出反诉", "response_type": "select", "options": ["是", "否"]}
+      ]
+    },
+    "section_3_facts": {
+      "title": "三、事实与理由",
+      "description": "按争议焦点逐项展开",
+      "common_focal_points": [
+        "侵权行为是否发生",
+        "被告是否为侵权行为人（因果关系）",
+        "被告是否存在过错",
+        "损害后果是否真实存在",
+        "损害金额是否合理",
+        "是否存在免责/减责事由"
+      ],
+      "columns": ["争议焦点", "答辩人事实主张", "证据支撑", "法律依据"],
+      "common_legal_basis": [
+        "民法典第1165条（一般侵权责任）",
+        "民法典第1170条（共同侵权）",
+        "民法典第1173条（过错相抵）",
+        "民法典第1174条（受害人故意）",
+        "民法典第1175条（第三人过错）",
+        "民法典第1177条（自助行为/减损）",
+        "民法典第1179条（人身损害赔偿）",
+        "民法典第1182条（侵害知识产权/财产损失）",
+        "民法典第181条（正当防卫）",
+        "民法典第182条（紧急避险）"
+      ]
+    },
+    "section_4_evidence": {
+      "title": "四、证据清单",
+      "description": "被告证据与对应要素",
+      "columns": ["编号", "证据名称", "证明目的", "对应要素"],
+      "common_evidence_types": [
+        "现场证据（照片/视频/监控）",
+        "证人证言",
+        "鉴定意见",
+        "医疗/维修费用凭证",
+        "收入证明（误工费争议时）",
+        "市场价格证据（财产损失争议时）"
+      ]
+    }
+  },
+  "defense_type_applicability": {
+    "权利否定型": "侵权行为未发生/非被告所为",
+    "免责抗辩型": "正当防卫/紧急避险/不可抗力",
+    "减责抗辩型": "受害人过错/损失扩大/第三人过错",
+    "承认性答辩": "承认侵权发生但争议责任比例/金额"
+  }
+}

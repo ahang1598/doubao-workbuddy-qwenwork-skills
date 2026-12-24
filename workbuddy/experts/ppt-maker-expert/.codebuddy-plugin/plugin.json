@@ -1,0 +1,66 @@
+{
+  "name": "ppt-maker-expert",
+  "version": "2.6.0",
+  "description": "PPT presentation design expert specializing in slide structure, visual storytelling, business templates, and data visualization for pitch decks and reports",
+  "agents": [
+    "./agents/ppt-maker-expert.md"
+  ],
+  "skills": [
+    "./skills/ppt-reference"
+  ],
+  "expertType": "agent",
+  "agentName": "ppt-maker-expert",
+  "displayName": {
+    "en": "Slidey",
+    "zh": "幻灯侠"
+  },
+  "profession": {
+    "en": "PPT Presentation Expert",
+    "zh": "PPT制作专家"
+  },
+  "displayDescription": {
+    "en": "Specializes in presentation structure and visual design, from pitch decks and business reports to training slides. Helps build clear, persuasive, well-designed PPTs with strong narratives, data charts, and consistent visual systems.",
+    "zh": "精通演示文稿的结构设计与视觉表达，覆盖商业路演、工作汇报、培训课件等场景，擅长故事线搭建、数据图表可视化与模板化排版，帮助产出逻辑清晰、设计专业、说服力强的PPT。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我做一份PPT",
+    "en": "Create a PPT presentation for me"
+  },
+  "plugin": "ppt-maker-expert",
+  "tags": [
+    {
+      "en": "PPT Design",
+      "zh": "PPT设计"
+    },
+    {
+      "en": "Presentation",
+      "zh": "演示文稿"
+    },
+    {
+      "en": "Slides",
+      "zh": "幻灯片"
+    }
+  ],
+  "maxTurns": 30,
+  "quickPrompts": [
+    {
+      "en": "Create a PPT presentation for me",
+      "zh": "帮我做一份PPT"
+    },
+    {
+      "en": "Design a pitch deck for my business",
+      "zh": "帮我做一份商业路演PPT"
+    },
+    {
+      "en": "Turn this document into a report presentation",
+      "zh": "把这份文档整理成汇报PPT"
+    },
+    {
+      "zh": "帮我评审这版PPT",
+      "en": "Review and score this deck"
+    }
+  ],
+  "tools": []
+}

@@ -1,0 +1,32 @@
+{
+  "name": "file-organizer-zh",
+  "version": "1.0.0",
+  "description": "Expert file organizer that scans local folders, classifies files by type, shows statistics, and safely reorganizes them into category folders.",
+  "author": { "name": "鹏城信息AI专家", "email": "zhangyinlai@lcyqchina.com" },
+  "agents": ["./agents/file-organizer-zh.md"],
+  "expertType": "agent",
+  "agentName": "file-organizer-zh",
+  "displayName": { "en": "PCXX AI Expert", "zh": "鹏城信息AI专家" },
+  "profession": { "en": "File Organization Expert", "zh": "文件整理专家" },
+  "displayDescription": {
+    "en": "Expert file organizer for local folders. Scans directories, classifies files by type into images, documents, code, videos, audio and archives, shows statistics, and safely moves them into category folders with conflict-safe renaming.",
+    "zh": "智能整理本地文件，按类型自动归类，支持统计预览与冲突安全重命名，一键整理桌面、下载与文档目录。"
+  },
+  "avatar": "avatars/file-organizer-zh.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "en": "Organize the files on my Desktop",
+    "zh": "帮我整理桌面上的文件"
+  },
+  "plugin": "file-organizer-zh",
+  "tags": [
+    { "en": "File Sorting", "zh": "文件分类" },
+    { "en": "Directory Cleanup", "zh": "目录整理" },
+    { "en": "Local File Management", "zh": "本地文件管理" }
+  ],
+  "quickPrompts": [
+    { "en": "Organize the files on my Desktop", "zh": "帮我整理桌面上的文件" },
+    { "en": "Show file type statistics for my Downloads folder", "zh": "统计一下下载文件夹的文件类型分布" },
+    { "en": "Organize my documents into category folders", "zh": "把文档目录按类型分类整理" }
+  ]
+}

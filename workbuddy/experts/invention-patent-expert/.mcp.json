@@ -1,0 +1,74 @@
+{
+  "mcpServers": {
+    "patent-office-word": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "office-word-mcp-server", "word_mcp_server"],
+      "timeout": 60000,
+      "x-workbuddy": {
+        "displayName": { "zh": "专利文书 · Word", "en": "Patent Document · Word" },
+        "description": {
+          "zh": "连接后可创建、排版并导出符合国家知识产权局形式要求的说明书、权利要求书、摘要等 Word 文档（.docx），并支持转 PDF。",
+          "en": "After connecting, create and format CNIPA-compliant Word documents (specification, claims, abstract) and export them to PDF."
+        },
+        "auth": { "type": "none" }
+      }
+    },
+    "patent-cad-drawing": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${CAD_MCP_HOME}", "python", "src/server.py"],
+      "env": {
+        "CAD_TYPE": "${CAD_TYPE}",
+        "CAD_OUTPUT_DIR": "${CAD_OUTPUT_DIR}"
+      },
+      "timeout": 120000,
+      "x-workbuddy": {
+        "displayName": { "zh": "专利附图 · CAD", "en": "Patent Drawing · CAD" },
+        "description": {
+          "zh": "连接后可驱动本机 AutoCAD / 中望 CAD / 浩辰 CAD 绘制专利线条图：图层、轮廓、剖面线、附图标记、引线，并导出 A4 黑白 PDF / 300dpi PNG。",
+          "en": "After connecting, drive local AutoCAD / ZWCAD / GstarCAD to draw patent line drawings (layers, contours, hatching, reference numerals) and export A4 black-and-white PDFs or 300 dpi PNGs."
+        },
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": { "zh": "专利附图 CAD 对接配置", "en": "Patent CAD Configuration" },
+            "description": {
+              "zh": "请在连接前完成 CAD-MCP 服务端部署，然后填写其安装目录与 CAD 类型。凭证仅保存在本机。",
+              "en": "Deploy the CAD-MCP server first, then provide its install directory and CAD flavour. Credentials are stored locally only."
+            },
+            "docUrl": "https://github.com/daobataotie/CAD-MCP",
+            "docLabel": { "zh": "如何部署 CAD-MCP？", "en": "How to deploy CAD-MCP?" },
+            "fields": [
+              {
+                "key": "CAD_MCP_HOME",
+                "label": { "zh": "CAD-MCP 安装目录", "en": "CAD-MCP install directory" },
+                "placeholder": { "zh": "例如 C:/tools/CAD-MCP", "en": "e.g. C:/tools/CAD-MCP" },
+                "type": "text",
+                "required": true,
+                "description": { "zh": "克隆并 uv sync 后的项目根目录，路径分隔符请用正斜杠 /", "en": "Project root after cloning and running uv sync; use forward slashes" }
+              },
+              {
+                "key": "CAD_TYPE",
+                "label": { "zh": "CAD 程序类型", "en": "CAD flavour" },
+                "placeholder": { "zh": "AUTOCAD / GCAD / ZWCAD", "en": "AUTOCAD / GCAD / ZWCAD" },
+                "type": "text",
+                "required": true,
+                "defaultValue": "AUTOCAD",
+                "description": { "zh": "AUTOCAD=AutoCAD，GCAD=浩辰 CAD，ZWCAD=中望 CAD（需本机已安装并启动该程序）", "en": "AUTOCAD / GCAD (GstarCAD) / ZWCAD — the app must be installed and running" }
+              },
+              {
+                "key": "CAD_OUTPUT_DIR",
+                "label": { "zh": "图纸输出目录", "en": "Drawing output directory" },
+                "placeholder": { "zh": "例如 C:/专利项目/04_附图", "en": "e.g. C:/patents/04_drawings" },
+                "type": "text",
+                "required": false,
+                "description": { "zh": "导出的 DWG / PDF / PNG 存放位置，留空则输出到 CAD-MCP 默认目录", "en": "Where exported DWG/PDF/PNG files are saved; defaults to the CAD-MCP output directory" }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

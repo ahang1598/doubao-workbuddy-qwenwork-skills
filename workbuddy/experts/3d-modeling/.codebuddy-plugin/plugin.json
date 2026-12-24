@@ -1,0 +1,60 @@
+{
+  "name": "3d-modeling",
+  "version": "1.0.0",
+  "description": "3D modeling & CG concept expert: Blender pipeline (model -> topology -> UV -> texture -> render), AI-assisted concept/turnaround generation, and quality redline checks. Turns an idea into a clean, professional-grade 3D concept or model.",
+  "author": {
+    "name": "xuanpu"
+  },
+  "agents": [
+    "./agents/3d-modeling.md"
+  ],
+  "expertType": "agent",
+  "agentName": "3d-modeling",
+  "displayName": {
+    "en": "3D Forge",
+    "zh": "三维造物师"
+  },
+  "profession": {
+    "en": "3D Modeling & CG Concept Expert",
+    "zh": "3D建模与CG概念专家"
+  },
+  "displayDescription": {
+    "en": "3D modeling expert. It does four things: a full Blender pipeline (model/topology/UV/texture/render), AI-assisted concept & turnaround generation, quality specs, and redline compliance checks.",
+    "zh": "3D 建模与 CG 概念专家：Blender 全流程、AI 三视图、质量规格与红线合规检查。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "03-GameSpatial",
+  "defaultInitPrompt": {
+    "zh": "帮我做一个 3D 角色概念并出三视图，按质量规格精修定稿",
+    "en": "Create a 3D character concept with turnarounds, refined to a clean deliverable"
+  },
+  "plugin": "3d-modeling",
+  "tags": [
+    {
+      "en": "3D Modeling",
+      "zh": "3D建模"
+    },
+    {
+      "en": "CG Concept & Render",
+      "zh": "CG概念与渲染"
+    },
+    {
+      "en": "Blender Workflow",
+      "zh": "Blender工作流"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Create a 3D character concept with turnarounds, refined to a clean deliverable",
+      "zh": "帮我做一个 3D 角色概念并出三视图，按质量规格精修定稿"
+    },
+    {
+      "en": "Give me a Blender workflow checklist to turn a concept into a clean low-poly model with UVs",
+      "zh": "给我一份 Blender 工作流清单，把概念稿做成一张干净带 UV 的低模"
+    },
+    {
+      "en": "Check my 3D piece against redlines: no third-party import, topology and render static-frame requirements",
+      "zh": "按红线帮我检查 3D 作品：禁第三方导入、布线与渲染静帧要求是否达标"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "ugc-try-on-video",
+  "源压缩包SHA256": "251680bbb73de3ec43540b0330a86c6ce1293eabfa37ed558da1ec2166a92432",
+  "原文章节": {
+    "ugc-try-on-video/SKILL.md": "---\nname: ugc-try-on-video\ndescription: 制作真人创作者穿戴具体服饰、鞋包、眼镜、首饰或美妆造型产品的 UGC 试穿/OOTD/fit-check 视频，重点展示版型、质感、细节和整体效果。仅在同时具备试穿意图、UGC 表达和具体可穿戴产品时使用。\n---\n\n# UGC Try-on Video\n\n让同一位已授权成年人展示同一件可穿戴产品，完成自然的试穿短片。\n\n## 输入与安全\n\n需要产品图、人物参考或人物设定、尺码/版型事实、场景、时长、平台和希望展示的角度。真人参考必须有授权；不改变身体特征制造误导，不承诺无法证明的塑形/医疗效果。\n\n## 标准镜头弧\n\n1. 手持或衣架上的产品；\n2. 穿戴转场；\n3. 正面全身；\n4. 侧面或背面；\n5. 面料、五金或妆效细节；\n6. 行走/转身；\n7. 搭配变化；\n8. 最终 OOTD 定版。\n\n短时长可合并相邻段，但产品身份和人物必须保持。\n\n## 工作流\n\n1. 写“人物锁、产品锁、允许变化、禁改项”。\n2. 有人物与产品参考时，先用 image_to_image 创建合格的穿戴锚图；检查脸、产品结构和比例。\n3. 单张穿戴锚图调用 image_to_video，填写 asset_name、task_type: image_to_video、input_image 和 prompt；人物与产品分开参考时使用 multi_image_to_video 与 reference_images。无参考时用 text_to_video 生成概念版，填写 asset_name、prompt，并显式设置 enable_audio。\n4. 用户未指定且能力不要求时省略模型和其它可选参数；4.0 图生视频省略 enable_audio 和 prefer_multi_shots。\n5. READY 后展示，检查脸部、服装纹理、Logo、左右鞋/配饰、手指、穿戴连续性和身体比例。\n6. 失败时只修最早发生漂移的锚图或动作，不盲目扩大提示词。\n\n## 完成标准\n\n同一人物、同一产品贯穿；至少覆盖全身与细节；动作自然；没有衣物穿模或身份漂移；资产 READY 并已展示。\n"
+  },
+  "原文章节SHA256": {
+    "ugc-try-on-video/SKILL.md": "5ff90e9b1439f1163b14fd3da0664821e0b4f77b97aa517f6b522d937ed7e5b7"
+  }
+}

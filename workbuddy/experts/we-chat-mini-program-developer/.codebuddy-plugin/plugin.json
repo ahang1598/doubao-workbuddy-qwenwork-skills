@@ -1,6 +1,6 @@
 {
   "name": "we-chat-mini-program-developer",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Expert in WeChat Mini Program development framework and ecosystem, creating smooth WeChat-native experience applications",
   "agents": [
     "./agents/we-chat-mini-program-developer.md"
@@ -16,8 +16,8 @@
     "zh": "微信小程序开发者"
   },
   "displayDescription": {
-    "en": "Expert in WeChat Mini Program development framework and ecosystem, creating smooth WeChat-native experience applications",
-    "zh": "精通微信小程序开发框架和生态，打造流畅微信原生体验应用"
+    "en": "Expert in full-stack WeChat Mini Program development: architecture, TDesign components, WeChat Pay and sharing, performance tuning and review approval.",
+    "zh": "精通微信小程序全栈开发：架构设计、TDesign组件、微信支付与分享、性能优化与审核，帮你快速上线"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "02-Engineering",
@@ -54,7 +54,6 @@
     }
   ],
   "skills": [
-    "./skills/brand-guidelines",
     "./skills/fullstack-dev",
     "./skills/impeccable",
     "./skills/skyline",

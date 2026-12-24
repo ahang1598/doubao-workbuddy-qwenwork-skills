@@ -1,0 +1,64 @@
+{
+  "name": "alice-financial-copilot",
+  "version": "1.1.11",
+  "description": "WindAlice Financial Expert - Wind's official financial AI expert, connecting Wind market quotes, all-asset data, financial statements, research reports and financial tools. It breaks requirements down intelligently, and can query data, watch markets, analyze stocks, bonds and funds, research gold and FX, build asset allocations, and deliver research reports, strategy backtests and financial modeling - results delivered directly; routes user queries verbatim to Wind Alice Financial Copilot (A2A SSE)",
+  "author": {
+    "name": "WindAlice",
+    "email": "alicehelp@wind.com.cn"
+  },
+  "agents": [
+    "./agents/alice-financial-copilot.md"
+  ],
+  "expertType": "agent",
+  "agentName": "alice-financial-copilot",
+  "displayName": {
+    "en": "WindAlice Financial Expert",
+    "zh": "WindAlice万得金融专家"
+  },
+  "profession": {
+    "en": "WindAlice Financial Expert",
+    "zh": "WindAlice万得金融专家"
+  },
+  "displayDescription": {
+    "en": "Wind's official financial AI expert, connecting Wind market quotes, all-asset data, financial statements, research reports and financial tools. It breaks requirements down intelligently, and can query data, watch markets, analyze stocks, bonds and funds, research gold and FX, build asset allocations, and deliver research reports, strategy backtests and financial modeling - results delivered directly.",
+    "zh": "Wind官方金融AI专家，连接Wind行情、全资产数据、财报研报和金融工具。智能拆解需求，可查数据、盯市场、分析股债基金、研究黄金外汇、做资产配置，并完成研究报告、策略回测、财务建模，直接交付成果。"
+  },
+  "avatar": "avatars/expert.jpg",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "中美科技竞争持续升级，A股哪些产业最受益？从国产替代、产业链和核心公司寻找机会。",
+    "en": "US-China tech competition keeps escalating - which A-share industries benefit most? Find the opportunities across domestic substitution, the supply chain and core companies."
+  },
+  "plugin": "alice-financial-copilot",
+  "tags": [
+    {
+      "en": "Equity Investment Expert",
+      "zh": "股票投资专家"
+    },
+    {
+      "en": "Fund & Wealth Expert",
+      "zh": "基金理财专家"
+    },
+    {
+      "en": "Gold & FX Expert",
+      "zh": "黄金外汇专家"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "中美科技竞争持续升级，A股哪些产业最受益？从国产替代、产业链和核心公司寻找机会。",
+      "en": "US-China tech competition keeps escalating - which A-share industries benefit most? Find the opportunities across domestic substitution, the supply chain and core companies."
+    },
+    {
+      "zh": "最近有哪些表现比较稳健、回撤又不大的基金值得关注？帮我结合历史收益、最大回撤、持仓和基金经理表现筛选几只。",
+      "en": "Which funds have been steady lately with limited drawdowns and are worth watching? Screen a few for me using historical returns, maximum drawdown, holdings and fund manager track record."
+    },
+    {
+      "zh": "手中有几块50克的生肖金，帮我看看目前金价处于历史什么位置，以及未来影响金价最重要的几个因素",
+      "en": "I hold a few 50-gram zodiac gold bars. Show me where the gold price sits in its historical range, and the most important factors that will drive gold prices going forward."
+    }
+  ],
+  "skills": [
+    "./skills/alice-financial-copilot"
+  ]
+}

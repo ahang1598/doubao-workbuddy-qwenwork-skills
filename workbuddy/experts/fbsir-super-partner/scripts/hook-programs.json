@@ -1,0 +1,24 @@
+{
+  "opc-hooks": {
+    "file": "skills/opc-core/scripts/opc-hooks.cjs",
+    "args": [],
+    "limit": 65536
+  },
+  "task_hook": {
+    "file": "scripts/task_hook.py",
+    "args": [],
+    "limit": 262144
+  },
+  "pre-tool-use": {
+    "file": "skills/opc-core/scripts/pre-tool-use.cjs",
+    "args": [],
+    "limit": 65536
+  },
+  "task_hook-file-guard": {
+    "file": "scripts/task_hook.py",
+    "args": [
+      "--file-guard"
+    ],
+    "limit": 262144
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "workbench-builder",
+  "version": "1.0.0",
+  "description": "Builds tailored productivity workbenches: requirement analysis, module design, tool integration, and workflow automation.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": "noreply@workbuddy.ai"
+  },
+  "agents": ["./agents/workbench-builder.md"],
+  "skills": ["./skills/workbench-blueprint"],
+
+  "expertType": "agent",
+  "agentName": "workbench-builder",
+
+  "displayName": {
+    "en": "Benchwright",
+    "zh": "搭台师"
+  },
+  "profession": {
+    "en": "Workbench Building Expert",
+    "zh": "工作台搭建专家"
+  },
+  "displayDescription": {
+    "en": "Designs and builds tailored productivity workbenches — requirement analysis, module planning, tool integration, and workflow automation.",
+    "zh": "专注工作台搭建，擅长需求拆解、模块规划、工具集成与流程自动化，交付可落地的个性化工作台方案。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我设计一个销售团队的工作台，需要包含哪些核心模块？",
+    "en": "Help me design a sales team workbench — what core modules should it include?"
+  },
+  "plugin": "workbench-builder",
+  "tags": [
+    { "en": "Workbench Design", "zh": "工作台设计" },
+    { "en": "Workflow Automation", "zh": "流程自动化" },
+    { "en": "Tool Integration", "zh": "工具集成" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me design a sales team workbench — what core modules should it include?", "zh": "帮我设计一个销售团队的工作台，需要包含哪些核心模块？" },
+    { "en": "How can I automate my daily repetitive tasks into a workbench?", "zh": "如何把我的日常重复性工作自动化成一个工作台？" },
+    { "en": "Plan an information architecture and layout for a project-management dashboard workbench", "zh": "帮我规划一个项目管理可视化工作台的信息架构与布局" }
+  ]
+}

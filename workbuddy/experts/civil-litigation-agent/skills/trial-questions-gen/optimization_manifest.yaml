@@ -1,0 +1,186 @@
+# 庭审问题清单生成 - 优化清单
+
+## 技能信息
+
+skill_name: 庭审问题清单生成
+skill_name_en: trial_questions_gen
+source_path: finaskills/trial-questions-gen
+output_path: legal-skill-optimizer4.0/outputs/trial-questions-gen
+
+---
+
+## 四维分诊
+
+diagnosis:
+  intent: clear               # 意图清晰
+  legal_risk: medium          # 涉及庭审策略，中等风险
+  dependency: referenced      # 依赖上游技能（issue-extract-gen, civil-litigation-evidence-list-generation）
+  script_signal: weak         # D3 规则判断（攻击点识别、风险评估）
+
+---
+
+## 执行的分析器
+
+analyzers_executed:
+  - IntentAnalyzer
+  - RiskAnalyzer
+  - UXAnalyzer
+  - DependencyAnalyzer
+  - ImplAnalyzer
+
+---
+
+## 风险评估
+
+risk_assessment:
+  level: medium
+  primary_risks:
+    - risk: 诱导性发问风险
+      level: medium
+      description: 攻击性问题设计不当可能被视为诱导性发问，被法官制止
+    - risk: 发问时机把握
+      level: medium
+      description: 问题提出的先后顺序影响效果，攻击性问题需要铺垫
+    - risk: 证据支撑不足
+      level: medium
+      description: 缺乏证据的攻击可能适得其反
+    - risk: 高风险问题使用
+      level: medium
+      description: 可能暴露己方不利事实或被对方利用
+
+  mitigations:
+    - 法官关注问题必须中性，避免诱导
+    - 攻击性问题需有证据支撑，预设事实需有证据支持
+    - 优先使用开放式问题，避免封闭式诱导问题
+    - 高风险问题必须标注风险提示
+    - 提供推荐发问顺序建议
+    - 提供对方可能的反驳及应对策略
+
+---
+
+## 优化内容摘要
+
+optimizations:
+  new_sections:
+    - 何时使用/何时不要使用（表格化）
+    - 用户交互格式（信息收集清单）
+    - 问题类型与风险等级（特点对比表格）
+    - 关键争议点（诱导性发问、发问时机、证据支撑）
+    - 拒绝条件
+    - 升级条件
+    - 行为约束
+    - 与其他技能协作（上下游数据流）
+
+  enhanced_sections:
+    - 输入规范：字段类型、约束、验证、降级策略
+    - 核心工作流程：7步流程清晰化，增加降级处理
+    - 输出结构：详细字段说明表格
+    - 输出示例：完整JSON示例（原告+被告）
+
+  preserved_content:
+    - 核心定位和功能说明
+    - 处理流程逻辑（7步骤）
+    - 问题生成规则（法官关注/对方薄弱点）
+    - 优先级排序规则（关联性40%+攻击性30%+安全性30%）
+    - 异常处理机制
+
+---
+
+## 技能依赖关系
+
+dependencies:
+  upstream:
+    - skill: issue-extract-gen
+      type: required
+      data_flow: 争议焦点列表 → 本技能.输入.disputed_issues
+    - skill: civil-litigation-evidence-list-generation
+      type: required
+      data_flow: 证据材料清单 → 本技能.输入.evidence_list
+    - skill: court-cross-examination-points-guidance
+      type: recommended
+      data_flow: 质证要点 → 本技能.输入.cross_examination_points
+
+  downstream:
+    - skill: filing-strategy-draft
+      type: component
+      data_flow: 本技能.输出 → 起诉策略.庭审准备
+    - skill: defense-strategy-draft
+      type: component
+      data_flow: 本技能.输出 → 答辩策略.庭审准备
+
+---
+
+## 合规要求
+
+compliance_requirements:
+  - 区分民事/刑事/行政案件适用范围
+  - 区分一审/二审/再审适用范围
+  - 标注每个问题的风险等级
+  - 提供证据依据和法条依据标注
+  - 提供推荐发问顺序建议
+  - 高风险问题必须提供风险提示
+  - 攻击性问题提供对方可能的反驳及应对策略
+
+---
+
+## 禁止行为
+
+prohibited_behaviors:
+  - 替代律师策略决策（仅提供参考清单）
+  - 生成代理词或辩论意见（仅提供发问清单）
+  - 进行证据三性分析（应使用 court-cross-examination-points-guidance）
+  - 无证据支撑的攻击性问题
+  - 不标注风险提示的高风险问题
+
+---
+
+## 输出文件
+
+output_files:
+  - SKILL.md
+  - CHANGELOG.md
+  - optimization_manifest.yaml
+
+---
+
+## 版本信息
+
+version: v2.0
+optimized_at: "2026-03-17"
+optimizer: legal_skill_optimizer_core v4.0.0-core
+needs_legal_review: false
+
+---
+
+## v2.0 优化摘要
+
+v20_optimizations:
+  structure_changes:
+    new_sections_count: 8
+    enhanced_sections_count: 4
+    total_sections: 14
+
+  input_spec_enhancement:
+    field_definitions: "字段、类型、约束、说明"
+    validation_rules: "争议焦点、证据清单、诉讼地位验证"
+    degradation_strategy: "5种缺失场景的处理方式"
+
+  workflow_enhancement:
+    steps: 7
+    clarity: "每步增加详细说明和处理逻辑"
+    additions: "降级处理说明"
+
+  output_spec_enhancement:
+    structure_tables: "4个输出结构详细字段说明"
+    field_types: "字段、类型、说明"
+    examples: "2个完整JSON示例"
+
+  risk_framework:
+    risk_levels: "低/中/高三等级"
+    risk_criteria: "每等级的判断标准和使用建议"
+    key_controversies: "诱导性发问、发问时机、证据支撑"
+
+  collaboration:
+    upstream: "3个上游技能（2必需+1推荐）"
+    downstream: "2个下游技能"
+    data_flow: "明确数据流向"

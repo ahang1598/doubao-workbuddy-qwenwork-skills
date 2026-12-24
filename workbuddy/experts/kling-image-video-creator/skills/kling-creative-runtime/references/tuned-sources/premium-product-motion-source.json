@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "premium-product-motion",
+  "源压缩包SHA256": "f1f1a8f9b513748385edb8d94ea30c5883545ea4ce858ef4b98d3c7998eb7fc7",
+  "原文章节": {
+    "premium-product-motion/SKILL.md": "---\nname: premium-product-motion\ndescription: 为具体产品图、包装、Logo 或产品描述制作 15 秒以内的高质感产品主角广告短片，覆盖 Hero reveal、材质微距、功能可视化、成分/口味爆发、多 SKU 矩阵和生活方式场景。仅用于产品是绝对主角的短广告；不用于真人口播、UI 演示、音乐 MV 或长剧情片。\n---\n\n# Premium Product Motion\n\n把真实产品锁定为唯一主角，以商业摄影、材质表现和转场节奏制作短片。\n\n## 输入与产品锁\n\n获取产品/包装图、Logo、必须准确的结构和文字、主推卖点、受众、时长、画幅、平台和声音策略。没有产品图时只能生成概念视觉。\n\n每一阶段保持包装轮廓、配色、Logo 位置、标签布局、材质、比例和 SKU 数量。风格参考不得改产品身份。\n\n## 视觉模块\n\n根据卖点选择 2–4 个：\n\n- Hero 定版与揭晓；\n- 材质微距、透明介质、折射和高光；\n- 功能拆解、科技剖面或结构可视化；\n- 液体、成分、口味或颗粒爆发；\n- 多 SKU 矩阵；\n- 可信的生活方式场景。\n\n转场由产品形状、材质、液体、前景擦镜、遮挡、明暗或动作匹配驱动；禁止用无关闪光掩盖跳变。\n\n## 工作流\n\n1. 写 3–6 个不均匀节拍：钩子、产品建立、材质/功能证明、能量提升、Hero 定版。\n2. 为关键状态生成静态锚：有产品图用 image_to_image，无精确图用 text_to_image 并标注概念稿。\n3. 单张最佳锚图调用 image_to_video，填写 asset_name、task_type: image_to_video、input_image、prompt 和已确认时长；多张普通参考用 multi_image_to_video 与 reference_images。无需锚时调用 text_to_video，填写 asset_name、prompt、已确认时长，并按声音需求显式设置 enable_audio。未指定且非能力所需时省略模型；4.0 图生视频不传 enable_audio。\n4. 提示词必须包含产品保持段、局部时间轴、转场、文字、声音和禁止项。\n5. READY 后展示并检查产品身份、材质物理、卖点可读、镜头焦点、转场因果和结尾停留。\n\n## 完成标准\n\n产品全片可辨且无结构漂移；至少一个视觉动作证明卖点；结尾有清晰 Hero 定版；成片 READY 且已展示。\n"
+  },
+  "原文章节SHA256": {
+    "premium-product-motion/SKILL.md": "9faf59cd965b348e7d845479700f491c12ac72ac4d9b876f35f8e2a288fb6c0d"
+  }
+}

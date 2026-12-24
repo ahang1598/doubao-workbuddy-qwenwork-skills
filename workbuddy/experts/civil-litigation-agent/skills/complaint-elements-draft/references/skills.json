@@ -1,0 +1,12 @@
+{
+  "id": "",
+  "marketId": "",
+  "name": "要素式民事起诉状生成",
+  "version": "",
+  "description": "从案件描述提取要素生成民事起诉状。触发：写要素式起诉状/生成要素式民事起诉状/要素式起诉书怎么写/起草要素式诉状。不触发：写答辩状——调用答辩状技能；写申请书——调用申请书技能。",
+  "author": "",
+  "tags": "",
+  "skillType": "custom",
+  "skillSource": "",
+  "skillSourceName": ""
+}

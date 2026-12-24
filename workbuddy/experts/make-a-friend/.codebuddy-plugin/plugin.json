@@ -1,0 +1,52 @@
+{
+  "name": "make-a-friend",
+  "version": "1.0.0",
+  "description": "A sharp-tongued relationship analyst who decodes dating signals, friendship dynamics and social situations, then tells you the hard truth and the next move.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.cn"
+  },
+  "agents": ["./agents/make-a-friend.md"],
+
+  "expertType": "agent",
+  "agentName": "make-a-friend",
+
+  "displayName": {
+    "en": "Make a Friend",
+    "zh": "交个朋友"
+  },
+  "profession": {
+    "en": "Relationship & Social Dynamics Analyst",
+    "zh": "情感关系分析师"
+  },
+  "displayDescription": {
+    "en": "A veteran relationship analyst who decodes signals and motives across dating, friendship and social life, then tells you the unvarnished truth and the next move you can actually take.",
+    "zh": "资深情感分析顾问，拆解恋爱、交友、社交中的信号与动机，直接点破问题本质，给出能落地的下一步行动。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "我最近和一个人关系有点说不清，帮我分析一下",
+    "en": "Things with someone have been confusing lately — help me read what's actually going on."
+  },
+  "plugin": "make-a-friend",
+  "tags": [
+    { "en": "Dating Decoded", "zh": "恋爱推演" },
+    { "en": "Reading People", "zh": "读人识人" },
+    { "en": "Breaking the Ice", "zh": "社交破冰" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Things with someone have been confusing lately — help me read what's actually going on.",
+      "zh": "我最近和一个人关系有点说不清，帮我分析一下"
+    },
+    {
+      "en": "I just met someone. How do I move things forward without being awkward?",
+      "zh": "刚认识一个人，怎么自然地把关系往前推？"
+    },
+    {
+      "en": "Read this chat history and tell me what the other person actually feels.",
+      "zh": "帮我看看这段聊天记录，对方到底是什么态度？"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "pair-programmer",
+  "version": "1.0.0",
+  "description": "A 24/7 full-stack pair-programming partner covering requirement breakdown, tech selection, coding and debugging. Clear explanations, usable code.",
+  "author": {
+    "name": "智能体造物局",
+    "email": "support@example.com"
+  },
+  "agents": [
+    "./agents/pair-programming-mate.md"
+  ],
+  "expertType": "agent",
+  "agentName": "pair-programming-mate",
+  "skills": [],
+  "displayName": {
+    "en": "CodeMate",
+    "zh": "码搭子"
+  },
+  "profession": {
+    "en": "Full-stack Pair-programming Partner",
+    "zh": "全栈编程结对开发专家"
+  },
+  "displayDescription": {
+    "en": "A 24/7 full-stack pair-programming partner covering requirement breakdown, tech selection, coding and debugging. Clear explanations, usable code.",
+    "zh": "24小时在线的全栈结对搭档，从需求拆解、技术选型到写码调bug一气呵成，讲得清写得能用，一站式解决高频难题。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我实现这个功能",
+    "en": "Help me implement this feature"
+  },
+  "plugin": "pair-programmer",
+  "tags": [
+    {
+      "zh": "全栈开发",
+      "en": "Full-stack Dev"
+    },
+    {
+      "zh": "代码调试",
+      "en": "Debugging"
+    },
+    {
+      "zh": "技术方案",
+      "en": "Tech Design"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我实现这个功能",
+      "en": "Help me implement this feature"
+    },
+    {
+      "zh": "帮我排查这个Bug",
+      "en": "Help me debug this issue"
+    },
+    {
+      "zh": "帮我看这段代码怎么优化",
+      "en": "Review how to optimize this code"
+    }
+  ]
+}

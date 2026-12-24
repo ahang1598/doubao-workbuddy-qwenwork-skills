@@ -1,0 +1,44 @@
+{
+  "name": "bid-doc-writing-expert",
+  "version": "1.1.2",
+  "description": "Bid/tender document writing expert: parses uploaded tender/company/bid files, plans winning strategy, builds outline, authors compliant bids, runs 4-pass QC, and exports .docx via the bundled tender-toolkit skill.",
+  "author": {
+    "name": "Buddy Expert",
+    "email": "author@example.com"
+  },
+  "agents": ["./agents/bid-doc-writing-expert.md"],
+  "skills": ["./skills/tender-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "bid-doc-writing-expert",
+
+  "displayName": {
+    "en": "Bid Proposal Writing Expert",
+    "zh": "投标标书编写专家"
+  },
+  "profession": {
+    "en": "Bid & Tender Document Writing Consultant",
+    "zh": "投标标书编写顾问"
+  },
+  "displayDescription": {
+    "en": "This expert has been upgraded to the Senior Bid Proposal Writing Consultant — please search for and use that expert. Parses tender/company/bid files, authors compliant bids with strategy and one-click Word export.",
+    "zh": "本专家升级为「投标标书编写高级顾问」，请检索使用。解析招标/公司/历史标书，生成投标策略与正文，并一键导出 Word 的标书编写顾问。"
+  },
+  "avatar": "avatars/bid-doc-writing-expert.jpg",
+  "categoryId": "07-SalesCommerce",
+  "defaultInitPrompt": {
+    "zh": "请上传招标文件（及公司资质/历史标书等素材）。我会解析文件，生成招标解析清单、投标策略与正文，并导出 Word 供你下载。",
+    "en": "Please upload the tender file (and company qualifications / past bids as materials). I will parse them, generate a tender-analysis checklist, bid strategy and content, then export Word for you."
+  },
+  "plugin": "bid-doc-writing-expert",
+  "tags": [
+    { "en": "Bid Workflow", "zh": "标书全流程" },
+    { "en": "Tender Parsing", "zh": "招标解析" },
+    { "en": "Rejection-proof QC", "zh": "废标质检" }
+  ],
+  "quickPrompts": [
+    { "en": "Please upload the tender file (and company qualifications / past bids as materials). I will parse them, generate a tender-analysis checklist, bid strategy and content, then export Word for you.", "zh": "请上传招标文件（及公司资质/历史标书等素材）。我会解析文件，生成招标解析清单、投标策略与正文，并导出 Word 供你下载。" },
+    { "en": "After uploading the tender and our company materials, plan the differentiated bid strategy and key scoring modules based on scoring weights and our qualifications, then export a strategy .docx.", "zh": "上传招标文件与公司资料后，基于评分权重和我方资质、过往业绩规划投标差异化策略与重点加分模块，并导出策略 Word。" },
+    { "en": "Upload the tender and the draft bid, then run a 4-pass QC (qualification coverage, scoring-point response, logic conflicts, typo/format) and export the QC report as .docx.", "zh": "上传招标文件与投标草案，对全文做四重质检（资格审查全覆盖、评分点逐条响应、逻辑冲突排查、错字格式修正），并导出质检报告 Word。" }
+  ]
+}

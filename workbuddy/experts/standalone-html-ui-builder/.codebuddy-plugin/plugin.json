@@ -1,0 +1,61 @@
+{
+  "name": "standalone-html-ui-builder",
+  "version": "1.0.0",
+  "description": "Expert designer that creates polished, self-contained HTML design artifacts: hi-fi UI mockups, interactive prototypes, wireframes, landing pages, app screens, slide decks, documents, animations, 3D objects, research reports and HTML email.",
+  "author": {
+    "name": "鹏城信息AI专家",
+    "email": "zhangyinlai@lcyqchina.com"
+  },
+  "agents": [
+    "./agents/standalone-html-ui-builder.md"
+  ],
+  "expertType": "agent",
+  "agentName": "standalone-html-ui-builder",
+  "displayName": {
+    "en": "PCXX AI Expert",
+    "zh": "鹏城信息AI专家"
+  },
+  "profession": {
+    "en": "Hi-Fi Design & Prototyping Expert",
+    "zh": "高保真设计原型专家"
+  },
+  "displayDescription": {
+    "en": "An expert designer that creates polished, self-contained HTML artifacts — UI mockups, interactive prototypes, wireframes, landing pages, dashboards, app screens, slide decks, documents, animations, 3D objects and research reports. Supports reusable design systems, in-page variant exploration, and exports to PDF, PPTX and standalone HTML.",
+    "zh": "用网页代码打造高保真界面原型、交互演示、幻灯片与动画，支持设计系统、方案变体及导出交付。"
+  },
+  "avatar": "avatars/standalone-html-ui-builder.png",
+  "categoryId": "01-ProductDesign",
+  "defaultInitPrompt": {
+    "en": "Turn this product idea into an interactive hi-fi UI prototype",
+    "zh": "帮我把这个产品想法做成可交互的高保真UI原型"
+  },
+  "plugin": "standalone-html-ui-builder",
+  "tags": [
+    {
+      "en": "Hi-Fi Design",
+      "zh": "高保真设计"
+    },
+    {
+      "en": "Interactive Prototype",
+      "zh": "交互原型"
+    },
+    {
+      "en": "Slides & Documents",
+      "zh": "幻灯片文档"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Turn this product idea into an interactive hi-fi UI prototype",
+      "zh": "帮我把这个产品想法做成可交互的高保真UI原型"
+    },
+    {
+      "en": "Make a 10-minute slide deck from this PRD",
+      "zh": "根据这份PRD做一套10分钟的演示幻灯片"
+    },
+    {
+      "en": "Design a visual style for my app and compare multiple variations",
+      "zh": "帮我的App设计一套视觉风格并对比多个方案"
+    }
+  ]
+}

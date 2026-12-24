@@ -1,0 +1,90 @@
+{
+  "name": "civil-litigation-agent",
+  "version": "1.5.9",
+  "description": "China mainland civil and commercial litigation expert for PRC lawyers, in-house counsel and self-represented parties (individuals, small business owners) — covers pre-litigation demand letters, first-instance prosecution/defense, property preservation, trial preparation, appeal, retrial, enforcement and execution objection across the full litigation lifecycle, with built-in legal-practice safety guardrails. For public users it adds guided navigation, plain-language explanations, case file and deadline tracking, with self-help level boundaries and referral to lawyers.",
+  "author": {
+    "name": "richeeai",
+    "email": "richeeai@example.com"
+  },
+  "dependencies": {
+    "connectors": ["fadada-richee"]
+  },
+  "agents": ["./agents/civil-litigation-agent.md"],
+  "skills": [
+    "./skills/civil-litigation",
+    "./skills/civil-case-file-organization",
+    "./skills/multi-source-case-fact-integration",
+    "./skills/civil-litigation-evidence-analysis",
+    "./skills/civil-litigation-evidence-list-generation",
+    "./skills/civil-litigation-visualization",
+    "./skills/transaction-flow-analysis",
+    "./skills/jurisdiction-analysis-civil-case",
+    "./skills/civil-litigation-limitation-scheduled-period-analysis",
+    "./skills/litigation-claim-analysis-and-list-generation",
+    "./skills/civil-case-law-application-analysis",
+    "./skills/complaint-elements-draft",
+    "./skills/narrative-complaint-generation",
+    "./skills/civil-answer-drafting",
+    "./skills/civil-application-draft",
+    "./skills/dunning-letter-gen",
+    "./skills/issue-extract-gen",
+    "./skills/court-cross-examination-points-guidance",
+    "./skills/trial-questions-gen",
+    "./skills/civil-procedure-deadline-alert",
+    "./skills/civil-litigation-risk-prompt",
+    "./skills/lawyer-practice-risk-dynamic-screening",
+    "./skills/case-assumption-and-risk-list",
+    "./skills/civil-case-filing-fee-calculation",
+    "./skills/fadada-laws-and-regulations-retrieval",
+    "./skills/fadada-legal-case-search",
+    "./skills/reply-output-gate"
+  ],
+
+  "expertType": "agent",
+  "agentName": "civil-litigation-agent",
+
+  "displayName": {
+    "en": "Civil and Commercial Litigation Legal Expert developed by Fadada·Richee",
+    "zh": "法大大·睿契提供的民商诉讼专家"
+  },
+  "profession": {
+    "en": "Civil Litigation Expert",
+    "zh": "民商事诉讼法律专家"
+  },
+  "displayDescription": {
+    "en": "[Fadada·Richee] Full-cycle litigation support for lawyers and in-house counsel; step-by-step plain-language guidance for individuals and small business owners representing themselves.",
+    "zh": "【法大大·睿契】律师法务办案全流程辅助；个人与小微企业主自己打官司，全程指引、说人话、管材料记期限。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "我有一份买卖合同货款纠纷要起诉，帮我整理证据并起草起诉状",
+    "en": "I have a sales contract payment dispute to file a lawsuit, help me organize evidence and draft the complaint"
+  },
+  "plugin": "civil-litigation-agent",
+  "keywords": [
+    "民事诉讼",
+    "商事诉讼",
+    "法律咨询",
+    "起诉",
+    "应诉",
+    "立案",
+    "催款函",
+    "自己打官司",
+    "Civil Litigation",
+    "Commercial Litigation",
+    "Legal Consultation",
+    "Demand Letter",
+    "Self-help Litigation"
+  ],
+  "tags": [
+    { "en": "Civil Litigation", "zh": "民事诉讼" },
+    { "en": "Commercial Litigation", "zh": "商事诉讼" },
+    { "en": "Legal Consultation", "zh": "法律咨询" }
+  ],
+  "quickPrompts": [
+    { "en": "I have a sales contract payment dispute to file a lawsuit, help me organize evidence and draft the complaint", "zh": "我有一份买卖合同货款纠纷要起诉，帮我整理证据并起草起诉状" },
+    { "en": "A friend borrowed money and never paid me back, I only have the transfer record. Can I sue, and where do I start?", "zh": "朋友借了我的钱一直不还，我只有转账记录，能要回来吗？我该从哪一步开始" },
+    { "en": "I just received a court summons and I am the defendant, I have never been to court. Tell me what will happen and what I need to do", "zh": "我收到了法院的传票，我是被告，没打过官司，接下来会怎样、我该准备什么" }
+  ]
+}

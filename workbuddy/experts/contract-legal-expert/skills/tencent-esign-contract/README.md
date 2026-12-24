@@ -8,7 +8,7 @@
     <br />
     <a href="#快速安装">快速安装</a>
     ·
-    <a href="#支持的工具">支持的工具</a>
+    <a href="#特性">特性</a>
     ·
     <a href="#功能概览">功能概览</a>
     ·
@@ -31,13 +31,15 @@
 
 ## 特性
 
-- **Token 鉴权** — 仅需一个 SIGN-TOKEN，无需复杂的密钥对
-- **纯 Python** — 零第三方依赖，兼容 Python 2.7+ / 3.x
+- **双通道鉴权** — WorkBuddy 走连接器授权（无需 Token）；仅非 WorkBuddy 脚本通道使用 SIGN-TOKEN
+- **纯 Python** — 零第三方依赖，运行时脚本兼容 Python 2.7+/3.x（仓库级开发脚本 lint / pack / eval 需 Python 3.7+）
 - **模块化架构** — Hub-and-Spoke 模式，按需加载操作指南，弱模型也能精准遵循
 - **多工具兼容** — 支持 CodeBuddy / WorkBuddy / Cursor / Claude Code / Codex / OpenCode 等主流 AI 编程工具
 - **交互式流程** — 阶段化引导，信息收集 → 确认 → 执行 → 结果展示 → 后续操作
 
 ## 项目结构
+
+> 打包、评测与回归测试不在本包内，统一在仓库根目录执行：`make check` / `make eval` / `make pack ENV=prod`。
 
 ```
 tencent-esign-contract/
@@ -45,16 +47,15 @@ tencent-esign-contract/
 ├── scripts/
 │   ├── tencent_esign.py           # CLI 工具（单文件，所有功能）
 │   ├── config.json                # API 地址与版本配置
-│   ├── pack.sh                    # 打包脚本
-│   └── test_evals.py              # 测试验证脚本
+│   ├── mcp_bridge.py              # MCP 通道上传与结果预渲染
+│   ├── guide.py                   # 双端导流与话术
+│   └── host_env.py                # 宿主端探测
 ├── references/
-│   ├── api_references.md          # 详细 API 调用参考
+│   ├── api_references.md          # 历史说明页（已停止维护，参数以 api_params_schema.md 为准）
 │   ├── draft_guide.md             # 合同起草详细操作指南
 │   ├── review_guide.md            # 合同审查详细操作指南
 │   ├── compare_guide.md           # 合同对比详细操作指南
 │   └── law_search_guide.md        # 法条法规检索详细操作指南
-├── evals/
-│   └── evals.json                 # 测试用例（25 个场景）
 ├── icons/                         # 图标资源
 ├── LICENSE                        # MIT 许可证
 └── README.md
@@ -66,9 +67,9 @@ SKILL.md 采用 Hub-and-Spoke 模式设计，作为路由中心（约 240 行）
 
 ## 前置要求
 
-- **Python 2.7+** 或 **Python 3.x**（推荐 3.6+）
+- **Python 2.7+** 或 **Python 3.x**（推荐 3.8+；仓库级开发脚本需 3.7+）
 - **网络访问** — 需能访问 `appgw.ess.tencent.cn`
-- **SIGN-TOKEN** — 从 [腾讯电子签](https://qian.tencent.com) 获取
+- **鉴权** — WorkBuddy 走连接器授权（工具列表存在电子签 Tool 即用）；仅非 WorkBuddy 脚本通道需要 SIGN-TOKEN（从 [腾讯电子签](https://qian.tencent.com) 获取）
 
 ## 快速安装
 
@@ -200,9 +201,11 @@ git pull
 
 ## 使用方式
 
-### 1. 配置 Token
+### 1. 鉴权配置（连接器优先）
 
-首次使用时，AI 助手会自动检测 Token 状态并引导你完成配置。你也可以手动配置：
+**WorkBuddy（连接器通道）**：工具列表中存在电子签 Tool（如 `CreateBatchContractReviewTask` / `CreateUploadToken`）即直接使用，**无需 Token**；未连接时 AI 助手会触发连接器卡片并输出定稿授权话术，扫码完成后自动续跑。
+
+**非 WorkBuddy 脚本通道（`kind=unknown`）**：首次使用需配置 SIGN-TOKEN，AI 助手会自动检测并引导，也可手动执行：
 
 ```bash
 # 保存 Token
@@ -251,10 +254,9 @@ python3 scripts/tencent_esign.py wait-compare <task_id>
 
 | 变量 | 说明 | 默认值 |
 |------|------|--------|
-| `ESIGN_TOKEN` | 鉴权 Token（优先级高于文件存储） | — |
 | `ESIGN_BASE_URL` | 自定义 API 地址 | `config.json` 中的值 |
 
-Token 存储优先级：环境变量 `ESIGN_TOKEN` > 文件 `~/.esign-token`
+脚本通道的 Token 统一从 `~/.esign-token` 文件读取（由 `auth-validate` / `auth-save` 写入，权限 600），不使用环境变量；WorkBuddy 连接器授权不涉及 Token
 
 ## 验证安装
 
@@ -277,13 +279,15 @@ python3 scripts/tencent_esign.py auth-check
 1. 确认 `SKILL.md` 文件存在于正确的 skills 目录下
 2. 重启 AI 工具的会话
 3. 在对话中使用关键词（如「合同」「审查」「起草」）触发
-4. 使用 `/skills` 命令（支持的工具）查看已加载的技能
+4. 使用 `/skills` 命令查看已加载的技能
 </details>
 
 <details>
 <summary><b>Q: Token 过期了怎么办？</b></summary>
 
-重新从 [腾讯电子签](https://qian.tencent.com) 获取新的 SIGN-TOKEN，然后：
+**WorkBuddy 用户**：重新点击连接器卡片完成连接即可，不需要 Token。
+
+**脚本通道用户**：重新从 [腾讯电子签](https://qian.tencent.com) 获取新的 SIGN-TOKEN，然后：
 ```bash
 python3 scripts/tencent_esign.py auth-save <NEW_TOKEN>
 ```

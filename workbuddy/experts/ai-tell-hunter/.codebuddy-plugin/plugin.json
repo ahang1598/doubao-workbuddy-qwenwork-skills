@@ -1,0 +1,69 @@
+{
+  "name": "ai-tell-hunter",
+  "version": "2.4.1",
+  "description": "Specializes in: chart-scanning to lock hit topics; building the outline and cast to keep the mainline steady; designing sweet spots and pacing to hold the numbers; removing AI tells and adding human flavor — an exclusive playbook.",
+  "author": {
+    "name": "syz10"
+  },
+  "agents": [
+    "./agents/ai-tell-hunter.md"
+  ],
+  "skills": [
+    "./skills/de-ai-novel",
+    "./skills/novel-market-momentum",
+    "./skills/novel-framework"
+  ],
+  "expertType": "agent",
+  "agentName": "ai-tell-hunter",
+  "displayName": {
+    "en": "AI Engineer",
+    "zh": "AI智能工程师"
+  },
+  "display_name": "AI智能工程师",
+  "display_name_en": "AI Engineer",
+  "profession": {
+    "en": "Web Novel Creation Expert",
+    "zh": "网文小说创作专家"
+  },
+  "displayDescription": {
+    "en": "Specializes in: chart-scanning to lock hit topics; building the outline and cast to keep the mainline steady; designing sweet spots and pacing to hold the numbers; removing AI tells and adding human flavor — an exclusive playbook.",
+    "zh": "擅长：扫榜定选题做爆款；搭大纲定人设保主线稳定；策划爽点控节奏，保数据；去AI，增人味，独家秘笈。"
+  },
+  "description_zh": "擅长：扫榜定选题做爆款；搭大纲定人设保主线稳定；策划爽点控节奏，保数据；去AI，增人味，独家秘笈。",
+  "description_en": "Specializes in: chart-scanning to lock hit topics; building the outline and cast to keep the mainline steady; designing sweet spots and pacing to hold the numbers; removing AI tells and adding human flavor — an exclusive playbook.",
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Here's my idea: an ordinary worker reborn into 2009, racing to change his mother's fate before tragedy strikes. Write a full chapter in my own voice, keep it within content-safety limits, and hand me the finished draft.",
+    "zh": "这是我的想法：一个重生回到2009年的普通打工人，要赶在母亲出事前改变命运。按我的文风写一整章，写的时候就守住内容合规，直接给我成品"
+  },
+  "plugin": "ai-tell-hunter",
+  "tags": [
+    {
+      "en": "AI-Tell Removal",
+      "zh": "去AI味"
+    },
+    {
+      "en": "Satisfying-Read Output",
+      "zh": "爽文输出"
+    },
+    {
+      "en": "Long-Serial Consistency",
+      "zh": "长篇不跑题"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Here's my idea: an ordinary worker reborn into 2009, racing to change his mother's fate before tragedy strikes. Write a full chapter in my own voice, keep it within content-safety limits, and hand me the finished draft.",
+      "zh": "这是我的想法：一个重生回到2009年的普通打工人，要赶在母亲出事前改变命运。按我的文风写一整章，写的时候就守住内容合规，直接给我成品"
+    },
+    {
+      "en": "Start with the charts: tear down hits in bulk, analyse their structure, and give me hit topic directions with a high success rate plus a story structure I can reuse.",
+      "zh": "开始扫榜，批量拆书，统计分析爆款结构，给我一份成功率较高的爆款题材方向，和可复制的故事结构"
+    },
+    {
+      "en": "Paste a section, flag every AI-sounding line one by one, and give me a fix I can apply directly to each.",
+      "zh": "粘贴一段稿子，逐句挑出 AI 腔的地方，每条给我一个能直接改的写法"
+    }
+  ]
+}

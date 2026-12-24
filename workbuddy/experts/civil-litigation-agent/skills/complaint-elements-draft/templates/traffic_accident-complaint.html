@@ -1,0 +1,167 @@
+<p><span style="font-size:22px"><strong>民事起诉状</strong></span></p>
+<p><span style="font-size:18px">（机动车交通事故责任纠纷）</span></p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1"><p><span style="font-size:10.5px">说明：</span></p><p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p><p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p><p>2. 本表所列内容是您提起诉讼以及人民法院查明案件事实所需，请务必如实填写。</p><p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p><p>4. 本表 word 电子版填写时，相关栏目可复制粘贴或扩容，但不得改变要素内容、格式设置。例  如，多原告、多被告或多委托诉讼代理人等情况，可根据实际情况复制粘贴；需填写文字较多时， 可根据实际对栏目进行扩容等。</p><p>★特别提示★</p><p>诉讼参加人应遵守诚信原则如实认真填写表格。</p><p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p></th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">当事人信息</span></p></td>
+  </tr>
+  <!-- 原告列表（支持多个），每组包含自然人和法人两行 -->
+  <!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p>原告</p><p>（自然人）</p></td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} --><p>姓名：${name}</p><p>性别：男${gender_male}□    女${gender_female}□</p><p>出生日期：${birth_year}年${birth_month}月${birth_day}日                 民族：${nationality}</p><p>工作单位：${work_unit}                                          职务：${duty}              联系电话：${phone}</p><p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p><p>证件类型：${id_type} 证件号码：${id_number}<!-- {{else}} --><p>姓名：</p><p>性别：男□    女□</p><p>出生日期：      年        月         日                 民族：</p><p>工作单位：                                          职务：              联系电话：</p><p>住所地（户籍所在地）： 经常居住地：</p><p>证件类型： 证件号码：<!-- {{/if}} --></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p>原告</p><p>（法人、非法人组织）</p></td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} --><p>名称：${name}</p><p>住所地（主要办事机构所在地）：${entity_address}</p><p>注册地 / 登记地：${reg_address}</p><p>法定代表人 / 负责人：${legal_rep}            职务：${legal_rep_duty}            联系电话：${legal_rep_phone}</p><p>统一社会信用代码：${uscc}</p><p>${entity_type_checked}${ownership_checked}<!-- {{else}} --><p>名称：</p><p>住所地（主要办事机构所在地）：</p><p>注册地 / 登记地：</p><p>法定代表人 / 负责人：            职务：            联系电话：</p><p>统一社会信用代码：</p><p>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span> <u>${ownership_other_text}</u><!-- {{/if}} --></td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- 委托诉讼代理人列表（支持多个） -->
+  <!-- {{#each agents}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p>委托诉讼代理人</p></td>
+    <td colspan="1" rowspan="1"><p>有${has_agent_checked}□</p><p>姓名：${name}</p><p>单位：${unit}                                                  职务：${duty}              联系电话：${phone}</p><p>代理权限：一般授权${authority_general_checked}□    特别授权${authority_special_checked}□ <u>${auth_extra_1}</u><u>${auth_extra_2}</u></p><p>无${no_agent_checked}□</p></td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- 被告列表（支持多个），每组包含自然人和法人两行 -->
+  <!-- {{#each defendants}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p>被告</p><p>（自然人）</p></td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} --><p>姓名：${name}</p><p>性别：男${gender_male}□    女${gender_female}□</p><p>出生日期：${birth_year}年${birth_month}月${birth_day}日                 民族：${nationality}</p><p>工作单位：${work_unit}                                           职务：${duty}              联系电话：${phone}</p><p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p><p>证件类型：${id_type} 证件号码：${id_number}<!-- {{else}} --><p>姓名：</p><p>性别：男□    女□</p><p>出生日期：      年        月         日                 民族：</p><p>工作单位：                                           职务：              联系电话：</p><p>住所地（户籍所在地）： 经常居住地：</p><p>证件类型： 证件号码：<!-- {{/if}} --></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p>被告</p><p>（法人、非法人组织）</p></td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} --><p>名称：${name}</p><p>住所地（主要办事机构所在地）：${entity_address}</p><p>注册地 / 登记地：${reg_address}</p><p>法定代表人 / 负责人：${legal_rep}             职务：${legal_rep_duty}             联系电话：${legal_rep_phone}</p><p>统一社会信用代码：${uscc}</p><p>${entity_type_checked}${ownership_checked}<!-- {{else}} --><p>名称：</p><p>住所地（主要办事机构所在地）：</p><p>注册地 / 登记地：</p><p>法定代表人 / 负责人：             职务：             联系电话：</p><p>统一社会信用代码：</p><p>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span> <u>                </u><!-- {{/if}} --></td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- 第三人列表（支持多个），每组包含自然人和法人两行 -->
+  <!-- {{#each third_parties}} -->
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p>第三人     （自然人）</p></td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} --><p>姓名：${name}</p><p>性别：男${gender_male}□    女${gender_female}□</p><p>出生日期：${birth_year}年${birth_month}月${birth_day}日                 民族：${nationality}</p><p>工作单位：${work_unit}                                           联系电话：${phone}</p><p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p><p>证件类型：${id_type} 证件号码：${id_number}<!-- {{else}} --><p>姓名：</p><p>性别：男□    女□</p><p>出生日期：      年        月         日                 民族：</p><p>工作单位：                                           联系电话：</p><p>住所地（户籍所在地）： 经常居住地：</p><p>证件类型： 证件号码：<!-- {{/if}} --></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p>第三人</p><p>（法人、非法人组织）</p></td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} --><p>名称：${name}</p><p>住所地（主要办事机构所在地）：${entity_address}</p><p>注册地 / 登记地：${reg_address}</p><p>法定代表人 / 负责人：${legal_rep}             联系电话：${legal_rep_phone}</p><p>统一社会信用代码：${uscc}</p><p>${entity_type_checked}${ownership_checked}<!-- {{else}} --><p>名称：</p><p>住所地（主要办事机构所在地）：</p><p>注册地 / 登记地：</p><p>法定代表人 / 负责人：             联系电话：</p><p>统一社会信用代码：</p><p>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span> <u>   </u><u>             </u><!-- {{/if}} --></td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">诉讼请求</span></p><p><span style="font-size:10.5px">（主张人身损害赔偿，填写第</span><span style="font-size:10.5px"> </span><span style="font-size:10.5px">1 项至第</span><span style="font-size:10.5px"> </span><span style="font-size:10.5px">10</span><span style="font-size:10.5px"> 项；主张赔偿财产损失，填写第</span><span style="font-size:10.5px"> </span><span style="font-size:10.5px">11 项；</span></p><p><span style="font-size:10.5px">第</span><span style="font-size:10.5px"> </span><span style="font-size:10.5px">12 项至第</span><span style="font-size:10.5px"> </span><span style="font-size:10.5px">13 项为共同项）</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p>1. 医疗费</p></td>
+    <td colspan="1" rowspan="1"><p>${claim_1_hospital_start_year}年${claim_1_hospital_start_month}月${claim_1_hospital_start_day}日至${claim_1_hospital_end_year}年${claim_1_hospital_end_month}月${claim_1_hospital_end_day}日期间在${claim_1_hospital_name}医院住院（门</p><p>诊）治疗，累计发生医疗费${claim_1_total_medical_amount}元</p><p>医疗费发票、医疗费清单、病历资料：有${claim_1_has_medical_docs_yes}□    无${claim_1_has_medical_docs_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p>2. 护理费</p></td>
+    <td colspan="1" rowspan="1"><p>住 院 护 理${claim_2_inpatient_nursing_days}天 支 付 护 理 费${claim_2_inpatient_nursing_amount}元（或 护 理 人 员 发 生 误 工 费</p><p>${claim_2_nursing_staff_lost_income}元），或遵医嘱短期护理发生护理费${claim_2_short_term_nursing_amount}元</p><p>住院证明、医嘱等：有${claim_2_has_proof_yes}□    无${claim_2_has_proof_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 营养费</p></td>
+    <td colspan="1" rowspan="1"><p>营养费${claim_3_nutrition_amount}元</p><p>病历资料：有${claim_3_has_record_yes}□    无${claim_3_has_record_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>4. 住院伙食补助费</p></td>
+    <td colspan="1" rowspan="1"><p>住院伙食补助费${claim_4_food_allowance_amount}元</p><p>病历资料：有${claim_4_has_record_yes}□    无${claim_4_has_record_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>5. 误工费</p></td>
+    <td colspan="1" rowspan="1"><p>${claim_5_start_year}年${claim_5_start_month}月${claim_5_start_day}日至${claim_5_end_year}年${claim_5_end_month}月${claim_5_end_day}日误工费${claim_5_lost_income_amount}元</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>6. 交通费</p></td>
+    <td colspan="1" rowspan="1"><p>交通费${claim_6_transportation_amount}元</p><p>交通费凭证：有${claim_6_has_vouchers_yes}□    无${claim_6_has_vouchers_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>7. 残疾赔偿金（含被扶 养人生活费）</p></td>
+    <td colspan="1" rowspan="1"><p>残疾赔偿金${claim_7_disability_compensation_amount}元；被扶养人生活费${claim_7_dependent_living_expense}元</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>8. 残疾辅助器具费</p></td>
+    <td colspan="1" rowspan="1"><p>残疾辅助器具费${claim_8_disability_aids_amount}元</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>9. 死亡赔偿金、丧葬费</p></td>
+    <td colspan="1" rowspan="1"><p>死亡赔偿金${claim_9_death_compensation_amount}元，丧葬费${claim_9_funeral_expense_amount}元</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>10. 精神损害抚慰金</p></td>
+    <td colspan="1" rowspan="1"><p>精神损害抚慰金${claim_10_mental_distress_amount}元</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p>11. 财产损失</p></td>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">车辆损失：${claim_11_vehicle_loss} 停运损失：${claim_11_operating_loss} 其他损失：${claim_11_other_property_loss}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>12. 其他费用</p></td>
+    <td colspan="1" rowspan="1"><p>（${claim_12_other_fees}）</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>13. 标的总额</p></td>
+    <td colspan="1" rowspan="1"><p><br></p>${claim_13_total_amount}</td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px"><strong>诉前保全及鉴定申请</strong></span></p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p>1. 是否已经诉前保全</p></td>
+    <td colspan="1" rowspan="1"><p>是${has_preservation_yes}□    保全法院：${preservation_court}              保全时间：${preservation_date}</p><p>保全案号：${preservation_case_number}</p><p>否${has_preservation_no}□</p><p>（如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>2. 是否申请鉴定</p></td>
+    <td colspan="1" rowspan="1"><p>是${has_appraisal_yes}□    鉴定事项：${appraisal_items}</p><p>否${has_appraisal_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">事实与理由</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>1. 交通事故发生情况</p></td>
+    <td colspan="1" rowspan="1"><p><br></p>${fact_1_accident_details_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>2. 交通事故责任认定</p></td>
+    <td colspan="1" rowspan="1"><p><br></p>${fact_2_liability_determination_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 机动车投保情况</p></td>
+    <td colspan="1" rowspan="1"><p><br></p>${fact_3_vehicle_insurance_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>4. 请求依据</p></td>
+    <td colspan="1" rowspan="1"><p><br></p>${fact_4_legal_basis_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:right">5. 证据清单（可另附页）</p></td>
+    <td colspan="1" rowspan="1"><p><br></p>${evidence_list_content}</p></td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1"><p><span style="font-size:15px">对纠纷解决方式的意愿</span></p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">是否了解调解作为非诉   讼纠纷解决方式，能   及时、高效、低成本、 不伤和气地解决纠纷</p></td>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p>了解${knows_mediation_yes}□    不了解${knows_mediation_no}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p>是否了解先行调解解 决纠纷的好处</p></td>
+    <td colspan="1" rowspan="1"><p style="text-align:justify">1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院 将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审 理、执行周期相对较长。</p><p>了解${benefit_1_knows}□    不了解${benefit_1_not_knows}□</p><p>2. 选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的 不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。</p><p>了解${benefit_2_knows}□    不了解${benefit_2_not_knows}□</p><p>3. 首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调 解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。</p><p>了解${benefit_3_knows}□    不了解${benefit_3_not_knows}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p><br></p><p>是否了解先行调解解 决纠纷的好处</p></td>
+    <td colspan="1" rowspan="1"><p>4. 依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经 当事人同意不得公开。</p><p>了解${benefit_4_knows}□    不了解${benefit_4_not_knows}□</p><p>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有 强制执行效力。</p><p>了解${benefit_5_knows}□    不了解${benefit_5_not_knows}□</p></td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p><br></p><p>是否考虑先行调解</p></td>
+    <td colspan="1" rowspan="1"><p>是${consider_mediation_yes}□ 否${consider_mediation_no}□</p><p>暂不确定，想要了解更多内容${consider_mediation_unsure_checked}□</p></td>
+  </tr>
+</table>
+<p><span style="font-size:15px">具状人（签字、盖章</span><span style="font-size:15px">）：</span><span style="font-size:15px"> </span><span style="font-size:15px">日期：</span></p>
+<p><br></p>

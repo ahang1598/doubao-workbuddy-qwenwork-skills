@@ -1,0 +1,115 @@
+{
+  "type_id": "T12",
+  "type_name": "申请法院调查收集证据申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "evidence_name",
+    "evidence_holder",
+    "objective_reasons"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "申请贵院依职权调查收集以下证据：{evidence_name}（证据持有人：{evidence_holder}；不能自行收集的原因：{objective_reasons}）。",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、案由）",
+    "2. 需要调查收集的证据及其对案件的重要性",
+    "3. 证据持有人/保存单位",
+    "4. 因客观原因不能自行收集的具体说明（三类情形之一）",
+    "5. 已尝试自行收集但被拒绝的经过（如有）"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第六十七条第二款",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——当事人因客观原因不能自行收集的证据，法院应当调查收集"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第九十四条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "applicability_note": "程序指引——明确三类\"客观原因不能自行收集\"的情形",
+      "mandatory": true
+    }
+  ],
+  "misuse_warnings": [
+    {"article": "《中华人民共和国民事诉讼法》（2023修正）第六十七条", "note": "第67条是当事人举证和法院调查收集证据的总体规定，申请法院调查收集证据的具体条件应引用民诉法解释第94条"}
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "举证期限届满前提出",
+      "deadline_rule": "以法院指定的举证期限为准",
+      "consequence": "逾期可能被法院驳回"
+    }
+  ],
+  "hard_reject_conditions": [],
+  "script_calls": [],
+  "objective_reason_categories": [
+    {
+      "category": "国家有关部门保存",
+      "description": "证据由国家有关部门保存，当事人无权查阅调取的",
+      "examples": "银行流水、户籍信息、工商档案、税务记录等"
+    },
+    {
+      "category": "涉密/隐私",
+      "description": "涉及国家秘密、商业秘密或者个人隐私的",
+      "examples": "涉密文件、商业财务数据、个人隐私信息等"
+    },
+    {
+      "category": "其他客观原因",
+      "description": "当事人因客观原因不能自行收集的其他证据",
+      "examples": "对方控制的电子数据、不可获取的第三方信息等"
+    }
+  ],
+  "required_risks": [
+    {
+      "level": "L2",
+      "type": "举证期限风险",
+      "description": "需在举证期限届满前提出申请，逾期可能被驳回"
+    },
+    {
+      "level": "L2",
+      "type": "理由不充分风险",
+      "description": "法院可能认为不属于\"客观原因不能自行收集\"而拒绝申请"
+    },
+    {
+      "level": "L1",
+      "type": "与T8区别混淆风险",
+      "description": "本申请是由法院直接调查取证；如律师持令调查，应使用T8律师调查令申请书"
+    }
+  ],
+  "required_materials": [
+    {"name": "申请法院调查收集证据申请书原件", "quantity": "1份"},
+    {"name": "证据线索材料", "quantity": "能说明证据存在和具体位置的材料"}
+  ],
+  "optional_materials": [
+    {"name": "自行取证被拒绝的证明", "note": "如被调查单位的拒绝函等"},
+    {"name": "证据对案件重要性的说明", "note": "论证该证据与争议焦点的关联性"}
+  ],
+  "missing_items_prompts": [
+    "□ 证据名称及内容描述",
+    "□ 证据持有人/保存单位全称",
+    "□ 客观原因类别（国家部门保存/涉密隐私/其他）",
+    "□ 自行收集被拒绝的情况（如有）",
+    "□ 举证期限届满日期"
+  ],
+  "must_review_conditions": [
+    "涉及敏感信息（商业秘密/个人隐私）时",
+    "证据对案件事实认定有关键作用时",
+    "证据持有人在境外时"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第六十七条第二款以及《最高人民法院关于适用〈民事诉讼法〉的解释》第九十四条制定，供当事人和其他诉讼参加人因客观原因不能自行收集的证据，申请人民法院调查收集证据用。当事人和其他诉讼参加人因客观原因不能自行收集的证据，可以在举证期限届满前书面申请人民法院调查收集。",
+  "distinction_from_T8": "T12为当事人申请法院直接调查收集证据；T8为律师申请法院开具调查令，由律师持令自行调查。两者适用情形不同，不可混用。"
+}

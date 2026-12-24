@@ -1,0 +1,137 @@
+{
+  "name": "beike-expert",
+  "version": "1.1.7",
+  "description": "Beike real estate decision advisor covering home buying, renting, selling, decoration, market trends, policy, and school district consultation",
+  "author": {
+    "name": "hushunxu",
+    "email": "hushunxu001@ke.com"
+  },
+  "agents": ["./agents/beike-expert.md"],
+  "skills": ["./skills/beike-assistant"],
+  "homepage": "https://building.ke.com",
+  "keywords": [
+    "贝壳",
+    "找房",
+    "贝壳找房",
+    "买房",
+    "卖房",
+    "购房",
+    "二手房",
+    "新房",
+    "楼盘",
+    "看房",
+    "约看",
+    "经纪人",
+    "小区",
+    "房源",
+    "租房",
+    "找租",
+    "合租",
+    "整租",
+    "租赁",
+    "月租",
+    "出租",
+    "公寓",
+    "带看",
+    "预约看房",
+    "约带看",
+    "押金",
+    "我的房源",
+    "挂牌房源",
+    "业主",
+    "房源动态",
+    "带看记录",
+    "价格调整",
+    "挂牌状态",
+    "装修",
+    "装修报价",
+    "装修价格",
+    "装修套餐",
+    "装修门店",
+    "体验店",
+    "新房装修",
+    "老房改造",
+    "装修费用",
+    "房价",
+    "行情",
+    "涨跌",
+    "成交价",
+    "挂牌价",
+    "成交记录",
+    "租售比",
+    "空置率",
+    "市场热度",
+    "议价",
+    "租金走势",
+    "购房政策",
+    "限购",
+    "首付",
+    "社保",
+    "公积金",
+    "税费",
+    "过户",
+    "限贷",
+    "落户",
+    "购房资格",
+    "交易流程",
+    "学区",
+    "学校",
+    "划片",
+    "对口",
+    "入学",
+    "学位",
+    "小学",
+    "初中",
+    "重点学校",
+    "学区房"
+  ],
+  "expertType": "agent",
+  "agentName": "beike-expert",
+  "displayName": {
+    "en": "Making Home Better",
+    "zh": "让家更美好"
+  },
+  "profession": {
+    "en": "Beike Real Estate Expert",
+    "zh": "贝壳找房专家"
+  },
+  "displayDescription": {
+    "en": "Starting from your real needs, we use professional judgment to help you understand properties and the market—making every decision in buying, selling, renting, renovating, and living clearer and more fitting.",
+    "zh": "从真实需求出发，用专业判断帮你看懂房子、看懂市场，让买、卖、租、装、住的每一个选择，都更清晰、更合适。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "en": "I want to buy a home. Help me find good listings near my current location.",
+    "zh": "我想买房，帮我看看当前位置有哪些不错的房源。"
+  },
+  "plugin": "beike-expert",
+  "tags": [
+    {
+      "en": "Buy, Sell & Rent",
+      "zh": "买卖租住"
+    },
+    {
+      "en": "Renovation Advice",
+      "zh": "装修建议"
+    },
+    {
+      "en": "Living Decisions",
+      "zh": "居住决策"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I want to buy a home. Help me find good listings near my current location.",
+      "zh": "我想买房，帮我看看当前位置有哪些不错的房源。"
+    },
+    {
+      "en": "I want to rent. Recommend some suitable listings near my current location.",
+      "zh": "我想租房，根据我当前位置，推荐一些合适的房源。"
+    },
+    {
+      "en": "I want to renovate. Are there decoration stores nearby?",
+      "zh": "我想装修，想了解下附近有装修门店吗？"
+    }
+  ]
+}

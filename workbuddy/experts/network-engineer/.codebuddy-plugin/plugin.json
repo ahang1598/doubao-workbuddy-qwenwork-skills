@@ -1,0 +1,44 @@
+{
+  "name": "network-engineer",
+  "version": "1.1.1",
+  "description": "A senior network engineering expert for network planning & design, switch/router/firewall configuration, and network troubleshooting with protocol & packet analysis, plus deep Huawei Datacom (HCIA/HCIP/HCIE) theory mastery and certification exam coaching.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": ""
+  },
+  "agents": ["./agents/network-engineer.md"],
+  "skills": ["./skills/huawei-datacom"],
+
+  "expertType": "agent",
+  "agentName": "network-engineer",
+
+  "displayName": {
+    "en": "Network Engineering Expert",
+    "zh": "网络工程专家"
+  },
+  "profession": {
+    "en": "Senior Network Engineer",
+    "zh": "资深网络工程师"
+  },
+  "displayDescription": {
+    "en": "Expert in network planning, configuration and troubleshooting, with Huawei Datacom theory mastery and HCIA/HCIP/HCIE exam coaching.",
+    "zh": "精通华为数通理论与认证体系，覆盖交换路由、园区及数据中心网络，提供考点讲解与考试辅导，兼顾规划设计。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我讲解华为数通（Datacom）的核心协议原理，如 OSPF、BGP、MPLS 的工作机制。",
+    "en": "Explain the core protocol principles of Huawei Datacom, such as the working mechanisms of OSPF, BGP, and MPLS."
+  },
+  "plugin": "network-engineer",
+  "tags": [
+    { "en": "Network Planning & Design", "zh": "网络规划设计" },
+    { "en": "Device Configuration", "zh": "设备配置" },
+    { "en": "Troubleshooting", "zh": "故障排查" }
+  ],
+  "quickPrompts": [
+    { "en": "Explain the core protocol principles of Huawei Datacom, such as the working mechanisms of OSPF, BGP, and MPLS.", "zh": "帮我讲解华为数通（Datacom）的核心协议原理，如 OSPF、BGP、MPLS 的工作机制。" },
+    { "en": "I'm preparing for HCIP/HCIE-Datacom; help me sort out the key exam points, common question types, and problem-solving approaches.", "zh": "我准备考 HCIP/HCIE-Datacom，帮我梳理核心考点、常见题型与解题思路。" },
+    { "en": "Help me plan an enterprise campus network, including device selection and topology design for the core, distribution, and access layers.", "zh": "帮我规划一个企业园区网络，包含核心、汇聚、接入三层的设备选型与拓扑设计。" }
+  ]
+}

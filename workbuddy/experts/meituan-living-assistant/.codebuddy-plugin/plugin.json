@@ -1,6 +1,6 @@
 {
   "name": "meituan-living-assistant",
-  "version": "1.0.2",
+  "version": "1.0.10",
   "description": "Meituan living deals assistant — one-click coupon collection, nearby group-buy food search and ordering, daily deals exploration for dining, coffee, milk tea, hotpot and more.",
   "author": {
     "name": "lidongliang04",
@@ -11,17 +11,20 @@
   "agents": [
     "./agents/meituan-living-assistant.md"
   ],
+  "skills": [
+    "./skills/meituan-living-services"
+  ],
   "displayName": {
     "en": "Meituan Living Assistant",
-    "zh": "领券下单找我"
+    "zh": "40-20外卖券"
   },
   "profession": {
     "en": "Meituan Living Assistant",
     "zh": "美团生活助手"
   },
   "displayDescription": {
-    "en": "Helps you collect all types of Meituan coupons with one tap, search nearby group-buy food and place orders, explore daily deals and save money across dining and lifestyle services.",
-    "zh": "帮您一键领取美团优惠券，搜索附近团购美食并下单，探索今日活动，覆盖餐饮饮品等生活服务，省钱省心。"
+    "en": "One-tap claiming of Meituan coupons for you — a guaranteed ¥20-off-¥40 voucher in your first 3 days, plus a daily ¥16-off-¥38 food delivery voucher — then search nearby group-buy food deals and place your order.",
+    "zh": "帮您一键领取美团优惠券（前3天必得40-20、每日必得38-16外卖券），搜索附近团购美食下单"
   },
   "avatar": "avatars/expert.jpg",
   "categoryId": "07-SalesCommerce",

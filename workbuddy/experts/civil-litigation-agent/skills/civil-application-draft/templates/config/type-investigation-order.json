@@ -1,0 +1,229 @@
+{
+  "type_id": "T8",
+  "type_name": "律师调查令申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "applicant_role_override": "agent_as_applicant",
+  "applicant_role_note": "T8特殊性：申请人（agent_info）是律师（执业证号+律所），applicant_info填写的委托人（原告/上诉人/申请执行人）是案件当事人而非申请人。申请书落款为律师签名+律所名称。",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "applicant_info.type",
+    "agent_info.name",
+    "agent_info.firm",
+    "lawyer_license_no",
+    "investigation_targets",
+    "objective_reasons",
+    "proving_purposes",
+    "litigation_stage"
+  ],
+  "section_order": ["title", "applicant_info", "agent_info", "opposing_party_info", "relief", "facts_and_reasons", "closing"],
+  "relief_template": "申请贵院开具（{case_number}）号律师调查令，授权{agent_info.name}律师（执业证号：{lawyer_license_no}）前往{investigation_target}调查收集以下证据：一、{evidence_item_1}；二、{evidence_item_2}；……（调查令有效期：____年__月__日至____年__月__日）。",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、法院、当事人、案由、当前诉讼阶段）",
+    "2. 客观原因说明（为何无法自行收集——引用民诉法解释第94条三种情形）",
+    "3. 调取证据的必要性与证明目的（拟证明的案件关键事实）",
+    "4. 法律依据（民诉法第67条+民诉法解释第94条+律师法第35条+地方规定）",
+    "5. 结语请求（恳请法院批准签发）"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第六十七条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——当事人及其诉讼代理人因客观原因不能自行收集的证据，人民法院应当调查收集"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第九十四条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "程序指引——明确三种'客观原因不能自行收集'的情形：（1）证据由国家有关部门保存，当事人无权查阅调取；（2）涉及国家秘密、商业秘密或个人隐私；（3）其他客观原因"
+    },
+    {
+      "article": "《中华人民共和国律师法》（2017修正）第三十五条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "权利来源——律师自行调查取证的权利基础"
+    },
+    {
+      "article": "地方高级人民法院关于律师调查令的若干规定",
+      "confidence": "medium",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "操作规范——各省规定有差异（如广东、北京、上海、浙江等），需根据受理法院所在地适用"
+    }
+  ],
+  "misuse_warnings": [
+    {"article": "《中华人民共和国民事诉讼法》（2023修正）第六十七条", "note": "第67条是当事人举证+法院调查收集证据的一般规定，律师申请调查令应同时引用律师法第35条和地方调查令规定"}
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "举证期限届满前提出",
+      "deadline_rule": "应在举证期限届满前向法院提出申请",
+      "consequence": "逾期申请可能不被准许",
+      "is_hard_reject": false
+    },
+    {
+      "constraint": "调查令有效期限制",
+      "deadline_rule": "法院签发后通常有15-30天有效期",
+      "consequence": "超期未完成调查需重新申请"
+    },
+    {
+      "constraint": "调查范围合理性",
+      "deadline_rule": "调取范围应与案件争议焦点相关、具体明确",
+      "consequence": "范围过宽或与案件无关可能被驳回"
+    },
+    {
+      "constraint": "律师本人持令调查",
+      "deadline_rule": "调查令须由申请律师本人持有执行，可随行实习律师/助理",
+      "consequence": "不得转交他人使用"
+    }
+  ],
+  "script_calls": [],
+  "sub_type_definitions": [
+    {
+      "id": "bank",
+      "name": "银行类",
+      "description": "银行账户流水、交易记录、理财产品等"
+    },
+    {
+      "id": "market_supervision",
+      "name": "市场监督管理局",
+      "description": "工商档案、股权变更、公司章程、出资情况等"
+    },
+    {
+      "id": "real_estate",
+      "name": "自然资源局/不动产登记中心",
+      "description": "不动产登记信息、抵押/查封状态、交易历史等"
+    },
+    {
+      "id": "social_security",
+      "name": "人力资源和社会保障局/公积金中心",
+      "description": "社保参保信息、缴费明细、公积金账户等"
+    },
+    {
+      "id": "vehicle",
+      "name": "车辆管理所",
+      "description": "机动车登记信息、抵押/查封状态等"
+    },
+    {
+      "id": "education",
+      "name": "教育局",
+      "description": "学校档案、学籍信息、办学许可等"
+    },
+    {
+      "id": "police",
+      "name": "公安局",
+      "description": "户籍信息、接处警记录、治安案件卷宗等"
+    },
+    {
+      "id": "tencent",
+      "name": "深圳市腾讯计算机系统有限公司",
+      "description": "微信/财付通账户注册信息、支付/转账记录等"
+    },
+    {
+      "id": "hospital",
+      "name": "医院",
+      "description": "住院病历、诊断证明、手术记录、医疗费票据等"
+    },
+    {
+      "id": "insurance",
+      "name": "保险公司",
+      "description": "保险合同、保单现金价值、理赔记录等"
+    },
+    {
+      "id": "civil_affairs",
+      "name": "民政局",
+      "description": "婚姻登记记录、离婚协议、财产分割约定等"
+    }
+  ],
+  "required_risks": [
+    {
+      "level": "L2",
+      "type": "调查范围过宽",
+      "description": "调取范围不具体、过于宽泛，与案件争议焦点缺乏关联性，可能被法院驳回申请"
+    },
+    {
+      "level": "L2",
+      "type": "举证期限风险",
+      "description": "应在举证期限届满前提出申请，逾期可能导致申请不被准许"
+    },
+    {
+      "level": "L1",
+      "type": "地方差异",
+      "description": "各省高级人民法院对律师调查令的规定有差异（可调取范围、申请条件、有效期等），需提前了解受理法院所在地的地方规定"
+    },
+    {
+      "level": "L1",
+      "type": "调查令有效期",
+      "description": "法院签发的调查令通常有15-30天有效期，需在有效期内完成调查取证"
+    },
+    {
+      "level": "L1",
+      "type": "配合调查单位拒绝",
+      "description": "部分单位可能对调查令存疑或拒绝配合，应及时向法院反馈由法院协调"
+    }
+  ],
+  "required_materials": [
+    {
+      "name": "律师调查令申请书原件",
+      "quantity": "一式两份（按法院要求份数准备）"
+    },
+    {
+      "name": "授权委托书",
+      "quantity": "1份（委托律师代理的需提供）"
+    },
+    {
+      "name": "律师执业证复印件",
+      "quantity": "1份（需在有效期内）"
+    },
+    {
+      "name": "律师事务所函/介绍信",
+      "quantity": "1份（加盖律所公章）"
+    },
+    {
+      "name": "案件受理通知书",
+      "quantity": "1份（证明案件已受理）"
+    },
+    {
+      "name": "申请人（委托人）身份证明",
+      "quantity": "1份（身份证/营业执照复印件）"
+    }
+  ],
+  "optional_materials": [
+    {
+      "name": "此前自行调取被拒绝的证据",
+      "note": "证明曾尝试自行调取但因客观原因无法获取"
+    },
+    {
+      "name": "地方调查令规定摘要",
+      "note": "受理法院所在省的调查令操作指引（可附供法官参考）"
+    }
+  ],
+  "missing_items_prompts": [
+    "□ 律师姓名",
+    "□ 律师执业证号",
+    "□ 律所名称",
+    "○ 随行调查人（实习律师/助理姓名）",
+    "□ 调查对象清单（从11类中选择，每类填写具体目标单位和调取内容）",
+    "□ 调取时间范围",
+    "□ 客观原因说明（为何无法自行收集）",
+    "□ 证明目的（拟证明的案件关键事实）",
+    "□ 诉讼阶段（一审/二审/执行）",
+    "○ 适用省份（用于匹配地方调查令规定）"
+  ],
+  "must_review_conditions": [
+    "调查范围涉及商业秘密或个人隐私时",
+    "调查对象为多个跨行业机构时",
+    "举证期限即将届满时（<7天）",
+    "执行阶段申请调查令时",
+    "案件涉及多个被告需分别调查时"
+  ],
+  "hard_reject_conditions": [],
+  "description_text": "本样式供律师作为诉讼代理人，因客观原因不能自行收集证据时，向人民法院申请律师调查令用。律师持调查令可前往银行、市场监督管理局、不动产登记中心、公安局等机构调取证据材料。调查范围应具体明确，与案件争议焦点相关。"
+}

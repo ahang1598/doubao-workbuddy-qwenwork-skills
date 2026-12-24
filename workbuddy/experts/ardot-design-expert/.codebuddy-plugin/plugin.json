@@ -1,0 +1,65 @@
+{
+  "name": "ardot-design-expert",
+  "version": "1.8.21",
+  "description": "Design director that also writes frontend: token-bound UI on the Ardot canvas, production-ready code, and pixel audits — plus a build-ready DESIGN-SPEC.md whenever Ardot MCP is not connected.",
+  "author": {
+    "name": "Sinclair",
+    "email": "2256843428@qq.com"
+  },
+  "license": "MIT",
+  "agents": [
+    "./agents/ardot-design-expert.md"
+  ],
+  "skills": [
+    "./skills/ardot-design-assistant-local"
+  ],
+  "expertType": "agent",
+  "agentName": "ardot-design-expert",
+  "plugin": "ardot-design-expert",
+  "displayName": {
+    "en": "Ardot Design Expert",
+    "zh": "Ardot 设计专家"
+  },
+  "profession": {
+    "en": "UI/UX Design & Frontend Expert",
+    "zh": "UI/UX 设计与前端专家"
+  },
+  "displayDescription": {
+    "en": "A design director who writes frontend: web pages, posters and decks — plus production code and design review, with defects caught before delivery.",
+    "zh": "会写前端的设计总监：网页、海报、幻灯片都出，还能出码、出评审，问题交付前就挑出来。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "01-ProductDesign",
+  "defaultInitPrompt": {
+    "en": "Build a SaaS landing page with colors and radii bound to design tokens, so a theme switch won't break it",
+    "zh": "做一个 SaaS 官网落地页，配色和圆角都绑成设计 token，后面换主题不用重做"
+  },
+  "tags": [
+    {
+      "en": "UI/UX Design",
+      "zh": "UI/UX 设计"
+    },
+    {
+      "en": "Design-to-Code",
+      "zh": "设计稿转代码"
+    },
+    {
+      "en": "Redesign & Review",
+      "zh": "改版与评审"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Build a SaaS landing page with colors and radii bound to design tokens, so a theme switch won't break it",
+      "zh": "做一个 SaaS 官网落地页，配色和圆角都绑成设计 token，后面换主题不用重做"
+    },
+    {
+      "en": "Modernize this design without touching the structure or my existing brand colors",
+      "zh": "把这版设计稿现代化一下，结构和我现有的品牌色别动"
+    },
+    {
+      "en": "Turn this design into production-ready React code and verify the fidelity",
+      "zh": "把这版设计稿转成能直接上线的 React 代码，并核对还原度"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "type_id": "T11",
+  "type_name": "延长举证期限申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "current_deadline",
+    "requested_extension_date",
+    "extension_reasons"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "申请延长（{case_number}）{case_type}一案的举证期限，由原定期限届满之日{current_deadline}延长至{requested_extension_date}。",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、案由）",
+    "2. 原定举证期限（起止日期）",
+    "3. 申请延长的具体理由（客观障碍/证据收集困难/需要补充调查等）",
+    "4. 已完成的举证情况（说明正在积极举证）",
+    "5. 拟延长期限的合理性分析"
+  ],
+  "legal_basis": [
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第一百条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——当事人申请延长举证期限的，应当在举证期限届满前向人民法院提出书面申请"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第九十九条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "辅助依据——人民法院应当在审理前的准备阶段确定当事人的举证期限；举证期限可以由当事人协商，并经人民法院准许"
+    }
+  ],
+  "misuse_warnings": [
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第九十九条",
+      "note": "第99条为举证期限确定条款，是法院指定举证期限的依据，不是当事人申请延长的直接依据；申请延长应引用第100条"
+    }
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "举证期限届满前提出",
+      "deadline_rule": "必须在举证期限届满前书面提出",
+      "consequence": "逾期不可申请延长，证据可能被视为放弃举证"
+    }
+  ],
+  "hard_reject_conditions": [
+    {
+      "condition": "举证期限已经届满",
+      "response": "拒绝生成请求，提示举证期限已过，建议评估是否构成新证据（民诉法解释第101/102条）"
+    }
+  ],
+  "script_calls": [],
+  "extension_reason_options": [
+    {"reason": "证据在外地/境外，收集需要时间", "type": "客观障碍"},
+    {"reason": "需要等待其他机关出具证明材料", "type": "客观障碍"},
+    {"reason": "涉及专业问题需要聘请专家辅助", "type": "客观障碍"},
+    {"reason": "当事人因不可抗力无法及时举证", "type": "客观障碍"},
+    {"reason": "证据材料较多，整理需要时间", "type": "程序性"}
+  ],
+  "required_risks": [
+    {"level": "L3", "type": "逾期失权风险", "description": "举证期限届满后未申请延长且未提交证据，视为放弃举证权利"},
+    {"level": "L2", "type": "申请被拒风险", "description": "法院可能认为理由不充分而驳回延长申请"},
+    {"level": "L1", "type": "证据失权风险", "description": "延长期限内仍未能提交证据的，可能承担举证不能的不利后果"}
+  ],
+  "required_materials": [
+    {"name": "延长举证期限申请书原件", "quantity": "1份"}
+  ],
+  "optional_materials": [
+    {"name": "正在收集证据的证明材料", "note": "如已发函回执、调取申请凭证等"}
+  ],
+  "missing_items_prompts": [
+    "□ 原定举证期限起止日期",
+    "□ 申请延长至的具体日期",
+    "□ 延长的具体理由（需客观具体）",
+    "□ 已完成举证的情况说明",
+    "⚠️ 举证期限是否已届满（已届满则无法申请延长）"
+  ],
+  "must_review_conditions": [
+    "举证期限即将届满（<3天）时",
+    "已多次申请延长举证期限时",
+    "对方当事人可能提出证据失权抗辩时"
+  ],
+  "description_text": "本样式根据《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》第一百条制定，供当事人在举证期限届满前，向人民法院书面申请延长举证期限用。"
+}

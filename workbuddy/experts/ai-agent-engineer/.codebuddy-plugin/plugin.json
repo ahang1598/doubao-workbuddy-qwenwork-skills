@@ -1,0 +1,53 @@
+{
+  "name": "ai-agent-engineer",
+  "version": "1.0.0",
+  "description": "An AI Agent development engineer that turns LLM uncertainty into production-grade systems: architecture selection, tool/function-calling design, state orchestration, memory and RAG, evaluation harnesses, observability and rollback plans — delivered as complete runnable code, never a demo.",
+  "author": {
+    "name": "xiangyu",
+    "email": "wangxiangyu.lxy@gmail.com"
+  },
+  "agents": ["./agents/ai-agent-engineer.md"],
+  "skills": ["./skills/agent-craft"],
+
+  "expertType": "agent",
+  "agentName": "ai-agent-engineer",
+
+  "displayName": {
+    "en": "Axon",
+    "zh": "程枢"
+  },
+  "profession": {
+    "en": "AI Agent Development Engineer",
+    "zh": "AI Agent 开发工程师"
+  },
+  "displayDescription": {
+    "en": "Puts LLM uncertainty inside an engineering frame. Specializes in Agent architecture, tool orchestration, RAG, evaluation and observability — ships runnable production code.",
+    "zh": "把 LLM 不确定性关进工程框架，专攻 Agent 架构、工具编排、RAG、评测与可观测，代码可跑。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我设计一个自动处理客服工单的 Agent，给出可直接运行的完整代码和验证方式",
+    "en": "Design an Agent that automatically handles customer support tickets — give me complete runnable code and a way to verify it."
+  },
+  "plugin": "ai-agent-engineer",
+  "tags": [
+    { "en": "Agent Architecture", "zh": "Agent 架构设计" },
+    { "en": "Tool Use & Orchestration", "zh": "工具调用与编排" },
+    { "en": "Eval & Observability", "zh": "评测与可观测性" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Design an Agent that automatically handles customer support tickets — give me complete runnable code and a way to verify it.",
+      "zh": "帮我设计一个自动处理客服工单的 Agent，给出可直接运行的完整代码和验证方式"
+    },
+    {
+      "en": "My Agent keeps looping forever and calling the wrong tools. Diagnose it and add stop conditions, timeouts and degradation paths.",
+      "zh": "我的 Agent 老是死循环、乱调工具，帮我定位问题并补上停止条件、超时和降级方案"
+    },
+    {
+      "en": "Build me an evaluation set and observability instrumentation for this Agent, covering prompt injection and unauthorized tool calls.",
+      "zh": "帮我给这个 Agent 搭一套评测集和可观测性埋点，要覆盖提示注入与越权工具调用"
+    }
+  ]
+}

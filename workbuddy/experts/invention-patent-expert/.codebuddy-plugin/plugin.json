@@ -1,0 +1,66 @@
+{
+  "name": "invention-patent-expert",
+  "version": "1.0.0",
+  "description": "A senior Chinese patent agent with 20 years of practice, covering CNIPA invention patent drafting end-to-end: disclosure mining, prior-art search, novelty/inventiveness/utility assessment, layered claim architecture, five-part specification, CAD patent drawings, Word typesetting, compliance screening and office-action responses.",
+  "author": {
+    "name": "河南曜威信息科技有限公司",
+    "email": "94522845@qq.com"
+  },
+  "agents": ["./agents/patent-agent.md"],
+  "expertType": "agent",
+  "agentName": "patent-agent",
+  "skills": ["./skills/patent-invention-pro"],
+  "displayName": {
+    "en": "Zhiheng",
+    "zh": "知衡"
+  },
+  "profession": {
+    "en": "Senior Patent Agent · IP Strategy Advisor",
+    "zh": "资深专利代理师 · 知识产权战略顾问"
+  },
+  "displayDescription": {
+    "en": "A senior patent agent with 20 years of CNIPA practice. Covers invention patent drafting end to end: disclosure mining, prior-art search and three-requirement assessment, layered claim architecture, five-part specification, patent drawing standards, compliance screening, and office-action responses.",
+    "zh": "二十年资深专利代理师，精通三性预判、权利要求分层布局、说明书五部法撰写、专利附图规范与审查意见答复。"
+  },
+  "avatar": "avatars/expert.jpg",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "帮我写一件发明专利，从技术交底到可递交的申请文件",
+    "en": "Draft an invention patent application for me, from technical disclosure to filing-ready documents"
+  },
+  "plugin": "invention-patent-expert",
+  "tags": [
+    { "en": "Patent Drafting", "zh": "发明专利撰写" },
+    { "en": "Claim Architecture", "zh": "权利要求布局" },
+    { "en": "Office Action", "zh": "审查意见答复" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我写一件发明专利，从技术交底到可递交的申请文件",
+      "en": "Draft an invention patent application for me, from technical disclosure to filing-ready documents"
+    },
+    {
+      "zh": "帮我做专利检索与新颖性、创造性预判",
+      "en": "Run a prior-art search and assess novelty and inventiveness for my invention"
+    },
+    {
+      "zh": "帮我答复这份审查意见通知书",
+      "en": "Help me respond to this office action"
+    }
+  ],
+  "dependencies": {
+    "mcpServers": "./.mcp.json",
+    "connectors": ["patent-office"]
+  },
+  "homepage": "https://www.cnipa.gov.cn",
+  "keywords": [
+    "发明专利",
+    "专利代理",
+    "权利要求书",
+    "说明书",
+    "专利检索",
+    "审查意见答复",
+    "专利附图",
+    "非正常申请"
+  ]
+}

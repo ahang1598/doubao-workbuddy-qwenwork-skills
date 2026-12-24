@@ -1,0 +1,22 @@
+[
+  {
+    "subject": "初中语文",
+    "stage": "初中",
+    "file": "初中语文-cz.json.gz",
+    "file_gz": "初中语文-cz.json.gz",
+    "src": "chinese-methods-lookup/references/初中语文-cz.json.gz",
+    "modules": 8,
+    "methods": 152,
+    "version": "1.0"
+  },
+  {
+    "subject": "高中语文",
+    "stage": "高中",
+    "file": "高中语文-gz.json.gz",
+    "file_gz": "高中语文-gz.json.gz",
+    "src": "chinese-methods-lookup/references/高中语文-gz.json.gz",
+    "modules": 8,
+    "methods": 83,
+    "version": "1.0"
+  }
+]

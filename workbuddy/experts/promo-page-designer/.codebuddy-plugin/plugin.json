@@ -1,0 +1,64 @@
+{
+  "name": "promo-page-designer",
+  "version": "1.6.2",
+  "description": "Designs promo pages and sales-report posters for merchants of any size or platform: creative promo pages that showcase the brand or what makes a product special and guide viewers to the shop, with no ordering on the page (mobile or desktop first, publishable as an online link, Moments long image on request), and sales-report and promo posters in 2:3, 4:5, 1:1, 9:16 and 16:9, each designed from the shop's own data and products.",
+  "author": {
+    "name": "小超"
+  },
+  "agents": [
+    "./agents/promo-page-designer.md"
+  ],
+  "skills": [
+    "./skills/promo-page-design",
+    "./skills/sales-poster"
+  ],
+  "expertType": "agent",
+  "agentName": "promo-page-designer",
+  "displayName": {
+    "en": "Merchant Promo Designer",
+    "zh": "商家宣传设计师"
+  },
+  "profession": {
+    "en": "Merchant Promo Page and Poster Designer",
+    "zh": "商家宣传页与海报设计师"
+  },
+  "displayDescription": {
+    "en": "Makes promo pages and sales-report posters for merchants. Promo pages use creative design to showcase your brand or what makes a product special and bring people to your shop; publish as a link or export a Moments long image. Posters are designed fresh from your shop and numbers, in several sizes, never from a template.",
+    "zh": "给商家做宣传页和战报海报：宣传页用创意突出品牌或商品特点，引人进店；海报按店铺数据构思，不套模板。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我在杭州自己种茶，明前新茶快下来了，帮我做个宣传页发到老客户群",
+    "en": "I grow my own tea in Hangzhou and this spring's first flush is almost ready. Make a promo page I can share with my regular customers."
+  },
+  "plugin": "promo-page-designer",
+  "tags": [
+    {
+      "en": "Promo Page",
+      "zh": "宣传页"
+    },
+    {
+      "en": "Sales Poster",
+      "zh": "销售海报"
+    },
+    {
+      "en": "Product Promotion",
+      "zh": "商品推广"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我在杭州自己种茶，明前新茶快下来了，帮我做个宣传页发到老客户群",
+      "en": "I grow my own tea in Hangzhou and this spring's first flush is almost ready. Make a promo page I can share with my regular customers."
+    },
+    {
+      "zh": "我自己手工做皮具，帮我做个宣传页，让人看到每个卡包都是我亲手缝的",
+      "en": "I make leather goods by hand. Make a promo page that shows every card holder is stitched by me."
+    },
+    {
+      "zh": "店里这周卖了 2000 多单，帮我做一张战报海报发朋友圈",
+      "en": "My shop sold over 2,000 orders this week. Make a sales-report poster for Moments."
+    }
+  ]
+}

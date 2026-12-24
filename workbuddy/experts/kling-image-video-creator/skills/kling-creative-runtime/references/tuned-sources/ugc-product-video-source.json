@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "ugc-product-video",
+  "源压缩包SHA256": "a4f090c4d0b2f5b50365ad0b6d48fc8fb5eac94b1134168ec91bf79d8daaf936",
+  "原文章节": {
+    "ugc-product-video/SKILL.md": "---\nname: ugc-product-video\ndescription: 制作产品为唯一主角、无人正面口播的 UGC 产品视频，可出现手部或第一视角操作并配旁白。仅在用户明确要求 product-only、无创作者出镜时使用；不用于真人评论、开箱高潮、穿搭试用、分步骤教程或网站界面展示。\n---\n\n# UGC Product Video\n\n制作真实手机感、以产品动作和使用结果为主的竖屏短片，不依赖其他 UGC Skill。\n\n## 输入\n\n需要具体产品图或足以生成概念产品的描述、核心卖点、受众、时长和平台。产品 URL 不能直接传给工具；请用户上传产品截图。没有精确产品图时必须称为概念稿。\n\n## 四段弧线\n\n1. 0–3 秒：产品或问题的视觉钩子；\n2. 3–7 秒：手部拿起、打开或使用；\n3. 7–12 秒：材质/功能/结果特写；\n4. 结尾：干净产品定版和行动提示。\n\n画面允许轻微手持、自然环境声、生活化光线；禁止主持人正脸、假评价和夸大功效。\n\n## 工作流\n\n1. 建立产品事实、不可变外观和允许表现的卖点。\n2. 写一条连续动作提示词；时长较长时使用多镜头结构，不把每段做成无关广告片。\n3. 有单张产品图调用 image_to_video，填写 asset_name、task_type: image_to_video、input_image 和 prompt；多张产品参考使用 multi_image_to_video 与 reference_images。无图调用 text_to_video，填写 asset_name、prompt，并按旁白/声音需求显式设置 enable_audio。\n4. 模型、画幅和时长仅在用户明确或能力要求时设置；4.0 图生视频省略 enable_audio 和 prefer_multi_shots，其余未指定参数省略。\n5. READY 后查询并展示，检查产品身份、手部、动作连续性、卖点真实性和结尾可读性。\n\n## 完成标准\n\n产品始终是画面焦点；没有创作者正面讲话；四段信息弧完整；最终视频 READY 且已展示。\n"
+  },
+  "原文章节SHA256": {
+    "ugc-product-video/SKILL.md": "139076ed0145125423e398992452c6cb5c6cd3517a8a98ed635b7b359335da82"
+  }
+}

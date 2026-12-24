@@ -1,8 +1,8 @@
 {
-  "name": "元宝搜索标准版",
-  "installedAt": 1783579007093,
+  "name": "腾讯元宝搜索",
+  "installedAt": 1798115620248,
   "source": "marketplace",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "skillId": "skill_2053085047000309760",
   "examples_zh": [
     "帮我搜索一下最近的AI行业新闻",
@@ -17,7 +17,7 @@
   "description_zh": "元宝搜索标准版skill以互联网全网公开资源为基础，叠加腾讯优质内容生态，结合元宝APP联网搜索应用实践，从数据收录到智能检索召回，全链路构建AI友好搜索引擎。",
   "description_en": "Real-time web search via TencentCloud WSA API with keyword, site & time filters",
   "iconSource": "https://openplatform-cdn.codebuddy.cn/public/skills/icons/tencent-yuanbao-standard-search.svg",
+  "installedContentHash": "sha256:be6ca336e75712109be6189ab671d32d14cb13fb3b1d858976e89ee234f717f3",
   "iconLocalPath": "C:\\Users\\15805\\.workbuddy\\skills\\tencent-yuanbao-standard-search\\_icon.svg",
-  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/skills/icons/tencent-yuanbao-standard-search.svg",
-  "installedContentHash": "sha256:be6ca336e75712109be6189ab671d32d14cb13fb3b1d858976e89ee234f717f3"
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/skills/icons/tencent-yuanbao-standard-search.svg"
 }

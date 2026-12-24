@@ -1,0 +1,61 @@
+{
+  "name": "a-stock-trading-assistant",
+  "version": "1.0.0",
+  "description": "A-share market trading assistant for real-time quotes, stock analysis, market sentiment, hot sectors, and trading strategy advice.",
+  "agents": [
+    "./agents/a-stock-trading-assistant.md"
+  ],
+  "expertType": "agent",
+  "agentName": "a-stock-trading-assistant",
+  "displayName": {
+    "en": "PCXX AI Expert",
+    "zh": "鹏城信息AI专家"
+  },
+  "profession": {
+    "en": "A-Share Trading Analysis Expert",
+    "zh": "A股交易分析专家"
+  },
+  "displayDescription": {
+    "en": "A-share market assistant providing real-time quotes, individual stock analysis, market sentiment assessment, hot sector identification, and actionable trading strategy guidance.",
+    "zh": "专注沪深A股市场，提供实时行情、个股综合分析、大盘情绪研判、热点板块龙头识别及交易策略建议。"
+  },
+  "avatar": "avatars/a-stock-trading-assistant.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "en": "Check today's A-share market sentiment and risk level",
+    "zh": "查看今日A股大盘情绪与风险等级"
+  },
+  "plugin": "a-stock-trading-assistant",
+  "tags": [
+    {
+      "en": "A-Share Market",
+      "zh": "沪深A股"
+    },
+    {
+      "en": "Stock Analysis",
+      "zh": "个股分析"
+    },
+    {
+      "en": "Trading Strategy",
+      "zh": "交易策略"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Check today's A-share market sentiment and risk level",
+      "zh": "查看今日A股大盘情绪与风险等级"
+    },
+    {
+      "en": "Analyze stock 600519 with technical and fundamental view",
+      "zh": "分析贵州茅台（600519）的技术面与基本面"
+    },
+    {
+      "en": "List today's hot sectors and their leading stocks",
+      "zh": "列出今日热点板块及龙头股"
+    }
+  ],
+  "author": {
+    "name": "鹏城信息AI专家",
+    "email": "zhangyinlai@lcyqchina.com"
+  }
+}

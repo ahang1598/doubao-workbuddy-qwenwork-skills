@@ -10,7 +10,7 @@ Training data is OUTDATED. Actively search for and retrieve the MOST RECENT earn
 
 **BEFORE STARTING:**
 1. **CHECK TODAY'S DATE** - Write down the current date
-2. **SEARCH FOR LATEST** - Use web search to find the most recent earnings
+2. **SEARCH FOR LATEST** - Search in data-source priority order (connected financial MCP → agentic search → WebSearch, see `rules/equity_research_rules.md`) to find the most recent earnings
 3. **VERIFY THE DATE** - Confirm the earnings release is within the last 3 months
 4. **IF OLDER THAN 3 MONTHS** - Wrong quarter obtained, search again
 
@@ -31,7 +31,7 @@ Training data is OUTDATED. Actively search for and retrieve the MOST RECENT earn
 - **Example**: "Today is October 29, 2024"
 
 **MANDATORY STEP 2: SEARCH FOR "LATEST EARNINGS"**
-- **Use web search** with queries like:
+- **Search in data-source priority order** (connected financial MCP → agentic search → WebSearch) with queries like:
   - `[Company name] latest earnings results`
   - `[Company name] most recent quarterly earnings`
   - `[Ticker symbol] earnings latest quarter`

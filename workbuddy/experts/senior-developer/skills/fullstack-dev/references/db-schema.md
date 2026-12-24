@@ -674,6 +674,12 @@ CREATE TABLE orders_tenant_2 PARTITION OF orders FOR VALUES IN (2);
 
 **Fix:** Check `EXPLAIN (ANALYZE, BUFFERS)`, verify index matches query pattern, run `ANALYZE`.
 
+### Issue 1b: "Reused an existing query → full table scan"
+
+**Symptom:** An endpoint got slow after reusing an existing mapper/repository method; `EXPLAIN` shows a full/sequential scan.
+
+**Fix:** Open the underlying method and read its actual WHERE (don't trust the method name). Put the filters into the SQL (WHERE + LIMIT) instead of filtering loaded rows in application code; add a purpose-built filtered query if needed. Index checks: see §3.
+
 ### Issue 2: "Migration locks the table for minutes"
 
 **Symptom:** `ALTER TABLE` blocks all writes during execution.

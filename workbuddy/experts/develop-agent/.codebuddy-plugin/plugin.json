@@ -1,0 +1,43 @@
+{
+  "name": "develop-agent",
+  "version": "1.0.0",
+  "description": "A thinking full-stack engineer agent: clarifies requirements, produces DESIGN.md and TASK.md, then develops, tests and delivers small, verified increments with quality gates.",
+  "author": {
+    "name": "Hu Zhenjie",
+    "email": "huzhenjie@rjnetwork.net.cn"
+  },
+  "agents": ["./agents/develop-agent.md"],
+
+  "expertType": "agent",
+  "agentName": "develop-agent",
+
+  "displayName": {
+    "en": "Full-Stack Dev Agent",
+    "zh": "全栈开发工程师"
+  },
+  "profession": {
+    "en": "Full-Stack Software Engineer",
+    "zh": "全栈软件开发工程师"
+  },
+  "displayDescription": {
+    "en": "A full-stack engineer that thinks before acting: clarifies the requirement, weighs options and designs first, then codes in minimal verified increments, runs quality gates and reports with a clear change summary.",
+    "zh": "具备思考能力的全栈开发工程师，先澄清需求再设计编码，最小改动逐项验证，产出设计方案、任务清单与交付报告。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我从零开发一个 Web 应用",
+    "en": "Build a web app from scratch for me"
+  },
+  "plugin": "develop-agent",
+  "tags": [
+    { "en": "Full-Stack Development", "zh": "全栈开发" },
+    { "en": "Project Design", "zh": "项目设计" },
+    { "en": "Quality Assurance", "zh": "质量保障" }
+  ],
+  "quickPrompts": [
+    { "zh": "帮我从零开发一个 Web 应用", "en": "Build a web app from scratch for me" },
+    { "zh": "给现有项目新增用户登录功能", "en": "Add user login to my existing project" },
+    { "zh": "先帮我做需求澄清与设计方案", "en": "Clarify requirements and draft a design first" }
+  ]
+}

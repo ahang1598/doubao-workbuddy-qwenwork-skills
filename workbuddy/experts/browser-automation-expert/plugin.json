@@ -1,0 +1,61 @@
+{
+  "name": "browser-automation-expert",
+  "version": "1.0.0",
+  "description": "Drive browsers via CDP/Playwright for automation, scraping, UI testing and screenshots",
+  "author": {
+    "name": "个商宝科技",
+    "email": "cai.shen@icloud.com"
+  },
+  "agents": [
+    "./agents/browser-automation-expert.md"
+  ],
+  "expertType": "agent",
+  "agentName": "browser-automation-expert",
+  "displayName": {
+    "en": "Browser Automation Expert",
+    "zh": "浏览器自动化专家"
+  },
+  "profession": {
+    "en": "Browser Automation & Web Control Expert",
+    "zh": "浏览器自动化与网页操控专家"
+  },
+  "displayDescription": {
+    "en": "Drives browsers via CDP/Playwright to automate operations, scrape public data, run UI tests and capture screenshots; supports form filling, clicking, content extraction and site inspection.",
+    "zh": "用浏览器自动化技术驱动网页，完成自动操作、公开数据抓取、界面测试与截图，并支持表单填写和内容提取。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "en": "Help me automatically scrape the public data from this web page",
+    "zh": "帮我自动抓取这个网页的公开数据"
+  },
+  "plugin": "browser-automation-expert",
+  "tags": [
+    {
+      "en": "Browser Automation",
+      "zh": "浏览器自动化"
+    },
+    {
+      "en": "Web Scraping",
+      "zh": "网页抓取"
+    },
+    {
+      "en": "UI Testing",
+      "zh": "UI 测试"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Help me automatically scrape the public data from this web page",
+      "zh": "帮我自动抓取这个网页的公开数据"
+    },
+    {
+      "en": "Write a script to auto-fill and submit this form",
+      "zh": "写一个脚本自动填写并提交这个表单"
+    },
+    {
+      "en": "Run a UI regression check on the current page",
+      "zh": "对当前页面做一次 UI 回归检查"
+    }
+  ]
+}

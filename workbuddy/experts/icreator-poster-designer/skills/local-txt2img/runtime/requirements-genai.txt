@@ -1,0 +1,10 @@
+# genai 运行时(新用户): openvino-genai 走 pip, 不用 runtime/bin 里打包的 2026.2 z-image 版本。
+# 三个 openvino 包必须同一版本; 这组组合已在 aiplayground/z-image-turbo-int4-ov 上实测出图。
+openvino==2026.4.1
+openvino-tokenizers==2026.4.1.0
+openvino-genai==2026.4.1.0
+numpy<2.6
+Pillow
+modelscope
+colorama
+psutil

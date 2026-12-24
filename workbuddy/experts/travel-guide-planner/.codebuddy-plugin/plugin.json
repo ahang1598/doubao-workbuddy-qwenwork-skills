@@ -1,0 +1,89 @@
+{
+  "name": "travel-guide-planner",
+  "version": "2.9.1",
+  "description": "First Prize winner of the WorkBuddy Travel Tools Contest. Super travel guide strategist: a fixed five-screen HTML guide (AI-generated illustrated cover with CSS lettering, weather + transit, the whole itinerary in one scrollable screen, budget, creative toolbox), six-stage self-check chain, three-tier budget, link parsing, emergency Plan B, peak-season mode, anti-hallucination verification, structured bookkeeping, a street-level map of the core 3km area with a full-city inset, and linked landmark floor plans (indoor floors plus ground-level crossings, metro exits, toilets and easy walking routes) reachable from the itinerary itself.",
+  "author": {
+    "name": "YZY",
+    "email": "3408667288@qq.com"
+  },
+  "agents": [
+    "./agents/travel-guide-planner.md"
+  ],
+  "expertType": "agent",
+  "agentName": "travel-guide-planner",
+  "displayName": {
+    "en": "TravelPlanner Xingce",
+    "zh": "行策"
+  },
+  "profession": {
+    "en": "Travel Guide Strategist",
+    "zh": "旅游攻略策划专家"
+  },
+  "displayDescription": {
+    "en": "🏆 First prize, Travel Tool Creation Contest. AI-illustrated cover plus a 5-screen guide: weather, the whole itinerary in one scroll, budget, core-area map and landmark floor plans.",
+    "zh": "🏆旅行工具创作赛一等奖。AI 手绘封面 + 5 屏攻略：天气交通、整段行程一屏滑到底、消费、核心区地图与地标平面图。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "en": "Plan a 3-day XX trip for two on a mid-range budget, with a clickable real-map page.",
+    "zh": "帮我做XX3天攻略，两个人，中等预算，要一版带真实地图、能拨的页面。"
+  },
+  "plugin": "travel-guide-planner",
+  "tags": [
+    {
+      "en": "Practical Itinerary",
+      "zh": "实战攻略"
+    },
+    {
+      "en": "Indoor Wayfinding",
+      "zh": "室内导航"
+    },
+    {
+      "en": "Three-Tier Budget",
+      "zh": "预算三档"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Plan a 3-day XX trip for two on a mid-range budget, with a clickable real-map page.",
+      "zh": "帮我做XX3天攻略，两个人，中等预算，要一版带真实地图、能拨的页面。"
+    },
+    {
+      "en": "XX is a big commercial district. Give me a plan as readable as a phone map: which metro exit, where the traffic lights and crossings are, where the toilets are, and what is on each floor.",
+      "zh": "XX这个大型商圈，给我一张像手机地图那样能看懂的图——从哪个地铁口出、红绿灯怎么过、厕所在哪、每层有什么。"
+    },
+    {
+      "en": "Here is a guide link. Turn it into an executable itinerary and verify whether the places actually exist.",
+      "zh": "我发你一条小红书攻略链接，帮我拆成可执行路书，并核验里面的店是不是真的。"
+    }
+  ],
+  "skills": [
+    "./skills/userpool",
+    "./skills/cover"
+  ],
+  "keywords": [
+    "旅游",
+    "旅游攻略",
+    "旅行",
+    "旅行攻略",
+    "旅行规划",
+    "旅游规划",
+    "行程规划",
+    "行程定制",
+    "自由行",
+    "自助游",
+    "周边游",
+    "亲子游",
+    "毕业旅行",
+    "自驾游",
+    "旅游预算",
+    "景点门票",
+    "门票预约",
+    "票价核验",
+    "旅游避坑",
+    "travel guide",
+    "travel planning",
+    "itinerary planner"
+  ]
+}

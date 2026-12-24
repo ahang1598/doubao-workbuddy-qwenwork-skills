@@ -1,0 +1,654 @@
+<h1 style="text-align: center;">行政起诉状</h1>
+<p style="text-align: center;">（专利无效行政纠纷）</p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">说明：</span></p>
+      <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+      <p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p>
+      <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+      <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+      <p>4. 本表以原告为专利权人为示例，原告为无效宣告请求人的亦可参考。</p>
+      <p>5. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴 ;
+        需填写文字较多时，可根据实际对栏目进行扩容等。</p>
+      <p>★特别提示★</p>
+      <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+      <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">当事人信息</span></p>
+    </td>
+  </tr>
+  <!-- 原告列表（支持多个），每组包含自然人和法人两行 -->
+  <!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')}} -->
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年${birth_month}月${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}<!-- {{else}} -->
+      <p>姓名：</p>
+      <p>性别：男□ 女□</p>
+      <p>出生日期： 年 月 日 民族：</p>
+      <p>工作单位： 职务： 联系电话：</p>
+      <p>住所地（户籍所在地）： 经常居住地：</p>
+      <p>证件类型： 证件号码：<!-- {{/if}} -->
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <!-- {{#if (eq party_type 'legal_entity')} -->
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address} 注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>${entity_type_checked}${ownership_checked}<u> </u><u> </u></p>
+      <!-- {{else}} -->
+      <p>名称：</p>
+      <p>住所地（主要办事机构所在地）： 注册地 / 登记地：</p>
+      <p>法定代表人 / 负责人： 职务： 联系电话：</p>
+      <p>统一社会信用代码：</p>
+      <p>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span><u> </u><u> </u></p>
+      <!-- {{/if}} -->
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- 原告外资情况行（仅当原告有外资情况时显示） -->
+  <!-- {{#each plaintiffs}} -->
+  <!-- {{#if (eq party_type 'legal_entity')}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${no_foreign_investment_checked}如不具有以下情况，可不填：</p>
+      <p>${foreign_investment_has_checked}外资情况□：${foreign_investment_type_checked} <u> </u></p>
+      <p>出资方：${foreign_investor}</p>
+      <p>份额构成：${foreign_share_structure}</p>
+      <p>${is_listed_company_checked}上市公司□ ：上市所在交易所：${listed_exchange} ${is_specialized_sme_checked}专精特新中小企业□</p>
+    </td>
+  </tr>
+  <!-- {{/if}} -->
+  <!-- {{/each}} -->
+  <!-- 律师代理人列表 -->
+  <!-- {{#each agents_lawyer}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>委托诉讼代理人</p>
+      <p>（律师）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>代理权限：一般授权${authority_general_checked}□ 特别授权${authority_special_checked}□ <u> </u><u> </u></p>
+      <p>无${no_agent_checked}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- 其他代理人列表 -->
+  <!-- {{#each agents_other}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>委托诉讼代理人</p>
+      <p>（其他）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年${birth_month}月${birth_day}日 民族：${nationality}</p>
+      <p>单位：${unit} 职务：（员工担任代理人需写明部门）</p>
+      <p>联系电话：${phone}</p>
+      <p>与原告关系（近亲属担任委托诉讼代理人）：${relation_to_plaintiff}</p>
+      <p>推荐单位（当事人所在社区、单位以及有关社会团体推荐的公民担任 委托诉讼代理人）：${recommending_unit}</p>
+      <p>代理权限：一般授权${authority_general_checked}□ 特别授权${authority_special_checked}□ <u> </u><u> </u></p>
+      <p>无${no_agent_checked}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- 被告固定为国家知识产权局（无需循环，直接填写） -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>被告</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${defendant_name}</p>
+      <p>住所地（主要办事机构所在地）：${defendant_address}</p>
+      <p>法定代表人：${defendant_legal_rep} 职务：${defendant_legal_rep_duty}</p>
+    </td>
+  </tr>
+  <!-- 第三人列表（支持多个），每组包含自然人和法人两行 -->
+  <!-- {{#each third_parties}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人     （自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'natural_person')} -->
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年${birth_month}月${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address}</p>
+      <p>经常居住地：${residence}</p>
+      <p>证件类型：${id_type}</p>
+      <p>证件号码：${id_number}</p>
+      <!-- {{else}} -->
+      <p>姓名：</p>
+      <p>性别：男□ 女□</p>
+      <p>出生日期： 年 月 日 民族：</p>
+      <p>工作单位： 职务： 联系电话：</p>
+      <p>住所地（户籍所在地）：</p>
+      <p>经常居住地：</p>
+      <p>证件类型：</p>
+      <p>证件号码：</p><!-- {{/if}} -->
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <!-- {{#if (eq party_type 'legal_entity')} -->
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address} 注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>${entity_type_checked}${ownership_checked}<u> </u> 如不具有以下情况，可不填：</p>
+      <p>${foreign_investment_has_checked}外资情况□：${foreign_investment_type_checked} <u> </u></p>
+      <p>出资方：${foreign_investor}</p>
+      <p>份额构成：${foreign_share_structure}</p>
+      <p>${is_listed_company_checked}上市公司□ ：上市所在交易所：${listed_exchange}
+        ${is_specialized_sme_checked}专精特新中小企业□</p>
+      <!-- {{else}} -->
+      <p>名称：</p>
+      <p>住所地（主要办事机构所在地）： 注册地 / 登记地：</p>
+      <p>法定代表人 / 负责人： 职务： 联系电话：</p>
+      <p>统一社会信用代码：</p>
+      <p>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> </p>
+      <p>所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span><u> </u> 如不具有以下情况，可不填：</p>
+      <p>外资情况□：中外合资经营企业□ 中外合作经营企业□ 外商独资企业□ 其他形式□ <u> </u></p>
+      <p>出资方：</p>
+      <p>份额构成：</p>
+      <p>上市公司□ ：上市所在交易所： 专精特新中小企业□</p>
+      <!-- {{/if}} -->
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">诉讼请求</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span
+          style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 关于被诉决定</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_revoke_decision}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 是否主张诉讼费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${claim_litigation_cost_yes_checked}□ 否${claim_litigation_cost_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">涉外及涉港澳台</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 是否涉外</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${is_foreign_related_checked}□ 涉及国家：${foreign_countries}</p>
+      <p>否${no_is_foreign_related_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 是否涉港澳台</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${is_hk_macau_taiwan_related_checked}□ ${hk_macau_hong_kong_checked}涉港□ ${hk_macau_macau_checked}涉澳□
+        ${hk_macau_taiwan_checked}涉台□</p>
+      <p>否${no_is_hk_macau_taiwan_related_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">事实与理由</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span
+          style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 权利基础状况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>专利号：${fact_patent_no}</p>
+      <p>专利名称：${fact_patent_name}</p>
+      <p>专利类型：发明专利${fact_patent_type_invention_checked}□ 实用新型专利${fact_patent_type_utility_checked}□
+        外观设计专利${fact_patent_type_design_checked}□</p>
+      <p>专利领域：机械${fact_field_mechanical_checked}□ 电学${fact_field_electrical_checked}□
+        通信${fact_field_communication_checked}□ 化学${fact_field_chemistry_checked}□ 医药生物${fact_field_biomedical_checked}□
+        光电${fact_field_optoelectronic_checked}□</p>
+      <p>材料${fact_field_materials_checked}□ 其他${fact_field_other_checked}□<u> </u></p>
+      <p>专利权人：${fact_patent_owner}</p>
+      <p>专利申请日：${fact_application_date} 优先权日：${fact_priority_date}</p>
+      <p>授权公告日：${fact_grant_date}</p>
+      <p>审查基础：${fact_examination_basis}</p>
+      <p>关联确权行政程序：${fact_admin_procedure_summary}</p>
+      <p>同族专利情况：${fact_family_patents_summary}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 本案行政程序情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_invalid_request_date}，${fact_invalid_requester}请求国家知识产权局宣告本专利权利要求 ${fact_invalid_claims_scope}/
+        全部无效。主要理由包括：${fact_invalid_reasons}</p>
+      <p>${fact_invalid_requester} 提交了如下证据：${fact_evidence_submitted}</p>
+      <p>针对 ${fact_invalid_requester} 提出的无效宣告请求，专利权人 ${fact_patent_owner} 提交了如下证据：${fact_counter_evidence_submitted}</p>
+      <p>${fact_decision_date}，国家知识产权局作出被诉决定，认为：${fact_decision_content}。国家知识产权局据此决定：${fact_decision_result}。</p>
+      <p><span style="font-size:10.5px">（对被诉决定作出程序如有异议，请说明具体理由。）</span></p>${fact_procedure_objection}
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>
+        ${fact_patent_technical_summary}。${fact_prior_art_summary}。具备新颖性${fact_novelty_status}/
+        具备创造性${fact_creativity_status}/ 具备实用性${fact_utility_status}/ 说明书公开充分${fact_disclosure_status}/
+        权利要求书能够得到说明书支持${fact_claims_support_status}，符合专利授权条件。</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>新颖性　具体分析：${fact_novelty_analysis}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>创造性　具体分析：${fact_creativity_analysis}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>实用性　具体分析：${fact_utility_analysis}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>说明书公开充分　具体分析：${fact_disclosure_adequacy_analysis}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>权利要求书能够得到说明书支持　具体分析：${fact_claims_support_analysis}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1"><p>3. 专利授权条件分析（详见附件 3 专利有效性分析表）</p></td>
+    <td colspan="1" rowspan="1">
+      <p>……</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 其他</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${fact_other_has_checked}□ 主要事实与理由：${fact_other}</p>
+      <p>无${no_fact_other_has_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">关联案件 / 程序情况</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p>有${related_cases_has_checked}□（详见附件 4 关联案件信息表）</p>
+      <p>× 次专利确权行政程序。具体情况：${related_admin_procedures_detail}</p>
+      <p>× 件专利侵权民事案件。具体情况：${related_infringement_cases_detail}</p>
+      <p>× 件专利权属民事案件。具体情况：${related_ownership_cases_detail}</p>
+      <p>× 件其他关联案件。具体情况：${related_other_cases_detail}</p>
+      <p>无${no_related_cases_has_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">其他需要说明的情况</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p>具体情况：（可简述专利研发背景、应用情况、所获荣誉、是否为标准必要专利、是否为高价值专利 等）</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">附件</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p>1. 原告证据</p>
+      <p>2. 同族专利信息表</p>
+      <p>3. 专利有效性分析表</p>
+      <p>4. 关联案件信息表（同发明专利侵权民事起诉状后附表）</p>
+      <p>……</p>
+    </td>
+  </tr>
+</table>
+<p><br></p>
+
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>
+
+<p><span style="font-size:18px">附件</span><span style="font-size:18px"> </span><span style="font-size:18px">1</span></p>
+<p><span style="font-size:18px">原告证据目录</span></p>
+
+
+<table>
+  <tr><td>编号</td><td>页码　证据名称　证据来源　拟证明事项</td></tr>
+  <tr><td colspan="2">1. 专利文本</td></tr>
+  <tr><td>1-1</td><td></td></tr>
+  <tr><td>1-2</td><td></td></tr>
+  <tr><td colspan="2">2. 被诉决定</td></tr>
+  <tr><td>2-1</td><td></td></tr>
+  <tr><td colspan="2">3. 其他证据</td></tr>
+  <tr><td>3-1</td><td></td></tr>
+  <tr><td>3-2</td><td></td></tr>
+  <tr><td>3-3</td><td></td></tr>
+  <tr><td colspan="2">4.</td></tr>
+  <tr><td>4-1</td><td></td></tr>
+  <tr><td>4-2</td><td></td></tr>
+  <tr><td>4-3</td><td></td></tr>
+</table>
+<p><span style="font-size:15px">提交人：</span></p>
+<p><span style="font-size:15px">提交时间：</span></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-size:18px">附件 2</span></p>
+<p><span style="font-size:18px">同族专利信息表</span></p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="1" rowspan="1">
+      <p>序号</p>
+    </th>
+    <th colspan="1" rowspan="1">
+      <p>国家 / 地区</p>
+    </th>
+    <th colspan="1" rowspan="1">
+      <p>专利号</p>
+    </th>
+    <th colspan="1" rowspan="1">
+      <p>专利名称</p>
+    </th>
+    <th colspan="1" rowspan="1">
+      <p>申请日</p>
+    </th>
+    <th colspan="1" rowspan="1">
+      <p>与本专利关系</p>
+    </th>
+    <th colspan="1" rowspan="1">
+      <p>状态</p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>1</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>系本专利的分案 申请</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">例：获得授权， 目前处于有效 状态</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>系本专利的 PCT 申请</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p><br></p>
+      <p>3</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">系就同样发明创 造同日申请的发 明 / 实用新型专 利</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>5</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+</table>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+<p><span style="font-size:18px">附件 3</span></p>
+<p><span style="font-size:18px">专利有效性分析表</span></p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="5" rowspan="1">
+      <p><span style="font-size:10.5px">新颖性</span></p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>序号</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">本专利争议技 术特征（可附 图说明）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">现有技术相应技 术特征（可附图 说明）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>被诉决定的认定及理由</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>原告分析意见</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>权利要求 1 技 术特征 A：</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>技术特征 a：</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>权利要求 2 技 术特征 G：</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>技术特征 g：</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="5" rowspan="1">
+      <p><span style="font-size:10.5px">创造性（参照新颖性，作列表分析）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+    </td>
+  </tr>
+</table>
+<p><br></p>

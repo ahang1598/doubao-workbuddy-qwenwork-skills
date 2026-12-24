@@ -1,0 +1,162 @@
+{
+    "_scene":  "乔迁／开业通知 / Relocation \u0026 opening notice",
+    "_usage":  "信息量大的通知类海报：Logo / 二维码用 image 元素合成，不要指望生成模型画出来。",
+    "output":  "opening-notice.png",
+    "size":  [
+                 1080,
+                 1440
+             ],
+    "canvas_color":  "#F6F1E7",
+    "keep_original":  true,
+    "background":  {
+                       "image":  "bg.png",
+                       "fit":  "cover",
+                       "focus_x":  0.5,
+                       "focus_y":  0.3
+                   },
+    "elements":  [
+                     {
+                         "type":  "gradient",
+                         "from":  "#F6F1E7",
+                         "to":  "#F6F1E7F0",
+                         "direction":  "vertical",
+                         "box":  [
+                                     0,
+                                     0.42,
+                                     1,
+                                     0.58
+                                 ],
+                         "id":  "gradient-0"
+                     },
+                     {
+                         "type":  "text",
+                         "text":  "乔 迁 通 知",
+                         "x":  0.5,
+                         "y":  0.14,
+                         "w":  0.86,
+                         "size":  96,
+                         "font":  "微软雅黑",
+                         "bold":  true,
+                         "color":  "#8C5A2B",
+                         "align":  "center",
+                         "letter_spacing":  8,
+                         "shadow":  {
+                                        "offset":  3,
+                                        "blur":  10,
+                                        "color":  "#00000033"
+                                    },
+                         "id":  "title",
+                         "anchor":  "mt"
+                     },
+                     {
+                         "type":  "text",
+                         "text":  "新址启幕 · 恭候光临",
+                         "x":  0.5,
+                         "y":  0.215,
+                         "w":  0.86,
+                         "size":  38,
+                         "font":  "微软雅黑",
+                         "color":  "#B08553",
+                         "align":  "center",
+                         "letter_spacing":  3,
+                         "id":  "text-2",
+                         "anchor":  "mt"
+                     },
+                     {
+                         "type":  "line",
+                         "x":  0.3,
+                         "y":  0.265,
+                         "x2":  0.7,
+                         "y2":  0.265,
+                         "color":  "#C9A063",
+                         "width":  3,
+                         "id":  "line-3"
+                     },
+                     {
+                         "type":  "text",
+                         "text":  "尊敬的客户与合作伙伴：\n\n感谢一路同行。因业务发展需要，自 [乔迁日期]起，\n我司正式迁入新址办公，联系方式保持不变。",
+                         "x":  0.1,
+                         "y":  0.34,
+                         "w":  0.8,
+                         "max_width":  0.8,
+                         "size":  32,
+                         "font":  "微软雅黑",
+                         "color":  "#3B2E22",
+                         "align":  "left",
+                         "line_height":  1.75,
+                         "id":  "text-4"
+                     },
+                     {
+                         "type":  "rect",
+                         "x":  0.1,
+                         "y":  0.545,
+                         "w":  0.8,
+                         "h":  0.215,
+                         "radius":  14,
+                         "fill":  "#FFFFFFE6",
+                         "outline":  "#D9C4A0",
+                         "outline_width":  2,
+                         "id":  "rect-5"
+                     },
+                     {
+                         "type":  "text",
+                         "text":  "新  址：[新址]\n时  间：[营业时间]\n电  话：[联系电话]\n联系人：[联系人]",
+                         "x":  0.13,
+                         "y":  0.572,
+                         "w":  0.74,
+                         "max_width":  0.74,
+                         "size":  30,
+                         "font":  "微软雅黑",
+                         "color":  "#3B2E22",
+                         "align":  "left",
+                         "line_height":  1.85,
+                         "id":  "text-6"
+                     },
+                     {
+                         "type":  "text",
+                         "text":  "欢迎莅临新址，期待与您相见。",
+                         "x":  0.1,
+                         "y":  0.8,
+                         "w":  0.8,
+                         "size":  28,
+                         "font":  "微软雅黑",
+                         "color":  "#8C5A2B",
+                         "align":  "left",
+                         "id":  "text-7"
+                     },
+                     {
+                         "type":  "image",
+                         "src":  "logo.png",
+                         "x":  0.1,
+                         "y":  0.885,
+                         "h":  0.055,
+                         "anchor":  "lm",
+                         "id":  "logo",
+                         "fit":  "contain"
+                     },
+                     {
+                         "type":  "image",
+                         "src":  "qrcode.png",
+                         "x":  0.9,
+                         "y":  0.86,
+                         "h":  0.12,
+                         "anchor":  "rm",
+                         "id":  "qrcode",
+                         "fit":  "contain"
+                     },
+                     {
+                         "type":  "text",
+                         "text":  "[公司名称]",
+                         "x":  0.5,
+                         "y":  0.955,
+                         "w":  0.8,
+                         "size":  26,
+                         "font":  "微软雅黑",
+                         "color":  "#8C5A2B",
+                         "align":  "center",
+                         "id":  "text-10",
+                         "anchor":  "mt"
+                     }
+                 ],
+    "dpi":  96
+}

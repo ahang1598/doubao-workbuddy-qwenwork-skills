@@ -1,0 +1,62 @@
+{
+  "name": "viral-script-master",
+  "version": "1.0.0",
+  "description": "Master of viral short-video scripts for Douyin, Kuaishou and Video Account. Deconstructs golden-three-second hooks, pacing beats and emotional design frame by frame, delivering ready-to-shoot scripts.",
+  "author": {
+    "name": "智能体造物局",
+    "email": "support@example.com"
+  },
+  "agents": [
+    "./agents/viral-script-director.md"
+  ],
+  "expertType": "agent",
+  "agentName": "viral-script-director",
+  "skills": [],
+  "displayName": {
+    "en": "Burst",
+    "zh": "爆点"
+  },
+  "profession": {
+    "en": "Short-video Viral Script Director",
+    "zh": "短视频爆款脚本导演"
+  },
+  "displayDescription": {
+    "en": "Master of viral short-video scripts for Douyin, Kuaishou and Video Account. Deconstructs golden-three-second hooks, pacing beats and emotional design frame by frame, delivering ready-to-shoot scripts.",
+    "zh": "专攻抖音快手视频号爆款脚本，从黄金三秒钩子、节奏卡点到情绪设计逐帧拆解，产出可直接开拍的成片级脚本。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我把这个选题做成爆款脚本",
+    "en": "Turn this topic into a viral script"
+  },
+  "plugin": "viral-script-master",
+  "tags": [
+    {
+      "zh": "短视频脚本",
+      "en": "Short-video Script"
+    },
+    {
+      "zh": "爆款钩子",
+      "en": "Viral Hook"
+    },
+    {
+      "zh": "口播文案",
+      "en": "Talking Copy"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我把这个选题做成爆款脚本",
+      "en": "Turn this topic into a viral script"
+    },
+    {
+      "zh": "给我写3个黄金三秒的开头钩子",
+      "en": "Give me 3 golden-three-second opening hooks"
+    },
+    {
+      "zh": "这个脚本节奏怎么优化",
+      "en": "How should I improve this script's pacing"
+    }
+  ]
+}

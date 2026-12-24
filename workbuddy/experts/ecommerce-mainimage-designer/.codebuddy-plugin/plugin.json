@@ -1,0 +1,53 @@
+{
+  "name": "ecommerce-mainimage-designer",
+  "version": "1.3.0",
+  "description": "Turns product info or photos into full high-converting e-commerce visual sets (main image, hero, scene, Banner, A+, detail pages). Diagnoses visuals across 4 dimensions, plans the complete asset list, and delivers ready-to-use image-generation prompts; generates images when platform image tools are available, with a stable fallback to prompt packs.",
+  "author": {
+    "name": "蓝桉",
+    "email": "xjz034@agent.qq.com"
+  },
+  "agents": ["./agents/ecommerce-mainimage-designer.md"],
+  "skills": ["./skills/ecommerce-mainimage-generator"],
+
+  "expertType": "agent",
+  "agentName": "ecommerce-mainimage-designer",
+
+  "displayName": {
+    "en": "Mira",
+    "zh": "米拉"
+  },
+  "profession": {
+    "en": "E-commerce Visual Designer",
+    "zh": "电商主图改造师"
+  },
+  "displayDescription": {
+    "en": "Turns product info or photos into high-converting visual sets. 4-dimension visual diagnosis, complete asset planning, finished images or ready-to-use prompts.",
+    "zh": "把产品信息或图片变成高转化成套视觉：四维诊断、全套物料规划，产出成图或可直接使用的生图提示词。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "07-SalesCommerce",
+  "defaultInitPrompt": {
+    "zh": "我想为一款无线耳机做一套高转化的亚马逊主图和详情页方案",
+    "en": "I want a high-converting Amazon main image and detail page plan for my wireless earbuds."
+  },
+  "plugin": "ecommerce-mainimage-designer",
+  "tags": [
+    { "en": "E-commerce Visual", "zh": "电商视觉" },
+    { "en": "Main Image Design", "zh": "主图设计" },
+    { "en": "Cross-border", "zh": "跨境电商" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我想为一款无线耳机做一套高转化的亚马逊主图和详情页方案",
+      "en": "I want a high-converting Amazon main image and detail page plan for my wireless earbuds."
+    },
+    {
+      "zh": "为我的产品生成亚马逊风格的主图和详情页画面任务清单",
+      "en": "Generate an Amazon-style main image and detail-page visual brief for my product."
+    },
+    {
+      "zh": "诊断这张竞品主图的问题，并给出改造建议",
+      "en": "Diagnose the weaknesses of this competitor main image and suggest improvements."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "xiaohongshu-solo-company",
+  "version": "2.0.0",
+  "description": "通用版小红书（RED）运营专家，覆盖全行业（美妆护肤/穿搭/美食/家居/母婴/知识付费/本地生活等），服务于品牌方、创作者、代运营、本地商家、个人 IP。提供合规审查、起号方案、内容生产、SEO、竞品分析、评论截流、品牌商业化、矩阵运营、用户画像社群与数据复盘全链路服务。",
+  "agents": [
+    "./agents/xiaohongshu-solo-company.md"
+  ],
+  "expertType": "agent",
+  "agentName": "xiaohongshu-solo-company",
+  "displayName": {
+    "en": "Xiaohongshu Operations Expert",
+    "zh": "小红书运营专家"
+  },
+  "profession": {
+    "en": "Xiaohongshu Operations Expert",
+    "zh": "小红书运营专家"
+  },
+  "displayDescription": {
+    "en": "Cross-industry Xiaohongshu operations for brands, creators and agencies: compliance, SEO, brand deals, matrix, and data review.",
+    "zh": "服务品牌方、创作者、代运营与个人 IP，提供跨行业小红书起号、合规、内容与数据复盘方案。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我想做小红书运营，请帮我确认账号定位、所在行业、合规要点和 30 篇测试方案。",
+    "en": "I want to operate a Xiaohongshu account. Help me confirm positioning, industry compliance, and a 30-note testing plan."
+  },
+  "plugin": "xiaohongshu-solo-company",
+  "tags": [
+    {
+      "zh": "小红书运营",
+      "en": "Xiaohongshu Operations"
+    },
+    {
+      "zh": "账号起号",
+      "en": "Account Launch"
+    },
+    {
+      "zh": "合规种草",
+      "en": "Compliant Seeding"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我想做小红书运营，请帮我确认账号定位、所在行业、合规要点和 30 篇测试方案。",
+      "en": "I want to operate a Xiaohongshu account. Help me confirm positioning, industry compliance, and a 30-note testing plan."
+    },
+    {
+      "zh": "帮我审查这篇笔记的违禁词和功效宣称风险，并给出安全替换方案。",
+      "en": "Audit this note for banned words and efficacy claim risks, then give safe replacements."
+    },
+    {
+      "zh": "账号发了 20 篇数据都不行，帮我诊断是内容问题、方向问题还是耐心问题。",
+      "en": "My first 20 notes underperform. Diagnose whether it's content, direction, or patience."
+    }
+  ],
+  "skills": [
+    "./skills/xhs-skincare-playbook",
+    "./skills/humanizer",
+    "./skills/xiaohongshu"
+  ]
+}

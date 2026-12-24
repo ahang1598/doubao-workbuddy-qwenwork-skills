@@ -1,0 +1,15 @@
+{
+  "skill_name": "civil-case-filing-fee-calculation",
+  "skill_version": "1.1.0",
+  "description": "根据案件类型和诉讼请求金额，按《诉讼费用交纳办法》计算民事案件受理费",
+  "legal_domain": "民事诉讼",
+  "subdomain": "诉讼费用",
+  "jurisdiction": "中国大陆",
+  "language": "简体中文",
+  "task_type": "金额计算",
+  "target_user": "律师、当事人",
+  "risk_level": "medium",
+  "created_at": "2025-03-11",
+  "updated_at": "2026-07-24",
+  "scripts": ["fee_calculator.py"]
+}

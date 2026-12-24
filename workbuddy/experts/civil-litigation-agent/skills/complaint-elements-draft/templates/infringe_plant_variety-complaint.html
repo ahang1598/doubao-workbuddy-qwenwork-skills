@@ -1,0 +1,617 @@
+<h1 style="text-align: center;">民事起诉状</p>
+  <p style="text-align: center;">（侵害植物新品种权纠纷）</p>
+  <p><br></p>
+  <table>
+    <tr>
+      <th colspan="2" rowspan="1">
+        <p><span style="font-size:10.5px">说明：</span></p>
+        <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+        <p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p>
+        <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+        <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+        <p>4. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴 ;
+          需填写文字较多时，可根据实际对栏目进行扩容等。</p>
+        <p>★特别提示★</p>
+        <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+        <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+      </th>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="1">
+        <p><span style="font-size:15px">当事人信息</span></p>
+      </td>
+    </tr>
+    <!-- {{#each plaintiffs}} -->
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>原告</p>
+        <p>（自然人）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>姓名：${name}</p>
+        <p>性别：男${gender_male}□ 女${gender_female}□</p>
+        <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+        <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+        <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+        <p>证件类型：${id_type} 证件号码：${id_number}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>原告</p>
+        <p>（法人、非法人组织）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>名称：${legal_entity_name}</p>
+        <p>住所地（主要办事机构所在地）：${entity_address} 注册地 / 登记地：${reg_address}</p>
+        <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+        <p>统一社会信用代码：${uscc}</p>
+        <p>类型：有限责任公司${type_llc_checked}□ 股份有限公司${type_jsc_checked}□ 其他企业法人${type_other_enterprise_checked}□</p>
+        <p>事业单位${type_institution_checked}□ 社会团体${type_association_checked}□ 基金会${type_foundation_checked}□
+          社会服务机构${type_service_org_checked}□ 机关法人${type_gov_org_checked}□ 农村集体经济组织法人${type_rural_collective_checked}□
+        </p>
+        <p>城镇农村的合作经济组织法人${type_coop_org_checked}□ 基层群众性自治组织法人${type_grassroots_checked}□</p>
+        <p>个人独资企业${type_sole_proprietorship_checked}□ 合伙企业${type_partnership_checked}□
+          不具有法人资格的专业服务机构${type_professional_firm_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>原告</p>
+        <p>（法人、非法人组织）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>所有制性质：国有${own_state_owned_checked}□（控股${own_holding_checked}□ 参股${own_shareholder_checked}□)
+          民营${own_private_checked}□ 其他<u>${own_other}</u><u>${own_other_extra}</u> 如不具有以下情况，可不填：</p>
+        <p>外资情况${foreign_has_checked}□：中外合资经营企业${foreign_joint_venture_checked}□ 中外合作经营企业${foreign_cooperative_checked}□
+          外商独资企业${foreign_wholly_foreign_checked}□ 其他形式${foreign_other_checked}□ <u>${foreign_detail}</u></p>
+        <p>出资方：${investor}</p>
+        <p>份额构成：${share_composition}</p>
+        <p>上市公司${is_listed_checked}□ ：上市所在交易所：${listed_exchange} 专精特新中小企业${is_specialized_sme_checked}□</p>
+      </td>
+    </tr>
+    <!-- {{/each}} -->
+    <!-- {{#each agents_lawyer}} -->
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p>委托诉讼代理人</p>
+        <p>（律师）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${has_agent_checked}□</p>
+        <p>姓名：${name}</p>
+        <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+        <p>代理权限：一般授权${auth_general_checked}□ 特别授权${auth_special_checked}□ <u>${auth_extra1} </u><u>${auth_extra2} </u>
+        </p>
+        <p>无${no_agent_checked}□</p>
+      </td>
+    </tr>
+    <!-- {{/each}} -->
+    <!-- {{#each agents_other}} -->
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>委托诉讼代理人</p>
+        <p>（其他）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${has_agent_checked}□</p>
+        <p>姓名：${name}</p>
+        <p>性别：男${gender_male}□ 女${gender_female}□</p>
+        <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+        <p>单位：${unit} 职务：${duty}（员工担任代理人需写明部门）</p>
+        <p>联系电话：${phone}</p>
+        <p>与原告关系（近亲属担任委托诉讼代理人）：${relation_with_plaintiff}</p>
+        <p>推荐单位（当事人所在社区、单位以及有关社会团体推荐的公民担任 委托诉讼代理人）：${recommend_unit}</p>
+        <p>代理权限：一般授权${auth_general_checked}□ 特别授权${auth_special_checked}□ <u>${auth_extra1} </u><u>${auth_extra2} </u>
+        </p>
+        <p>无${no_agent_checked}□</p>
+      </td>
+    </tr>
+    <!-- {{/each}} -->
+    <!-- {{#each defendants}} -->
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>被告</p>
+        <p>（自然人）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>姓名：${name}</p>
+        <p>性别：男${gender_male}□ 女${gender_female}□</p>
+        <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+        <p>工作单位：${work_unit} 联务：${duty} 联系电话：${phone}</p>
+        <p>住所地（户籍所在地）：${address}</p>
+        <p>经常居住地：${residence}</p>
+        <p>证件类型：${id_type}</p>
+        <p>证件号码：${id_number}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>被告</p>
+        <p>（法人、非法人组织）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>名称：${legal_entity_name}</p>
+        <p>住所地（主要办事机构所在地）：${entity_address} 注册地 / 登记地：${reg_address}</p>
+        <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+        <p>统一社会信用代码：${uscc}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>被告</p>
+        <p>（法人、非法人组织）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>类型：有限责任公司${type_llc_checked}□ 股份有限公司${type_jsc_checked}□ 其他企业法人${type_other_enterprise_checked}□</p>
+        <p>事业单位${type_institution_checked}□ 社会团体${type_association_checked}□ 基金会${type_foundation_checked}□
+          社会服务机构${type_service_org_checked}□ 机关法人${type_gov_org_checked}□ 农村集体经济组织法人${type_rural_collective_checked}□
+        </p>
+        <p>城镇农村的合作经济组织法人${type_coop_org_checked}□ 基层群众性自治组织法人${type_grassroots_checked}□</p>
+        <p>个人独资企业${type_sole_proprietorship_checked}□ 合伙企业${type_partnership_checked}□
+          不具有法人资格的专业服务机构${type_professional_firm_checked}□</p>
+        <p>所有制性质：国有${own_state_owned_checked}□（控股${own_holding_checked}□ 参股${own_shareholder_checked}□)
+          民营${own_private_checked}□ 其他<u>${own_other}</u><u>${own_other_extra}</u> 如不具有以下情况，可不填：</p>
+        <p>外资情况${foreign_has_checked}□：中外合资经营企业${foreign_joint_venture_checked}□ 中外合作经营企业${foreign_cooperative_checked}□
+          外商独资企业${foreign_wholly_foreign_checked}□ 其他形式${foreign_other_checked}□ <u>${foreign_detail}</u></p>
+        <p>出资方：${investor}</p>
+        <p>份额构成：${share_composition}</p>
+        <p>上市公司${is_listed_checked}□ ：上市所在交易所：${listed_exchange} 专精特新中小企业${is_specialized_sme_checked}□</p>
+      </td>
+    </tr>
+    <!-- {{/each}} -->
+    <!-- {{#each third_parties}} -->
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>第三人     （自然人）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>姓名：${name}</p>
+        <p>性别：男${gender_male}□ 女${gender_female}□</p>
+        <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+        <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+        <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+        <p>证件类型：${id_type} 证件号码：${id_number}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>第三人</p>
+        <p>（法人、非法人组织）</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>名称：${legal_entity_name}</p>
+        <p>住所地（主要办事机构所在地）：${entity_address} 注册地 / 登记地：${reg_address}</p>
+        <p>法定代表人 / 负责人：${legal_rep} 联系电话：${legal_rep_phone}</p>
+        <p>统一社会信用代码：${uscc}</p>
+        <p>类型：有限责任公司${type_llc_checked}□ 股份有限公司${type_jsc_checked}□ 其他企业法人${type_other_enterprise_checked}□</p>
+        <p>事业单位${type_institution_checked}□ 社会团体${type_association_checked}□ 基金会${type_foundation_checked}□
+          社会服务机构${type_service_org_checked}□ 机关法人${type_gov_org_checked}□ 农村集体经济组织法人${type_rural_collective_checked}□
+        </p>
+        <p>城镇农村的合作经济组织法人${type_coop_org_checked}□ 基层群众性自治组织法人${type_grassroots_checked}□</p>
+        <p>个人独资企业${type_sole_proprietorship_checked}□ 合伙企业${type_partnership_checked}□
+          不具有法人资格的专业服务机构${type_professional_firm_checked}□</p>
+        <p>所有制性质：国有${own_state_owned_checked}□（控股${own_holding_checked}□ 参股${own_shareholder_checked}□)
+          民营${own_private_checked}□ 其他<u>${own_other}</u><u>${own_other_extra}</u> 如不具有以下情况，可不填：</p>
+        <p>外资情况${foreign_has_checked}□：中外合资经营企业${foreign_joint_venture_checked}□ 中外合作经营企业${foreign_cooperative_checked}□
+          外商独资企业${foreign_wholly_foreign_checked}□ 其他形式${foreign_other_checked}□ <u>${foreign_detail}</u></p>
+        <p>出资方：${investor}</p>
+        <p>份额构成：${share_composition}</p>
+        <p>上市公司${is_listed_checked}□ ：上市所在交易所：${listed_exchange} 专精特新中小企业${is_specialized_sme_checked}□</p>
+      </td>
+    </tr>
+    <!-- {{/each}} -->
+    <tr>
+      <td colspan="2" rowspan="1">
+        <p><span style="font-size:15px">诉讼请求</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="1">
+        <p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span
+            style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>1. 停止侵害</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${stop_infringe_has_checked}□ 内容：${stop_infringe_content}（简述停止侵权主体以及相应停止侵权方式、内容、范围等）</p>
+        <p>无${stop_infringe_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>2. 赔偿经济损失</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${econ_has_checked}□ 经济损失${econ_total_amount} 元</p>
+        <p>是否包含惩罚性赔偿：包含${punitive_include_checked}□, 计算方法：基数${punitive_base_amount} 元 ×（1+ 惩罚性赔偿倍数${punitive_multiplier}
+          ）</p>
+        <p>不包含${punitive_not_include_checked}□</p>
+        <p>无${econ_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>3. 赔偿维权合理开支</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${expense_has_checked}□ 律师费${expense_lawyer_fee} 元 凭证：有${expense_lawyer_voucher_yes_checked}□
+          无${expense_lawyer_voucher_no_checked}□</p>
+        <p>公证费${expense_notary_fee} 元 凭证：有${expense_notary_voucher_yes_checked}□ 无${expense_notary_voucher_no_checked}□
+        </p>
+        <p>差旅费${expense_travel_fee} 元 凭证：有${expense_travel_voucher_yes_checked}□ 无${expense_travel_voucher_no_checked}□
+        </p>
+        <p>其他费用${expense_other_fee} 元 凭证：有${expense_other_voucher_yes_checked}□ 无${expense_other_voucher_no_checked}□
+        </p>
+        <p>无${expense_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>4. 连带责任</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${joint_has_checked}□ 内容：${joint_content}</p>
+        <p>无${joint_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>5. 非金钱给付义务迟延履行金</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${delay_penalty_has_checked}□ 内容：${delay_penalty_content}</p>
+        <p>无${delay_penalty_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>6. 是否主张诉讼费用</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${litigation_costs_has_checked}□ 内容：${litigation_costs_content}</p>
+        <p>无${litigation_costs_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>7. 其他请求</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${other_request_has_checked}□ 内容：${other_request_content}</p>
+        <p>无${other_request_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="1">
+        <p><span style="font-size:15px">约定管辖和诉前保全</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>1. 有无仲裁、法院管辖约定</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>有${jurisdiction_has_checked}□ 合同条款及内容：${jurisdiction_clause}</p>
+        <p>无${jurisdiction_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>2. 是否已经诉前保全</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>是${preservation_yes_checked}□ 保全法院：${preservation_court} 保全时间：${preservation_time}</p>
+        <p>保全案号：${preservation_case_no}</p>
+        <p>否${preservation_no_checked}□</p>
+        <p>（如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="1">
+        <p><span style="font-size:15px">涉外及涉港澳台</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>1. 是否涉外</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>是${foreign_yes_checked}□ 涉及国家：${involved_countries}</p>
+        <p>否${foreign_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>2. 是否涉港澳台</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>是${hmt_yes_checked}□ 涉港${hmt_hk_checked}□ 涉澳${hmt_macau_checked}□ 涉台${hmt_taiwan_checked}□</p>
+        <p>否${hmt_no_checked}□</p>
+      </td>
+    </tr>
+  </table>
+
+  <p><br></p>
+
+  <table>
+    <tr>
+      <th colspan="4" rowspan="1">
+        <p><span style="font-size:15px">事实与理由</span></p>
+      </th>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span
+            style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>1. 原告主体情况</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>品种权人${is_variety_owner_checked}□：原始取得${acq_original_checked}□ 继受取得${acq_transfer_checked}□</p>
+        <p>是否存在共有权人：是${has_co_owners_checked}□（共有权人是否明确表示同意起诉： 是${co_owners_consent_checked}□
+          否${co_owners_disagree_checked}□)</p>
+        <p>否${has_no_co_owners_checked}□
+          利害关系人${is_interested_party_checked}□：被许可人${is_licensee_checked}□：品种权人：${variety_owner_name}</p>
+        <p>获得许可时间：${license_time} 许可期限：${license_term}</p>
+        <p>（1）品种权独占实施被许可人${license_exclusive_checked}□</p>
+        <p>（2）品种权排他实施被许可人${license_exclusive_licensor_checked}□：和品种权 人共同起诉${license_joint_with_owner_checked}□
+          单独起诉${license_alone_checked}□（品种权人明确表 示不起诉${owner_declined_to_sue_checked}□）□</p>
+        <p>（3）品种权普通实施被许可人${license_nonexclusive_checked}□：和品种权 人共同起诉${license_joint_with_owner2_checked}□
+          单独起诉${license_alone2_checked}□（品种权人书面授 权单独起诉${owner_authorized_alone_sue_checked}□）□</p>
+        <p>其他利害关系人${other_interested_party_checked}□ 具体情形：${other_interested_party_detail}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>2. 权利基础状况</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>品种权号：${variety_right_no} 品种名称：${variety_name}</p>
+        <p>初步审查合格公告日：${preliminary_exam_date} 授予品种权日：${grant_date}</p>
+        <p>效力状态：有效${validity_effective_checked}□ 无效${validity_invalid_checked}□ 终止${validity_terminated_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>3. 被诉侵权行为</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>侵权产品：${infringing_product}（写明产品名称等）</p>
+        <p>侵权行为方式：${infringement_methods}（具体写明系生产、繁殖和为繁殖而进行处理、许诺销售、 销售、进口、出口以及为实施上述行为储存该授权品种的繁殖材料，为商
+          业目的将该授权品种的繁殖材料重复使用于生产另一品种的繁殖材料等行 为方式中的哪些行为）</p>
+        <p>侵权行为期间：${infringement_period}</p>
+        <p>被诉侵权行为具体情形：${specific_circumstances}（写明发现方式、渠道）</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>4. 共同侵权</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>有${joint_infringe_has_checked}□ 主要事实与理由：${joint_main_facts}（一并写明共同侵权主体之间是否存在关联关系）</p>
+        <p>无${joint_infringe_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>5. 侵权产品检测</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>检测时间：${testing_time} 检测机构：${testing_institution} 检测方法：${testing_method}</p>
+        <p>检验报告编号：${test_report_no}</p>
+        <p>检验报告结论：${test_report_conclusion}（概述）</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>6. 其他</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>有${other_facts_has_checked}□ 内容：${other_facts_content}</p>
+        <p>无${other_facts_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p><span style="font-size:15px">责任承担</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>1. 停止侵害</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>被告应当立即停止侵害。具体主张：${stop_infringe_detail}（一并说明本案诉讼期间被诉侵权行为是否仍在进行）</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1"><p>2. 赔偿责任</p></td>
+      <td colspan="1" rowspan="1">
+        <p>补偿性赔偿： 原告受损${comp_loss_checked}□</p>
+        <p>被告获利${comp_profit_checked}□</p>
+        <p>许可使用费${comp_license_checked}□</p>
+        <p>（基数： 法定赔偿${comp_statutory_checked}□</p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>${comp_loss_amount}元。选择：${comp_profit_amount}元</p>
+        <p>${comp_license_fee_amount}元</p>
+        <p>${comp_statutory_base_amount}元，倍数：${comp_statutory_multiplier} ）</p>
+        <p>${comp_statutory_total_amount}元</p>
+        <p>${calculation_reference}</p>
+        <p><span style="font-size:10.5px">【以被告获利计算经济损失示例：</span>
+        <p><span style="font-size:10.5px">侵权期间：…</span><span style="font-size:10.5px"> </span><span
+            style="font-size:10.5px">…，销售数量：…</span><span style="font-size:10.5px"> </span><span
+            style="font-size:10.5px">…，</span></p>
+        <p><span style="font-size:10.5px">销售被诉侵权产品利润计算方法</span><span style="font-size:10.5px">：（</span><span
+            style="font-size:10.5px">写明</span><span style="font-size:10.5px"> </span><span
+            style="font-size:10.5px">利润类型，如营业利润、销售利润等）】</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1"><p>2. 赔偿责任</p></td>
+      <td colspan="1" rowspan="1">
+        <p>惩罚性赔偿：${resp_punitive_amount} 元 （基数：${resp_punitive_base} 元， 倍数：${resp_punitive_multiplier} ）</p>
+        <p><span style="font-size:10.5px">（如不主张，可不填）</span></p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p><br></p>
+        <p>（1）侵权故意有关事实与理由：${intentional_facts}</p>
+        <p>（2）情节严重有关事实与理由：${serious_circumstances_facts}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1"><p>2. 赔偿责任</p></td>
+      <td colspan="1" rowspan="1">
+        <p>维权合理开支：${resp_expense_total} 元。包括： 律师费${resp_lawyer_fee_checked}□ ${resp_lawyer_fee_amount}元</p>
+        <p>公证费${resp_notary_fee_checked}□ ${resp_notary_fee_amount}元</p>
+        <p>差旅费${resp_travel_fee_checked}□ ${resp_travel_fee_amount}元</p>
+        <p>其他费用${resp_other_fee_checked}□ ${resp_other_fee_amount}元</p>
+        <p><span style="font-size:10.5px">（如不主张，可不填）</span></p>
+      </td>
+      <td colspan="1" rowspan="1">
+        <p>事实与理由：${expense_facts_and_reasons}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>3. 连带责任</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>有${resp_joint_has_checked}□ 内容：${resp_joint_content}被告一 ××、被告二 ×× 构成共同侵权，应当连带赔偿原告 经济损失 × 元、维权合理开支 × 元。具体理由： …
+          …</p>
+        <p>无${resp_joint_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>4. 其他责任</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>有${resp_other_has_checked}□ 内容：${resp_other_content}</p>
+        <p>无${resp_other_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>5. 法律依据</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>${legal_basis}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p><span style="font-size:15px">关联案件 / 程序情况</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p>有${related_has_checked}□（详见附件 2 关联案件信息表）</p>
+        <p>× 次植物新品种确权行政程序。具体情况：${admin_procedure_details}截至目前，涉案品种经 × 次确权行政程序。（概述 确权行政程序情况）</p>
+        <p>× 件植物新品种侵权民事案件。具体情况：${civil_infringement_details}
+          × 件植物新品种权属民事案件。具体情况：${civil_ownership_details} ×
+          件其他关联案件。具体情况：${other_related_details}</p>
+        <p>无${related_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p><span style="font-size:15px">其他需要说明的情况</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p>具体情况：${other_note_content}</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p><span style="font-size:15px">附件</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p>1. 原告证据</p>
+        <p>2. 关联案件信息表（参照发明专利侵权民事起诉状后附表）</p>
+        <p>……</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" rowspan="1">
+        <p><span style="font-size:15px">对纠纷解决方式的意愿</span></p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>是否了解调解作为非诉 讼纠纷解决方式，能 及时、高效、低成本、 不伤和气地解决纠纷</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>了解${med_understand_yes_checked}□ 不了解${med_understand_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p>是否了解先行调解解决纠纷的好处</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审理、执行周期相对较长。</p>
+        <p>了解${med_benefit1_yes_checked}□ 不了解${med_benefit1_no_checked}□</p>
+        <p>2. 选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。</p>
+        <p>了解${med_benefit2_yes_checked}□ 不了解${med_benefit2_no_checked}□</p>
+        <p>3. 首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。</p>
+        <p>了解${med_benefit3_yes_checked}□ 不了解${med_benefit3_no_checked}□</p>
+        <p>4. 依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经当事人同意不得公开。</p>
+        <p>了解${med_benefit4_yes_checked}□ 不了解${med_benefit4_no_checked}□</p>
+        <p>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有强制执行效力。</p>
+        <p>了解${med_benefit5_yes_checked}□ 不了解${med_benefit5_no_checked}□</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1">
+        <p><br></p>
+        <p>是否考虑先行调解</p>
+      </td>
+      <td colspan="3" rowspan="1">
+        <p>是${med_consider_yes_checked}□ 否${med_consider_no_checked}□</p>
+        <p>暂不确定，想要了解更多内容${med_consider_unsure_checked}□</p>
+      </td>
+    </tr>
+  </table>
+  <p><span style="font-size:15px">具状人（签字、盖章</span><span style="font-size:15px">）：</span><span style="font-size:15px">
+    </span><span style="font-size:15px">日期：</span></p>
+  <p><br></p>
+  <p><span style="font-size:18px">附件</span></p>
+  <p><span style="font-size:18px">原告证据目录</span></p>
+  <p><br></p>
+  <table>
+    <tr><td>编号</td><td>页码　证据名称　证据来源　拟证明事项</td></tr>
+    <tr><td colspan="2">1. 权利基础证据</td></tr>
+    <tr><td>1-1</td><td>品种权证书</td></tr>
+    <tr><td>1-2</td><td>涉案品种有关确权行政决定、裁判文书</td></tr>
+    <tr><td>1-3</td><td></td></tr>
+    <tr><td colspan="2">2. 被诉侵权行为证据</td></tr>
+    <tr><td>2-1</td><td>被诉侵权种子实物或者录像</td></tr>
+    <tr><td>2-2</td><td>被诉侵权种子图片</td></tr>
+    <tr><td>2-3</td><td>检测报告</td></tr>
+    <tr><td>2-4</td><td>被告侵权行为方式证据</td></tr>
+    <tr><td colspan="2">3. 责任承担证据</td></tr>
+    <tr><td>3-1</td><td>被告侵权期间证据</td></tr>
+    <tr><td>3-2</td><td>被告财务报表（如无，可不交）</td></tr>
+    <tr><td colspan="2">4. 其他证据</td></tr>
+    <tr><td>4-1</td><td></td></tr>
+    <tr><td>4-2</td><td></td></tr>
+  </table>
+  <p><span style="font-size:15px">提交人：</span></p>
+  <p><span style="font-size:15px">提交时间：</span></p>
+  <p><br></p>

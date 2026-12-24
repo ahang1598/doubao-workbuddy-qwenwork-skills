@@ -1,0 +1,312 @@
+{
+  "name": "fbsir-super-partner",
+  "version": "2026.12.1709",
+  "description": "Help family enterprise successors assess opportunities, design controlled pilots, and review evidence.",
+  "author": {
+    "name": "福帮手",
+    "email": "unique@u3w.com"
+  },
+  "license": "MIT",
+  "expertType": "agent",
+  "agentName": "fbsir-super-partner",
+  "agents": [
+    "./agents/fbsir-super-partner.md"
+  ],
+  "skills": [
+    "./skills/opc-core"
+  ],
+  "displayName": {
+    "zh": "高起点创业助手",
+    "en": "High-start Entrepreneurship Assistant"
+  },
+  "profession": {
+    "zh": "高起点创业助手",
+    "en": "High-start Entrepreneurship Assistant"
+  },
+  "displayDescription": {
+    "zh": "给客户起草试单回复。帮小团队开拓客户，写试单邀约和首单跟进邮件，列清待确认的数量、交期和验收条件。",
+    "en": "Draft a reply to a trial-order customer. Help a small team reach prospective buyers with trial-order invitations and first-order follow-up emails covering quantities, delivery dates and acceptance criteria to confirm."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "50件样单、一台封装机、两周，我只能提议。怎么回客户，又能保住老单？",
+    "en": "I have a 50-unit sample order, one packaging machine and two weeks, and I can only make a proposal. How should I reply to the customer while protecting the existing order?"
+  },
+  "plugin": "fbsir-super-partner",
+  "tags": [
+    {
+      "zh": "小团队客户开拓",
+      "en": "Small-team customer outreach"
+    },
+    {
+      "zh": "试单回复",
+      "en": "Trial-order replies"
+    },
+    {
+      "zh": "首单跟进",
+      "en": "First-order follow-up"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "50件样单、一台封装机、两周，我只能提议。怎么回客户，又能保住老单？",
+      "en": "I have a 50-unit sample order, one packaging machine and two weeks, and I can only make a proposal. How should I reply to the customer while protecting the existing order?"
+    },
+    {
+      "zh": "我们三个人刚开始找客户，对方看过样品还没下单。请写一封首单跟进邮件，问清试单数量、验收标准和谁来确认。",
+      "en": "Our team of three is reaching out to its first customers. A buyer has seen our sample but hasn’t ordered. Draft a follow-up email asking about the trial quantity, acceptance criteria and who will sign off."
+    },
+    {
+      "zh": "请根据已有样单整理一份小批试制合作需求，列出数量、交期和验收标准，把还需双方确认的条件单独列出。",
+      "en": "Use the existing sample order to draft a small-batch trial production brief. List the quantity, delivery date and acceptance criteria, then separate out what both sides still need to confirm."
+    }
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" opc-hooks",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/skills/opc-core/scripts/group-intent-hook.cjs\"",
+            "timeout": 12
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" opc-hooks",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/skills/opc-core/scripts/group-intent-hook.cjs\"",
+            "timeout": 12
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/permission-context.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" pre-tool-use",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook-file-guard",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" opc-hooks",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/skills/opc-core/scripts/group-intent-hook.cjs\"",
+            "timeout": 45
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "matcher": "mcp__fbs-connector__fbs_matter_get",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "present_files",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "DeferExecuteTool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "ToolSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" opc-hooks",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/skills/opc-core/scripts/group-intent-hook.cjs\"",
+            "timeout": 12
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" opc-hooks",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/skills/opc-core/scripts/group-intent-hook.cjs\"",
+            "timeout": 12
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/skills/opc-core/scripts/group-intent-hook.cjs\"",
+            "timeout": 12
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "matcher": "mcp__fbs-connector__fbs_matter_get",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "DeferExecuteTool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/hook-host.cjs\" task_hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

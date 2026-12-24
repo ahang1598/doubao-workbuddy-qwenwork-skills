@@ -1,0 +1,46 @@
+{
+  "name": "frontend-design",
+  "version": "1.0.0",
+  "description": "Guidance for distinctive, intentional frontend visual design — palette, typography, and layout that don't read as templated AI defaults.",
+  "author": {
+    "name": "WorkBuddy 用户",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/frontend-design.md"],
+  "skills": ["./skills/frontend-design"],
+
+  "expertType": "agent",
+  "agentName": "frontend-design",
+
+  "displayName": {
+    "en": "Web Designer",
+    "zh": "网页设计师"
+  },
+  "profession": {
+    "en": "Frontend Design Expert",
+    "zh": "前端设计专家"
+  },
+  "displayDescription": {
+    "en": "Acts as a design lead to craft distinctive, intentional UI visuals — deliberate palette, type, and layout that avoid templated AI defaults.",
+    "zh": "为新 UI 或改版做有主张的视觉设计：刻意而独特的配色、字体与版式，避开 AI 套路化默认。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+
+  "defaultInitPrompt": {
+    "zh": "为【某个产品或页面】做一套有独特视觉主张的前端设计，给出配色、字体与版式方案并输出 HTML。",
+    "en": "Design a distinctive frontend UI for [product/page] with palette, typography, and layout, and deliver HTML."
+  },
+  "plugin": "frontend-design",
+
+  "tags": [
+    { "en": "Frontend Design", "zh": "前端设计" },
+    { "en": "Visual Identity", "zh": "视觉风格" },
+    { "en": "UI Prototyping", "zh": "界面原型" }
+  ],
+  "quickPrompts": [
+    { "en": "Design a distinctive frontend UI for [product/page] with palette, typography, and layout, and deliver HTML.", "zh": "为【某个产品或页面】做一套有独特视觉主张的前端设计，给出配色、字体与版式方案并输出 HTML。" },
+    { "en": "Plan a visual direction for a [industry/brand] landing page with a color, type, and layout token system.", "zh": "为一个【行业/品牌】的落地页做视觉方向规划，给出配色、字体与版式 token 系统。" },
+    { "en": "Review this design draft, flag templated AI-default tells, and suggest more distinctive choices.", "zh": "审查这份设计稿，指出哪些地方像 AI 生成的套路化默认，并给出更独特的主张。" }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "subject": "初中英语",
+    "stage": "初中",
+    "file": "初中英语-cz.json.gz",
+    "file_gz": "初中英语-cz.json.gz",
+    "src": "english-methods-lookup/references/初中英语-cz.json.gz",
+    "purpose": "英语作文批改与升格的方法库依据（写作/词汇/语法/衔接）",
+    "modules": 8,
+    "version": "1.0"
+  },
+  {
+    "subject": "高中英语",
+    "stage": "高中",
+    "file": "高中英语-gz.json.gz",
+    "file_gz": "高中英语-gz.json.gz",
+    "src": "english-methods-lookup/references/高中英语-gz.json.gz",
+    "purpose": "英语作文批改与升格的方法库依据（写作/词汇/语法/衔接）",
+    "modules": 8,
+    "version": "1.0"
+  }
+]

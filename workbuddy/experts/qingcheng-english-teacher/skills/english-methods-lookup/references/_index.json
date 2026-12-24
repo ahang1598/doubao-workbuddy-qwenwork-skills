@@ -1,0 +1,22 @@
+[
+  {
+    "subject": "初中英语",
+    "stage": "初中",
+    "file": "初中英语-cz.json.gz",
+    "file_gz": "初中英语-cz.json.gz",
+    "src": "english-methods-lookup/references/初中英语-cz.json.gz",
+    "modules": 11,
+    "methods": 84,
+    "version": "2.0"
+  },
+  {
+    "subject": "高中英语",
+    "stage": "高中",
+    "file": "高中英语-gz.json.gz",
+    "file_gz": "高中英语-gz.json.gz",
+    "src": "english-methods-lookup/references/高中英语-gz.json.gz",
+    "modules": 11,
+    "methods": 69,
+    "version": "2.0"
+  }
+]

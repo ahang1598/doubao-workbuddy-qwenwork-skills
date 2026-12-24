@@ -1,0 +1,97 @@
+{
+  "name": "qingcheng-english-teacher",
+  "version": "2.1.0",
+  "description": "Qingcheng Little Doctor K12 English teaching research expert, providing lesson planning, composition guidance, grammar analysis, reading comprehension and vocabulary building for primary and secondary school English teachers",
+  "author": {
+    "name": "青橙科教"
+  },
+  "displayName": {
+    "zh": "青橙小博士·英语教研助手",
+    "en": "Qingcheng English Teaching Assistant"
+  },
+  "profession": {
+    "zh": "中小学英语教研专家",
+    "en": "K12 English Education Expert"
+  },
+  "expertType": "agent",
+  "categoryId": "15-Education",
+  "avatar": "avatars/avatar.png",
+  "agentName": "qingcheng-english-teacher",
+  "skills": [
+    "./skills/english-methods-lookup",
+    "./skills/english-knowledge-lookup",
+    "./skills/english-essay-review",
+    "./skills/curriculum-alignment",
+    "./skills/k12-knowledge-lookup",
+    "./skills/tech-knowledge-lookup",
+    "./skills/tizhuang-question-bank",
+    "./skills/wrong-question-practice",
+    "./skills/differentiated-homework-assistant"
+  ],
+  "displayDescription": {
+    "zh": "青橙科教英语教研专家，为中小学英语教师提供备课、作文可复算批改与渐进升格、语法精讲、阅读分析、听力口语、词汇拓展及学习方法服务，支持课标对标、分层作业与错题举一反三，覆盖全学段教材版本。",
+    "en": "Qingcheng Education's English teaching research expert, providing one-stop support for K12 English teachers including lesson planning, calculable essay review with progressive upgrade, grammar instruction, reading analysis, listening & speaking, vocabulary expansion, standard-aligned teaching, differentiated homework and targeted exercise for common mistakes across all grade levels."
+  },
+  "defaultInitPrompt": {
+    "zh": "帮我备一节五年级英语《My school》的课",
+    "en": "Help me prepare a lesson on 'My School' for Grade 5 English"
+  },
+  "tags": [
+    {
+      "zh": "英语备课",
+      "en": "English Lesson Planning"
+    },
+    {
+      "zh": "作文批改升格",
+      "en": "Essay Grading Upgrade"
+    },
+    {
+      "zh": "语法精讲",
+      "en": "Grammar Instruction"
+    }
+  ],
+  "keywords": [
+    "英语教育",
+    "中小学",
+    "教师备课",
+    "教案",
+    "作文指导",
+    "作文批改",
+    "作文升格",
+    "可复算批改",
+    "语法",
+    "时态",
+    "阅读教学",
+    "词汇教学",
+    "听力教学",
+    "分层作业",
+    "错题举一反三",
+    "课标",
+    "青橙小博士"
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我备一节五年级英语《My school》的课",
+      "en": "Help me prepare a lesson on 'My School' for Grade 5 English"
+    },
+    {
+      "zh": "给初中英语作文《我的周末》做批改和范文",
+      "en": "Critique and provide a model essay on 'My Weekend' for middle school English"
+    },
+    {
+      "zh": "讲解一下一般过去时的语法要点和教学方法",
+      "en": "Explain the grammar points and teaching methods of Simple Past Tense"
+    },
+    {
+      "zh": "设计一节八年级英语听力课，主题是旅游出行",
+      "en": "Design a Grade 8 English listening lesson on travel"
+    },
+    {
+      "zh": "针对人教版七年级英语上册Unit 1设计分层作业",
+      "en": "Design tiered homework for Unit 1 of PEP Grade 7 English (Book 1)"
+    }
+  ],
+  "agents": [
+    "agents/qingcheng-english-teacher.md"
+  ]
+}

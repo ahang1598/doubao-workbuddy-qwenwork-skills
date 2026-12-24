@@ -1,0 +1,6 @@
+# Python >= 3.10. Optional full-function profile; install only with permission.
+# Playwright also needs an installed Chromium, Chrome or Edge.
+playwright>=1.51,<2
+Pillow>=10.2,<14
+# Non-Python: curl for network access; esbuild 0.24.2 for ES-module bundling.
+# Node is optional: JS syntax checks during static-only validation.

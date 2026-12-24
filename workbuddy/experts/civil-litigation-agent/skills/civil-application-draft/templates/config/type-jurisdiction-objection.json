@@ -1,0 +1,157 @@
+{
+  "type_id": "T9",
+  "type_name": "管辖权异议申请书",
+  "risk_level": "L2",
+  "title_override": "异议书",
+  "applicant_role_override": "defendant_as_applicant",
+  "components": {
+    "required": ["titleBlock", "partyBlock", "caseContextBlock", "reliefBlock", "proceduralBasisBlock", "factReasoningBlock", "closingBlock"],
+    "optional": ["evidenceSupportBlock"],
+    "family": "procedure_objection",
+    "special": {"title_override": "异议书"}
+  },
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "proposed_court",
+    "objection_reasons"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "请求将贵院受理的（{case_number}）{case_type}一案移送{proposed_court}审理。",
+  "narrative_logic": [
+    "0. 程序性前提陈述（收到起诉状副本日期、答辩期截止日、本异议在答辩期内提出）",
+    "1. 案件受理情况（案号、案由、当事人——当事人须使用全称）",
+    "2. 管辖连结点分析（当事人住所地/合同履行地/侵权行为地等）",
+    "3. 原告选择本院管辖的不当之处（无法定或约定管辖依据）",
+    "4. 提议移送的有管辖权法院及其依据（法定管辖/协议管辖——如有协议管辖条款须摘引原文）",
+    "5. 法律依据引用（民诉法相关管辖条款，以[序号]标注，文末附法条索引）"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第三十七条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "primary_basis": true,
+      "applicability_note": "核心依据——移送管辖，法院发现不属于本院管辖时的处理"
+    },
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第一百三十条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "管辖权异议提出期限、审查程序、移送/驳回裁定"
+    },
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第三十五条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "协议管辖——合同或者其他财产权益纠纷的当事人可以书面协议选择管辖法院"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》第三十五条",
+      "confidence": "medium",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "约定管辖——协议管辖的效力认定"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》第三十六条",
+      "confidence": "medium",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "协议管辖无效情形"
+    }
+  ],
+  "misuse_warnings": [
+    {"article": "《中华人民共和国民事诉讼法》（2023修正）第三十七条", "note": "第37条为协议管辖条款，是管辖约定的依据，不是管辖权异议的直接提出依据；提出异议应引用第130条"}
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "答辩期间提出",
+      "deadline_rule": "收到起诉状副本之日起15日内（简易程序另有规定）",
+      "consequence": "逾期提出视为放弃管辖异议权利"
+    },
+    {
+      "constraint": "未应诉答辩",
+      "deadline_rule": "未应诉答辩且未提出反诉",
+      "consequence": "应诉答辩视为接受管辖（违反级别/专属管辖除外）"
+    }
+  ],
+  "hard_reject_conditions": [
+    {
+      "condition": "答辩期间已届满且未提交答辩状",
+      "response": "驳回生成请求，提示已丧失管辖异议权"
+    }
+  ],
+  "script_calls": [],
+  "jurisdiction_analysis_fields": [
+    {
+      "field": "objection_type",
+      "options": ["地域管辖异议", "级别管辖异议", "专属管辖异议", "协议管辖效力异议"],
+      "note": "需明确异议类型"
+    },
+    {
+      "field": "proposed_court",
+      "note": "建议移送的有管辖权法院全称"
+    },
+    {
+      "field": "jurisdiction_basis",
+      "options": ["法定管辖", "协议管辖", "专属管辖"],
+      "note": "提议法院的管辖依据"
+    }
+  ],
+  "required_risks": [
+    {
+      "level": "L3",
+      "type": "逾期失权风险",
+      "description": "超过答辩期间未提出管辖异议，视为接受受诉法院管辖"
+    },
+    {
+      "level": "L2",
+      "type": "应诉答辩默认风险",
+      "description": "未提出管辖异议且应诉答辩的，视为受诉法院有管辖权"
+    },
+    {
+      "level": "L2",
+      "type": "移送被拒风险",
+      "description": "法院审查后可能裁定驳回异议"
+    },
+    {
+      "level": "L1",
+      "type": "诉讼拖延风险",
+      "description": "恶意提起管辖异议可能被认定为拖延诉讼"
+    }
+  ],
+  "required_materials": [
+    {"name": "管辖权异议申请书原件", "quantity": "按当事人人数+1份"},
+    {"name": "管辖依据证据材料", "quantity": "如合同管辖条款、住所证明等"}
+  ],
+  "optional_materials": [
+    {"name": "管辖权异议案件检索报告", "note": "类似案件管辖裁定参考"}
+  ],
+  "missing_items_prompts": [
+    "□ 异议类型（地域/级别/专属/协议管辖）",
+    "□ 建议移送的法院名称",
+    "□ 管辖依据（法定/约定/专属）",
+    "□ 答辩期限届满日期（⚠️ 关键：逾期丧失异议权）",
+    "□ 是否已提交答辩状（已提交答辩可能视为接受管辖）"
+  ],
+  "must_review_conditions": [
+    "答辩期间即将届满（<3天）时",
+    "涉及级别管辖与地域管辖交叉争议时",
+    "存在协议管辖条款但效力有争议时",
+    "对方当事人已应诉答辩时"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第一百三十条制定，供当事人向第一审人民法院提出管辖权异议用。人民法院受理案件后，当事人对管辖权有异议的，应当在提交答辩状期间提出。"
+}

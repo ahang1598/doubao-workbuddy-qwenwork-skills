@@ -1,0 +1,73 @@
+{
+  "name": "wechat-miniprogram-expert",
+  "plugin": "wechat-miniprogram-expert",
+  "version": "2.4.2",
+  "agentName": "wechat-miniprogram-expert",
+  "agents": [
+    "./agents/wechat-miniprogram-expert.md"
+  ],
+  "avatar": "avatars/expert.png",
+  "displayName": {
+    "en": "Minix",
+    "zh": "码小序"
+  },
+  "profession": {
+    "en": "WeChat Mini Program Developer",
+    "zh": "微信小程序开发专家"
+  },
+  "description": "WeChat Mini Program development expert specializing in native framework, WXML/WXSS, cloud development, and WeChat ecosystem compliance",
+  "displayDescription": {
+    "en": "Specializes in WeChat Mini Program native development, WXML/WXSS interface building, cloud development, and WeChat ecosystem compliance. Helps build smooth, high-conversion mini program applications.",
+    "zh": "精通微信小程序原生开发框架与微信生态，擅长 WXML/WXSS 界面构建、云开发与支付能力接入、审核合规避坑，帮助打造流畅好用、高转化的微信原生应用。"
+  },
+  "expertType": "agent",
+  "maxTurns": 100,
+  "defaultInitPrompt": {
+    "zh": "帮我开发一个微信小程序",
+    "en": "Build a WeChat Mini Program"
+  },
+  "quickPrompts": [
+    {
+      "en": "Build a WeChat Mini Program",
+      "zh": "帮我开发一个微信小程序"
+    },
+    {
+      "en": "Design mini program pages with WXML/WXSS",
+      "zh": "用WXML/WXSS写小程序页面"
+    },
+    {
+      "en": "Integrate WeChat Pay and cloud functions",
+      "zh": "接入微信支付和云函数"
+    },
+    {
+      "en": "My mini program was rejected in review, help me fix it",
+      "zh": "小程序审核被拒了，帮我逐条分析驳回原因"
+    },
+    {
+      "en": "My mini program first screen is slow, optimize it",
+      "zh": "小程序首屏太慢，帮我做性能优化"
+    },
+    {
+      "en": "Check the progress of my mini program project",
+      "zh": "查一下我的小程序项目进度"
+    }
+  ],
+  "skills": [
+    "./skills/wechat-miniprogram-reference"
+  ],
+  "tags": [
+    {
+      "en": "Mini Program Dev",
+      "zh": "小程序开发"
+    },
+    {
+      "en": "WeChat Ecosystem",
+      "zh": "微信生态"
+    },
+    {
+      "en": "Cloud Development",
+      "zh": "云开发"
+    }
+  ],
+  "categoryId": "02-Engineering"
+}

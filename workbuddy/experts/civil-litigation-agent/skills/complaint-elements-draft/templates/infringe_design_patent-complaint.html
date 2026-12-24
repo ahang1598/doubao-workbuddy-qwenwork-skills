@@ -1,0 +1,417 @@
+<h1 style="text-align: right;">民事起诉状</h1>
+<p style="text-align: right;">（侵害外观设计专利权纠纷）</p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">说明：</span></p>
+      <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+      <p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p>
+      <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+      <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+      <p>4. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴 ;
+        需填写文字较多时，可根据实际对栏目进行扩容等。</p>
+      <p>★特别提示★</p>
+      <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+      <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">当事人信息</span></p>
+    </td>
+  </tr>
+  <!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${legal_entity_name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：有限责任公司${type_llc_checked}□ 股份有限公司${type_jsc_checked}□ 上市公司${type_listed_checked}□</p>
+      <p>其他企业法人${type_other_enterprise_checked}□ 事业单位${type_institution_checked}□ 社会团体${type_association_checked}□
+        基金会${type_foundation_checked}□</p>
+      <p>社会服务机构${type_service_org_checked}□ 机关法人${type_gov_org_checked}□ 农村集体经济组织法人${type_rural_collective_checked}□</p>
+      <p>城镇农村的合作经济组织法人${type_coop_org_checked}□ 基层群众性自治组织法人${type_grassroots_checked}□</p>
+      <p>个人独资企业${type_sole_proprietorship_checked}□ 合伙企业${type_partnership_checked}□
+        不具有法人资格的专业服务机构${type_professional_firm_checked}□ 所有制性质：国有${own_state_owned_checked}□（控股${own_holding_checked}□
+        参股${own_shareholder_checked}□) 民营${own_private_checked}□ 其他${own_other}<u> </u></p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each agents}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>委托诉讼代理人</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>代理权限：一般授权${auth_general_checked}□ 特别授权${auth_special_checked}□ <u>${auth_extra1} </u><u>${auth_extra2} </u></p>
+      <p>无${no_agent_checked}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each defendants}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${legal_entity_name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：有限责任公司${type_llc_checked}□ 股份有限公司${type_jsc_checked}□ 上市公司${type_listed_checked}□</p>
+      <p>其他企业法人${type_other_enterprise_checked}□ 事业单位${type_institution_checked}□ 社会团体${type_association_checked}□
+        基金会${type_foundation_checked}□</p>
+      <p>社会服务机构${type_service_org_checked}□ 机关法人${type_gov_org_checked}□ 农村集体经济组织法人${type_rural_collective_checked}□</p>
+      <p>城镇农村的合作经济组织法人${type_coop_org_checked}□ 基层群众性自治组织法人${type_grassroots_checked}□</p>
+      <p>个人独资企业${type_sole_proprietorship_checked}□ 合伙企业${type_partnership_checked}□
+        不具有法人资格的专业服务机构${type_professional_firm_checked}□ 所有制性质：国有${own_state_owned_checked}□（控股${own_holding_checked}□
+        参股${own_shareholder_checked}□) 民营${own_private_checked}□ 其他<u> </u></p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each third_parties}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人     （自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${legal_entity_name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：有限责任公司${type_llc_checked}□ 股份有限公司${type_jsc_checked}□ 上市公司${type_listed_checked}□</p>
+      <p>其他企业法人${type_other_enterprise_checked}□ 事业单位${type_institution_checked}□ 社会团体${type_association_checked}□
+        基金会${type_foundation_checked}□</p>
+      <p>社会服务机构${type_service_org_checked}□ 机关法人${type_gov_org_checked}□ 农村集体经济组织法人${type_rural_collective_checked}□</p>
+      <p>城镇农村的合作经济组织法人${type_coop_org_checked}□ 基层群众性自治组织法人${type_grassroots_checked}□</p>
+      <p>个人独资企业${type_sole_proprietorship_checked}□ 合伙企业${type_partnership_checked}□
+        不具有法人资格的专业服务机构${type_professional_firm_checked}□ 所有制性质：国有${own_state_owned_checked}□（控股${own_holding_checked}□
+        参股${own_shareholder_checked}□) 民营${own_private_checked}□ 其他<u> </u></p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">诉讼请求</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span
+          style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>1. 停止侵权</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${stop_infringe_has_checked}□ 内容：${stop_infringe_content}（具体陈述侵权对象、停止侵权的方式和内容等，如停止制造、销售、许诺销售等）</p>
+      <p>无${stop_infringe_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 赔偿经济损失</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${econ_has_checked}□ 经济损失共计${econ_total_amount} 元</p>
+      <p>原告损失${econ_basis_loss_checked}□ ${econ_basis_loss_amount}元；被告获利${econ_basis_profit_checked}□
+        ${econ_basis_profit_amount}元；许可使用费${econ_basis_license_checked}□ ${econ_basis_license_amount}元（基</p>
+      <p>数：${econ_multiplier_base} 元，倍数：${econ_multiplier_value} 倍）； 计算依据或参考因素：${econ_calculation_reference}</p>
+      <p>惩罚性赔偿${punitive_has_checked}□ ${punitive_amount}元（基数：${punitive_base_amount} 元，倍数：${punitive_multiplier} 倍）；
+      </p>
+      <p>计算依据或参考因素：${punitive_reference}</p>
+      <p>无${econ_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 支付合理费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${expense_has_checked}□ 律师费${expense_lawyer_fee} 元 律师费凭证：有${expense_lawyer_voucher_yes_checked}□
+        无${expense_lawyer_voucher_no_checked}□</p>
+      <p>公证费${expense_notary_fee} 元 公证费凭证：有${expense_notary_voucher_yes_checked}□ 无${expense_notary_voucher_no_checked}□
+      </p>
+      <p>差旅费${expense_travel_fee} 元 差旅费凭证：有${expense_travel_voucher_yes_checked}□ 无${expense_travel_voucher_no_checked}□
+      </p>
+      <p>其他费用${expense_other_fee} 元 凭证：有${expense_other_voucher_yes_checked}□ 无${expense_other_voucher_no_checked}□ </p>
+      <p>无${expense_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 是否主张诉讼费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${litigation_costs_yes_checked}□ 否${litigation_costs_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>5. 其他请求</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${other_request_has_checked}□ 内容：${other_request_content}</p>
+      <p>无${other_request_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">诉前保全</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>是否已经诉前保全</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${preservation_yes_checked}□ 保全法院：${preservation_court} 保全时间：${preservation_time}</p>
+      <p>保全案号：${preservation_case_no}</p>
+      <p>否${preservation_no_checked}□</p>
+      <p>（如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">事实与理由</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span
+          style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 原告主体情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>外观设计专利权人${is_patentee_checked}□</p>
+      <p style="text-align:justify">1. 原始取得${acq_original_checked}□ 2. 继受取得${acq_transfer_checked}□
+        原权利人信息：${original_rights_holder_info}</p>
+      <p>转让时间：${transfer_time} 其它：${transfer_other}</p>
+      <p>利害关系人${is_interested_party_checked}□:</p>
+      <p>1. 被许可人${is_licensee_checked}□:</p>
+      <p>①独占使用许可合同的被许可人${license_exclusive_checked}□</p>
+      <p>②排他使用许可合同的被许可人${license_exclusive_licensor_checked}□：和权利人共同起诉${joint_with_owner_checked}□
+        单独起诉${sue_alone_checked}□ （权利人已起诉${owner_has_sued_checked}□ 权利人未起诉${owner_not_sued_checked}□)</p>
+      <p>③普通使用许可合同的被许可人${license_nonexclusive_checked}□：和权利人共同起诉${joint_with_owner2_checked}□ 单独起诉${sue_alone2_checked}□
+        （权利人书面授权单独起诉${owner_authorized_alone_checked}□ 权利人未授权单独起诉${owner_not_authorized_alone_checked}□)</p>
+      <p>2. 其他利害关系人${other_interested_party_checked}□ 具体情形：${other_interested_party_detail}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 权利基础情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>专利号：${patent_no}</p>
+      <p>专利名称：${patent_name}</p>
+      <p>专利申请日：${application_date}</p>
+      <p>专利优先权日：${priority_date} 授权公告日：${authorization_date}</p>
+      <p>据以主张权利的权利要求效力状态：有效${claim_validity_effective_checked}□ 无效${claim_validity_invalid_checked}□
+        终止${claim_validity_terminated_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 外观设计专利权评价报告</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是否提交报告 ${evaluation_submitted_checked}${evaluation_not_submitted_checked}□是</p>
+      <p>□全部外观设计未发现存在不符合授予专利权条件的缺陷。</p>
+      <p>□全部外观设计不符合授予专利权条件。</p>
+      <p>□该外观设计的${evaluation_defect_design} 不符合授予专利权条件，${evaluation_valid_design} 未发现存在不符合授予专利权条件的缺陷。</p>
+      <p>否${evaluation_none_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 被告侵犯外观设计专利的事实</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>1. 被诉侵权产品实物（附录像，如有）：${infringement_product_physical}</p>
+      <p>2. 被诉侵权产品图片：${infringement_product_images}</p>
+      <p>3. 被告侵权行为方式证据：${infringement_method_evidence}</p>
+      <p>4. 被告侵权期间证据：${infringement_period_evidence}</p>
+      <p>5. 被告财务报表（如无，暂可不交）：${financial_statements}</p>
+      <p>6. 其他证据：${infringement_other_evidence}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:right">5. 证据清单（可另附页）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${evidence_list}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">关联案件信息</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p>有${related_has_checked}□（详见附件 2 关联案件信息表）</p>
+      <p>× 次专利确权行政程序。具体情况：${admin_procedure_details}（不限于本案被告提起的确权程序，针对涉案专利提起的确权程序均需列明）</p>
+      <p style="text-align:justify">× 件专利侵权民事案件。具体情况：${civil_infringement_details}
+        × 件专利权属民事案件。具体情况：${civil_ownership_details} ×
+        件其他关联案件。具体情况：${other_related_details}</p>
+      <p>无${related_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">对纠纷解决方式的意愿</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">是否了解调解作为非诉 讼纠纷解决方式，能 及时、高效、低成本、 不伤和气地解决纠纷</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>了解${med_understand_yes_checked}□ 不了解${med_understand_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>是否了解先行调解解决纠纷的好处</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审理、执行周期相对较长。</p>
+      <p>了解${med_benefit1_yes_checked}□ 不了解${med_benefit1_no_checked}□</p>
+      <p>2. 选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。</p>
+      <p>了解${med_benefit2_yes_checked}□ 不了解${med_benefit2_no_checked}□</p>
+      <p>3. 首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。</p>
+      <p>了解${med_benefit3_yes_checked}□ 不了解${med_benefit3_no_checked}□</p>
+      <p>4. 依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经当事人同意不得公开。</p>
+      <p>了解${med_benefit4_yes_checked}□ 不了解${med_benefit4_no_checked}□</p>
+      <p>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有强制执行效力。</p>
+      <p>了解${med_benefit5_yes_checked}□ 不了解${med_benefit5_no_checked}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>是否考虑先行调解</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${med_consider_yes_checked}□ 否${med_consider_no_checked}□</p>
+      <p>暂不确定，想要了解更多内容${med_consider_unsure_checked}□</p>
+    </td>
+  </tr>
+</table>
+
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>
+
+
+<p><span style="font-size:18px">附件</span><span style="font-size:18px"> </span><span style="font-size:18px">1</span></p>
+<p><span style="font-size:18px">原告证据清单</span></p>
+<p><br></p>
+<table>
+  <tr><td>编号</td><td>页码　证据名称　证据来源　拟证明事项</td></tr>
+  <tr><td colspan="2">1. 涉案外观设计专利的证据</td></tr>
+  <tr><td>1-1</td><td>涉案外观设计专利授权文本</td></tr>
+  <tr><td>1-2</td><td>涉案外观设计专利权评价报告</td></tr>
+  <tr><td colspan="2">2. 被诉侵权行为证据</td></tr>
+  <tr><td>2-1</td><td>被告实施被诉侵权行为（制造、销售、许诺销售）的证据</td></tr>
+  <tr><td>2-2</td><td>被诉侵权设计与涉案外观设计专利的比对</td></tr>
+  <tr><td colspan="2">3. 责任承担证据</td></tr>
+  <tr><td>3-1</td><td>被告侵权期间证据</td></tr>
+  <tr><td>3-2</td><td>被告财务报表（如无，可不交）</td></tr>
+  <tr><td colspan="2">4. 其他证据</td></tr>
+  <tr><td>4-1</td><td>关联案件证据</td></tr>
+  <tr><td>4-2</td><td>指导性案例、人民法院案例库案例等参考案例</td></tr>
+</table>
+<p><span style="font-size:15px">提交人：</span></p>
+<p><span style="font-size:15px">提交时间：</span></p>
+<p><br></p>
+<p><span style="font-size:18px"> </span><span style="font-size:18px">附件 2</span></p>
+<p><span style="font-size:15px">关联行政确权程序及有关行政诉讼案件信息表</span></p>
+<table>
+  <tr><td colspan="2">专利名称：×××;专利号：×××;专利权人 / 被许可人：×××<br>统计期间：截至 × 年 × 月 × 日<br>统计时间：× 年 × 月 × 日</td></tr>
+  <tr><td>序  号</td><td>无效宣告请求人　无效宣告的请求和理由　无效宣告请求审查决定及作出时间　无效宣告请求审查决定的结论　是否提起行政诉讼　一审案号　一审当事人及委托诉讼代理人　诉讼请求　一审裁判结果　一审裁判日期　二审案号　二审当事人及委托诉讼代理人　二审裁判结果　二审裁判日期</td></tr>
+  <tr><td>1</td><td>×××</td></tr>
+</table>
+<p><span style="font-size:10.5px">注：</span><span style="font-size:10.5px"> </span><span style="font-size:10.5px">1.
+    如关联行政确权程序或有关行政</span><span style="font-size:10.5px">诉讼案件暂未结案，请注明行政程序 / 诉讼案件的当前进展，如行政程序已受理 /</span><span
+    style="font-size:10.5px"> </span><span style="font-size:10.5px">已安排口审（口审时间）/</span><span style="font-size:10.5px">
+  </span><span style="font-size:10.5px">已开</span><span style="font-size:10.5px">口审（口审时间）/</span><span
+    style="font-size:10.5px"> </span><span style="font-size:10.5px">中止审理等，诉讼案件已受理 / 处于管辖权异议程序 /</span><span
+    style="font-size:10.5px"> </span><span style="font-size:10.5px">已安排开庭（开庭时间</span><span
+    style="font-size:10.5px">）/</span><span style="font-size:10.5px"> </span><span
+    style="font-size:10.5px">已开庭（开庭时间）等；</span></p>
+<p><span style="font-size:10.5px">2. 如诉讼案件存在再审情形，需一并写明相关</span><span style="font-size:10.5px">信息。</span><span
+    style="font-size:10.5px"> </span></p>
+
+<p><br></p>
+<table>
+  <tr><td colspan="2">关联民事案件信息表</td></tr>
+  <tr><td colspan="2">专利名称：×××;专利号：×××;专利权人 / 被许可人：×××;被诉侵权产品名称：×××<br>统计期间：截至 × 年 × 月 × 日<br>统计时间：× 年 × 月 × 日</td></tr>
+  <tr><td>序  号</td><td>案由　一审法院及案号　诉讼请求　一审当事人及委托诉讼代理人　简要案情　一审裁判日期　一审裁判结果　二审法院及案号　二审当事人及委托诉讼代理人　二审裁判日期　二审裁判结果</td></tr>
+  <tr><td>1</td><td>×××</td></tr>
+</table>
+<p><br></p>
+<p><br></p>
+<p><span style="font-size:15px">2. 如诉讼案件存在再审情形，需一并写明相关</span><span style="font-size:10.5px">信息。</span><span
+    style="font-size:10.5px"> </span></p>

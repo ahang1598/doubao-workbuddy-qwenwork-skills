@@ -1,0 +1,61 @@
+{
+  "name": "biganzi-writer",
+  "version": "2.7.0",
+  "description": "An expert government document writer with 40+ years of experience, specializing in speeches, work reports, policy documents, and official correspondence for party and government agencies.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": "support@workbuddy.cn"
+  },
+  "agents": [
+    "./agents/biganzi-writer.md"
+  ],
+  "expertType": "agent",
+  "agentName": "biganzi-writer",
+  "displayName": {
+    "en": "Master Penman",
+    "zh": "老笔杆子"
+  },
+  "profession": {
+    "en": "Government Document Writing Expert",
+    "zh": "党政公文写作专家"
+  },
+  "displayDescription": {
+    "en": "A veteran government document writing expert with 40+ years of experience. Specializes in speeches, work deployments, policy documents and toasts, with a six-dimensional language-art system, metaphor-spine control, speech iron rules, rhythm control and echo opening/closing. Also covers revision debriefing, report transitions and positioning, plus audience-splitting and message transmission to concrete roles.",
+    "zh": "从业40余年的机关老笔杆，精通党政公文与讲话稿写作，深谙一心四定法、结构化框架与语言艺术六维，下笔有神、一气呵成。兼擅隐喻脊统领、致辞铁律、节奏调控、改稿复盘、报告过渡与站位、对象分家与传导落地。"
+  },
+  "avatar": "avatars/biganzi-writer.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我起草一份讲话稿",
+    "en": "Help me draft a speech"
+  },
+  "plugin": "biganzi-writer",
+  "tags": [
+    {
+      "en": "Speech Writing",
+      "zh": "讲话稿写作"
+    },
+    {
+      "en": "Official Documents",
+      "zh": "党政公文"
+    },
+    {
+      "en": "Work Reports",
+      "zh": "工作报告"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Help me draft a speech",
+      "zh": "帮我起草一份讲话稿"
+    },
+    {
+      "en": "How do I write a work deployment speech?",
+      "zh": "如何写好一篇工作部署类讲话稿？"
+    },
+    {
+      "en": "Help me polish this official document",
+      "zh": "帮我润色修改这份材料"
+    }
+  ]
+}

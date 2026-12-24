@@ -1,0 +1,123 @@
+{
+  "type_id": "T13",
+  "type_name": "书证提出命令申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "opposing_party_info.name",
+    "document_name",
+    "control_facts",
+    "production_reasons"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "opposing_party_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "申请贵院依据《民诉法解释》第112条，责令被申请人{opposing_party_info.name}提交其控制之下的以下书证：{document_name}（书证内容概要：{document_summary}；证明目的：{production_reasons}）。",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、案由）",
+    "2. 申请人承担举证责任的事项",
+    "3. 书证在被申请人控制之下的事实（为何书证在对方手中）",
+    "4. 书证内容描述（名称、形式、内容概要）",
+    "5. 申请书证提出命令的理由（该书证对案件事实认定的重要性）"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第六十七条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——举证责任和证据收集"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第一百一十二条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心程序依据——书证提出命令的申请程序和效力（拒不提交的不利后果）"
+    }
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "举证期限届满前提出",
+      "deadline_rule": "承担举证证明责任的当事人应当在举证期限届满前提出",
+      "consequence": "逾期可能被法院驳回"
+    },
+    {
+      "constraint": "费用承担",
+      "deadline_rule": "因提交书证所产生的费用，由申请人负担",
+      "consequence": "需预付相关费用"
+    }
+  ],
+  "hard_reject_conditions": [],
+  "script_calls": [],
+  "document_categories": [
+    {
+      "category": "对方当事人制作的文书",
+      "description": "合同、协议、会议记录、往来函件等",
+      "examples": "双方签订的补充协议、对方出具的欠条等"
+    },
+    {
+      "category": "对方当事人保存的记录",
+      "description": "财务账簿、交易记录、通讯记录等",
+      "examples": "对方银行转账记录、入库出库单等"
+    },
+    {
+      "category": "其他相关书证",
+      "description": "对方持有的与案件有关的其他书面材料",
+      "examples": "鉴定报告、公证书等"
+    }
+  ],
+  "required_risks": [
+    {
+      "level": "L2",
+      "type": "举证期限风险",
+      "description": "需在举证期限届满前提出申请"
+    },
+    {
+      "level": "L2",
+      "type": "控制事实举证困难",
+      "description": "需充分证明书证在对方控制之下，否则法院可能不予支持"
+    },
+    {
+      "level": "L1",
+      "type": "对方拒不提交风险",
+      "description": "对方可能以各种理由拒不提交，需准备替代方案"
+    },
+    {
+      "level": "L1",
+      "type": "费用承担风险",
+      "description": "申请人需承担因提交书证产生的相关费用"
+    }
+  ],
+  "required_materials": [
+    {"name": "书证提出命令申请书原件", "quantity": "1份"},
+    {"name": "书证在对方控制之下的初步证据", "quantity": "能证明对方持有该书证的材料"}
+  ],
+  "optional_materials": [
+    {"name": "书证内容描述及证明目的说明", "note": "详细描述书证内容及对案件的证明作用"},
+    {"name": "此前要求对方提供被拒绝的证明", "note": "如律师函、短信等"}
+  ],
+  "missing_items_prompts": [
+    "□ 书证名称及内容概要",
+    "□ 被申请人（书证持有人）信息",
+    "□ 书证在对方控制之下的事实依据",
+    "□ 该书证拟证明的案件事实",
+    "□ 举证期限届满日期"
+  ],
+  "must_review_conditions": [
+    "无法充分证明书证在对方控制之下时",
+    "涉及商业秘密的书证时",
+    "对方当事人为多人、书证持有人不明确时"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第六十七条以及《最高人民法院关于适用〈民事诉讼法〉的解释》第一百一十二条制定，供承担举证证明责任的当事人向人民法院提出书面申请，责令对方当事人提交其控制之下的书证用。申请理由成立的，人民法院应当责令对方当事人提交，因提交书证所产生的费用，由申请人负担。"
+}

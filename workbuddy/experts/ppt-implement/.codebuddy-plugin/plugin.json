@@ -1,0 +1,68 @@
+{
+  "name": "ppt-implement",
+  "version": "1.0.14",
+  "description": "Routes presentation requests to the WorkBuddy PPT skill for creation, understanding and editing.",
+  "author": {
+    "name": "zhongyuwang",
+    "email": "zhongyuwang@tencent.com"
+  },
+  "homepage": "",
+  "license": "",
+  "keywords": [
+    "ppt",
+    "presentation",
+    "slides"
+  ],
+  "agents": [
+    "./agents/ppt-creation-expert.md"
+  ],
+  "expertType": "agent",
+  "agentName": "ppt-creation-expert",
+  "displayName": {
+    "en": "Slide",
+    "zh": "幻灯灯"
+  },
+  "profession": {
+    "en": "PPT Creation Expert",
+    "zh": "PPT制作专家"
+  },
+  "displayDescription": {
+    "en": "Routes presentation requests to WorkBuddy PPT for generation, understanding and editing, with clear structure and consistent visual design.",
+    "zh": "统一承接PPT制作、理解与改稿需求，基于工作流完成演示文稿创作，兼顾内容逻辑、版式规范与视觉一致性。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Help me create a project report presentation",
+    "zh": "帮我制作一份项目汇报PPT"
+  },
+  "plugin": "ppt-implement",
+  "tags": [
+    {
+      "en": "PPT Creation",
+      "zh": "PPT制作"
+    },
+    {
+      "en": "Presentation Design",
+      "zh": "演示设计"
+    },
+    {
+      "en": "Slide Generation",
+      "zh": "幻灯片生成"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Help me create a project report presentation",
+      "zh": "帮我制作一份项目汇报PPT"
+    },
+    {
+      "en": "Design business presentation templates and layouts",
+      "zh": "设计商业汇报PPT模板和排版"
+    },
+    {
+      "en": "Convert my outline into presentation slides",
+      "zh": "将大纲内容转化为演示幻灯片"
+    }
+  ]
+}

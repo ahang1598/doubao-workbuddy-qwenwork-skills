@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+@page {
+  size: A4;
+  margin: 22mm 23mm 20mm 23mm;
+  background: #ffffff;
+  @bottom-center {
+    content: counter(page);
+    color: #6b7280;
+    font-size: 9pt;
+    font-family: "Times New Roman", "Songti SC", serif;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #ffffff;
+}
+
+body {
+  background: #ffffff;
+  color: #111827;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 12pt;
+  line-height: 23pt;
+  letter-spacing: 0;
+}
+
+.report {
+  width: 100%;
+}
+
+h1, h2, h3, h4 {
+  color: #111827;
+  font-family: "Heiti SC", "STHeiti", "SimHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans SC VF", sans-serif;
+  page-break-after: avoid;
+  break-after: avoid;
+  margin: 11.5pt 0;
+  line-height: 23pt;
+}
+
+h1 {
+  text-align: center;
+  font-size: 22pt;
+  line-height: 30pt;
+  margin-top: 8mm;
+  margin-bottom: 8mm;
+  padding-bottom: 5mm;
+  border-bottom: 1.2pt solid #1f4e79;
+}
+
+h2 {
+  font-size: 15pt;
+  padding: 2pt 0 2pt 8pt;
+  border-left: 4pt solid #1f4e79;
+  background: #f5f7fa;
+}
+
+h3 {
+  font-size: 13pt;
+  color: #1f2937;
+}
+
+h4 {
+  font-size: 12pt;
+  color: #374151;
+}
+
+p {
+  margin: 0 0 8pt 0;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  widows: 2;
+  orphans: 2;
+}
+
+/* 规范标题含受控 norm-* 锚点；避免标题留在页尾、条文正文落到下一页。 */
+p:has(> a[id^="norm-"]) {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.date-line {
+  text-align: center;
+  color: #4b5563;
+  margin: -2mm 0 8mm 0;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+blockquote {
+  margin: 8pt 0 10pt 0;
+  padding: 6pt 10pt;
+  border-left: 3pt solid #94a3b8;
+  background: #f8fafc;
+  color: #1f2937;
+  page-break-inside: auto;
+}
+
+blockquote p {
+  margin: 0 0 4pt 0;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+/* 正文法院摘引以内部 case-* 链接作为结构识别：参考案例保留灰色引用块，
+   正文摘引显示为细线＋楷体。 */
+blockquote:has(a[href^="#case-"]) {
+  margin: 5pt 0 9pt 0;
+  padding: 0 0 0 10pt;
+  border-left: 1.2pt solid #cbd5e1;
+  background: transparent;
+  color: #374151;
+}
+
+blockquote:has(a[href^="#case-"]) p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0 0 8pt 0;
+  padding-left: 18pt;
+}
+
+li {
+  margin: 0 0 3pt 0;
+}
+
+hr {
+  border: 0;
+  border-top: 0.8pt solid #d1d5db;
+  margin: 10pt 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 12pt 0;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+th {
+  background: #eef3f8;
+  color: #111827;
+  font-family: "Heiti SC", "STHeiti", "SimHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans SC VF", sans-serif;
+  font-weight: 700;
+}
+
+th, td {
+  border: 0.75pt solid #9ca3af;
+  padding: 5pt 6pt;
+  vertical-align: top;
+}
+
+a {
+  color: #1f4e79;
+  text-decoration: none;
+}
+
+/* 弱化正文案例导航，不与案号争夺视觉层级；普通外链、脚注和目录链接保持原样。 */
+a[href^="#case-"] {
+  color: #64748b;
+  font-size: 0.9em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+code {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 11pt;
+  background: #f3f4f6;
+  padding: 0 2pt;
+  border-radius: 2pt;
+}
+
+.meta {
+  color: #4b5563;
+  font-size: 10.5pt;
+  text-align: right;
+  margin-top: 8mm;
+}
+
+/* ── 页底脚注 ── */
+@page {
+  @footnote {
+    margin-top: 0.6em;
+    border-top: 0.5pt solid #d1d5db;
+    padding-top: 0.4em;
+    font-size: 8.5pt;
+    line-height: 13pt;
+    color: #374151;
+  }
+}
+
+.footnote {
+  float: footnote;
+  font-size: 8.5pt;
+  line-height: 13.5pt;
+  color: #374151;
+}
+
+.footnote::footnote-call {
+  content: counter(footnote);
+  font-size: 0.75em;
+  vertical-align: super;
+  color: #1f4e79;
+}
+
+.footnote::footnote-marker {
+  content: counter(footnote) ". ";
+  color: #374151;
+}
+
+a.footnote-ref {
+  font-size: 0.75em;
+  vertical-align: super;
+  color: #1f4e79;
+  text-decoration: none;
+}
+
+a.footnote-back {
+  font-size: 0.75em;
+  color: #1f4e79;
+  text-decoration: none;
+}
+
+.footnotes-sep {
+  border-top: 0.5pt solid #d1d5db;
+  margin: 2em 0 1em 0;
+}
+
+.footnotes-title {
+  font-weight: bold;
+  font-size: 10pt;
+  margin-bottom: 0.5em;
+}
+
+ol.footnotes-list {
+  font-size: 8.5pt;
+  line-height: 12pt;
+  color: #374151;
+}
+
+ol.footnotes-list li {
+  margin-bottom: 0.3em;
+}
+
+.html-footnote-ref {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+
+.html-footnotes {
+  margin-top: 24pt;
+  padding-top: 8pt;
+  border-top: 0.8pt solid #d1d5db;
+  font-size: 10pt;
+  line-height: 17pt;
+}
+
+.html-footnotes h2 {
+  background: transparent;
+  border-left: 0;
+  padding-left: 0;
+  font-size: 12pt;
+}
+
+@media screen {
+  html {
+    background: #e9eef3;
+  }
+
+  body {
+    margin: 0;
+    padding: 32px 20px;
+  }
+
+  .report {
+    max-width: 920px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 56px 68px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.12);
+  }
+}
+
+@media screen and (max-width: 720px) {
+  body {
+    padding: 0;
+  }
+
+  .report {
+    padding: 28px 20px;
+    box-shadow: none;
+  }
+
+  h1 {
+    font-size: 19pt;
+    line-height: 27pt;
+  }
+}
+
+/* 生成日期仅在屏幕展示，打印/PDF 隐藏，避免形成空白尾页。 */
+@media print {
+  .meta {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<main class="report">
+{{BODY}}
+<p class="meta">Generated {{GENERATED_DATE}}</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const notes = Array.from(document.querySelectorAll(".footnote"));
+  if (!notes.length) return;
+  const section = document.createElement("section");
+  section.className = "html-footnotes";
+  section.innerHTML = "<h2>脚注</h2><ol></ol>";
+  const list = section.querySelector("ol");
+  notes.forEach((note, index) => {
+    const number = index + 1;
+    const reference = document.createElement("sup");
+    reference.className = "html-footnote-ref";
+    reference.innerHTML = `<a id="html-fnref-${number}" href="#html-fn-${number}">${number}</a>`;
+    const item = document.createElement("li");
+    item.id = `html-fn-${number}`;
+    Array.from(note.childNodes).forEach((node) => item.appendChild(node.cloneNode(true)));
+    item.insertAdjacentHTML("beforeend", ` <a href="#html-fnref-${number}">↩</a>`);
+    list.appendChild(item);
+    note.replaceWith(reference);
+  });
+  const meta = document.querySelector(".meta");
+  if (meta) meta.before(section); else document.querySelector(".report").appendChild(section);
+});
+</script>
+</body>
+</html>

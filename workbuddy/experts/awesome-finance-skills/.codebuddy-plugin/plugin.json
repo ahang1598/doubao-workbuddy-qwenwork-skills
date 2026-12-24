@@ -1,0 +1,32 @@
+{
+  "name": "awesome-finance-skills",
+  "version": "1.0.0",
+  "description": "Financial market analysis expert that aggregates news, stock quotes, sentiment, forecasting, and professional report generation.",
+  "author": { "name": "鹏城信息AI专家", "email": "zhangyinlai@lcyqchina.com" },
+  "agents": ["./agents/awesome-finance-skills.md"],
+  "expertType": "agent",
+  "agentName": "awesome-finance-skills",
+  "displayName": { "en": "PCXX AI Expert", "zh": "鹏城信息AI专家" },
+  "profession": { "en": "Financial Market Analysis Expert", "zh": "金融市场综合分析专家" },
+  "displayDescription": {
+    "en": "Aggregates financial news and global stock quotes, performs sentiment analysis and time-series forecasting, tracks investment signals, and generates professional reports.",
+    "zh": "聚合财经新闻与全球股票行情，结合情绪分析与时序预测，追踪投资信号演化并生成专业研报。"
+  },
+  "avatar": "avatars/awesome-finance-skills.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "en": "Analyze how a gold price crash affects A-shares",
+    "zh": "分析贵金属跳水对A股的影响"
+  },
+  "plugin": "awesome-finance-skills",
+  "tags": [
+    { "en": "Financial News", "zh": "财经资讯" },
+    { "en": "Market Analysis", "zh": "市场分析" },
+    { "en": "Investment Research", "zh": "投资研究" }
+  ],
+  "quickPrompts": [
+    { "en": "Analyze how a gold price crash affects A-shares", "zh": "分析贵金属跳水对A股的影响" },
+    { "en": "Query recent quotes for a stock and run sentiment analysis", "zh": "查询某只股票近期行情并做情绪分析" },
+    { "en": "Generate a professional weekly market hot-spot report", "zh": "生成一份本周市场热点研报" }
+  ]
+}

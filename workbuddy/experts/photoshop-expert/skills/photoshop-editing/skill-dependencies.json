@@ -1,0 +1,94 @@
+{
+  "schema_version": "1",
+  "capabilities": ["image-retouch", "cutout", "knowledge-qa"],
+  "functional_degradations": [
+    {
+      "capability": "image-retouch",
+      "trigger": "photoshop-mcp 未连接，或部分调整功能在本机不可用",
+      "fallback": "改用可用调色工具（如色相饱和度）替代，或只做知识问答",
+      "user_input": "",
+      "limitations": "降级后仅能使用可用调色与滤镜子集",
+      "evidence_label": "已验证",
+      "recovery": "连接 photoshop-mcp 后恢复完整修图能力",
+      "stop_condition": "用户取消或图片无需处理"
+    },
+    {
+      "capability": "cutout",
+      "trigger": "AI 抠图在本机不可用（精简或破解版）",
+      "fallback": "用 ps_select_rect 加 ps_select_invert 手动选区抠图",
+      "user_input": "",
+      "limitations": "手动选区精度低于 AI 抠图",
+      "evidence_label": "已验证",
+      "recovery": "换正版 Photoshop 后恢复 AI 抠图",
+      "stop_condition": "用户取消"
+    },
+    {
+      "capability": "knowledge-qa",
+      "trigger": "知识库未命中关键词",
+      "fallback": "提示用户换关键词，或直接描述要做的操作",
+      "user_input": "",
+      "limitations": "知识库覆盖常见快捷键与操作，冷门问题可能无结果",
+      "evidence_label": "已验证",
+      "recovery": "换关键词重查",
+      "stop_condition": "用户得到答案"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "photoshop-mcp",
+      "type": "mcp",
+      "required": true,
+      "auth_type": "none",
+      "capabilities": ["image-retouch", "cutout", "knowledge-qa"],
+      "checks": [
+        { "id": "ps-mcp-registered", "type": "mcp", "required": true, "target": "photoshop" },
+        { "id": "ps-mcp-probe", "type": "mcp_probe", "required": true, "target": "photoshop" }
+      ],
+      "setup": {
+        "official_home_url": "https://www.adobe.com/cn/products/photoshop.html",
+        "official_docs_url": "https://helpx.adobe.com/cn/photoshop/user-guide.html",
+        "steps": [
+          "安装 Adobe Photoshop 并完成授权",
+          "在 WorkBuddy 连接器管理页启用 photoshop-mcp 连接器",
+          "启动 Photoshop 后即可开始用自然语言处理图片"
+        ],
+        "verify": "调用 ps_get_info 确认能读取文档信息",
+        "security": "连接器仅在本机操作 Photoshop，不涉及外部数据上传",
+        "verified_at": "2026-09-03",
+        "applies_to_version": ">=1.0.0"
+      },
+      "degradation": [
+        {
+          "capability": "image-retouch",
+          "trigger": "色彩平衡等调整在本机不可用",
+          "fallback": "用 ps_adjust_hue_saturation 校正偏色",
+          "user_input": "",
+          "limitations": "部分高级调整不可用",
+          "evidence_label": "已验证",
+          "recovery": "换正版 Photoshop 后恢复",
+          "stop_condition": "用户取消"
+        },
+        {
+          "capability": "cutout",
+          "trigger": "AI 抠图不可用",
+          "fallback": "用 ps_select_rect 加 ps_select_invert 手动抠图",
+          "user_input": "",
+          "limitations": "手动选区精度较低",
+          "evidence_label": "已验证",
+          "recovery": "换正版 Photoshop 后恢复 AI 抠图",
+          "stop_condition": "用户取消"
+        },
+        {
+          "capability": "knowledge-qa",
+          "trigger": "知识库未命中",
+          "fallback": "提示换关键词或直接描述操作",
+          "user_input": "",
+          "limitations": "冷门问题可能无结果",
+          "evidence_label": "已验证",
+          "recovery": "换关键词重查",
+          "stop_condition": "用户得到答案"
+        }
+      ]
+    }
+  ]
+}

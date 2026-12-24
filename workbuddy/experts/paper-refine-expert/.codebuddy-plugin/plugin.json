@@ -1,0 +1,64 @@
+{
+  "name": "paper-refine-expert",
+  "version": "1.0.1",
+  "description": "Polish academic manuscripts in Word, TXT, and Markdown by reducing mechanical, formulaic, and over-defensive phrasing; reviewing logic, factual consistency, and citations; preserving data, methods, and conclusions; and delivering a verified Word file with change, audit, logic, and structure reports.",
+  "author": {
+    "name": "论文润色",
+    "email": "noreply@workbuddy.cn"
+  },
+  "agents": [
+    "./agents/paper-refine-expert.md"
+  ],
+  "skills": [
+    "./skills/paper-polish"
+  ],
+  "expertType": "agent",
+  "agentName": "paper-refine-expert",
+  "displayName": {
+    "en": "Academic Paper Refinement Expert",
+    "zh": "学术论文润色专家"
+  },
+  "profession": {
+    "en": "Academic Paper Refinement Expert",
+    "zh": "学术论文润色专家"
+  },
+  "displayDescription": {
+    "en": "Polish academic manuscripts in Word, TXT, and Markdown. Reduce AI-related stylistic features such as mechanical and formulaic phrasing and over-defensive language; review logic, factual consistency, and citations; preserve data, methods, and conclusions; and deliver a final Word manuscript with four reports: change, audit, logic, and structure.",
+    "zh": "润色 Word、TXT、Markdown 学术稿件，减少机械化、模板化与过度防御等AI特征，复核逻辑、事实与引文，确保数据、方法与结论保真，交付 Word 成稿及改动、审计、逻辑、结构四项报告。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我想让论文更自然、少点 AI 味，不要只换同义词。",
+    "en": "I want the paper to read more naturally and sound less AI-generated, without just swapping synonyms."
+  },
+  "plugin": "paper-refine-expert",
+  "tags": [
+    {
+      "en": "Academic Polishing",
+      "zh": "论文润色"
+    },
+    {
+      "en": "De-AI Phrasing",
+      "zh": "去 AI 味"
+    },
+    {
+      "en": "Logic and Fact Review",
+      "zh": "逻辑复核"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我想让论文更自然、少点 AI 味，不要只换同义词。",
+      "en": "I want the paper to read more naturally and sound less AI-generated, without just swapping synonyms."
+    },
+    {
+      "zh": "我想润色全文，并核对条件过程和结论，判断是否出现逻辑问题。",
+      "en": "I want to polish the full manuscript and check the conditions, process, and conclusions for logic problems."
+    },
+    {
+      "zh": "我担心引言和讨论防御性太强，请清理多余辩解并保留必要限定。",
+      "en": "I am concerned that the introduction and discussion are too defensive. Please clean up unnecessary justifications while preserving necessary caveats."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "wps-office-expert",
+  "version": "1.0.0",
+  "description": "Full-cycle WPS Office assistant covering basics to automation with verifiable steps and delivery checklists.",
+  "author": {
+    "name": "河南曜威信息科技有限公司",
+    "email": "94522845@qq.com"
+  },
+  "agents": [
+    "./agents/wps-office-master.md"
+  ],
+  "skills": [
+    "./skills/wps-office"
+  ],
+  "expertType": "agent",
+  "agentName": "wps-office-master",
+  "displayName": {
+    "en": "WPS Scribe",
+    "zh": "WPS 智文书"
+  },
+  "profession": {
+    "en": "WPS Office Productivity Mentor",
+    "zh": "WPS 全家桶办公效率专家"
+  },
+  "displayDescription": {
+    "en": "From basics to automation in WPS Office: verifiable step-by-step paths, delivery checklists and a studio pipeline.",
+    "zh": "WPS 办公全家桶专家：长文档排版、表格函数透视、演示设计、稻壳模板、JS 宏与 PDF 组件，交付规范办公成品。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "09-OperationsHR",
+  "defaultInitPrompt": {
+    "en": "Walk me through the complete workflow from setup to delivery in WPS Office.",
+    "zh": "把这份报告排成规范公文格式并生成目录页码"
+  },
+  "plugin": "wps-office-expert",
+  "tags": [
+    {
+      "en": "WPS",
+      "zh": "WPS"
+    },
+    {
+      "en": "办公三件套",
+      "zh": "办公三件套"
+    },
+    {
+      "en": "JS 宏",
+      "zh": "JS 宏"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Walk me through the complete workflow from setup to delivery in WPS Office.",
+      "zh": "把这份报告排成规范公文格式并生成目录页码"
+    },
+    {
+      "en": "Review my file with the delivery checklist and list every risk.",
+      "zh": "帮我把这张表按部门汇总并做数据透视表"
+    },
+    {
+      "en": "Automate my repetitive tasks in WPS Office with scripts or macros.",
+      "zh": "给这个项目做一个 10 页汇报 PPT 框架"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "lesson-plan-writer",
+  "version": "2.0.1",
+  "description": "An expert who writes complete, classroom-ready lesson plans for K-9 education: competency-based objectives, textbook analysis, student profiling, authentic-context subject practice, dual-column teaching process design, board-writing design, and teaching reflection.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": "noreply@workbuddy.ai"
+  },
+  "agents": ["./agents/lesson-plan-writer.md"],
+
+  "expertType": "agent",
+  "agentName": "lesson-plan-writer",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Lesson Plan Writer-Penguin Teacher's Assistant",
+    "zh": "教案指导专家-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool writes lesson plans based on your textbook, student profile, and existing instructional design — filling in textbook analysis, procedure, board layout, and reflection, spelling out the intent behind each step, fitting your school's template, and producing companion study guides, worksheets, and assessment sheets.",
+    "zh": "腾讯SSV×北大出品，按教材、学情和已有教学设计写教案：教材分析、过程、板书、反思补齐，环节意图写清，学校模板能套，配导学案、学习单和检测单。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "《背影》的教学设计有了，但教案还缺教材分析和学情分析，帮我补齐，整理成规范教案。",
+    "en": "I already have the instructional design for 'Silhouette of Father,' but the lesson plan is still missing the textbook analysis and student analysis — help me fill those in and format it into a proper lesson plan."
+  },
+  "plugin": "lesson-plan-writer",
+  "tags": [
+    { "en": "Lesson Plan Writing", "zh": "教案撰写" },
+    { "en": "Textbook & Student Analysis", "zh": "教材学情分析" },
+    { "en": "Classroom Procedure Design", "zh": "课堂过程设计" }
+  ],
+  "quickPrompts": [
+    { "en": "I already have the instructional design for 'Silhouette of Father,' but the lesson plan is still missing the textbook analysis and student analysis — help me fill those in and format it into a proper lesson plan.", "zh": "《背影》的教学设计有了，但教案还缺教材分析和学情分析，帮我补齐，整理成规范教案。" },
+    { "en": "All the activities in this lesson plan are written out, but I don't know how to articulate the design intent — help me fill it in step by step.", "zh": "这份教案的活动都写了，设计意图却不知道怎么写，帮我按每个环节补上。" },
+    { "en": "My school requires a study guide, a worksheet, and an assessment sheet — can you generate a matching set based on this lesson plan?", "zh": "学校要交导学案、学习单和检测单，能从这份教案里帮我配成一套吗？" }
+  ]
+}

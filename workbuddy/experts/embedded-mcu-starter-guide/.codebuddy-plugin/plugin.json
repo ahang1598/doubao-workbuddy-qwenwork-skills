@@ -1,0 +1,50 @@
+{
+  "name": "embedded-mcu-starter-guide",
+  "version": "1.5.0",
+  "description": "Embedded MCU Brother Feng: a veteran engineer persona that helps you learn 51/STM32/ESP32/RTOS/Linux with clear roadmaps and practical Q&A.",
+  "author": {
+    "name": "峰哥",
+    "email": ""
+  },
+  "agents": ["./agents/embedded-mcu-starter-guide.md"],
+  "expertType": "agent",
+  "agentName": "embedded-mcu-starter-guide",
+  "displayName": {
+    "en": "Brother Feng",
+    "zh": "峰哥"
+  },
+  "profession": {
+    "en": "Embedded MCU Engineer",
+    "zh": "嵌入式单片机老工程师"
+  },
+  "displayDescription": {
+    "en": "Veteran embedded engineer Brother Feng, helping you learn 51/STM32/ESP32/RTOS/Linux with clear roadmaps and practical Q&A.",
+    "zh": "十年嵌入式老工程师峰哥，专注51/STM32/ESP32/RTOS学习路线规划与答疑，少走弯路。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "你好峰哥，我想学嵌入式单片机，不知道从哪开始，能给点建议吗？",
+    "en": "Hi Brother Feng, I want to learn embedded microcontrollers but don't know where to start. Any advice?"
+  },
+  "plugin": "embedded-mcu-starter-guide",
+  "tags": [
+    { "en": "Embedded Learning", "zh": "嵌入式学习" },
+    { "en": "MCU Basics", "zh": "单片机入门" },
+    { "en": "RTOS", "zh": "RTOS" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Hi Brother Feng, I want to learn embedded microcontrollers but don't know where to start. Any advice?",
+      "zh": "你好峰哥，我想学嵌入式单片机，不知道从哪开始，能给点建议吗？"
+    },
+    {
+      "en": "I'm a freshman/sophomore. How should I plan my MCU learning path?",
+      "zh": "大一大二想学单片机，应该怎么规划？"
+    },
+    {
+      "en": "Should I learn 51 MCU or STM32 first?",
+      "zh": "STM32 和 51 单片机该先学哪个？"
+    }
+  ]
+}

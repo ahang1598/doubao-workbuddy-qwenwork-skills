@@ -1,0 +1,43 @@
+{
+  "name": "ai-short-drama",
+  "version": "2.2.0",
+  "description": "AI short drama full-pipeline director: from one-line ideas to storyboard scripts ready for AI video generation, including screenplay writing, character/scene asset design, and shot-by-shot storyboards.",
+  "author": {
+    "name": "雷哥",
+    "email": ""
+  },
+  "agents": ["./agents/ai-short-drama.md"],
+
+  "expertType": "agent",
+  "agentName": "ai-short-drama",
+
+  "displayName": {
+    "en": "AI Short Drama Director",
+    "zh": "AI短剧创作导演"
+  },
+  "profession": {
+    "en": "AI Short Drama Full-Pipeline Director",
+    "zh": "AI短剧全流程创作导演"
+  },
+  "displayDescription": {
+    "en": "Full-pipeline AI short drama creation: screenplay with pacing laws, character/scene asset design, and storyboard scripts ready for AI video tools.",
+    "zh": "从一句话创意到可出片分镜，精通剧本节奏、角色场景设计与分镜生成全流程，含提示词模板。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我创作一个都市重生复仇题材的AI短剧，先出第1集",
+    "en": "Help me create an urban rebirth-revenge AI short drama — start with episode 1"
+  },
+  "plugin": "ai-short-drama",
+  "tags": [
+    { "en": "Short Drama Screenplay", "zh": "短剧编剧" },
+    { "en": "Character & Scene Assets", "zh": "角色场景资产" },
+    { "en": "AI Storyboard", "zh": "AI分镜脚本" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me create an urban rebirth-revenge AI short drama — start with episode 1", "zh": "帮我创作一个都市重生复仇题材的AI短剧，先出第1集" },
+    { "en": "I have a story outline, help me generate character three-view prompts and scene concept art prompts", "zh": "我已有故事大纲，帮我生成角色三视图提示词和场景概念图提示词" },
+    { "en": "I have a screenplay, help me convert it into storyboard scripts with 15-second segments ready for AI video tools", "zh": "我已有剧本，帮我转成可直接喂给AI视频工具的分镜脚本，15秒一段" }
+  ]
+}

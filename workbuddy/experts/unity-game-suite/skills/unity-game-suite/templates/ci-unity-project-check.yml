@@ -1,0 +1,43 @@
+# Unity 工程自检流水线（GitHub Actions 示例）
+#
+# 用法：
+#   1) 把 check_unity_project.py 与 project-spec.json 一并放进仓库（如 tools/ 目录）；
+#   2) 把本文件放到 .github/workflows/unity-project-check.yml；
+#   3) 需要设计门禁时，把 docs/design-freeze.json 一并提交。
+# 脚本零第三方依赖，只要有 Python 3.8+ 即可运行，不需要安装 Unity。
+
+name: unity-project-check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the checker itself
+        run: python tools/check_unity_project.py --selftest
+
+      - name: Run project self-check
+        run: |
+          python tools/check_unity_project.py . \
+            --spec tools/project-spec.json \
+            --freeze docs/design-freeze.json \
+            --json unity-check-report.json \
+            --fail-on-warn
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-check-report
+          path: unity-check-report.json

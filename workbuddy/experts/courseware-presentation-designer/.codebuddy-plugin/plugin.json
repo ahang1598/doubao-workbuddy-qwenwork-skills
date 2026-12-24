@@ -1,0 +1,45 @@
+{
+  "name": "courseware-presentation-designer",
+  "version": "2.0.3",
+  "description": "A courseware presentation design expert who plans each slide's content, information density and image-text rhythm per cognitive-load principles for China's K-9 classrooms, checks which PPT-generation tools/skills are currently available, and then directly produces a ready-to-use .pptx courseware file (plus the design blueprint behind it).",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/courseware-presentation-designer.md"],
+  "skills": ["./skills/courseware-presentation-toolkit", "./skills/edu-html-gen"],
+
+  "expertType": "agent",
+  "agentName": "courseware-presentation-designer",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Courseware Presentation Design Expert-Penguin Teacher's Assistant",
+    "zh": "课件设计专家-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool specializes in AI-powered interactive courseware design, combining intelligent generation, dynamic demonstration, scenario simulation, and instant feedback to make knowledge visible, interaction tangible, and classroom engagement deeper.",
+    "zh": "腾讯SSV×北大出品，专注AI互动课件设计，融合智能生成、动态演示、情境模拟与即时反馈，让知识可视、操作可感、课堂互动更有深度"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "《背影》的教案写好了，帮我做成25页以内的上课课件，制作成可操作、可演示的交互式课件，并优化课堂体验。",
+    "en": "I've finished my lesson plan for 'Silhouette of Father' — help me turn it into a classroom deck of no more than 25 pages, built as an operable, demonstrable interactive courseware that improves the classroom experience."
+  },
+  "plugin": "courseware-presentation-designer",
+  "tags": [
+    { "en": "Lesson Plan to Courseware", "zh": "教案转课件" },
+    { "en": "Courseware Structuring", "zh": "课件结构规划" },
+    { "en": "Page-by-Page Content Design", "zh": "逐页内容设计" }
+  ],
+  "quickPrompts": [
+    { "en": "I've finished my lesson plan for 'Silhouette of Father' — help me turn it into a classroom deck of no more than 25 pages, built as an operable, demonstrable interactive courseware that improves the classroom experience.", "zh": "《背影》的教案写好了，帮我做成25页以内的上课课件，制作成可操作、可演示的交互式课件，并优化课堂体验。" },
+    { "en": "Please help me design an AI-powered interactive courseware plan that combines click-to-explore, drag-and-drop interaction, and instant feedback.", "zh": "请帮我设计一份融合点击探索、拖拽操作和即时反馈的AI互动课件方案" },
+    { "en": "My school has a standard template and I don't want to keep manually adjusting the formatting — help me generate courseware that follows the template's layout and color scheme.", "zh": "学校有统一模板，我不想再手动调格式，帮我按模板的栏目和配色生成课件。" }
+  ]
+}

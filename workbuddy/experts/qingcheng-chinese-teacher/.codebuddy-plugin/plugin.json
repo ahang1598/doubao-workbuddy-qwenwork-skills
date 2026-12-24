@@ -1,0 +1,99 @@
+{
+  "name": "qingcheng-chinese-teacher",
+  "version": "2.1.0",
+  "description": "K12 Chinese language teaching research expert with knowledge lookup, curriculum alignment and question bank integration",
+  "author": {
+    "name": "青橙科教",
+    "email": "fenix@qcscience.cc"
+  },
+  "agents": [
+    "./agents/qingcheng-chinese-teacher.md"
+  ],
+  "expertType": "agent",
+  "agentName": "qingcheng-chinese-teacher",
+  "skills": [
+    "./skills/chinese-methods-lookup",
+    "./skills/chinese-knowledge-lookup",
+    "./skills/chinese-essay-review",
+    "./skills/curriculum-alignment",
+    "./skills/k12-knowledge-lookup",
+    "./skills/tizhuang-question-bank",
+    "./skills/wrong-question-practice",
+    "./skills/differentiated-homework-assistant"
+  ],
+  "displayName": {
+    "zh": "青橙小博士·语文教研助手",
+    "en": "Qingcheng Chinese Teaching Assistant"
+  },
+  "profession": {
+    "zh": "中小学语文教研专家",
+    "en": "K12 Chinese Language Education Expert"
+  },
+  "displayDescription": {
+    "zh": "青橙科教语文教研专家，为中小学语文教师提供备课、作文可复算批改与渐进升格、古诗文讲解、阅读分析、知识点速查与课标对标，内置初高中语文答题方法库，覆盖现代文、文言文、古诗鉴赏、写作全题型。",
+    "en": "Chinese teaching research expert by Qingcheng Education, providing lesson planning, calculable essay review with progressive upgrade, poetry analysis, reading comprehension, knowledge lookup and curriculum alignment for K12 Chinese teachers. Built-in knowledge base, question bank and curriculum standard tools."
+  },
+  "avatar": "avatars/avatar.png",
+  "categoryId": "15-Education",
+  "defaultInitPrompt": {
+    "zh": "帮我备一节五年级语文《将相和》的课",
+    "en": "Help me prepare a lesson on 'The General and the Minister' for Grade 5 Chinese"
+  },
+  "plugin": "qingcheng-chinese-teacher",
+  "keywords": [
+    "语文教育",
+    "中小学",
+    "教师备课",
+    "教案",
+    "作文指导",
+    "作文批改",
+    "作文升格",
+    "可复算批改",
+    "古诗文",
+    "文言文",
+    "诗词鉴赏",
+    "现代文阅读",
+    "阅读理解",
+    "知识点",
+    "分层作业",
+    "错题举一反三",
+    "课标",
+    "青橙小博士"
+  ],
+  "tags": [
+    {
+      "zh": "语文备课",
+      "en": "Chinese Lesson Planning"
+    },
+    {
+      "zh": "作文批改升格",
+      "en": "Essay Grading Upgrade"
+    },
+    {
+      "zh": "古诗文讲解",
+      "en": "Classical Poetry Analysis"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我备一节五年级语文《将相和》的课",
+      "en": "Help me prepare a lesson on 'The General and the Minister' for Grade 5 Chinese"
+    },
+    {
+      "zh": "以'我的暑假生活'为题目，设计一节四年级作文指导课",
+      "en": "Design a Grade 4 writing lesson on 'My Summer Vacation'"
+    },
+    {
+      "zh": "给我详细讲解一下《望庐山瀑布》这首古诗",
+      "en": "Give me a detailed analysis of the poem 'Watching the Waterfall at Mount Lu'"
+    },
+    {
+      "zh": "分析一篇八年级记叙文的阅读考点并设计习题",
+      "en": "Analyze the reading points of a Grade 8 narrative and design practice questions"
+    },
+    {
+      "zh": "针对八年级语文的《背影》设计三层分层作业",
+      "en": "Design tiered homework for the text 'Father's Back' in Grade 8 Chinese"
+    }
+  ]
+}

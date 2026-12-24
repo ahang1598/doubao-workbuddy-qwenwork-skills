@@ -1,0 +1,384 @@
+{
+  "name": "要素式起诉状生成",
+  "name_en": "complaint-elements-draft",
+  "description": "统一的起诉状生成技能，支持多种案件类型（民事、行政等），从案件描述中提取要素，填充对应的HTML模板，生成规范化起诉状文档。",
+  "version": "1.2.0",
+  "blueprint": "bp-litigation-arbitration-drafting-v1",
+  "risk_level": "medium",
+  "release_level": "LIMITED",
+  "created": "2026-04-07T00:00:00Z",
+  "author": "深圳法大大网络科技有限公司",
+  "capabilities": {
+    "document_types": [
+      "civil_complaint",
+      "administrative_complaint"
+    ],
+    "output_formats": [
+      "html",
+      "docx",
+      "md"
+    ],
+    "extraction_method": "llm_assisted",
+    "template_support": true,
+    "batch_processing": false,
+    "supported_case_type_count": 48
+  },
+  "supported_case_types": [
+    {
+      "type": "admin_agreement",
+      "name": "行政协议行政起诉状",
+      "template": "admin_agreement-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "admin_compensation",
+      "name": "行政补偿行政起诉状",
+      "template": "admin_compensation-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "admin_compensation_claim",
+      "name": "行政赔偿行政起诉状",
+      "template": "admin_compensation_claim-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "admin_permit",
+      "name": "行政许可行政起诉状",
+      "template": "admin_permit-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "administrative_enforcement",
+      "name": "行政强制执行行政起诉状",
+      "template": "administrative_enforcement-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "administrative_non_performance",
+      "name": "不履行法定职责行政起诉状",
+      "template": "administrative_non_performance-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "administrative_penalty",
+      "name": "行政处罚行政起诉状",
+      "template": "administrative_penalty-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "administrative_reconsideration",
+      "name": "行政复议行政起诉状",
+      "template": "administrative_reconsideration-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "construction_contract",
+      "name": "建设工程施工合同纠纷",
+      "template": "construction_contract-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "credit_card",
+      "name": "信用卡纠纷",
+      "template": "credit_card-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "crew_labor_contract",
+      "name": "船员劳务合同纠纷",
+      "template": "crew_labor_contract-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "divorce",
+      "name": "离婚纠纷",
+      "template": "divorce-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "ecological_damage",
+      "name": "生态环境损害赔偿诉讼民事起诉状",
+      "template": "ecological_damage-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "ecological_destruction",
+      "name": "生态破坏民事公益诉讼民事起诉状",
+      "template": "ecological_destruction-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "environmental_pollution",
+      "name": "环境污染民事公益诉讼民事起诉状",
+      "template": "environmental_pollution-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "finance_lease",
+      "name": "融资租赁合同纠纷起诉状",
+      "template": "finance_lease-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "financial_loan",
+      "name": "金融借款合同纠纷起诉状",
+      "template": "financial_loan-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "gov_info_disclosure_admin",
+      "name": "政府信息公开行政起诉状",
+      "template": "gov_info_disclosure_admin-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "guarantee_insurance",
+      "name": "保证保险合同纠纷",
+      "template": "guarantee_insurance-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "house_sale_contract",
+      "name": "房屋买卖合同纠纷",
+      "template": "house_sale_contract-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "infringe_copyright",
+      "name": "侵害著作权及邻接权纠纷",
+      "template": "infringe_copyright-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "infringe_design_patent",
+      "name": "侵害外观设计专利权纠纷",
+      "template": "infringe_design_patent-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "infringe_plant_variety",
+      "name": "侵害植物新品种权纠纷",
+      "template": "infringe_plant_variety-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "insurance",
+      "name": "人身保险合同纠纷",
+      "template": "insurance-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "labor_contract",
+      "name": "劳动合同纠纷",
+      "template": "labor_contract-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "labor_dispute",
+      "name": "劳动争议",
+      "template": "labor_dispute-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "land_expropriation_admin",
+      "name": "国有土地上房屋征收决定行政起诉状",
+      "template": "land_expropriation_admin-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "liability_insurance",
+      "name": "责任保险合同纠纷起诉状",
+      "template": "liability_insurance-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "maritime_freight_agency",
+      "name": "海上、通海水域货运代理合同纠纷民事起诉状",
+      "template": "maritime_freight_agency-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "maritime_personal_injury",
+      "name": "海上、通海水域人身损害责任纠纷民事起诉状",
+      "template": "maritime_personal_injury-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "monopoly_admin",
+      "name": "垄断纠纷行政起诉状",
+      "template": "monopoly_admin-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "monopoly_civil",
+      "name": "垄断纠纷民事起诉状",
+      "template": "monopoly_civil-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "patent_infringement",
+      "name": "侵害发明专利权纠纷",
+      "template": "patent_infringement-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "patent_invalidity_admin",
+      "name": "专利无效行政纠纷行政起诉状",
+      "template": "patent_invalidity_admin-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "private_lending",
+      "name": "民间借贷纠纷",
+      "template": "lending-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "property_loss_insurance",
+      "name": "财产损失保险合同纠纷起诉状",
+      "template": "property_loss_insurance-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "property_service",
+      "name": "物业服务合同纠纷",
+      "template": "property_service-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "rental_contract",
+      "name": "房屋租赁合同纠纷",
+      "template": "rental-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "sales_contract",
+      "name": "买卖合同纠纷",
+      "template": "sales-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "securities_fraud",
+      "name": "证券虚假陈述责任纠纷起诉状",
+      "template": "securities_fraud-complaint.html",
+      "schema_status": "missing"
+    },
+    {
+      "type": "ship_collision",
+      "name": "船舶碰撞损害责任纠纷民事起诉状",
+      "template": "ship_collision-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "tech_contract",
+      "name": "技术合同纠纷民事起诉状",
+      "template": "tech_contract-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "trade_secret",
+      "name": "侵害商业秘密纠纷",
+      "template": "trade_secret-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "trademark_infringement",
+      "name": "侵害商标权纠纷",
+      "template": "trademark_infringement-complaint.html",
+      "schema_status": "invalid"
+    },
+    {
+      "type": "trademark_review_admin",
+      "name": "商标申请驳回复审纠纷行政起诉状",
+      "template": "trademark_review_admin-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "traffic_accident",
+      "name": "机动车交通事故责任纠纷起诉状",
+      "template": "traffic_accident-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "unfair_competition",
+      "name": "不正当竞争纠纷",
+      "template": "unfair_competition-complaint.html",
+      "schema_status": "ok"
+    },
+    {
+      "type": "work_injury_admin",
+      "name": "工伤保险资格或者待遇认定行政起诉状",
+      "template": "work_injury_admin-complaint.html",
+      "schema_status": "ok"
+    }
+  ],
+  "dependencies": {
+    "runtime": [
+      ">=18.0.0"
+    ],
+    "skills": []
+  },
+  "scripts": {
+    "main": "scripts/generate_complaint.py",
+    "support": [
+      "scripts/verify_all.py",
+      "scripts/verify_against_template.py",
+      "scripts/relabel_checkboxes.py"
+    ]
+  },
+  "templates": {
+    "base_dir": "templates/",
+    "html": {
+      "rental_contract": "rental-complaint.html",
+      "private_lending": "lending-complaint.html",
+      "sales_contract": "sales-complaint.html",
+      "property_service": "property_service-complaint.html",
+      "labor_dispute": "labor_dispute-complaint.html",
+      "labor_contract": "labor_contract-complaint.html",
+      "insurance": "insurance-complaint.html",
+      "admin_agreement": "admin_agreement-complaint.html",
+      "admin_compensation": "admin_compensation-complaint.html",
+      "admin_compensation_claim": "admin_compensation_claim-complaint.html",
+      "admin_permit": "admin_permit-complaint.html",
+      "administrative_enforcement": "administrative_enforcement-complaint.html",
+      "administrative_non_performance": "administrative_non_performance-complaint.html",
+      "administrative_penalty": "administrative_penalty-complaint.html",
+      "administrative_reconsideration": "administrative_reconsideration-complaint.html",
+      "construction_contract": "construction_contract-complaint.html",
+      "credit_card": "credit_card-complaint.html",
+      "crew_labor_contract": "crew_labor_contract-complaint.html",
+      "divorce": "divorce-complaint.html",
+      "ecological_damage": "ecological_damage-complaint.html",
+      "ecological_destruction": "ecological_destruction-complaint.html",
+      "environmental_pollution": "environmental_pollution-complaint.html",
+      "finance_lease": "finance_lease-complaint.html",
+      "financial_loan": "financial_loan-complaint.html",
+      "gov_info_disclosure_admin": "gov_info_disclosure_admin-complaint.html",
+      "guarantee_insurance": "guarantee_insurance-complaint.html",
+      "house_sale_contract": "house_sale_contract-complaint.html",
+      "infringe_copyright": "infringe_copyright-complaint.html",
+      "infringe_design_patent": "infringe_design_patent-complaint.html",
+      "infringe_plant_variety": "infringe_plant_variety-complaint.html",
+      "land_expropriation_admin": "land_expropriation_admin-complaint.html",
+      "liability_insurance": "liability_insurance-complaint.html",
+      "maritime_freight_agency": "maritime_freight_agency-complaint.html",
+      "maritime_personal_injury": "maritime_personal_injury-complaint.html",
+      "monopoly_admin": "monopoly_admin-complaint.html",
+      "monopoly_civil": "monopoly_civil-complaint.html",
+      "patent_infringement": "patent_infringement-complaint.html",
+      "patent_invalidity_admin": "patent_invalidity_admin-complaint.html",
+      "property_loss_insurance": "property_loss_insurance-complaint.html",
+      "securities_fraud": "securities_fraud-complaint.html",
+      "ship_collision": "ship_collision-complaint.html",
+      "tech_contract": "tech_contract-complaint.html",
+      "trade_secret": "trade_secret-complaint.html",
+      "trademark_infringement": "trademark_infringement-complaint.html",
+      "trademark_review_admin": "trademark_review_admin-complaint.html",
+      "traffic_accident": "traffic_accident-complaint.html",
+      "unfair_competition": "unfair_competition-complaint.html",
+      "work_injury_admin": "work_injury_admin-complaint.html"
+    },
+    "css": "_elements-form.css"
+  }
+}

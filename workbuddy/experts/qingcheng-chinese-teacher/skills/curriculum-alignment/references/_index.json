@@ -1,0 +1,308 @@
+[
+ {
+  "subject": "语文",
+  "file": "语文_课标.json.gz",
+  "items": 124,
+  "stage": [
+   "义教",
+   "高中"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "3~4年级",
+   "5~6年级",
+   "7~9年级",
+   "必修",
+   "选修",
+   "选择性必修"
+  ],
+  "concepts": 24,
+  "quality_levels_count": 7
+ },
+ {
+  "subject": "数学",
+  "file": "数学_课标.json.gz",
+  "items": 254,
+  "stage": [
+   "初中",
+   "小学",
+   "高中"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "3~4年级",
+   "5~6年级",
+   "7~9年级",
+   "必修+选择性必修"
+  ],
+  "concepts": 9,
+  "quality_levels_count": 7
+ },
+ {
+  "subject": "英语",
+  "file": "英语_课标.json.gz",
+  "items": 86,
+  "stage": [
+   "义教",
+   "高中"
+  ],
+  "grade_ranges": [
+   "3~4年级",
+   "5~6年级",
+   "7~9年级",
+   "必修",
+   "选修",
+   "选择性必修"
+  ],
+  "concepts": 10,
+  "quality_levels_count": 6
+ },
+ {
+  "subject": "物理",
+  "file": "物理_课标.json.gz",
+  "items": 167,
+  "stage": [
+   "初中",
+   "高中"
+  ],
+  "grade_ranges": [
+   "7~9年级",
+   "必修",
+   "选择性必修"
+  ],
+  "concepts": 11,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "化学",
+  "file": "化学_课标.json.gz",
+  "items": 104,
+  "stage": [
+   "初中",
+   "高中"
+  ],
+  "grade_ranges": [
+   "7~9年级",
+   "必修",
+   "选择性必修"
+  ],
+  "concepts": 9,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "生物",
+  "file": "生物_课标.json.gz",
+  "items": 117,
+  "stage": [
+   "初中",
+   "高中"
+  ],
+  "grade_ranges": [
+   "7~9年级",
+   "高中"
+  ],
+  "concepts": 9,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "历史",
+  "file": "历史_课标.json.gz",
+  "items": 89,
+  "stage": [
+   "义教",
+   "高中"
+  ],
+  "grade_ranges": [
+   "7~9年级",
+   "必修",
+   "选修",
+   "选择性必修"
+  ],
+  "concepts": 15,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "地理",
+  "file": "地理_课标.json.gz",
+  "items": 105,
+  "stage": [
+   "义教",
+   "高中"
+  ],
+  "grade_ranges": [
+   "7~9年级",
+   "必修",
+   "选择性必修"
+  ],
+  "concepts": 7,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "科学",
+  "file": "科学_课标.json.gz",
+  "items": 228,
+  "stage": [
+   "小学"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "3~4年级",
+   "5~6年级",
+   "7~9年级"
+  ],
+  "concepts": 13,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "音乐",
+  "file": "音乐_课标.json.gz",
+  "items": 79,
+  "stage": [
+   "义教",
+   "高中"
+  ],
+  "grade_ranges": [
+   "3~5年级",
+   "6~7年级",
+   "8~9年级",
+   "高中"
+  ],
+  "concepts": 18,
+  "quality_levels_count": 30
+ },
+ {
+  "subject": "体育与健康",
+  "file": "体育与健康_课标.json.gz",
+  "items": 32,
+  "stage": [
+   "义教",
+   "高中"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "3~4年级",
+   "5~6年级",
+   "7~9年级",
+   "1~9年级",
+   "高中"
+  ],
+  "concepts": 18,
+  "quality_levels_count": 6
+ },
+ {
+  "subject": "美术",
+  "file": "美术_课标.json.gz",
+  "items": 51,
+  "stage": [
+   "高中"
+  ],
+  "grade_ranges": [
+   "必修",
+   "选择性必修",
+   "选修"
+  ],
+  "concepts": 3,
+  "quality_levels_count": 3
+ },
+ {
+  "subject": "艺术",
+  "file": "艺术_课标.json.gz",
+  "items": 48,
+  "stage": [
+   "义教"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "3~5年级",
+   "6~7年级",
+   "8~9年级",
+   "义教全体"
+  ],
+  "concepts": 13,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "信息技术",
+  "file": "信息技术_课标.json.gz",
+  "items": 54,
+  "stage": [
+   "高中"
+  ],
+  "grade_ranges": [
+   "必修",
+   "选择性必修"
+  ],
+  "concepts": 8,
+  "quality_levels_count": 3
+ },
+ {
+  "subject": "通用技术",
+  "file": "通用技术_课标.json.gz",
+  "items": 76,
+  "stage": [
+   "高中"
+  ],
+  "grade_ranges": [
+   "必修",
+   "选择性必修"
+  ],
+  "concepts": 11,
+  "quality_levels_count": 3
+ },
+ {
+  "subject": "思想政治",
+  "file": "思想政治_课标.json.gz",
+  "items": 63,
+  "stage": [
+   "高中"
+  ],
+  "grade_ranges": [
+   "必修",
+   "选择性必修"
+  ],
+  "concepts": 7,
+  "quality_levels_count": 3
+ },
+ {
+  "subject": "劳动",
+  "file": "劳动_课标.json.gz",
+  "items": 29,
+  "stage": [
+   "义教"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "3~4年级",
+   "5~6年级",
+   "7~9年级"
+  ],
+  "concepts": 3,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "道德与法治",
+  "file": "道德与法治_课标.json.gz",
+  "items": 17,
+  "stage": [
+   "义教"
+  ],
+  "grade_ranges": [
+   "1~2年级",
+   "5~6年级",
+   "7~9年级"
+  ],
+  "concepts": 8,
+  "quality_levels_count": 4
+ },
+ {
+  "subject": "信息科技",
+  "file": "信息科技_课标.json.gz",
+  "items": 0,
+  "stage": [
+   "义教"
+  ],
+  "grade_ranges": [],
+  "concepts": 0,
+  "quality_levels_count": 4
+ }
+]

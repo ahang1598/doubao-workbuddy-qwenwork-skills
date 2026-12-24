@@ -1,0 +1,313 @@
+<h1 style="text-align: center;">行政起诉状</h1>
+<p style="text-align: center;">（商标申请驳回复审纠纷）</p>
+<p><br /></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">说明：</span></p>
+      <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+      <p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。涉外诉 讼参加人应提交公证手续。</p>
+      <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+      <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+      <p>4. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴 ;
+        需填写文字较多时，可根据实际对栏目进行扩容等。</p>
+      <p>★特别提示★</p>
+      <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+      <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">当事人信息</span></p>
+    </td>
+  </tr>
+  <!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <!-- {{#if (eq party_type 'natural_person')}} -->
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address}</p>
+      <p>经常居住地：${residence}</p>
+      <p>证件类型：${id_type}</p>
+      <p>证件号码：${id_number}</p>
+      <!-- {{else}} -->
+      <p>姓名：</p>
+      <p>性别：男□ 女□</p>
+      <p>出生日期： 年 月 日 民族：</p>
+      <p>工作单位： 职务： 联系电话：</p>
+      <p>住所地（户籍所在地）：</p>
+      <p>经常居住地：</p>
+      <p>证件类型：</p>
+      <p>证件号码：</p>
+      <!-- {{/if}} -->
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1"><!-- {{#if (eq party_type 'legal_entity')}} -->
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：${entity_type_checked}</p>
+      <p>所有制性质：${ownership_checked}</p><!-- {{else}} -->
+      <p>名称：</p>
+      <p>住所地（主要办事机构所在地）：</p>
+      <p>注册地 / 登记地：</p>
+      <p>法定代表人 / 负责人： 联务： 联系电话：</p>
+      <p>统一社会信用代码：</p>
+      <p>类型：<span class="nowrap">有限责任公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">股份有限公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">上市公司□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">其他企业法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">事业单位□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会团体□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基金会□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">社会服务机构□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">机关法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">农村集体经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">城镇农村的合作经济组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">基层群众性自治组织法人□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">个人独资企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">合伙企业□</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="nowrap">不具有法人资格的专业服务机构□</span> 所有制性质：<span class="nowrap">国有□</span>（<span class="nowrap">控股□</span> <span class="nowrap">参股□</span>） <span class="nowrap">民营□</span> <span class="nowrap">其他□</span><u> </u><u> </u></p><!-- {{/if}} -->
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each agents_lawyer}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>委托诉讼代理人</p>
+      <p>（律师）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>代理权限：一般授权${authority_general_checked}□ 特别授权${authority_special_checked}□
+        <u>${auth_scope_line1}</u><u>${auth_scope_line2}</u>
+      </p>
+      <p>无${no_agent_checked}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each agents_other}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>委托诉讼代理人</p>
+      <p>（实习律师、公司员工</p>
+      <p>及其他）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}${birth_month} 民族：${nationality}</p>
+      <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>代理权限：一般授权${authority_general_checked}□ 特别授权${authority_special_checked}□
+        <u>${auth_scope_line1}</u><u>${auth_scope_line2}</u> 无${no_agent_checked}□
+      </p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each defendants}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（行政机关）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${defendant_cnipa_checked}国家知识产权局□</p>
+      <p>${defendant_other_checked}其他□ 名称：${name}</p>
+      <p>住所地：${entity_address}</p>
+      <p>法定代表人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">诉讼请求</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点，</span><span
+          style="font-size:10.5px">相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 被诉决定</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${sued_decision_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 被诉决定作出时间</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${sued_decision_date_year}年 ${sued_decision_date_month}月 ${sued_decision_date_day}日</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 争议法条</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${disputed_articles}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">事实与理由</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span
+          style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">商标信息</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 诉争商标</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>1. 申请人：${disputed_trademark_applicant}</p>
+      <p>2. 申请号：${disputed_trademark_application_no}</p>
+      <p>3. 申请日期 ${disputed_trademark_application_year}年 ${disputed_trademark_application_month}月
+        ${disputed_trademark_application_day}日</p>
+      <p>4. 标志：${disputed_trademark_image}</p>
+      <p>5. 指定使用商品 / 服务（第${disputed_trademark_class}类，类似群${disputed_trademark_group}）：</p>
+      <p>${disputed_trademark_designated_goods_services}</p>
+    </td>
+  </tr>
+  <!-- {{#each cited_trademarks}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 引证商标（如有多个引证商标，逐一列明）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>1. 注册人：${registrant}</p>
+      <p>2. 注册号：${registration_no}</p>
+      <p>3. 申请日期 ${application_date_year}年 ${application_date_month}月 ${application_date_day}日</p>
+      <p>4. 初审公告日期 ${initial_pub_date_year}年 ${initial_pub_date_month}月 ${initial_pub_date_day}日</p>
+      <p>5. 专用权期限至：${exclusive_term_until_year}年 ${exclusive_term_until_month}月 ${exclusive_term_until_day}日</p>
+      <p>6. 标志：${trademark_image}</p>
+      <p><br /></p>
+      <p>7. 核定使用商品 / 服务（第${class_no}类，类似群${group_no}）：</p>
+      <p>${approved_goods_services}</p>
+      <p><br /></p>
+      <p>商标状态：${status}</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">其他需要确认的事实</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">1. 对诉争商标指定使 用的复审商品 / 服务与各 引证商标核定使用商 品 / 服务构成类似商品 / 服务是否有异议</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${goods_similarity_objection_no}□ ${goods_similarity_objection_yes}有异议□</p>
+      <p>简要理由：${goods_similarity_reason}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">2. 对诉争商标与各引证 商标标志构成近似是 否有异议</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${trademark_similar_objection_no}无异议□ ${trademark_similar_objection_yes}有异议□</p>
+      <p>简要理由：${trademark_similar_reason}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 引证商标的权利变 化情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${cited_changes_none}无此种情况□ ${cited_changes_yes}有此种情况□</p>
+      <!-- {{#each cited_trademark_changes}} -->
+      <p>引证商标权利变化，是否对裁判结果有影响：${affects_result_is}□ / ${affects_result_no}否□ 具体影响：${affect_details}</p>
+      <p>简要说明：${change_detail}</p>
+      <p style="text-align:justify">【引证商标已被宣告无效】相关详情已列明。</p>
+      <p style="text-align:justify">【引证商标已被撤销】相关详情已列明。</p>
+      <p>【引证商标未续展】相关详情已列明。</p>
+      <p>【引证商标权利人注销】相关详情已列明。</p>
+      <p>【引证商标被转让】相关详情已列明。</p>
+      <p>其他：${other_change_detail}</p>
+      <!-- {{/each}} -->
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 是否有其他需要说明 的事实</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${other_facts_none}无此种情况□ ${other_facts_yes}有此种情况□</p>
+      <p>简要说明：${other_facts_brief}</p>
+      <!-- {{#each other_facts_to_confirm}} -->
+      <p>${fact_index}.【${fact_type_label}】${fact_detail}</p>
+      <!-- {{/each}} -->
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>5. 与本案有关联的案件 情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${related_cases_none}无此种情况□ ${related_cases_yes}有此种情况□</p>
+      <!-- {{#each related_cases}} -->
+      <p>${related_case_checkbox}关联案件详情：${case_detail}</p>
+      <!-- {{/each}} -->
+      <p>以上均可详细描述案件情况，若有相关文书需以附件形式提交相关文本</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>6. 与本案相关的程序 问题</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>1. 对作出被诉决定的行政程序是否有异议？${procedure_objection_no}否□ ${procedure_objection_yes}是□
+        请说明理由：${procedure_objection_reason}</p>
+      <p>2. 本案是否同意适用简易程序审理？</p>
+      <p>${simple_agree_no_pretrial}□同意本案适用简易程序审理，本案不申请审前化解 / ${simple_agree_with_pretrial}申请审前化解（若同
+        意简易程序审理，可进一步申请审前化解，符合申请审前化解的案件需为 引证商标预计在 3 个月内被公告无效、撤销、转让，或引证商标因专用权 期限届满并在 3 个月内将过宽展期的案件，申请审前化解请以起诉状附件
+        形式一并提交初步证明材料，附件形式请参考下述示例。同意适用简易程 序且经审查符合审前化解条件的案件可暂缓审理 3 个月）</p>
+      <p>${simple_disagree}□不同意本案适用简易程序审理</p>
+      <p style="text-align:justify">理由（需于提交起诉书之日起五日内，向本院指定邮箱提交书面异议。期 限内未提出异议的，本院可以按照简易程序进行审理。邮箱：jzys@bjcourt.gov.cn）</p>
+    </td>
+  </tr>
+</table>
+<p><span style="font-size:15px">具状人（签字、盖章</span><span style="font-size:15px">）：</span><span style="font-size:15px">
+  </span><span style="font-size:15px">日期：</span></span></p>
+<p><br /></p>
+<p><br /></p>
+<p><br /></p>
+<p><br /></p>
+<p><br /></p>
+<p><span style="font-size:18px">附件</span></p>
+<p><span style="font-size:18px">原告证据清单</span><span style="font-size:18px"> </span><span
+    style="font-size:18px">（限于一审阶段）</span></p>
+<p><br /></p>
+<table>
+  <tr><td>编号</td><td>页码　证据名称　证据来源　拟证明事项</td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+  <tr><td></td><td></td></tr>
+</table>
+<p><span style="font-size:15px">提交人：${filing_party}</span></p>
+<p><span style="font-size:15px">提交时间：${filing_date}</span></p>

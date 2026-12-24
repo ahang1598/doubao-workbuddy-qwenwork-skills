@@ -1,0 +1,171 @@
+{
+  "form": {
+    "code": "",
+    "fields": [
+      {
+        "code": "",
+        "key": "lesson_content",
+        "label": "教案内容",
+        "maxLength": 10000,
+        "placeholder": "输入或粘贴教案内容，也可在下方上传教案文件",
+        "required": false,
+        "type": "textarea"
+      },
+      {
+        "code": "",
+        "file_types": [
+          "word",
+          "pdf",
+          "ppt",
+          "image",
+          "text",
+          "markdown"
+        ],
+        "hint": "支持 Word、PDF、PPT、图片、纯文本、Markdown 等；非任务执行、上传、大小处理、格式转换或完整性校验所必需，不解析附件；必要解析结果不得用于推测、补充或改写其他参数。",
+        "key": "lesson_files",
+        "label": "教案文件",
+        "maxCount": 3,
+        "required": false,
+        "type": "file_upload"
+      },
+      {
+        "code": "",
+        "default": "auto",
+        "key": "audience",
+        "label": "教学对象",
+        "options": [
+          {
+            "code": "",
+            "key": "auto",
+            "label": "自动匹配"
+          },
+          {
+            "code": "",
+            "key": "preschool",
+            "label": "幼儿园"
+          },
+          {
+            "code": "",
+            "key": "primary",
+            "label": "小学"
+          },
+          {
+            "code": "",
+            "key": "middle_school",
+            "label": "初中"
+          },
+          {
+            "code": "",
+            "key": "high_school",
+            "label": "高中"
+          },
+          {
+            "code": "",
+            "key": "higher_vocational",
+            "label": "大学/职业教育"
+          }
+        ],
+        "required": false,
+        "type": "select"
+      },
+      {
+        "code": "",
+        "default": "auto",
+        "key": "language",
+        "label": "语言",
+        "options": [
+          {
+            "code": "",
+            "key": "auto",
+            "label": "自动匹配"
+          },
+          {
+            "code": "",
+            "key": "chinese",
+            "label": "中文"
+          },
+          {
+            "code": "",
+            "key": "english",
+            "label": "英文"
+          },
+          {
+            "code": "",
+            "key": "japanese",
+            "label": "日语"
+          },
+          {
+            "code": "",
+            "key": "korean",
+            "label": "韩语"
+          },
+          {
+            "code": "",
+            "key": "portuguese_brazil",
+            "label": "葡萄牙语（巴西）"
+          },
+          {
+            "code": "",
+            "key": "spanish_mexico",
+            "label": "西班牙语（墨西哥）"
+          },
+          {
+            "code": "",
+            "key": "russian",
+            "label": "俄语"
+          }
+        ],
+        "required": false,
+        "type": "select"
+      },
+      {
+        "code": "",
+        "default": "auto",
+        "key": "pages",
+        "label": "页数范围",
+        "options": [
+          {
+            "code": "",
+            "key": "auto",
+            "label": "自动匹配"
+          },
+          {
+            "code": "",
+            "key": "p1_10",
+            "label": "1-10页"
+          },
+          {
+            "code": "",
+            "key": "p11_15",
+            "label": "11-15页"
+          },
+          {
+            "code": "",
+            "key": "p16_20",
+            "label": "16-20页"
+          },
+          {
+            "code": "",
+            "key": "p21_25",
+            "label": "21-25页"
+          },
+          {
+            "code": "",
+            "key": "p26_30",
+            "label": "26-30页"
+          }
+        ],
+        "required": false,
+        "type": "select"
+      }
+    ],
+    "prompt": "[教案转PPT]根据教案生成教学PPT。\n教案内容：{lesson_content}\n教案文件：{lesson_files}\n教学对象：{audience}\n语言：{language}\n篇幅：{pages}\n采用16:9横版，内容结构清晰，适合课堂讲授。"
+  },
+  "schema_version": 1,
+  "skill": {
+    "category": "办公设计",
+    "description": "将教案文字或文件整理成教学课件页，完成内容与视觉设计，完成后可按需导出PPTX。适用于教案转PPT、课堂课件。美图设计室提供。",
+    "id": "lesson-plan-to-ppt",
+    "title": "教案转PPT"
+  }
+}

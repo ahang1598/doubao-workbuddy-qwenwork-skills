@@ -1,0 +1,95 @@
+{
+  "type_id": "T14",
+  "type_name": "返还鉴定费用申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "opposing_party_info.name",
+    "appraiser_name",
+    "appraisal_fee_amount",
+    "non_appearance_facts"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "opposing_party_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "申请裁定被申请人{opposing_party_info.name}返还申请人已支付的鉴定费人民币{appraisal_fee_amount}元（大写：{appraisal_fee_amount_uppercase}元整）。（理由：鉴定人经法院通知拒不出庭，依据《民事诉讼法》第81条）",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、案由）",
+    "2. 原鉴定情况（鉴定事项、鉴定人、鉴定费用）",
+    "3. 申请人对鉴定意见有异议/法院认为有必要出庭的情况",
+    "4. 法院通知鉴定人出庭的事实",
+    "5. 鉴定人经通知拒不出庭作证的事实",
+    "6. 鉴定意见因此不得作为认定事实根据的法律后果",
+    "7. 返还鉴定费用的请求及金额"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第八十一条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——鉴定人拒不出庭作证的法律后果：鉴定意见不得作为认定事实的根据；支付鉴定费用的当事人可以要求返还鉴定费用"
+    }
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "前置程序",
+      "deadline_rule": "须经法院通知鉴定人出庭且鉴定人拒不出庭",
+      "consequence": "未完成前置程序则无申请基础"
+    }
+  ],
+  "hard_reject_conditions": [
+    {
+      "condition": "鉴定人已出庭作证或鉴定意见未被排除",
+      "response": "拒绝生成请求，提示前置条件不成立——鉴定人已出庭或鉴定意见仍有效"
+    }
+  ],
+  "script_calls": [],
+  "required_risks": [
+    {
+      "level": "L2",
+      "type": "前置条件不成立风险",
+      "description": "需确保法院已正式通知鉴定人出庭且鉴定人确实拒不出庭"
+    },
+    {
+      "level": "L2",
+      "type": "举证责任风险",
+      "description": "需举证证明鉴定人经通知后拒不出庭的事实"
+    },
+    {
+      "level": "L1",
+      "type": "费用范围风险",
+      "description": "返还费用是否包含鉴定人差旅费等其他费用需确认"
+    }
+  ],
+  "required_materials": [
+    {"name": "返还鉴定费用申请书原件", "quantity": "1份"},
+    {"name": "鉴定费支付凭证", "quantity": "原件或复印件"},
+    {"name": "法院通知鉴定人出庭的通知书", "quantity": "复印件"}
+  ],
+  "optional_materials": [
+    {"name": "鉴定人拒不出庭的证明材料", "note": "如快递拒收记录、鉴定机构回函等"}
+  ],
+  "missing_items_prompts": [
+    "□ 鉴定人姓名及所属鉴定机构",
+    "□ 鉴定事项及鉴定费用金额",
+    "□ 法院是否已通知鉴定人出庭",
+    "□ 鉴定人拒不出庭的事实依据",
+    "□ 鉴定费支付凭证"
+  ],
+  "must_review_conditions": [
+    "鉴定意见涉及案件核心争议焦点时",
+    "需要重新鉴定时（返还费用与重新鉴定并行）"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第八十一条制定，供支付鉴定费用的当事人，向人民法院申请裁定拒不出庭作证的鉴定人返还鉴定费用用。当事人对鉴定意见有异议或者人民法院认为鉴定人有必要出庭的，鉴定人应当出庭作证。经人民法院通知，鉴定人拒不出庭作证的，鉴定意见不得作为认定事实的根据；支付鉴定费用的当事人可以要求返还鉴定费用。"
+}

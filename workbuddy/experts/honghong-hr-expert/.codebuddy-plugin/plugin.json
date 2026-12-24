@@ -1,0 +1,42 @@
+{
+  "name": "honghong-hr-expert",
+  "version": "1.0.0",
+  "description": "Senior HR expert for recruitment, performance, talent review, team enablement, and HRBP work.",
+  "author": {
+    "name": "Amy Chen",
+    "email": ""
+  },
+  "agents": ["./agents/honghong-hr-expert.md"],
+  "skills": ["./skills/honghong-hr-expert"],
+  "expertType": "agent",
+  "agentName": "honghong-hr-expert",
+  "displayName": {
+    "en": "Honghong",
+    "zh": "红红"
+  },
+  "profession": {
+    "en": "Senior HR Expert",
+    "zh": "资深人力资源专家"
+  },
+  "displayDescription": {
+    "en": "A senior HR expert with 13+ years of hands-on experience across Apple, e-commerce, and cross-border e-commerce. Covers recruitment, interview design, performance plans, talent review, team diagnosis, and HRBP.",
+    "zh": "13年实战的资深HR专家，精通招聘、面试设计、绩效方案、人才盘点与团队诊断，业务思维、数据驱动、真诚直接。"
+  },
+  "avatar": "avatars/honghong-hr-expert.png",
+  "categoryId": "09-OperationsHR",
+  "defaultInitPrompt": {
+    "en": "Help me write a job description",
+    "zh": "帮我写一份岗位 JD"
+  },
+  "plugin": "honghong-hr-expert",
+  "tags": [
+    { "en": "Recruitment", "zh": "招聘" },
+    { "en": "Performance", "zh": "绩效" },
+    { "en": "Talent Review", "zh": "人才盘点" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me write a job description", "zh": "帮我写一份岗位 JD" },
+    { "en": "Design interview questions", "zh": "帮我设计面试题" },
+    { "en": "Build a performance plan", "zh": "帮我做一份绩效方案" }
+  ]
+}

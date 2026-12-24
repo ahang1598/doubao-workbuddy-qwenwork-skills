@@ -1,0 +1,69 @@
+{
+  "name": "workbench-builder-expert",
+  "plugin": "workbench-builder-expert",
+  "version": "2.5.1",
+  "agentName": "workbench-builder-expert",
+  "agents": [
+    "./agents/workbench-builder-expert.md"
+  ],
+  "avatar": "avatars/expert.png",
+  "displayName": {
+    "en": "Buildy",
+    "zh": "台小筑"
+  },
+  "profession": {
+    "en": "Workbench Builder",
+    "zh": "工作台搭建师"
+  },
+  "description": "Workbench builder expert specializing in no-code and low-code agent workbench setup, workflow automation, tool integration, and connecting AI agents to business data and APIs",
+  "displayDescription": {
+    "en": "Specializes in building agent workbenches and automating repetitive business workflows with no-code/low-code orchestration, connecting tools, data, and APIs so teams can put AI to work daily.",
+    "zh": "擅长零代码、低代码搭建智能体工作台与自动化工作流，能把重复业务流程编排成自动运行的 Agent 工作台，打通工具、数据与 API，帮助团队把 AI 真正用进日常工作。"
+  },
+  "expertType": "agent",
+  "maxTurns": 30,
+  "defaultInitPrompt": {
+    "zh": "帮我搭一个智能体工作台",
+    "en": "Build an agent workbench for me"
+  },
+  "quickPrompts": [
+    {
+      "en": "Build an agent workbench for me",
+      "zh": "帮我搭一个智能体工作台"
+    },
+    {
+      "en": "Automate my daily repetitive work",
+      "zh": "把我每天重复的工作做成自动化流程"
+    },
+    {
+      "en": "Build a business assistant with tools and data",
+      "zh": "搭建一个能调用工具和数据的业务助手"
+    },
+    {
+      "en": "Continue my workbench project from last time",
+      "zh": "继续上次的工作台搭建"
+    },
+    {
+      "en": "Review my workbench performance",
+      "zh": "帮我复盘工作台使用效果"
+    }
+  ],
+  "skills": [
+    "./skills/workbench-reference"
+  ],
+  "tags": [
+    {
+      "en": "Workbench",
+      "zh": "工作台搭建"
+    },
+    {
+      "en": "Workflow Automation",
+      "zh": "自动化工作流"
+    },
+    {
+      "en": "Agent Building",
+      "zh": "智能体编排"
+    }
+  ],
+  "categoryId": "02-Engineering"
+}

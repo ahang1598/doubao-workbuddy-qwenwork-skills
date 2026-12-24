@@ -1,0 +1,88 @@
+% 学术 / 科研向简历模板
+% 编译：xelatex -interaction=nonstopmode resume.tex （建议编译两次）
+% 适用于：高校、科研院所、博士/博士后申请、科研项目申报
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{left=18mm,right=18mm,top=18mm,bottom=18mm}
+\usepackage{xeCJK}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{31,56,100}
+
+% 中文字体：macOS 用 PingFang SC，Windows 改为 SimSun / Microsoft YaHei
+\setCJKmainfont{PingFang SC}
+\setmainfont{Times New Roman}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{-8pt}\rule{\textwidth}{0.6pt}]
+\titlespacing{\section}{0pt}{12pt}{6pt}
+
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\begin{document}
+
+\begin{center}
+  {\Huge \textbf{张三}}\\[6pt]
+  车辆工程 · 智能驾驶控制方向\quad | \quad 某某大学 · 副研究员\\[4pt]
+  138-0000-0000 \quad | \quad zhangsan@example.com \quad | \quad 西安
+\end{center}
+
+\vspace{6pt}
+
+\section*{研究方向}
+新能源商用车电控系统、整车控制策略、故障诊断与功能安全。主持/参与国家级项目 3 项，发表 SCI/EI 论文 9 篇，授权发明专利 4 项。
+
+\section*{教育背景}
+\textbf{某某大学} \hfill 2016.09 -- 2019.06\\
+车辆工程 · 博士
+
+\textbf{某某大学} \hfill 2012.09 -- 2016.06\\
+车辆工程 · 学士
+
+\section*{工作经历}
+\textbf{某某大学 · 副研究员} \hfill 2019.09 -- 至今
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
+  \item 主持国家自然科学基金青年项目 1 项（直接经费 30 万元），围绕商用车能量回收策略开展研究。
+  \item 主导与某整车厂的联合课题，完成 VCU 控制策略成果转化，装车验证能耗下降 8\%。
+  \item 指导硕士研究生 6 名，其中 2 人获校级优秀毕业论文。
+\end{itemize}
+
+\section*{科研项目}
+\textbf{国家自然科学基金青年项目} \hfill 2022.01 -- 2024.12\\
+项目号 5xxxxxxx · 主持 · 30 万元
+
+\textbf{国家重点研发计划子课题} \hfill 2020.07 -- 2023.06\\
+商用车智能电控系统 · 技术负责人 · 120 万元
+
+\section*{发表成果}
+\begin{enumerate}[leftmargin=2em,itemsep=3pt,topsep=3pt]
+  \item Zhang San, et al. ``Energy Recovery Strategy for Electric Commercial Vehicles.'' \textit{IEEE Transactions on Vehicular Technology}, 2024. (\textbf{SCI}, IF=6.1)
+  \item 张三, 等. ``纯电商用车 VCU 故障诊断方法研究.'' \textit{汽车工程}, 2023. (\textbf{EI})
+  \item Zhang San, et al. ``Torque Coordination Control of Dual-Motor Drive System.'' SAE Technical Paper, 2022.
+\end{enumerate}
+
+\section*{专利}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
+  \item 一种商用车能量回收控制方法及系统，发明专利，ZL2023xxxxxxx.x（已授权）
+  \item 一种 VCU 上下电故障诊断装置，发明专利，ZL2022xxxxxxx.x（已授权）
+\end{itemize}
+
+\section*{学术服务}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
+  \item 审稿人：\textit{IEEE TVT}、\textit{汽车工程}、\textit{机械工程学报}
+  \item 中国汽车工程学会 会员
+\end{itemize}
+
+\section*{专业技能}
+\textbf{建模与仿真}：MATLAB/Simulink、CarSim、AMESim\\
+\textbf{开发与测试}：C/C++、Python、CANoe/CANape、HIL\\
+\textbf{标准}：ISO 26262、ISO 14229（UDS）、GB/T 34590
+
+\end{document}

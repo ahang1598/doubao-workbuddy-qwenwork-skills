@@ -1,0 +1,68 @@
+{
+  "case_type": "民间借贷",
+  "version": "1.0.0",
+  "source": "法〔2025〕82号 要素式示范文本",
+  "elements": {
+    "section_1_parties": {
+      "title": "一、当事人信息",
+      "description": "出借人与借款人基本信息",
+      "rows": [
+        {"element": "出借人（原告）", "plaintiff_claim": "出借人身份信息", "response_type": "text"},
+        {"element": "借款人（被告）", "plaintiff_claim": "借款人身份信息", "response_type": "text"},
+        {"element": "借款时间", "plaintiff_claim": "借款发生日期", "response_type": "date"},
+        {"element": "借款金额", "plaintiff_claim": "主张的借款本金", "response_type": "amount"},
+        {"element": "是否承认借款事实", "plaintiff_claim": "借款事实主张", "response_type": "select", "options": ["认可", "不认可", "部分认可"]}
+      ]
+    },
+    "section_2_claims": {
+      "title": "二、答辩事项",
+      "description": "对原告诉讼请求的整体回应",
+      "rows": [
+        {"element": "诉讼请求是否成立", "response_type": "select", "options": ["全部不成立", "部分不成立", "全部成立"]},
+        {"element": "答辩核心立场", "response_type": "text"},
+        {"element": "已还款金额", "response_type": "amount"}
+      ]
+    },
+    "section_3_facts": {
+      "title": "三、事实与理由",
+      "description": "按争议焦点逐项展开",
+      "common_focal_points": [
+        "借贷关系是否成立",
+        "实际交付金额（本金认定）",
+        "已还款金额及时间",
+        "利息/利率约定是否合法",
+        "是否超过诉讼时效",
+        "是否存在担保/共同债务"
+      ],
+      "columns": ["争议焦点", "答辩人事实主张", "证据支撑", "法律依据"],
+      "common_legal_basis": [
+        "民法典第667条（借款合同定义）",
+        "民法典第668条（形式要求）",
+        "民法典第679条（自然人借款生效）",
+        "民法典第680条（利率限制）",
+        "民法典第675条（返还期限）",
+        "民法典第188条（诉讼时效3年）",
+        "最高人民法院关于审理民间借贷案件适用法律若干问题的规定（2020年修正）"
+      ]
+    },
+    "section_4_evidence": {
+      "title": "四、证据清单",
+      "description": "被告（借款人）证据与对应要素",
+      "columns": ["编号", "证据名称", "证明目的", "对应要素"],
+      "common_evidence_types": [
+        "借条/欠条/借款合同",
+        "银行转账凭证（已还款）",
+        "微信/支付宝转账记录",
+        "聊天记录（利息约定/还款协商）",
+        "证人证言"
+      ]
+    }
+  },
+  "defense_type_applicability": {
+    "权利否定型": "借贷关系不成立/已全部清偿",
+    "履行抗辩型": "已部分还款/原告未实际交付全额",
+    "免责抗辩型": "诉讼时效届满",
+    "减责抗辩型": "利率过高应予调整/预扣利息应扣除本金",
+    "承认性答辩": "承认借款但争议已还金额/利息"
+  }
+}

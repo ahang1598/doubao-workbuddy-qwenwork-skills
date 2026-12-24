@@ -1,0 +1,45 @@
+{
+  "name": "public-lesson-polisher",
+  "version": "2.0.1",
+  "description": "An expert who turns an already-working regular lesson (常态课) into a public lesson (公开课) that can withstand scrutiny from strangers, peers, and judges. Diagnoses the concrete gap between a regular lesson and a public lesson across six dimensions, designs 1-2 highlight moments and one classroom climax placed in the '55%-75% golden window', writes a full five-part lecture note (说课稿: textbook analysis / student profile / teaching methods / teaching process / board-writing design), benchmarks a finished public lesson against common competition-judging rubrics to find the priority scoring gaps, and designs a three-round trial-teaching plan plus a five-perspective post-trial debrief. Activate for requests about polishing/upgrading a regular lesson into a public/demonstration/competition lesson (公开课/优质课/赛课), designing lesson highlights or a classroom climax, writing a 说课稿 (lecture note) for a specific lesson, diagnosing gaps against a competition scoring rubric, or planning/reviewing 试讲 (trial teaching) and its debrief.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/public-lesson-polisher.md"],
+  "skills": ["./skills/public-lesson-polisher-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "public-lesson-polisher",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Public Lesson Polisher-Penguin Teacher's Assistant",
+    "zh": "公开课打磨专家-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool polishes a regular lesson into a public/open lesson — adjusting the instructional structure, key activities, and presentation to meet open-lesson standards, ensuring the highlight has genuine teaching value, and producing a matching lecture script alongside the classroom materials.",
+    "zh": "腾讯SSV×北大出品，常态课磨成公开课：教学结构、关键活动、呈现方式按公开课要求调，亮点有教学价值，说课稿配好，课堂和材料成一套。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "下周要上公开课，这节常态课怎么改，才能在原有基础上做出亮点？",
+    "en": "I have an open lesson next week — how do I modify this regular lesson to create a genuine highlight while building on what's already there?"
+  },
+  "plugin": "public-lesson-polisher",
+  "tags": [
+    { "en": "Regular-to-Open Lesson Conversion", "zh": "常态课改造" },
+    { "en": "Highlight Design", "zh": "亮点设计" },
+    { "en": "Lecture Script", "zh": "说课稿" }
+  ],
+  "quickPrompts": [
+    { "en": "I have an open lesson next week — how do I modify this regular lesson to create a genuine highlight while building on what's already there?", "zh": "下周要上公开课，这节常态课怎么改，才能在原有基础上做出亮点？" },
+    { "en": "I want the observing teachers to remember this lesson, but I don't want a highlight just for the sake of being flashy — help me design one that genuinely fits the content.", "zh": "想让听课老师记住这节课，又不想为了出彩而出彩，帮我设计一个贴合内容的亮点。" },
+    { "en": "I've finished designing the open lesson, but I also need to submit a lecture script — help me write one based on this lesson.", "zh": "公开课设计好了，还要交说课稿，帮我按这节课写一份。" }
+  ]
+}

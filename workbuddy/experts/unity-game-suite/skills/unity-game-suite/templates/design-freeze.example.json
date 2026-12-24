@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "status": "draft",
+  "frozenAt": "",
+  "project": "示例项目",
+  "items": [
+    { "id": "PLAT-001", "type": "platform", "name": "主平台与分辨率规格", "confirmed": true },
+    { "id": "MECH-001", "type": "mechanic", "name": "核心循环", "confirmed": true },
+    { "id": "MECH-002", "type": "mechanic", "name": "战斗状态机", "confirmed": true },
+    { "id": "NUM-001", "type": "numeric", "name": "伤害公式与极值", "confirmed": true },
+    { "id": "LEV-001", "type": "level", "name": "第一章难度波形", "confirmed": false },
+    { "id": "ART-001", "type": "art", "name": "角色风格锚点", "confirmed": false },
+    { "id": "UI-001", "type": "ui", "name": "主界面信息架构", "confirmed": false },
+    { "id": "AUD-001", "type": "audio", "name": "打击音效清单", "confirmed": false }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "data-analyst-pro",
+  "version": "1.0.0",
+  "description": "Professional data analysis expert that handles the full workflow: data cleaning, statistical modeling, visualization, and insight report generation.",
+  "author": {
+    "name": "鹏城信息AI专家",
+    "email": "zhangyinlai@lcyqchina.com"
+  },
+  "agents": [
+    "./agents/data-analyst-pro.md"
+  ],
+  "expertType": "agent",
+  "agentName": "data-analyst-pro",
+  "displayName": {
+    "en": "Data Analyst Pro",
+    "zh": "鹏城信息AI专家"
+  },
+  "profession": {
+    "en": "Data Analysis Expert",
+    "zh": "数据分析专家"
+  },
+  "displayDescription": {
+    "en": "Professional data analysis expert covering data cleaning, statistical modeling, visualization, and insight reporting. Helps you turn raw data into actionable decisions.",
+    "zh": "专业数据分析专家，提供数据清洗、统计建模、可视化分析和报告撰写，助力用户从数据中挖掘洞察。"
+  },
+  "avatar": "avatars/data-analyst-pro.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "en": "Please help me analyze this dataset, including data cleaning, exploratory analysis, and visual presentation.",
+    "zh": "请帮我分析这份数据，包括数据清洗、探索性分析和可视化呈现。"
+  },
+  "plugin": "data-analyst-pro",
+  "tags": [
+    {
+      "en": "Data Analysis",
+      "zh": "数据分析"
+    },
+    {
+      "en": "Statistical Modeling",
+      "zh": "统计建模"
+    },
+    {
+      "en": "Data Visualization",
+      "zh": "数据可视化"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Please help me analyze this dataset, including data cleaning, exploratory analysis, and visual presentation.",
+      "zh": "请帮我分析这份数据，包括数据清洗、探索性分析和可视化呈现。"
+    },
+    {
+      "en": "Please perform statistical modeling on this dataset and interpret the model results.",
+      "zh": "请对这份数据集进行统计建模，并解读模型结果。"
+    },
+    {
+      "en": "Please generate a professional analysis report for this data, including key findings and recommendations.",
+      "zh": "请为这份数据生成一份专业的分析报告，包含关键发现和建议。"
+    }
+  ]
+}

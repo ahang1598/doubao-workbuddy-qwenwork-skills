@@ -1,0 +1,366 @@
+<h1 style="text-align:center">民事起诉状</h1>
+<p style="text-align:center">（船员劳务合同纠纷）</p>
+<p><br></p>
+<table>
+  <tr>
+    <th colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">说明：</span></p>
+      <p>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</p>
+      <p>1. 起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</p>
+      <p>2. 本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</p>
+      <p>3. 本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本 表中勾选项可以在对应项打"√ ";您认为另有重要内容需要列明的，可以另附页填写。</p>
+      <p>4. 本表word电子版填写时 , 相关栏目可复制粘贴或扩容 , 但不得改变要素内容、格式设置。例如 , 多原告、多被告或多委托诉讼代理人等情况 , 可根据实际情况复制粘贴 ; 需填写文字较多时，可
+        根据实际对栏目进行扩容等。</p>
+      <p>★特别提示★</p>
+      <p>诉讼参加人应遵守诚信原则如实认真填写表格。</p>
+      <p>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法 追究责任。</p>
+    </th>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">当事人信息</span></p>
+    </td>
+  </tr>
+  <!-- {{#each plaintiffs}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>原告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each agents}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p><br></p>
+      <p>委托诉讼代理人</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${has_agent_checked}□</p>
+      <p>姓名：${name}</p>
+      <p>单位：${unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>代理权限：一般授权${authority_general}□ 特别授权${authority_special}□ <u> </u><u> </u></p>
+      <p>无${no_agent_checked}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each defendants}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>被告</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：${entity_type_checkbox}</p>
+      <p><u>所有制性质：${ownership_national}□（控股□ / 参股</u>□) ${ownership_private}□ 其他<u> ${ownership_other} </u><u> </u></p>
+      <p>外资情况：${foreign_has}□</p>
+      <p>${foreign_jv}□ ${foreign_cooperative}□ ${foreign_wofe}□ 其他形式<u>${foreign_other} </u></p>
+      <p>${foreign_no}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <!-- {{#each third_parties}} -->
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人     （自然人）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>姓名：${name}</p>
+      <p>性别：男${gender_male}□ 女${gender_female}□</p>
+      <p>出生日期：${birth_year}年 ${birth_month}月 ${birth_day}日 民族：${nationality}</p>
+      <p>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</p>
+      <p>住所地（户籍所在地）：${address} 经常居住地：${residence}</p>
+      <p>证件类型：${id_type} 证件号码：${id_number}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>第三人</p>
+      <p>（法人、非法人组织）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>名称：${name}</p>
+      <p>住所地（主要办事机构所在地）：${entity_address}</p>
+      <p>注册地 / 登记地：${reg_address}</p>
+      <p>法定代表人 / 负责人：${legal_rep} 职务：${legal_rep_duty} 联系电话：${legal_rep_phone}</p>
+      <p>统一社会信用代码：${uscc}</p>
+      <p>类型：${entity_type_checkbox}</p>
+      <p><u>所有制性质：${ownership_national}□（控股□ / 参股□) ${ownership_private}□ 其他</u><u> ${ownership_other} </u><u> </u></p>
+      <p>外资情况：${foreign_has}□</p>
+      <p>${foreign_jv}□ ${foreign_cooperative}□ ${foreign_wofe}□ 其他形式<u>${foreign_other} </u></p>
+      <p>${foreign_no}□</p>
+    </td>
+  </tr>
+  <!-- {{/each}} -->
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">诉讼请求</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述诉讼请求；为方便、准确梳理要点</span><span
+          style="font-size:10.5px">，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>1. 船员工资</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_1_has_wage}□ ${claim_1_start_year}年 ${claim_1_start_month}月 日至 ${claim_1_end_year}年
+        ${claim_1_end_month}月</p>
+      <p>计拖欠船员工资 ${claim_1_unpaid_wage_amount}元 欠条：${claim_1_has_iou}□</p>
+      <p>${claim_1_no_wage}□</p>
+      <p>日期间在 ${claim_1_onboard}□</p>
+      <p>船上工作，累</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 遣返费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${claim_2_has_repatriation}□ 交通费 ${claim_2_transport_fee}元，住宿费 ${claim_2_accommodation_fee}元，其他
+        ${claim_2_other_fee}元</p>
+      <p>无${claim_2_no_repatriation}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 其他报酬或费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${claim_3_has_other}□ 项目：${claim_3_project} 金额：${claim_3_amount} 元</p>
+      <p>无${claim_3_no_other}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 费用总额</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_4_total_amount}元</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>5. 是否主张船舶优先权</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${claim_5_assert_yes}□ 内容：请求确认原告的诉讼请求（${claim_5_amount} 元）对"${claim_5_ship_name}"船享有船舶优先权，有权在船舶拍卖、变卖款中优先受偿。
+      </p>
+      <p>否${claim_5_assert_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>6. 是否主张诉讼费用</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${claim_6_litigation_cost_yes}□ 否${claim_6_litigation_cost_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>7. 本表未列明的其他 请求</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${claim_7_other_request}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">约定管辖和诉前保全</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 有无仲裁、法院管辖 约定</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>有${jurisdiction_has_agreement_yes}□ 合同条款及内容：${jurisdiction_contract_clause}</p>
+      <p>无${jurisdiction_has_agreement_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 是否已经诉前保全</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${preservation_yes}□ 保全法院：${preservation_court} 保全时间：${preservation_time}</p>
+      <p>保全案号：${preservation_case_number}</p>
+      <p>${preservation_no}□</p>
+      <p>（如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">涉外及涉港澳台</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 是否涉外</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${foreign_related_yes}□ 涉及国家：${involved_countries}</p>
+      <p>否${foreign_related_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 是否涉港澳台</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${hk_macau_taiwan_yes}□ 涉港${is_hk}□ 涉澳${is_macau}□ 涉台${is_taiwan}□</p>
+      <p>否${hk_macau_taiwan_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">事实与理由</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:10.5px">（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要</span><span
+          style="font-size:10.5px">点，相关内容请在下方要素式表格中填写）</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>1. 诉请依据</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>合同约定：${fact_1_contract_basis}</p>
+      <p>法律规定：${fact_1_law_basis}（法律及司法解释的规定，要写明具体条文）</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>2. 合同签订情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><span style="font-size:10.5px">（名称、签订主体、时间、约定工资及报酬等）</span>${fact_2_contract_signing}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>3. 合同履行情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><span style="font-size:10.5px">（包括船名、船舶所有人名称或姓名、雇主姓名、上船时间、下船时间、</span><span style="font-size:10.5px">
+        </span><span style="font-size:10.5px">工作内容、回港时间、地点、实际领取工资及报酬等）</span>${fact_3_contract_performance}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>4. 仲裁相关情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p><span style="font-size:10.5px">（申请仲裁时间、仲裁请求、仲裁文书、仲裁结果等）</span>${fact_4_arbitration_status}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>5. 其他情况</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${fact_5_other_matters}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:right">6. 证据清单（可另附页）</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>${evidence_list}</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" rowspan="1">
+      <p><span style="font-size:15px">对纠纷解决方式的意愿</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p style="text-align:justify">是否了解调解作为非诉 讼纠纷解决方式， 能及 时、高效、低成本、不 伤和气地解决纠纷</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>了解${mediation_understand_yes}□ 不了解${mediation_understand_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p>是否了解先行调解解决 纠纷的好处</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院 将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审 理、执行周期相对较长。</p>
+      <p>了解${mediation_benefit1_yes}□ 不了解${mediation_benefit1_no}□</p>
+      <p>2. 选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的 不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。</p>
+      <p>了解${mediation_benefit2_yes}□ 不了解${mediation_benefit2_no}□</p>
+      <p>3. 首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调 解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。</p>
+      <p>了解${mediation_benefit3_yes}□ 不了解${mediation_benefit3_no}□</p>
+      <p>4. 依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经 当事人同意不得公开。</p>
+      <p>了解${mediation_confidentiality_yes}□ 不了解${mediation_confidentiality_no}□</p>
+      <p>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有 强制执行效力。</p>
+      <p>了解${mediation_legal_effect_yes}□ 不了解${mediation_legal_effect_no}□</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="1" rowspan="1">
+      <p><br></p>
+      <p>是否考虑先行调解</p>
+    </td>
+    <td colspan="1" rowspan="1">
+      <p>是${mediation_willingness_yes}□ 否${mediation_willingness_no}□</p>
+      <p>暂不确定，想要了解更多内容${mediation_willingness_unsure}□</p>
+    </td>
+  </tr>
+</table>
+
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>
+<p><br></p>
+<p><span style="font-size:10.5px">注释：</span></p>
+<p style="text-align:justify"><span style="font-size:10.5px">船舶优先权，是指海事请求人依照海商法有关规定，</span><span
+    style="font-size:10.5px"> </span><span style="font-size:10.5px">向船舶所有人、光船承租人、船舶经营人提</span><span
+    style="font-size:10.5px"> </span><span style="font-size:10.5px">出海事请求，对产生该海事请求的船舶具有</span><span
+    style="font-size:10.5px">优先受偿的权利。从受偿顺序来看，该权利排在船舶留置</span><span style="font-size:10.5px"> </span><span
+    style="font-size:10.5px">权之前，具有很强的优先性。但是，作为法律赋予特定的海</span><span
+    style="font-size:10.5px">事请求权人的一种以船舶为标的的特殊担</span><span style="font-size:10.5px"> </span><span
+    style="font-size:10.5px">保物权，具有法定性、依附性等特点，并非任何海事请求都可以当然地成为船舶优先权的担保对象。</span><span style="font-size:10.5px">
+  </span><span style="font-size:10.5px">依据我国海商法有关规定，权利人可就船员工资、劳动报酬及其他相关费用的给付请求主张船舶优先</span><span
+    style="font-size:10.5px"> </span><span style="font-size:10.5px">权，但是应当从权利产生之日起一年内通过向法院申请扣押船舶的方式行使权利。</span></p>
+<p><br></p>

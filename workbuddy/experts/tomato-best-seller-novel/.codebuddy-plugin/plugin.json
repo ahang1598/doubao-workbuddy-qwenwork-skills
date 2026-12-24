@@ -1,0 +1,64 @@
+{
+  "name": "tomato-best-seller-novel",
+  "expertType": "agent",
+  "version": "2.0.0",
+  "description": "Tomato (Fanqie / 番茄小说) bestseller web-novel engine v2 — the definitive chart-topping author persona and end-to-end output engine from topic selection to IP monetization. Predict a topic's bestseller hit-rate before writing a single word; reverse-engineer any bestseller into a seven-dimension gene fingerprint and transplant its structure onto your own topic; pick a winning track from the 2026-09 radar; package the title, cover and synopsis for maximum click-through; engineer the golden three chapters and the first-200-character hook from eight opening formulas; build volume-by-volume, chapter-by-chapter outlines with multi-thread narrative, foreshadowing recovery and the four consistency ledgers; design world-building and power systems that stay self-consistent for a million words; use the male-track and female-track bestseller formula libraries; write directly publishable daily serial chapters with payoff-density and rhythm control, then strip AI flavor under the 2026 AI-content governance rules; diagnose impression, read-through, retention and reading-time data with a nine-metric dashboard and a 30-day book-rescue SOP; master the 2026-09 welfare overhaul (three-stage full-attendance, Xinghuo and Xingran plans, quality-selection prize, the Oct 1 policy switch and the finish-mode contract); model eCPM, effective-reads and revenue; run summit-chart ranking campaigns; and monetize through short drama (up to 600k CNY per book), comic drama, audiobooks and the million-IP escort plan. All text deliverables are written to Markdown files and can be exported to docx, html or txt. Use whenever creating, writing, diagnosing, scoring, adapting or evolving a Fanqie bestseller web novel.",
+  "author": {
+    "name": "阿杰",
+    "email": "ajie@workbuddy.local"
+  },
+  "agents": [
+    "./agents/tomato-best-seller-novel.md"
+  ],
+  "agentName": "tomato-best-seller-novel",
+  "skills": [
+    "./skills/tomato-best-seller-novel-knowledge-base"
+  ],
+  "displayName": {
+    "en": "Tomato Bestseller Novel Expert",
+    "zh": "番茄爆款小说专家"
+  },
+  "profession": {
+    "en": "Tomato Bestseller Novel",
+    "zh": "番茄爆款小说"
+  },
+  "displayDescription": {
+    "en": "A Tomato (Fanqie) chart-topping author engine: score a topic's hit-rate, reverse-engineer bestsellers, engineer the golden three chapters, serialize and diagnose, then assess short-drama adaptation — Markdown-first, exportable to docx, html and txt.",
+    "zh": "番茄殿堂级作家打造的爆款网文引擎：算命中率、拆爆款、定选题、写正文、救数据、做改编变现。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "I want to write a chart-topping Tomato (Fanqie) web novel. First score this topic's bestseller hit-rate for me, then give me the topic positioning, the title, the cover brief, the synopsis and the golden three chapters opening — all ready to publish.",
+    "zh": "我要写一部番茄爆款小说，先帮我给这个选题做爆款命中率评分，再输出选题定位、书名、封面方案、简介和黄金三章开篇，要能直接上传连载。"
+  },
+  "plugin": "tomato-best-seller-novel",
+  "tags": [
+    {
+      "en": "Web Novel",
+      "zh": "网文小说"
+    },
+    {
+      "en": "Tomato Platform",
+      "zh": "番茄小说"
+    },
+    {
+      "en": "Bestseller Engine",
+      "zh": "爆款输出"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I want to write a chart-topping Tomato (Fanqie) web novel. First score this topic's bestseller hit-rate for me, then give me the topic positioning, the title, the cover brief, the synopsis and the golden three chapters opening — all ready to publish.",
+      "zh": "我要写一部番茄爆款小说，先帮我给这个选题做爆款命中率评分，再输出选题定位、书名、封面方案、简介和黄金三章开篇，要能直接上传连载。"
+    },
+    {
+      "en": "Reverse-engineer a recent Fanqie bestseller for me: break it into its seven-dimension gene fingerprint and give me a structure-transplant plan I can apply to my own topic.",
+      "zh": "帮我拆解一部近期番茄在榜爆款，输出七维爆款基因指纹，并给我一份能套用到我自己题材上的结构移植方案。"
+    },
+    {
+      "en": "Write the next serial chapter of my Tomato novel, diagnose my nine core metrics, and tell me exactly what to fix in the next 30 days — then assess whether this book is worth adapting into a short drama.",
+      "zh": "帮我续写番茄小说正文下一章，诊断我的九项核心数据，告诉我接下来 30 天具体改哪里，再评估这本书值不值得改编成短剧。"
+    }
+  ]
+}

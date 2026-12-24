@@ -1,0 +1,71 @@
+{
+  "case_type": "劳动争议",
+  "version": "1.0.0",
+  "source": "法〔2025〕82号 要素式示范文本",
+  "elements": {
+    "section_1_parties": {
+      "title": "一、当事人信息",
+      "description": "用人单位与劳动者基本信息",
+      "rows": [
+        {"element": "劳动者信息", "plaintiff_claim": "劳动者身份信息", "response_type": "text"},
+        {"element": "用人单位信息", "plaintiff_claim": "用人单位信息", "response_type": "text"},
+        {"element": "劳动关系存续期间", "plaintiff_claim": "入职至离职时间", "response_type": "date_range"},
+        {"element": "是否承认劳动关系", "plaintiff_claim": "劳动关系主张", "response_type": "select", "options": ["认可", "不认可"]},
+        {"element": "解除/终止时间", "plaintiff_claim": "解除或终止日期", "response_type": "date"}
+      ]
+    },
+    "section_2_claims": {
+      "title": "二、答辩事项",
+      "description": "对原告诉讼请求的整体回应",
+      "rows": [
+        {"element": "诉讼请求是否成立", "response_type": "select", "options": ["全部不成立", "部分不成立", "全部成立"]},
+        {"element": "答辩核心立场", "response_type": "text"}
+      ]
+    },
+    "section_3_facts": {
+      "title": "三、事实与理由",
+      "description": "按争议焦点逐项展开",
+      "common_focal_points": [
+        "劳动关系是否成立",
+        "工资标准及支付情况",
+        "加班事实及加班费",
+        "解除/终止是否合法",
+        "经济补偿金/赔偿金计算",
+        "社会保险缴纳情况",
+        "是否超过仲裁时效"
+      ],
+      "columns": ["争议焦点", "答辩人事实主张", "证据支撑", "法律依据"],
+      "common_legal_basis": [
+        "劳动合同法第7条（劳动关系建立）",
+        "劳动合同法第10条（书面合同）",
+        "劳动合同法第38条（劳动者解除权）",
+        "劳动合同法第39条（用人单位解除权）",
+        "劳动合同法第46条（经济补偿）",
+        "劳动合同法第47条（经济补偿计算）",
+        "劳动合同法第87条（违法解除赔偿金）",
+        "劳动法第44条（加班费标准）",
+        "劳动争议调解仲裁法第27条（仲裁时效1年）"
+      ]
+    },
+    "section_4_evidence": {
+      "title": "四、证据清单",
+      "description": "被告（用人单位）证据与对应要素",
+      "columns": ["编号", "证据名称", "证明目的", "对应要素"],
+      "common_evidence_types": [
+        "劳动合同",
+        "工资发放记录/银行流水",
+        "考勤记录",
+        "规章制度（经民主程序制定）",
+        "解除/终止通知书",
+        "签收凭证"
+      ]
+    }
+  },
+  "defense_type_applicability": {
+    "权利否定型": "劳动关系不成立/未拖欠工资",
+    "履行抗辩型": "已依法支付/规章制度合法有效",
+    "免责抗辩型": "劳动者自行离职/仲裁时效届满",
+    "减责抗辩型": "劳动者存在过错/损失系自身原因",
+    "承认性答辩": "承认劳动关系但争议金额计算"
+  }
+}

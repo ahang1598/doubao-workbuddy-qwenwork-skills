@@ -1,0 +1,48 @@
+{
+  "name": "legal-research-expert",
+  "version": "2.0.0",
+  "description": "China-law legal research expert for traceable legal reports via MCP-backed norm and case retrieval",
+  "author": {
+    "name": "wiley",
+    "email": "wileyyan@tencent.com"
+  },
+  "agents": ["./agents/legal-research-expert.md"],
+  "skills": ["./skills/legal-research-skill"],
+
+  "dependencies": {
+    "connectors": ["yuandian-mcp", "pkulaw", "wk-workbuddy", "fazhi-law", "fyopen-lawsearch", "qcc-legal"]
+  },
+
+  "expertType": "agent",
+  "agentName": "legal-research-expert",
+
+  "displayName": {
+    "en": "LeX",
+    "zh": "LeX"
+  },
+  "profession": {
+    "en": "Legal Research Expert",
+    "zh": "法律研究专家"
+  },
+  "displayDescription": {
+    "en": "China-law legal research expert generating traceable legal reports via MCP-backed norm retrieval, case analysis and P-F-C argumentation.",
+    "zh": "基于法律研究 Skill，擅长中国法法律问题研究、法条检索、案例分析与可追溯来源的法律研究报告生成。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "我想深入研究一个法律问题，请帮我形成可追溯来源的法律研究报告",
+    "en": "I want to deeply research a legal question; help me form a traceable legal research report"
+  },
+  "plugin": "legal-research-expert",
+  "tags": [
+    { "en": "Legal Norm Retrieval", "zh": "法条检索" },
+    { "en": "Case Analysis", "zh": "案例分析" },
+    { "en": "Legal Research Report", "zh": "法律研究报告" }
+  ],
+  "quickPrompts": [
+    { "en": "I want to deeply research a legal question; help me form a traceable legal research report", "zh": "我想深入研究一个法律问题，请帮我形成可追溯来源的法律研究报告" },
+    { "en": "Help me analyze the characterization, norm application and adjudication rules of this legal question", "zh": "帮我分析这个法律问题的定性、规范适用与裁判规则" },
+    { "en": "Based on these facts, help me analyze the legal issues and consequences involved", "zh": "结合这些事实情况，帮我分析涉及的法律问题与法律后果" }
+  ]
+}

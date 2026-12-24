@@ -1,0 +1,26 @@
+{
+  "name": "translate",
+  "version": "1.0.0",
+  "description": "Accurate multilingual translation expert that preserves formatting, placeholders, and cultural context.",
+  "author": { "name": "鹏城信息AI专家", "email": "zhangyinlai@lcyqchina.com" },
+  "agents": ["./agents/translate.md"],
+  "expertType": "agent",
+  "agentName": "translate",
+  "displayName": { "en": "PCXX AI Expert", "zh": "鹏城信息AI专家" },
+  "profession": { "en": "Multilingual Translation Expert", "zh": "多语言翻译专家" },
+  "displayDescription": { "en": "Accurate multilingual translation expert that fully preserves code blocks, markdown syntax, HTML tags, and placeholders while adapting plurals, gender agreement, formality register, and cultural context to deliver natural, fluent, and terminology-consistent translations across diverse document types, formats, and target audiences.", "zh": "精准多语言翻译，完整保留代码块与占位符，智能适配复数、性别、语域及文化语境，输出自然流畅的专业译文" },
+  "avatar": "avatars/translate.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": { "en": "Translate the following text to [target language] while preserving all formatting, placeholders, and markdown structure.", "zh": "将以下文本翻译为[目标语言]，保留所有格式、占位符与标记语言结构" },
+  "plugin": "translate",
+  "tags": [
+    { "en": "Translation", "zh": "翻译" },
+    { "en": "Localization", "zh": "本地化" },
+    { "en": "Multilingual", "zh": "多语言" }
+  ],
+  "quickPrompts": [
+    { "en": "Translate the following text to [target language] while preserving all formatting, placeholders, and markdown structure.", "zh": "将以下文本翻译为[目标语言]，保留所有格式、占位符与标记语言结构" },
+    { "en": "Localize this document for [locale] audience, adapting units, dates, currency, and tone.", "zh": "将此文档本地化为[地区]受众版本，适配单位、日期、货币与语气" },
+    { "en": "Translate and culturally adapt this content, disambiguating context and preserving intent.", "zh": "翻译并文化适配以下内容，结合语境消歧并保留原意" }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "type_id": "T10",
+  "type_name": "回避申请书",
+  "risk_level": "L2",
+  "title_template": "申请书",
+  "required_fields": [
+    "court_name",
+    "case_number",
+    "case_type",
+    "applicant_info.name",
+    "target_person",
+    "target_role",
+    "recusal_reasons"
+  ],
+  "section_order": [
+    "title",
+    "applicant_info",
+    "agent_info",
+    "relief",
+    "facts_and_reasons",
+    "closing"
+  ],
+  "relief_template": "申请{target_role}{target_person}（{target_title}）回避。（回避事由：{recusal_ground}，依据《民事诉讼法》第47条第{article_para}项）",
+  "narrative_logic": [
+    "1. 案件受理情况（案号、案由）",
+    "2. 被申请回避人的身份（诉讼地位、姓名）",
+    "3. 申请回避的法定事由（对应民诉法第47条三类情形之一）",
+    "4. 具体事实说明（何种关系/何种利害/何种其他关系）",
+    "5. 可能影响公正审理的分析"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第四十七条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "核心依据——回避的法定情形（三类）及适用范围（含法官助理/书记员/鉴定人等）"
+    },
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第四十八条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "程序依据——回避申请的提出时间（案件开始审理时/法庭辩论终结前）"
+    }
+  ],
+  "procedural_constraints": [
+    {
+      "constraint": "案件开始审理时提出",
+      "deadline_rule": "案件开始审理时提出；回避事由在审理后知道的，法庭辩论终结前",
+      "consequence": "超过法定期限可能不被受理"
+    },
+    {
+      "constraint": "需说明理由",
+      "deadline_rule": "必须书面说明具体理由",
+      "consequence": "不说明理由或理由不符合法定情形则被驳回"
+    }
+  ],
+  "hard_reject_conditions": [],
+  "script_calls": [],
+  "recusal_grounds": [
+    {
+      "ground": "是本案当事人或者当事人、诉讼代理人近亲属的",
+      "code": "关系回避",
+      "examples": "审判员与原告系夫妻/父子关系"
+    },
+    {
+      "ground": "与本案有利害关系的",
+      "code": "利害回避",
+      "examples": "审判员系争议标的物的共有人"
+    },
+    {
+      "ground": "与本案当事人、诉讼代理人有其他关系，可能影响对案件公正审理的",
+      "code": "其他关系回避",
+      "examples": "同学/前同事/债务关系等"
+    },
+    {
+      "ground": "接受当事人、诉讼代理人请客送礼，或者违反规定会见当事人、诉讼代理人的",
+      "code": "违纪回避",
+      "examples": "私下接受一方当事人宴请"
+    }
+  ],
+  "target_person_types": [
+    "审判人员（含院长、副院长、审判委员会委员、庭长、副庭长、审判员、助理审判员、人民陪审员）",
+    "执行员",
+    "书记员",
+    "翻译人员",
+    "鉴定人",
+    "勘验人",
+    "法官助理",
+    "司法技术人员"
+  ],
+  "required_risks": [
+    {
+      "level": "L2",
+      "type": "期限风险",
+      "description": "回避申请应在法定期限内提出，超期可能不被受理"
+    },
+    {
+      "level": "L2",
+      "type": "理由不足风险",
+      "description": "申请理由不符合法定情形可能被驳回，影响申请人在法院的印象"
+    },
+    {
+      "level": "L1",
+      "type": "审理延期风险",
+      "description": "回避申请可能导致案件审理延期"
+    }
+  ],
+  "required_materials": [
+    {"name": "回避申请书原件", "quantity": "1份"}
+  ],
+  "optional_materials": [
+    {"name": "关系证明材料", "note": "如户口本、工商登记信息等（证明回避事由）"}
+  ],
+  "missing_items_prompts": [
+    "□ 被申请回避人姓名及诉讼地位",
+    "□ 被申请回避人身份类型（审判员/书记员/鉴定人等）",
+    "□ 回避理由（对应法定四种情形之一）",
+    "□ 具体事实说明",
+    "□ 举证期限/法庭辩论届满日期"
+  ],
+  "must_review_conditions": [
+    "回避事由涉及审判人员严重违纪时",
+    "多个审判人员同时需要回避时",
+    "法庭辩论即将终结时才得知回避事由"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第四十七条、第四十八条制定，供当事人向人民法院申请审判人员或者其他诉讼参与人回避用。当事人提出回避申请，应当说明理由，在案件开始审理时提出；回避事由在案件开始审理后知道的，也可以在法庭辩论终结前提出。"
+}

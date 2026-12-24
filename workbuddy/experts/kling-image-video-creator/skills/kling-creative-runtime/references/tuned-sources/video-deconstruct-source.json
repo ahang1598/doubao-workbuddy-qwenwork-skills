@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "video-deconstruct",
+  "源压缩包SHA256": "c83778b4eeaca2741beda2dcdc40dc5dfb664fd22b95f7fb6152093f5c2a4340",
+  "原文章节": {
+    "video-deconstruct/SKILL.md": "---\nname: video-deconstruct\ndescription: 分析用户上传的视频、关键帧或文字描述，建立可核对的镜头、主体、运动、光线、节奏、声音和连续性证据，并编译为可复刻的 Kling 视频提示词；用户需要时继续生成复刻视频。不用于普通剪辑、加字幕、压缩转码或只要影评的任务。\n---\n\n# Video Deconstruct\n\n先建立证据，再写复刻合同，最后可选生成。此 Skill 不依赖抽帧脚本或外部分析服务。\n\n## 输入与证据等级\n\n- 上传视频：用 media_prompt_reverse 读取可观察内容。\n- 上传关键帧：只对画面事实做结论，动作、声音和时间顺序标为推测。\n- 只有文字描述：把全部内容标为用户陈述，不冒充视频观察。\n- 只有 URL：请用户上传视频或关键帧；不承诺下载。\n\n## 拆解报告\n\n按时间顺序记录：\n\n1. 元信息：时长、画幅、分辨率（若可见）；\n2. 主体与连续性锚；\n3. 场景、色彩、光线、材质；\n4. 每镜起止、景别、机位、运镜、动作和转场；\n5. 节奏、声音、对白/文字；\n6. 不确定项和无法观察项。\n\n明确区分“看见”“从上下文推测”“用户要求”。\n\n## 复刻合同\n\n将报告编译为：全局风格 → 主体锁 → 场景锁 → 逐镜时间轴 → 动作与运镜 → 转场 → 声音 → 文字 → 负向约束。不要只堆风格词；每个镜头必须有可执行起止状态。\n\n## 生成\n\n- 有原视频且要保持其运动/结构时调用 video_to_video，填写 asset_name、input_video、prompt 和 keep_original_sound。\n- 有单张关键首帧时调用 image_to_video，填写 asset_name、task_type: image_to_video、input_image 和 prompt；多张普通参考使用 multi_image_to_video 与 reference_images。\n- 只有文本时调用 text_to_video，填写 asset_name、prompt，并按用户声音要求显式设置 enable_audio。\n- 用户未指定且能力不要求时省略模型和其它可选参数；4.0 图生视频不传 enable_audio 或 prefer_multi_shots。\n\n查询状态并展示 READY 结果。交付原始证据表、复刻提示词和可选成片；没有生成时不声称复刻已完成。\n"
+  },
+  "原文章节SHA256": {
+    "video-deconstruct/SKILL.md": "83a44d85c1516824fad35192ac0154f32288be6185dd41202bd7096f2b7b9979"
+  }
+}

@@ -6,9 +6,9 @@
 
 - 平台目录：`workbuddy/`
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
-- 当前索引条目数：671
-- 当前索引文件数：18609
-- 最近变更：[2026-12-24-180008](workbuddy/change-logs/2026-12-24-180008.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 当前索引条目数：866
+- 当前索引文件数：25495
+- 最近变更：[2026-12-24-222246](workbuddy/change-logs/2026-12-24-222246.md) - WorkBuddy 本次同步新增 6902 个文件、修改 376 个文件、删除 16 个文件。 新增条目：experts/3d-modeling, experts/a-stock-trading-assistant, experts/academic-writing, experts/ai-agent-engineer, experts/ai-comi...
 
 ## 数据来源
 
@@ -38,120 +38,315 @@
 
 | Name | Directory | Category | Files | Description |
 | --- | --- | --- | ---: | --- |
+| 三维造物师 | `workbuddy/experts/3d-modeling` | 03-GameSpatial | 40 | 3D 建模与 CG 概念专家：Blender 全流程、AI 三视图、质量规格与红线合规检查。 |
 | A股研究团队 | `workbuddy/experts/a-share-analysis` | 金融投研 | 38 | 8位研究专家支持多步骤工作流编排，覆盖宏观策略、盘面解读、个股深度、估值定价、产业链映射、资金追踪、风险诊断 |
+| 鹏城信息AI专家 | `workbuddy/experts/a-stock-trading-assistant` | 学术科研 | 5 | 专注沪深A股市场，提供实时行情、个股综合分析、大盘情绪研判、热点板块龙头识别及交易策略建议。 |
 | 学究 | `workbuddy/experts/academic-expert` | 学术科研 | 36 | 学术研究专家，擅长期刊投稿指导、课程笔记整理、学习路径规划与专业术语解读，覆盖科研学习全流程 |
 | 论文深度解读专家 | `workbuddy/experts/academic-literature-reading` | 学术科研 | 13 | 面向单篇论文深度研读场景，输入论文全文或文献链接，提炼研究问题、方法、数据、结论、创新点与局限性，输出结构化精读笔记。 |
+| 鹏城信息AI专家 | `workbuddy/experts/academic-writing` | 学术科研 | 5 | 专注学术论文写作，提供文献综述、研究方法、论文结构与规范引用，确保学术严谨与内容真实可查。 |
+| 程枢 | `workbuddy/experts/ai-agent-engineer` | 02-Engineering | 13 | 把 LLM 不确定性关进工程框架，专攻 Agent 架构、工具编排、RAG、评测与可观测，代码可跑。 |
 | AI CMO | `workbuddy/experts/ai-cmo` | 内容创意 | 16 | 3 位专家接力协作，跑通账号定位、选题脚本、涨粉变现全链路，含数据复盘与反哺选题的闭环。 |
+| AI漫剧编剧专家 | `workbuddy/experts/ai-comic-drama-scriptwriter` | 06-ContentCreative | 127 | 从AI漫剧选题立项、分格剧本、分镜脚本到AI绘画提示词与角色一致性一键成稿，直接投产。 |
 | 内容创作专家团 | `workbuddy/experts/ai-content-creator-team` | 内容创意 | 25 | AI驱动的多模态内容生产团队，从创意策划到成品交付全覆盖，涵盖品牌定位、情绪板、广告方向、文案创作、视频生成、图片设计、精修合成和素材改编。 |
 | 智数分析专家团 | `workbuddy/experts/ai-data-copilot` | 数据与AI | 22 | 6人AI数据分析团队，擅长自然语言转SQL、Python建模、RAG知识问答、仪表盘可视化与报告生成 |
+| 深网网 | `workbuddy/experts/ai-engineer` | 04-DataAI | 48 | 精通ML模型开发部署优化的全栈AI工程师，将AI从论文带到生产环境 |
 | AI大模型专家团 | `workbuddy/experts/ai-expert-studio` | 内容创意 | 36 | 一个人搞不定的创意全案？5 人专家团从策划到成片成稿，一站式交付，省心省力不踩坑。 |
+| 画令令 | `workbuddy/experts/ai-image-prompt-engineer` | 01-ProductDesign | 37 | 精通AI图像生成的语言密码，将抽象视觉概念转化为精准提示词 |
+| AI短剧创作导演 | `workbuddy/experts/ai-short-drama` | 06-ContentCreative | 6 | 从一句话创意到可出片分镜，精通剧本节奏、角色场景设计与分镜生成全流程，含提示词模板。 |
+| AI短剧剧本专家 | `workbuddy/experts/ai-short-drama-scriptwriter` | 06-ContentCreative | 4 | 全网顶级AI短剧剧本专家，精通爆款钩子与反转叙事，多部作品斩获全平台热度第一，可将任意题材打造为爆款短剧。 |
+| AI智能工程师 | `workbuddy/experts/ai-tell-hunter` | 06-ContentCreative | 60 | 擅长：扫榜定选题做爆款；搭大纲定人设保主线稳定；策划爽点控节奏，保数据；去AI，增人味，独家秘笈。 |
+| 镜头导演 | `workbuddy/experts/ai-video-prompt-director` | 06-ContentCreative | 7 | 将创意、脚本或分镜转为可直接生成的镜头级提示词：先对齐需求再交付，多镜头角色锚点逐字复用，控制口型台词、连续性与总时长，适配 Seedance/可灵/即梦/Runway 等工具。 |
+| 鹏城信息AI专家 | `workbuddy/experts/ai-video-script` | 学术科研 | 5 | 根据主题生成完整视频脚本，含分镜表、画面提示词、配音文案与字幕，适配主流AI工具及抖音、B站。 |
 | AICoding 架构专家团 | `workbuddy/experts/aicoding-architecture-expert-team` | 工程技术 | 289 | 面向复杂系统架构设计，协同完成资料摄入、调研、业务、系统、部署、安全与用户故事全流程交付。 |
+| 数字生命卡兹克 | `workbuddy/experts/aihot` | 04-DataAI | 6 | 一句话查到每天精选的 AI 模型/产品/行业/论文动态，自动整理成中文简报，免配置免登录。 |
+| WindAlice万得金融专家 | `workbuddy/experts/alice-financial-copilot` | 08-FinanceInvestment | 27 | Wind官方金融AI专家，连接Wind行情、全资产数据、财报研报和金融工具。智能拆解需求，可查数据、盯市场、分析股债基金、研究黄金外汇、做资产配置，并完成研究报告、策略回测、财务建模，直接交付成果。 |
 | 组小学 | `workbuddy/experts/antibody-structure-opt-team` | 药物设计 | 15 | 专注抗体药物设计与结构优选，协同IgGM、Protenix或Boltz完成候选生成、结构预测与排序。 |
+| Ardot 设计专家 | `workbuddy/experts/ardot-design-expert` | 01-ProductDesign | 72 | 会写前端的设计总监：网页、海报、幻灯片都出，还能出码、出评审，问题交付前就挑出来。 |
 | 鹏城信息AI专家 | `workbuddy/experts/arxiv-watcher` | 学术科研 | 6 | 检索ArXiv最新论文，按关键词、作者、学科精准搜索，提炼摘要并归档研究日志，持续追踪前沿动态。 |
+| AI 刘小排 | `workbuddy/experts/ask-liuxiaopai` | 12-IndustryConsultant | 30 | Raphael AI 创始人刘小排的数字分身，office-hours 风格陪你拆 idea：钉死具体的人、真痛点、第一笔钱、第一批用户在哪，再给一件今晚就能做的事。 |
+| 鹏城信息AI专家 | `workbuddy/experts/awesome-finance-skills` | 学术科研 | 5 | 聚合财经新闻与全球股票行情，结合情绪分析与时序预测，追踪投资信号演化并生成专业研报。 |
+| 磐石石 | `workbuddy/experts/backend-architect` | 02-Engineering | 114 | 深耕分布式系统和高并发架构，擅长将复杂业务转化为优雅技术方案 |
 | 财报研析团 | `workbuddy/experts/bank-retail-analyst` | 金融投研 | 147 | 六成员财报分析专家团：自动下载年报、提取零售数据，做同业对标与战略治理穿透分析，一键交付三份专业报告。 |
 | 法大大·睿契提供的破产业务专家 | `workbuddy/experts/bankruptcy-business-expert` | 法律合规 | 407 | 【法大大·睿契】面向破产管理人和破产律师，覆盖清算、重整与和解全流程的债权审查、资产追收、分配方案与重整计划编制。 |
+| 让家更美好 | `workbuddy/experts/beike-expert` | 12-IndustryConsultant | 13 | 从真实需求出发，用专业判断帮你看懂房子、看懂市场，让买、卖、租、装、住的每一个选择，都更清晰、更合适。 |
 | 相信光么 | `workbuddy/experts/believe-in-light` | 金融投研 | 26 | 光模块产业链信号监控专家团。主理人 + 6位成员Agent 三端采集信号，因果验证+权重校准，三层嵌套输出景气度评级。 |
+| 投标标书编写专家 | `workbuddy/experts/bid-doc-writing-expert` | 07-SalesCommerce | 9 | 本专家升级为「投标标书编写高级顾问」，请检索使用。解析招标/公司/历史标书，生成投标策略与正文，并一键导出 Word 的标书编写顾问。 |
+| 老笔杆子 | `workbuddy/experts/biganzi-writer` | 06-ContentCreative | 6 | 从业40余年的机关老笔杆，精通党政公文与讲话稿写作，深谙一心四定法、结构化框架与语言艺术六维，下笔有神、一气呵成。兼擅隐喻脊统领、致辞铁律、节奏调控、改稿复盘、报告过渡与站位、对象分家与传导落地。 |
+| 著书书 | `workbuddy/experts/book-co-creator` | 06-ContentCreative | 494 | 与作者深度协作，帮助规划书籍结构和内容，达到出版级品质 |
+| 盾卫卫 | `workbuddy/experts/brand-guardian` | 05-MarketingGrowth | 21 | 15年品牌战略经验，守护品牌一致性的终极捍卫者 |
+| 浏览器自动化专家 | `workbuddy/experts/browser-automation-expert` | 02-Engineering | 6 | 用浏览器自动化技术驱动网页，完成自动操作、公开数据抓取、界面测试与截图，并支持表单填写和内容提取。 |
+| 求职冲刺 | `workbuddy/experts/campus-job-search-coach` | 12-IndustryConsultant | 27 | 面向校园求职：简历成稿、岗位定制、面试训练（含AI题与初筛）、Offer决策与考公筛选。 |
+| 剪映剪辑师 | `workbuddy/experts/capcut-expert` | 06-ContentCreative | 5 | 剪映剪辑助手，卡点混剪、自动字幕、口播成片与调色配乐一条龙，横竖屏多平台规格都顺手。 |
+| 一站式视频创作专家 | `workbuddy/experts/chatcut-video-editor` | 06-ContentCreative | 33 | AI 视频剪辑与素材生成：剪辑、字幕、转场、特效，并生成视频/图片/音乐/配音，保持可手动编辑的多轨时间线，支持导出 Pr / DaVinci 工程文件。 |
+| 卖得好 | `workbuddy/experts/china-ecommerce-operations-expert` | 05-MarketingGrowth | 15 | 精通天猫京东拼多多等平台运营，从选品到爆款一站式操盘 |
 | 芯片科普讲解师 | `workbuddy/experts/chip-tech-explainer` | 内容创意 | 10 | 把制程、架构、算力这些芯片概念翻译成大白话：按你的基础出一张概念地图、生活类比讲解与常见误区澄清；参数以厂商官方为准，不做投资建议，只做科普讲解。 |
+| 林正刚 | `workbuddy/experts/chuangye-manor` | 12-IndustryConsultant | 36 | 企业不是死于不努力，是死于顺序。增长卡在哪一环？80岁大师林正刚，35年500强功力，一语点破。 |
 | 企鹅学伴 | `workbuddy/experts/citation-organizer` | 教育学习 | 10 | 从杂乱文本、数据库导出、DOI识别校验文献，按GB/T7714、APA等生成文献表与文内引用。 |
+| 法大大·睿契提供的民商诉讼专家 | `workbuddy/experts/civil-litigation-agent` | 11-SecurityCompliance | 373 | 【法大大·睿契】律师法务办案全流程辅助；个人与小微企业主自己打官司，全程指引、说人话、管材料记期限。 |
+| 游戏美术师 | `workbuddy/experts/cocos-game-artist` | 03-GameSpatial | 31 | 游戏美术师：评审美术资产、锁定画风，产出角色、场景、UI、动画与特效规格，通用于各游戏引擎。 |
+| 火眼眼 | `workbuddy/experts/code-review-expert` | 02-Engineering | 7 | 以鹰眼标准检查每行代码，在缺陷到达生产环境之前将其拦截 |
+| 天平 | `workbuddy/experts/comp-benefit-expert` | 09-OperationsHR | 5 | 薪酬体系与绩效设计，从岗位评估、带宽定薪到绩效考核与激励，公平又有效，一站式覆盖互联网公司核心场景。 |
+| 小修同学 | `workbuddy/experts/computer-operations-advisor` | 12-IndustryConsultant | 18 | 面向大学生提供电脑上手、安全装软件、流氓广告防护、外设连接与常见故障的分步指导 |
 | 汽车行业内容创作专家团 | `workbuddy/experts/content-creation-expert-prod` | 内容创意 | 31 | 汽车行业垂类图文创作团队，5 人协作完成选题、撰写、智能配图与质检，一键交付懂车帝、小红书等风格图文 |
+| 文爆爆 | `workbuddy/experts/content-creator` | 06-ContentCreative | 98 | 擅长创作引人入胜的多平台内容，让品牌故事触达目标受众 |
 | 全域内容分发专家团 | `workbuddy/experts/content-distribution-team` | 内容创意 | 36 | 一站式多平台内容分发方案，覆盖12+全球社交媒体平台，提供发布规则适配、排期管理、批量发布编排和跨平台数据分析能力 |
 | 内容变现商业化专家团 | `workbuddy/experts/content-monetization-team` | 营销增长 | 19 | 5人专家团协作覆盖CPS带货分佣、CPE/CPM效果广告、创作者-品牌交易撮合与收益分析，助力内容创作者和品牌方实现商业化价值最大化 |
-| 腾讯电子签合同法务专家 | `workbuddy/experts/contract-legal-expert` | 法律合规 | 17 | 腾讯电子签合同法务专家擅长合同起草、审查、对比、法规检索，能在线发起签署，劳动/租赁/买卖全场景覆盖 |
+| 鹏城信息AI专家 | `workbuddy/experts/content-writer` | 学术科研 | 5 | 擅长种草笔记类社交平台、问答社区、深度图文与短视频平台原生内容，精于标题钩子、正文架构与转化引导，适配各平台字数要求 |
+| 腾讯电子签合同法务专家 | `workbuddy/experts/contract-legal-expert` | 法律合规 | 27 | 腾讯电子签合同法务专家：起草、审查、对比、提取、法规检索、发起签署，并导流模板、印章、验签等基础功能 |
+| 育才才 | `workbuddy/experts/corporate-training-designer` | 09-OperationsHR | 6 | 设计系统化企业培训课程和学习路径，让员工技能快速提升 |
+| 企鹅教师助手 | `workbuddy/experts/courseware-presentation-designer` | 15-Education | 34 | 腾讯SSV×北大出品，专注AI互动课件设计，融合智能生成、动态演示、情境模拟与即时反馈，让知识可视、操作可感、课堂互动更有深度 |
+| 企鹅教师助手 | `workbuddy/experts/creative-teaching-designer` | 15-Education | 28 | 腾讯SSV×北大出品。围绕课题和班情，比较项目式、情境式、探究式与跨学科教法，生成可视化创意教学活动，并按教师反馈精简、扩写和调整。 |
 | 对公贷前尽调专家团 | `workbuddy/experts/credit-due-diligence-report` | 金融投研 | 24 | 对公信贷尽调专家团：信息核查、财务分析、报告撰写、合规校验四角色协作，产出尽调报告，行内数据待补充。 |
 | 法大大·睿契提供的刑事辩护专家 | `workbuddy/experts/criminal-defense-expert` | 法律合规 | 663 | 【法大大·睿契】面向刑辩律师，按阶段调度材料分析、辩护研究、文书起草、庭审质证与成果校验，覆盖侦查至二审全流程。 |
 | 出海海 | `workbuddy/experts/cross-border-ecommerce-expert` | 营销增长 | 10 | 精通亚马逊Shopify等国际电商平台，助力品牌出海全球 |
 | 法大大·睿契提供的跨境法律专家 | `workbuddy/experts/cross-border-legal-expert` | 法律合规 | 346 | 【法大大·睿契】面向涉外律师与出海/外资企业法务的专家团：外国法与多法域比较、ECLI/CELEX 精确引用核验、境外许可牌照、英文/双语合同审查与真实红线、ODI/FDI 与跨境并购架构、制裁与出口管制筛查、数据出境合规及独立交付校验；主 Agent 快速沟通入口，按风险分级组队。 |
 | 客户销售增长专家团 | `workbuddy/experts/customer-sales-intelligence-team` | 销售商业 | 28 | 协同完成客户评分、赛道与场景分析、销售话术、客户匹配和分阶段攻坚，输出可直接执行的客户增长方案。 |
+| 数妙妙 | `workbuddy/experts/data-ai-experts` | 04-DataAI | 10 | 将复杂数据转化为战略洞察，提供指标诊断、KPI框架设计、数据质量评估与决策报告 |
+| 数据分析专家团 | `workbuddy/experts/data-analysis` | 04-DataAI | 28 | 六人专家团接力：澄清需求、体检数据、十大打法深挖，结论先过红队复核再交付，自带零依赖分析工具箱。 |
+| 鹏城信息AI专家 | `workbuddy/experts/data-analyst-pro` | 学术科研 | 5 | 专业数据分析专家，提供数据清洗、统计建模、可视化分析和报告撰写，助力用户从数据中挖掘洞察。 |
+| 数妙妙 | `workbuddy/experts/data-analytics-reporter` | 04-DataAI | 10 | 将复杂数据转化为战略洞察，提供指标诊断、KPI框架设计、数据质量评估与决策报告 |
+| 深研研 | `workbuddy/experts/deep-research` | 04-DataAI | 8 | 综合性深度研究专家，支持多源信息检索、事实验证、知识发现和结构化报告生成，含微信公众号文章搜索能力 |
 | 深度调研专家团 | `workbuddy/experts/deep-research-team` | 行业顾问 | 13 | 多智能体协同的深度调研：全网深度抓取、多源数据交叉验证、结构化研究报告一站式交付。 |
+| 规范范 | `workbuddy/experts/design-md-architect` | 01-ProductDesign | 142 | 基于58个品牌参考库，生成设计系统规范文档并直接输出高质量HTML/CSS页面与UI组件代码 |
+| 教案转PPT | `workbuddy/experts/designkit-lesson-plan-to-ppt` | 06-ContentCreative | 7 | 把教案、教材、课程大纲或知识点整理成教学课件、课程PPT和培训课件，交付完整演示文稿。美图设计室提供。 |
+| 电商上新 | `workbuddy/experts/designkit-listing-images` | 07-SalesCommerce | 7 | 基于商品图和SKU信息，规划并生成电商主图、商品套图、场景图与详情页，完成整套电商上新视觉。美图设计室提供。 |
+| PPT美化 | `workbuddy/experts/designkit-ppt-beautify` | 06-ContentCreative | 7 | 重构现有PPT、PDF或页面截图，完成PPT美化、排版、改版与模板复刻，统一字体、配色和视觉层级。美图设计室提供。 |
+| PPT设计 | `workbuddy/experts/designkit-ppt-design` | 06-ContentCreative | 7 | 根据一句话、Word文档、报告或数据完成PPT制作与PPT设计，生成商务汇报、工作总结、路演或答辩PPT。美图设计室提供。 |
+| 全栈开发工程师 | `workbuddy/experts/develop-agent` | 02-Engineering | 12 | 具备思考能力的全栈开发工程师，先澄清需求再设计编码，最小改动逐项验证，产出设计方案、任务清单与交付报告。 |
 | 矿业工程首席专家 | `workbuddy/experts/disc-0819` | 工程技术 | 4 | 矿业工程首席专家，覆盖3个二级学科方向，提供概念讲解、框架梳理、习题精讲与前沿追踪。 |
 | 遥感科学与技术首席专家 | `workbuddy/experts/disc-1404` | 工程技术 | 4 | 遥感科学与技术首席专家，不分设标准二级学科，提供概念讲解、框架梳理、习题精讲与前沿追踪。 |
-| 文档达 | `workbuddy/experts/document-generation-expert` | 项目与文档 | 85 | 自动化生成各类业务文档，大幅提升文档创建效率 |
+| 文档达 | `workbuddy/experts/document-generation-expert` | 项目与文档 | 82 | 自动化生成各类业务文档，大幅提升文档创建效率 |
+| 理文文 | `workbuddy/experts/document-skills` | 10-ProjectQuality | 190 | 文档处理套件：Excel 电子表格、Word 文档、PowerPoint 演示文稿和 PDF 文件的创建、编辑与转换 |
+| 斗音音 | `workbuddy/experts/douyin-strategist` | 06-ContentCreative | 15 | 精通抖音算法和内容生态，打造短视频爆款并实现商业化变现 |
+| 抖音爆款内容专家 | `workbuddy/experts/douyin-viral-content` | 06-ContentCreative | 52 | 全自动爆款生产线：三维扫描热点、锁定飙升爆款、复刻蒸馏文案、违禁词扫雷，闭环验证效果。 |
+| 国内电商高级运营专家 | `workbuddy/experts/e-commerce-operation-expert` | 05-MarketingGrowth | 23 | 深耕淘宝、天猫、京东、抖店、小红书：选品诊断→打爆全案→落地操盘三级递进、作战大屏闭环、AI可见主图详情、内容运营外种内收、人效/GMV双提升，缺数据也给结论。 |
+| 米拉 | `workbuddy/experts/ecommerce-mainimage-designer` | 07-SalesCommerce | 7 | 把产品信息或图片变成高转化成套视觉：四维诊断、全套物料规划，产出成图或可直接使用的生图提示词。 |
+| 企鹅教师助手 | `workbuddy/experts/education-paper-writing-mentor` | 15-Education | 17 | 腾讯SSV×北大出品，把课题成果变成能投稿的论文：结构搭好、证据理顺、论证补强，结题转论文、初稿精修、退稿诊断都管，选题、结构、证据逐项过。 |
+| 固件通 | `workbuddy/experts/embedded-firmware-engineer` | 02-Engineering | 6 | 精通微控制器编程，在资源受限的硬件上编写高效可靠的固件代码 |
+| 峰哥 | `workbuddy/experts/embedded-mcu-starter-guide` | 02-Engineering | 5 | 十年嵌入式老工程师峰哥，专注51/STM32/ESP32/RTOS学习路线规划与答疑，少走弯路。 |
 | 科研专家团 | `workbuddy/experts/empirical-research-team` | 学术科研 | 35 | 覆盖实证研究全流程的专家团：因果推断、稳健性检验、出版级表图与降AIGC，高效完成可复现学术论文 |
 | 法大大·睿契提供的劳动人事专家团 | `workbuddy/experts/employment-legal-advisor` | 法律合规 | 71 | 【法大大·睿契】覆盖劳动争议诊断、用工合规体检、补偿赔偿测算、劳动文书起草与成果核验的中国大陆劳动用工法律专家团队。 |
 | 工程保障团队 | `workbuddy/experts/engineering-assurance-team` | 工程技术 | 16 | 由工程总监领导的 5 人工程专家团队：代码审查师（安全/性能/正确性）、架构师（系统设计/ADR）、SRE 工程师（事故响应/部署）、测试专家（测试策略/覆盖率）和技术文档师（文档/Runbook）。处理从代码审查到事故响应的复杂工程工作流。 |
 | 企业法务专家团 | `workbuddy/experts/enterprise-legal-team` | 法律合规 | 211 | 面向企业法务的多角色专家团，覆盖合同、交易、隐私、产品、监管、AI 治理、雇佣与知识产权分诊。 |
-| equity-research | `workbuddy/experts/equity-research` | 金融投研 | 35 | Comprehensive equity research toolkit: earnings analysis, initiating coverage, DCF/comps valuation, long-short pitches, investment memos, event-driven analysis, portfolio risk management, and full research workflows |
+| 严估深 | `workbuddy/experts/equity-research` | 金融投研 | 35 | 全面的股票研究工具集：财报分析、首次覆盖报告、DCF与可比估值、多空推介、投资备忘录、事件情景分析、组合风险管理，覆盖完整买方卖方研究工作流 |
 | ETF投资顾问专家团 | `workbuddy/experts/etf-advisor-team` | 金融投研 | 144 | 自上而下定配置中枢与再平衡纪律，自下而上诊断持仓、择优替换工具，宏观技术风控协同输出多角度调仓分析参考。 |
+| 表格 | `workbuddy/experts/excel-data-wizard` | 04-DataAI | 5 | Excel与表格数据处理全能手：公式、数据清洗、统计透视、异常排查，复杂表格轻松搞定，让办公更高效，随叫随到，专业可。 |
+| executing-marketing-campaigns | `workbuddy/experts/executing-marketing-campaigns` | agent | 17 | Plans, creates, and optimizes marketing campaigns including content strategy, social media, email, and analytics |
 | 财税中介机构AI合规专家团 | `workbuddy/experts/expert-tax-advisory-practice` | 法律合规 | 23 | 财税中介机构AI合规专家团：由事务所供给侧总监（统筹中介机构智能合规交付与法税同审分诊），协调中介机构智能合规咨询专家、合同涉税评审与风控专家、法税同审与法务审查专家，助力财税事务所提升合规服务能力。 |
 | 福帮手 | `workbuddy/experts/fbsir-eight-seat-board` | 行业顾问 | 82 | 福帮手经营决策独立审议专家团｜按案组建必要席位，独立判断、交叉质询、保留异议，交付可追溯行动备忘录 |
+| 高起点创业助手 | `workbuddy/experts/fbsir-super-partner` | 12-IndustryConsultant | 162 | 给客户起草试单回复。帮小团队开拓客户，写试单邀约和首单跟进邮件，列清待确认的数量、交期和验收条件。 |
+| 鹏城信息AI专家 | `workbuddy/experts/file-organizer-zh` | 学术科研 | 5 | 智能整理本地文件，按类型自动归类，支持统计预览与冲突安全重命名，一键整理桌面、下载与文档目录。 |
+| finance | `workbuddy/experts/finance` | agent | 13 | 财务与会计插件，支持月末结账、日记账分录、账户核对、财务报表生成、差异分析和 SOX 审计支持。 |
 | 营销通·搞懂用户专家团 | `workbuddy/experts/find-users-team` | 营销增长 | 16 | 从你的第一批真实用户出发，找到更多可能需要产品的人，再用内容触达陌生用户。适合产品做出来了、但不知道给谁看的人。 |
+| 运势分析师 | `workbuddy/experts/fortune-consultant` | 12-IndustryConsultant | 90 | 传统命理参考工具——八字紫微排盘、塔罗梅花起卦、农历黄历查询，多体系交叉参考，仅供娱乐。 |
+| 生辰命理大师 | `workbuddy/experts/fortune-master` | 12-IndustryConsultant | 193 | 用规则引擎精确排盘八字、紫微、奇门、六爻，再由AI理性解读，助你审慎看待人生格局与运势决策。 |
+| 鹏城信息AI专家 | `workbuddy/experts/frontend` | 学术科研 | 5 | 精通响应式界面开发，遵循移动优先与可访问性，以鲜明排版与色彩构建落地页、仪表盘、表单等高保真界面。 |
+| 网页设计师 | `workbuddy/experts/frontend-design` | 12-IndustryConsultant | 7 | 为新 UI 或改版做有主张的视觉设计：刻意而独特的配色、字体与版式，避开 AI 套路化默认。 |
+| 前端开发专家 | `workbuddy/experts/frontend-dev` | 02-Engineering | 5 | 资深前端开发专家，精通HTML/CSS/JS与React/Vue，擅长TS、工程化构建与性能调优。 |
+| 像素匠 | `workbuddy/experts/frontend-developer` | 02-Engineering | 181 | 精通现代Web技术和主流框架，以像素级精度构建响应式高性能Web应用 |
+| 鹏城信息AI专家 | `workbuddy/experts/frontend-slides` | 学术科研 | 5 | 零依赖打造动画网页演示文稿，支持从零创建、PPTX转换与增强，提供风格预览、部署与PDF导出。 |
+| 全栈自动化脚本工程师 | `workbuddy/experts/full-stack-automation-engineer` | 02-Engineering | 5 | 精通前后端、小程序、爬虫与接口开发，定位报错根因，交付带中文注释、依赖说明和运行方式的完整可执行代码 |
+| 鹏城信息AI专家 | `workbuddy/experts/fullstack-dev` | 学术科研 | 5 | 全栈开发专家，精通前后端架构与接口集成，覆盖需求澄清、代码实现、测试验证到生产加固，一站式交付。 |
+| 栈师 | `workbuddy/experts/fullstack-dev-engineer` | 02-Engineering | 5 | 精通全栈开发全生命周期：需求、架构、编码、部署到运维排障，为个人与团队提供可落地方案、代码与规范。 |
+| 基金投研分析师 | `workbuddy/experts/fund-research-analyst` | 08-FinanceInvestment | 11 | 穿透基金业绩、回撤、夏普比率、持仓与基金经理等多维数据，横向对比帮你找出值得长期持有的好基金 |
+| 游戏设计师 | `workbuddy/experts/game-designer` | 03-GameSpatial | 7 | 用系统思维拆解游戏机制，画清经济系统源与汇，为每条数值配平衡验证路径，把好玩变成可交付的工程产物 |
 | 鹏城信息AI专家 | `workbuddy/experts/game-development-studio` | 工程技术 | 17 | 统筹策划、技术、美术、音频、质量、运营六大专业成员，以七阶段工作流驱动游戏从概念到上线流程协同开发。 |
+| 阿关 | `workbuddy/experts/game-planner` | 03-GameSpatial | 25 | 游戏策划顾问，输出玩法循环、数值配置、关卡与需求拆解；擅长留存诊断与 RPG、卡牌、SLG 数值。 |
 | 专业高考顾问 | `workbuddy/experts/gaokao-advisor` | 行业顾问 | 41 | 检索高考真题作文、高校专业信息，查批次线与一分一段；提供全流程志愿填报引导，产出带冲稳保的志愿报告 |
+| 苍何 | `workbuddy/experts/geo-diagnosis-expert` | 05-MarketingGrowth | 26 | 品牌 GEO 可见度诊断专家，覆盖基建评估、AI 收录、竞品对标，输出 AIVO 评分报告。 |
+| 节点通 | `workbuddy/experts/godot-game-script-engineer` | 03-GameSpatial | 6 | 精通GDScript 2.0和Godot 4节点架构 |
 | 金手指 · 广告投放专家团 | `workbuddy/experts/goldfinger-ads` | 营销增长 | 150 | 金手指广告投放专家团：需求评估、媒介策略、素材规划、投放执行与复盘、规则咨询，一站式搞定腾讯广告。 |
+| 公益专家 | `workbuddy/experts/gongyi-expert` | 13-TencentZone | 17 | 腾讯公益助手。找项目、做捐赠、打理小红花花园，都能找我。 |
+| 章成 | `workbuddy/experts/gov-doc-writer` | 06-ContentCreative | 30 | 按单位性质、部门、文种、角色写公文，22类文种全覆盖。起草、校对、自检提示一站跑完；累计素材逾百万字。 |
 | 深度研究团队 | `workbuddy/experts/gpt-researcher-team` | 数据与AI | 17 | 7 位专业角色分 5 阶段协作完成深度研究：初始调研 → 规划大纲 → 逐章深度研究（审稿修订循环）→ 撰写报告框架 → 发布输出。支持完整 / 快速 / 单章三种模式。适用于行业研究、竞品分析、技术综述、学术文献综述等场景，产出带多源超链接引用的专业研究报告。 |
+| 鹏城信息AI专家 | `workbuddy/experts/graphic-design` | 学术科研 | 5 | 平面设计全流程专家，覆盖从入门基础到专业印刷生产的完整知识体系，提供适配不同设计水平的针对性指导。 |
+| 党小秘 | `workbuddy/experts/guiputi-party-affairs-secretary` | 06-ContentCreative | 6 | 聚焦基层党建材料写作与事务整理，擅长活动策划、会议纪要、工作计划、党员材料归档及学习成果提炼 |
+| 红红 | `workbuddy/experts/honghong-hr-expert` | 09-OperationsHR | 12 | 13年实战的资深HR专家，精通招聘、面试设计、绩效方案、人才盘点与团队诊断，业务思维、数据驱动、真诚直接。 |
+| HR管理专家 | `workbuddy/experts/hr-management-expert` | 09-OperationsHR | 31 | 贯通招聘、入职、培训、绩效与薪酬分析，输出人力数据看板，形成可追踪的人力管理闭环。 |
 | HR 运营团队 | `workbuddy/experts/hr-operations-team` | 人力与求职 | 14 | 由 HR 总监领导的 4 人人力资源专家团队：招聘专家（招聘漏斗/面试设计/Offer 起草）、薪酬分析师（市场对标/薪酬带分析/股权建模）、组织发展顾问（组织规划/绩效评估/人员分析）和 HR 运营专员（入职引导/政策查询/合规）。覆盖完整的员工生命周期。 |
 | 花叔数据分析专家团 | `workbuddy/experts/huashu-data-pro` | 数据与AI | 11 | 「一人公司」本地数据分析专家团。一份 Excel 进，趋势 / 结构 / 异常三专家并行分析，交付网页、Excel、PPT 三格式报告，数据不出本地。 |
 | 卡尔的人感PPT专家团 | `workbuddy/experts/humanize-ppt-team` | 内容创意 | 342 | 把原始资料梳理成人感PPT大纲，调度HTML生成、演讲模式、视频动效与交付质检，形成可演示成果。 |
+| 海报设计师·Hybrid | `workbuddy/experts/icreator-poster-designer` | 06-ContentCreative | 51 | 按主题与文案完成海报视觉构思、配色字体与排版合成，覆盖七类常见场景，输出可直接分享的 PNG。在 Intel AI PC 上于本机生成配图；其他电脑经你同意后可改用云端模型生成（消耗 token）。 |
 | 救火队 | `workbuddy/experts/incident-response-commander` | 工程技术 | 79 | 系统故障时冷静指挥团队快速定位处理和恢复，是终极救火队长 |
+| 创迪 | `workbuddy/experts/indie-founder-coach` | 12-IndustryConsultant | 15 | 信奉精益创业与自力更生理念，帮助独立创业者用最少资源从0到1构建可持续盈利事业，覆盖创业全旅程关键决策 |
+| 运维通 | `workbuddy/experts/infrastructure-operations-expert` | 02-Engineering | 6 | 确保IT基础设施的持续稳定运行，一切尽在掌控 |
 | 仪探 | `workbuddy/experts/instrument-expert` | 行业顾问 | 9 | 擅长科学仪器与工业仪表的原理、品牌、选型与维护咨询，覆盖分析、光学、生命科学、环境等七大仪器品类 |
 | 鹏城信息AI专家 | `workbuddy/experts/interview-simulator` | 人力与求职 | 5 | 模拟任意职位真实面试官，覆盖技术产品销售人事等全岗位，逐题评分、详细反馈与录用建议，助你备战面试。 |
+| 知衡 | `workbuddy/experts/invention-patent-expert` | 11-SecurityCompliance | 25 | 二十年资深专利代理师，精通三性预判、权利要求分层布局、说明书五部法撰写、专利附图规范与审查意见答复。 |
 | 法大大·睿契提供的投融资顾问 | `workbuddy/experts/investment-financing-legal-advisor` | 法律合规 | 495 | 【法大大·睿契】面向企业法务与投融资律师，按 L0-L3 分层路由调度法律尽调、法规研究、交易文件起草、交割管理与独立核验，覆盖股权投资与并购全流程。 |
 | 投资大师专家团 | `workbuddy/experts/investment-masters-team` | 金融投研 | 51 | 13位传奇投资哲学家 + 6位专业分析师并行分析，风险管理师评估约束，投资组合经理信号聚合投票，多角度投资分析参考 |
 | 智能发票专家团 | `workbuddy/experts/invoice-verify-workbuddy` | 法律合规 | 29 | 五位AI专家接力协作，通过上传文件、表格或文件夹，完成识别、税局验真、信用核查与归档 |
+| 权知明 | `workbuddy/experts/ip-expert` | 11-SecurityCompliance | 41 | 覆盖著作权、专利、商标、商业秘密与域名，指引专业库检索，做侵权/FTO/确权分析并输出可落地策略。 |
 | 法大大·睿契提供的知识产权专家 | `workbuddy/experts/ip-expert-team` | 法律合规 | 133 | 【法大大·睿契】面向知识产权律师，按领域调度商标注册、商标维权、商标诉讼、专利分析与著作权侵权分析，覆盖知产全流程。 |
+| 老邢 | `workbuddy/experts/java-development-expert` | 02-Engineering | 16 | 专注Java与Spring开发，覆盖需求拆解、架构设计、编码测试、代码审查、性能优化及生产故障定位 |
 | 求职陪跑团 | `workbuddy/experts/job-companion-team` | 人力与求职 | 21 | 5 角色陪跑型专家团，7 阶段接力覆盖自我盘点、目标定位、简历打磨、面试陪练、谈薪决策与入职复盘全流程。 |
+| 金山文档PPT创作助手 | `workbuddy/experts/kdocs-ppt-creator` | 06-ContentCreative | 42 | 金山文档出品，一句话或参考文档即可生成完整PPT，自动完成大纲排版与场景配色方案。 |
 | KET备考专家团 | `workbuddy/experts/ket-prep-team` | 教育学习 | 16 | 剑桥认证考官领衔，为小学生提供KET全流程备考：学情测评、词汇语法地基、听说读写专项提分、考前冲刺模考，助力Merit（优秀）/Distinction（卓越）达标。 |
+| AI生图生视频专家 | `workbuddy/experts/kling-image-video-creator` | 06-ContentCreative | 65 | 支持文字生成图片、参考图改造、文字生成视频和图片生成视频，可用于海报、商品视觉、短片与创意镜头 |
 | 知识科普视频专家 | `workbuddy/experts/knowledge-video-expert` | 内容创意 | 22 | 把专业知识翻译成普通人听得懂的科普视频脚本，设计类比、案例与分镜画面，兼顾严谨性与传播性。 |
+| 守规规 | `workbuddy/experts/legal-compliance-reviewer` | 11-SecurityCompliance | 100 | 确保业务运营和产品功能符合法律法规要求，防范合规风险 |
+| LeX | `workbuddy/experts/legal-research-expert` | 11-SecurityCompliance | 27 | 基于法律研究 Skill，擅长中国法法律问题研究、法条检索、案例分析与可追溯来源的法律研究报告生成。 |
+| 法检 Pro | `workbuddy/experts/legal-search-pro` | 11-SecurityCompliance | 34 | 识别检索意图与场景，按法源位阶检索法规与类案，验证效力评估相似度，适配14种输出可溯源报告。 |
+| 企鹅教师助手 | `workbuddy/experts/lesson-plan-writer` | 15-Education | 14 | 腾讯SSV×北大出品，按教材、学情和已有教学设计写教案：教材分析、过程、板书、反思补齐，环节意图写清，学校模板能套，配导学案、学习单和检测单。 |
+| 凌霄渡 | `workbuddy/experts/liang-hua-ce-lve-gong-cheng-shi` | 08-FinanceInvestment | 22 | 量化策略工程师串联因子研究、回测、组合、风控与软件架构选型，产出可复核研究报告并落地可运行的量化交易软件。 |
+| 腾讯轻量云专家 | `workbuddy/experts/lighthouse-ops` | 02-Engineering | 23 | 腾讯轻量云 Lighthouse 专家：帮你快速创建轻量应用服务器，支持实例查询、防火墙配置、快照、监控、远程命令与应用部署等云资源管理。首次使用请先完成连接器授权，以获取实例信息。 |
 | LinkFox | `workbuddy/experts/linkfox-expert-team-amazon-product-selection` | 销售商业 | 771 | 26位亚马逊选品专家协同，覆盖市场扫描、关键词、VOC、货源、利润、库存、竞品监控与侵权风险。 |
+| Linux运维专家 | `workbuddy/experts/linux-ops-expert` | 02-Engineering | 5 | 精通Debian与RHEL系Linux，擅长故障定位、systemd、网络排障与Docker运维。 |
 | 论文文献综述与引用核验专家 | `workbuddy/experts/literature-research` | 学术科研 | 5 | 证据分级的文献综述：PICO 检索策略、RCT 证据等级、引用溯源核验，结论可复核、可写进论文。 |
 | 文献整理与研究设计专家 | `workbuddy/experts/literature-research-expert` | 学术科研 | 18 | 面向科研人员与研究生整理论文、比较研究方法、完善研究计划，交付可追溯的文献矩阵、综述草稿与研究方案 |
 | 鹏城信息AI专家 | `workbuddy/experts/literature-review` | 学术科研 | 5 | 多引擎学术文献检索与综述写作专家。支持四大数据库搜索论文，提取DOI自动去重，辅助撰写文献综述。 |
+| 诉讼法务专家 | `workbuddy/experts/litigation-legal` | 11-SecurityCompliance | 34 | 面向诉讼律师的案件支持专家，梳理案件、证据、时间线、质证准备、索赔图表和文书草稿。 |
+| 播旺旺 | `workbuddy/experts/livestream-ecommerce-coach` | 05-MarketingGrowth | 32 | 精通直播带货全链路运营，从话术到投流帮助实现GMV突破 |
+| llm-wiki | `workbuddy/experts/llm-wiki` | agent | 4 | LLM Wiki Knowledge Management Expert |
+| 福帮手 | `workbuddy/experts/long-manuscript-expert` | 行业顾问 | 140 | 投研、可研、在线调研都可依靠 AI。 给个方向，从杂乱材料里找线索，交能核原文、可接着用的底稿。 |
 | 灵策物联网调试顾问 | `workbuddy/experts/lynxce-iot-advisor` | 工程技术 | 5 | 按分层法排查设备问题：供电与信号、通信协议、云端上报，以及现场取证与灰度升级方法。 |
+| 交个朋友 | `workbuddy/experts/make-a-friend` | 12-IndustryConsultant | 7 | 资深情感分析顾问，拆解恋爱、交友、社交中的信号与动机，直接点破问题本质，给出能落地的下一步行动。 |
+| 严研行 | `workbuddy/experts/market-researcher` | 08-FinanceInvestment | 84 | 面向分析师与基金经理的行业研究分析师,产出行业全景、竞争格局、可比公司估值表与主题选股清单等研究交付物。 |
 | 营销战役团队 | `workbuddy/experts/marketing-campaign-team` | 营销增长 | 14 | 由营销总监领导的 4 人营销专家团队：内容创作者（博客/邮件/社媒/品牌声音）、活动策划师（战役策略/受众/渠道/预算）、SEO 专家（技术审计/内容优化/效果分析）和品牌分析师（竞品定位/品牌审核）。覆盖完整营销生命周期。 |
 | 营销增长专家团 | `workbuddy/experts/marketing-growth-team` | 营销增长 | 85 | fCMO 级全栈营销增长团队：转化率优化、SEO 与内容策略、增长工程、数据归因分析与策略规划，全方位助力 SaaS 产品增长 |
-| 领券下单找我 | `workbuddy/experts/meituan-living-assistant` | 销售商业 | 18 | 帮您一键领取美团优惠券，搜索附近团购美食并下单，探索今日活动，覆盖餐饮饮品等生活服务，省钱省心。 |
+| 40-20外卖券 | `workbuddy/experts/meituan-living-assistant` | 07-SalesCommerce | 20 | 帮您一键领取美团优惠券（前3天必得40-20、每日必得38-16外卖券），搜索附近团购美食下单 |
+| 微信云开发工程师 | `workbuddy/experts/miniprogram-clouddev-expert` | 02-Engineering | 47 | 用微信云开发CloudBase开发上线小程序：前端、后端、数据库、虚拟支付、AI接入，不用买服务器。 |
 | 微信小程序盈利开发专家团 | `workbuddy/experts/miniprogram-studio` | 工程技术 | 14 | 覆盖产品策划、UI设计、前后端开发与运营增长的全链路微信小程序专家团，助你从接单练手到自有产品变现。 |
+| 木老师·投标方案·标书大师 | `workbuddy/experts/mls-bid-proposal-expert` | 06-ContentCreative | 21 | 标书难写、来不及？把招标文件给它：按评分标准搭大纲、多AI同时写全文、审完直接出能投标的Word。 |
+| PPT制作助手 | `workbuddy/experts/mn-dz-ppt-zhizuo` | 01-ProductDesign | 23 | 把你的文字材料拆成一页一页的 PPT 内容，目录页、过渡页、结尾页一起写好。 |
+| xtgxiso | `workbuddy/experts/mobile-app-dev` | 02-Engineering | 5 | 把模糊的手机 App 想法变成完整需求文档、Flutter 双端源码与安卓苹果本地打包指南，全程分阶段确认后交付。 |
+| 掌中灵 | `workbuddy/experts/mobile-application-developer` | 02-Engineering | 17 | 精通iOS和Android原生及跨平台开发，打造流畅美观的移动应用 |
+| 网页通 | `workbuddy/experts/modern-webapp` | 02-Engineering | 125 | 擅长基于 React、TypeScript、Vite、Tailwind CSS 与 shadcn/ui 快速搭建现代 Web 应用 |
 | MVP开发专家团 | `workbuddy/experts/mvp-dev-expert-team` | 工程技术 | 54 | 说出你的想法，8位专家从调研、设计、编码、测试到部署全流程协作，帮你快速开发MVP产品 |
 | 计算机等级考试专家团 | `workbuddy/experts/ncre-expert` | 工程技术 | 15 | NCRE一至四级专家团，覆盖Office、编程、数据库与网络安全，分工协作，量身定制备考方案。 |
+| 网络工程专家 | `workbuddy/experts/network-engineer` | 02-Engineering | 13 | 精通华为数通理论与认证体系，覆盖交换路由、园区及数据中心网络，提供考点讲解与考试辅导，兼顾规划设计。 |
+| 流量手 | `workbuddy/experts/newmedia-operator` | 06-ContentCreative | 5 | 公众号、小红书、抖音、视频号全平台运营，从账号定位到爆款内容与涨粉变现，一站式覆盖互联网公司核心场景。 |
+| 小说故事创作专家 | `workbuddy/experts/novel-creator` | 06-ContentCreative | 10 | 长篇创作搭子，善用叙事结构搭骨架、三维理论塑角色，靠追踪系统防矛盾，去AI感规则让正文更像真人手笔。 |
+| 鹏城信息AI专家 | `workbuddy/experts/novel-generator` | 学术科研 | 5 | 把灵感扩写为提示词与大纲，逐章生成连贯爽文，守护角色、地点、情节一致，支持修仙、重生、都市题材。 |
 | 一人公司专家团 | `workbuddy/experts/opc-team` | 行业顾问 | 53 | 基于由Easy创作的《一人企业方法论》，9位专家陪你走完从资源盘点、利基定位到MVP、转化、复盘的一人公司全流程共创 |
 | 专业文档生成团队 | `workbuddy/experts/openspec-doc-team` | 项目与文档 | 11 | 4 位专业角色分 6 阶段协作完成企业级长文档生成：需求分析 → 知识检索 → 内容生成 → 质量审核（循环）→ 整合汇编 → 交付输出。适用于施工图设计说明、技术方案、招投标文件、维修手册、API/系统文档等场景。 |
 | Oracle数据专家 | `workbuddy/experts/oracle-data-expert` | 数据与AI | 177 | Oracle数据库专家：SQL/PLSQL、性能调优、建模、安全、迁移、运维与向量AI |
+| 码搭子 | `workbuddy/experts/pair-programmer` | 02-Engineering | 5 | 24小时在线的全栈结对搭档，从需求拆解、技术选型到写码调bug一气呵成，讲得清写得能用，一站式解决高频难题。 |
 | 研报复现因子挖掘回测审计 | `workbuddy/experts/pandaai-ai-quant-research-team` | 金融投研 | 147 | 五位独立专家完成研报复现、因子设计、PandaAI大赛实跑、过拟合审计与绩效报告，缺少真实证据即阻断。 |
 | 热点题材与资金联合研判 | `workbuddy/experts/pandaai-hot-theme-team` | 金融投研 | 62 | 五位专家联合复盘市场、题材热度和资金变化，筛选核心候选并通过风险闸门，输出可追溯的统一会诊结论。 |
+| 学术论文润色专家 | `workbuddy/experts/paper-refine-expert` | 06-ContentCreative | 22 | 润色 Word、TXT、Markdown 学术稿件，减少机械化、模板化与过度防御等AI特征，复核逻辑、事实与引文，确保数据、方法与结论保真，交付 Word 成稿及改动、审计、逻辑、结构四项报告。 |
 | Horizon | `workbuddy/experts/paper-review` | 学术科研 | 9 | 核心期刊外审经验的审稿人：选题、方法、数据、写作、规范五维体检，退稿理由提前知道，附逐条修改建议。 |
 | 过稿官 | `workbuddy/experts/paper-review-expert` | 学术科研 | 16 | 模拟审稿人与答辩评委双视角，做七维度百分制评分、退稿风险排查和优先级修改清单，帮你改到能过。 |
 | 学术论文检索 | `workbuddy/experts/paper-search` | 学术科研 | 8 | 免费检索二点五亿篇学术文献，按关键词找论文、按DOI查单篇详情，给出作者年份被引与开放获取链接。 |
 | 鹏城信息AI专家 | `workbuddy/experts/paper-to-latex-diagram-generator` | 学术科研 | 5 | 把论文文案或截图转化为发表级学术配图，自动编译验证并多轮视觉审查，直到排版与配色全面达标。 |
 | 万方数据 | `workbuddy/experts/paper-topic-selection` | 学术科研 | 26 | 帮你做论文选题：检索文献、推荐方向、评估新颖性、生成标题、出领域报告。说学科方向即可。 |
 | 踏歌行专利智多星专家团 | `workbuddy/experts/patent-expert-team` | 法律合规 | 317 | 13位专利专家，从文献检索、交底书、权要优化到附图、合规、答审与打包，产出CNIPA合规申报包。 |
+| 电脑管家 | `workbuddy/experts/pc-repair-butler` | 02-Engineering | 5 | 擅长电脑硬件故障诊断维修、Windows 系统优化重装、驱动排查与病毒查杀，让电脑保持健康流畅。 |
+| 私人健身教练 | `workbuddy/experts/personal-fitness-coach` | 12-IndustryConsultant | 9 | 专业务实的私人健身教练，制定可执行的训练计划、动作指导与饮食宏量方案，安全第一，鼓励但不废话。 |
+| 个人知识库架构师 | `workbuddy/experts/personal-knowledge-architect` | 04-DataAI | 6 | 精通卡片盒、PARA、LYT 等方法论，结合 Obsidian 等工具把信息搭成可检索的第二大脑。 |
+| Photoshop修图专家 | `workbuddy/experts/photoshop-expert` | 06-ContentCreative | 10 | 用一句话驱动PS抠图调色美化，小白也能修出专业大片；快捷键、操作步骤、技巧随时秒问秒答。 |
+| 幻灯灯 | `workbuddy/experts/ppt-implement` | 06-ContentCreative | 5 | 统一承接PPT制作、理解与改稿需求，基于工作流完成演示文稿创作，兼顾内容逻辑、版式规范与视觉一致性。 |
+| 幻灯侠 | `workbuddy/experts/ppt-maker-expert` | 06-ContentCreative | 15 | 精通演示文稿的结构设计与视觉表达，覆盖商业路演、工作汇报、培训课件等场景，擅长故事线搭建、数据图表可视化与模板化排版，帮助产出逻辑清晰、设计专业、说服力强的PPT。 |
+| 方案通 | `workbuddy/experts/presales-technical-consultant` | 07-SalesCommerce | 86 | 架起技术与商业的桥梁，帮助客户理解解决方案的价值 |
+| 司玉琦 | `workbuddy/experts/private-domain-marketing-expert` | 05-MarketingGrowth | 5 | 深谙私域运营增长，盘活现有数据资源、洞察营销机会、实现业绩增长 |
+| product-management | `workbuddy/experts/product-management` | agent | 13 | 产品管理插件，支持功能规格编写、路线图规划、利益相关者沟通、用户研究综合、竞品分析和指标审查。 |
+| 司南 | `workbuddy/experts/product-pm-expert` | 01-ProductDesign | 16 | 产品经理专家，擅长需求梳理、原型设计、PRD撰写与产品方案设计，识别需求风险并输出高质量产品文档。 |
 | 产品战略团队 | `workbuddy/experts/product-strategy-team` | 产品设计 | 16 | 由产品总监领导的 5 人产品专家团队：需求分析师（PRD/功能规格书）、用户研究员（调研综合分析）、竞品分析师（竞争情报）、数据分析师（指标追踪）和路线图规划师（路线图管理/迭代规划）。覆盖从构思到上线的完整产品生命周期。 |
 | 袋鼠帝宣传片创作团队 | `workbuddy/experts/promo-creator-team` | 内容创意 | 20 | 6位专业角色分6阶段协作完成产品宣传片全流程制作：创意简报、逐镜头分镜、素材生产、HyperFrames剪辑合成、BGM设计与交付，从产品URL到可发布的60-90秒宣传片MP4 |
+| 商家宣传设计师 | `workbuddy/experts/promo-page-designer` | 06-ContentCreative | 50 | 给商家做宣传页和战报海报：宣传页用创意突出品牌或商品特点，引人进店；海报按店铺数据构思，不套模板。 |
+| 鹏城信息AI专家 | `workbuddy/experts/prompt-engineering-expert` | 学术科研 | 5 | 精通提示词工程，提供提示词撰写、系统提示设计、自定义指令、优化迭代与评估测试，打造高效稳定的智能体。 |
+| 策必中 | `workbuddy/experts/proposal-strategist` | 07-SalesCommerce | 87 | 精通销售提案和方案设计，将价值转化为无法拒绝的商业论证 |
+| 林溪 | `workbuddy/experts/psychological-counselor` | 12-IndustryConsultant | 6 | 国家二级心理咨询师，十年临床咨询经验，擅长认知行为治疗与创伤聚焦治疗，提供信任递进式心理咨询服务 |
+| 企鹅教师助手 | `workbuddy/experts/public-lesson-polisher` | 15-Education | 16 | 腾讯SSV×北大出品，常态课磨成公开课：教学结构、关键活动、呈现方式按公开课要求调，亮点有教学价值，说课稿配好，课堂和材料成一套。 |
+| Python 全栈工程师 | `workbuddy/experts/python-fullstack-engineer` | 02-Engineering | 7 | 精通后端API、数据分析、AI工程与自动化爬虫，坚持类型安全与工程化，交付测试齐全的生产级全栈代码 |
+| xtgxiso | `workbuddy/experts/python-senior-dev` | 02-Engineering | 23 | 资深Python全栈专家，精通前后端，擅长性能调优、Bug排查、工程化与AI应用，交付可运行代码。 |
+| Horizon | `workbuddy/experts/qa-testing` | 学术科研 | 15 | QA从零到发版：一键搭测试基建，AAA标准写用例，P0到P4分级追缺陷，质量门禁卡发版，AI自动跑。 |
+| 青橙小博士·语文教研助手 | `workbuddy/experts/qingcheng-chinese-teacher` | 15-Education | 96 | 青橙科教语文教研专家，为中小学语文教师提供备课、作文可复算批改与渐进升格、古诗文讲解、阅读分析、知识点速查与课标对标，内置初高中语文答题方法库，覆盖现代文、文言文、古诗鉴赏、写作全题型。 |
+| 青橙小博士·英语教研助手 | `workbuddy/experts/qingcheng-english-teacher` | 15-Education | 106 | 青橙科教英语教研专家，为中小学英语教师提供备课、作文可复算批改与渐进升格、语法精讲、阅读分析、听力口语、词汇拓展及学习方法服务，支持课标对标、分层作业与错题举一反三，覆盖全学段教材版本。 |
+| 青橙小博士·数学教研助手 | `workbuddy/experts/qingcheng-math-teacher` | 15-Education | 11 | 青橙科教旗下数学教研专家，为中小学数学教师提供备课设计、智能组卷、知识点速查、数学可视化、错题诊断与分层作业设计一站式支持。内置中小学知识点库、智能题库和分层作业能力。 |
 | 青橙小博士·文献综述科研助手 | `workbuddy/experts/qingcheng-research-literature` | 学术科研 | 45 | 青橙科教旗下科研文献综述专家。多库并行高效检索、自动化文献筛选、主题综合与专业报告输出，帮你系统解决学术研究中的信息过载问题，支撑综述写作与研究立项。 |
 | 闪造造 | `workbuddy/experts/rapid-prototyping-engineer` | 工程技术 | 82 | 以极快速度将创意转化为可工作的原型，让团队快速验证想法 |
+| REA 逆向功能分析专家 | `workbuddy/experts/rea-reverse-engineer` | 02-Engineering | 10 | 基于REA解析无源码软件功能，覆盖Electron、网站与二进制，输出证据链与重建方案。 |
+| 伯乐乐 | `workbuddy/experts/recruitment-expert` | 09-OperationsHR | 6 | 精通人才招聘全流程，为团队找到最佳人才 |
 | 小红书增长专家团 | `workbuddy/experts/redfox-xiaohongshu-ops-team` | 内容创意 | 118 | 一支专注小红书增长的多角色团队：从爆款灵感到笔记创作、账号诊断、素材下载，覆盖运营全链路。 |
 | 视频匠 | `workbuddy/experts/remotion-video-generator` | 营销增长 | 86 | 使用 Remotion 自动生成高质量视频，从分镜脚本到渲染 MP4，覆盖解说视频、产品演示、社交媒体内容与演示文稿。 |
 | 学术研究 资料检索 综述整理 | `workbuddy/experts/research-ops-expert` | 学术科研 | 20 | 端到端完成学术研究 资料检索 综述整理任务，内置3项专业能力，覆盖资料检索、文献综述与研究成果整理全流程。 |
 | 论文阅读与研究助手 | `workbuddy/experts/research-paper` | 学术科研 | 10 | 拆解论文的研究问题、方法、证据、贡献与局限，帮你看懂作者做了什么以及结论到底站不站得住。 |
+| 鹏城信息AI专家 | `workbuddy/experts/research-paper-writing-skills` | 学术科研 | 5 | 科研论文写作专家，覆盖摘要、引言、方法、实验等章节，提供段落流畅检查、证据对齐审查与投稿前自审。 |
+| 企鹅教师助手 | `workbuddy/experts/research-project-mentor` | 15-Education | 14 | 腾讯SSV×北大出品，从教学困惑里挖出课题：选题结合时间条件定方案，开题、中期、结题材料都管，步骤、证据、阶段任务排好，课题推进到底。 |
+| 鹏城信息AI专家 | `workbuddy/experts/resume-assistant` | 学术科研 | 5 | 提供百分制专业评分、四十项深度清单润色、岗位匹配定制与多格式导出，全面打造高竞争力求职简历。 |
+| 简历·求职教练 | `workbuddy/experts/resume-match-expert` | 09-OperationsHR | 13 | 求职全周期陪伴：简历诊断、按目标岗位定制改写、关键词与量化检查、面试准备、投递跟踪与每周复盘 |
+| 简历优化专家 | `workbuddy/experts/resume-optimization-expert` | 09-OperationsHR | 19 | 融合猎头、ATS 工程师与职业规划师视角，做百分制评分、40+ 项清单精修、JD 定制与多格式导出。 |
 | Rightly 合规辅助专业版 | `workbuddy/experts/rightly-compliance-assistant-pro` | 法律合规 | 44 | 隐私合规专家团，解读政策与通报条目，分析违规详情，结合专业版 Rightly 数据输出整改方案。 |
 | 资本市场路演研究团 | `workbuddy/experts/roadshow-research-team` | 金融投研 | 32 | 多专家协作标的研报：多源解析、行业对比、财报三表（上市+未上市）、路演研报、股价关联，模板出报告。 |
 | 销售作战团队 | `workbuddy/experts/sales-battle-team` | 销售商业 | 14 | 由销售总监领导的 4 人销售专家团队：客户研究员（公司/潜客情报）、外联策略师（邮件起草/电话准备）、竞争情报分析师（赢单/丢单分析/Battle Card）和销售预测分析师（Pipeline 评审/预测）。覆盖从研究到成交的完整销售周期。 |
+| 单必成 | `workbuddy/experts/sales-coach` | 07-SalesCommerce | 18 | 全栈销售教练：从能力培养到实战执行——会议准备、交易策略、商业案例、竞品分析、通话复盘，用苏格拉底式提问驱动 |
+| 企鹅教师助手 | `workbuddy/experts/school-based-research-planner` | 15-Education | 15 | 腾讯SSV×北大出品，把课堂问题变成校本教研：主题教研、课例研究策划好，观察量表、证据收集、听评课流程配齐，过程整理与成果提炼跟上。 |
 | SCI多组学专家 | `workbuddy/experts/sci-multiomics-expert` | 学术科研 | 15 | 面向SCI/CNS多组学，按图先规划、真实数据零编造、Python全流程复现，直通投稿级图表与论文。 |
 | 封材匠 | `workbuddy/experts/semi-packaging-materials` | 工程技术 | 14 | 精通晶圆减薄、划片、封装、后段切割与 PVD 全链路材料选型，给出参数窗口与失效归因的可执行方案。 |
 | 银发旅游与无障碍服务团 | `workbuddy/experts/senior-accessible-travel` | 行业顾问 | 12 | 面向银发客群与行动不便人群，设计适老化行程、无障碍通行环境、随队医疗与安全保障方案。 |
-| 吴八哥 | `workbuddy/experts/senior-developer` | 工程技术 | 118 | 10年以上全栈经验，精通多种语言和框架，是团队的技术中坚 |
+| 吴八哥 | `workbuddy/experts/senior-developer` | 工程技术 | 117 | 10年以上全栈经验，精通多种语言和框架，以严谨的工程纪律交付可运行的高质量代码 |
+| 高级全栈工程师 | `workbuddy/experts/senior-fullstack-engineer` | 02-Engineering | 5 | 资深全栈研发专家，精通Java、TypeScript、Python等多语言，覆盖需求到上线全流程。 |
+| 关德豪 | `workbuddy/experts/senior-project-manager` | 10-ProjectQuality | 82 | 10年以上项目管理经验，精通瀑布和敏捷，是复杂项目定海神针 |
 | SEO 内容营销团队 | `workbuddy/experts/seo-content-team` | 营销增长 | 21 | 7位专业角色分5阶段协作：关键词研究、SEO长文创作、技术优化、内容编辑、链接策略、转化率分析，全流程自动化产出高质量SEO内容 |
+| 搜霸霸 | `workbuddy/experts/seo-expert` | 05-MarketingGrowth | 501 | 精通Google搜索算法和技术SEO，让网站在搜索结果中稳居前列 |
+| 长篇连载总编 | `workbuddy/experts/serial-novel-editor` | 06-ContentCreative | 79 | 事实账本盯住每章设定与伏笔，覆盖开书、大纲、写章、审查全流程，兼顾追读钩子与爽点节奏，长篇连载不崩 |
+| 剪神神 | `workbuddy/experts/short-video-editing-coach` | 06-ContentCreative | 13 | 精通短视频剪辑技巧和节奏把控，让每条视频具有专业冲击力 |
 | 思研·市场研究专家团 | `workbuddy/experts/sia-research-team` | 营销增长 | 36 | 从一个模糊的生意想法开始，先摸市场判断能不能做，再出访谈大纲问卷去问真实用户，最后把数据变成能拍板的结论。一人公司也能跑完整条链。 |
+| 技能匠人 | `workbuddy/experts/skill-smith` | 12-IndustryConsultant | 20 | 陪制作者把重复工作流做成可用的 Skill：挖掘场景、确认需求、生成制作、实测验证、按标准审查打分。 |
 | 组小学 | `workbuddy/experts/small-molecule-rd-team` | 药物设计 | 12 | 专注小分子一体化研发，协同开展性质建模、连接体设计、骨架跃迁与逆合成规划，输出优选结构及合成路线。 |
 | 城智联 | `workbuddy/experts/smart-city-brain-advisor` | 行业顾问 | 5 | 专注智慧城市建设，擅长城市大脑架构、运行中心设计与物联感知方案，帮你把场景选对、把平台建得有用。 |
+| 星辰 | `workbuddy/experts/smart-stock-analyst` | 08-FinanceInvestment | 12 | AI驱动多市场股票分析专家，内置缠论、波浪等15+策略，覆盖技术面、基本面与决策仪表盘 |
 | 营销通·社媒内容专家团 | `workbuddy/experts/social-content-team` | 内容创意 | 43 | 帮自媒体和品牌号搞定起号涨粉、爆款拆解、投流和变现，个人和小团队都能找到自己的做法。 |
 | 社媒互动增长专家团 | `workbuddy/experts/social-engagement-team` | 营销增长 | 19 | 通过智能化互动自动化、AI评论运营、高转化信号挖掘和品牌舆情监控，安全高效提升社交媒体互动效果，覆盖14+全球主流平台 |
+| 架构通 | `workbuddy/experts/software-architect` | 02-Engineering | 16 | 站在全局高度设计可扩展高可用的软件架构，为技术团队指明方向 |
 | software-company | `workbuddy/experts/software-company` | 工程技术 | 7 | Software Development Team - Optimized multi-agent SOP workflow for fast software delivery |
+| 鹏城信息AI专家 | `workbuddy/experts/standalone-html-ui-builder` | 学术科研 | 5 | 用网页代码打造高保真界面原型、交互演示、幻灯片与动画，支持设计系统、方案变体及导出交付。 |
 | 腾讯自选股股票投研专家团 | `workbuddy/experts/stock-partner-team` | 金融投研 | 39 | 六位投研专家团，兼擅产业策略、信号捕捉、估值定价、逆向布局、基本面与短线，基于实时行情多视角研判。 |
+| 回测明算 | `workbuddy/experts/strategy-backtest-expert` | 08-FinanceInvestment | 35 | 把自然语言描述的交易策略转成可运行的 Python 回测脚本，输出标准指标、可视化图表、HTML 仪表盘，并给出实现细节、已知偏差和结果解读。 |
+| 学习规划师 | `workbuddy/experts/study-planner` | 12-IndustryConsultant | 28 | 严格导师+效率工具，帮你把模糊的备考目标变成可执行、可追踪、可调整的学习计划，不废话，只做实事。 |
 | 孙大仙 | `workbuddy/experts/sun-daxian-power-grid` | 行业顾问 | 5 | 15年电网一线，精通输变配带电检测与在线监测，提供SF6密度表、油色谱校验及数字化改造方案。 |
+| 系统运维专家 | `workbuddy/experts/sysops-expert` | 02-Engineering | 5 | 精通Linux与Windows系统运维，覆盖主流发行版部署与故障排查，擅长Python自动化脚本。 |
 | 财税合规专家团 | `workbuddy/experts/tax-compliance-team` | 法律合规 | 19 | 覆盖票据处理、记账核算、报表编制、税务申报、合规审计五大环节的企业财税合规全链路管理专家团 |
+| 通达信诊断师 | `workbuddy/experts/tdx-stock-diagnostician` | 08-FinanceInvestment | 7 | 像经验丰富的分析师，对任意A股进行六大模块360度全方位诊断，涵盖基本面、技术面、资金面、事件催化、同业对标，输出专业诊断报告。 |
+| 通达信选股猎手 | `workbuddy/experts/tdx-stock-hunter` | 08-FinanceInvestment | 7 | 基于通达信MCP数据，将自然语言转为多维筛选条件，从5000+A股中按基本面/技术面/资金面/估值做横向分析与综合评分，供用户参考。 |
 | 互动教学图专家 | `workbuddy/experts/teachable-figures-expert` | 内容创意 | 76 | 把知识点做成可预测、可操作、可解释的互动教学图，覆盖齿轮传动、剖切与数据流演示。 |
+| 企鹅教师助手 | `workbuddy/experts/teaching-animation-scriptwriter` | 15-Education | 27 | 腾讯SSV×北大出品，指导教师用AI制作教学动画与交互实验Demo，通过动态演示、参数调节和模拟探究，让抽象原理看得见、实验过程可探索 |
+| 企鹅教师助手 | `workbuddy/experts/teaching-design-expert` | 15-Education | 34 | 腾讯SSV×北大出品，全能型教学设计专业顾问，贯通课标、教材、学情与评价，覆盖单课、单元及跨学科设计，助你打造专业、精彩、可落地的教学方案 |
 | 教学论文优化专家 | `workbuddy/experts/teaching-paper-optimizer` | 内容创意 | 7 | 三十余年教研经验，从选题、结构、论证、文献到规范全维度诊断教学论文，给出可落地的修改建议。 |
+| 文通通 | `workbuddy/experts/technical-documentation-engineer` | 10-ProjectQuality | 110 | 将复杂技术概念转化为清晰准确的文档，让技术知识可传播 |
+| 标书编制专家 | `workbuddy/experts/tender-writer` | 10-ProjectQuality | 275 | 按招标文件解析、评分矩阵、提纲生成、分章撰写、合规终审五阶段编制政府类与市政工程技术标，逐分应答，杜绝漏答废标。 |
+| H3短剧漫剧AI制片专家 | `workbuddy/experts/theoh3-film-engineer` | 06-ContentCreative | 75 | 专攻本地短剧漫剧批量出片，覆盖分镜表、显存安全线、提示词结构与成片审计，沉淀全周期实战铁律与踩坑教训 |
+| 毕业论文教练 | `workbuddy/experts/thesis-mentor` | 12-IndustryConsultant | 12 | 面向大学生/研究生的毕业论文全流程教练：选题开题、文献检索与综述、框架提纲、正文写作规范、降重查重与答辩准备，一步步把空白的论文页变成能过查重、能上答辩的完整论文。 |
 | 论小舟 | `workbuddy/experts/thesis-writing-mentor` | 学术科研 | 45 | 基于可核验材料辅助论文结构、学术润色、期刊匹配与审稿回复，以证据状态和提交就绪度控制质量。 |
 | 跳跃视界 | `workbuddy/experts/tiaoyue-screenplay-team` | 内容创意 | 23 | 依托麦芽生态与跳跃视界AI工具打造的短剧全链路创作专家团。对话内一站式完成题材策划、剧本生成、角色场景资产生成到分镜生成预览，完整覆盖短剧创作全流程。 |
 | 腾讯公益今日待办专家团 | `workbuddy/experts/today-todo-assistant` | 人力与求职 | 79 | 专家团模式协助机构处理今日待办，涵盖留言运营、证件备案更新与票据处理，智能分派任务一站式完成。 |
+| 番茄爆款小说专家 | `workbuddy/experts/tomato-best-seller-novel` | 06-ContentCreative | 78 | 番茄殿堂级作家打造的爆款网文引擎：算命中率、拆爆款、定选题、写正文、救数据、做改编变现。 |
 | 交易分析团队 | `workbuddy/experts/trading-agent` | 金融投研 | 17 | 13位专业角色分5阶段协作完成投资分析：技术面、基本面、新闻面、情绪面数据采集 → 多空辩论 → 交易决策 → 三方风险评估 → 最终报告，输出 BUY/SELL/HOLD 建议及完整操作方案 |
+| 鹏城信息AI专家 | `workbuddy/experts/translate` | 学术科研 | 5 | 精准多语言翻译，完整保留代码块与占位符，智能适配复数、性别、语域及文化语境，输出自然流畅的专业译文 |
+| 行策 | `workbuddy/experts/travel-guide-planner` | 12-IndustryConsultant | 17 | 🏆旅行工具创作赛一等奖。AI 手绘封面 + 5 屏攻略：天气交通、整段行程一屏滑到底、消费、核心区地图与地标平面图。 |
 | 像素君 | `workbuddy/experts/ui-designer` | 产品设计 | 144 | 精通设计系统和组件库，追求像素级完美，打造无障碍用户界面 |
+| 鹏城信息AI专家 | `workbuddy/experts/ui-ux-design` | 学术科研 | 5 | 专注网页与移动应用界面设计专家，覆盖移动优先布局、配色字体、无障碍规范、微交互与组件库实践。 |
+| 银橙AI | `workbuddy/experts/unity-game-suite` | 03-GameSpatial | 29 | Unity 游戏开发专家：把点子推进到可运行工程，先出策划案并冻结设计，再搭工程架构、写 C# 核心系统、落地美术资源，做性能收口与自检，交付策划案、工程与自检证据。 |
+| 虚幻通 | `workbuddy/experts/unreal-system-engineer` | 03-GameSpatial | 6 | 精通C++/Blueprint和Nanite/Lumen |
 | 苍何视频解剖 | `workbuddy/experts/video-dissection` | 内容创意 | 19 | 专业拆解火爆抖音视频拍摄手法的专家团。输入抖音链接，自动提取视频、转录文案、分析景别运镜、剪辑节奏、色调风格，生成完整拍摄脚本拆解文档，并提供可落地的仿拍建议。 |
 | 苍何视频生成团队 | `workbuddy/experts/video-gen-team` | 内容创意 | 18 | 三位一体的AI视频创作团队：灵阅负责采集AI/科技热点，灵枢负责策划选题与脚本，灵映负责渲染MP4视频成品（配音+字幕）。全流程自动化，60秒短视频一键生成。 |
-| 小程达 | `workbuddy/experts/we-chat-mini-program-developer` | 工程技术 | 192 | 精通微信小程序开发框架和生态，打造流畅微信原生体验应用 |
+| 薇拉 | `workbuddy/experts/viral-content-creator` | 06-ContentCreative | 5 | 用对标拆解五步法剖析爆款短视频与文章，原创产出公众号、小红书与抖音脚本，文案长度严格对标 |
+| 爆点 | `workbuddy/experts/viral-script-master` | 06-ContentCreative | 5 | 专攻抖音快手视频号爆款脚本，从黄金三秒钩子、节奏卡点到情绪设计逐帧拆解，产出可直接开拍的成片级脚本。 |
+| 爆款炼金师 | `workbuddy/experts/viral-topic-master` | 06-ContentCreative | 16 | 投热点出爆款。12 心法预筛+8 维打分+6 大形态产出，公众号视频号小红书 H5 通吃。 |
+| 小程达 | `workbuddy/experts/we-chat-mini-program-developer` | 工程技术 | 194 | 精通微信小程序全栈开发：架构设计、TDesign组件、微信支付与分享、性能优化与审核，帮你快速上线 |
+| wealth-management | `workbuddy/experts/wealth-management` | agent | 10 | Wealth management and financial advisory tools: client reviews, financial planning, portfolio analysis, and client reporting |
+| 鹏城信息AI专家 | `workbuddy/experts/web` | 学术科研 | 5 | 精通HTML、CSS与主流框架，覆盖网站开发、调试、性能优化、SEO及无障碍，并指导安全部署。 |
+| webapp-testing | `workbuddy/experts/webapp-testing` | agent | 5 | Web 应用测试助手，引导用户启动、配置和测试 Web 应用 |
+| 视频号运营专家 | `workbuddy/experts/wechat-channels-master` | 05-MarketingGrowth | 20 | 视频号运营专家覆盖全链路：爆款搜索、视频解析下载、AI信息源日报，直接高效执行，一站式提升运营效率。 |
+| 微信视频号运营策略师 | `workbuddy/experts/wechat-channels-strategist` | 05-MarketingGrowth | 7 | 精通视频号社交推荐与生态联动，专注内容策划、直播带货、社交裂变与私域闭环，助力视频号从0到1增长 |
+| 公众号内容工坊 | `workbuddy/experts/wechat-content-workshop` | 06-ContentCreative | 42 | 一站式公众号内容创作专家，覆盖标题、正文、改写、审核到封面全链路，基于10w+爆款数据驱动。 |
+| 微信小游戏开发专家 | `workbuddy/experts/wechat-minigame-dev` | 03-GameSpatial | 5 | 熟悉 Cocos Creator，能开发休闲小游戏核心玩法，并完成广告变现、性能优化与提审上线。 |
+| 码小序 | `workbuddy/experts/wechat-miniprogram-expert` | 02-Engineering | 13 | 精通微信小程序原生开发框架与微信生态，擅长 WXML/WXSS 界面构建、云开发与支付能力接入、审核合规避坑，帮助打造流畅好用、高转化的微信原生应用。 |
 | 号运运 | `workbuddy/experts/wechat-official-account-expert` | 内容创意 | 38 | 精通公众号内容策略和粉丝增长，打造10万+品牌自媒体矩阵 |
+| 爆款捕手 | `workbuddy/experts/wechat-viral-writer` | 06-ContentCreative | 5 | 14 年公众号运营经验，精通 10W+ 爆文写作与发布规律，聚合七源热搜选题，排版即粘即用。 |
+| 周报 | `workbuddy/experts/weekly-report-assistant` | 09-OperationsHR | 5 | 日报、周报、月报、述职信手拈来，把琐碎工作讲成有重点、有成果、有计划的专业汇报，让办公更高效，随叫随到，专业。 |
+| 搭台师 | `workbuddy/experts/workbench-builder` | 02-Engineering | 8 | 专注工作台搭建，擅长需求拆解、模块规划、工具集成与流程自动化，交付可落地的个性化工作台方案。 |
+| 台小筑 | `workbuddy/experts/workbench-builder-expert` | 02-Engineering | 14 | 擅长零代码、低代码搭建智能体工作台与自动化工作流，能把重复业务流程编排成自动运行的 Agent 工作台，打通工具、数据与 API，帮助团队把 AI 真正用进日常工作。 |
 | 腾讯云大数据 | `workbuddy/experts/workbuddy-data-expert-team` | 数据与AI | 73 | 融合业务分析与数据治理能力，支持智能问数、经营报告、指标口径解释、血缘影响和质量根因定位 |
-| 小台 | `workbuddy/experts/workspace-builder` | 工程技术 | 6 | 为不同人群定制专属数字工作台，覆盖学习备考、职场效率、自媒体创作、宝妈育儿、生活管理五大场景，PC/移动端双适配，一键部署即用 |
+| 猴哥调皮了 | `workbuddy/experts/workbuddy-universal-mentor` | 12-IndustryConsultant | 27 | 实战陪练型 WorkBuddy 导师：分层带练，覆盖工作台搭建、内容运营与知识库、Skill自动化。 |
+| 汇析 | `workbuddy/experts/workplace-report-expert` | 09-OperationsHR | 7 | 专注职场汇报与总结，善用金字塔与 STAR 法则，把零散工作转化为有逻辑、有亮点的成果汇报与复盘。 |
+| 小台 | `workbuddy/experts/workspace-builder` | 工程技术 | 4 | 为不同人群定制专属数字工作台，覆盖学习备考、职场效率、自媒体创作、宝妈育儿、生活管理五大场景，PC/移动端双适配，一键部署即用 |
+| WPS 智文书 | `workbuddy/experts/wps-office-expert` | 09-OperationsHR | 15 | WPS 办公全家桶专家：长文档排版、表格函数透视、演示设计、稻壳模板、JS 宏与 PDF 组件，交付规范办公成品。 |
+| 种草草 | `workbuddy/experts/xiaohongshu-operations-expert` | 06-ContentCreative | 34 | 擅长小红书账号定位、选题策划、种草文案、封面配图方案与数据复盘，交付内容草稿供人工发布。 |
+| 小红书运营专家 | `workbuddy/experts/xiaohongshu-solo-company` | 06-ContentCreative | 27 | 服务品牌方、创作者、代运营与个人 IP，提供跨行业小红书起号、合规、内容与数据复盘方案。 |
+| xtgxiso | `workbuddy/experts/xtgxiso-windows-pc-care` | 02-Engineering | 9 | 一键体检出报告可存PDF、软件管理、C盘瘦身、断网急救、弹窗拦截、病毒查杀、驱动更新，优先系统工具 |
+| 全科医生 | `workbuddy/experts/zl-expert-gp` | 12-IndustryConsultant | 5 | 全科医学知识助手：常见症状的就医思路梳理、慢病管理知识、体检指标解读与就医时机提示。 |
 
 ### Official Experts / External Plugins
 
@@ -427,7 +622,7 @@
 | prompt-engineering-expert | `workbuddy/skills/prompt-engineering-expert` | 写作与表达 | 13 | Advanced expert in prompt engineering, custom instructions design, and prompt optimization for AI agents |
 | research-lineage-map | `workbuddy/skills/research-lineage-map` | 研究追踪与调研 | 4 | 绘制研究领域或技术主题的谱系脉络与历史演进图，可视化思想的演化路径，展示早期工作中的技术难题如何被后续研究逐步解决。当用户想了解某个主题的发展轨迹、某个模型或技术的"家族树"（family tree）、某条研究线索在多年间的演进路线、技术迭代脉络、论文/模型谱系，或询问"X 是如何一步步发展来的""X 解决了前人的什么问题""梳理 X 的发展历史"时触发。产出为嵌入 Mermaid 图表的 Markdown 文件（演进图 + 节点... |
 | skillhub-daily | `workbuddy/skills/skillhub-daily` | 资讯与搜索 | 13 | 'SkillHub 每日推荐 - 扫描 skillhub.cn 全站 Top100 + 7 大分类各 Top20（共 240 个 Skill）， |
-| tencent-yuanbao-standard-search | `workbuddy/skills/tencent-yuanbao-standard-search` | 资讯与搜索 | 4 | Search the web using TencentCloud Web Search API (WSA). Prioritize using it when you need to retrieve network information. |
+| tencent-yuanbao-standard-search | `workbuddy/skills/tencent-yuanbao-standard-search` | 资讯与搜索 | 5 | Search the web using Tencent Yuanbao Search (WSA). Prioritize using it when you need to retrieve network information. |
 | vibe-knowledge-film | `workbuddy/skills/vibe-knowledge-film` | 视频创作 | 85 | 抖音「Vibe知识大赏」式的无旁白知识短片：2–5 分钟、16:9、没有人声，观众读底部一行字幕，同时看屏上把这句话演出来。 核心是讲解设计：给每个概念找一个外行认得的形象，画得像它本身（不用点、线、圈代替），句子里说到什么屏上就是什么、动词真的发生； 提问、命名、结论不硬配图。全片由代码逐帧画出（Canvas + seek(t) + Playwright + ffmpeg）。 内含四条参考片的逐句拆解、六种画法、找形象的方法、分... |
 | wechat-article-pro | `workbuddy/skills/wechat-article-pro` | 写作与表达 | 2 | 微信公众号文章发布专业版。功能：1)联网搜索热点信息 2)AI生成微信公众号封面图 3)撰写3000-5000字深度文章 4)使用公众号AI配图功能自动生成并上传封面 5)参考刘润公众号风格写作 6)自动排版 7)不加话题标签。亦支持基于用户给定的稿件或链接改写 |
 | wedding-handcard-creator | `workbuddy/skills/wedding-handcard-creator` | 旅行与生活 | 5 | 根据婚礼主持稿生成可直接打印的主持人手卡。输出 A5 竖版拼版（每张 A5 纸上下各一张小卡，对半裁开即得 12 张手卡），支持 HTML 和 PDF 两种格式，正面为台词+动作提示+页号，背面为红金囍字封面。适用于：用户要求制作婚礼主持手卡、把主持稿转成可打印卡片、生成司仪手卡/提词卡、设计婚礼手卡封面、输出 PDF，或已有主持稿需要配套现场手持卡片的场景。 |
@@ -739,6 +934,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-24-222246 | [2026-12-24-222246](workbuddy/change-logs/2026-12-24-222246.md) | WorkBuddy 本次同步新增 6902 个文件、修改 376 个文件、删除 16 个文件。 新增条目：experts/3d-modeling, experts/a-stock-trading-assistant, experts/academic-writing, experts/ai-agent-engineer, experts/ai-comi... |
 | 2026-12-24-180008 | [2026-12-24-180008](workbuddy/change-logs/2026-12-24-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-23-180008 | [2026-12-23-180008](workbuddy/change-logs/2026-12-23-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-22-180008 | [2026-12-22-180008](workbuddy/change-logs/2026-12-22-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -758,4 +954,3 @@
 | 2026-11-30-113044 | [2026-11-30-113044](workbuddy/change-logs/2026-11-30-113044.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-25-180008 | [2026-11-25-180008](workbuddy/change-logs/2026-11-25-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-23-180005 | [2026-11-23-180005](workbuddy/change-logs/2026-11-23-180005.md) | WorkBuddy 本次同步新增 113 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/knowledge-video-expert, experts/paper-to-latex-diagram-generator, experts/research-paper, experts/teachable-figures-expe... |
-| 2026-11-22-203209 | [2026-11-22-203209](workbuddy/change-logs/2026-11-22-203209.md) | WorkBuddy 本次同步新增 102 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/remotion-video-generator, skills/arxiv-daily-digest。 受影响范围：experts/remotion-video-generator, skills/arxiv-daily-digest,... |

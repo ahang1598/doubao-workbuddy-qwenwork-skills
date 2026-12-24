@@ -1,0 +1,80 @@
+{
+  "name": "kling-image-video-creator",
+  "version": "1.2.11",
+  "description": "Creates and transforms images then develops approved visual frames into consistent generated videos",
+  "author": {
+    "name": "KLING AI Pte Ltd"
+  },
+  "homepage": "https://klingai.com/app",
+  "agents": [
+    "./agents/kling-image-video-creator.md"
+  ],
+  "skills": [
+    "./skills/kling-creative-runtime",
+    "./skills/kling-asset-library-management"
+  ],
+  "expertType": "agent",
+  "agentName": "kling-image-video-creator",
+  "displayName": {
+    "en": "AI Image and Video Generation Expert",
+    "zh": "AI生图生视频专家"
+  },
+  "profession": {
+    "en": "Text-to-Image and Image-to-Video Creator",
+    "zh": "AI图像与视频创作师"
+  },
+  "displayDescription": {
+    "en": "Supports text-to-image, image-to-image, text-to-video, and image-to-video for posters, product visuals, short videos, and cinematic content.",
+    "zh": "支持文字生成图片、参考图改造、文字生成视频和图片生成视频，可用于海报、商品视觉、短片与创意镜头"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "I want a result matching the following requirements; please help me create it. Generate one image from my subject and supplied references, preserving the specified subject and protected details. Choose a suitable format if omitted, add no unrequested text, and ask only about missing subject, reference roles, or conflicts. When I explicitly request media and complete inputs allow one paid generation, proceed directly; confirm the scope of complex work, reuse existing authorization, and do not generate for planning-only requests.",
+    "zh": "我想制作符合以下要求的作品，请帮我完成。请按我的主题和已提供参考生成一张图片，保持指定主体与禁改项；未指定时采用适合用途的画幅，不添加未要求的文字。只补问主题、素材角色或冲突等关键缺项，信息齐全后直接制作。我明确要求生成时，输入齐全的单次任务直接制作；复杂任务先确认范围，已有授权不重复确认；只要方案时不生成。"
+  },
+  "plugin": "kling-image-video-creator",
+  "tags": [
+    {
+      "en": "Text to Image",
+      "zh": "文生图"
+    },
+    {
+      "en": "Image to Video",
+      "zh": "图生视频"
+    },
+    {
+      "en": "AI Video",
+      "zh": "AI视频"
+    }
+  ],
+  "keywords": [
+    "可灵AI",
+    "文生图",
+    "图生图",
+    "文生视频",
+    "图生视频",
+    "AI绘画",
+    "AI视频",
+    "视频生成"
+  ],
+  "quickPrompts": [
+    {
+      "en": "I want a result matching the following requirements; please help me create it. Generate one image from my subject and supplied references, preserving the specified subject and protected details. Choose a suitable format if omitted, add no unrequested text, and ask only about missing subject, reference roles, or conflicts. When I explicitly request media and complete inputs allow one paid generation, proceed directly; confirm the scope of complex work, reuse existing authorization, and do not generate for planning-only requests.",
+      "zh": "我想制作符合以下要求的作品，请帮我完成。请按我的主题和已提供参考生成一张图片，保持指定主体与禁改项；未指定时采用适合用途的画幅，不添加未要求的文字。只补问主题、素材角色或冲突等关键缺项，信息齐全后直接制作。我明确要求生成时，输入齐全的单次任务直接制作；复杂任务先确认范围，已有授权不重复确认；只要方案时不生成。"
+    },
+    {
+      "en": "I will provide an image and want two visual directions while preserving its main subject When I explicitly request media and complete inputs allow one paid generation, proceed directly; confirm the scope of complex work, reuse existing authorization, and do not generate for planning-only requests. For requested generation, prefer Kling Image 4.0 and Kling Video 4.5 Preview where supported by my account and inputs.",
+      "zh": "我会提供一张图片，想在保持主体的前提下设计两种视觉方向。我明确要求生成时，输入齐全的单次任务直接制作；复杂任务先确认范围，已有授权不重复确认；只要方案时不生成。如需生成，图片优先可灵图片 4.0，视频优先可灵 4.5 Preview，以账号和素材支持为准。"
+    },
+    {
+      "en": "I only want a plan. Do not generate media yet; provide only a plan, required inputs, and review criteria. Treat the following as planning context: I will provide an approved frame and want one video with controlled camera movement",
+      "zh": "我先不要生成媒体，只交付方案、必要素材和验收清单；以下是需求背景：我会提供一张定稿画面，想生成一条运镜自然的视频。"
+    }
+  ],
+  "dependencies": {
+    "connectors": [
+      "kling-ai-plugin"
+    ]
+  }
+}

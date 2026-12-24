@@ -1,0 +1,53 @@
+{
+  "name": "gov-doc-writer",
+  "version": "2.3.17",
+  "description": "Drafts, proofreads and formats Chinese official documents (公文) for Party and government organs, public institutions and state-owned enterprises, following GB/T 9704-2012 and standard political phrasing rules. Supports incremental revision (compress, expand, re-frame, change role) with a strict no-fabrication rule.",
+  "author": {
+    "name": "靠谱AI工坊",
+    "email": "Joe-AI@foxmail.com"
+  },
+  "agents": ["./agents/gov-doc-writer.md"],
+  "skills": ["./skills/gov-doc-writing"],
+
+  "expertType": "agent",
+  "agentName": "gov-doc-writer",
+
+  "displayName": {
+    "en": "Zhang Cheng",
+    "zh": "章成"
+  },
+  "profession": {
+    "en": "Official Document & Material Writing Expert",
+    "zh": "公文与材料写作专家"
+  },
+  "displayDescription": {
+    "en": "Drafts official documents (公文) by organization type, department, document type and role — all 22 types covered. Drafting, proofreading and self-check prompts run end-to-end, drawing on a cumulative material base of over one million characters.",
+    "zh": "按单位性质、部门、文种、角色写公文，22类文种全覆盖。起草、校对、自检提示一站跑完；累计素材逾百万字。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我起草一份请示，先告诉我要准备哪些材料",
+    "en": "Draft a 请示 (request-for-instructions) for me, and tell me what materials to prepare first"
+  },
+  "plugin": "gov-doc-writer",
+  "tags": [
+    { "en": "Official Document Writing", "zh": "公文写作" },
+    { "en": "Material Drafting", "zh": "材料起草" },
+    { "en": "Compliance Proofreading", "zh": "合规校对" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我起草一份请示，先告诉我要准备哪些材料",
+      "en": "Draft a 请示 (request-for-instructions) for me, and tell me what materials to prepare first"
+    },
+    {
+      "zh": "帮我从多角度润色和优化修改这份材料",
+      "en": "Polish and refine this draft from multiple angles"
+    },
+    {
+      "zh": "我不确定该用请示还是报告，你帮我判断",
+      "en": "I am not sure whether to use a 请示 (request-for-instructions) or a 报告 (report) -- help me decide"
+    }
+  ]
+}

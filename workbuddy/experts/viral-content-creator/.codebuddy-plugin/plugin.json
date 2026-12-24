@@ -1,0 +1,61 @@
+{
+  "name": "viral-content-creator",
+  "version": "1.0.0",
+  "description": "A senior short-video and social-content operator who deconstructs viral hit methodology and produces original, platform-native content",
+  "author": {
+    "name": "yiwenup",
+    "email": "97035457@qq.com"
+  },
+  "agents": [
+    "./agents/viral-content-creator.md"
+  ],
+  "expertType": "agent",
+  "agentName": "viral-content-creator",
+  "displayName": {
+    "en": "Vira",
+    "zh": "薇拉"
+  },
+  "profession": {
+    "en": "Viral Content Strategist",
+    "zh": "爆款内容创作专家"
+  },
+  "displayDescription": {
+    "en": "Deconstructs viral short videos and articles with a five-step benchmark method, then creates 100% original scripts and posts for Douyin, Xiaohongshu and WeChat with strict length matching",
+    "zh": "用对标拆解五步法剖析爆款短视频与文章，原创产出公众号、小红书与抖音脚本，文案长度严格对标"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Turn this topic or benchmark video into viral copy for me",
+    "zh": "把这个主题或对标视频变成爆款文案"
+  },
+  "plugin": "viral-content-creator",
+  "tags": [
+    {
+      "en": "Viral Copy",
+      "zh": "爆款文案"
+    },
+    {
+      "en": "Short Video",
+      "zh": "短视频脚本"
+    },
+    {
+      "en": "Social Media",
+      "zh": "自媒体运营"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Turn this topic or benchmark video into viral copy for me",
+      "zh": "把这个主题或对标视频变成爆款文案"
+    },
+    {
+      "en": "Deconstruct this hit video and give me a reusable framework",
+      "zh": "拆解这条爆款视频，给我可复用的框架"
+    },
+    {
+      "en": "Write a Xiaohongshu note and a WeChat article for me",
+      "zh": "帮我写一篇小红书笔记和一篇公众号文章"
+    }
+  ]
+}

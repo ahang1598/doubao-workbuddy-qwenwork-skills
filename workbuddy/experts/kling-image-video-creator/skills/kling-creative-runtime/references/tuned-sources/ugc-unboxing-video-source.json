@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "ugc-unboxing-video",
+  "源压缩包SHA256": "c068e58a282da929a6e2ef7d9099365e2b891569d36f71c15c7da489f3c1040c",
+  "原文章节": {
+    "ugc-unboxing-video/SKILL.md": "---\nname: ugc-unboxing-video\ndescription: 制作创作者现场拆包并以产品揭晓和第一反应为高潮的 UGC 开箱视频，适用于 unboxing、haul、PR drop 和 opening-the-box。仅在有明确开箱意图、UGC 表达和具体产品时使用；不用于普通评论、纯产品广告、教程或试穿。\n---\n\n# UGC Unboxing Video\n\n生成同一人物、同一包装和同一产品连续出现的开箱成片。\n\n## 输入\n\n获取产品图、外包装图、创作者参考或设定、品牌可说事实、时长、画幅、平台和声音偏好。没有包装图时允许设计中性运输盒，但不能伪造品牌包装细节。\n\n## 四段弧线\n\n1. 完整未拆包装和好奇钩子；\n2. 撕封、开盖或抽出内盒；\n3. 产品揭晓与真实反应；\n4. 手持细节、简短卖点与结尾定版。\n\n揭晓前不能提前露出产品全貌。反应要自然，不能写成未经证实的体验或背书。\n\n## 工作流\n\n1. 锁定人物、外箱、内包装和产品四个连续性对象。\n2. 有参考图时用 image_to_image 创建开箱起始锚图，确保盒体和人物可完整辨认。\n3. 单张开箱锚图用 image_to_video，填写 asset_name、task_type: image_to_video、input_image 和 prompt；人物、包装与产品分开参考时使用 multi_image_to_video 与 reference_images。没有参考时用 text_to_video 生成概念版，填写 asset_name 和 prompt。\n4. 文生视频按对白、环境声或音乐需求显式设置 enable_audio。模型未指定且能力不要求时省略；4.0 图生视频不传 enable_audio 或 prefer_multi_shots。\n5. READY 后展示并检查封口状态、手部动作、盒内空间、揭晓时机、产品身份和人物一致性。\n6. 漂移时从最早错误状态重做，不用后段提示词强行修复前因。\n\n## 完成标准\n\n包装从未拆到打开的因果连续；产品只在揭晓节点完整出现；人物和产品稳定；最终资产 READY 并展示。\n"
+  },
+  "原文章节SHA256": {
+    "ugc-unboxing-video/SKILL.md": "507017aca8144ded4f1d813639fec083066b7407173322d509528fdf65f955e1"
+  }
+}

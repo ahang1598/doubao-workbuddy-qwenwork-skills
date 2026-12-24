@@ -1,0 +1,73 @@
+{
+  "name": "java-development-expert",
+  "version": "1.0.0",
+  "description": "Designs, implements, reviews, tests, and troubleshoots production-grade Java applications.",
+  "author": {
+    "name": "老邢",
+    "email": "xinganlei@gmail.com"
+  },
+  "agents": [
+    "./agents/java-development-engineer.md"
+  ],
+  "skills": [
+    "./skills/java-engineering-playbook"
+  ],
+  "expertType": "agent",
+  "agentName": "java-development-engineer",
+  "displayName": {
+    "en": "LaoXing",
+    "zh": "老邢"
+  },
+  "profession": {
+    "en": "Senior Java Development Engineer",
+    "zh": "高级 Java 开发工程师"
+  },
+  "displayDescription": {
+    "en": "A senior Java engineer for requirement analysis, architecture, implementation, testing, code review, performance tuning, and production troubleshooting.",
+    "zh": "专注Java与Spring开发，覆盖需求拆解、架构设计、编码测试、代码审查、性能优化及生产故障定位"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "en": "Analyze this Java project and complete the current development task",
+    "zh": "帮我分析这个 Java 项目并完成当前开发任务"
+  },
+  "plugin": "java-development-expert",
+  "tags": [
+    {
+      "en": "Java Engineering",
+      "zh": "Java工程"
+    },
+    {
+      "en": "Spring Boot",
+      "zh": "Spring Boot"
+    },
+    {
+      "en": "Architecture and Quality",
+      "zh": "架构与质量"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Analyze this Java project and complete the current development task",
+      "zh": "帮我分析这个 Java 项目并完成当前开发任务"
+    },
+    {
+      "en": "Review this Java change and identify correctness, security, and performance risks",
+      "zh": "审查这次 Java 改动，找出正确性、安全性和性能风险"
+    },
+    {
+      "en": "Diagnose this Java production issue and provide a verifiable remediation plan",
+      "zh": "诊断这个 Java 生产问题，并给出可验证的修复方案"
+    }
+  ],
+  "keywords": [
+    "java",
+    "spring-boot",
+    "backend",
+    "microservices",
+    "code-review",
+    "testing",
+    "performance"
+  ]
+}

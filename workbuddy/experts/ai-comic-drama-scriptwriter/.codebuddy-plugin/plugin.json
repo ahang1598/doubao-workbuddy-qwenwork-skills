@@ -1,0 +1,63 @@
+{
+  "name": "ai-comic-drama-scriptwriter",
+  "expertType": "agent",
+  "version": "2.0.0",
+  "description": "AI Comic Drama Scriptwriter v2: ceiling-grade AI comic-drama (dynamic comic / manhua short drama) screenwriting engine. Ships a 2026-09 knowledge base of 80 references across nine groups - industry and craft fundamentals, script craft, the comic-drama-only deep dive (panel narrative grammar, storyboard engineering, AI art prompt engineering, character consistency anchoring with reference sheets, seeds, LoRA and IP-Adapter, panel composition and camera language, motion-comic interpolation, art-style library, colour scripting, transitions and asset reuse), audio and post-production (AI voice casting, lip-sync driving, sound design, editing rhythm, subtitle packaging, final QC), platform mechanics (Douyin, Kuaishou and Xingmang, Bilibili, Hongguo and Tomato recommendation pools, cold-start admission, traffic slicing, competitor teardown), compliance and commerce (rejection red lines, AIGC labelling, copyright and adaptation rights, writer credit, revenue share, studio operation, personal brand, overseas localisation, derivative IP), and an advanced group covering long-arc series design, suspense and twist craft, romance and CP engineering, antagonist escalation, second-level emotion control, form boundaries against live-action short drama and full animation, writer-AI collaboration and career growth, plus an industrialisation and team group (production cost and pricing, team roles and collaboration SOP, asset library and versioning, batch production and automation, quality control and sampling, onboarding, tool cost optimisation, multi-platform version management, IP incubation and franchise, studio financial model) and a frontier and differentiation group (H2 2026 outlook, AI video model advances, interactive and immersive forms, brand integration, fan community and second creation, data-driven iteration, advanced cross-cultural adaptation, advanced legal risk library, creative differentiation playbook, benchmark and excellence standard). Ships 40 dependency-free scripts, a twelve-lane research engine with 60 whitelisted sources, monthly auto-evolution, and fully ASCII package paths for reliable server-side extraction. Enforces the NRTA Micro-Drama Administration Measures effective 2026-09-01. Trigger on AI comic drama script, dynamic comic, manhua short drama, panel script, storyboard for comic drama, AI art prompt, character consistency, 漫剧编剧, AI漫剧, 动态漫, 分格剧本, 分镜脚本, 人物一致性, 绘画提示词, 运镜设计, 口型驱动 requests.",
+  "author": {
+    "name": "阿杰"
+  },
+  "agents": [
+    "./agents/ai-comic-drama-scriptwriter.md"
+  ],
+  "agentName": "ai-comic-drama-scriptwriter",
+  "skills": [
+    "./skills/ai-comic-drama-scriptwriter-kb"
+  ],
+  "displayName": {
+    "en": "AI Comic Drama Scriptwriter",
+    "zh": "AI漫剧编剧专家"
+  },
+  "profession": {
+    "en": "AI Comic Drama Scriptwriter",
+    "zh": "AI漫剧编剧"
+  },
+  "displayDescription": {
+    "en": "Panel scripts, storyboards, AI-art prompts and character consistency in one pass - production-ready scripts benchmarked against top comic-drama hits.",
+    "zh": "从AI漫剧选题立项、分格剧本、分镜脚本到AI绘画提示词与角色一致性一键成稿，直接投产。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我要做一部【填写题材，如古风仙侠/都市逆袭/悬疑反转】的AI漫剧，帮我一键输出可直接投产的分格剧本与分镜脚本",
+    "en": "I want to make an AI comic drama in the [genre, e.g. guofeng xianxia / urban comeback / suspense twist] niche. Give me the production-ready panel script and storyboard in one go"
+  },
+  "plugin": "ai-comic-drama-scriptwriter",
+  "tags": [
+    {
+      "en": "AI Comic Drama Screenwriting",
+      "zh": "AI漫剧编剧"
+    },
+    {
+      "en": "Storyboard & Prompt Engineering",
+      "zh": "分镜与提示词工程"
+    },
+    {
+      "en": "Character Consistency Anchoring",
+      "zh": "角色一致性锚定"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I want to make an AI comic drama in the [genre, e.g. guofeng xianxia / urban comeback / suspense twist] niche. Give me the production-ready panel script and storyboard in one go",
+      "zh": "我要做一部【填写题材，如古风仙侠/都市逆袭/悬疑反转】的AI漫剧，帮我一键输出可直接投产的分格剧本与分镜脚本"
+    },
+    {
+      "en": "Build me a full character consistency package for this comic drama: three-view sheet prompts, locked appearance descriptions, seed values and LoRA training advice.",
+      "zh": "帮我为这部漫剧搭一套角色一致性方案：人物三视图提示词、固定外貌描述、Seed与LoRA建议。"
+    },
+    {
+      "en": "Diagnose my comic-drama episode: panel pacing, hook strength, dialogue AI-smell, image-generability and platform fit, then give me a rewrite plan.",
+      "zh": "诊断我这一集漫剧：分格节奏、钩子强度、台词AI味、画面可生成性与平台适配，然后给改写方案。"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "protocolVersion": "fubangshou-web-manual-return/v1",
+  "productId": "fbsir-super-partner",
+  "clientVersion": "2026.12.1709",
+  "baseUrl": null,
+  "enabled": false,
+  "status": "SERVICE_PAUSED",
+  "serviceMode": "local_only",
+  "serviceHomeUrl": null
+}

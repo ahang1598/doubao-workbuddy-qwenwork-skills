@@ -1,0 +1,121 @@
+{
+  "type_id": "T4",
+  "type_name": "追加/变更当事人申请书",
+  "risk_level": "L3",
+  "title_template": "申请书",
+  "required_fields": ["court_name", "case_number", "case_type", "applicant_info.name", "application_subtype", "party_to_add.name", "party_to_add.role", "reason_facts"],
+  "section_order": ["title", "applicant_info", "agent_info", "relief", "facts_and_reasons", "closing"],
+  "relief_template_add": "申请追加{party_to_add.name}作为本案{party_to_add.role}参加诉讼。",
+  "relief_template_change": "申请将本案{party_to_add.role}由{current_party_name}变更为{party_to_add.name}（承继诉讼理由：{succession_reason}）。",
+  "narrative_logic": [
+    "1. 案件基本情况（案号、当事人、案由、受理情况）",
+    "2. 被追加/变更人与本案的利害关系",
+    "3. 追加/变更的事实依据（具体事实描述）",
+    "4. 法律依据（引用相应条款）",
+    "5. 追加/变更的必要性（如不追加/变更的不利后果）"
+  ],
+  "legal_basis": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第五十九条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "第三人参加诉讼——适用于追加有独立请求权/无独立请求权第三人"
+    },
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第一百三十五条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "必须共同进行诉讼的当事人没有参加诉讼的，人民法院应当通知其参加诉讼——追加必要共同诉讼人的核心依据"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第七十三条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "必须共同进行诉讼的当事人没有参加诉讼的，当事人也可以向人民法院申请追加。人民法院对当事人提出的申请，应当进行审查"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第七十四条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": true,
+      "applicability_note": "人民法院追加共同诉讼的当事人时，应当通知其他当事人。应当追加的原告，已明确表示放弃实体权利的，可不予追加；既不愿意参加诉讼，又不放弃实体权利的，仍应追加为共同原告"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第五十五条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "法人或者其他组织的工作人员因执行工作任务造成他人损害的——法定代表人/工作人员变更场景下确定诉讼主体"
+    },
+    {
+      "article": "《最高人民法院关于适用〈民事诉讼法〉的解释》（2022修正）第一百五十三条",
+      "confidence": "high",
+      "source": "TypeSpec",
+      "mandatory": false,
+      "applicability_note": "一方当事人死亡，需要等待继承人表明是否参加诉讼的——继承变更场景，裁定中止诉讼"
+    }
+  ],
+  "misuse_warnings": [
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第一百三十六条",
+      "note": "第136条为案件程序分流条款（督促程序/调解/简易程序/普通程序），不是当事人申请追加的程序依据，不可引用"
+    },
+    {
+      "article": "《中华人民共和国民事诉讼法》（2023修正）第五十四条",
+      "note": "第54条为原告变更诉讼请求条款，不是追加当事人的依据，不可混淆"
+    }
+  ],
+  "procedural_constraints": [
+    {"constraint": "法庭辩论终结前提出", "deadline_rule": "法庭辩论终结前", "consequence": "逾期可能不被准许"},
+    {"constraint": "新当事人答辩期保障", "deadline_rule": "被追加当事人需给予15日答辩期", "consequence": "影响审理进度"},
+    {"constraint": "管辖影响评估", "deadline_rule": "追加后注意级别管辖变化", "consequence": "可能需要移送管辖"}
+  ],
+  "script_calls": ["validate_input", "type_classifier", "document_assembler", "legal_matcher", "impact_analyzer", "risk_advisor"],
+  "sub_type_definitions": [
+    {"id": "add_necessary_party", "name": "追加必要共同诉讼人", "legal_basis_key": "民诉法第135条+民诉法解释第73条", "description": "必须共同进行诉讼的当事人没有参加诉讼时申请追加"},
+    {"id": "add_third_party", "name": "追加第三人", "legal_basis_key": "民诉法第59条", "description": "第三人申请或被申请参加诉讼"},
+    {"id": "change_inheritance", "name": "变更当事人（继承）", "legal_basis_key": "民诉法解释第153条", "description": "一方当事人死亡，需变更为继承人（中止诉讼→等待继承人表明态度）"},
+    {"id": "change_legal_entity", "name": "变更当事人（法人变更）", "legal_basis_key": "民诉法解释第55条", "description": "法人合并、分立时变更当事人"},
+    {"id": "change_rights_transfer", "name": "变更当事人（权利义务转移）", "legal_basis_key": "民诉法第59条", "description": "诉讼中权利义务转移给他人"}
+  ],
+  "impact_analysis_dimensions": [
+    "诉讼结构变化（当事人数量/角色变化）",
+    "举证责任变化",
+    "管辖影响（级别管辖是否改变）",
+    "程序期限影响（举证期/答辩期/审限延长）",
+    "诉讼成本变化"
+  ],
+  "required_risks": [
+    {"level": "L3", "type": "申请被驳回", "description": "不符合追加/变更条件时法院可能不予准许"},
+    {"level": "L2", "type": "管辖权异议风险", "description": "追加后可能改变级别管辖，引发管辖权异议"},
+    {"level": "L2", "type": "审理期限延长风险", "description": "新当事人需答辩期、举证期，审理周期延长15-30日"},
+    {"level": "L1", "type": "诉讼成本增加风险", "description": "增加当事人增加诉讼成本"},
+    {"level": "L1", "type": "对方反对风险", "description": "对方可能反对追加，需准备应对理由"}
+  ],
+  "required_materials": [
+    {"name": "追加/变更当事人申请书原件", "quantity": "按当事人人数+1份"},
+    {"name": "申请人身份证明", "quantity": "1份"},
+    {"name": "追加/变更关系证明", "quantity": "按子类型不同而异（继承证明/工商登记资料/转让协议等）"}
+  ],
+  "optional_materials": [
+    {"name": "案件受理通知书", "note": "证明案件已在审理中"},
+    {"name": "相关法律关系证据", "note": "证明利害关系存在的材料"}
+  ],
+  "missing_items_prompts": [
+    "□ 追加/变更后的当事人姓名/名称",
+    "□ 当事人角色（原告/被告/第三人）",
+    "□ 申请子类型（追加必要共同诉讼人/追加第三人/继承变更/法人变更/权利义务转移）",
+    "□ 追加/变更的事实理由",
+    "□ 与案件的利害关系说明"
+  ],
+  "must_review_conditions": [
+    "追加后可能改变管辖时",
+    "涉及多个当事人复杂关系时",
+    "对方已提起反诉时",
+    "涉及第三人利益时"
+  ],
+  "description_text": "本样式根据《中华人民共和国民事诉讼法》第一百三十五条制定，供必须进行共同诉讼的当事人没有参加诉讼的，当事人向人民法院申请追加用。申请人是法人或者其他组织的，写明名称住所。另起一行写明法定代表人、主要负责人及其姓名、职务、联系方式。被追加的当事人，可以是原告也可以是被告。"
+}

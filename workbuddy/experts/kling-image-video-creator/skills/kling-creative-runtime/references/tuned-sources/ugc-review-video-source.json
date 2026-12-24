@@ -1,0 +1,11 @@
+{
+  "用途": "调优配方的完整原文存档。先读本包效果优先执行说明；此文件不是已适配工具定义。原文内部路径指向本文件原文章节的键。",
+  "源技能": "ugc-review-video",
+  "源压缩包SHA256": "89c64e042f487bae6212ed4602662af7eb35606e06115250e1cb488e708e32fb",
+  "原文章节": {
+    "ugc-review-video/SKILL.md": "---\nname: ugc-review-video\ndescription: 制作一位已授权成年创作者面对镜头介绍、演示或评论具体产品的 UGC 短视频。适用于 creator ad、TikTok 式口播展示和品牌授权内容；不用于伪造真实使用经历、名人背书、纯产品画面、开箱主线、教程、试穿或现有视频剪辑。\n---\n\n# UGC Review Video\n\n生成可信的真人口播型 UGC 成片。本 Skill 自己完成简报、人物锁定、台词、镜头和生成。\n\n## 真实性与授权\n\n- 真人参考必须获得本人授权；禁止名人、公众人物或未成年人冒充。\n- 未提供真实体验证据时使用“产品介绍/演示”措辞，不写“我用了几周”“治好了”等经历或功效。\n- 产品事实只来自用户提供内容；不补造价格、参数和效果。\n\n## 输入\n\n确认产品图、创作者形象或人物设定、目标受众、时长、画幅、必须表达的卖点和 CTA。缺人物参考时可生成明确的虚构成年创作者。\n\n## 结构\n\n0–3 秒用问题、反差或产品动作建立钩子；中段只讲 1–3 个可证明卖点；结尾给真实可执行 CTA。台词口语化，允许轻微停顿，不写企业宣传腔。\n\n## 工作流\n\n1. 建立产品事实表和禁说项。\n2. 锁定人物：面部、发型、服装、场景、机位和说话方式。\n3. 先写连续口播，再把动作、产品展示和镜头变化对齐到台词。\n4. 只有一张锚图时调用 image_to_video，填写 asset_name、task_type: image_to_video、input_image 和 prompt；人物与产品分开参考时使用 multi_image_to_video 与 reference_images。无参考时调用 text_to_video，填写 asset_name、prompt 和 enable_audio: true。\n5. 将逐字台词写入提示词。模型未指定且能力不要求时省略；4.0 图生视频不传 enable_audio 或 prefer_multi_shots。\n6. READY 后展示并检查人物/产品一致性、台词、口型、手部、夸大表述和 CTA。\n\n## 交付\n\n返回成片与最终口播稿。只有视频 READY、声音可听、人物授权边界清楚且卖点不虚构时才算完成。\n"
+  },
+  "原文章节SHA256": {
+    "ugc-review-video/SKILL.md": "fabafbb442d08f3e09faed4a0e18619cb62f306fae206ecbdc484a4c2de2f923"
+  }
+}

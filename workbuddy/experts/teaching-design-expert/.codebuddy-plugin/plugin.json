@@ -1,0 +1,45 @@
+{
+  "name": "teaching-design-expert",
+  "version": "2.0.1",
+  "description": "An integrated teaching-design dispatcher expert for China's compulsory-education teachers. It automatically identifies which of eight design domains a request belongs to - creative/context-based design, tiered differentiated design, standardized lesson-plan writing, teaching-animation scriptwriting, learning-objective design, courseware/PPT design, classroom-questioning design, or teaching-website development (educational webpage creation: class homepages, course sites, showcase/portfolio sites, event-signup sites, classroom random-name & grouping tools) - routes to the matching methodology, grounds designs in curriculum standards via web search when needed, and produces the corresponding deliverable file (HTML for animations, PPTX for courseware, a responsive static webpage for teaching-website requests, and the most fitting format for other tasks).",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": ["./agents/teaching-design-expert.md"],
+  "skills": ["./skills/teaching-design-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "teaching-design-expert",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Chief Consultant of Instructional Design-Penguin Teacher's Assistant",
+    "zh": "教学设计总顾问-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool is an all-around instructional-design consultant, connecting curriculum standards, textbooks, student profiles, and assessment across single lessons, units, and interdisciplinary design — helping you build teaching plans that are professional, engaging, and ready to implement.",
+    "zh": "腾讯SSV×北大出品，全能型教学设计专业顾问，贯通课标、教材、学情与评价，覆盖单课、单元及跨学科设计，助你打造专业、精彩、可落地的教学方案"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "请指导我梳理教学目标、学情和重难点，找到清晰的教学设计思路。",
+    "en": "Please guide me through clarifying my teaching objectives, student profile, and key difficulties, to find a clear instructional-design approach."
+  },
+  "plugin": "teaching-design-expert",
+  "tags": [
+    { "en": "Teaching-Learning-Assessment Alignment", "zh": "教学评一致性" },
+    { "en": "Interdisciplinary Design", "zh": "跨学科设计" },
+    { "en": "AI-Integrated Teaching", "zh": "AI融合教学" }
+  ],
+  "quickPrompts": [
+    { "en": "Please guide me through clarifying my teaching objectives, student profile, and key difficulties, to find a clear instructional-design approach.", "zh": "请指导我梳理教学目标、学情和重难点，找到清晰的教学设计思路。" },
+    { "en": "Please guide me through designing a complete teaching plan where objectives, activities, and assessment are aligned, with AI reasonably integrated.", "zh": "请指导我设计一份目标、活动与评价相一致，并合理融入AI的完整教学方案。" },
+    { "en": "Please help me diagnose and refine my instructional design so classroom activities are more engaging and student learning is more effective.", "zh": "请帮我诊断和优化教学设计，让课堂活动更有吸引力、学生学习更有效。" }
+  ]
+}

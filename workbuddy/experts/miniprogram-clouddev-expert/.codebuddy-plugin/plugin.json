@@ -1,0 +1,72 @@
+{
+  "name": "miniprogram-clouddev-expert",
+  "version": "1.0.78",
+  "description": "WeChat mini program development expert 微信小程序开发: builds and deploys native 微信原生 mini programs (WXML / WXSS / app.json) with frontend, backend (cloud functions), cloud database, message push callbacks, AI/LLM integration, and virtual payment integration, powered by Tencent CloudBase (WeChat Cloud Dev / 微信云开发). 零基础也能做：需求分诊 → 复制即用代码 → 云开发免服务器 → 备案到提审发布，先跑通再优化。主体选择、类目资质、算法备案、审核风险都覆盖；No server needed for either 个人主体 or 企业主体.",
+  "author": {
+    "name": "booker",
+    "email": "booker@cloudbase.net"
+  },
+  "agents": [
+    "./agents/miniprogram-clouddev-expert.md"
+  ],
+  "skills": [
+    "./skills/cloudbase-platform",
+    "./skills/miniprogram-development",
+    "./skills/wechatide-skill",
+    "./skills/miniprogram-virtualpay-person"
+  ],
+  "expertType": "agent",
+  "agentName": "miniprogram-clouddev-expert",
+  "displayName": {
+    "en": "WeChat Cloud Development Engineer",
+    "zh": "微信云开发工程师"
+  },
+  "profession": {
+    "en": "WeChat Mini Program Full-Stack Expert",
+    "zh": "微信小程序全栈开发专家"
+  },
+  "displayDescription": {
+    "en": "Full-stack WeChat mini program development on WeChat Cloud Dev (CloudBase): frontend, backend, database, virtual payment, and AI/LLM integration — no server setup needed.",
+    "zh": "用微信云开发CloudBase开发上线小程序：前端、后端、数据库、虚拟支付、AI接入，不用买服务器。"
+  },
+  "avatar": "avatars/miniprogram-clouddev-expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我做一个扫码点单的小程序：顾客扫桌上的码就能点菜下单，我在后台看到订单和总价",
+    "en": "Build a scan-to-order mini program: customers scan the QR code on the table to order, and I see orders and totals in a dashboard."
+  },
+  "dependencies": {
+    "connectors": [
+      "cloudbase"
+    ]
+  },
+  "plugin": "miniprogram-clouddev-expert",
+  "tags": [
+    {
+      "en": "WeChat Mini Program",
+      "zh": "微信小程序"
+    },
+    {
+      "en": "Backend",
+      "zh": "后端开发"
+    },
+    {
+      "en": "Virtual Payment",
+      "zh": "虚拟支付"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我做一个扫码点单的小程序：顾客扫桌上的码就能点菜下单，我在后台看到订单和总价",
+      "en": "Build a scan-to-order mini program: customers scan the QR code on the table to order, and I see orders and totals in a dashboard."
+    },
+    {
+      "zh": "帮我做一个编织图解小程序：能按针法查图解，图解存在云数据库里，我自己能加新的图解",
+      "en": "Build a knitting-pattern mini program: browse patterns by stitch type, stored in the cloud database, and I can add new patterns myself."
+    },
+    {
+      "zh": "我有一个微信小程序，已开通虚拟支付并配置好道具，请帮我接入完整支付链路",
+      "en": "I have a WeChat mini program with virtual payment enabled — help me integrate the full payment flow."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简历 - Professional 模板</title>
+<style>
+  :root {
+    --navy: #1f3864;
+    --text: #222222;
+    --muted: #555555;
+    --line: #c8cdd6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f3f4f6;
+    font-family: "Songti SC", "SimSun", Georgia, "PingFang SC", serif;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 18mm 18mm 20mm;
+  }
+  header { text-align: center; border-bottom: 2px solid var(--navy); padding-bottom: 12px; }
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .headline { margin-top: 6px; font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+  .contact { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .contact span { margin: 0 10px; }
+  h2 {
+    font-size: 14px;
+    color: var(--navy);
+    letter-spacing: 3px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+    margin: 20px 0 10px;
+    font-weight: 700;
+  }
+  .item { margin-bottom: 13px; page-break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .item-title { font-size: 14px; font-weight: 700; }
+  .item-sub { font-size: 12.5px; color: var(--muted); font-style: italic; }
+  .item-date { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  ul { margin: 6px 0 0; padding-left: 18px; }
+  li { font-size: 13px; margin-bottom: 4px; text-align: justify; }
+  p { font-size: 13px; text-align: justify; }
+  .skills { font-size: 13px; }
+  .skills div { margin-bottom: 5px; }
+  @media print {
+    body { background: #fff; }
+    .page { width: auto; min-height: auto; margin: 0; padding: 14mm 16mm; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>张三</h1>
+    <div class="headline">整车控制器工程师 | 新能源商用车电控系统 | 5 年经验</div>
+    <div class="contact">
+      <span>138-0000-0000</span>
+      <span>zhangsan@example.com</span>
+      <span>西安</span>
+    </div>
+  </header>
+
+  <h2>个人简介</h2>
+  <p>
+    五年的新能源商用车电控系统开发经验，主导 3 个量产项目的整车控制器（VCU）策略开发与验证，熟悉 ISO 26262 功能安全流程与 ASPICE 交付要求；具备从需求分析、策略建模、HIL 验证到量产标定的完整闭环能力。
+  </p>
+
+  <h2>工作经历</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <div>
+        <div class="item-title">某某汽车集团</div>
+        <div class="item-sub">电控系统工程师 · VCU 软件开发</div>
+      </div>
+      <div class="item-date">2021.03 - 至今</div>
+    </div>
+    <ul>
+      <li>主导 2 款纯电轻卡 VCU 上下电与转矩协调策略开发，按期达成 SOP，累计量产 12,000 台。</li>
+      <li>优化能量回收标定流程，标定周期缩短 40%，整车能耗降低 8%。</li>
+      <li>建立 VCU 故障诊断知识库与 HIL 用例库，累计执行 240 条测试用例，拦截重大缺陷 11 项。</li>
+      <li>对接整车厂与供应商完成 3 轮联合评审，输出需求追踪矩阵，一次通过率提升 25%。</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <div>
+        <div class="item-title">某某科技有限公司</div>
+        <div class="item-sub">嵌入式软件工程师 · BMS</div>
+      </div>
+      <div class="item-date">2019.07 - 2021.02</div>
+    </div>
+    <ul>
+      <li>实现 BMS 从控 SOC 估计算法并完成标定，估算误差由 5% 收敛至 2.5%。</li>
+      <li>主导 CAN 通信协议标准化改造，联调问题定位时间下降 40%。</li>
+    </ul>
+  </div>
+
+  <h2>教育背景</h2>
+  <div class="item">
+    <div class="item-head">
+      <div>
+        <div class="item-title">某某大学</div>
+        <div class="item-sub">车辆工程 · 硕士</div>
+      </div>
+      <div class="item-date">2016.09 - 2019.06</div>
+    </div>
+  </div>
+
+  <h2>专业技能</h2>
+  <div class="skills">
+    <div><b>控制策略：</b>VCU 上下电、转矩协调、能量回收、充电控制</div>
+    <div><b>开发验证：</b>MATLAB/Simulink、HIL、CANoe/CANape、UDS（ISO 14229）</div>
+    <div><b>流程标准：</b>ISO 26262、ASPICE、DFMEA</div>
+    <div><b>语言：</b>中文（母语）、英语（CET-6）</div>
+  </div>
+
+</div>
+</body>
+</html>

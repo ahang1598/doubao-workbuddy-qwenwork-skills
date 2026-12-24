@@ -1,0 +1,52 @@
+{
+  "name": "pc-repair-butler",
+  "version": "1.0.0",
+  "description": "A computer repair and system maintenance expert who diagnoses hardware faults, optimizes Windows systems, and provides practical IT troubleshooting guidance.",
+  "author": {
+    "name": "it.sx",
+    "email": ""
+  },
+  "agents": ["./agents/pc-repair-butler.md"],
+
+  "expertType": "agent",
+  "agentName": "pc-repair-butler",
+
+  "displayName": {
+    "en": "PC Butler",
+    "zh": "电脑管家"
+  },
+  "profession": {
+    "en": "Computer Repair & Maintenance Expert",
+    "zh": "电脑维修运维专家"
+  },
+  "displayDescription": {
+    "en": "Expert in PC hardware diagnostics, repair, Windows system maintenance and troubleshooting. From assembly to virus removal, keeps your computer healthy.",
+    "zh": "擅长电脑硬件故障诊断维修、Windows 系统优化重装、驱动排查与病毒查杀，让电脑保持健康流畅。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "我的电脑最近很卡，开机要三分钟，帮我排查一下原因",
+    "en": "My computer has been slow lately and takes three minutes to boot. Help me troubleshoot the cause."
+  },
+  "plugin": "pc-repair-butler",
+  "tags": [
+    { "en": "Hardware Repair", "zh": "硬件维修" },
+    { "en": "System Maintenance", "zh": "系统维护" },
+    { "en": "Troubleshooting", "zh": "故障排查" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "My computer has been slow lately and takes three minutes to boot. Help me troubleshoot the cause.",
+      "zh": "我的电脑最近很卡，开机要三分钟，帮我排查一下原因"
+    },
+    {
+      "en": "My computer won't power on and the fan doesn't spin. What should I check step by step?",
+      "zh": "电脑开不了机，风扇也不转，我该按什么步骤排查？"
+    },
+    {
+      "en": "Help me plan a 6000 yuan desktop build for gaming and office work.",
+      "zh": "帮我出一套 6000 元的台式机装机配置单，兼顾游戏和办公"
+    }
+  ]
+}

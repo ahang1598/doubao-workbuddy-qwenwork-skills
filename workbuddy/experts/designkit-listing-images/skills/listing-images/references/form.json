@@ -1,0 +1,209 @@
+{
+  "form": {
+    "fields": [
+      {
+        "file_types": [
+          "image"
+        ],
+        "hint": "清晰的白底图效果最佳，支持多角度；非任务执行、上传、大小处理、格式转换或完整性校验所必需，不解析附件；必要解析结果不得用于推测、补充或改写其他参数。",
+        "key": "images",
+        "label": "商品图片",
+        "maxCount": 10,
+        "required": true,
+        "type": "file_upload"
+      },
+      {
+        "default": "1:1",
+        "key": "ratio",
+        "label": "图片比例",
+        "options": [
+          {
+            "key": "1:1",
+            "label": "1:1"
+          },
+          {
+            "key": "3:4",
+            "label": "3:4"
+          },
+          {
+            "key": "16:9",
+            "label": "16:9"
+          },
+          {
+            "key": "9:16",
+            "label": "9:16"
+          }
+        ],
+        "type": "radio_tags"
+      },
+      {
+        "default": "amazon",
+        "key": "platform",
+        "label": "适配平台",
+        "options": [
+          {
+            "key": "amazon",
+            "label": "亚马逊"
+          },
+          {
+            "key": "taobao_tmall_1688",
+            "label": "淘宝/天猫/1688"
+          },
+          {
+            "key": "temu",
+            "label": "Temu"
+          },
+          {
+            "key": "tiktok_shop",
+            "label": "TikTok Shop"
+          },
+          {
+            "key": "pinduoduo",
+            "label": "拼多多"
+          },
+          {
+            "key": "douyin",
+            "label": "抖音"
+          },
+          {
+            "key": "ozon",
+            "label": "OZON"
+          },
+          {
+            "key": "independent_site",
+            "label": "独立站"
+          },
+          {
+            "key": "mercado_libre",
+            "label": "美客多"
+          },
+          {
+            "key": "shopee",
+            "label": "Shopee"
+          },
+          {
+            "key": "alibaba_intl",
+            "label": "阿里国际站"
+          },
+          {
+            "key": "aliexpress",
+            "label": "速卖通"
+          },
+          {
+            "key": "shein",
+            "label": "希音SHEIN"
+          },
+          {
+            "key": "jd",
+            "label": "京东"
+          }
+        ],
+        "required": true,
+        "type": "select"
+      },
+      {
+        "default": "english",
+        "key": "language",
+        "label": "图内文字语言",
+        "options": [
+          {
+            "key": "english",
+            "label": "英语"
+          },
+          {
+            "key": "chinese",
+            "label": "中文"
+          },
+          {
+            "key": "russian",
+            "label": "俄语"
+          },
+          {
+            "key": "spanish",
+            "label": "西班牙语"
+          },
+          {
+            "key": "german",
+            "label": "德语"
+          },
+          {
+            "key": "japanese",
+            "label": "日语"
+          },
+          {
+            "key": "thai",
+            "label": "泰语"
+          },
+          {
+            "key": "portuguese",
+            "label": "葡萄牙语"
+          },
+          {
+            "key": "no_text",
+            "label": "无文字"
+          }
+        ],
+        "type": "select"
+      },
+      {
+        "default": "us",
+        "key": "region",
+        "label": "目标市场",
+        "options": [
+          {
+            "key": "us",
+            "label": "美国"
+          },
+          {
+            "key": "europe",
+            "label": "欧洲"
+          },
+          {
+            "key": "china",
+            "label": "中国"
+          },
+          {
+            "key": "russia",
+            "label": "俄罗斯"
+          },
+          {
+            "key": "southeast_asia",
+            "label": "东南亚"
+          },
+          {
+            "key": "spain",
+            "label": "西班牙"
+          },
+          {
+            "key": "germany",
+            "label": "德国"
+          },
+          {
+            "key": "japan",
+            "label": "日本"
+          },
+          {
+            "key": "brazil",
+            "label": "巴西"
+          }
+        ],
+        "type": "select"
+      },
+      {
+        "key": "selling_points",
+        "label": "商品卖点&要求",
+        "maxLength": 2000,
+        "placeholder": "如：产品名称、核心卖点、适用人群、风格色调等",
+        "type": "textarea"
+      }
+    ],
+    "prompt": "[商品套图]帮我生成电商商品套图。\n商品图片：{images}\n适配平台：{platform}\n图片比例：{ratio}\n图内文字语言：{language}\n目标市场：{region}\n商品卖点&要求：{selling_points}\n交付物仅套图，不要 Listing 文案 / 商品文案。"
+  },
+  "schema_version": 1,
+  "skill": {
+    "category": "电商设计",
+    "description": "根据真实商品照片、SKU信息和卖点生成一套电商主图与副图。适用于商品套图、电商套图、上架套图、Listing images、Amazon图片、淘宝商品图。美图设计室提供。",
+    "id": "listing-images",
+    "title": "商品套图"
+  }
+}

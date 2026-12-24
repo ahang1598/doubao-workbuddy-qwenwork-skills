@@ -1,0 +1,64 @@
+{
+  "name": "designkit-ppt-design",
+  "version": "1.0.36",
+  "description": "Create complete, professionally structured presentations from topics, outlines, and reference files.",
+  "author": {
+    "name": "美图设计室",
+    "email": "designkit@meitu.com"
+  },
+  "agents": [
+    "./agents/designkit-ppt-design.md"
+  ],
+  "skills": [
+    "./skills/ppt-design"
+  ],
+  "expertType": "agent",
+  "agentName": "designkit-ppt-design",
+  "displayName": {
+    "en": "PPT Design",
+    "zh": "PPT设计"
+  },
+  "profession": {
+    "en": "Presentation Designer",
+    "zh": "PPT制作专家"
+  },
+  "displayDescription": {
+    "en": "Create complete, professionally structured presentations from topics, outlines, and reference files.",
+    "zh": "根据一句话、Word文档、报告或数据完成PPT制作与PPT设计，生成商务汇报、工作总结、路演或答辩PPT。美图设计室提供。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Create a 15-page product launch deck for investors.",
+    "zh": "帮我做一份面向投资人的15页产品发布PPT。"
+  },
+  "plugin": "designkit-ppt-design",
+  "tags": [
+    {
+      "en": "DesignKit",
+      "zh": "美图设计室"
+    },
+    {
+      "en": "Presentation",
+      "zh": "演示文稿"
+    },
+    {
+      "en": "Slide Design",
+      "zh": "PPT设计"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Create a 15-page product launch deck for investors.",
+      "zh": "帮我做一份面向投资人的15页产品发布PPT。"
+    },
+    {
+      "en": "Design a professional Chinese presentation from these reference files.",
+      "zh": "根据这些材料设计一套商务风中文PPT。"
+    },
+    {
+      "en": "Create a 16:9 annual review presentation from this outline.",
+      "zh": "围绕这份大纲生成16:9年度总结演示文稿。"
+    }
+  ]
+}

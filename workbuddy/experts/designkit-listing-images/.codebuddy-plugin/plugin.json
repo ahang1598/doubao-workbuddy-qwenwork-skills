@@ -1,0 +1,69 @@
+{
+  "name": "designkit-listing-images",
+  "version": "1.0.38",
+  "description": "Generate full e-commerce product image sets from uploaded product photos via DesignKit CLI.",
+  "author": {
+    "name": "美图设计室",
+    "email": "designkit@meitu.com"
+  },
+  "agents": [
+    "./agents/designkit-listing-images.md"
+  ],
+  "skills": [
+    "./skills/listing-images"
+  ],
+  "expertType": "agent",
+  "agentName": "designkit-listing-images",
+  "displayName": {
+    "en": "Product Image Set",
+    "zh": "电商上新"
+  },
+  "profession": {
+    "en": "E-commerce Product Image Set Designer",
+    "zh": "电商商品图设计师"
+  },
+  "displayDescription": {
+    "en": "Upload product photos to generate full sets of e-commerce main and scene images for any platform.",
+    "zh": "基于商品图和SKU信息，规划并生成电商主图、商品套图、场景图与详情页，完成整套电商上新视觉。美图设计室提供。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "07-SalesCommerce",
+  "defaultInitPrompt": {
+    "zh": "帮我把这几张产品图生成一套亚马逊主图。",
+    "en": "Generate a set of Amazon main images from these product photos."
+  },
+  "plugin": "designkit-listing-images",
+  "tags": [
+    {
+      "en": "DesignKit",
+      "zh": "美图设计室"
+    },
+    {
+      "en": "E-commerce Images",
+      "zh": "电商套图"
+    },
+    {
+      "en": "Product Photography",
+      "zh": "商品主图"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Generate a set of Amazon main images from these product photos.",
+      "zh": "帮我把这几张产品图生成一套亚马逊主图。"
+    },
+    {
+      "en": "Create Temu product image set in 1:1 with English text.",
+      "zh": "用1:1比例出Temu电商上新，图内用英文。"
+    },
+    {
+      "en": "Create 16:9 scene images for these sneakers emphasizing comfort and style.",
+      "zh": "这套运动鞋出16:9场景主图，卖点强调舒适颜值。"
+    }
+  ],
+  "dependencies": {
+    "connectors": [
+      "designkit-buddy-cli"
+    ]
+  }
+}

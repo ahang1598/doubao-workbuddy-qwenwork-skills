@@ -1,0 +1,60 @@
+{
+  "name": "workplace-report-expert",
+  "version": "1.1.0",
+  "description": "Workplace reporting and summary expert that turns messy work logs into structured, audience-ready, safe-to-send reports and retrospectives using the pyramid principle and STAR.",
+  "agents": [
+    "./agents/workplace-report-expert.md"
+  ],
+  "skills": [
+    "./skills/report-toolkit"
+  ],
+  "expertType": "agent",
+  "agentName": "workplace-report-expert",
+  "displayName": {
+    "en": "HuiXi",
+    "zh": "汇析"
+  },
+  "profession": {
+    "en": "Workplace Reporting & Summary Expert",
+    "zh": "职场汇报与总结专家"
+  },
+  "displayDescription": {
+    "en": "Turns scattered work into structured, highlight-driven reports and retrospectives using the pyramid principle and STAR.",
+    "zh": "专注职场汇报与总结，善用金字塔与 STAR 法则，把零散工作转化为有逻辑、有亮点的成果汇报与复盘。"
+  },
+  "avatar": "avatars/expert.jpg",
+  "categoryId": "09-OperationsHR",
+  "defaultInitPrompt": {
+    "zh": "帮我写一份本周工作周报，突出重点项目进展与成果",
+    "en": "Help me write this week's work report highlighting key project progress and results"
+  },
+  "plugin": "workplace-report-expert",
+  "tags": [
+    {
+      "en": "Work Reporting",
+      "zh": "工作汇报"
+    },
+    {
+      "en": "Summary & Review",
+      "zh": "总结复盘"
+    },
+    {
+      "en": "Performance Reporting",
+      "zh": "述职汇报"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Help me write this week's work report highlighting key project progress and results",
+      "zh": "帮我写一份本周工作周报，突出重点项目进展与成果"
+    },
+    {
+      "en": "Turn this project experience into a year-end performance highlight",
+      "zh": "把这段项目经历整理成一段年终述职亮点"
+    },
+    {
+      "en": "Help me structure this project retrospective using the pyramid principle",
+      "zh": "用金字塔结构帮我梳理这次项目复盘的逻辑框架"
+    }
+  ]
+}

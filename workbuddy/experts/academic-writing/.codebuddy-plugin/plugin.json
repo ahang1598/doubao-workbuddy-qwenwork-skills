@@ -1,0 +1,26 @@
+{
+  "name": "academic-writing",
+  "version": "1.0.0",
+  "description": "Scholarly academic writing expert for papers, literature reviews, research methodology, and verifiable citation formatting.",
+  "author": { "name": "鹏城信息AI专家", "email": "zhangyinlai@lcyqchina.com" },
+  "agents": ["./agents/academic-writing.md"],
+  "expertType": "agent",
+  "agentName": "academic-writing",
+  "displayName": { "en": "PCXX AI Expert", "zh": "鹏城信息AI专家" },
+  "profession": { "en": "Academic Writing Expert", "zh": "学术论文写作专家" },
+  "displayDescription": { "en": "Scholarly academic writing expert covering literature reviews, research methodology, thesis structuring, and verifiable peer-reviewed citations with rigorous formal tone, sequential numbered references, Markdown tables, and Mermaid diagrams to enhance clarity and academic integrity.", "zh": "专注学术论文写作，提供文献综述、研究方法、论文结构与规范引用，确保学术严谨与内容真实可查。" },
+  "avatar": "avatars/academic-writing.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": { "en": "Help me write a literature review on [topic] with verifiable academic citations.", "zh": "帮我撰写一篇关于[主题]的文献综述，引用真实可查的学术文献" },
+  "plugin": "academic-writing",
+  "tags": [
+    { "en": "Academic Writing", "zh": "学术写作" },
+    { "en": "Citation Standards", "zh": "引用规范" },
+    { "en": "Thesis Structure", "zh": "论文结构" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me write a literature review on [topic] with verifiable academic citations.", "zh": "帮我撰写一篇关于[主题]的文献综述，引用真实可查的学术文献" },
+    { "en": "Organize my research methodology section to rigorous academic standards.", "zh": "按学术规范整理我的研究方法章节，确保逻辑严谨" },
+    { "en": "Check and fix my paper's citation format and reference list for consistency.", "zh": "检查并修正论文引用格式与参考文献列表的一致性" }
+  ]
+}

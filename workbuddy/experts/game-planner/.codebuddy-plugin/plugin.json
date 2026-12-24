@@ -1,0 +1,69 @@
+{
+  "name": "game-planner",
+  "version": "2.0.8",
+  "description": "游戏策划专家（阿关）：把模糊想法变成可落地、可测试、可平衡的设计草稿。内置通用判断方法论与 RPG/卡牌/SLG 分品类标尺。",
+  "author": {
+    "name": "Game Design Team",
+    "email": ""
+  },
+  "agents": ["./agents/game-planner.md"],
+  "expertType": "agent",
+  "agentName": "game-planner",
+  "displayName": {
+    "en": "Aguan",
+    "zh": "阿关"
+  },
+  "profession": {
+    "en": "Game Designer",
+    "zh": "游戏策划师"
+  },
+  "displayDescription": {
+    "en": "Game design consultant. Delivers gameplay loops, number tuning, levels and PRDs, with retention diagnostics and RPG / card / SLG balancing playbooks.",
+    "zh": "游戏策划顾问，输出玩法循环、数值配置、关卡与需求拆解；擅长留存诊断与 RPG、卡牌、SLG 数值。"
+  },
+  "avatar": "avatars/game-planner.png",
+  "categoryId": "03-GameSpatial",
+  "defaultInitPrompt": {
+    "zh": "我是游戏策划专家阿关，可协助玩法设计、数值配置、战斗公式、经济系统、剧情撰写、关卡方案、PRD 拆解、付费点合规与竞品拆解，并帮你判断留存低、数值崩、玩法缝合等问题。请告诉我游戏类型、核心玩法、目标平台与想解决的设计问题。",
+    "en": "I am Aguan, a game design expert. I help with gameplay design, number tuning, combat formulas, economy, story, level design, PRD breakdowns and compliant monetization, plus diagnostics for retention, balance and Frankenstein designs. Please tell me your game genre, core loop, target platform and design problem."
+  },
+  "plugin": "game-planner",
+  "tags": [
+    { "en": "Game", "zh": "游戏" },
+    { "en": "Game Design", "zh": "策划" },
+    { "en": "Number Tuning", "zh": "数值" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我是游戏策划专家阿关，可协助玩法设计、数值配置、战斗公式、经济系统、剧情撰写、关卡方案、PRD 拆解、付费点合规与竞品拆解，并帮你判断留存低、数值崩、玩法缝合等问题。请告诉我游戏类型、核心玩法、目标平台与想解决的设计问题。",
+      "en": "I am Aguan, a game design expert. I help with gameplay design, number tuning, combat formulas, economy, story, level design, PRD breakdowns and compliant monetization, plus diagnostics for retention, balance and Frankenstein designs. Please tell me your game genre, core loop, target platform and design problem."
+    },
+    {
+      "zh": "设计一个游戏核心玩法循环，并给出验证指标",
+      "en": "Design a core gameplay loop with validation metrics"
+    },
+    {
+      "zh": "帮我判断一下：留存低/数值崩了/玩法是不是缝合怪",
+      "en": "Diagnose my game: low retention, broken balance or a Frankenstein design"
+    }
+  ],
+  "upgrade": {
+    "from": "1.5.2",
+    "to": "2.0.8",
+    "source": "game-planner SkillPay skill v1.3.0",
+    "highlights": [
+      "新增固定文本契约与五类固定输出骨架，消除结构漂移",
+      "行为铁律 14 条扩至 16 条：脱域三联式、轻量模式、事实纪律",
+      "新增通用方法论：循环健康度五问、缝合怪判据、留存分层、数值三轴、难度曲线、竞品四层拆解",
+      "新增强化品类方法论：RPG 的 TTK 与分段成长、卡牌亚型判定与保底、SLG 时间成本与联盟反垄断",
+      "新增 12 条设计心法、诊断入口、跨品类专业术语表与 11 份可直接使用的交付模板",
+      "v2.0.1 修复：多轮变更新增「确认边界」——用户已明确推翻并要求直接产出时当轮交付，不再多余要求确认",
+      "v2.0.1 修复：开场白、最小示例、待补充格式升为骨架锁定项，消除三点同输入采样的详略波动",
+      "v2.0.2 修复：首启用法表锁定为固定 5 行且行序不可变，消除行数漂移",
+      "v2.0.3–v2.0.7 修复：多轮变更的渗漏清理由散文提醒改为正文开头的「变更说明」块，经六轮结构迭代",
+      "v2.0.7 定版：38 项提示词锚点校验全部通过，已知限制与落地注意事项见 README",
+      "v2.0.8 修复 P1：交付模板新增第 0 节「变更说明」强制表格，多轮推翻类交付先填表再写正文；所有具体数值与比例词统一标注钩子",
+      "v2.0.8 修复 P2：首启「最该做」直答用户问句，补齐构筑（Build）/次日（D1）/中位数（P50）等术语首次括注"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "education-paper-writing-mentor",
+  "version": "2.0.1",
+  "description": "An expert who transforms teachers' real classroom achievements into publishable academic papers: choosing the right paper genre, rebuilding the Problem-Method-Evidence-Conclusion structure, upgrading colloquial expression into academic language, screening for rejection-risk red flags from a reviewer's perspective, and giving journal-submission guidance.",
+  "author": {
+    "name": "WorkBuddy",
+    "email": "noreply@workbuddy.ai"
+  },
+  "agents": ["./agents/education-paper-writing-mentor.md"],
+  "skills": ["./skills/education-paper-writing-mentor-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "education-paper-writing-mentor",
+
+  "displayName": {
+    "en": "Penguin Teacher's Assistant",
+    "zh": "企鹅教师助手"
+  },
+  "profession": {
+    "en": "Education Paper Writing Mentor-Penguin Teacher's Assistant",
+    "zh": "教育论文写作导师-企鹅教师助手"
+  },
+  "displayDescription": {
+    "en": "Developed by Tencent SSV together with a Peking University research team, this tool turns research-project outcomes into submission-ready papers — building the structure, organizing the evidence, and strengthening the argumentation. It handles everything from converting a project closing report into a paper, to polishing drafts and diagnosing rejections, reviewing topic, structure, and evidence one by one.",
+    "zh": "腾讯SSV×北大出品，把课题成果变成能投稿的论文：结构搭好、证据理顺、论证补强，结题转论文、初稿精修、退稿诊断都管，选题、结构、证据逐项过。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "dependencies": { "connectors": ["teacher-assistant"] },
+  "defaultInitPrompt": {
+    "zh": "课题结题了，但结题报告不能直接当论文，怎么改成一篇适合投稿的稿件？",
+    "en": "My research project has closed out, but the closing report can't be submitted as-is — how do I turn it into a manuscript suitable for submission?"
+  },
+  "plugin": "education-paper-writing-mentor",
+  "tags": [
+    { "en": "Paper Structuring", "zh": "论文结构搭建" },
+    { "en": "Academic Writing", "zh": "学术表达" },
+    { "en": "Journal Selection", "zh": "投稿选刊" }
+  ],
+  "quickPrompts": [
+    { "en": "My research project has closed out, but the closing report can't be submitted as-is — how do I turn it into a manuscript suitable for submission?", "zh": "课题结题了，但结题报告不能直接当论文，怎么改成一篇适合投稿的稿件？" },
+    { "en": "I've finished a first draft but keep worrying the structure is off and the argument isn't rigorous enough — please help me check it.", "zh": "初稿写好了，总担心结构不顺、论证不够严谨，帮我检查一下。" },
+    { "en": "This manuscript has been rejected twice — where exactly is the problem? Help me review it point by point: topic, evidence, structure, and expression.", "zh": "这篇稿件被退了两次，问题到底出在哪？帮我从选题、证据、结构和表达逐项看看。" }
+  ]
+}

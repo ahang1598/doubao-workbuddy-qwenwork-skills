@@ -1,0 +1,402 @@
+<h1>民事起诉状</h1>
+<p style="text-align:center">（信用卡纠纷）</p>
+<table>
+    <tbody>
+        <tr>
+            <th colspan="2" rowspan="1"><span style="font-size:10.5px"><strong>说明：</strong></span><br /><span
+                    style="font-size:10.5px"><strong>为了方便您更好地参加诉讼，保护您的合法权利，请填写本表。</strong></span><br /><span
+                    style="font-size:10.5px"><strong>1.起诉时需向人民法院提交证明您身份的材料，如身份证复印件、营业执照复印件等。</strong></span><br /><span
+                    style="font-size:10.5px"><strong>2.本表所列内容是您参加诉讼以及人民法院查明案件事实所需，请务必如实填写。</strong></span><br /><span
+                    style="font-size:10.5px"><strong>3.本表有些内容可能与您的案件无关，您认为与案件无关的项目可以填"无"或不填；对于本表中勾选项可以在对应项打"√"；您认为另有重要内容需要列明的，可以另附页填写。</strong></span><br /><span
+                    style="font-size:10.5px"><strong>4.本表word电子版填写时，相关栏目可复制粘贴或扩容，但不得改变要素内容、格式设置。例如，多原告、多被告或多委托诉讼代理人等情况，可根据实际情况复制粘贴；需填写文字较多时，可根据实际对栏目进行扩容等。</strong></span><br /><span
+                    style="font-size:10.5px"><strong>★特别提示★</strong></span><br /><span
+                    style="font-size:10.5px"><strong>诉讼参加人应遵守诚信原则如实认真填写表格。</strong></span><br /><span
+                    style="font-size:10.5px"><strong>如果诉讼参加人违反有关规定，虚假诉讼、恶意诉讼、滥用诉权，人民法院将视违法情形依法追究责任。</strong></span></th>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15.5px"><u><strong>当事人信息</strong></u></span></td>
+        </tr>
+        <!-- {{#each plaintiffs}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>原告</u></span><br /><span
+                    style="font-size:10.5px"><u>（自然人）</u></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span
+                    style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u>
+                        女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期：${birth_year} 年
+                        ${birth_month} 月 ${birth_day} 日 民族：${nationality}</u></span><span
+                    style="font-size:10.5px"><u>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：${address}</u></span><span
+                    style="font-size:10.5px"><u>经常居住地：${residence}</u></span><span
+                    style="font-size:10.5px"><u>证件类型：${id_type}</u></span><span
+                    style="font-size:10.5px"><u>证件号码：${id_number}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男</u></span><span
+                    style="font-size:10.5px"><u> 女</u></span><span style="font-size:10.5px"><u>出生日期： 年 月 日
+                        民族：</u></span><span style="font-size:10.5px"><u>工作单位： 职务： 联系电话：</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：</u></span><span
+                    style="font-size:10.5px"><u>经常居住地：</u></span><span style="font-size:10.5px"><u>证件类型：</u></span><span
+                    style="font-size:10.5px"><u>证件号码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>原告</u></span><br /><span
+                    style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span
+                    style="font-size:10.5px"><u>注册地/登记地：${reg_address}</u></span><span
+                    style="font-size:10.5px"><u>法定代表人/负责人：${legal_rep} 职务：${legal_rep_duty}
+                        联系电话：${legal_rep_phone}</u></span><span
+                    style="font-size:10.5px"><u>统一社会信用代码：${uscc}</u></span><span
+                    style="font-size:10.5px"><u>类型：${entity_type_checked}</u></span><span
+                    style="font-size:10.5px"><u>所有制性质：${ownership_checked}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>名称：</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span
+                    style="font-size:10.5px"><u>注册地/登记地：</u></span><span style="font-size:10.5px"><u>法定代表人/负责人： 职务：
+                        联系电话：</u></span><span style="font-size:10.5px"><u>统一社会信用代码：</u></span><span
+                    style="font-size:10.5px"><u>类型：有限责任公司</u></span><span style="font-size:10.5px"><u> □
+                        股份有限公司</u></span><span style="font-size:10.5px"><u> □ 上市公司</u></span><span
+                    style="font-size:10.5px"><u> □ 其他企业法人</u></span><span style="font-size:10.5px"><u> □
+                        事业单位</u></span><span style="font-size:10.5px"><u> □ 社会团体</u></span><span
+                    style="font-size:10.5px"><u> □ 基金会</u></span><span style="font-size:10.5px"><u> □
+                        社会服务机构</u></span><span style="font-size:10.5px"><u> □ 机关法人</u></span><span
+                    style="font-size:10.5px"><u> □ 农村集体经济组织法人</u></span><span style="font-size:10.5px"><u> □
+                        城镇农村的合作经济组织法人</u></span><span style="font-size:10.5px"><u> □ 基层群众性自治组织法人</u></span><span
+                    style="font-size:10.5px"><u> □ 个人独资企业</u></span><span style="font-size:10.5px"><u> □
+                        合伙企业</u></span><span style="font-size:10.5px"><u> □ 不具有法人资格的专业服务机构</u></span><span
+                    style="font-size:10.5px"><u>所有制性质：国有</u></span><span style="font-size:10.5px"><u> □
+                        （控股/参股）民营</u></span><span style="font-size:10.5px"><u> □ 其他__________</u></span><!-- {{/if}} -->
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each agents}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>委托诉讼代理人</u></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>有${has_agent_checked}</u></span><span
+                    style="font-size:10.5px"><u> 姓名：${name}</u></span><span style="font-size:10.5px"><u> 单位：${unit}
+                        职务：${duty} 联系电话：${phone}</u></span><span style="font-size:10.5px"><u>
+                        代理权限：一般授权${authority_general_checked}</u></span><span style="font-size:10.5px"><u>
+                        特别授权${authority_special_checked}</u></span><span style="font-size:10.5px"><u>
+                        _______________</u></span><span style="font-size:10.5px"><u>无${no_agent_checked}</u></span></td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each defendants}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>被告</u></span><br /><span
+                    style="font-size:10.5px"><u>（自然人）</u></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')} --><u>姓名：${name}</u></span><span
+                    style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u>
+                        女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期：${birth_year} 年
+                        ${birth_month} 月 ${birth_day} 日 民族：${nationality}</u></span><span
+                    style="font-size:10.5px"><u>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：${address}</u></span><span
+                    style="font-size:10.5px"><u>经常居住地：${residence}</u></span><span
+                    style="font-size:10.5px"><u>证件类型：${id_type}</u></span><span
+                    style="font-size:10.5px"><u>证件号码：${id_number}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男</u></span><span
+                    style="font-size:10.5px"><u> 女</u></span><span style="font-size:10.5px"><u>出生日期： 年 月 日
+                        民族：</u></span><span style="font-size:10.5px"><u>工作单位： 职务： 联系电话：</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：</u></span><span
+                    style="font-size:10.5px"><u>经常居住地：</u></span><span style="font-size:10.5px"><u>证件类型：</u></span><span
+                    style="font-size:10.5px"><u>证件号码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>被告</u></span><br /><span
+                    style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span
+                    style="font-size:10.5px"><u>注册地/登记地：${reg_address}</u></span><span
+                    style="font-size:10.5px"><u>法定代表人/负责人：${legal_rep} 职务：${legal_rep_duty}
+                        联系电话：${legal_rep_phone}</u></span><span
+                    style="font-size:10.5px"><u>统一社会信用代码：${uscc}</u></span><span
+                    style="font-size:10.5px"><u>类型：${entity_type_checked}</u></span><span
+                    style="font-size:10.5px"><u>所有制性质：${ownership_checked}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>名称：</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span
+                    style="font-size:10.5px"><u>注册地/登记地：</u></span><span style="font-size:10.5px"><u>法定代表人/负责人： 职务：
+                        联系电话：</u></span><span style="font-size:10.5px"><u>统一社会信用代码：</u></span><span
+                    style="font-size:10.5px"><u>类型：有限责任公司</u></span><span style="font-size:10.5px"><u> □
+                        股份有限公司</u></span><span style="font-size:10.5px"><u> □ 上市公司</u></span><span
+                    style="font-size:10.5px"><u> □ 其他企业法人</u></span><span style="font-size:10.5px"><u> □
+                        事业单位</u></span><span style="font-size:10.5px"><u> □ 社会团体</u></span><span
+                    style="font-size:10.5px"><u> □ 基金会</u></span><span style="font-size:10.5px"><u> □
+                        社会服务机构</u></span><span style="font-size:10.5px"><u> □ 机关法人</u></span><span
+                    style="font-size:10.5px"><u> □ 农村集体经济组织法人</u></span><span style="font-size:10.5px"><u> □
+                        城镇农村的合作经济组织法人</u></span><span style="font-size:10.5px"><u> □ 基层群众性自治组织法人</u></span><span
+                    style="font-size:10.5px"><u> □ 个人独资企业</u></span><span style="font-size:10.5px"><u> □
+                        合伙企业</u></span><span style="font-size:10.5px"><u> □ 不具有法人资格的专业服务机构</u></span><span
+                    style="font-size:10.5px"><u>所有制性质：国有</u></span><span style="font-size:10.5px"><u> □
+                        （控股/参股）民营</u></span><span style="font-size:10.5px"><u> □ 其他__________</u></span><!-- {{/if}} -->
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <!-- {{#each third_parties}} -->
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>第三人</u></span><br /><span
+                    style="font-size:10.5px"><u>（自然人）</u></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'natural_person')}} --><u>姓名：${name}</u></span><span
+                    style="font-size:10.5px"><u>性别：男${gender_male}</u></span><span style="font-size:10.5px"><u>
+                        女${gender_female}</u></span><span style="font-size:10.5px"><u>出生日期：${birth_year} 年
+                        ${birth_month} 月 ${birth_day} 日 民族：${nationality}</u></span><span
+                    style="font-size:10.5px"><u>工作单位：${work_unit} 职务：${duty} 联系电话：${phone}</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：${address}</u></span><span
+                    style="font-size:10.5px"><u>经常居住地：${residence}</u></span><span
+                    style="font-size:10.5px"><u>证件类型：${id_type}</u></span><span
+                    style="font-size:10.5px"><u>证件号码：${id_number}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>姓名：</u></span><span style="font-size:10.5px"><u>性别：男</u></span><span
+                    style="font-size:10.5px"><u> 女</u></span><span style="font-size:10.5px"><u>出生日期： 年 月 日
+                        民族：</u></span><span style="font-size:10.5px"><u>工作单位： 职务： 联系电话：</u></span><span
+                    style="font-size:10.5px"><u>住所地（户籍所在地）：</u></span><span
+                    style="font-size:10.5px"><u>经常居住地：</u></span><span style="font-size:10.5px"><u>证件类型：</u></span><span
+                    style="font-size:10.5px"><u>证件号码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>第三人</u></span><br /><span
+                    style="font-size:10.5px"><u>（法人、非法人组织）</u></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>名称：${name}</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：${entity_address}</u></span><span
+                    style="font-size:10.5px"><u>注册地/登记地：${reg_address}</u></span><span
+                    style="font-size:10.5px"><u>法定代表人/负责人：${legal_rep} 职务：${legal_rep_duty}
+                        联系电话：${legal_rep_phone}</u></span><span
+                    style="font-size:10.5px"><u>统一社会信用代码：${uscc}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>名称：</u></span><span
+                    style="font-size:10.5px"><u>住所地（主要办事机构所在地）：</u></span><span
+                    style="font-size:10.5px"><u>注册地/登记地：</u></span><span style="font-size:10.5px"><u>法定代表人/负责人： 职务：
+                        联系电话：</u></span><span style="font-size:10.5px"><u>统一社会信用代码：</u></span><!-- {{/if}} --></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1">第三人<br />（法人、非法人组织）</td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><!-- {{#if (eq party_type 'legal_entity')}} --><u>类型：${entity_type_checked}</u></span><span
+                    style="font-size:10.5px"><u>所有制性质：${ownership_checked}</u></span><!-- {{else}} --><span
+                    style="font-size:10.5px"><u>类型：有限责任公司</u></span><span style="font-size:10.5px"><u> □
+                        股份有限公司</u></span><span style="font-size:10.5px"><u> □ 上市公司</u></span><span
+                    style="font-size:10.5px"><u> □ 其他企业法人</u></span><span style="font-size:10.5px"><u> □
+                        事业单位</u></span><span style="font-size:10.5px"><u> □ 社会团体</u></span><span
+                    style="font-size:10.5px"><u> □ 基金会</u></span><span style="font-size:10.5px"><u> □
+                        社会服务机构</u></span><span style="font-size:10.5px"><u> □ 机关法人</u></span><span
+                    style="font-size:10.5px"><u> □ 农村集体经济组织法人</u></span><span style="font-size:10.5px"><u> □
+                        城镇农村的合作经济组织法人</u></span><span style="font-size:10.5px"><u> □ 基层群众性自治组织法人</u></span><span
+                    style="font-size:10.5px"><u> □ 个人独资企业</u></span><span style="font-size:10.5px"><u> □
+                        合伙企业</u></span><span style="font-size:10.5px"><u> □ 不具有法人资格的专业服务机构</u></span><span
+                    style="font-size:10.5px"><u>所有制性质：国有</u></span><span style="font-size:10.5px"><u> □
+                        （控股/参股）民营</u></span><span style="font-size:10.5px"><u> □ 其他__________</u></span><!-- {{/if}} -->
+            </td>
+        </tr>
+        <!-- {{/each}} -->
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15.5px"><strong>诉讼请求</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span
+                    style="font-size:10.5px"><strong>（可完整表述诉讼请求；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>1.透支本金</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>截至</strong></span><span
+                    style="font-size:10.5px"><u>${principal_due_year} 年 ${principal_due_month} 月 ${principal_due_day}
+                        日止，尚欠本金 ${principal_amount} 元（人民币，下同；如为外币需特别注明）；</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>2.利息、罚息、复利、滞纳金、违约金、手续费等</strong></span>
+            </td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>截至 ${interest_penalty_due_year} 年
+                        ${interest_penalty_due_month} 月 ${interest_penalty_due_day} 日止，欠利息、罚息、复利、滞纳金、违约金、手续费等共计
+                        ${interest_penalty_total} 元</u></span><span style="font-size:10.5px"><u>自
+                        ${interest_penalty_after_year} 年 ${interest_penalty_after_month} 月 ${interest_penalty_after_day}
+                        日之后的利息、罚息、复利、滞纳金、违约金以及手续费等各项费用按照信用卡领用协议计算至实际清偿之日止</u></span><span
+                    style="font-size:10.5px"><strong>明细：${interest_penalty_detail}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>3.是否主张担保权利</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_security_right_yes}
+                        内容：${security_right_content}</u></span><span
+                    style="font-size:10.5px"><strong>${has_security_right_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>4.是否主张实现债权的费用</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_debt_cost_yes}
+                        费用明细：${debt_cost_detail}</u></span><span
+                    style="font-size:10.5px"><strong>${has_debt_cost_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>5.是否主张诉讼费用</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_litigation_cost_yes}</u></span><span
+                    style="font-size:10.5px"><strong>${has_litigation_cost_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>6.其他请求</strong></span></td>
+            <td colspan="1" rowspan="1">
+                <p><br /></p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>7.标的总额</strong></span></td>
+            <td colspan="1" rowspan="1">
+                <p><br /></p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15.5px"><strong>约定管辖和诉前保全</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>1.有无仲裁、法院管辖约定</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${jurisdiction_has_yes}
+                        合同条款及内容：${jurisdiction_clause_content}</u></span><span
+                    style="font-size:10.5px"><strong>${jurisdiction_has_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>2.是否已经诉前保全</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${preservation_yes} 保全法院：${preservation_court}
+                        保全时间：${preservation_date}</u></span><span
+                    style="font-size:10.5px"><u>保全案号：${preservation_case_number}</u></span><span
+                    style="font-size:10.5px"><u>${preservation_no}</u></span><span
+                    style="font-size:10.5px"><strong>（如申请诉讼保全，请另行提交诉讼保全申请及相关材料）</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15.5px"><strong>事实与理由</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span
+                    style="font-size:10.5px"><strong>（可完整表述纠纷涉及的事实与理由；为方便、准确梳理要点，相关内容请在下方要素式表格中填写）</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><strong>1.信用卡办理情况（信用卡卡号、信用卡登记权利人、办卡时间、办卡行等）</strong></span></td>
+            <td colspan="1" rowspan="1">${fact_creditcard_info}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>2.信用卡合约的主要约定</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>透支金额：${contract_credit_limit}</u></span><span
+                    style="font-size:10.5px"><u>利息、罚息、复利、滞纳金、违约金、手续费等的计算标准：${contract_fee_calculation_standard}</u></span><span
+                    style="font-size:10.5px"><u>违约责任：${contract_breach_liability}</u></span><span
+                    style="font-size:10.5px"><strong>解除条件：${contract_termination_condition}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>3.是否就信用卡合约主要条款进行提示注意</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${clause_disclosure_yes}
+                        提示说明的具体方式以及时间地点：${clause_disclosure_detail}</u></span><span
+                    style="font-size:10.5px"><strong>${clause_disclosure_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>4.被告逾期部分已还金额</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong> </strong></span><span
+                    style="font-size:10.5px"><u>${overdue_repaid_amount}元</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>5.被告逾期未还款金额</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>逾期时间：${overdue_time_desc}</u></span><span
+                    style="font-size:10.5px"><strong>截至 ${overdue_end_year} 年 ${overdue_end_month} 月 ${overdue_end_day}
+                        日，被告欠付信用卡本金 ${overdue_principal} 元 、利息 ${overdue_interest} 元 、罚息 ${overdue_penalty_interest}
+                        元、复利 ${overdue_compound_interest} 元、滞纳金 ${overdue_late_fee} 元、违约金 ${overdue_breach_amount} 元、手续费
+                        ${overdue_handling_fee} 元</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>6.是否向被告进行通知和催收</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${notice_collection_yes}
+                        具体情况：${notice_collection_detail}</u></span><span
+                    style="font-size:10.5px"><strong>${notice_collection_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>7.是否签订物的担保（抵押、质押）合同</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_collateral_contract_yes}
+                        签订时间：${collateral_contract_date}</u></span><span
+                    style="font-size:10.5px"><strong>${has_collateral_contract_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>8.担保人、担保物</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>担保人：${guarantor_name}</u></span><span
+                    style="font-size:10.5px"><strong>担保物：${collateral_description}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>9.是否最高额担保（抵押、质押）</strong></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><u>${has_max_amount_guarantee_yes}${has_max_amount_guarantee_no}</u></span><span
+                    style="font-size:10.5px"><u>担保债权的确定时间：${guarantee_determine_time}</u></span><span
+                    style="font-size:10.5px"><strong>担保额度：${guarantee_limit_amount}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>10.是否办理抵押、质押登记</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_registration_yes}
+                        正式登记${has_formal_registration}</u></span><span style="font-size:10.5px"><u>
+                        预告登记${has_preliminary_registration}</u></span><span
+                    style="font-size:10.5px"><strong>${has_registration_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>11.是否签订保证合同</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_guarantee_contract_yes}
+                        签订时间：${guarantee_contract_date} 保证人：${guarantor_name}
+                        主要内容：${guarantee_contract_content}</u></span><span
+                    style="font-size:10.5px"><strong>${has_guarantee_contract_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>12.保证方式</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${guarantee_method_general} </u></span><span
+                    style="font-size:10.5px"><strong>${guarantee_method_joint}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>13.其他担保方式</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${has_other_guarantee_yes}
+                        形式：${other_guarantee_type} 签订时间：${other_guarantee_date}</u></span><span
+                    style="font-size:10.5px"><strong>${has_other_guarantee_no}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>14.请求承担责任的依据</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>合同约定：${claim_contract_basis}</u></span><span
+                    style="font-size:10.5px"><strong>法律规定：${claim_legal_basis}</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>15.其他需要说明的内容（可另附页）</strong></span></td>
+            <td colspan="1" rowspan="1">
+                <p><br /></p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>16.证据清单（可另附页）</strong></span></td>
+            <td colspan="1" rowspan="1">
+                <p><br /></p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" rowspan="1"><span style="font-size:15.5px"><strong>对纠纷解决方式的意愿</strong></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><strong>是否了解调解作为非诉讼纠纷解决方式，能及时、高效、低成本、不伤和气地解决纠纷</strong></span></td>
+            <td colspan="1" rowspan="1"><span
+                    style="font-size:10.5px"><strong>${mediation_understand_yes}</strong></span><span
+                    style="font-size:10.5px"><u> ${mediation_understand_no}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>是否了解先行调解解决纠纷的好处</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>1. 立案后选择先行调解的，可以很快启动调解程序。如不同意调解，法院
+                        将依程序开庭审理案件，但可能需要经过较长一段时间的排期等待，且审理、执行周期相对较长。</u></span><span
+                    style="font-size:10.5px"><u>${mediation_benefit1_yes} ${mediation_benefit1_no}</u></span><span
+                    style="font-size:10.5px"><u>2.
+                        选择先行调解，调解成功且自动履行的免交诉讼费用，申请司法确认的不交纳诉讼费用，要求出具调解书的减半交纳诉讼费用。</u></span><span
+                    style="font-size:10.5px"><u>${mediation_benefit2_yes} ${mediation_benefit2_no}</u></span><span
+                    style="font-size:10.5px"><u>3.
+                        首次调解不成功，但仍有继续调解意愿的，可以选择更换调解组织和调解员再进行调解。调解无法达成一致意见的，法院将依程序排期开庭。</u></span><span
+                    style="font-size:10.5px"><u>${mediation_benefit3_yes} ${mediation_benefit3_no}</u></span><span
+                    style="font-size:10.5px"><u>4. 依照法律规定，调解具有保密性要求，调解过程不公开，调解协议未经当事人同意不得公开。</u></span><span
+                    style="font-size:10.5px"><u>${mediation_benefit4_yes} ${mediation_benefit4_no}</u></span><span
+                    style="font-size:10.5px"><u>5. 调解达成的协议具有法律效力，可以依照法律规定申请司法确认，具有强制执行效力。</u></span><span
+                    style="font-size:10.5px"><strong>${mediation_benefit5_yes}</strong></span><span
+                    style="font-size:10.5px"><u> ${mediation_benefit5_no}</u></span></td>
+        </tr>
+        <tr>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><strong>是否考虑先行调解</strong></span></td>
+            <td colspan="1" rowspan="1"><span style="font-size:10.5px"><u>${mediation_consider_yes}</u></span><span
+                    style="font-size:10.5px"><u>${mediation_consider_no}</u></span><span
+                    style="font-size:10.5px"><strong>${mediation_unsure}</strong></span><span
+                    style="font-size:10.5px"><u></u></span></td>
+        </tr>
+    </tbody>
+</table>
+
+<p style="text-align: right;">具状人（签字、盖章）： ${plaintiff_name}</p>
+<p style="text-align: right;">日期：${filing_date}</p>

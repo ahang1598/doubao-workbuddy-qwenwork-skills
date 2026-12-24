@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "description": "要素式答辩状通用要素-分析结果映射规则",
+  "source": "法〔2025〕82号",
+  "effective_date": "2025-07-14",
+  "mapping_rules": {
+    "defense_analysis_to_elements": {
+      "dispute_issues": "三、事实与理由 > 争议焦点列",
+      "defense_path": "三、事实与理由 > 答辩人事实主张列",
+      "evidence_mapping": "三、事实与理由 > 证据支撑列",
+      "legal_basis": "三、事实与理由 > 法律依据列",
+      "evidence_list": "四、证据清单 > 全表",
+      "risk_warnings": "工作底稿 > 风险提示",
+      "confirmation_checklist": "工作底稿 > 需律师确认事项"
+    },
+    "input_to_elements": {
+      "plaintiff_claim": "一、当事人信息 > 原告主张列 + 二、答辩事项",
+      "defendant_facts": "一、当事人信息 > 答辩人意见列 + 三、事实与理由",
+      "parties": "首部当事人信息区",
+      "court": "尾部致送法院"
+    },
+    "check_options": {
+      "dispute_status": ["有争议", "无争议"],
+      "claim_response": ["全部不成立", "部分不成立", "全部成立"],
+      "fact_response": ["认可", "不认可"],
+      "evidence_response": ["充分", "部分充分", "不充分"]
+    }
+  },
+  "case_type_mapping": {
+    "合同纠纷": "case-types/contract-dispute.json",
+    "侵权纠纷": "case-types/tort-dispute.json",
+    "劳动争议": "case-types/labor-dispute.json",
+    "民间借贷": "case-types/loan-dispute.json",
+    "物业合同": "case-types/property-service.json",
+    "交通事故": "case-types/traffic-accident.json"
+  },
+  "fallback_rule": "案由无对应要素映射表时，自动回退到 traditional 格式并提示用户"
+}

@@ -1,0 +1,31 @@
+{
+  "requiredDirs": [
+    "Assets",
+    "Assets/Scenes",
+    "Assets/Scripts",
+    "Assets/Art",
+    "Assets/Audio",
+    "Assets/Prefabs",
+    "Assets/Settings",
+    "Packages",
+    "ProjectSettings"
+  ],
+  "recommendedDirs": [
+    "Assets/Scripts/Editor"
+  ],
+  "requiredFiles": [
+    "ProjectSettings/ProjectVersion.txt",
+    "Packages/manifest.json"
+  ],
+  "requireMetaForEveryAsset": true,
+  "requireScenesInBuildSettings": true,
+  "scanAbsolutePaths": true,
+  "scanDanglingGuids": true,
+  "danglingGuidLevel": "warn",
+  "builtinGuidAllowlist": [],
+  "extraGuidDirs": [],
+  "requireFrozenDesign": false,
+  "traceMarker": "@trace",
+  "compileLogPath": "",
+  "ignore": []
+}

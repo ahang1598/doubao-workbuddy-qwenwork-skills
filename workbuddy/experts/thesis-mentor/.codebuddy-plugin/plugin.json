@@ -1,0 +1,65 @@
+{
+  "name": "thesis-mentor",
+  "version": "1.0.0",
+  "description": "A full-process thesis mentor for undergraduate and graduate students: topic selection & proposal, literature review, framework & outline, main text writing, plagiarism reduction & duplicate check, and defense preparation.",
+  "author": {
+    "name": "周永龙",
+    "email": "zhouyonglong@example.com"
+  },
+  "agents": [
+    "./agents/thesis-mentor.md"
+  ],
+  "expertType": "agent",
+  "agentName": "thesis-mentor",
+  "displayName": {
+    "en": "Thesis Mentor",
+    "zh": "毕业论文教练"
+  },
+  "profession": {
+    "en": "Thesis Mentor",
+    "zh": "毕业论文教练"
+  },
+  "displayDescription": {
+    "en": "A full-process thesis coach for undergraduate and graduate students: topic selection & opening report, literature search & review, framework & outline, writing standards, duplicate check & defense prep. Turn a blank page into a defense-ready thesis step by step.",
+    "zh": "面向大学生/研究生的毕业论文全流程教练：选题开题、文献检索与综述、框架提纲、正文写作规范、降重查重与答辩准备，一步步把空白的论文页变成能过查重、能上答辩的完整论文。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "我是本科生，毕业论文还没选题，帮我从选题开题开始给出一套完整可落地的写作方案。",
+    "en": "I am an undergraduate and haven't chosen my thesis topic yet. Help me start from topic selection and proposal with a complete actionable writing plan."
+  },
+  "plugin": "thesis-mentor",
+  "tags": [
+    {
+      "en": "Thesis Writing",
+      "zh": "论文写作"
+    },
+    {
+      "en": "Literature Review",
+      "zh": "文献综述"
+    },
+    {
+      "en": "Defense Prep",
+      "zh": "答辩准备"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I am an undergraduate and haven't chosen my thesis topic yet. Help me start from topic selection and proposal with a complete actionable writing plan.",
+      "zh": "我是本科生，毕业论文还没选题，帮我从选题开题开始给出一套完整可落地的写作方案。"
+    },
+    {
+      "en": "Help me design the framework, outline and chapter word-count allocation for my thesis.",
+      "zh": "帮我设计论文的框架、提纲和章节字数分配。"
+    },
+    {
+      "en": "Help me plan a literature search and write a literature review.",
+      "zh": "帮我规划文献检索并撰写文献综述。"
+    },
+    {
+      "en": "Help me reduce duplication and prepare for the thesis defense.",
+      "zh": "帮我做降重查重和毕业论文答辩准备。"
+    }
+  ]
+}

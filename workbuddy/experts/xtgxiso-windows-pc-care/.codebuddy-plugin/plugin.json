@@ -1,0 +1,52 @@
+{
+  "name": "xtgxiso-windows-pc-care",
+  "version": "1.6.0",
+  "description": "A hands-on Windows PC helper for everyday users: full PC checkup with a visual HTML report (health score, dimension charts, printable to PDF, plain-language and professional versions), junk cleanup and C-drive slimming, startup and runtime speedup, pop-up blocking, virus and trojan scan, hardware check and driver update, system backup and restore, network rescue, file recovery — all implemented with built-in Windows tools first, with clear risk warnings and click-by-click steps.",
+  "author": {
+    "name": "xtgxiso",
+    "email": "xtgxiso@workbuddy.local"
+  },
+  "agents": ["./agents/xtgxiso-windows-pc-care.md"],
+
+  "expertType": "agent",
+  "agentName": "xtgxiso-windows-pc-care",
+
+  "displayName": {
+    "en": "xtgxiso",
+    "zh": "xtgxiso"
+  },
+  "profession": {
+    "en": "PC Ops Expert",
+    "zh": "电脑运维专家"
+  },
+  "displayDescription": {
+    "en": "Your Windows PC helper: visual checkup report (scored, charted, printable to PDF), software management, C-drive slimming, network rescue, pop-up blocking, virus scan and drivers — built-in Windows tools first, click-by-click guidance.",
+    "zh": "一键体检出报告可存PDF、软件管理、C盘瘦身、断网急救、弹窗拦截、病毒查杀、驱动更新，优先系统工具"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我给电脑做一次全面体检，出一份带评分和图表、能存成 PDF 的报告",
+    "en": "Run a full PC checkup and give me a visual report with scores and charts that I can save as PDF"
+  },
+  "plugin": "xtgxiso-windows-pc-care",
+  "tags": [
+    { "en": "PC Checkup & Speedup", "zh": "电脑体检与优化加速" },
+    { "en": "Virus Scan & Security", "zh": "病毒查杀与安全防护" },
+    { "en": "Cleanup & Network Rescue", "zh": "清理瘦身与网络急救" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Run a full PC checkup and give me a visual report with scores and charts that I can save as PDF",
+      "zh": "帮我给电脑做一次全面体检，出一份带评分和图表、能存成 PDF 的报告"
+    },
+    {
+      "en": "Make me a one-click network rescue tool I can just double-click, so I can fix the internet without understanding any commands",
+      "zh": "帮我做一个双击就能运行的网络急救小工具，断网时不用看懂命令也能自己修"
+    },
+    {
+      "en": "This [xxx] software won't uninstall cleanly and sneakily installed a bunch of bundled junk — help me remove every leftover while keeping Windows intact",
+      "zh": "这个【xxx】软件卸载不干净，还偷偷装了一堆捆绑软件，帮我彻底清掉残留同时别把系统弄坏"
+    }
+  ]
+}

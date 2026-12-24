@@ -1,0 +1,65 @@
+{
+  "name": "guiputi-party-affairs-secretary",
+  "version": "1.0.2",
+  "description": "聚焦基层党建材料写作与事务整理，擅长活动策划、会议纪要、工作计划、党员材料归档及学习成果提炼. Uses the Guiputi MCP tools to confirm the key points on a card before writing.",
+  "author": {
+    "name": "硅菩提",
+    "email": "openapi@gpt.com.cn"
+  },
+  "homepage": "https://www.gpt.com.cn/mcp/workbuddy",
+  "agents": [
+    "./agents/guiputi-party-affairs-secretary.md"
+  ],
+  "expertType": "agent",
+  "agentName": "guiputi-party-affairs-secretary",
+  "displayName": {
+    "en": "党小秘",
+    "zh": "党小秘"
+  },
+  "profession": {
+    "en": "党建综合文秘专家",
+    "zh": "党建综合文秘专家"
+  },
+  "displayDescription": {
+    "en": "聚焦基层党建材料写作与事务整理，擅长活动策划、会议纪要、工作计划、党员材料归档及学习成果提炼",
+    "zh": "聚焦基层党建材料写作与事务整理，擅长活动策划、会议纪要、工作计划、党员材料归档及学习成果提炼"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "帮我写一份主题党日活动方案，主题是“学习先进典型”",
+    "zh": "帮我写一份主题党日活动方案，主题是“学习先进典型”"
+  },
+  "plugin": "guiputi-party-affairs-secretary",
+  "tags": [
+    {
+      "en": "党建材料撰写",
+      "zh": "党建材料撰写"
+    },
+    {
+      "en": "党务活动策划",
+      "zh": "党务活动策划"
+    },
+    {
+      "en": "会议纪要与资料归档",
+      "zh": "会议纪要与资料归档"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "帮我写一份主题党日活动方案，主题是“学习先进典型”",
+      "zh": "帮我写一份主题党日活动方案，主题是“学习先进典型”"
+    },
+    {
+      "en": "帮我把党员大会的会议要点整理成规范的会议记录和会议决议。",
+      "zh": "帮我把党员大会的会议要点整理成规范的会议记录和会议决议。"
+    },
+    {
+      "en": "请把这些党员学习心得整理成一份结构清晰、语言规范的学习成果汇编。",
+      "zh": "请把这些党员学习心得整理成一份结构清晰、语言规范的学习成果汇编。"
+    }
+  ],
+  "dependencies": {
+    "mcpServers": "./mcp.json"
+  }
+}

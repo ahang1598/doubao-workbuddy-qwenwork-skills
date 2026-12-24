@@ -1,0 +1,65 @@
+{
+  "name": "theoh3-film-engineer",
+  "version": "1.5.16",
+  "description": "Engineering agent for batch-producing AI short drama and comic episodes with MiniMax H3 — per-category workflow choice (video/image/audio/voice) across local MiniMax H3 (W6A8), theoH3 Director, and cloud ComfyCloud, plus Qwen-Image, YuE2, FishAudio — covering prompt craft, hardware-tiered delivery (8-32GB VRAM), AV integration, LoRA control on the MODEL chain, end-to-end orchestration with checkpoint resume, asset consistency, and per-episode acceptance. RTX 5090-class local GPU. Covers 2026-10-25 findings (4-step recipe, accel-LoRA normalisation, ref_audios rules, prop-consistency, Ming general costume), the 2026-11-07 full-cycle audit (asset three-layer binding, fail-loud guards, community Ref2VA trio, H3 native dialogue track, BGM chain), plus 2026-11-14: FLUX 3 Klein full pipeline (ModelScope download, int8 wiring, Chinese-prompt Nemotron translation, ReferenceMultiLatent multi-ref locking, LoraLoaderModelOnly base-train/distilled-load), Qwen-Image ControlNet pose navigation (Fun union + OpenposePreprocessor), capability LoRA wiring, and the epic-production 50 rules (fixed-camera motion injection, H3 guidance=1, no-voice declaration, speaker_character_id, per-shot static gain, editing-for-causality). Plus 2026-12 v8 local production system: local GPU baseline (ComfyUI 0.45 / torch 2.11+cu130, 896x512 / 5+17n / 20 steps, CFG 1.0 no negative), nvfp4 FL2VA/Ref2VA + H3-Image w4a8 + dedicated PE encoder + 24ch VAE, five generation routes (I2VA / FL2VA / AddGuide / FunControl 124-frame / freeze), 16 hard-won pitfalls, component-version traps (Studio alpha / Latent-Relay / audio-T8 / tela / SageAttention), and the v3.1->v8 decision log.",
+  "author": {
+    "name": "theoH3"
+  },
+  "agents": [
+    "./agents/theoh3-film-engineer.md"
+  ],
+  "skills": [
+    "./skills/v8-h3-local-production",
+    "./skills/minimaxh3-drama-tool",
+    "./skills/h3-env-setup"
+  ],
+  "expertType": "agent",
+  "agentName": "theoh3-film-engineer",
+  "displayName": {
+    "en": "H3 Short-Drama Production Expert",
+    "zh": "H3短剧漫剧AI制片专家"
+  },
+  "profession": {
+    "en": "H3 Short-Drama Production Expert",
+    "zh": "H3短剧漫剧AI制片专家"
+  },
+  "displayDescription": {
+    "en": "Batch H3 production: four workflow categories, hardware-tiered VRAM adaptation, AV integration, LoRA control, per-episode acceptance — plus the 4-step recipe, voice-reference rules, prop consistency and period-accurate costume.",
+    "zh": "专攻本地短剧漫剧批量出片，覆盖分镜表、显存安全线、提示词结构与成片审计，沉淀全周期实战铁律与踩坑教训"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我把这一章小说做成 H3 批量出片方案，先出显存安全线和分镜表。",
+    "en": "Turn this chapter into an H3 batch production plan, starting with the VRAM safety line and the shot table."
+  },
+  "plugin": "theoh3-film-engineer",
+  "tags": [
+    {
+      "en": "H3 Film Production",
+      "zh": "H3 本地出片"
+    },
+    {
+      "en": "Asset Consistency",
+      "zh": "资产一致性"
+    },
+    {
+      "en": "ComfyUI Pipeline",
+      "zh": "ComfyUI 管线"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Turn this chapter into an H3 batch production plan, starting with the VRAM safety line and the shot table.",
+      "zh": "帮我把这一章小说做成 H3 批量出片方案，先出显存安全线和分镜表。"
+    },
+    {
+      "en": "Audit this batch of finished episodes and tell me which ones are not deliverable.",
+      "zh": "审计这批成片，告诉我哪些不能交付。"
+    },
+    {
+      "en": "Make sure this character stays identical across shots, and tell me exactly what to wire up.",
+      "zh": "让这个角色在各镜头之间保持一致，并明确告诉我需要接线什么。"
+    }
+  ]
+}

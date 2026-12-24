@@ -1,0 +1,122 @@
+{
+  "_scene": "社交媒体方图 / Social square post",
+  "_usage": "1:1 方图，用于小红书、朋友圈、微博配图。竖版图发到这些平台会被裁，方图不会。标题要短（建议 4-8 字），重心居中、四周留白对称。背景由 local-txt2img 生成 bg.png 放到同目录；无背景图时删掉 background，改用 canvas_color。",
+  "output": "social-square.png",
+  "size": [
+    1080,
+    1080
+  ],
+  "canvas_color": "#12161C",
+  "keep_original": true,
+  "background": {
+    "image": "bg.png",
+    "fit": "cover",
+    "focus_x": 0.5,
+    "focus_y": 0.5
+  },
+  "elements": [
+    {
+      "type": "gradient",
+      "from": "#0A0D1200",
+      "to": "#0A0D12D9",
+      "direction": "vertical",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "id": "gradient-0"
+    },
+    {
+      "type": "rect",
+      "x": 0.5,
+      "y": 0.27,
+      "w": 0.3,
+      "h": 0.058,
+      "radius": 29,
+      "fill": "#7CE0D3",
+      "anchor": "mm",
+      "id": "rect-1"
+    },
+    {
+      "type": "text",
+      "text": "[标签]",
+      "x": 0.5,
+      "y": 0.27,
+      "w": 0.3,
+      "size": 28,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#0A2E2A",
+      "align": "center",
+      "letter_spacing": 4,
+      "id": "text-2",
+      "anchor": "mm"
+    },
+    {
+      "type": "text",
+      "text": "[主标题]",
+      "x": 0.5,
+      "y": 0.475,
+      "w": 0.84,
+      "max_width": 0.84,
+      "max_height": 0.2,
+      "size": 118,
+      "min_size": 68,
+      "font": "微软雅黑",
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "center",
+      "letter_spacing": 4,
+      "line_height": 1.25,
+      "shadow": {
+        "offset": 4,
+        "blur": 16,
+        "color": "#00000099"
+      },
+      "id": "title",
+      "anchor": "mm"
+    },
+    {
+      "type": "line",
+      "x": 0.42,
+      "y": 0.595,
+      "x2": 0.58,
+      "y2": 0.595,
+      "color": "#7CE0D3",
+      "width": 4,
+      "id": "line-4"
+    },
+    {
+      "type": "text",
+      "text": "[一句话副标题，说明这张图在讲什么]",
+      "x": 0.5,
+      "y": 0.645,
+      "w": 0.76,
+      "max_width": 0.76,
+      "size": 34,
+      "font": "微软雅黑",
+      "color": "#DCE6EA",
+      "align": "center",
+      "line_height": 1.6,
+      "id": "text-5",
+      "anchor": "mt"
+    },
+    {
+      "type": "text",
+      "text": "@[账号名]",
+      "x": 0.5,
+      "y": 0.905,
+      "w": 0.8,
+      "size": 26,
+      "font": "微软雅黑",
+      "color": "#8FA3AC",
+      "align": "center",
+      "letter_spacing": 2,
+      "id": "text-6",
+      "anchor": "mm"
+    }
+  ],
+  "dpi": 96
+}

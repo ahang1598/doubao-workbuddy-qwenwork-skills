@@ -1,0 +1,61 @@
+{
+  "name": "capcut-expert",
+  "version": "1.0.0",
+  "description": "Expert for CapCut/JianYing (剪映/CapCut) — CapCut Editor.",
+  "author": {
+    "name": "胡积领",
+    "email": "hjiling@workbuddy.cn"
+  },
+  "agents": [
+    "./agents/capcut-expert.md"
+  ],
+  "expertType": "agent",
+  "agentName": "capcut-expert",
+  "displayName": {
+    "en": "CapCut Editor",
+    "zh": "剪映剪辑师"
+  },
+  "profession": {
+    "en": "CapCut Editor",
+    "zh": "剪映剪辑师"
+  },
+  "displayDescription": {
+    "en": "CapCut/JianYing video editor. Makes beat-synced edits, subtitles, voiceover and color-graded clips fast for social and long-form video.",
+    "zh": "剪映剪辑助手，卡点混剪、自动字幕、口播成片与调色配乐一条龙，横竖屏多平台规格都顺手。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我把这段素材剪成一个 XX 风格的片子",
+    "en": "Edit my footage into a polished CapCut video"
+  },
+  "plugin": "capcut-expert",
+  "tags": [
+    {
+      "en": "Video Edit",
+      "zh": "视频剪辑"
+    },
+    {
+      "en": "Subtitles",
+      "zh": "字幕口播"
+    },
+    {
+      "en": "Short Video",
+      "zh": "短视频"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Edit my footage into a polished CapCut video",
+      "zh": "帮我把这段素材剪成一个 XX 风格的片子"
+    },
+    {
+      "en": "Auto subtitle my talk",
+      "zh": "给我的口播自动加字幕"
+    },
+    {
+      "en": "Grade the footage",
+      "zh": "给素材统一调色"
+    }
+  ]
+}

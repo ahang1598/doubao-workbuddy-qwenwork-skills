@@ -1,0 +1,140 @@
+# optimization_manifest.yaml
+# issue_extract_gen 优化清单
+
+skill_name: issue_extract_gen
+optimizer_version: 4.0.0-core
+optimized_at: 2026-03-16
+
+# 四维分诊结果
+intent: clear
+legal_risk: high
+dependency: referenced
+script_signals: weak
+
+# 执行的分析器
+analyzers_run:
+  - IntentAnalyzer
+  - UXAnalyzer
+  - ImplAnalyzer
+  - LegalAnalyzer
+
+# 补读文件（无）
+supplementary_reads: []
+
+# 诊断发现
+findings:
+  - id: INT-01
+    category: intent
+    severity: info
+    confidence: 0.95
+    title: 核心目标清晰
+    evidence: 技能明确界定为"争议焦点自动提炼"，适用场景和不适用场景清晰
+    recommendation: 无需修改
+
+  - id: UX-01
+    category: ux
+    severity: medium
+    confidence: 0.90
+    title: 输入格式使用JSON
+    evidence: 输入规范章节使用JSON格式定义必需/推荐/可选输入
+    recommendation: 转换为清单格式，符合用户交互规范
+
+  - id: UX-02
+    category: ux
+    severity: medium
+    confidence: 0.85
+    title: 缺少输入验证机制
+    evidence: 输入规范章节未包含验证规则和降级策略
+    recommendation: 新增输入验证清单与降级策略
+
+  - id: UX-03
+    category: ux
+    severity: low
+    confidence: 0.82
+    title: 管辖范围未声明
+    evidence: 技能涉及法律判断但未声明适用地域和程序
+    recommendation: 新增管辖范围声明章节
+
+  - id: IMP-01
+    category: implementation
+    severity: info
+    confidence: 0.88
+    title: 依赖关系明确
+    evidence: 技能明确引用上游技能（fact-timeline-cite、case-graph-gen等）
+    recommendation: 无需修改，依赖声明完整
+
+  - id: LEG-01
+    category: legal
+    severity: high
+    confidence: 0.92
+    title: 审判原则缺少法律依据
+    evidence: 四大审判原则未引用具体法条
+    recommendation: 为每个审判原则添加法律依据引用
+
+  - id: LEG-02
+    category: legal
+    severity: high
+    confidence: 0.90
+    title: 举证责任规则缺少法律依据
+    evidence: 举证责任分配规则未引用具体法条
+    recommendation: 添加《民事诉讼法》及司法解释依据
+
+  - id: LEG-03
+    category: legal
+    severity: medium
+    confidence: 0.85
+    title: 缺少局限性说明
+    evidence: 高风险法律技能未明确能力局限
+    recommendation: 新增局限性说明章节
+
+  - id: LEG-04
+    category: legal
+    severity: medium
+    confidence: 0.88
+    title: 缺少律师复核提示
+    evidence: 涉及重大法律判断但未提示需律师复核的情形
+    recommendation: 新增需律师复核的情形清单
+
+# 脚本化候选（置信度未达阈值）
+script_candidates:
+  - type: D3_rule_evaluation
+    confidence: 0.65
+    source: 争议焦点优先级判断规则
+    recommended_action: record_only
+  - type: D3_rule_evaluation
+    confidence: 0.62
+    source: 举证责任分配规则
+    recommended_action: record_only
+
+# 实质性法律变更标记
+substantive_legal_change: false
+
+# 是否需要人工复核
+requires_human_review: true
+
+# 输出文件列表
+output_files:
+  - SKILL.md
+  - CHANGELOG.md
+  - optimization_manifest.yaml
+
+# 优化摘要
+optimization_summary:
+  structure_changes:
+    - 新增管辖范围声明
+    - 新增输入验证与降级策略
+    - 新增局限性说明
+    - 新增需律师复核的情形
+  format_changes:
+    - 将JSON格式输入转换为清单格式
+  legal_updates:
+    - 为四大审判原则添加法律依据
+    - 为举证责任分配规则添加法律依据
+    - 为特殊举证规则添加法律依据
+    - 添加法条时效提示
+  risk_enhancements:
+    - 为高风险步骤添加[高风险]标记
+    - 为举证责任分配添加风险提示
+  dependency_notes:
+    - 技能引用上游技能，依赖声明完整
+    - 输出供下游技能使用，协作关系清晰

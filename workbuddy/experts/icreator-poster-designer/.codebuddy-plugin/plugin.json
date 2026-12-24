@@ -1,0 +1,65 @@
+{
+  "name": "icreator-poster-designer",
+  "version": "1.12.2",
+  "description": "Designs share-ready posters across seven common scenarios. Creates images on device on an Intel AI PC; other computers can use a cloud model with the user's consent.",
+  "author": {
+    "name": "Zhenyang Liu - Intel"
+  },
+  "agents": [
+    "./agents/icreator-poster-designer.md"
+  ],
+  "skills": [
+    "./skills/local-txt2img",
+    "./skills/poster-compose",
+    "./skills/model-switcher"
+  ],
+  "expertType": "agent",
+  "agentName": "icreator-poster-designer",
+  "displayName": {
+    "en": "Poster Designer·Hybrid",
+    "zh": "海报设计师·Hybrid"
+  },
+  "profession": {
+    "en": "Poster Designer·Hybrid",
+    "zh": "海报设计师·Hybrid"
+  },
+  "displayDescription": {
+    "en": "Design posters across seven common scenarios: visual concept, palette and type pairing, then compose copy and supplied assets into share-ready PNG files. On an Intel AI PC, images are created locally on device; on other computers a cloud model can be used with your consent (consumes tokens).",
+    "zh": "按主题与文案完成海报视觉构思、配色字体与排版合成，覆盖七类常见场景，输出可直接分享的 PNG。在 Intel AI PC 上于本机生成配图；其他电脑经你同意后可改用云端模型生成（消耗 token）。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我设计一张海报，先确认主题、尺寸和用途",
+    "en": "Design a poster for me — start by confirming the theme, size and purpose"
+  },
+  "plugin": "icreator-poster-designer",
+  "tags": [
+    {
+      "en": "Poster",
+      "zh": "海报"
+    },
+    {
+      "en": "Layout",
+      "zh": "版式设计"
+    },
+    {
+      "en": "Local Art",
+      "zh": "本地绘图"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我设计一张海报，先确认主题、尺寸和用途",
+      "en": "Design a poster for me — start by confirming the theme, size and purpose"
+    },
+    {
+      "zh": "帮我做一张小红书方图，主题自定",
+      "en": "Make a square social post for me"
+    },
+    {
+      "zh": "帮我做一张招聘海报，含 Logo 与二维码",
+      "en": "Make a recruiting poster with logo and QR code"
+    }
+  ]
+}

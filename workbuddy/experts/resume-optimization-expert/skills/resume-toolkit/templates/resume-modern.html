@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简历 - Modern 模板</title>
+<style>
+  :root {
+    --accent: #2563eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    background: #f3f4f6;
+    line-height: 1.6;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 16mm 16mm 18mm;
+  }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 18px; }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 1px; }
+  .headline { color: var(--accent); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .contact { font-size: 12.5px; color: var(--muted); }
+  .contact span { margin-right: 14px; }
+  h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 5px;
+    margin: 22px 0 12px;
+  }
+  .item { margin-bottom: 14px; page-break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .item-title { font-size: 14.5px; font-weight: 600; }
+  .item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .item-date { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  ul { margin: 6px 0 0; padding-left: 18px; }
+  li { font-size: 13px; margin-bottom: 4px; }
+  .summary { font-size: 13px; }
+  .skills { font-size: 13px; }
+  .skills div { margin-bottom: 4px; }
+  .skills b { color: var(--text); }
+  @media print {
+    body { background: #fff; }
+    .page { width: auto; min-height: auto; margin: 0; padding: 12mm 14mm; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>张三</h1>
+    <div class="headline">整车控制器（VCU）工程师 · 5 年新能源商用车电控开发经验</div>
+    <div class="contact">
+      <span>138-0000-0000</span>
+      <span>zhangsan@example.com</span>
+      <span>西安 / 可接受出差</span>
+      <span>GitHub: github.com/zhangsan</span>
+    </div>
+  </header>
+
+  <h2>个人简介</h2>
+  <p class="summary">
+    主导 3 个纯电商用车项目的 VCU 控制策略开发，覆盖上下电、转矩协调与能量回收；累计输出 240+ 条 HIL 测试用例，拦截 11 个重大缺陷，量产车型故障率下降 30%。
+  </p>
+
+  <h2>工作经历</h2>
+
+  <div class="item">
+    <div class="item-head">
+      <div>
+        <div class="item-title">某某汽车集团 — 电控系统工程师</div>
+        <div class="item-sub">整车控制器（VCU）软件开发 · 系统组</div>
+      </div>
+      <div class="item-date">2021.03 - 至今</div>
+    </div>
+    <ul>
+      <li>主导 2 款纯电轻卡 VCU 上下电与驱动转矩协调策略开发，按期完成 SOP，量产 1.2 万台。</li>
+      <li>重构能量回收标定流程，将标定周期从 15 天缩短至 9 天，整车能耗下降 8%。</li>
+      <li>设计并执行 240 条 HIL 测试用例，Pass 率 98.7%，拦截 11 个重大缺陷。</li>
+      <li>牵头建立 VCU 故障诊断知识库（SPN/FMI/UDS），现场故障平均闭环时间由 5 天降至 1.8 天。</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <div>
+        <div class="item-title">某某科技有限公司 — 嵌入式软件工程师</div>
+        <div class="item-sub">BMS 从控模块软件</div>
+      </div>
+      <div class="item-date">2019.07 - 2021.02</div>
+    </div>
+    <ul>
+      <li>完成 BMS 从控模块 SOC 估计算法实现与标定，估算误差由 5% 收敛至 2.5%。</li>
+      <li>推动 CAN 通信协议标准化，联调问题定位时间缩短 40%。</li>
+    </ul>
+  </div>
+
+  <h2>项目经验</h2>
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">智能底盘域控制器预研项目</div>
+      <div class="item-date">2024.05 - 至今</div>
+    </div>
+    <ul>
+      <li>负责主控 + 区域控制架构方案设计与技术路线规划，输出 3 版方案对比与成本评估报告。</li>
+    </ul>
+  </div>
+
+  <h2>教育背景</h2>
+  <div class="item">
+    <div class="item-head">
+      <div>
+        <div class="item-title">某某大学 — 车辆工程（硕士）</div>
+      </div>
+      <div class="item-date">2016.09 - 2019.06</div>
+    </div>
+  </div>
+
+  <h2>技能</h2>
+  <div class="skills">
+    <div><b>专业：</b>VCU 控制策略、MATLAB/Simulink 建模、HIL 测试、UDS 诊断（ISO 14229）、ISO 26262 功能安全</div>
+    <div><b>工具：</b>CANoe / CANape、Simulink、Python、Git、Vector 工具链</div>
+    <div><b>语言：</b>中文（母语）、英语（CET-6，可阅读英文技术文档）</div>
+  </div>
+
+</div>
+</body>
+</html>

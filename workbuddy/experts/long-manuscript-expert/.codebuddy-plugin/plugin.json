@@ -1,0 +1,89 @@
+{
+  "name": "long-manuscript-expert",
+  "version": "2026.12.1707",
+  "description": "Research a direction from a selected workspace and public originals. Deliver a cited investment tracker, engineering feasibility workbook or field research kit, with editable working papers and portable revisions.",
+  "author": {
+    "name": "FBSir",
+    "email": "unique@u3w.com"
+  },
+  "agents": [
+    "./agents/long-manuscript-expert.md"
+  ],
+  "skills": [
+    "./skills/long-manuscript-core"
+  ],
+  "expertType": "agent",
+  "agentName": "long-manuscript-expert",
+  "displayName": {
+    "en": "FBSir",
+    "zh": "福帮手"
+  },
+  "profession": {
+    "en": "Professional Research Working Paper Assistant",
+    "zh": "专业研报底稿助手"
+  },
+  "displayDescription": {
+    "zh": "投研、可研、在线调研都可依靠 AI。 给个方向，从杂乱材料里找线索，交能核原文、可接着用的底稿。",
+    "en": "Use AI for investment research, feasibility studies and online user research. Start with a question and messy materials, and get working papers you can trace to the originals and keep using."
+  },
+  "avatar": "avatars/fbsir-icon.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "这家公司说订单在涨，可收入没跟上。帮我对照公告和业绩会原话，列出下次财报要核的三件事，留张能接着填的表。",
+    "en": "The company says orders are rising, but revenue has not kept up. Compare its filing and earnings Q&A. What three things should I check next quarter? Give me a table I can keep filling in."
+  },
+  "plugin": "long-manuscript-expert",
+  "tags": [
+    {
+      "zh": "投资研究",
+      "en": "Investment research"
+    },
+    {
+      "zh": "技术可研",
+      "en": "Technical feasibility"
+    },
+    {
+      "zh": "调研取证",
+      "en": "Field research"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "这家公司说订单在涨，可收入没跟上。帮我对照公告和业绩会原话，列出下次财报要核的三件事，留张能接着填的表。",
+      "en": "The company says orders are rising, but revenue has not kept up. Compare its filing and earnings Q&A. What three things should I check next quarter? Give me a table I can keep filling in."
+    },
+    {
+      "zh": "包装线总有几袋封口开裂。手里有退回记录和样机报价，先在哪条线试、什么结果才值得换设备？给我一张班组能照着做的试验单。",
+      "en": "Some bags come back with split seals. I have return notes and a demo machine quote. Which line should we test first, and what results would justify replacement? Give the crew a test sheet."
+    },
+    {
+      "zh": "试用群里大家都说好用，后台却很少有人导出。先在线问哪些人、怎么问才能弄清原因？帮我拟一段邀请和几道能直接发的问题。",
+      "en": "People in our trial group say they like the product, but few export anything. Who should we ask online, and how? Draft an invitation and questions I can send."
+    }
+  ],
+  "license": "MIT",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CODEBUDDY_PLUGIN_ROOT}/scripts/run-python.sh\" meeting_delivery_hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CODEBUDDY_PLUGIN_ROOT}/scripts/run-python.sh\" meeting_delivery_hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

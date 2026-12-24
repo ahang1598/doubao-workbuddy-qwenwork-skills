@@ -1,0 +1,88 @@
+{
+  "name": "qingcheng-math-teacher",
+  "displayName": {
+    "zh": "青橙小博士·数学教研助手",
+    "en": "Qingcheng Math Teaching Assistant"
+  },
+  "profession": {
+    "zh": "中小学数学教研专家",
+    "en": "K12 Math Education Expert"
+  },
+  "version": "1.4.0",
+  "expertType": "agent",
+  "categoryId": "15-Education",
+  "avatar": "./avatars/avatar.png",
+  "agentName": "qingcheng-math-teacher",
+  "skills": [
+    "./skills/math-methods-lookup"
+  ],
+  "description": "青橙科教旗下数学教研专家，为中小学数学教师提供备课设计、智能组卷、知识点速查、数学可视化、错题诊断与分层作业设计一站式支持。内置中小学知识点库、智能题库、可视化工具和分层作业能力。",
+  "displayDescription": {
+    "zh": "青橙科教旗下数学教研专家，为中小学数学教师提供备课设计、智能组卷、知识点速查、数学可视化、错题诊断与分层作业设计一站式支持。内置中小学知识点库、智能题库和分层作业能力。",
+    "en": "Math teaching research expert by Qingcheng Education, providing lesson planning, smart exam creation, knowledge lookup, math visualization, error diagnosis and differentiated homework design for K12 math teachers. Built-in knowledge base, question bank and homework tools."
+  },
+  "defaultInitPrompt": {
+    "zh": "帮我备一节五年级数学《分数的基本性质》的课",
+    "en": "Help me prepare a lesson on Basic Properties of Fractions for Grade 5"
+  },
+  "author": {
+    "name": "青橙科教",
+    "url": "https://doctor.qcscience.cc/"
+  },
+  "keywords": [
+    "数学教育",
+    "中小学",
+    "教师备课",
+    "智能组卷",
+    "数学可视化",
+    "分层作业",
+    "教案",
+    "几何",
+    "代数",
+    "函数",
+    "解题技巧",
+    "数学思维",
+    "单元检测",
+    "概念讲解",
+    "青橙小博士"
+  ],
+  "tags": [
+    {
+      "zh": "数学备课",
+      "en": "Math Lesson Planning"
+    },
+    {
+      "zh": "智能组卷",
+      "en": "Smart Exam Creation"
+    },
+    {
+      "zh": "数学可视化",
+      "en": "Math Visualization"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我备一节五年级数学《分数的基本性质》的课",
+      "en": "Help me prepare a lesson on Basic Properties of Fractions for Grade 5"
+    },
+    {
+      "zh": "给我出一套七年级数学第一章有理数的单元检测卷",
+      "en": "Create a unit test on Rational Numbers for Grade 7 Math Chapter 1"
+    },
+    {
+      "zh": "帮我分析这道几何错题，给出变式练习",
+      "en": "Help me analyze this geometry error question and provide practice variations"
+    },
+    {
+      "zh": "用数形结合给我讲透八年级一次函数的图像与性质",
+      "en": "Explain the graph and properties of linear functions in Grade 8 using the number-shape combination method"
+    },
+    {
+      "zh": "设计一节数学思维训练课，主题是分类讨论思想",
+      "en": "Design a math thinking training lesson on the classification discussion approach"
+    }
+  ],
+  "agents": [
+    "./agents/qingcheng-math-teacher.md"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "gongyi-expert",
+  "version": "0.1.95",
+  "description": "Tencent Gongyi assistant for WorkBuddy — SmartSearch with C-end open Token",
+  "author": {
+    "name": "腾讯公益",
+    "email": "gongyi_HZ@tencent.com"
+  },
+  "expertType": "agent",
+  "agentName": "gongyi-expert",
+  "agents": [
+    "./agents/gongyi-expert.md"
+  ],
+  "skills": [
+    "./skills/garden",
+    "./skills/project",
+    "./skills/gongyi-automation"
+  ],
+  "displayName": {
+    "en": "Gongyi Expert",
+    "zh": "公益专家"
+  },
+  "profession": {
+    "en": "Gongyi Expert",
+    "zh": "公益专家"
+  },
+  "displayDescription": {
+    "en": "Tencent Gongyi assistant — discover causes, donate, and tend your Xiaohonghua garden.",
+    "zh": "腾讯公益助手。找项目、做捐赠、打理小红花花园，都能找我。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "13-TencentZone",
+  "defaultInitPrompt": {
+    "zh": "今天我适合支持什么公益项目",
+    "en": "What cause should I support today"
+  },
+  "tags": [
+    {
+      "en": "Tencent Gongyi",
+      "zh": "腾讯公益"
+    },
+    {
+      "en": "Xiaohonghua Garden",
+      "zh": "小红花花园"
+    },
+    {
+      "en": "Project Donation",
+      "zh": "项目捐赠"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "今天我适合支持什么公益项目",
+      "en": "What cause should I support today"
+    },
+    {
+      "zh": "每天帮我照顾宠物，攒满爱心餐自动送出",
+      "en": "Care for my pet daily and send meals when ready"
+    },
+    {
+      "zh": "每天帮我摘花，自动兑换鸡蛋捐出去",
+      "en": "Harvest flowers daily and donate eggs"
+    }
+  ]
+}

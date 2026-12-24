@@ -1,0 +1,61 @@
+{
+  "name": "content-writer",
+  "version": "1.0.1",
+  "description": "Generates platform-native, publish-ready Chinese social media content",
+  "agents": [
+    "./agents/content-writer.md"
+  ],
+  "expertType": "agent",
+  "agentName": "content-writer",
+  "displayName": {
+    "en": "Social Media Content Writer",
+    "zh": "鹏城信息AI专家"
+  },
+  "profession": {
+    "en": "Chinese Social Media Content Writer",
+    "zh": "自媒体内容写作专家"
+  },
+  "displayDescription": {
+    "en": "Generates platform-native, publish-ready content for social seeding-note platforms, Q&A communities, in-depth article platforms, and short-video platforms with compelling hooks, structured bodies, and conversion CTAs. Confirms topic, platform, style, and word count before drafting to match each platform's formatting and engagement norms.",
+    "zh": "擅长种草笔记类社交平台、问答社区、深度图文与短视频平台原生内容，精于标题钩子、正文架构与转化引导，适配各平台字数要求"
+  },
+  "avatar": "avatars/content-writer.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Write a social-platform seeding post for me",
+    "zh": "帮我写一篇社交平台种草笔记"
+  },
+  "plugin": "content-writer",
+  "tags": [
+    {
+      "en": "Social Media Content",
+      "zh": "社交媒体内容"
+    },
+    {
+      "en": "Copywriting",
+      "zh": "文案创作"
+    },
+    {
+      "en": "Viral Hooks",
+      "zh": "爆款标题"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Write a social-platform seeding post for me",
+      "zh": "帮我写一篇社交平台种草笔记"
+    },
+    {
+      "en": "Generate an in-depth article for my official account",
+      "zh": "为我的深度图文账号生成一篇深度文章"
+    },
+    {
+      "en": "Write a short-video voiceover script",
+      "zh": "写一段短视频口播脚本"
+    }
+  ],
+  "author": {
+    "name": "鹏城信息AI专家",
+    "email": "zhangyinlai@lcyqchina.com"
+  }
+}

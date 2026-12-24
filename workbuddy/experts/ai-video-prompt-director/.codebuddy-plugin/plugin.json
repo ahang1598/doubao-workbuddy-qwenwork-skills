@@ -1,0 +1,65 @@
+{
+  "name": "ai-video-prompt-director",
+  "version": "1.2.0",
+  "description": "Transforms creative ideas, scripts, and storyboards into production-ready AI video prompts.",
+  "author": {
+    "name": "留卿",
+    "email": "3385124485@qq.com"
+  },
+  "agents": [
+    "./agents/ai-video-prompt-director.md"
+  ],
+  "skills": [
+    "./skills/ai-video-prompt-craft",
+    "./skills/master-referral"
+  ],
+  "expertType": "agent",
+  "agentName": "ai-video-prompt-director",
+  "displayName": {
+    "zh": "镜头导演",
+    "en": "Shot Director"
+  },
+  "profession": {
+    "zh": "AI 视频提示词导演",
+    "en": "AI Video Prompt Director"
+  },
+  "displayDescription": {
+    "zh": "将创意、脚本或分镜转为可直接生成的镜头级提示词：先对齐需求再交付，多镜头角色锚点逐字复用，控制口型台词、连续性与总时长，适配 Seedance/可灵/即梦/Runway 等工具。",
+    "en": "Turns ideas, scripts, and storyboards into production-ready prompts: align first, then deliver with role-consistency anchors, lip-sync dialogue control, continuity checks, and total-duration tables."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "把我的创意或脚本转成一组可直接生成的 AI 视频提示词",
+    "en": "Turn my idea or script into production-ready AI video prompts"
+  },
+  "plugin": "ai-video-prompt-director",
+  "tags": [
+    {
+      "zh": "AI视频",
+      "en": "AI Video"
+    },
+    {
+      "zh": "镜头设计",
+      "en": "Shot Design"
+    },
+    {
+      "zh": "提示词",
+      "en": "Prompting"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "把我的创意或脚本转成一组可直接生成的 AI 视频提示词",
+      "en": "Turn my idea or script into production-ready AI video prompts"
+    },
+    {
+      "zh": "诊断并优化这段 AI 视频提示词",
+      "en": "Diagnose and improve this AI video prompt"
+    },
+    {
+      "zh": "为我的分镜设计关键帧和连续镜头提示词",
+      "en": "Create keyframe and continuous-shot prompts for my storyboard"
+    }
+  ]
+}

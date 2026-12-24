@@ -1,0 +1,679 @@
+/* 交易流水分析报告 · 样式表（transaction-report-style.css）
+ * 用途：生成 HTML 报告时，由 LLM 读取本文件全文并内联写入报告 <head> 的 <style> 标签，不得外链。
+ * 色板：壳层色取自 ../../../civil-litigation/references/html-output-style-spec.md §2.1（暖纸白底 / 墨色文字）；
+ *       语义色用于信息编码（置信度、风险、影响等级），所有标签均带文字，去色后仍可辨。
+ * 约束：本文件不得出现 "</style" 字样。
+ */
+
+:root {
+  --page-bg: #f7f7f3;   /* 页面底色（DESIGN: page-background） */
+  --paper: #faf9f5;     /* 纸面块（DESIGN: paper） */
+  --white: #ffffff;
+  --n-50: #f7f7f2;
+  --n-100: #efefe8;
+  --n-200: #e3e3dc;
+  --n-300: #d0d0c9;
+  --n-500: #898985;
+  --n-700: #565653;
+  --muted: #4e4d49;
+  --ink: #141413;
+  --stroke-neutral: rgb(41 41 41 / 0.1);
+  --stroke-strong: rgb(41 41 41 / 0.17);
+  --ok: #1e8449;
+  --ok-bg: #e7f2ed;
+  --warn: #f79009;
+  --warn-bg: #fffaeb;
+  --warn-text: #b9770e;
+  --danger: #922b21;
+  --danger-line: #d92d20;
+  --danger-bg: #fef3f2;
+  --font-serif: "Noto Serif SC", "Songti SC", "宋体", serif;
+  --font-sans: Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 20mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 32px;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+body > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section,
+header.report-header,
+footer.report-footer {
+  margin-bottom: 32px;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  border-bottom: 2px solid var(--ink);
+}
+
+h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul,
+ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+th {
+  padding: 8px 12px;
+  background: var(--n-100);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid var(--n-200);
+}
+
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--n-200);
+  vertical-align: top;
+}
+
+td.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tr.risk-row-high td {
+  background: var(--danger-bg);
+}
+
+/* ===== 报告头 ===== */
+.report-header {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.confidential-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 11px;
+  color: var(--n-500);
+}
+
+/* ===== 结论摘要 ===== */
+.executive-summary {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--stroke-neutral);
+  border-radius: 8px;
+}
+
+.conclusion-headline {
+  margin: 12px 0 16px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.key-findings-brief {
+  display: grid;
+  gap: 8px;
+}
+
+.kf-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  background: var(--n-50);
+  border-left: 5px solid var(--ink);
+  border-radius: 0 4px 4px 0;
+}
+
+.impact-tag,
+.impact-badge,
+.risk-badge,
+.severity-badge,
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.impact-critical {
+  border-left-color: var(--danger-line);
+}
+
+.impact-significant {
+  border-left-color: var(--warn);
+}
+
+.impact-noteworthy {
+  border-left-color: var(--ink);
+}
+
+.impact-critical > .impact-tag,
+.impact-critical > .impact-badge,
+.finding-card.impact-critical .impact-badge {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.impact-significant > .impact-tag,
+.impact-significant > .impact-badge,
+.finding-card.impact-significant .impact-badge {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.impact-noteworthy > .impact-tag,
+.impact-noteworthy > .impact-badge,
+.finding-card.impact-noteworthy .impact-badge {
+  background: var(--n-100);
+  color: var(--ink);
+}
+
+.strategic-recommendation {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--n-50);
+  border-left: 2px solid var(--ink);
+  border-radius: 0 4px 4px 0;
+}
+
+/* ===== 数据快照 ===== */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--stroke-neutral);
+  border-radius: 8px;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--n-700);
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card.inflow .stat-value {
+  color: var(--ok);
+}
+
+.stat-card.outflow .stat-value {
+  color: var(--danger);
+}
+
+.snapshot-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.meta-label {
+  margin-right: 8px;
+  color: var(--n-500);
+}
+
+.risk-badge.risk-l1 {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.risk-badge.risk-l2 {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.risk-badge.risk-l3 {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ===== 核心发现 ===== */
+.page-break-before {
+  break-before: page;
+}
+
+.finding-card {
+  margin-bottom: 16px;
+  background: var(--white);
+  border: 1px solid var(--stroke-neutral);
+  border-left: 5px solid var(--ink);
+  border-radius: 8px;
+  break-inside: avoid;
+}
+
+.finding-card.impact-critical {
+  border-top: 3px solid var(--danger-line);
+}
+
+.finding-card.impact-significant {
+  border-top: 3px solid var(--warn);
+}
+
+.finding-card.impact-noteworthy {
+  border-top: 3px solid var(--ink);
+}
+
+.finding-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 16px 20px 0;
+}
+
+.finding-body {
+  padding: 12px 20px 20px;
+}
+
+.finding-body > div {
+  margin-top: 16px;
+}
+
+.finding-data-points {
+  padding: 16px;
+  background: var(--n-50);
+  border-radius: 8px;
+}
+
+.data-points-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dp-item {
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--stroke-neutral);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.dp-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-label {
+  display: block;
+  font-size: 11px;
+  color: var(--n-700);
+}
+
+.evidence-ref {
+  margin: 0;
+  font-size: 12px;
+  color: var(--n-700);
+}
+
+.legal-citation {
+  padding: 12px 16px;
+  background: var(--n-50);
+  border-radius: 8px;
+}
+
+.law-ref {
+  display: block;
+  font-weight: 600;
+}
+
+.law-gist {
+  display: block;
+  color: var(--n-700);
+}
+
+.legal-application {
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--ink);
+}
+
+.finding-counter {
+  padding: 16px;
+  background: var(--danger-bg);
+  border: 1px dashed var(--danger-line);
+  border-radius: 8px;
+}
+
+.counter-response {
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--ok-bg);
+  border-radius: 8px;
+}
+
+.finding-action {
+  padding: 12px 16px;
+  background: var(--n-50);
+  border-left: 2px solid var(--ink);
+  border-radius: 0 4px 4px 0;
+}
+
+/* ===== 资金流向拓扑 ===== */
+.flow-diagram-container {
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--stroke-neutral);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.mermaid {
+  text-align: center;
+}
+
+/* ===== 表格区通用 ===== */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid var(--stroke-neutral);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.table-container table {
+  font-size: 13px;
+}
+
+.table-container th:first-child,
+.table-container td:first-child {
+  padding-left: 16px;
+}
+
+.confidence {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.confidence-high,
+.direction-in {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.confidence-medium {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.confidence-low,
+.direction-out {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+tr.confidence-medium td {
+  background: #fffaeb;
+}
+
+tr.confidence-low td {
+  background: #fef3f2;
+}
+
+.risk-signal {
+  color: var(--warn-text);
+  font-weight: 700;
+}
+
+.risk-high {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.risk-medium {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.risk-low {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.anomaly-severity-critical {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.severity-badge.severity-l3 {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.severity-badge.severity-l2 {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.severity-badge.severity-l1 {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+/* ===== 证据附件 ===== */
+.appendix-section {
+  margin-bottom: 24px;
+}
+
+.row-num {
+  color: var(--n-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.remark {
+  color: var(--n-700);
+}
+
+.tag {
+  background: var(--n-100);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.legal-element {
+  font-weight: 600;
+}
+
+/* ===== 分析限制与敏感度 ===== */
+.limitations {
+  padding: 20px 24px;
+  background: var(--n-50);
+  border: 1px solid var(--stroke-neutral);
+  border-radius: 8px;
+}
+
+.completeness-bar {
+  height: 8px;
+  background: var(--n-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--ok);
+}
+
+.bar-label {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--n-700);
+}
+
+.checklist-table td:first-child {
+  width: 40%;
+  font-weight: 600;
+}
+
+/* ===== 页脚与治理 ===== */
+.report-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--n-200);
+  font-size: 11px;
+  color: var(--n-500);
+}
+
+.disclaimer {
+  padding: 12px 16px;
+  background: var(--warn-bg);
+  border-left: 2px solid var(--warn);
+  border-radius: 0 4px 4px 0;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ===== 降级变体 ===== */
+.degraded-notice {
+  padding: 16px 20px;
+  background: var(--n-50);
+  border: 1px dashed var(--n-300);
+  border-radius: 8px;
+}
+
+.degraded-guidance ul {
+  margin-bottom: 0;
+}
+
+/* ===== 打印 ===== */
+@media print {
+  body {
+    padding: 0;
+    background: var(--white);
+    font-size: 14px;
+  }
+
+  body > * {
+    max-width: none;
+  }
+
+  table,
+  .finding-card,
+  .stat-card,
+  .dp-item,
+  .disclaimer {
+    break-inside: avoid;
+  }
+
+  .flow-diagram-container {
+    overflow: visible;
+  }
+
+  .flow-diagram-container svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ===== 窄屏 ===== */
+@media screen and (max-width: 680px) {
+  body {
+    padding: 20px;
+  }
+
+  .stat-cards,
+  .data-points-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
