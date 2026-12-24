@@ -8,7 +8,7 @@
 - 来源：`/mnt/c/Users/15805/.codex/plugins/cache`
 - 条目数：20
 - 文件数：730
-- 最近同步：2026-12-23 18:00:08 +0800
+- 最近同步：2026-12-24 18:00:08 +0800
 
 ## 场景导航（按用途）
 
@@ -41,7 +41,7 @@
 - **browser** — Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.42203.
 - **computer-use** — Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.42203.
 - **unified-computer-use** — App-managed browser automation runtime. Version: 26.1218.42203.
-- **audiogen** — Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.20.
+- **audiogen** — Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.24.
 - **openai-templates** — OpenAI default document, presentation, and spreadsheet templates. Version: 0.1.1.
 - **sites** — Build and deploy websites with Sites. Use of Sites is subject to the ChatGPT Sites Terms (https://openai.com/policies/chatgpt-sites-terms/), and you are responsible for your website content. Version: 1.1.7.
 - **video-tool** — Understand an uploaded video's visual and spoken content through timestamped frames and audio. Version: 0.3.6.
@@ -64,7 +64,7 @@
 | plan | `chatgpt/plugins/openai-bundled/plan/0.45.2` | 其他 | plan | 12 | /plan is now @Plan Version: 0.45.2. |
 | unified-computer-use | `chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.42203` | 通用工具/平台 | unified-computer-use | 2 | App-managed browser automation runtime. Version: 26.1218.42203. |
 | visualize | `chatgpt/plugins/openai-bundled/visualize/1.1.1` | 数据分析 | visualize data visualization chart map diagram simulation 3d model interactive dashboard data explorer ui preview visualize | 51 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.1. |
-| audiogen | `chatgpt/plugins/openai-curated-remote/audiogen/1.0.20` | 通用工具/平台 | audiogen | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.20. |
+| audiogen | `chatgpt/plugins/openai-curated-remote/audiogen/1.0.24` | 通用工具/平台 | audiogen | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.24. |
 | github | `chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37` | 代码开发 | github microsoft git repositories source control pull requests github actions ci/cd pull-request code-review issues ci actions github | 6 | Inspect repositories, triage pull requests and issues, debug CI, and publish changes through a hybrid GitHub connector and CLI workflow. Version: 0.1.13-77c10e110b37. |
 | openai-templates | `chatgpt/plugins/openai-curated-remote/openai-templates/0.1.1` | 文档/表格/PPT | artifact template document presentation spreadsheet openai-templates | 106 | OpenAI default document, presentation, and spreadsheet templates. Version: 0.1.1. |
 | pages | `chatgpt/plugins/openai-curated-remote/pages/0.1.50` | 其他 | pages space spaces documents workspaces pages | 25 | Create, read, and edit pages and spaces with ChatGPT Space. Version: 0.1.50. |

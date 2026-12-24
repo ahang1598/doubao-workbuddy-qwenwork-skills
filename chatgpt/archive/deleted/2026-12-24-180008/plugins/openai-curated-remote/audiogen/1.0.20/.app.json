@@ -1,0 +1,9 @@
+{
+  "apps": {
+    "audiogen": {
+      "id": "connector_openai_audiogen",
+      "required": true,
+      "category": "Creativity"
+    }
+  }
+}

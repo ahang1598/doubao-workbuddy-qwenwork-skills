@@ -1,0 +1,34 @@
+{
+  "name": "audiogen",
+  "version": "1.0.24",
+  "description": "Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex.",
+  "author": {
+    "name": "OpenAI"
+  },
+  "license": "Proprietary",
+  "apps": "./.app.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Sound",
+    "shortDescription": "Generate sound",
+    "longDescription": "Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex.",
+    "developerName": "OpenAI",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://openai.com/",
+    "supportURL": "https://help.openai.com/",
+    "privacyPolicyURL": "https://openai.com/policies/privacy-policy/",
+    "termsOfServiceURL": "https://openai.com/policies/terms-of-use/",
+    "defaultPrompt": [
+      "Generate the sound of steady rain in a forest.",
+      "Score a paper airplane soaring above the clouds with piano and sweeping strings.",
+      "Announce “The last train to London is now boarding” over a crackly station speaker."
+    ],
+    "brandColor": "#3A83F7",
+    "composerIcon": "./assets/composer.svg",
+    "logo": "./assets/icon.svg"
+  }
+}
