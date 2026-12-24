@@ -1,0 +1,10 @@
+{
+  "version": "26.1218.51550",
+  "name": "codex-app-tools",
+  "mcpServers": "./.mcp.json",
+  "description": "Provides Codex desktop app tools.",
+  "author": {
+    "name": "OpenAI"
+  },
+  "license": "Proprietary"
+}
