@@ -17,7 +17,7 @@
 
 各平台目录内含：
 
-- `SUMMARY.md` — 按用途分组的导航索引
+- `SUMMARY.md` — 目录说明（AI 整理）与按用途分组的导航索引，原文在 `scripts/directory_notes/`
 - `change-logs/` — 每次同步的变更记录
 - `archive/deleted/` — 已删除内容归档
 
@@ -31,24 +31,21 @@
 | ChatGPT | `chatgpt/` | [README-chatgpt.md](README-chatgpt.md) |
 | XiaoyiWork | `xiaoyiwork/` | [README-xiaoyiwork.md](README-xiaoyiwork.md) |
 
-## 最近同步（2026-10-15 19:25）
+## 最近同步（2026-12-24 手动执行）
 
-> 本节由模型基于当日 change-logs 总结，不随定时任务自动更新；明细见 [doubao/change-logs/2026-10-15-192505.md](doubao/change-logs/2026-10-15-192505.md) 与 [qwenwork/change-logs/2026-10-15-192505.md](qwenwork/change-logs/2026-10-15-192505.md)。
+> 本节由模型基于当日 change-logs 总结，不随定时任务自动更新；明细见各平台 `change-logs/` 目录。
 
-### Doubao — 新增 14 个 skills（+82 文件）
-
-| 主题 | 新增 Skills |
+| Platform | 本次变更 |
 | --- | --- |
-| 人才与组织 | `job-modeling-and-selection-design` 岗位建模与结构化甄选 · `talent-sourcing-and-shortlist` 人才寻访与短名单 · `recruitment-ops-offer-analytics` 招聘运营与 Offer 分析 · `organization-workforce-planning` 组织与人力规划 |
-| 开发排障 | `android-native-build-debug` Android 构建/运行排障 · `docker-env-troubleshooting` Docker 分层排障 · `sql-diagnose-refine` SQL 诊断与最小修复 · `app-builder-orchestration` 应用构建复杂交接与验收 |
-| 数据分析 | `excel-structured-analysis` Excel 结构化分析 · `logistics-workbook-analysis` 物流供应链台账分析 · `quantitative-audit-recalculation` 数值复算与一致性校核 |
-| 文档与安全 | `evidence-based-construction-docs` 工程文档证据化编审 · `security-threat-review` STRIDE 安全威胁评审 · `travel-guidebook` 旅行指南 PDF 生成 |
+| Doubao | 新增约 290 个技能，[变更记录](doubao/change-logs/2026-12-24-214727.md) |
+| WorkBuddy | 新增约 195 个专家团队，多个技能更新，[变更记录](workbuddy/change-logs/2026-12-24-222246.md) |
+| XiaoyiWork | 新增专家「后端架构师」「论文速读助手」，多个技能更新，[变更记录](xiaoyiwork/change-logs/2026-12-24-212008.md) |
+| ChatGPT | 4 个捆绑插件升级到新版本，[变更记录](chatgpt/change-logs/2026-12-24-212135.md) |
+| QwenWork | 无源变更 |
 
-### QwenWork — 更新 1 个 skill
+### 目录说明
 
-- `wecom-unified`（SKILL.md 修订）
-
-### WorkBuddy / ChatGPT — 无变更
+本次为 14 个同步目录各整理了一份 AI 说明（定位、分类、使用建议），同步时自动并入各目录的 `SUMMARY.md`，分类表同时决定「场景导航」的分组和平台 README 的 Category 列。原文在 `scripts/directory_notes/`；之后新增的条目会按关键词规则自动归类并标注，待下一次整理。
 
 ## 使用
 
