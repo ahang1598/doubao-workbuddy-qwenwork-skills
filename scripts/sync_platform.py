@@ -1189,12 +1189,16 @@ def render_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | No
             continue
         total_items += len(entries)
         rows = ["| Name | Directory | Category | Files | Description |", "| --- | --- | --- | ---: | --- |"]
-        for name, directory, category, file_count, description, _keywords in entries:
+        note = load_directory_note(repo_root, platform, source)
+        curated = curated_labels(entries, note) if note and note.categories else {}
+        for entry in entries:
+            name, directory, category, file_count, description, _keywords = entry
             total_files += file_count
             target_dir = rel_join(platform.root, source.target, directory)
             rows.append(
                 f"| {escape_cell(name)} | `{escape_cell(target_dir)}` | "
-                f"{escape_cell(category)} | {file_count} | {escape_cell(description)} |"
+                f"{escape_cell(curated.get(id(entry)) or category)} | "
+                f"{file_count} | {escape_cell(description)} |"
             )
         sections.append(f"### {source.title}\n\n" + "\n".join(rows) + "\n")
         if not source.source_is_file or source.summary_dir:
@@ -1253,6 +1257,107 @@ def write_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | Non
     return path, changed
 
 
+# AI-curated directory notes: one Markdown file per (platform, source) under
+# ``scripts/directory_notes/<platform>/<source>.md``. Its prose is merged into
+# the directory's SUMMARY.md and its 分类 table (| 分类 | 说明 | 条目 |) drives
+# the navigation grouping, so hand-written descriptions survive every sync.
+# Entries missing from the table fall back to the keyword rules.
+NOTES_DIRNAME = "directory_notes"
+NOTE_CATEGORY_HEADING = "## 分类"
+
+
+@dataclass(frozen=True)
+class DirectoryNote:
+    rel_path: str
+    updated: str
+    prose: str
+    # (label, one-line summary, entry directory names or display names)
+    categories: tuple[tuple[str, str, tuple[str, ...]], ...]
+
+
+def parse_directory_note(text: str, rel_path: str) -> DirectoryNote:
+    """Split a note into its prose (定位/使用建议) and its 分类 table rows.
+
+    Cells are split on ``" | "`` so an entry name holding a bare ``|`` (e.g.
+    ``金山文档|WPS云文档``) stays intact.
+    """
+    updated = ""
+    prose: list[str] = []
+    rows: list[str] = []
+    in_table = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped == NOTE_CATEGORY_HEADING:
+            in_table = True
+            continue
+        if in_table and stripped.startswith("#"):
+            in_table = False
+        if in_table:
+            if stripped.startswith("|"):
+                rows.append(stripped)
+            continue
+        stamp = re.match(r"整理日期[:：]\s*(.+)", stripped)
+        if stamp:
+            updated = stamp.group(1).strip()
+            continue
+        if stripped.startswith("# "):
+            continue
+        prose.append("### " + line[3:] if line.startswith("## ") else line)
+    categories: list[tuple[str, str, tuple[str, ...]]] = []
+    for row in rows:
+        cells = [cell.strip() for cell in row[1:-1].split(" | ")]
+        if len(cells) < 3 or set(cells[1]) <= set("-: ") or cells[0] == "分类":
+            continue
+        members = re.findall(r"`([^`]+)`", cells[2]) or [
+            part.strip() for part in re.split(r"[,，]", cells[2]) if part.strip()
+        ]
+        label = cells[0].strip("*` ")
+        if label and members:
+            categories.append((label, cells[1], tuple(members)))
+    return DirectoryNote(rel_path, updated, "\n".join(prose).strip(), tuple(categories))
+
+
+def load_directory_note(
+    repo_root: Path, platform: PlatformSpec, source: SourceSpec
+) -> DirectoryNote | None:
+    rel = rel_join("scripts", NOTES_DIRNAME, platform.name, f"{source.name}.md")
+    path = path_from_rel(repo_root, rel)
+    if not path.is_file():
+        return None
+    return parse_directory_note(read_text(path), rel)
+
+
+def curated_labels(entries: list[tuple], note: DirectoryNote) -> dict[int, str]:
+    """Map ``id(entry)`` to its curated label. A table member matches either an
+    entry's directory name (checked first, so same-named entries can be split
+    apart) or its display name."""
+    by_dir: dict[str, str] = {}
+    by_name: dict[str, str] = {}
+    for label, _summary, members in note.categories:
+        for member in members:
+            by_dir.setdefault(member, label)
+            by_name.setdefault(member, label)
+    return {
+        id(entry): label
+        for entry in entries
+        if (label := by_dir.get(entry[1]) or by_name.get(entry[0]))
+    }
+
+
+def render_note_section(note: DirectoryNote | None, summary_rel: str) -> str:
+    """The AI-written 目录说明 block for SUMMARY.md, or "" without a note."""
+    if note is None:
+        return ""
+    link = "../" * len(PurePosixPath(summary_rel).parts) + note.rel_path
+    tail = "；未列入分类表的条目按关键词规则自动归类，并在导航中标注「自动」。"
+    return (
+        "## 目录说明\n\n"
+        f"> 由 AI 整理（{note.updated or '日期未注明'}），原文见 "
+        f"[`{note.rel_path}`]({link})，每次同步时自动并入本文件{tail if note.categories else ''}\n\n"
+        f"{note.prose}\n\n"
+    )
+
+
 def render_summary(
     platform: PlatformSpec,
     repo_root: Path,
@@ -1293,10 +1398,27 @@ def render_summary(
     # flagged use_entry_categories carry their own taxonomy (e.g. the QwenWork
     # skill plaza), so their single entry category drives the grouping and the
     # 类型 column instead of the generic SCENARIOS rules.
+    note = load_directory_note(repo_root, platform, source)
+    note_section = render_note_section(note, target_dir_rel)
+    curated = curated_labels(entries, note) if note and note.categories else {}
+    if curated:
+        known = {entry[0] for entry in entries} | {entry[1] for entry in entries}
+        stale = [
+            member for _label, _summary, members in note.categories for member in members
+            if member not in known
+        ]
+        if stale:
+            print(
+                f"WARNING: {note.rel_path} lists entries missing from "
+                f"{target_dir_rel}: {', '.join(stale[:10])}"
+            )
+
     entry_scenarios: list[tuple[tuple, list[str]]] = []
     for entry in entries:
         name, _directory, category, _file_count, description, keywords = entry
-        if source.use_entry_categories:
+        if id(entry) in curated:
+            entry_scenarios.append((entry, [curated[id(entry)]]))
+        elif source.use_entry_categories:
             entry_scenarios.append((entry, [category]))
         else:
             entry_scenarios.append((entry, classify_item(name, description, keywords)))
@@ -1308,6 +1430,42 @@ def render_summary(
     else:
         ordered_labels = [label for label, _ in SCENARIOS] + [FALLBACK_SCENARIO]
     scenario_blocks: list[str] = []
+    if curated:
+        # AI order and grouping: every curated entry appears exactly once.
+        placed: set[int] = set()
+        for label, summary, _members in note.categories:
+            members = set(_members)
+            block = [
+                entry
+                for entry, _scen in entry_scenarios
+                if id(entry) not in placed
+                and curated.get(id(entry)) == label
+                and (entry[0] in members or entry[1] in members)
+            ]
+            if not block:
+                continue
+            placed.update(id(entry) for entry in block)
+            lines = [f"### {label}", ""]
+            if summary:
+                lines += [summary, ""]
+            lines += [
+                f"- **{escape_cell(entry[0])}** — {escape_cell(entry[4])}"
+                for entry in block
+            ]
+            scenario_blocks.append("\n".join(lines))
+        automatic = [pair for pair in entry_scenarios if id(pair[0]) not in curated]
+        if automatic:
+            scenario_blocks.append(
+                "\n".join(
+                    ["### 自动归类（未列入 AI 分类表）", ""]
+                    + [
+                        f"- **{escape_cell(entry[0])}** — {escape_cell(entry[4])}"
+                        f"〔{escape_cell(scen[0])}〕"
+                        for entry, scen in automatic
+                    ]
+                )
+            )
+        ordered_labels = []
     for label in ordered_labels:
         members = [
             (entry, scenarios)
@@ -1345,7 +1503,7 @@ def render_summary(
 
 {chr(10).join(overview_lines)}
 
-## 场景导航（按用途）
+{note_section}## 场景导航（按用途）
 
 {scenario_section}
 
@@ -1579,7 +1737,11 @@ def main() -> int:
     if args.push:
         args.commit = True
     try:
-        return sync_platform(args)
+        result = sync_platform(args)
+        # WSL may be torn down moments after this process exits; flush so a
+        # hard stop cannot lose the commit that was just written.
+        os.sync()
+        return result
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
