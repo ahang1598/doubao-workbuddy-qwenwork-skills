@@ -7,8 +7,8 @@
 - 平台目录：`doubao/`
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：568
-- 当前索引文件数：13517
-- 最近变更：[2026-12-24-214727](doubao/change-logs/2026-12-24-214727.md) - Doubao 本次同步新增 8825 个文件、修改 25 个文件、删除 21 个文件。 新增条目：skills/ab-experiment-analysis, skills/account-reconciliation-processing, skills/acoustical-engineer, skills/additive-manufacturi...
+- 当前索引文件数：13523
+- 最近变更：[2026-12-25-180006](doubao/change-logs/2026-12-25-180006.md) - Doubao 本次同步新增 7 个文件、修改 7 个文件、删除 1 个文件。 受影响范围：skills/doubao-headlines-calendar, skills/doubao-lesson-plan, skills/doubao-map-moa, skills/electrical-estimating-review, skills/inci...
 
 ## 数据来源
 
@@ -195,7 +195,7 @@
 | doubao-finance-model-builder | `doubao/skills/doubao-finance-model-builder` | 金融投研 | 6 | 根据A股、港股、美股上市公司的财务数据，或用户给定的经营与收购假设，搭建或倒算三表预测、预算、DCF、反向DCF、LBO及可比公司估值模型。适合测算企业价值与回报、反解达标所需的增长率或收购价，以及组合建模；不用于仅解读财报、查询行情、解释术语、自动下单或文档排版。 |
 | doubao-finance-sector | `doubao/skills/doubao-finance-sector` | 金融投研 | 14 | 分析股票市场板块的识别、异动归因、热度、阶段、内部结构、主线、产业传导、持续性与历史复盘；当问题需要有截止边界的行情证据链、可比计算、情景或可复现文件时使用。 |
 | doubao-game-designer | `doubao/skills/doubao-game-designer` | 编程开发 | 74 | 把游戏创意、参考作品、现有方案、配置或试玩证据转化为玩法成立、规则闭合、数值可复算且能进入制作的 GDD、玩法方案与系统规格；需要验证关键玩法时，联合前端或开发能力交付可直接运行的 HTML 游戏 Demo。用于核心循环、战斗、成长、经济、关卡、引导、平衡、活动、版本设计、方案评审与修订，以及按需追加的立项、发行、商业和制作内容。 |
-| doubao-headlines-calendar | `doubao/skills/doubao-headlines-calendar` | 营销与电商 | 8 | 跨平台内容生成、改写、评估和A/B测试标题，并结合账号定位、受众、产能和节点规划可执行的周度或月度内容选题日历。用于爆款标题、多平台标题适配、标题优化、标题拆解、A/B标题、周选题、月度排期、栏目规划、热点日历和新媒体内容策划；不用于直接写完整文章、小说、脚本、PPT或其他成品。能力范围外或多意图任务先说明边界并提供可转化、分模块交付方案。总标题数不超过30个。短任务直接对话输出即可，长日历或需要分享时才建飞书文档。 |
+| doubao-headlines-calendar | `doubao/skills/doubao-headlines-calendar` | 营销与电商 | 8 | 策划新媒体爆款标题、A/B标题对比和周月度选题日历，支持标题优化与内容策划排期。短任务直接对话输出，长日历或需要分享时才建飞书文档；总标题不超30个。按平台、账号定位、受众、产能和节点生成、改写、评估、拆解标题，规划栏目、热点日历和排期。优先从用户语境推断平台，无法判断且显著影响结果时再询问；不直接写完整文章、小说、脚本或PPT，能力范围外或多意图任务先说明边界并提供可转化、分模块交付方案。 |
 | doubao-healthcare-verification | `doubao/skills/doubao-healthcare-verification` | 工具与平台 | 1 | 提供豆包医护专项计划的认证入口。用于用户说“我要参加医护认证”，询问如何完成豆包医护身份认证、从哪里参与，或如何通过认证领取医疗体验会员时使用。 |
 | doubao-human-signal | `doubao/skills/doubao-human-signal` | 内容与写作 | 13 | 去除或避免文本中的 AI 味。用于用户强制调用本 Skill，或写作/改写时提到“不要有 AI 味”“不要太假”“真情实感”“有人感”，或对已有文本/上一轮输出反馈“太像 AI”“太空泛”“太模板”“太官方”“不像我说的”等场景。 |
 | doubao-identity | `doubao/skills/doubao-identity` | 工具与平台 | 6 | 当用户询问豆包工作、豆包专业版、豆包会员与付费服务（包含权益、充值、退款、发票、订阅、连续包月/包年比较、学生优惠、录音转写、创作额度等）、平台规则与隐私安全（使用条款、隐私政策、内容安全、客服投诉、聊天记录存储/删除/恢复、数据是否用于训练、个人数据、定位、IP）、记忆功能（用途、可记录内容、查询/删除/清空、开关及生效规则）或记忆认知（为什么记得、知道、忘记、记错个人信息）、产品功能问题（比如定时任务为什么不准时）时，必须先调... |
@@ -204,10 +204,10 @@
 | doubao-interpretation | `doubao/skills/doubao-interpretation` | 内容与写作 | 1 | AI 同传（同声传译）：用户要现在开同传，或要把现场、通话里正在说的话实时翻译时使用；问用法、翻译已有文字、录音转写或会议纪要、闲聊都不开启。也用于查看同传记录与纪要、处理结束与设置类问题。 |
 | doubao-journal-format | `doubao/skills/doubao-journal-format` | 学术科研 | 14 | 用于对学术论文类 Word/DOCX 文档进行期刊、学校、会议或课程要求的格式排版与修复。当用户需要把论文原稿套用.docx 模板或明确格式规则、或提到论文排版、期刊投稿格式、学位论文格式、会议论文模板、时使用；如果同一请求同时包含论文 Word 排版和任何非排版任务，必须先停止并询问用户选择“只做格式排版”还是“作为复合任务拆分处理”，在用户明确选择前不得执行排版。不用于论文写作、润色、降重、翻译、代写、文献检索、补引用、验证引... |
 | doubao-lesson-adaptation | `doubao/skills/doubao-lesson-adaptation` | 教育教学 | 4 | Use when a teacher requests 二次备课、旧课件或教案修改、针对不同班级学情调整材料、结合当前教学进度和教研重点改课、仅润色已有教学文件，或只要修改建议。也适用于学情分析后的定向修订。没有原成品的新建任务由 doubao-teaching-materials 承接；成绩录入与学情统计由 doubao-xueqing-manager 承接。 |
-| doubao-lesson-plan | `doubao/skills/doubao-lesson-plan` | 教育教学 | 487 | 老师需要从零编写教案、教学设计、课时教学方案，或把已确定的教学安排整理为教案文档时使用。负责教学目标、重难点、教学过程、师生活动与评价设计；只做课件PPT使用 doubao-teaching-materials，已有教案的修改使用 doubao-lesson-adaptation。 |
+| doubao-lesson-plan | `doubao/skills/doubao-lesson-plan` | 教育教学 | 488 | 老师需要从零编写教案、教学设计、课时教学方案，或把已确定的教学安排整理为教案文档时使用。负责教学目标、重难点、教学过程、师生活动与评价设计；只做课件PPT使用 doubao-teaching-materials，已有教案的修改使用 doubao-lesson-adaptation。 |
 | doubao-listing-localization | `doubao/skills/doubao-listing-localization` | 营销与电商 | 10 | Cross-border ecommerce Listing and Product Optimization for Amazon, TEMU, Walmart Marketplace, TikTok Shop, Shopify, AliExpress, Etsy, Google Shopping, Shopee, Lazada, Ozon, and other marketplace or independent-store... |
 | doubao-map-create | `doubao/skills/doubao-map-create` | 工具与平台 | 142 | 生成交互地图；用户提出类似“绘制××”“展示××”“××地图”的地理需求时调用，支持地点、旅游、交通、热力图、人物/历史行程轨迹、区域图、复杂路线等场景；其他复杂且用地图展示更有益的地理需求也可调用。 |
-| doubao-map-moa | `doubao/skills/doubao-map-moa` | 生活服务 | 1 | 仅在用户要查位置、地点地址、路线、距离、耗时、过路费、交通方式比较、公交地铁换乘、导航或地图时读取；天气、空气质量、消费推荐、目的地推荐、旅游规划和打车不读。 |
+| doubao-map-moa | `doubao/skills/doubao-map-moa` | 生活服务 | 1 | 查地点地址、附近网点/医院/银行/商户在哪、定位、两地距离耗时路线、公交地铁换乘或导航时读取并出地图卡；天气、空气质量、消费推荐、多日游和打车不读。 |
 | doubao-market-hotspot | `doubao/skills/doubao-market-hotspot` | 金融投研 | 15 | 分析宏观、政策、监管、地缘、供需、行业或公司具体事件对企业经营、行业格局及公开市场定价的影响。适用于核实事件进展与时间线、拆解商业与财务传导机制、比较受影响主体暴露度、结合市场基线判断预期反映程度及梳理后续可观测验证信号；不用于无明确事件驱动的上市公司完整基本面研究、批量选股或日常新闻摘要。 |
 | doubao-marketing-hotspot | `doubao/skills/doubao-marketing-hotspot` | 营销与电商 | 6 | 营销热点策略师。当用户主意图是营销热点研究、近期品牌/产品传播洞察或热点借势策略时使用，涵盖社会、社媒、行业与消费趋势分析，以及服务于借势判断的Campaign和口碑研究。先交付有证据的热点汇总、分析和策略指导，仅在明确要求策划时叠加可执行方案；默认以图文飞书文档/Lark Doc交付。不用于独立文案/标题/海报/视频、无热点关联的营销全案或政策解读等。 |
 | doubao-marketing-material-review | `doubao/skills/doubao-marketing-material-review` | 营销与电商 | 1 | 营销素材审核。当用户上传待审核的广告宣传语、营销海报、社交媒体推广文案、直播话术等营销素材时，从虚假宣传、夸大宣传、绝对化用语、比较广告、引证数据真实准确性、价格违规、有奖营销、知识产权、风险行业违规宣传（如金融、医疗、三品一械、教育等特殊监管行业）、数据对外披露、不当承诺或表达等维度开展全面审查与风险扫描，对违规点归类、逐条分析判断并直接给出修改建议。当用户提到"营销素材审核""广告文案合规审查""宣传语合规""看看这段宣传/文... |
@@ -274,7 +274,7 @@
 | ecommerce-visual-copywriting | `doubao/skills/ecommerce-visual-copywriting` | 营销与电商 | 26 | 将商品资料、包装与资质、目标平台、目标人群和视觉参考转成可直接执行的电商视觉方案，包括转化策略、Campaign Style Lock、主图/详情页/Listing/A+ Storyboard、图内文案、设计说明、生图 Prompt、证据与合规审查。适用于淘宝、天猫、京东、拼多多、抖音小店，以及 Amazon、Shopify、TikTok Shop、Temu、Shopee、Lazada 等电商场景；当用户提到主图、详情页、List... |
 | editorial-magazine | `doubao/skills/editorial-magazine` | 视频与影像创作 | 41 | 用 HTML/CSS 制作抖音等自媒体的杂志图文，支持新闻资讯、人物生平、穿搭解析、旅行攻略、时序故事、观点解读与概念科普。按场景模板生成可编辑 HTML 与 PNG；穿搭优先使用用户照片，制作统一中性背景的多套组合与单套拆解组图。 |
 | education-content-iteration | `doubao/skills/education-content-iteration` | 教育教学 | 1 | Use when the user asks to revise, diagnose, structure, generate, or iteratively polish educational content such as 教学文本、教案修改、课件大纲、课程表述、题目练习、刷题陪练或讲座框架，并提到文本润色、格式对齐、用户反馈、定稿、优化表述、按样例修改等场景。 |
-| electrical-estimating-review | `doubao/skills/electrical-estimating-review` | 建筑工程 | 2 | 审核电气图纸与项目范围，检查设备材料、人工工时、价格、加成和估算完整性，识别漏项与风险。 |
+| electrical-estimating-review | `doubao/skills/electrical-estimating-review` | 建筑工程 | 7 | 审核电气图纸与项目范围，检查设备材料、人工工时、价格、加成和估算完整性，识别漏项与风险。 |
 | embedded-firmware-development | `doubao/skills/embedded-firmware-development` | 硬件、制造与工程 | 13 | 当用户需要设计、实现或调试受资源与实时约束的 MCU 嵌入式固件时使用，覆盖驱动与通信（UART 家族，含 RS-485/Modbus RTU，I2C/SPI，CAN/FDCAN/M_CAN，BLE）、中断/DMA/RTOS 并发、HardFault/复位/死锁/时序/内存破坏定位，以及固件 OTA、安全启动、A/B 回滚与量产升级。不处理 Linux 内核驱动、Android HAL、FPGA/Verilog/HDL、PC 应用... |
 | embedded-iot-mentor | `doubao/skills/embedded-iot-mentor` | 硬件、制造与工程 | 2 | Mentor for embedded and IoT hardware projects. Helps select MCUs, dev boards, and toolchains, decides where sensor readings end up (phone, PC, dashboard, or alert), and gives time/cost estimates and a phased build pla... |
 | employee-onboarding-integration | `doubao/skills/employee-onboarding-integration` | 人力资源 | 7 | 当用户围绕已接受 Offer 的员工，要求制定入职准备、首日接入、分阶段融入计划、依赖台账或相关沟通草稿时使用；聚焦入职融入管理，不替代绩效或劳动关系决策。 |
@@ -351,7 +351,7 @@
 | hv-analysis | `doubao/skills/hv-analysis` | 经营战略与管理 | 3 | 使用横纵分析法研究产品、公司、概念、技术或人物，纵向追溯发展历程，横向比较竞品或同类，并生成 PDF 研究报告。当用户要求横纵分析、深度研究、调研或竞品分析时使用。不要用于简单名词解释、公众号写作或纯标题摘要。 |
 | i-have-adhd | `doubao/skills/i-have-adhd` | 内容与写作 | 1 | Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays o... |
 | impact-report-builder | `doubao/skills/impact-report-builder` | 办公文档 | 1 | 为非营利组织生成年度影响力报告，包含成果数据、受益人群、故事案例、财务概览与未来展望。 |
-| incident-runbook-templates | `doubao/skills/incident-runbook-templates` | 编程开发 | 2 | Create structured incident response runbooks with step-by-step procedures, escalation paths, and recovery actions. Use this skill when building a service outage runbook for a payment processing system; creating databa... |
+| incident-runbook-templates | `doubao/skills/incident-runbook-templates` | 编程开发 | 2 | 创建结构化的事件响应运行手册，包含分步流程、升级路径和恢复措施。适用于：为支付处理系统编写服务中断运行手册；制定数据库事件处置流程，覆盖连接池耗尽、复制延迟和磁盘空间告警；为新入职的值班工程师编分步恢复指南；在多个工程团队间统一升级响应矩阵。 |
 | industry-analysis | `doubao/skills/industry-analysis` | 金融投研 | 12 | 回答中文行业基本面问题，适用于行业、价值链环节、产品市场或技术路线的定义、空间、周期、竞争、利润迁移、传导、比较、进入与产业投资机会分析；不用于股票交易阶段研判或单家公司独立估值。 |
 | ingestion-pipeline-architect | `doubao/skills/ingestion-pipeline-architect` | 编程开发 | 23 | Designs and hardens reliable data ingestion, ETL, and ELT pipelines with profiling, schema contracts, idempotency, quality gates, orchestration, backfills, and observability. Use when building, reviewing, or fixing ba... |
 | inspect-excel-before-work | `doubao/skills/inspect-excel-before-work` | 数据分析 | 1 | Use when 用户要求基于新版Excel或附件做分析、计算、填报、汇总、抽取、回填或导出，并出现“先看表头”“确认字段口径”“核对sheet结构”“样本抽查”“跨文件校验”“模板识别”“发现异常先确认”等信号，尤其适用于多sheet、多版本、多附件或模板变更。 |
@@ -599,6 +599,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-25-180006 | [2026-12-25-180006](doubao/change-logs/2026-12-25-180006.md) | Doubao 本次同步新增 7 个文件、修改 7 个文件、删除 1 个文件。 受影响范围：skills/doubao-headlines-calendar, skills/doubao-lesson-plan, skills/doubao-map-moa, skills/electrical-estimating-review, skills/inci... |
 | 2026-12-24-214727 | [2026-12-24-214727](doubao/change-logs/2026-12-24-214727.md) | Doubao 本次同步新增 8825 个文件、修改 25 个文件、删除 21 个文件。 新增条目：skills/ab-experiment-analysis, skills/account-reconciliation-processing, skills/acoustical-engineer, skills/additive-manufacturi... |
 | 2026-12-24-180008 | [2026-12-24-180008](doubao/change-logs/2026-12-24-180008.md) | Doubao 本次同步新增 0 个文件、修改 6 个文件、删除 0 个文件。 受影响范围：skills/derivatives-research, skills/doubao-finance-sector, skills/fixed-income-research。 |
 | 2026-12-23-180008 | [2026-12-23-180008](doubao/change-logs/2026-12-23-180008.md) | Doubao 本次同步新增 181 个文件、修改 100 个文件、删除 2 个文件。 受影响范围：skills/doubao-academic-polish, skills/doubao-academic-researcher, skills/doubao-creative-drama, skills/doubao-creative-video, sk... |
@@ -618,4 +619,3 @@
 | 2026-11-24-180007 | [2026-11-24-180007](doubao/change-logs/2026-11-24-180007.md) | Doubao 本次同步新增 158 个文件、修改 95 个文件、删除 110 个文件。 新增条目：skills/miniapp-caocao-ride-hailing-moa。 受影响范围：skills/doubao-announcement-analysis, skills/doubao-market-hotspot, skills/doubao-p... |
 | 2026-11-22-173931 | [2026-11-22-173931](doubao/change-logs/2026-11-22-173931.md) | Doubao 本次同步新增 85 个文件、修改 69 个文件、删除 70 个文件。 新增条目：skills/browser-operator, skills/computer-operator。 受影响范围：skills/browser-operator, skills/computer-operator, skills/doubao-creative... |
 | 2026-11-20-210502 | [2026-11-20-210502](doubao/change-logs/2026-11-20-210502.md) | Doubao 本次同步新增 23 个文件、修改 32 个文件、删除 12 个文件。 新增条目：skills/doubao-interpretation。 受影响范围：skills/doubao-academic-researcher, skills/doubao-creative-design, skills/doubao-creative-video... |
-| 2026-11-19-180005 | [2026-11-19-180005](doubao/change-logs/2026-11-19-180005.md) | Doubao 本次同步新增 37 个文件、修改 59 个文件、删除 10 个文件。 新增条目：skills/doubao-identity。 受影响范围：skills/byted-mediakit-image, skills/byted-mediakit-shared, skills/byted-mediakit-video, skills/douba... |

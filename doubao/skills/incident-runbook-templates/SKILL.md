@@ -1,6 +1,6 @@
 ---
 name: incident-runbook-templates
-description: Create structured incident response runbooks with step-by-step procedures, escalation paths, and recovery actions. Use this skill when building a service outage runbook for a payment processing system; creating database incident procedures covering connection pool exhaustion, replication lag, and disk space alerts; onboarding new on-call engineers who need step-by-step recovery guides written for a 3 AM brain; or standardizing escalation matrices across multiple engineering teams.
+description: 创建结构化的事件响应运行手册，包含分步流程、升级路径和恢复措施。适用于：为支付处理系统编写服务中断运行手册；制定数据库事件处置流程，覆盖连接池耗尽、复制延迟和磁盘空间告警；为新入职的值班工程师编分步恢复指南；在多个工程团队间统一升级响应矩阵。
 ---
 
 # Incident Runbook Templates
