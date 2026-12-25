@@ -8,7 +8,7 @@
 - 来源：`/mnt/c/Users/15805/.codex/plugins/cache`
 - 条目数：20
 - 文件数：730
-- 最近同步：2026-12-24 21:21:35 +0800
+- 最近同步：2026-12-25 18:00:06 +0800
 
 ## 目录说明
 
@@ -66,7 +66,7 @@ GitHub 仓库与 PR 操作、Codex 桌面端工具、插件目录搜索与管理
 
 音效、配乐与语音生成，以及理解上传视频的画面和语音内容
 
-- **audiogen** — Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.24.
+- **audiogen** — Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.25.
 - **video-tool** — Understand an uploaded video's visual and spoken content through timestamped frames and audio. Version: 0.3.6.
 
 ### 其他功能
@@ -86,7 +86,7 @@ GitHub 仓库与 PR 操作、Codex 桌面端工具、插件目录搜索与管理
 | plan | `chatgpt/plugins/openai-bundled/plan/0.45.2` | 其他功能 | plan | 12 | /plan is now @Plan Version: 0.45.2. |
 | unified-computer-use | `chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.51550` | 浏览器与桌面操作 | unified-computer-use | 2 | App-managed browser automation runtime. Version: 26.1218.51550. |
 | visualize | `chatgpt/plugins/openai-bundled/visualize/1.1.1` | 网站与可视化 | visualize data visualization chart map diagram simulation 3d model interactive dashboard data explorer ui preview visualize | 51 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.1. |
-| audiogen | `chatgpt/plugins/openai-curated-remote/audiogen/1.0.24` | 音视频 | audiogen | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.24. |
+| audiogen | `chatgpt/plugins/openai-curated-remote/audiogen/1.0.25` | 音视频 | audiogen | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.25. |
 | github | `chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37` | 开发工具 | github microsoft git repositories source control pull requests github actions ci/cd pull-request code-review issues ci actions github | 6 | Inspect repositories, triage pull requests and issues, debug CI, and publish changes through a hybrid GitHub connector and CLI workflow. Version: 0.1.13-77c10e110b37. |
 | openai-templates | `chatgpt/plugins/openai-curated-remote/openai-templates/0.1.1` | 办公文档 | artifact template document presentation spreadsheet openai-templates | 106 | OpenAI default document, presentation, and spreadsheet templates. Version: 0.1.1. |
 | pages | `chatgpt/plugins/openai-curated-remote/pages/0.1.50` | 网站与可视化 | pages space spaces documents workspaces pages | 25 | Create, read, and edit pages and spaces with ChatGPT Space. Version: 0.1.50. |
