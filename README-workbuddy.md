@@ -8,7 +8,7 @@
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：866
 - 当前索引文件数：25495
-- 最近变更：[2026-12-24-222246](workbuddy/change-logs/2026-12-24-222246.md) - WorkBuddy 本次同步新增 6902 个文件、修改 376 个文件、删除 16 个文件。 新增条目：experts/3d-modeling, experts/a-stock-trading-assistant, experts/academic-writing, experts/ai-agent-engineer, experts/ai-comi...
+- 最近变更：[2026-12-25-180006](workbuddy/change-logs/2026-12-25-180006.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -934,6 +934,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-25-180006 | [2026-12-25-180006](workbuddy/change-logs/2026-12-25-180006.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-24-222246 | [2026-12-24-222246](workbuddy/change-logs/2026-12-24-222246.md) | WorkBuddy 本次同步新增 6902 个文件、修改 376 个文件、删除 16 个文件。 新增条目：experts/3d-modeling, experts/a-stock-trading-assistant, experts/academic-writing, experts/ai-agent-engineer, experts/ai-comi... |
 | 2026-12-24-180008 | [2026-12-24-180008](workbuddy/change-logs/2026-12-24-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-23-180008 | [2026-12-23-180008](workbuddy/change-logs/2026-12-23-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -953,4 +954,3 @@
 | 2026-11-30-180005 | [2026-11-30-180005](workbuddy/change-logs/2026-11-30-180005.md) | WorkBuddy 本次同步新增 246 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/chip-tech-explainer, experts/deep-research-team, experts/disc-0819, experts/disc-1404, experts/instrument-expert, expert... |
 | 2026-11-30-113044 | [2026-11-30-113044](workbuddy/change-logs/2026-11-30-113044.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-25-180008 | [2026-11-25-180008](workbuddy/change-logs/2026-11-25-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-11-23-180005 | [2026-11-23-180005](workbuddy/change-logs/2026-11-23-180005.md) | WorkBuddy 本次同步新增 113 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/knowledge-video-expert, experts/paper-to-latex-diagram-generator, experts/research-paper, experts/teachable-figures-expe... |
