@@ -7,8 +7,8 @@
 - 目录：`workbuddy/cb_teams_experts/plugins/`
 - 来源：`/mnt/c/Users/15805/.workbuddy/plugins/marketplaces/cb_teams_marketplace/plugins`
 - 条目数：30
-- 文件数：1442
-- 最近同步：2026-12-25 18:00:06 +0800
+- 文件数：1449
+- 最近同步：2026-12-28 09:26:08 +0800
 - 原始分析报告：[plugins_analysis_company_analysis.md](../plugins_analysis_company_analysis.md)
 
 ## 目录说明
@@ -103,7 +103,7 @@ Agent SDK 开发、Figma 转代码、Dockerfile 生成、Web 应用开发与测�
 | equity-research | `workbuddy/cb_teams_experts/plugins/equity-research` | 金融投研 | 股票研究 equity-research | 22 | 股票研究 |
 | executing-marketing-campaigns | `workbuddy/cb_teams_experts/plugins/executing-marketing-campaigns` | 营销与运营 | 营销活动管理 executing-marketing-campaigns | 15 | 营销活动管理 |
 | finance | `workbuddy/cb_teams_experts/plugins/finance` | 财务与商业分析 | 财务与会计 finance | 13 | 财务与会计 |
-| finance-data | `workbuddy/cb_teams_experts/plugins/finance-data` | 金融投研 | 金融数据检索（209 个 API） finance-data | 23 | 金融数据检索（209 个 API） |
+| finance-data | `workbuddy/cb_teams_experts/plugins/finance-data` | 金融投研 | 金融数据检索（209 个 API） finance-data | 30 | 金融数据检索（209 个 API） |
 | financial-analysis | `workbuddy/cb_teams_experts/plugins/financial-analysis` | 金融投研 | 财务建模（DCF、LBO、Comps） financial-analysis | 31 | 财务建模（DCF、LBO、Comps） |
 | 专业高考顾问 | `workbuddy/cb_teams_experts/plugins/gaokao-advisor` | 教育咨询 | 高考志愿 分数线查询 可信检索 志愿填报引导 专业高考顾问 | 41 | 辅助检索高考知识库并调用分数线、一分一段能力，整理带来源的真题、高校专业和志愿参考；同时提供全流程志愿填报引导，产出可转发的腾讯文档志愿报告 |
 | general-skills | `workbuddy/cb_teams_experts/plugins/general-skills` | 文档与通用工具 | 通用技能集 general-skills | 40 | 通用技能集 |

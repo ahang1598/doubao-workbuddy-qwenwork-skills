@@ -203,18 +203,6 @@ westock screen label --type shareholder_central_state --date 2026-04-10
 # 查看国企 + 央企（多标签）
 westock screen label --type shareholder_central_state,shareholder_local_state --date 2026-04-10 --limit 50
 
-# 查看大基金持仓
-westock screen label --type shareholder_nicf_phase1,shareholder_nicf_phase2,shareholder_nicf_phase3 --date 2026-04-10
-
-# 查看破净股
-westock screen label --type valuation_lowpb --date 2026-04-10
-
-# 查看高ROE股票
-westock screen label --type fin_high_roettm --date 2026-04-10 --limit 50
-
-# 查看业绩预增股
-westock screen label --type fin_forecast_inc --date 2026-04-10
-
 # 查看千元股
 westock screen label --type price_up1000 --date 2026-04-10
 
@@ -233,7 +221,27 @@ westock screen label --type risk_st --date 2026-04-10
 - 标签选股返回的是符合该分类的股票列表，适合快速了解某类股票的整体情况
 - 可以多个标签组合查询，了解交叉分类的股票
 - 标签选股结果可以进一步用 `westock-data` 查询个股详情进行深度分析
-- 标签选股仅支持 A 股
+- 标签选股支持 A 股（默认）与港股（`--market hk`，短名带 `hk_` 前缀）；美股不支持
+
+**港股标签（`--market hk`，短名带 `hk_` 前缀；完整清单以 `westock screen label --list --market hk` 为准）**：
+
+```bash
+# 港股 1 元以下仙股
+westock screen label --type hk_price_below1 --market hk
+
+# 港股亏损 + 破净（多标签）
+westock screen label --type hk_valuation_negpe,hk_valuation_lowpb --market hk
+
+# 港股新股 5 日内
+westock screen label --type hk_listeddate_5days --market hk --limit 30
+
+# 港股负经营现金流
+westock screen label --type hk_fin_cash_neg_cfo --market hk
+
+# 列出港股可用标签（可按分组筛选）
+westock screen label --market hk --list
+westock screen label --market hk --list 财务
+```
 
 **标签 + 条件选股联动**：
 
@@ -339,9 +347,6 @@ westock screen event --type shareunlock_next_90
 # → westock quote <解禁股代码列表>  # 查看行情进一步筛选
 
 ```
-# → 从结果中提取股票代码列表
-# → westock quote <解禁股代码列表>  # 查看行情进一步筛选
-```
 
 ### 3.11 排行选股（ranking）
 
@@ -397,8 +402,8 @@ westock screen ranking --type north_appear_w                    # 周上榜次�
 westock screen ranking --type CompScore --within-label shareholder_central_state --limit 10  # 央企里评分最高
 westock screen ranking --type fin_valuation --within-strategy macd_golden                    # MACD金叉中估值最低
 westock screen ranking --type CompScore --within-event shareunlock_next_90                   # 限售解禁股评分排行
-westock screen ranking --type fin_valuation --sector pt11010001                              # 半导体板块估值排行
-westock screen ranking --type margin_chg_d --sector pt11010001 --limit 10                    # 半导体板块两融日加仓最多
+westock screen ranking --type fin_valuation --sector pt02003581                              # 半导体板块估值排行
+westock screen ranking --type margin_chg_d --sector pt02003581 --limit 10                    # 半导体板块两融日加仓最多
 westock screen ranking --type cap_main_5d --within-label shareholder_central_state           # 央企里主力 5 日累计加仓最多
 
 # ── 阈值筛选 ──
@@ -487,11 +492,11 @@ westock screen ranking --type limitup_days --limit 10
 
 # 先找两融加仓最多的股票，再查融资融券明细
 westock screen ranking --type margin_chg_d --limit 10
-# → westock fund margin sh600519   # 查看个股两融详情
+# → westock capital margin sh600519   # 查看个股两融详情
 
 # 先找主力 5 日加仓最多的股票，再查资金流向时间序列
 westock screen ranking --type cap_main_5d --limit 10
-# → westock fund flow sh600519 --start 2026-04-15 --end 2026-04-20  # 查看资金流向时间序列
+# → westock capital flow sh600519 --start 2026-04-15 --end 2026-04-20  # 查看资金流向时间序列
 
 ```
 
@@ -630,15 +635,6 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | 基本面 | `food_beverage` | 低估食品饮料 |
 | 基本面 | `household_appliances` | 优质家电 |
 | 基本面 | `profit_preannounce` | 业绩预增 |
-| 大师策略 | `buffet` | 价值龙头 |
-| 大师策略 | `trinity` | 三一投资型风格选股法 |
-| 大师策略 | `davis` | 估值业绩齐飞 |
-| 大师策略 | `derryman` | 逆向投资 |
-| 大师策略 | `graham` | 格雷厄姆型风格策略 |
-| 大师策略 | `fisher` | 费雪型风格策略 |
-| 综合 | `golden_strategy` | 策略金股 |
-| 综合 | `increase_holding` | 高管增持 |
-| 综合 | `investor_investigation` | 机构调研 |
 | K线形态 | `dawn_breaks` | 曙光初现 |
 | K线形态 | `up_down_up` | 两阳夹一阴 |
 | K线形态 | `morning_star` | 早晨之星 |
@@ -670,8 +666,6 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | 均线/布林 | `boll_bt_upper` | 布林带上轨突破 |
 | 均线/布林 | `boll_bt_mid` | 布林带中轨突破 |
 | 均线/布林 | `ma_stick` | 均线粘连 |
-| 资金面 | `major_force` | 主力抢筹 |
-| 资金面 | `institution_chasing` | 机构接盘 |
 | 资金面 | `abnormal_trade_at_dayend` | 尾盘掘金 |
 | 资金面 | `margin_trade` | 融资追涨 |
 | 当日-新高新低 | `today_newhigh_in_month` | 今日创月内新高 |
@@ -700,22 +694,17 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | 当日-布林带 | `today_boll_dnbreak_upper` | 今日布林带向下突破上轨 |
 | 当日-布林带 | `today_boll_dnbreak_mid` | 今日布林带向下突破中轨 |
 | 当日-布林带 | `today_boll_dnbreak_lower` | 今日布林带向下突破下轨 |
-| 当日-MACD | `today_macd_green_to_red` | 今日MACD绿转红 |
 | 当日-MACD | `today_macd_red_expanding` | 今日MACD红柱扩大 |
 | 当日-MACD | `today_macd_red_knee` | 今日MACD红柱拐点确认 |
 | 当日-MACD | `today_macd_red_shrink` | 今日MACD红柱收缩 |
 | 当日-MACD | `today_macd_red_to_green` | 今日MACD红转绿 |
-| 当日-MACD | `today_macd_green_expanding` | 今日MACD绿柱扩大 |
 | 当日-MACD | `today_macd_green_knee` | 今日MACD绿柱拐点确认 |
-| 当日-MACD | `today_macd_green_shrink` | 今日MACD绿柱收缩 |
 | 当日-MACD | `today_macd_golden_cross` | 今日MACD金叉 |
 | 当日-MACD | `today_macd_dead_cross` | 今日MACD死叉 |
 | 当日-涨跌统计 | `today_continue_up` | 今日连涨 |
 | 当日-涨跌统计 | `today_continue_down` | 今日连跌 |
 | 当日-涨跌停 | `today_first_limitup` | 今日首板涨停 |
-| 当日-涨跌停 | `today_first_limitdown` | 今日首板跌停 |
 | 当日-涨跌停 | `today_continue_limitup` | 今日连板涨停 |
-| 当日-涨跌停 | `today_continue_limitdown` | 今日连板跌停 |
 | 当日-成交量 | `today_volume_expanding_s` | 短期放量 |
 | 当日-成交量 | `today_volume_expanding_m` | 中期放量 |
 | 当日-成交量 | `today_volume_expanding_l` | 长期放量 |
@@ -735,13 +724,6 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | 股东属性 | `shareholder_local_state` | 国企公司 |
 | 股东属性 | `shareholder_private` | 民企公司 |
 | 股东属性 | `shareholder_qfii` | 含外资 |
-| 股东属性 | `shareholder_nicf_phase1` | 大基金一期 |
-| 股东属性 | `shareholder_nicf_phase2` | 大基金二期 |
-| 股东属性 | `shareholder_nicf_phase3` | 大基金三期 |
-| 股东属性 | `shareholder_hkfund` | 陆股通持股 |
-| 股东属性 | `shareholder_huijin` | 汇金持股 |
-| 股东属性 | `shareholder_mof` | 财政部持股 |
-| 股东属性 | `shareholder_csf` | 证金持股 |
 | 风险标签 | `risk_st` | ST与*ST股 |
 | 风险标签 | `risk_delisting` | 退市整理期股票 |
 | 风险标签 | `risk_remove_st` | 摘星脱帽股 |
@@ -749,9 +731,16 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | 估值水平 | `valuation_abs_high` | 估值绝对高位股 |
 | 估值水平 | `valuation_abs_low` | 估值绝对低位股 |
 | 估值水平 | `valuation_rel_high` | 估值相对高位股 |
-| 估值水平 | `valuation_rel_low` | 估值相对低位股 |
-| 估值水平 | `valuation_lowpb` | 破净股 |
 | 估值水平 | `valuation_negpe` | 亏损股 |
+| 估值水平 | `valuation_top_divttm` | 高股息率股（股息率TTM前200） |
+| 估值水平 | `valuation_top_pcfttm` | 高市现率股（PCF TTM前200） |
+| 估值水平 | `valuation_top_psttm` | 高市销率股（PS TTM前200） |
+| 估值水平 | `valuation_pettm_up1000` | PEttm1000倍以上股 |
+| 估值水平 | `valuation_pettm_between_500_1000` | PEttm500倍到1000倍股 |
+| 估值水平 | `valuation_pettm_between_100_500` | PEttm100倍到500倍股 |
+| 估值水平 | `valuation_pettm_between_50_100` | PEttm50倍到100倍股 |
+| 估值水平 | `valuation_pettm_between_20_50` | PEttm20倍到50倍股 |
+| 估值水平 | `valuation_pettm_between_below20` | PEttm20倍以下股（含PE为负的亏损股） |
 | 资产结构 | `fin_asset_high_cash` | 资产结构多现金 |
 | 资产结构 | `fin_asset_high_inventory` | 资产结构多库存 |
 | 资产结构 | `fin_asset_high_receivable` | 资产结构多应收 |
@@ -808,15 +797,12 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | 财务排名 | `fin_liquidity_low_rk_current_ratio` | 偿债能力流动比率低排序 |
 | 财务排名 | `fin_liquidity_low_rk_liability_ratio` | 偿债能力负债率低排序 |
 | 财务排名 | `fin_liquidity_low_rk_interest_cover` | 偿债能力利息保障倍数低排序 |
-| 财务特征 | `fin_high_roettm` | 高ROEttm |
 | 财务特征 | `fin_high_gpttm` | 高销售毛利率ttm |
 | 财务特征 | `fin_high_npttm` | 高销售净利率ttm |
 | 财务特征 | `fin_neg_rev_growth` | 营收负增长 |
 | 财务特征 | `fin_neg_profit_growth` | 利润负增长 |
 | 财务特征 | `fin_neg_asset_growth` | 资产负增长 |
 | 财务特征 | `fin_unhealthy_growth` | 增收不增利 |
-| 财务特征 | `fin_healthy_growth` | 降本增效股 |
-| 财务特征 | `fin_forecast_inc` | 业绩预盈预增股 |
 | 财务特征 | `fin_forecast_dec` | 业绩预亏预降股 |
 | 财务特征 | `fin_forecast_slower_dec` | 业绩减亏减降股 |
 | 财务特征 | `fin_forecast_slower_inc` | 业绩减增股 |
@@ -893,7 +879,7 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 
 ## 九、排行选股（ranking）完整指标列表
 
-`westock screen ranking` 命令支持**六类指标源，共 36 个指标**（完整速查见 [ranking-indicators.md](./ranking-indicators.md)）：
+`westock screen ranking` 命令支持涨跌停 / 财务 / 评分 / 两融 / 资金 / 北向 / 技术指标 / 技术位置 / 港股财务 / 港股行情 / 港股估值等指标源（完整且最新清单以 `westock screen ranking --list` 为准，速查见 [ranking-indicators.md](./ranking-indicators.md)）：
 
 ### 9.1 涨跌停指标（market）
 
@@ -916,6 +902,16 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | `fin_operation` | 营运能力 | - | 降序 |
 | `fin_liquidity` | 偿债能力 | - | 降序 |
 | `fin_profit_structure` | 收入结构 | - | 降序 |
+| `fin_asset_structure` | 资产结构 | CashR | 降序 |
+| `fin_liability_structure` | 负债结构 | StR | 降序 |
+| `fin_asset_size` | 资产规模 | TotA | 降序 |
+| `fin_liability_size` | 负债规模 | TotalLiab | 降序 |
+| `fin_cost_structure` | 成本结构 | RandDRatio | 降序 |
+| `fin_cash_structure` | 现金流结构 | CfoTTMRatio | 降序 |
+| `fin_profit_size` | 收入规模 | TotOpeRevTTM | 降序 |
+| `fin_cost_size` | 成本规模 | TotOperCTTM | 降序 |
+
+> 结构/规模类指标一行含多列，可用 `--orderby <字段>` 改按其他列排序（如 `fin_asset_structure --orderby RecR`）。
 
 ### 9.3 评分指标（score）
 
@@ -952,6 +948,38 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | `cap_in_days` | 主力连续净流入天数 | MainInDays | 降序 |
 | `cap_out_days` | 主力连续净流出天数 | MainOutDays | 降序 |
 
+### 9.5.1 技术指标 / 技术位置（A股，全市场截面）
+
+| 指标代码 | 名称 | 默认排序字段 | 可选字段（`--orderby`） |
+|---------|------|-------------|------|
+| `tec_rsi` | RSI（简单平均口径） | RSI6 | RSI12 / RSI24 |
+| `tec_bias` | 乖离率 | BIAS6 | BIAS12 / BIAS24 |
+| `tec_wr` | 威廉指数 | WR6 | WR10 |
+| `tec_dmi` | 趋向指标 | ADX | PDI / MDI / ADXR |
+| `tec_brar` | 人气意愿 | AR | BR |
+| `tec_vr` | 成交量变异率 | VR | VRMA |
+| `tec_psy` | 心理线 | PSY | PSYMA |
+| `pos_price` | 股价位置 | PricePosition | - |
+| `pos_highlow` | 区间高低位置 | Pos12M | PosM / Pos6M / PosHist |
+| `pos_ma` | 均线距股价幅度 | DisMa20 | DisMa5 / 10 / 60 / 120 / 250 |
+| `pos_volume` | 成交量相对均量位置 | VolumePosM | VolumePosW / Q / Y |
+
+> 数据为上一交易日收盘截面（与 K 线复算一致）；`tec_rsi` 为简单平均 RSI，与 `westock technical` 的平滑 RSI 数值不同。`DisMaN = (MA_N − 现价)/现价`，负值表示股价在均线上方。支持 `--sector` / `--within-*`。
+> 用户口语的 BIAS1/BIAS2/BIAS3 是参数档位，对应 BIAS6 / BIAS12 / BIAS24（6/12/24 日），**不是 1/2/3 日**。
+
+### 9.5.2 港股行情 / 估值
+
+| 指标代码 | 名称 | 默认排序字段 |
+|---------|------|-------------|
+| `hk_qt_turnover` / `hk_qt_money` / `hk_qt_volume_ratio` / `hk_qt_cap` | 换手率 / 成交额 / 量比 / 总市值 | TurnoverRate / TradeMoney / VolumeRatio / TotalCap |
+| `hk_chg_d` / `hk_chg_w` / `hk_chg_2w` / `hk_chg_m` / `hk_chg_q` / `hk_chg_hy` / `hk_chg_ytd` | 日 / 周 / 两周 / 月 / 季 / 半年 / 年初至今涨跌幅 | ChgD / ChgW / Chg2W / ChgM / ChgQ / ChgHY / ChgYtd |
+| `hk_price_pos` | 52周价格水位 | PosYear |
+| `hk_trade_pos_w` / `m` / `q` / `y` | 成交额相对周 / 月 / 季 / 年均 | TradePosW / M / Q / Y |
+| `hk_val_pe` / `hk_val_pb` | 市盈率 TTM / 市净率（默认升序） | PeTTM / PbLF |
+| `hk_val_div` | 股息率 TTM(%) | DivYieldTTM（每股股息 / 收盘价推算） |
+
+> 已剔除仙股、零成交、人民币柜台等不可比标的（约 1200 只）。`westock screen ranking --list --market hk` 只列港股指标；查询带 `--market hk` 时校验指标属于港股。
+
 ### 9.6 范围限定参数（所有指标通用）
 
 | 参数 | 作用 |
@@ -976,7 +1004,7 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW   
 | `north_appear_q` | 北向活跃股上榜次数（季） | AppearanceCnt 降序 |
 | `north_appear_y` | 北向活跃股上榜次数（年） | AppearanceCnt 降序 |
 
-> 个股/行业**北向季度持仓**不在 ranking 范围，请用 `westock fund north-holding <代码>`。
+> 个股/行业**北向季度持仓**不在 ranking 范围，请用 `westock capital north-holding <代码>`。
 
 ---
 

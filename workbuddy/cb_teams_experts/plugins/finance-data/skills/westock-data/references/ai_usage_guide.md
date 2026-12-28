@@ -5,6 +5,40 @@
 
 ---
 
+## 零、常见需求 → 命令速查
+
+从「想查什么」反查命令，避免在长文档中逐节翻阅。命令细节见后续章节。
+
+| 想查什么 | 用哪个命令 |
+|---|---|
+| 个股实时行情、涨跌幅、总市值 | `westock quote <codes>` |
+| 分时走势 | `westock minute <code>` |
+| 历史 K 线 | `westock kline <code> --period day` |
+| 技术指标（MA / MACD / KDJ / RSI…） | `westock technical <codes>` |
+| 筹码成本分布 | `westock chip <code>` |
+| 资金流向（主力 / 超大单） | `westock capital flow <codes>` |
+| 两融（融资融券） | `westock capital margin <code>` |
+| 龙虎榜 | `westock lhb` / `westock capital lhb` |
+| 财务报表（三大表） | `westock finance <code>` |
+| 公司概况 | `westock profile <code>` |
+| 股东户数 / 十大股东 | `westock shareholder <code>` |
+| 公司回购（回购金额、股数、均价） | `westock buyback <code>` |
+| 分红派息 | `westock dividend <code>` |
+| 增发 / 解禁 / 风险事件 | `westock risk <code>` |
+| 机构评级、目标价 | `westock rating <code>` |
+| 一致预期（盈利预测） | `westock consensus <code>` |
+| 财报披露日历 | `westock disclosure` |
+| 板块行情与排行 | `westock sector ranking` |
+| ETF 档案 / 持仓 / 净值 | `westock etf profile <code>` |
+| 指数成份股 | `westock index constituent <code>` |
+| 涨跌停分布 | `westock changedist` |
+| 市场宽度总览 | `westock market-overview` |
+| 搜索股票 / 板块代码 | `westock search <关键词>` |
+| 新闻（个股、指数、板块） | `westock news list` |
+| 热搜榜（股 / 新闻 / 板块 / ETF） | `westock hot stock` |
+
+---
+
 ## 一、输出格式
 
 命令执行后输出 **Markdown 表格**，AI 直接从表格中读取数据进行分析。
@@ -15,77 +49,49 @@
 
 **查询失败**：输出 JSON 格式的错误信息（含 `success: false` 和 `error` 对象）。
 
-
-
 ---
 
 ## 二、各命令数据格式
 
 ### 实时行情（`westock quote`）
 
-输出表格列（共通字段，三市场均返回）：
-`code | name | symbol | market_type | market_name | price | prev_close | open | high | low | volume | amount | change | change_percent | turnover_rate | volume_ratio | range_pct | avg_price | time | pe_ratio | pe_fwd | pe_lyr | pb_ratio | dividend_ratio_ttm | total_market_cap | circulating_market_cap | total_shares | float_shares | high_52week | low_52week | chg_5d | chg_10d | chg_20d | chg_60d | chg_ytd`
+输出表格列（基础行情字段，按市场可用情况返回）：
+`code | name | symbol | market_type | market_name | price_currency | price | prev_close | open | high | low | volume | amount | change | change_percent | turnover_rate | volume_ratio | range_pct | avg_price | time | total_market_cap | circulating_market_cap | high_52week | low_52week | chg_5d | chg_10d | chg_20d | chg_60d | chg_ytd`
+（A股另返回 `chg_5min`/`chg_52w`/`chg_180d`/`consecutive_limit_up_days`/`consecutive_limit_down_days`；港股返回 `chg_180d`；美股不返回 `chg_180d`/`chg_52w`/连板天数）
+
+> **币种**：金额字段（`price`/`amount`/市值等）的币种**直读 `price_currency` 列**：A 股 = **RMB**（人民币元）、港股 = **HKD**（港元）、美股 = **USD**（美元）。
+
+> **单位口径**：`price`/`open`/`high`/`low`/`prev_close`/`avg_price` = 元（币种见上）；`volume` = **手**（A股）/ **股**（港股、美股，见 §4.1）；`amount` = 元（币种见上；÷1e8=亿元）；`total_market_cap`/`circulating_market_cap` = **亿元**（接口直接返回亿值，如 3570.39 即 3570.39 亿元，**勿再 ÷1e8**）；`change_percent`/`turnover_rate`/`range_pct` = %（接口直接返回百分数值，勿再 ×100）；`volume_ratio` = 量比（无量纲）；`high`/`low` = 当日盘中最高/最低、`high_52week`/`low_52week` = 近 52 周最高/最低（**未复权**，与 `avg_price` 同为原始绝对价）、`prev_close` = 昨收。
+
+> **字段范围**：估值（`pe_ratio`/`pe_fwd`/`pe_lyr`/`pb_ratio`/`dividend_ratio_ttm`）、股本（`total_shares`/`float_shares`）、涨跌停价、盘前集合竞价/盘前盘后/夜盘、内外盘/委比、每手/ADR/EPS TTM 等字段不返回；需要这些字段时不要依赖 `quote`。总市值/流通市值：A 股返回两者，港股返回 `total_market_cap`，美股不返回。
+
+> **`time` 字段**：行情快照的**交易日**（`YYYY-MM-DD`），非精确到时分的时间戳；港股/美股为该市场的**交易所本地日期**，非北京时间。
+
+> **复权口径**：实时（不带 `--date`）时 `price`/`open`/`high`/`low`/`prev_close` 均为**未复权**原始价；加 `--date` 查历史日期时转为**前复权**，历史模式仅返回基础行情字段（不含区间涨跌幅、52 周高低、均价等），勿在历史日期结果里找这些字段。
 
 **区间涨跌幅**：`chg_5d`/`chg_10d`/`chg_20d`/`chg_60d` = 近 N 个交易日累计涨跌幅(%)，`chg_ytd` = 年初至今(%)。问「最近 5/10/20/60 天涨了多少」**直接读取即可，无需用 `kline` 自算**。口径 =（终点价 − 往前第 N 个交易日收盘）/该收盘×100；终点价为最新价，加 `--date` 时为该日收盘（`chg_ytd` 仅实时返回）。盘中读实时值时终点尚未定盘，需注明时点。
 
-#### 市场差异化字段（按 `market_type` 区分）
+#### 行情字段范围说明
 
-| 字段 | 说明 | A股 | 港股 | 美股 |
-|------|------|:---:|:---:|:---:|
-| `price_ceiling` | 涨停价（元） | ✅ | — | — |
-| `price_floor` | 跌停价（元） | ✅ | — | — |
-| `inner_volume` | 内盘（主动卖出量） | ✅ | — | — |
-| `outer_volume` | 外盘（主动买入量） | ✅ | — | — |
-| `pre_quote_price` / `_change` / `_change_pct` / `_high` / `_low` / `_volume` / `_amount` / `_turnover_rate` | 盘前集合竞价（成交价/涨跌额/涨跌幅/最高/最低/成交量/成交额/换手率） | ✅ | — | — |
-| `wb_ratio` | 委比（%） | ✅ | ✅ | — |
-| `lot` | 每手股数 | — | ✅ | — |
-| `adr_conversion_price` | ADR 换算价（港元） | — | ✅ | — |
-| `relative_hk_stock_price` | 相对港股价格 | — | ✅ | — |
-| `relative_hk_stock_chg_pct` | 相对港股涨跌幅（%） | — | ✅ | — |
-| `dividend_ttm` | 股息 TTM（元） | — | ✅ | ✅ |
-| `eps_ttm` | 每股收益 TTM（元） | — | — | ✅ |
-| `pre_market_price` / `_chg` / `_chg_pct` | 盘前价 / 涨跌额 / 涨跌幅（美元） | — | — | ✅ |
-| `post_market_price` / `_chg` / `_chg_pct` | 盘后价 / 涨跌额 / 涨跌幅（美元） | — | — | ✅ |
+当前实时行情主要返回基础行情/成交/换手/量比/市值与区间涨跌幅；A股另含 `chg_5min`/`chg_52w`/`chg_180d`/连板天数。估值、股本、涨跌停价、盘前竞价/盘前盘后、内外盘/委比、每手/ADR 等字段不返回。
 
 > `market_type` 取值：`1`=沪A，`51`=深A，`62`=北交所，`100`=港股，`200`=美股。
-> 差异字段仅在对应市场返回，其他市场该字段为 `undefined`，分析时需先判断。
 
-#### 可转债维度字段（仅可转债代码返回，来源 `Kzz_*`）
+#### 可转债行情说明
 
-可转债（沪 `sh11xxxx`/`sh13xxxx`、深 `sz12xxxx`）走 `westock quote` 时，在上述通用 + A股交易机制字段之外，额外返回以下转债维度字段；单只查询以竖排「项目/内容」表展示（规模换算为亿元、日期规整为 `YYYY-MM-DD`，缺失字段自动跳过）。
-
-| 字段 | 说明 |
-|------|------|
-| `bond_equity_value` | 转股价值 |
-| `bond_pure_value` | 纯债价值 |
-| `bond_equity_premium` | 转股溢价率（%） |
-| `bond_pure_premium` | 纯债溢价率（%） |
-| `bond_double_low` | 双低 |
-| `bond_rating` | 转债评级 |
-| `bond_total_size` | 总规模（万元） |
-| `bond_undue_size` | 剩余规模（万元） |
-| `bond_term` | 期限（年） |
-| `bond_undue_term` | 剩余期限（年） |
-| `bond_due_date` | 到期日期 |
-| `bond_ytm` | 到期收益率（%） |
-| `bond_convertible` | 是否转股 |
-| `bond_convert_price` | 转股价（元） |
-| `bond_convert_start_date` | 转股起始日 |
-| `bond_redeem_price_due` | 到期赎回价（元） |
-| `bond_redeem_price_compulsory` | 强制赎回价（元） |
-| `bond_redeem_price_trigger` | 强赎触发价（元） |
-| `bond_buyback_price_trigger` | 回售触发价（元） |
-| `bond_buyback_start_date` | 回售起始日 |
-| `bond_stock_pb` | 正股 PB |
-| `bond_stock_code` | 正股代码 |
-
-> 行情接口**不返回债券简称**（`name` 为空）；可交换债及临近到期老券可能缺失部分 `Kzz_*` 字段，分析时需判空。完整发行要素/条款/现金流用 `bond`。
+可转债（沪 `sh11xxxx`/`sh13xxxx`、深 `sz12xxxx`）走 `westock quote` 时返回通用行情字段（含价格、涨跌、成交、换手、`name` 债券简称等）；**不返回**转股价值、纯债价值、转股溢价率、双低、规模、评级、期限、到期收益率等转债维度字段。转债要素用 `westock bond <代码>`：返回发行人/正股代码/总规模/剩余期限/起息日/最新票面利率/转股价/转股起始日/转股价值/纯债价值/转股溢价率/双低/强赎触发价（有值才输出）。
 
 ### 财务三大表（`westock finance`）
 
 默认输出**核心字段窄表**（`--fields core`，★ 标记字段）；`--fields all` 恢复全字段。
 
-> **字段后缀**：`_Q` = 单季度值，`TTM` = 过去 12 月滚动值。无后缀 = 累计值。
+> **报告期与披露日**：`EndDate` = 报告期末日（如 `2026-09-30`）。披露日字段按市场不同：A股/港股为 `InfoPublDate`（如 `2026-10-31`），美股为 `EarningsReportDate`（如 `2026-11-02`）。问「哪一期」看 `EndDate`，问「财报什么时候发的」看对应披露日字段，不要把两者混用。
+
+> ⚠️ **美股 `EndDate` 是财年标签，不是真实期末**：常见形态是 `EndDate` 落在当年 `12-31`，也可能跨到次年（如 NVDA FY2027 Q3 对应 `EndDate=2027-09-30`），与 `EarningsReportDate` 错位。判断「哪一期最新」优先看 `EarningsReportDate`（利润表无披露日字段时看 `EndDate` 的财年标签），**不要**用 `EndDate` 与当前日期比较，也不要据此推算财年。
+>
+> **美股披露日字段**：`EarningsReportDate` 在资产负债表/现金流量表返回，利润表不返回；默认 `--fields core` 不含披露日，需要时加 `--fields all` 查看。
+
+> **字段后缀**：`_Q` = 单季度值；`TTM` 字段（如 `OperatingRevenueTTM`/`ROETTM`）个股三表不返回。无后缀 = 累计值。
 > ⚠️ **易混淆**：`OperatingRevenue`（营业收入）≠ `OperatingProfit`（营业利润），二者数值差异大，切勿看错列。
 > **比率类指标直读披露值**：ROE / ROA / 毛利率等比率类字段，优先直读报表返回值，**禁止**用「净利润 / 净资产」自行拼算后当作报表值。
 
@@ -106,50 +112,50 @@
 | 毛利率 | income | `GrossIncomeRatio` |
 | 净利率 | income | `NetProfitRatio` |
 | ROE | income | `ROEWeighted` / `ROE` |
-| ROA | income | `ROA` |
+| ROIC | income | `ROIC` |
 | 营收增长率 | income | `TORGrowRate` |
 | 净利润增长率 | income | `NPParentCompanyYOY` |
 | 基本每股收益 | income | `BasicEPS` |
-| 营业收入TTM | income | `OperatingRevenueTTM` |
 | 总资产 | balance | `TotalAssets` |
 | 总负债 | balance | `TotalLiability` |
 | 净资产(股东权益) | balance | `TotalShareholderEquity` |
 | 资产负债率 | balance | `DebtAssetsRatio` |
 | 流动比率 | balance | `CurrentRatio` |
-| 速动比率 | balance | `QuickRatio` |
 | 经营现金流净额 | cashflow | `NetOperateCashFlow` |
 | 投资现金流净额 | cashflow | `NetInvestCashFlow` |
 | 筹资现金流净额 | cashflow | `NetFinanceCashFlow` |
-| 自由现金流(公司) | cashflow | `FCFF` |
 
+> 注：`ROA`、`QuickRatio`、`OperatingRevenueTTM`/`ROETTM` 等 TTM 字段、`FCFF`/`FCFE` 等字段个股三表不返回；以上为常用可返回字段，完整字段以 `--fields all` 实际返回为准。
+>
 > **使用规则**：用户只问营收/利润/ROE 等利润表指标 → `--type income`；只问资产/负债 → `--type balance`；只问现金流 → `--type cashflow`。**只在用户明确要求"三大报表""全面分析"时才不加 `--type`。**
 
 #### 完整字段速查
 
-三大表完整字段见运行时输出（`--fields all` / `--raw`）。字段名均为英文直译，可直接推断中文（如 `TotalAssets`=总资产、`Inventory`=存货、`GoodWill`=商誉、`ContractAssets`=合同资产、`TConstruInProcess`=在建工程、`DeferredTaxAssets`=递延所得税资产、`Deposit`=吸收存款）。
+三大表完整字段见运行时输出（`--fields all`）。字段名均为英文直译，可直接推断中文（如 `TotalAssets`=总资产、`Inventory`=存货、`GoodWill`=商誉、`ContractAssets`=合同资产、`TConstruInProcess`=在建工程、`DeferredTaxAssets`=递延所得税资产、`Deposit`=吸收存款）。
 
 **关键易混淆（务必看准）**：
 - `OperatingRevenue`（营业收入，主营业务）≠ `TotalOperatingRevenue`（营业总收入，含其他业务）≠ `OperatingProfit`（营业利润）
 - A 股：`NPParentCompanyOwners`=归母净利润、`NPDeductNonRecurringPL`=扣非净利润
 - 港股：`OperatingIncome`=营业收入、`EarningAfterTax`=税后利润、`ProfitToShareholders`=归股东利润
-- 美股：多为 `_Q` 单季度值（`Sales_Q`=营收、`NetIncome_Q`=净利润、`GrossMargin_Q`=毛利率），累计值字段常为空
+- 美股：`income`/`cashflow` 仅返回季度报表，字段均带 `_Q` 后缀（`Sales_Q`=营业收入、`GrossIncome_Q`=毛利、`EBIT_Q`/`PretaxIncome_Q`、`NetIncome_Q`、`BasicEPS_Q`/`DilutedEPS_Q`；现金流 `CFO_Q`/`CFI_Q`/`CFF_Q`/`Capex_Q`/`FreeCF_Q`）；`GrossMargin_Q`/`NetMargin_Q`/`EBITDA_Q` 等不返回。`balance` 返回累计期字段（`TotalAssets`/`CurrentAssets`/`CurrentLiabilities`/`ShortTermDebt`/`LongTermDebt`/`TotalLiabilities`/`TotalEquity` 等），`ShareHolderEquity`/`ROE`/`ROA`/`LiabilityToAsset` 不返回
 
-**同比增速：累计口径 vs 单季口径（`_Q` 后缀）**
+**同比增速字段**
 
-A 股增速类字段成对提供，两者含义不同，**问「最新一季」须用 `_Q`**：
+A 股返回的增速类字段为**累计口径**：
 
 | 字段 | 口径 | 适用问法 |
 |---|---|---|
-| `NPParentCompanyYOY` | 归母净利同比（**本年累计** vs 去年同期累计）| 「今年以来净利增长多少」 |
-| `NPParentCompanyYOY_Q` | 归母净利同比（**该单季** vs 去年同季）| 「最新一季净利同比增长多少」 |
-| `TORGrowRate` / `TORGrowRate_Q` | 营业总收入同比（累计 / 单季）| 同上 |
-| `NPParentCompanyCutYOY` / `_Q` | 扣非净利同比（累计 / 单季）| 同上 |
+| `NPParentCompanyYOY` | 归母净利同比（本年累计 vs 去年同期累计） | 「今年以来净利增长多少」 |
+| `TORGrowRate` | 营业总收入同比（累计） | 同上 |
+| `NPParentCompanyCutYOY` | 扣非净利同比（累计） | 同上 |
+| `ORComGrowRate3Y` / `NPPCCGrowRate3Y` | 3 年复合增速（营收 / 归母净利，非单年同比） | 「近三年复合增长多少」 |
 
-> 一季报期两者数值接近（累计=单季），但**半年报/三季报起会显著偏离**，不可混用。
-> 单位是 **%**（如 `0.43` 即 +0.43%），不是倍数，转述时不要再乘 100。
+> 不返回 `TORGrowRate_Q` / `NPParentCompanyYOY_Q` / `NPParentCompanyCutYOY_Q` 等单季同比字段，也不返回 `OperatingRevenueGrowRate`；不要假设这些字段存在。
+> 增速字段单位是 **%**（如 `0.43` 即 +0.43%），不是倍数，转述时不要再乘 100。
+
+**金额字段单位**：营收/净利/资产等金额字段为**报表币种元**（A 股人民币元；港股以返回 `CurrencyType` 为准，如「人民币元」「港元」「美元」，如腾讯控股为人民币元，不等于报价币种 HKD；美股以 `DisclosureCurrency` 为准，通常美元），非万元/亿元；跨市场对比须先统一币种，不要拿港元/人民币直接混比。
 
 **比率类指标**（ROE/ROA/毛利率等）直读披露值，禁止自行拼算。
-
 
 
 ### K线（`westock kline`）
@@ -158,13 +164,15 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 > `change_pct` = 当日涨跌幅（%），= (今收 - 前收) / 前收 × 100。
 
-> K线数值为原始数值，AI 在分析时自行进行单位换算
+> **字段单位**：`open`/`last`/`high`/`low` = 元（币种随标的上市地：A 股人民币、港股港元、美股美元，可先用 `quote` 的 `price_currency` 确认，A 股为 `RMB`）；`volume` = **手**（A股，×100=股）/ **股**（港股、美股，与 `quote` 的 `volume` 单位**一致**）；`amount` = 元（币种同上）；`exchange` = 换手率（%）。涨跌幅**直接读 `change_pct`**（接口返回的权威值），**禁止**用 `open`/`last` 手动除以昨收反推。
+
+> ⚠️ **判断涨停/跌停不要用 `change_pct` 阈值**：涨跌停幅度因标的而异（主板 10%、创业板/科创板 20%、北交所 30%、**ST 股 5%**，且**新股/复牌首日无涨跌停**），且涨停日涨跌幅会因涨停价四舍五入在阈值附近波动（如 9.9%~10.1%），用「≈9.9%」这类阈值判断必然误判；行情接口不返回 `price_ceiling`/`price_floor`，只能按该股实际涨跌停幅度结合 `change_pct` 近似判断。
 
 > ⚠️ **周期支持差异**：**美股指数**（`us.DJI`/`us.IXIC`/`us.SPX` 等）**仅支持日K**（`--period day`），不支持分钟K和周/月/季/年K。
 
 ### 资金数据
 
-#### 港股资金流向（`westock fund flow hk<代码>`）
+#### 港股资金流向（`westock capital flow hk<代码>`）
 
 | 字段 | 单位 | 说明 |
 |------|------|------|
@@ -172,49 +180,47 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 | `MainNetFlow` | 港元 | 主力净流入 |
 | `RetailNetFlow` | 港元 | 散户净流入 |
 
-#### 港股卖空数据（`westock fund short hk<代码>`）
+> 另返回 `AvgDealPrice` / `MainIn` / `MainOut` / `RetailAvgDealPrice` / `RetailIn` / `RetailOut` / `date` / `code` / `name`。
+
+#### 港股卖空数据（`westock capital short hk<代码>`）
 
 | 字段 | 单位 | 说明 |
 |------|------|------|
 | `ShortShares` | 股 | 卖空股数 |
-| `ShortAmount` | 港元 | 卖空金额 |
 | `ShortRatio` | % | 卖空比率（卖空股数/成交量） |
 
-#### A股资金流向（`westock fund flow sh/sz<代码>`）
+#### A股资金流向（`westock capital flow sh/sz<代码>`）
 
 | 字段 | 单位 | 说明 |
 |------|------|------|
 | `MainNetFlow` | 元 | 主力净流入（正=流入，负=流出）|
 | `JumboNetFlow` | 元 | 超大单净流入 |
 | `BlockNetFlow` | 元 | 大单净流入 |
-| `MidNetFlow` | 元 | 中单净流入 |
-| `SmallNetFlow` | 元 | 小单净流入 |
 | `MainInFlow` | 元 | 主力流入 |
 | `MainOutFlow` | 元 | 主力流出 |
 | `RetailInFlow` | 元 | 散户流入 |
 | `RetailOutFlow` | 元 | 散户流出 |
 
-> 扩展字段（历史数据）：`MainNetFlow5D`/`MainNetFlow10D`/`MainNetFlow20D`（5/10/20日主力净流入）、`MainInflowRank`（流入排名）、`MainInflowCircRate`（占流通盘比例）、`MainInflowIndustryRank`（行业排名）
+> 扩展字段（历史数据）：`MainNetFlow5D`/`MainNetFlow10D`/`MainNetFlow20D`（5/10/20日主力净流入）、`MainInflowRank`（流入排名）、`MainInflowCircRate`（占流通盘比例）
 
-#### 两融数据（`westock fund margin sh/sz<代码>`）
+#### 两融数据（`westock capital margin sh/sz<代码>`）
 
-- `FinanceValue` **融资余额**（问「两融余额/融资余额」默认指此项）｜`FinanceValueDOD` 环比(%)
-- `FinanceBuyValue` 融资买入额｜`FinanceRefundValue` 融资偿还额（买入>偿还则余额上升）
-- `SecurityValue` 融券余额｜`SecurityValueDOD` 环比(%)
-- `TradingValue` **两融余额合计**（=融资+融券，问「融资融券余额」读此项）｜`TradingValueDif` 差额（=融资−融券）
-- `closePrice`/`changePct`/`date` 当日收盘价/涨跌幅/交易日（单位：元，比率为 %）
+- `finance_value` **融资余额**（问「两融余额/融资余额」默认指此项）｜`finance_buy_value` 融资买入额｜`finance_refund_value` 融资偿还额｜`net_finance_buy` 融资净买入
+- `security_value` 融券余额｜`security_sell_volume` 融券卖出量｜`security_refund_volume` 融券偿还量｜`security_volume` 融券余量
+- `trading_value` 两融交易/余额总额｜`diff_margin_trading` 融资融券差额｜`fina_in_total_ratio`/`secu_in_total_ratio` 融资/融券占比
+- `date` 交易日；`closePrice`/`changePct` 返回 `null`（表格显示 `-`）；`summary_text` 摘要文本
 - 算「近 N 日趋势」用 `--start/--end` 取逐日序列（只返回已披露交易日）；单日用 `--date`，该日尚未披露时报 `NOT_DISCLOSED`（两融通常收盘后更新）
 
-#### 大宗交易（`westock fund block sh/sz<代码>`）
+#### 大宗交易（`westock capital block sh/sz<代码>`）
 
 - `TurnoverPrice` 成交价(元)｜`TurnoverValue` 成交金额(元)｜`CloseDiscountRate` **折溢价率(%)**（官方口径，正=溢价/负=折价/0=平价，直接读取）
 - `TradingType` 交易类型｜`BuySalesDepartment`/`SellSalesDepartment` 买/卖方营业部｜`SerialNumber` 当日笔次序号
 - `BlockTradingInfos` 当日全部笔次明细（**JSON 字符串**，解析后为数组，每笔含上述字段；**当日笔数 = 数组长度**）
 - 按单个交易日返回，跨区间统计用 `--start/--end`（逐交易日返回、自动跳过无成交日）；「发生多少次大宗交易」通常指**有成交的交易日数**，与「总笔数」是两个口径，回答时说明所用口径
 
-#### 美股卖空数据（`westock fund short us<代码>`）
+#### 美股卖空数据（`westock capital short us<代码>`）
 
-> ⚠️ **美股限制**：美股不支持 `westock fund flow`（资金流向），只支持 `westock fund short`（卖空数据）
+> ⚠️ **美股限制**：美股不支持 `westock capital flow`（资金流向），只支持 `westock capital short`（卖空数据）
 
 | 字段 | 单位 | 说明 |
 |------|------|------|
@@ -222,37 +228,45 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 | `ShortShares` | 股 | 卖空股数 |
 | `ShortRecoverDays` | 天 | 回补天数（卖空股数/日均成交量） |
 
-#### 北向季度持仓（`westock fund north-holding <股票代码>`）
+#### 北向季度持仓（`westock capital north-holding <股票代码>`）
 
-> 同时查询 `north_holding_detail_cur_quarterly`（最新季）与 `prev_quarterly`（次新季），合并为一张表输出。
-
-| 字段 | 单位 | 说明 |
-|------|------|------|
-| `EndDate` | YYYYMMDD | 披露截止日 |
-| `HoldingCap` | 元 | 持股市值 |
-| `HoldingRatio` | % | 持股比例 |
-| `HoldingShares` | 股 | 持股数量 |
-| `CapChgQ` / `CapChgY` | 元 | 持股市值季/年变动 |
-
-> ⚠️ 与日度 `westock fund flow` 不同：`westock north-holding` 是**季度披露**口径的全市场持仓明细。
-
-#### 港股南下资金持仓（`westock fund south-holding <港股代码>`）
-
-> 通过 `stock_quote_snapshot` 的 `LgtHoldInfo` 字段解析，支持批量。
+> 同时返回最新季与次新季，合并为一张表输出。
 
 | 字段 | 单位 | 说明 |
 |------|------|------|
-| `LgtHoldRatio` | % | 南下资金持有比例 |
-| `LgtCapChgDaily` | 港元 | 日变动市值 |
-| `LgtShareChgDaily` | 股 | 日变动份额 |
-| `LgtCapChgQuarterly` | 港元 | 季变动市值 |
-| `LgtShareChgQuarterly` | 股 | 季变动份额 |
+| `discloseEnd` | YYYY-MM-DD | 披露截止日 |
+| `quarter` | — | 报告期标识 |
+| `holdingCap` | 元 | 持股市值（缺失时为 `-`） |
+| `holdingRatio` | % | 持股比例 |
+| `holdShares` | 股 | 持股数量 |
+| `capChgQ` / `capChgY` | 元 | 持股市值季/年变动 |
 
-#### 申万行业北向资金持仓分布（`westock fund north-holding <板块代码>`）
+> ⚠️ 与日度 `westock capital flow` 不同：`westock capital north-holding` 是**季度披露**口径的全市场持仓明细。
 
-> 根据 `sw1_/sw2_/sw3_` 或 `pt…` 板块代码，查询 `north_holding_statis_sw*` 并按行业名称过滤。仅支持申万行业，不支持概念/地域板块。
+#### 港股南下资金持仓（`westock capital south-holding <港股代码>`）
+
+输出快照持仓 + 季度持仓明细两部分。
+
+**快照持仓（`holding`）**：
 
 | 字段 | 单位 | 说明 |
+|------|------|------|
+| `holdRatio` | % | 南下资金持有比例 |
+| `holdShares` | 股 | 南下资金持有股数 |
+| `capChgDaily` | 港元 | 日变动市值（正=增持，负=减持）|
+| `shareChgDaily` | 股 | 日变动股数（正=增持，负=减持）|
+| `capChgQuarterly` | 港元 | 季变动市值 |
+| `shareChgQuarterly` | 股 | 季变动股数 |
+
+**季度持仓明细（`quarterly`）**：`period` 标注「最新季度/次新季度」，含持股市值/比例/股数及变动。
+
+> 说明：表格展示列已归一为上述名称；底层原始字段中 `holding` 下为 `LgtHoldRatio`/`LgtHoldShares`/`LgtCapChgDaily`/`LgtShareChgDaily`/`LgtCapChgQuarterly`/`LgtShareChgQuarterly` 等 `Lgt` 前缀。
+
+#### 申万行业北向资金持仓分布（`westock capital north-holding <板块代码>`）
+
+> 传申万行业板块代码（如 `pt01801080`），仅支持申万行业，不支持概念/地域板块。返回对象含 `date`、`sectorCode`、`swLevel`、`industryName` 与 `holding`。
+
+| 字段（`holding` 内） | 单位 | 说明 |
 |------|------|------|
 | `SW` | — | 申万行业名称 |
 | `HoldingCap` | 元 | 行业北向持股市值 |
@@ -260,89 +274,73 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 ### 机构评级（`westock rating`）
 
-> 自 [Unreleased] 起重构为 **3 段精简结构**，A 股/港股/美股按市场自动分发，输出一致。
+> A 股/港股/美股按市场自动分发，输出为 `sections` 结构（含 `summary`、`monthlyRatings` 两段）。
 
-#### 段 1：目标价 & 当前评级摘要
+#### 段 1：目标价与当前评级（`summary`）
 
-输出表格列：`code | name | targetPriceAvg | targetPriceMax | targetPriceMin | upsideAvg | upsideMax | currentBuyCnt | currentIncCnt | currentHoldCnt | currentDecCnt | currentSellCnt | totalRatingCnt | forecastInstitutions`
+输出表格列：`ratingBuyCnt | ratingHoldCnt | ratingSellCnt | ratingCnt | targetPriceAvg`（A 股另含 `forecastInstitutions`）。
 
-- `targetPriceAvg/Max/Min`：目标价的平均/最高/最低值
-- `upsideAvg/Max`：上涨空间百分比（基于当前价）
-- `currentBuyCnt/IncCnt/...`：当前评级分布
+- `ratingBuyCnt`/`ratingHoldCnt`/`ratingSellCnt`：买入/中性/卖出评级家数
+- `ratingCnt`：评级机构总数
+- `targetPriceAvg`：机构目标价均值
+- `forecastInstitutions`：预测机构数（仅 A 股返回）
 
-#### 段 2：评级月度趋势统计（近 7 个月）
+#### 段 2：评级月度趋势（`monthlyRatings`，含 `latest` 最新一期及最近数月）
 
-输出表格按月分布：`month | buyCnt | incCnt | holdCnt | decCnt | sellCnt`，反映买入/增持/中性/减持/卖出 5 档评级在最近 7 个月的变化趋势。
+输出表格列：`buyIncRatio | decSellRatio | holdRatio | month | totalCnt`
 
-#### 段 3：价格 vs 目标价历史走势对比
+- `buyIncRatio`/`holdRatio`/`decSellRatio`：买入增持/中性/减持卖出占比（%）
+- `totalCnt`：该月评级机构数
 
-输出表格列：`date | closePrice | targetPriceAvg`，逐日对比股价与机构目标价均值。
-
-> **分析要点**：
-> - 段 1 看共识强度（买入家数 vs 卖出家数）和上涨空间（upside）
-> - 段 2 看评级动量（最近 1-2 个月评级是否上调/下调）
-> - 段 3 看股价是否已 price-in 机构预期，或仍有低估空间
+> **分析要点**：看当前评级分布与目标价，以及月度买入占比/卖出占比变化判断评级动量。
 
 ### 一致预期（`westock consensus`）
 
-按代码前缀自动分发：A 股走 `queryCNConsensusForecast`，港股走 `queryHKConsensusForecast`，美股暂不支持。
+按代码前缀自动分发：A 股走年度预测（`forecasts`），港股/美股走季度预测（`quarters`）。
 
 #### A 股
 
-输出表格，列含 `code | name | targetPrice`，以及 `forecasts` 数组中的 `year | revenue | netProfit | eps | pe | pb | ps | revenueYoy | netProfitYoy | institutionCnt`
+输出标题含代码、名称并单列 `目标价`；预测表列含 `year | eps | revenue | netProfit | pe | pb | ps | revenueYoy | netProfitYoy | institutionCnt`（`pb` 返回 `null`，表格显示 `-`；`revenue`/`netProfit` 为元）。
 
-#### 港股
+#### 港股/美股
 
-按"时间维度"展示（行=季度，列=各指标）。顶层字段：`code | name | quarters`。
+按"时间维度"展示（行=季度）。主表列含 `period | epsForecast | revenueForecast | netProfitForecast`（`revenueForecast`/`netProfitForecast` 为原始金额值）；不返回 `peRatioForecast`/`psRatioForecast`/`roeForecast`；按 `period` 升序。
 
-##### `quarters` 主表（按 `period` 升序）
-
-| 字段 | 下游字段 | 说明 |
-|------|---------|------|
-| `period` | `ForecastPeriod` | 预测报告期（如 `2025Q4`、`2026Q1`） |
-| `epsForecast` | `EPSForecast` | 每股收益-预测 |
-| `revenueForecast` | `RevenueForecast` | 营业收入-预测（亿港币） |
-| `netProfitForecast` | `NetProfitForecast` | 净利润-预测（亿港币） |
-| `peRatioForecast` | `PERatioForecast` | 市盈率-预测 |
-| `psRatioForecast` | `PSRatioForecast` | 市销率-预测 |
-| `roeForecast` | `ROEForecast` | 净资产收益率-预测 |
-
-> 列顺序固定为 EPS → 营收 → 净利润 → PE → PS → ROE（与微证券页面 tab 顺序一致）；某指标在该季度没有预测时该列为 `undefined`/缺省。
-
-**分析要点**：目标价 vs 当前价（上涨空间）、EPS增速（盈利确定性）、PE走势（估值消化）、机构数（共识可信度）
+**分析要点**：目标价 vs 当前价（上涨空间）、EPS/净利润增速（盈利确定性）、机构数（共识可信度）
 
 ---
 
 ### ESG 评级（`westock esg`）
 
-查询中证 / 聚源两套 ESG 字母档评级。**与 `westock rating`（券商研报评级）和 `westock score`（量化评分）不同**；仅 A 股（`sh`/`sz`/`bj`）。
+查询 A 股中证 / 聚源两套 ESG 评级（仅 A 股 `sh`/`sz`/`bj`）。**与 `westock rating`（券商研报评级）和 `westock score`（量化评分）不同**。
 
-**输出格式**：
-- 单股：按来源分行（中证 / 聚源），列含 `评级 | 发布日 | 截止日 | 变动`
-- 批量：宽表 `中证评级 | 聚源评级 | …`
+**输出格式**：按评级机构/评级日逐行输出表格，列含：
+`code | company | rating_agency | industry | rating_date | publish_date | object | esg_rating | esg_grade | e_rating | s_rating | g_rating`
 
-**字段（归一化后）**：
+| 字段 | 说明 |
+|------|------|
+| `code` / `company` | 证券代码（如 `600519.SH`）/ 公司名称 |
+| `rating_agency` | 评级机构（如 `中证指数有限公司`、`恒生聚源2.0`） |
+| `industry` | 所属行业 |
+| `rating_date` / `publish_date` | 评级日 / 发布日 |
+| `object` | 评级对象（如 上市公司） |
+| `esg_rating` | 综合 ESG 评分（各机构口径不同） |
+| `esg_grade` | ESG 字母档评级（不同机构口径不同，**不可跨机构直接比高低**） |
+| `e_rating` / `s_rating` / `g_rating` | 环境 / 社会 / 治理分项评分 |
 
-| 字段 | 下游字段 | 说明 |
-|------|---------|------|
-| `grade` | `EsgGrade` | 当前评级（中证：AAA/BBB…；聚源：A/B/C…，**不可跨源比高低**） |
-| `endDate` | `EndDate` | 数据截止日 |
-| `publDate` | `InfoPublDate` | 评级发布日 |
-| `prevGrade` | （chg 清单，字段名待首条非空样本确认） | 上次评级 |
-
-> **数据说明**：中证覆盖约 900 只，聚源覆盖更广（约 5000+），单股可能仅有聚源数据。
+> `--source csi` 可只筛选指定来源（如中证）。数据说明：中证覆盖约 900 只，聚源覆盖更广（约 5000+），单股可能仅有聚源数据。
 
 ---
 
 ### 技术指标（`westock technical`）
 
-> **指标**：MA_5/10/20/60/120/250、MACD/DIF/DEA、KDJ_K/D/J、RSI_6/12/24、BOLL_UPPER/MID/LOWER。
+> **指标**：MA_5/10/20/60/120/250、MACD（DIF/DEA/MACD）、KDJ（K/D/J）、RSI_6/12/24、BOLL（UPPER/MID/LOWER）。
 
 #### 用法与输出
 
-输出表格列：`code | date | period | closePrice | ma.MA_5 | ma.MA_10 | ... | macd.DIF | macd.DEA | macd.MACD | kdj.KDJ_K | ...`
+输出表格列（扁平字段名，无分组前缀）：`date | closePrice | MA_5 | MA_10 | MA_20 | MA_60 | MA_120 | MA_250 | DIF | DEA | MACD | KDJ_K | KDJ_D | KDJ_J | RSI_6 | RSI_12 | RSI_24 | BOLL_UPPER | BOLL_MID | BOLL_LOWER`（截面/批量结果另含 `code | name`；历史区间逐交易日返回）。
 
-嵌套对象（ma/macd/kdj/rsi/boll）的字段会展平为 `分组.字段名` 格式。`period` 字段标识 K 线周期（day/week/month 等）。不指定 `--start/--end` 时按默认返回最新一期全量指标；在截面模式（不传 `--date`/`--start`/`--end`）下附加 `--limit N` 表示"最近 N 期"（自动按区间拉取后取末尾 N 条）；指定 `--start/--end` 后按区间逐交易日返回，`--limit` 控制条数（默认 2000）。支持 A 股/港股/美股 个股及指数/ETF/板块（与 `kline` 同源；分钟 K 的标的限制同 `kline`：除美股指数外均支持）。
+不指定 `--start/--end` 时返回最新一期全量指标；在截面模式（不传 `--date`/`--start`/`--end`）下附加 `--limit N` 表示"最近 N 期"（自动按区间拉取后取末尾 N 条）；指定 `--start/--end` 后按区间逐交易日返回，`--limit` 控制条数（默认 2000）。支持 A 股/港股/美股 个股及指数/ETF/板块（与 `kline` 同源；分钟 K 的标的限制同 `kline`：除美股指数外均支持）。
 
 **典型用法**：
 - `westock technical sh600000` — 日K最新一期指标
@@ -367,21 +365,9 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 **解读**：盈利率>80%=获利盘占优；收盘价>平均成本=整体盈利；集中度越低=筹码越集中（主力控盘可能）
 
-### 市场/指数/板块（`market`）
+### 板块行情与资金
 
-#### 截面（`MarketQuoteData`）关键字段
-
-| 字段 | 说明 |
-|------|------|
-| `closePrice`/`changePct` | 收盘价/涨跌幅 |
-| `chg5D`/`chg10D`/`chg20D`/`chg60D`/`chgYtd` | 多日涨跌幅(%) |
-| `advancingCount`/`decliningCount` | 上涨/下跌家数 |
-| `mainNetFlow`/`jumboNetFlow`/`blockNetFlow` | 主力/超大单/大单净流入（沪深，元）|
-| `midNetFlow`/`smallNetFlow` | 中单/小单净流入（沪深，元）|
-| `totalNetFlow`/`retailNetFlow` | 总/散户净流入（港股，港元）|
-
-> ⚠️ 美股不支持资金流向字段，仅支持 `westock fund short`（卖空数据）
-
+> 没有独立的市场行情命令；板块/指数行情与榜单用 `westock sector ranking` / `westock sector info <代码>`；板块资金流向用 `westock capital flow <pt板块代码>`；指数行情用 `westock quote` / `westock kline`，指数表现用 `westock index performance`。
 
 ### 行业经营数据（`westock sector oper`）
 
@@ -389,17 +375,17 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 **输出格式**：
 - 按行业分组输出
-- 每个行业输出一个 Markdown 表格，列含 `指标代码 | 指标名称 | 数据点 | 最新日期 | 最新值`
+- 每个行业输出一个 Markdown 表格，列含 `indicatorCode | indicatorName | dataPoints | latestDate | latestValue`
 
 **返回字段说明**：
 
 | 字段 | 说明 |
 |------|------|
-| `指标代码` | 经营指标的唯一代码（如 `F_COAL_INV_COAL_QHD_D`） |
-| `指标名称` | 经营指标的中文名称（如"库存:煤炭:秦皇岛港:日"） |
-| `数据点` | 该指标可用的历史数据点数量 |
-| `最新日期` | 最新数据点的日期（格式：`YYYYMMDD`） |
-| `最新值` | 最新数据点的数值 |
+| `indicatorCode` | 经营指标的唯一代码/名称（`indicatorCode` 与 `indicatorName` 相同，如 `产量:煤炭:中国:年(吨)`） |
+| `indicatorName` | 经营指标的中文名称 |
+| `dataPoints` | 该指标可用的历史数据点数量 |
+| `latestDate` | 最新数据点的日期（格式：`YYYYMMDD`） |
+| `latestValue` | 最新数据点的数值 |
 
 **支持行业**（共29个）：
 传媒、电力设备、电子、房地产、纺织服饰、非银金融、钢铁、公用事业、国防军工、环保、机械设备、基础化工、计算机、家用电器、建筑材料、建筑装饰、交通运输、煤炭、美容护理、农林牧渔、汽车、商贸零售、社会服务、石油石化、食品饮料、通信、医药生物、银行、有色金属
@@ -413,29 +399,34 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 ### 板块估值（`westock sector valuation`）
 
-查询单个或多个板块的 PE/PB/PS/PCF/DIV 及**历史百分位**（相对自身历史区间）。**与 `westock market-overview --type valuation`（中证全指大盘估值）不同**；与 `westock sector forecast`（未来一致预期估值）互补。
+查询单个或多个板块的 PE/PB/PS/PCF/DIV 及**历史百分位**（相对自身历史区间）。**与 `westock sector ranking` 等板块估值数据不同**；与 `westock sector forecast`（未来一致预期估值）互补。
 
 **输出格式**：
 - 截面：Markdown 表，每行一个板块；支持多板块逗号批量对比
 - 历史（`--start` + `--end`）：按 `EndDate` 升序的时间序列；**每次仅支持单板块**
 
-**核心字段**（下游原始字段名，CLI 直接输出）：
+**截面字段**：
 
 | 字段 | 说明 |
 |------|------|
-| `code` / `name` | 板块代码 / 名称 |
-| `EndDate` | 数据截止日（`YYYYMMDD`） |
-| `PeTTM` / `PeTTMPct` | 市盈率 TTM / 历史百分位（**%**，越高表示相对历史越贵） |
-| `PbLF` / `PbLFPct` | 市净率 LF / 历史百分位 |
-| `PsTTM` / `PsTTMPct` | 市销率 TTM / 历史百分位 |
-| `PcfTTM` / `PcfTTMPct` | 市现率 TTM / 历史百分位 |
-| `DivTTM` / `DivTTMPct` | 股息率 TTM / 历史百分位 |
-| `*PrevM/Q/W/Y` | 各指标相对上月/上季/上周/去年的变动 |
+| `date` | 数据截止日（`YYYYMMDD`） |
+| `code` / `name` | 板块代码 / 名称（另含 `IndustryCode` / `IndustryName`） |
+| `peTtm` / `pePercentile5y` | 市盈率 TTM / 近 5 年历史百分位（**%**，越高表示相对历史越贵） |
+| `peLyr` | 市盈率 LYR |
+| `pb` / `pbPercentile5y` | 市净率 / 近 5 年历史百分位 |
+| `psTtm` / `pcfTtm` | 市销率 TTM / 市现率 TTM |
+| `dividendYieldTtm` | 股息率 TTM（%） |
+| `floatMarketCap` / `totalMarketCap` | 流通市值 / 总市值（**元**，÷1e8=亿元） |
+| `valuationZonePe1`~`valuationZonePe4` / `valuationZonePb1`~`valuationZonePb4` | PE / PB 估值分区边界（四列分列输出） |
+
+**历史区间字段**（`--start` + `--end`，原始字段名）：`code`/`name`/`EndDate`、`PeTTM`/`PbLF`/`PsTTM`/`PcfTTM`/`DivTTM`（不返回历史百分位、市值、估值区间等）。
 
 > **参数**：传**板块代码**（`pt*`）。支持申万行业及聚源概念/地域/产业。先用 `westock search --type sector` 获取代码。
+>
+> **日期口径**：不传 `--date` 或传当天返回截面字段（上述字段）；指定历史 `--date` 返回历史清单字段（`PeTTM`/`PbLF` 等，不含历史百分位、市值、估值区间）；历史序列用 `--start` + `--end`。
 
 **分析要点**：
-- `PeTTMPct` / `PbLFPct` 等百分位：判断行业相对自身历史估值高低
+- `pePercentile5y` / `pbPercentile5y`（历史区间用 `PeTTM`/`PbLF` 绝对值）：判断行业相对自身历史估值高低
 - 与 `westock sector forecast` 的 `pe`/`peg` 对照：当前估值 vs 预期盈利增速是否匹配
 - 与 `westock sector finance` 的 `roeTTM` 对照：盈利质量能否支撑估值
 
@@ -446,27 +437,28 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 查询申万一级/二级行业的机构一致预期盈利路径（未来 3 年）。**与 `westock consensus`（个股一致预期）不同**：无目标价/EPS，数值为**行业聚合**口径。
 
 **输出格式**：
-- 按行业分组，每组一个 Markdown 表（行=预测年度，按 `year` 升序）
-- 顶层含行业名、`code`（pt 代码）、`swLevel`、`forecastDate`
+- 按行业分组输出，每组标题含行业名、`swLevel`、代码与预测日，行=预测年度（按 `year` 升序）
 
-**`forecasts` 主表字段**（列顺序：营收/利润 → 增速 → 估值）：
+**预测数据字段**（列顺序：营收/利润 → 增速 → 估值）：
 
-| 字段 | 下游字段 | 说明 |
-|------|---------|------|
-| `year` | `ConYear` | 一致预期年度 |
-| `revenue` | `ConOr` | 一致预期营业收入（**万元**，行业加总） |
-| `netProfit` | `ConNp` | 一致预期归母净利润（**万元**，行业加总） |
-| `netAssets` | `ConNa` | 一致预期归母净资产（**万元**，行业加总） |
-| `revenueYoy` | `ConOrYoy` | 营业收入同比增速（**%**） |
-| `netProfitYoy` | `ConNpYoy` | 归母净利润同比增速（**%**） |
-| `netProfitCagr2Y` | `ConNpYoy2Y` | 归母净利润两年复合增长率（**%**） |
-| `pe` | `ConPe` | 一致预期市盈率（倍） |
-| `pb` | `ConPb` | 一致预期市净率（倍） |
-| `ps` | `ConPs` | 一致预期市销率（倍） |
-| `roe` | `ConRoe` | 一致预期 ROE（**%**） |
-| `peg` | `ConPeg` | 一致预期 PEG（**%**，清单口径，非常见 PEG 倍数） |
+| 字段 | 说明 |
+|------|------|
+| `year` | 一致预期年度 |
+| `revenue` | 一致预期营业收入（**万元**，行业加总） |
+| `netProfit` | 一致预期归母净利润（**万元**，行业加总） |
+| `netAssets` | 固定为 0（无对应数据） |
+| `revenueYoy` | 营业收入同比增速（**%**） |
+| `netProfitYoy` | 归母净利润同比增速（**%**） |
+| `netProfitCagr2Y` | 归母净利润两年复合增长率（**%**）；首年固定为 0 |
+| `pe` | 一致预期市盈率（倍） |
+| `pb` | 一致预期市净率（倍） |
+| `ps` | 固定为 0（无对应数据） |
+| `roe` | 一致预期 ROE（**%**） |
+| `peg` | 一致预期 PEG（**%**，清单口径，非常见 PEG 倍数） |
 
 > **参数**：仅支持申万一级/二级板块代码（`pt*`）。**不支持**申万三级、聚源地域/产业/风格概念（如 `pt03001176` 海南地域概念会明确报错）。先用 `westock search --type sector` 获取申万行业代码。
+>
+> **日期与缺失字段**：固定返回最新一致预期，`--date` 不生效（预测日以返回 `forecastDate` 为准）；`netAssets`/`ps` 无对应固定为 0，`netProfitCagr2Y` 首年固定为 0。
 
 **分析要点**：
 - `netProfitYoy` / `netProfitCagr2Y`：盈利增速路径与确定性
@@ -484,81 +476,78 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 - 默认：多行业合并为一张截面表（含 `name | code | swLevel`）
 - `--start` + `--end`：按 `endDate` 升序的历史序列（同期业内变动）
 
-**核心字段（归一化后）**：
+**返回字段**：
 
-| 字段 | 下游字段 | 说明 |
-|------|---------|------|
-| `endDate` | `EndDate` | 财报期（`YYYYMMDD`） |
-| `revenueTTM` | `RevenueTTM` | 营业收入 TTM（**万元**，行业加总） |
-| `netProfitTTM` | `NetProfitTTM` | 归母净利润 TTM（**万元**） |
-| `netProfitYoY` | `NetProfitYoY` | 净利同比增速（**%**） |
-| `roeTTM` | `RoeTTM` | ROE TTM（**%**） |
-| `debtRatio` | `DebtRatio` | 资产负债率（**%**） |
-| `grossProfitRatioTTM` | `GrossProfitRatioTTM` | 毛利率 TTM（%） |
-| `netProfitRatioTTM` | `NetProftRatioTTM` | 净利率 TTM（%，下游字段有拼写 typo） |
+| 字段 | 说明 |
+|------|------|
+| `code` / `name` / `swLevel` | 板块代码 / 名称 / 申万级别 |
+| `endDate` | 财报期（`YYYYMMDD`） |
+| `revenueTTM` | 营业收入 TTM（**万元**，行业加总） |
+| `netProfitTTM` | 归母净利润 TTM（**万元**） |
+| `opProfitTTM` | 营业利润 TTM（**万元**） |
+| `netProfitYoY` / `grossProfitYoY` | 归母净利润 / 毛利同比增速（**%**） |
+| `roeTTM` / `roaTTM` | ROE / ROA TTM（**%**） |
+| `grossProfitRatioTTM` / `netProfitRatioTTM` | 毛利率 / 净利率 TTM（**%**） |
+| `debtRatio` / `currentRatio` / `quickRatio` | 资产负债率 / 流动比率 / 速动比率（**%**） |
+| `netAsset` / `totalAsset` | 归母净资产 / 总资产（**万元**） |
+| `stockCnt` | 纳入统计的成份股数量 |
+| `cfoToRev` / `cfoInterestCover` / `interestCover` | 经营现金流/营收、经营现金流/利息保障、利息保障倍数 |
+| `assetTurnoverRate` / `inventoryTurnoverRate` / `receivableTurnoverRateNarrow` / `receivableTurnoverRateWide` | 总资产 / 存货 / 应收周转率 |
+| `accountToRevenueTTM` / `advanceToRevenueTTM` / `finExpToRevenueTTM` / `saleExpToRevenueTTM` / `netTangibleAssetRatio` | 应收、预收、财务费用、销售费用占营收及有形资产占比（**%**） |
 
-> **参数**：支持 sw1/sw2/sw3；聚源概念/地域会明确报错。历史查询需同时指定 `--start` 与 `--end`（与 `westock sector valuation` 一致）。
+> **参数**：支持 sw1/sw2/sw3；聚源概念/地域会明确报错。截面固定最新财报期，`--date` 不生效；历史查询需同时指定 `--start` 与 `--end`（与 `westock sector valuation` 一致）。
 
 **分析要点**：`netProfitYoY`+`roeTTM` 看盈利质量；`debtRatio` 看杠杆；配合 `westock sector valuation` / `westock sector forecast` 构成基本面→估值→预期链。
 
 ---
 
-### 市场总览（`westock market-overview`，A 股大盘画像）
+### 市场宽度总览（`westock market-overview`，A 股）
 
-8 个子类（type）归并到单一入口，提供 A 股大盘"宏观体检"。来源是 8 个 `market_statis_*` 后端清单。
+`westock market-overview` 返回 A 股沪深两市当日市场宽度快照：
 
-| type | 中文 | 说明 |
-|------|------|------|
-| `summary` | 画像总评（默认） | 14 维度得分 + 状态文案（估值/情绪/技术/趋势/风格轮动/股市规模/宏观情绪/北向资金/两融情绪/PMI 等） |
-| `trade` | 三大指数收盘统计 | 上证/深证/创业板 + 成交额多周期均值（5D/20D/60D） |
-| `interval` | 三大指数多周期涨跌 | 5D/20D/60D/250D 涨跌 + 52 周高低 |
-| `westock technical` | 大盘技术面 | MACD / KDJ / RSI / BOLL / MA |
-| `updown` | A 股涨跌停 / 红绿盘 | 涨停/跌停家数 + 红绿盘比 + 创新高/新低家数 |
-| `margin` | 两融余额变动 | 两融余额 + 多周期变动 |
-| `valuation` | 估值百分位 | 中证全指 PE/PB/PS + 历史百分位 |
-| `rotation` | 风格轮动 | 沪深300 / 中证1000 / 成长 / 价值 板块轮动 |
+- 成交概览：两市合计 / 沪市 / 深市 的成交量、成交额、较昨日成交额
+- 市场广度：上涨/下跌/平盘/涨停/跌停/停牌家数、上涨家数占比及情绪总结
+- 涨跌幅区间分布：11 档（涨停→>7%→…→平→…→跌停）家数
+- 昨日复盘：昨日涨停总结、昨日融资融券总结
 
-**用法**：`westock market-overview`（默认 summary）、`--type trade|technical,updown|all`（单/多/全量）、`list`（列所有 type）
+**用法**：`westock market-overview`（返回当日市场宽度快照）；原 `--type`/`--date`/`list` 已下线
 
-**summary 14 维度** 每个维度含：`name`（维度名）、`westock score`（0~100 得分）、`status`（状态文案，如"估值偏高"、"情绪乐观"）。**这是给 AI 做今日市场点评最直接的入口** —— 一次调用即可得到"估值/情绪/技术/趋势/风格"5 大类共 14 个维度的状态画像。
+### 排行数据
 
-### 排行数据（`rank`）
-
-输出 Markdown 表格，列头为字段中文标签（来自 `list_data_schema`），如"市盈率TTM(倍)"、"股息率TTM(%)"等。
-
-**返回信息**：清单名称/查询日期/总条数、排序字段与方向、分页信息（offset/limit/hasMore）、每行含代码/名称/各指标字段。
-
-> 参数：`--limit`(默认20/最大50)、`--offset`(默认0)、`--desc`(默认true降序)；清单代码见 SKILL.md 排行清单表。字段中文标签由 `list_data_schema` 自动解析。
-
----
+> 本 Skill 不提供排行命令；全市场排行/榜单请使用 `westock-screener` 的 `westock screen ranking`。`westock-data` 内可查板块行情榜用 `westock sector ranking`。
 
 ### 市场/大盘资讯（`westock news list` + 指数代码）
 
 传**指数代码**查询，多指数逗号批量；常用代码见 [commands.md](./commands.md)。全市场热文榜用 `westock hot news`。
 
-### 分红数据（`westock dividend/calendar`）
+### 分红数据（`westock dividend` / `calendar --event dividend`）
 
-输出表格，字段因市场不同：
+分红历史输出顶层为 `{code, name, plans, splitInfo}`（多股查询为 `sections` 数组）；`plans` 行字段因市场不同：
 
-- **A股**：`reportEndDate | dividendFlag | procedure | dividendType | proposalSn | rightRegDate | exDiviDate | bonusShareRatio | tranAddShareRatio | cashDiviRMB | totalCashDiviComRMB | dividendPlan`
-- **港股**：`reportEndDate | exDiviDate | cashPayDate | cashDivPerShare | specialDivPerShare | totalCashDivi | dividendPlan`
-- **美股**：`exDivDate | regDate | payDate | dividendCurrency | dividend | dividendPlan`
+- **A股**：`reportEndDate | rightRegDate | exDiviDate | cashPayDate | bonusShareRatio | tranAddShareRatio | cashDiviRMB | cashDivPerShare | specialDivPerShare | dividendPlan`（日期多为 `YYYY-MM-DD`）
+- **港股**：`reportEndDate | rightRegDate | exDiviDate | cashPayDate | cashDivPerShare | specialDivPerShare | totalCashDivi | dividendPlan`（日期为 `YYYYMMDD`）
+- **美股**：`exDivDate | regDate | payDate | dividendCurrency | dividend | dividendPlan`（日期为 `YYYYMMDD`）
 
-> 美股可能额外含 `splitInfo`。参数：`--years N` 查近 N 年分红历史；`--all` 返回所有记录（含未实施方案，默认只返回已实施）；返回按报告期/除权日降序。
+> **单位口径**：A股 `cashDiviRMB` = **每 10 股派息（元）**（不是每股、也不是每手）；港股 `cashDivPerShare` = 每股派息（港元）、`totalCashDivi` = 现金分红总额（港元）；美股 `dividend` = 每股分红（美元，币种看 `dividendCurrency`）。
+>
+> 顶层 `splitInfo` 为拆合股信息数组（无拆合股记录时为空数组）。参数：`--years N` 查近 N 年分红历史；`--all` 返回所有记录（含未实施方案，默认只返回已实施）；返回按报告期/除权日降序。
 
 ### 财报披露日历（`westock disclosure`）
 
-- **A股**：`reportEndDate | disclosureEndDate | disclosureDate | disclosureDesc`
-- **港股**：`reportEndDate | disclosureDesc`
-- **美股**：`reportEndDate | disclosureDate | disclosureDesc`
+输出表格列（三市场统一）：`code | name | reportEndDate | disclosureEndDate | disclosureDate | disclosureDesc`
+
+- `reportEndDate`：报告期（A股为 `YYYY-MM-DD`；港股/美股为文本，如 `2026年第三季度业绩` / `FY2026Q4`）
+- `disclosureEndDate`：预约披露截止日（无数据时返回空字符串）
+- `disclosureDate`：预约披露日（A股 `YYYY-MM-DD`；美股为 `YYYYMMDD`；港股该字段为空字符串，日期见 `disclosureDesc`，如「将于2026-11-18发布财报」）
+- `disclosureDesc`：披露说明
 
 ## 三、货币单位处理
 
-> ⚠️ **重要**：港股财报返回港元/美元，美股返回美元，展示时**必须**标注正确货币单位
+> ⚠️ **重要**：财报币种不能按上市地默认——港股财报以返回 `CurrencyType` 为准（如「人民币元」「港元」「美元」），美股财报以 `DisclosureCurrency` 为准（通常美元）；展示时**必须**按实际币种标注
 
-**港股**：检查 `CurrencyType`（"港币"/"美元"/"人民币"）和 `CurrencyUnit` 字段
-- ✅ 正确：`营业收入：832.3亿港元`
-- ❌ 错误：`营业收入：¥832.3亿`
+**港股**：检查 `CurrencyType` 字段（如「人民币元」「港元」「美元」）并据此标注币种（腾讯控股返回「人民币元」，不能按报价币种写成港元）
+- ✅ 正确：按 `CurrencyType` 标注，如返回「人民币元」时写 `营业收入：6085.79亿元人民币`
+- ❌ 错误：不核对 `CurrencyType`，直接写 `¥` 或按上市地默认写港元
 
 **跨期对比注意**：同比/环比增长率可能受汇率换算影响，展示时建议添加说明：`"注：同比数据可能受汇率波动影响"`
 
@@ -566,83 +555,90 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 ## 四、单位换算
 
-### 4.1 各市场每手股数（⚠️ 换算手数时必须先确认）
+### 4.1 各市场成交量单位（⚠️ 换算前必须先确认市场）
 
-> **`quote` 返回的 `volume` 字段单位是「股」（shares），不是「手」（lots）。** 将成交量折算为手数时，必须按市场使用对应的每手股数，**禁止统一按 A 股 100 股/手计算**。
+> **`quote`/`kline` 的 `volume` 字段单位按市场不同**：**A 股 = 手（lots）**、**港股/美股 = 股（shares）**。将成交量换算为股数/手数时，必须按市场区分，**禁止统一按 A 股 100 股/手计算**。
 
-| 市场 | 每手股数 | 来源 |
-|------|---------|------|
-| **A 股** | **100 股/手** | 固定值，全市场统一 |
-| **港股** | **各股不同**，以接口返回值为准 | `quote` 返回的 **`lot` 字段**（每手股数） |
-| **美股** | **1 股 = 1 手** | 美股无"手"概念，1 股即为最小交易单位 |
+| 市场 | volume 单位 | 换算 | 来源 |
+|------|-----------|------|------|
+| **A 股** | 手 | 股数 = `volume × 100` | 固定 100 股/手 |
+| **港股** | 股 | 不换算手数 | 接口不返回 `lot`（每手股数），勿自行换算 |
+| **美股** | 股 | 不换算 | 1 股即最小交易单位 |
 
 **换算公式**：
-- A 股：`手数 = volume ÷ 100`
-- 港股：`手数 = volume ÷ lot`（lot 取自 `quote` 返回值）
-- 美股：不换算为"手"，直接用股数
+- A 股：`股数 = volume × 100`（volume 是手）
+- 港股：`volume` 单位即为股；当前接口不返回 `lot`，勿自行换算手数
+- 美股：volume 即股数，无需换算
 
 ### 4.2 常用换算
 
 | 数据类型 | 原始单位 | 转换 |
 |---------|---------|------|
-| 成交量（A 股） | 股 | 先 `÷100`=手，再 `÷10000`=万手；或直接 `÷1000000`=万手 |
-| 成交量（港股） | 股 | 先 `÷lot`（取 quote 的 lot 字段）=手，再 `÷10000`=万手 |
-| 成交额/市值/主力资金 | 元/港元/美元 | ÷100000000=亿元/亿港元/亿美元 |
-| 卖空数量 | 股 | ÷1000000=百万股 |
+| 成交量（A 股，`quote`/`kline` 的 `volume`） | 手 | 股数 = `volume × 100`；`÷10000`=万手 |
+| 成交量（港股/美股） | 股 | `÷10000`=万股 |
+| 成交额/主力资金 | 元/港元/美元 | `÷100000000`=亿元/亿港元/亿美元 |
+| 市值（`quote` 的 `total_market_cap`/`circulating_market_cap`） | 亿元 | 已是亿值，勿再 `÷1e8`（A 股返回总/流通市值，港股仅返回总市值） |
+| 市值（`sector valuation` 的 `floatMarketCap`/`totalMarketCap`） | 元 | `÷100000000`=亿元 |
+| 市值/日均成交额（`sector info` 的 `TotalCap`/`TotalFlowCap`/`TradeMoneyAvgW/M/Q/Y`） | 亿元 | 已是亿值，勿再 `÷1e8` |
+| 卖空数量 | 股 | `÷1000000`=百万股 |
 
 ---
 
 ## 四点五、ETF 数据字段
 
-> **子命令**（必填）：`westock profile` 档案+资产配置 | `overview` 运作概览 | `holdings` 申赎清单+重仓涨跌 | `nav` 净值时序。
+> **子命令**（必填）：`profile` 档案 | `overview` 运作概览 | `holdings` 季报重仓+重仓涨跌 | `nav` 净值时序。
 
 ### ETF 档案（`westock etf profile`）
 
 | 字段 | 说明 |
 |------|------|
-| `trackIndexCode/Name` | 跟踪指数（清单 `etf_track_index`） |
-| `establishDate` | 成立日期 |
-| `trusteeInstitution` | 托管人 |
-| `purchaseStatus` / `redemptionStatus` | 申购/赎回状态 |
-| `investScope` / `investStrategy` | 投资范围/策略 |
-| `isTPlus0` | 是否支持 T+0 |
-| `subscriptionFee` / `managementFee` / `custodyFee` / `serviceFee` | 认购/管理/托管/销售服务费率(%) |
-| `managers` | 基金经理履历（snapshot `EtfManagerInfo`） |
-| `classification` | 4 级分类（清单 `etf_classification`）：`primary`/`secondary`/`tertiary`/`quaternary`/`memo` |
-| `managerHistory` | 经理历史（清单 `etf_manager`）：`current`/`first`/`longest`/`history` |
-| `allocation` | 资产配置（snapshot `EtfAssetAllocation` + 清单规模） |
+| `date` / `code` / `name` | 数据日期 / 代码 / 名称 |
+| `advisorCompany` | 基金管理人 |
+| `totalAsset` | 总资产（元） |
+| `trackIndexName` | 跟踪指数名称 |
+| `subscriptionFee` / `managementFee` / `custodyFee` / `serviceFee` | 认购/管理/托管/销售服务费率；无数据时返回 `-` |
+
+> 不返回 `trackIndexCode`/`advisorAbbr`。
+>
+> 附加区块（human 模式单独输出，`--raw` JSON 的 `sections` 仅含上面的主档案行）：`classification` → 「详细分类」表，仅 `assetClass`（基金投资方向）/`investmentStyle`（基金类型）有值，`subField`/`specificDirection` 为空；`managers` → 「基金经理履历」表，仅 `name`（现任基金经理姓名）有值，`experienceYears`/`intro`/`returnDuringTenure` 为空/0；不返回 `allocation`（资产配置）与 `managerHistory`（历任经理）。
+>
+> 日期口径：档案固定取最新快照，`--date` 仅回填展示日期，不按历史日期回溯。
 
 ### ETF 运作概览（`westock etf overview`）
 
+> 金额字段（`totalAsset`/`etfSize`）单位均为**元**，涨跌幅为 **%**。
+
 | 字段 | 说明 |
 |------|------|
-| `totalAsset` / `etfSize` | 总资产/规模及周月季年变化 |
-| `chgPct` / `chgPct5D` / `chgPct20D` / `chgPct60D` / `chgPct52W` / `chgPctYtd` | 涨跌幅（多周期） |
-| `etfDisc` / `etfDiscAvg*` | 溢折率及同指数均值 |
-| `turnoverRate` / `turnoverValue` / `etfTurnover*` | 换手率/成交额 |
-| `ytdMaxDrawdown` / `maxDrawdown1M/3M/6M/1Y/3Y` | 最大回撤（snapshot `EtfPerformance`） |
-| `etfInFlow` / `etfInFlow*Avg` | 净申购及周月季年均值 |
-| `peTtm` / `pb` / `psTtm` / `pcfTtm` / `peg` / `roe` / `divTtm` | 估值绝对值 |
-| `peTtmPct` / `pbPct` / … | 估值历史百分位 |
+| `code` / `name` / `date` | 代码 / 名称 / 数据日期 |
+| `totalAsset` / `etfSize` | 总资产 / 规模（元） |
+| `netValue` | 单位净值 |
+| `chgPct` / `chgPct5D` / `chgPct20D` / `chgPct60D` / `chgPct52W` | 当日及多周期涨跌幅（%） |
+
+> `etf overview` 不返回溢折率、成交额/换手率、最大回撤、资金流、估值百分位等字段；勿从本命令取这些字段。
+>
+> 日期口径：概览固定取最新快照，`--date` 仅回填展示日期；多周期涨跌幅为近似映射（5D←1周、20D←1月、60D←3月、52W←1年）。
 
 ### ETF 持仓（`westock etf holdings`）
 
 | 字段 | 说明 |
 |------|------|
-| `holdings` | 申赎清单成分股（清单 `etf_prlist_{code}` 优先，snapshot 兜底） |
-| `topStockChanges` | 重仓股涨跌：`code`/`name`/`ratio`/`rate`/`change` |
+| `sections` | 数组，包含「重仓股涨跌」（`key=topStockChanges`）与「持仓」（`key=holdings`，展示名仍为「申赎清单成分股」） |
+| 重仓股涨跌（`topStockChanges`） | `code`/`name`/`ratio`/`rate`/`change` |
+| 持仓（`holdings`） | `code`/`name`/`ratio`；实际为季报重仓（通常最新报告期前 10 大重仓），不是每日全量申赎清单 |
+
+> 日期口径：`etf holdings` 固定取最新季报重仓，`--date` 不生效。
 
 ### ETF 净值时序（`westock etf nav`）
 
 | 字段 | 说明 |
 |------|------|
 | `date` | 交易日 |
-| `nav` | 单位净值（优先 `EtfNav`，缺失时回退 `ClosePrice`） |
-| `closePrice` | 场内收盘价（可能与 nav 不同） |
-| `navChange` | 净值涨跌额（相邻两日 `EtfNav` 差分；区间内首日不返回） |
+| `nav` | 单位净值 |
+| `navChange` | 净值涨跌额（相邻两日 `nav` 差分；区间内首日不返回） |
 | `navChangePct` | 净值涨跌幅(%)（同上） |
 
-> ⚠️ `nav` 的涨跌由客户端按 `EtfNav` 差分计算，**不是** `ChangePrice`（收盘价涨跌）。查场内 OHLC 用 `westock kline`，不是 `westock etf nav`。
+> ⚠️ `navChange`/`navChangePct` 按相邻两日 `nav` 差分计算（区间内首日无前值不返回）。查场内 OHLC 用 `westock kline`，不是 `westock etf nav`。
 
 ---
 
@@ -650,20 +646,17 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 ### 回购数据（`westock buyback`）
 
-**港股字段**：
 | 字段 | 说明 |
 |------|------|
-| `BuybackShares` | 回购股份(股) |
-| `BuybackMoney` | 回购金额(港元) |
-| `BuybackPrice` | 回购均价(港元) |
-| `BuybackCumMoney` | 本轮回购累计金额(港元) |
-
-**A股字段**（BuybackAttach 数组）：
-| 字段 | 说明 |
-|------|------|
-| `BuybackFunds` | 本次回购资金(元) |
-| `BuybackSum` | 本次回购数量(股) |
-| `BuybackPrice` | 本次回购均价(元) |
+| `date` | 回购日期（YYYYMMDD） |
+| `buyback_shares` / `buyback_amount` | 本次回购股份（股）/ 回购金额（元或港元，按 `currency`） |
+| `avg_price` | 本次回购均价（元/股或港元/股，按 `currency`） |
+| `cumulative_buyback_shares` / `cumulative_buyback_amount` | 累计回购股数（股）/ 金额（元或港元，按 `currency`） |
+| `buyback_to_total_shares_ratio` / `cumulative_to_total_shares_ratio` | 本次 / 累计占总股本比例(%) |
+| `buyback_price_ceiling` / `buyback_value_ceiling` | 回购价格上限（元/股）/ 金额上限（元）（仅 A 股返回） |
+| `buyback_progress` / `buyback_mode` | 回购进度 / 方式（仅 A 股返回） |
+| `plan_start_date` / `plan_end_date` / `plan_first_publ_date` / `plan_code` | 回购计划起止日 / 首次公告日 / 计划编号 |
+| `currency` / `market` / `closePrice` | 币种 / 市场；当日收盘价 `closePrice` 返回 `null` |
 
 > 回购数据按日期降序排列，仅返回有回购记录的交易日。
 
@@ -671,142 +664,39 @@ A 股增速类字段成对提供，两者含义不同，**问「最新一季」�
 
 ### 风险事件（`westock risk`）
 
-#### 特别处理（ST）
+> 仅支持 A 股个股（`sh`/`sz`/`bj`）；输出风险事件提醒列表，表格列 `eventType | eventDate | title | desc`，原始字段 `{eventType, category, eventDate, title, desc, code, name}`。
 
-| 字段 | 说明 |
-|------|------|
-| `type` | 特别处理类型（ST/\*ST/SST/撤销ST） |
-| `explain` | 事项描述 |
-| `date` | 信息发布日期 |
-| `riskLevel` | 风险等级：high（高风险）、medium（中风险）、low（低风险） |
+**支持类型**（`--types`，逗号分隔多个）：`specialtrade`（风险警示/ST）、`pledge`（股权冻结质押）、`unlock`（限售解禁）、`lawsuit`（诉讼仲裁）、`seasonedissue`（增发新股）、`leaderchange`（高管上任/离任/实控人变更）、`executivetransfer`（高管增减持）、`bondrating`（可转债风险提醒/到期提醒）。
 
-#### 股权质押
+**别名**：`st`/`special`→`specialtrade`、`addition`→`seasonedissue`、`leader`→`leaderchange`、`executive`→`executivetransfer`、`westock rating`→`bondrating`。
 
-| 字段 | 说明 |
-|------|------|
-| `date` | 股权质押披露截止日期 |
-| `floatPledgedVolume` | 无限售股份质押数量（万股） |
-| `nonFloatPledgedVolume` | 有限售股份质押数量（万股） |
-| `pledgeNum` | 质押笔数 |
-| `pledgeRatio` | 质押比例 |
-| `totalPledge` | 质押数量（万股） |
-| `riskLevel` | 风险等级：high（质押比例≥50%）、medium（30%-50%）、low（<30%） |
+典型用法：
+```bash
+westock risk sh600000                            # 全部风险事件
+westock risk sz000001 --types pledge,unlock      # 仅指定类型
+westock risk sh600000,sz000001 --types pledge    # 批量
+```
 
-#### 解禁信息
+> 具体明细（质押比例、解禁规模、高管姓名等）不返回结构化字段，需从每条 `desc` 文本提取；无效代码或无风险事件的股票会输出"暂无风险事件"，AI 应如实反馈不要编造风险信息。
 
-| 字段 | 说明 |
-|------|------|
-| `initialInfoPublDate` / `infoPublDate` | 解禁信息首次/最新发布日期 |
-| `estimateActual` | 解禁日期类型 |
-| `shareHolderName` | 解禁股东名 |
-| `changeReason` | 解禁原因 |
-| `restrictedCondition` | 限售条件说明 |
-| `newAFloatListed` | 新增可售A股 |
-| `actualFloatListedShares` | 实际上市流通数量 |
-| `riskLevel` | 风险等级：high、medium、low |
+### 公司事件（`westock event`，统一入口）
 
-#### 诉讼仲裁
-
-| 字段 | 说明 |
-|------|------|
-| `date` | 诉讼仲裁最新公告日期 |
-| `actionDesc` | 行为描述 |
-| `subjectMatterStat` | 案由简称 |
-| `latestSuitSum` | 涉诉金额（元） |
-| `eventSubject` | 事件主体 |
-| `eventSubjectRole` | 事件主体在诉讼中的角色 |
-| `plaintiff` | 诉讼仲裁原告 |
-| `defendant` | 诉讼仲裁被告 |
-| `plaintiffAssociation` / `defendantAssociation` | 原/被告与上市公司关联关系 |
-| `caseStatus` / `*InstanceStatus` / `sppStatus` / `adjudgementStatus` | 仲裁/一审/二审/最高院监督/判决执行 各阶段状态 |
-| `riskLevel` | 风险等级：high（涉诉金额>1亿或作为被告）、medium（>1000万）、low |
-
-#### 增发信息
-
-| 字段 | 说明 |
-|------|------|
-| `issueType` / `eventProcedure` / `stockType` / `issuePurpose` / `issueObject` | 增发类别/进程/A股类型/目的/对象（字段名自解释） |
-| `*Date`/`*PublDate` | 各阶段公告/生效日期（自解释） |
-| `issuePrice` / `issuePriceCeiling` / `issuePriceFloor` | 发行价 及 上/下限（元） |
-| `issueVol` | 发行量（万股） |
-| `seoProceeds` / `seoNetProceeds` | 募集资金总额/净额（元） |
-
-#### 高管变动（LeaderChange）
-
-| 字段 | 说明 |
-|------|------|
-| `leaderName` | 高管姓名 |
-| `leaderPosition` | 职位（如 副总裁/董事/总经理） |
-| `leaderPositionType` | 职位类型（如 经营层/董事会） |
-| `leaderStartDate` | 任职起始日期（已规范化为 YYYY-MM-DD） |
-| `leaderChangeReason` | 变动原因（如 退休/辞职/换届） |
-
-#### 高管增减持（ExecutiveTransferPlans）
-
-| 字段 | 说明 |
-|------|------|
-| `managerName` | 高管姓名 |
-| `managerSharesChange` | 股份变动数量（**负数表示减持，正数表示增持**） |
-| `managerDealPrice` | 成交均价（元） |
-| `managerHoldChangeDeclareDate` | 公告日期（已规范化为 YYYY-MM-DD） |
-
-#### 评级信息（BondRatingInfo）
-
-| 字段 | 说明 |
-|------|------|
-| `rating` | 评级（如 AAA/AA+/AA） |
-| `ratingOutlook` | 评级展望（如 稳定/正面/负面） |
-| `ratingChgDirection` | 变动方向（如 维持/上调/下调） |
-| `ratingStandard` | 评级标准 |
-| `ratingOrg` | 评级机构（如 中诚信国际/联合资信） |
-
-> **注意**：风险事件只提供客观数据展示，不进行主观评分或风险等级判定。用户需根据实际情况自行判断风险程度。无效代码或无风险事件的股票会输出"暂无风险事件"，AI 应如实反馈不要编造风险信息。
-
----
-
-### 事件总览（`westock events`，42 类标签）
-
-> **与 risk 的差别**：`westock risk` 是 8 类风险事件**细查**（按个股取明细字段），`westock events` 是 42 类事件标签**速览**（按 `stock_event` 全市场清单一次拉取后客户端过滤）。`westock events` 仅展示挂在股票身上的事件 ID + 中文描述，覆盖中性+利好+风险全场景，不含明细字段。
-
-**返回字段**：
-
-| 字段 | 说明 |
-|------|------|
-| `date` | 查询日期（YYYY-MM-DD） |
-| `stocks[].code` | 股票代码（如 sh600519） |
-| `stocks[].name` | 股票名称（清单未返回时通过 `stock_quote_snapshot` 兜底补全） |
-| `stocks[].tagIds` | 命中的事件 ID 数组（按 `--types` 过滤后） |
-| `stocks[].tagDescs` | 事件 ID 对应中文描述（与 tagIds 顺序一致） |
-
-**42 类事件 ID 映射（按大类分组）**：
-
-| 大类 | 事件 ID → 说明 |
-|------|----------------|
-| 交易异动 | 1=大宗交易(1个月)、21=龙虎榜详情(2周)、22=龙虎榜统计(2周) |
-| 股本变动 | 2=回购披露(1个月)、5=实施公告含权期、6=除权除息填权(3天)、7=分红预案、8=分红决案、17/18=定增上市后1/3月、19/20=定增上市前1月/1周 |
-| 业绩披露 | 9=业绩快报、10=业绩预告、11=新增财报(7天)、12=即将发布财报 |
-| 指数变动 | 13=刚加入重要指数(1周)、14=即将加入、15=刚被踢出(1周)、16=即将踢出 |
-| 董监高 | 23=董监高变动、24=增减持披露、25/26=计划增持实施中/未实施、27/28=计划减持实施中/未实施 |
-| 股权事件 | 29=股东大会(1月内)、30=吸收合并、31=资产重组、32/33=更名公告/观察期、38=要约收购 |
-| 限售解禁 | 34=即将实际解禁、35=解禁上市观察(2周)、36=预计解禁(3月内) |
-| 法律处罚 | 3=被处罚未生效、4=重大违规(1月内)、37=涉诉披露(1月) |
-| 停复牌 | 39=预计复牌(3天)、40=已复牌(1周)、41=停牌中、42=停牌超30天 |
-
-> 完整中文描述与最新分组见上表（与代码同源）。
+> 按 `--type` 查公司事件：返回事件提醒列表 `{code,name,market,type,events:[eventType,category,eventDate,title,desc]}`（默认全部事件近 2 年最多 100 条）。`--list` 查看各市场支持的类型。`westock risk` 是风险事件提醒（`risk <代码>`）。
 
 **典型用法**：
 
 ```bash
-westock events sh600519                  # 个股事件标签速览
-westock events sh600519,sz000001         # 批量
+westock event sh600519 --type shares          # A股 股本结构
+westock event sh600519 --type institution     # A股 机构持股
+westock event hk00700 --type dividend         # 港股 分红
+westock event hk00700 --type buyback          # 港股 回购
+westock event usT --type dividend             # 美股 分红派息（每股分红完整精度）
+westock event usAAPL --type financial_report  # 美股 业绩披露
+westock event --list                          # 查看各市场支持的事件类型
 
 ```
 
-**与 risk 的选择**：
-- 想知道**有没有**某类事件 → `westock events`（轻量速览，1 次接口拉清单）
-- 想拿到**明细字段**（如解禁数量、质押比例、诉讼金额、高管姓名） → `westock risk`
-
-> **数据特性**：`westock events` 命中规则由 `stock_event` 清单维护方决定（如"过去 1 个月内"、"未来 3 天内"等窗口）；某些 ID（如停复牌系列）只在事件发生窗口内才会被打标。当某只股票 `westock events` 返回为空时，应明确告知用户"当前无事件命中"，**不应编造事件**。
+> 个别事件类型暂无数据时（如 A股更名/上市状态、港股/美股个别清单）返回「暂无XX数据」，勿误判为错误。
 
 ---
 
@@ -820,15 +710,15 @@ westock events sh600519,sz000001         # 批量
 
 ### 资金流向分析
 
-**A股**：`westock fund flow <CODE>` → 提取 `MainNetFlow`/`JumboNetFlow`/`BlockNetFlow` → 转换单位（元→亿元）→ 统计净流入/流出天数
+**A股**：`westock capital flow <CODE>` → 提取 `MainNetFlow`/`JumboNetFlow`/`BlockNetFlow` → 转换单位（元→亿元）→ 统计净流入/流出天数
 
-**港股资金**：`westock fund flow <CODE>` → 提取 `TotalNetFlow`/`MainNetFlow` → 分析主力趋势
+**港股资金**：`westock capital flow <CODE>` → 提取 `TotalNetFlow`/`MainNetFlow` → 分析主力趋势
 
-**港股卖空**：`westock fund short <CODE>` → 提取 `ShortShares`/`ShortAmount`/`ShortRatio` → 卖空比率>15%需关注
+**港股卖空**：`westock capital short <CODE>` → 提取 `ShortShares`/`ShortRatio` → 卖空比率>15%需关注
 
-**美股卖空**：`westock fund short <CODE>` → 提取 `ShortRatio`/`ShortShares`/`ShortRecoverDays` → `ShortRatio`>10%或`ShortRecoverDays`>5天需关注
+**美股卖空**：`westock capital short <CODE>` → 提取 `ShortRatio`/`ShortShares`/`ShortRecoverDays` → `ShortRatio`>10%或`ShortRecoverDays`>5天需关注
 
-**指数/板块**：`market <CODE>` → 提取 `mainNetFlow`/`jumboNetFlow`/`blockNetFlow` → 转换单位 → 判断主力方向
+**板块资金**：`westock capital flow <pt板块代码>` → 提取 `MainNetFlow`/`JumboNetFlow`/`BlockNetFlow` → 转换单位 → 判断主力方向
 
 ### 技术指标分析
 
@@ -847,11 +737,11 @@ westock events sh600519,sz000001         # 批量
 - 集中度下降 = 筹码趋于集中（主力吸筹控盘）
 - 集中度上升 = 筹码趋于分散（可能派发）
 
-### 机构评级分析（港股/美股）
+### 机构评级分析
 
-1. 评级共识度：`(ratingBuyCnt + ratingIncCnt) / ratingCnt`
-2. 目标均价 vs 当前价 → 上涨/下跌空间
-3. 港股：`earningsForecast` EPS × 目标PE → 合理估值区间
+1. 评级共识度：`ratingBuyCnt / ratingCnt`（买入占比）
+2. 目标均价 `targetPriceAvg` vs 当前价 → 上涨/下跌空间
+3. `monthlyRatings` 的 `buyIncRatio` / `decSellRatio` 变化 → 评级动量
 
 ### A股一致预期分析
 
@@ -861,6 +751,8 @@ westock events sh600519,sz000001         # 批量
 4. `institutionCnt` → 共识覆盖度
 
 ### 宏观经济数据分析
+
+> 宏观输出字段：标准统计/利率类指标为 `date` / `unit` / `value` / `清单`（利率行另含 `name`）；日历/海外预期类为 `IndicatorName` / `OccurDate` / `OccurTime` / `ActualValue` / `ForecastValue` / `FormerValue` / `Importance` / `清单`；`--region` 一键拉取会同时包含两类字段，按每行字段读取。
 
 **可用指标**（短名带 region 前缀，详见 [macro-fields.md](./macro-fields.md)）：
 
@@ -903,18 +795,16 @@ westock events sh600519,sz000001         # 批量
 | `style_` | 聚源产业概念 | `style_pt0001` |
 | `indus_` | 聚源风格概念 | `indus_pt0001` |
 
-> 指数成份股请使用 `westock index` 命令：`westock index constituent sh000300`（A 股）/ `westock index constituent hkHSI`（港股）
+> 指数成份股请使用 `westock index` 命令：`westock index constituent sh000300`（A 股）/ `westock index constituent hkHSI`（港股）/ `westock index constituent us.DJI`（美股）
 
-**返回字段（港股指数成份股）**：
+**返回字段（指数成份股，A股/港股/美股统一）**：
 
 | 字段 | 说明 |
 |------|------|
-| `code` | 成份股代码（如 hk00700） |
+| `code` | 成份股代码（如 hk00700 / usCAT） |
 | `name` | 成份股名称（如 腾讯控股） |
-| `chg` | 涨跌幅（%） |
-| `turnover` | 成交额 |
-
-> **注意**：港股指数 `BkComponentStocks` 仅返回涨跌幅前 20 只成份股（A 股返回全量）；如需恒指全部 80 只，建议通过 ETF 持仓间接获取。
+| `Weight` | 成份股权重（%） |
+| `WeightRank` | 权重排名 |
 
 
 ---
@@ -922,7 +812,7 @@ westock events sh600519,sz000001         # 批量
 ## 六、格式化输出规范
 
 - 金额超过亿元：使用"亿元"/"亿港元"/"亿美元"
-- 成交量超过万手：使用"万手"
+- 成交量：A 股用"万手"（`÷10000`），港股/美股用"万股"（`÷10000`）
 - 涨跌幅：保留2位小数，带 +/- 号
 - 日期：YYYY-MM-DD 格式
 - 数据为空时说明"暂无数据"，**不可伪造数据**

@@ -7,8 +7,8 @@
 - 平台目录：`workbuddy/`
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：866
-- 当前索引文件数：25495
-- 最近变更：[2026-12-25-180006](workbuddy/change-logs/2026-12-25-180006.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 当前索引文件数：25502
+- 最近变更：[2026-12-28-092608](workbuddy/change-logs/2026-12-28-092608.md) - WorkBuddy 本次同步新增 7 个文件、修改 20 个文件、删除 0 个文件。 受影响范围：cb_teams_experts/finance-data, skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -584,7 +584,7 @@
 | equity-research | `workbuddy/cb_teams_experts/plugins/equity-research` | 金融投研 | 22 | 股票研究 |
 | executing-marketing-campaigns | `workbuddy/cb_teams_experts/plugins/executing-marketing-campaigns` | 营销与运营 | 15 | 营销活动管理 |
 | finance | `workbuddy/cb_teams_experts/plugins/finance` | 财务与商业分析 | 13 | 财务与会计 |
-| finance-data | `workbuddy/cb_teams_experts/plugins/finance-data` | 金融投研 | 23 | 金融数据检索（209 个 API） |
+| finance-data | `workbuddy/cb_teams_experts/plugins/finance-data` | 金融投研 | 30 | 金融数据检索（209 个 API） |
 | financial-analysis | `workbuddy/cb_teams_experts/plugins/financial-analysis` | 金融投研 | 31 | 财务建模（DCF、LBO、Comps） |
 | 专业高考顾问 | `workbuddy/cb_teams_experts/plugins/gaokao-advisor` | 教育咨询 | 41 | 辅助检索高考知识库并调用分数线、一分一段能力，整理带来源的真题、高校专业和志愿参考；同时提供全流程志愿填报引导，产出可转发的腾讯文档志愿报告 |
 | general-skills | `workbuddy/cb_teams_experts/plugins/general-skills` | 文档与通用工具 | 40 | 通用技能集 |
@@ -934,6 +934,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-28-092608 | [2026-12-28-092608](workbuddy/change-logs/2026-12-28-092608.md) | WorkBuddy 本次同步新增 7 个文件、修改 20 个文件、删除 0 个文件。 受影响范围：cb_teams_experts/finance-data, skills/vibe-knowledge-film。 |
 | 2026-12-25-180006 | [2026-12-25-180006](workbuddy/change-logs/2026-12-25-180006.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-24-222246 | [2026-12-24-222246](workbuddy/change-logs/2026-12-24-222246.md) | WorkBuddy 本次同步新增 6902 个文件、修改 376 个文件、删除 16 个文件。 新增条目：experts/3d-modeling, experts/a-stock-trading-assistant, experts/academic-writing, experts/ai-agent-engineer, experts/ai-comi... |
 | 2026-12-24-180008 | [2026-12-24-180008](workbuddy/change-logs/2026-12-24-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -953,4 +954,3 @@
 | 2026-12-07-180007 | [2026-12-07-180007](workbuddy/change-logs/2026-12-07-180007.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-11-30-180005 | [2026-11-30-180005](workbuddy/change-logs/2026-11-30-180005.md) | WorkBuddy 本次同步新增 246 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/chip-tech-explainer, experts/deep-research-team, experts/disc-0819, experts/disc-1404, experts/instrument-expert, expert... |
 | 2026-11-30-113044 | [2026-11-30-113044](workbuddy/change-logs/2026-11-30-113044.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-11-25-180008 | [2026-11-25-180008](workbuddy/change-logs/2026-11-25-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |

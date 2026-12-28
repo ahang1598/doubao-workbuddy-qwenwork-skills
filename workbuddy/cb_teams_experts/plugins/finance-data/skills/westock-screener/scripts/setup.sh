@@ -1,21 +1,26 @@
 #!/usr/bin/env bash
-set -uo pipefail
+# 安装 westock CLI；未处理的失败立即终止。
+set -euo pipefail
 
 BIN_NAME="westock"
 
 CLI_BASE_DEFAULT="https://stockbuddy.gtimg.com/release/workbuddy/cli"
 
-# 「SHA256.txt 清单文件」自身的预期哈希，作为独立于发布源的信任根。
-PINNED_MANIFEST_SHA256="31c98307558da497b2077a796aebf6ae6864e75b7b38f173897c60a9bb35affd"
+# 未验签时使用的固定清单哈希。
+PINNED_MANIFEST_SHA256="923c979ac3e3d776b8c804a4a5eca4bdb9a0dc3f6e20636216e5980d57d1d7ad"
 
-# 本包对应的发布版本 tag（与该版本 SHA256.txt 信任根配套）。
-PINNED_VERSION="v0.0.2"
+# 包内默认版本。
+PINNED_VERSION="v0.0.18"
+
+# 发布公钥：ed25519，SPKI DER base64。
+SIGN_PUBKEY_B64="MCowBQYDK2VwAyEAuUWTdpzqYIBKNNCrOYP4zZOjTaMxKz5vSrE5Gc+NUU0="
 
 CHANNEL="workbuddy"
 
 WESTOCK_ROOT="${WESTOCK_HOME:-${HOME}/.westock}"
 
-CHANNEL_DIR="${WESTOCK_CHANNEL_DIR:-${WESTOCK_ROOT}/channels/${CHANNEL}/bin}"
+CHANNEL_ROOT="${WESTOCK_CHANNEL_ROOT:-${WESTOCK_ROOT}/channels}"
+CHANNEL_DIR="${CHANNEL_ROOT}/${CHANNEL}/bin"
 
 NO_SWITCH="${WESTOCK_NO_SWITCH:-0}"
 DO_SWITCH="${WESTOCK_SWITCH:-0}"
@@ -27,10 +32,10 @@ if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
 fi
 
 BASE_ARG="${WESTOCK_BASE:-}"
-INSTALL_DIR="${WESTOCK_INSTALL_DIR:-${HOME}/.local/bin}"
+INSTALL_DIR="${WESTOCK_BINDIR:-${WESTOCK_INSTALL_DIR:-${HOME}/.local/bin}}"
 VERSION="${WESTOCK_VERSION:-}"
 DRY_RUN=0
-# 注意：该开关只放宽下载来源，不影响 SHA256 校验（校验始终强制）。
+# 仅放宽下载来源，SHA256 校验仍强制。
 ALLOW_UNOFFICIAL_BASE="${WESTOCK_ALLOW_UNOFFICIAL_BASE:-0}"
 if [[ -t 1 ]]; then
   C_GREEN=$'\033[0;32m'
@@ -104,9 +109,11 @@ westock 安装脚本（Mac / Linux，随技能包提供）
   WESTOCK_BASE                    发布基址（默认官方发布源，其次脚本所在目录）
   WESTOCK_ALLOW_UNOFFICIAL_BASE   允许 WESTOCK_BASE 指向非官方域名（危险；SHA256 仍强制）
   WESTOCK_VERSION                 指定版本（默认包内固定版本，其次 latest.txt）
-  WESTOCK_INSTALL_DIR             安装目录（默认 ~/.local/bin）
+  WESTOCK_BINDIR                  入口目录（默认 ~/.local/bin）
+  WESTOCK_INSTALL_DIR             WESTOCK_BINDIR 的旧别名（后者优先）
   WESTOCK_HOME                    数据根目录（默认 ~/.westock）
-  WESTOCK_CHANNEL_DIR             覆盖实际文件的落盘目录
+  WESTOCK_CHANNEL_ROOT            渠道根目录（默认 $WESTOCK_HOME/channels）
+  WESTOCK_CHANNEL_DIR             旧变量，仅兼容与规范渠道目录等价的值
   WESTOCK_SWITCH                  设为默认入口
   WESTOCK_NO_SWITCH               绝不改动入口（含首次安装）
   WESTOCK_FORCE                   忽略「已安装」判断，强制重新下载
@@ -128,6 +135,32 @@ while [[ $# -gt 0 ]]; do
     *) err "未知参数: $1（本脚本零参数执行；可调项见 --help 中的环境变量表）"; usage; exit 1 ;;
   esac
 done
+
+# 与 Go filepath.Abs/Clean 保持一致，不要求目标目录已存在。
+absolute_path() {
+  local input="$1" part result="" IFS='/'
+  local -a parts=()
+  [[ "$input" == /* ]] || input="$PWD/$input"
+  read -r -a parts <<< "$input"
+  for part in "${parts[@]}"; do
+    case "$part" in
+      ''|.) ;;
+      ..) result="${result%/*}" ;;
+      *) result="$result/$part" ;;
+    esac
+  done
+  printf '%s' "${result:-/}"
+}
+WESTOCK_ROOT="$(absolute_path "$WESTOCK_ROOT")"
+CHANNEL_ROOT="$(absolute_path "$CHANNEL_ROOT")"
+CHANNEL_DIR="$(absolute_path "$CHANNEL_ROOT/$CHANNEL/bin")"
+INSTALL_DIR="$(absolute_path "$INSTALL_DIR")"
+if [[ -n "$CHANNEL" && "$CHANNEL" != "__""CHANNEL__" && -n "${WESTOCK_CHANNEL_DIR:-}" ]]; then
+  if [[ "$(absolute_path "$WESTOCK_CHANNEL_DIR")" != "$CHANNEL_DIR" ]]; then
+    err "WESTOCK_CHANNEL_DIR 必须等于 ${CHANNEL_DIR}；请改用 WESTOCK_CHANNEL_ROOT"
+    exit 1
+  fi
+fi
 
 if [[ -n "$BASE_ARG" ]]; then
   BASE="$BASE_ARG"
@@ -156,7 +189,7 @@ if [[ "$IS_REMOTE" -eq 1 && "$CLI_BASE_DEFAULT" == http* ]]; then
   fi
 fi
 
-# 是否已配置 pinned 信任根（值为真实哈希而非未填形态）。
+# 拼接哨兵，避免被构建时的占位符替换。
 has_pinned() {
   local sentinel="__PINNED_""MANIFEST_SHA256__"
   [[ -n "$PINNED_MANIFEST_SHA256" && "$PINNED_MANIFEST_SHA256" != "$sentinel" ]]
@@ -167,7 +200,6 @@ has_pinned_version() {
   [[ -n "$PINNED_VERSION" && "$PINNED_VERSION" != "$sentinel" ]]
 }
 
-# 有固定版本时优先使用，避免与包内固定的清单校验值失配。
 if [[ -z "$VERSION" ]]; then
   if has_pinned_version; then
     VERSION="$PINNED_VERSION"
@@ -254,49 +286,34 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   log "(dry-run) 未做任何改动"; exit 0
 fi
 
-# 用给定的二进制执行自行安装（既能用刚下载的临时文件，也能用已装的副本）
+# 由 CLI 自行安装并管理入口。
 run_install_self() {
   local bin="$1" out rc
-  # 未注入标识（旧包）时不具备自行安装所需的参数，直接走回退
-  has_channel || return 1
   local args=(install-self --channel "$CHANNEL" --bindir "$INSTALL_DIR" --version "$VERSION")
   [[ "$DO_SWITCH" -eq 1 ]] && args+=(--switch)
   [[ "$NO_SWITCH" -eq 1 ]] && args+=(--no-switch)
   [[ "$FORCE" -eq 1 ]] && args+=(--force)
   [[ "$DRY_RUN" -eq 1 ]] && args+=(--dry-run)
-  out="$("$bin" "${args[@]}" 2>&1)"; rc=$?
+  if out="$(WESTOCK_HOME="$WESTOCK_ROOT" WESTOCK_CHANNEL_ROOT="$CHANNEL_ROOT" WESTOCK_NO_AUTO_UPGRADE=1 "$bin" "${args[@]}" 2>&1)"; then rc=0; else rc=$?; fi
   if [[ $rc -eq 0 ]]; then
     printf '%s\n' "$out" | while IFS= read -r line; do log "  $line"; done
     log "✅ 安装由程序自身完成"
     return 0
   fi
   if [[ "$out" == *"unknown command"* || "$out" == *"unknown flag"* ]]; then
-    log "   当前产物不支持自行安装，回退到脚本直接写入"
+    err "当前产物不支持自行安装，请使用新版安装包；拒绝直接覆盖入口"
   else
-    log "   CLI 安装未成功（rc=${rc}），回退到脚本内置安装逻辑"
-    fi
-  return 1
-}
-# 用本次下载的临时文件执行自行安装
-try_install_self() {
-  has_channel || return 1
-  [[ -n "${TMP_BIN:-}" && -f "$TMP_BIN" ]] || return 1
-  chmod 755 "$TMP_BIN" 2>/dev/null
-  if run_install_self "$TMP_BIN"; then
-    TMP_BIN=""   # CLI 已自行落盘，避免 EXIT trap 误删
-    return 0
+    err "CLI 安装未成功（rc=${rc}）；拒绝直接覆盖入口"
   fi
-  return 1
+  err "$out"
+  return "$rc"
 }
 
 if has_channel && [[ "$FORCE" -eq 0 && -x "$REAL_BIN" ]]; then
-  installed_ver="$(bin_version "$REAL_BIN")"
+  installed_ver="$(bin_version "$REAL_BIN")" || installed_ver=""
   if [[ -n "$installed_ver" ]] && ! version_gt "$VERSION" "$installed_ver"; then
     log "   已安装 ${installed_ver}（不低于 ${VERSION}），跳过下载"
-    # 已装副本本身就是可用的 CLI：用它完成入口决策（此时没有下载 TMP_BIN）
-# 落盘与入口设置由程序自身完成；脚本只负责下载与校验。
-
-    run_install_self "$REAL_BIN" || log "✅ 已安装 → $REAL_BIN"
+    run_install_self "$REAL_BIN" || exit $?
     path_hint
     exit 0
   fi
@@ -304,9 +321,13 @@ fi
 
 TMP_BIN="$(mktemp)"
 TMP_MANIFEST=""
+TMP_SIG_DIR=""
+TMP_STAGE=""
 cleanup() {
   [[ -n "${TMP_BIN:-}" ]] && rm -f "$TMP_BIN"
   [[ -n "${TMP_MANIFEST:-}" ]] && rm -f "$TMP_MANIFEST"
+  [[ -n "${TMP_SIG_DIR:-}" ]] && rm -rf "$TMP_SIG_DIR"
+  [[ -n "${TMP_STAGE:-}" ]] && rm -f "$TMP_STAGE"
   return 0
 }
 trap cleanup EXIT
@@ -334,8 +355,43 @@ sha256_of() {
   fi
 }
 
+has_sign_pubkey() {
+  local sentinel="__SIGN_""PUBKEY_B64__"
+  [[ -n "$SIGN_PUBKEY_B64" && "$SIGN_PUBKEY_B64" != "$sentinel" ]]
+}
+
+# 先捕获再匹配，避免 pipefail 下 SIGPIPE 误判。
+openssl_supports_ed25519() {
+  command -v openssl >/dev/null 2>&1 || return 1
+  local algos
+  algos="$(openssl list -public-key-algorithms 2>/dev/null)" || return 1
+  [[ "$algos" == *[Ee][Dd]25519* ]]
+}
+
+# 验签返回值：0=通过，1=拒绝，2=环境不支持。
+verify_manifest_signature() {
+  local manifest="$1" sig_src="$2" signature
+  TMP_SIG_DIR="$(mktemp -d)" || return 1
+  local pem="$TMP_SIG_DIR/pub.pem" sig_b64="$TMP_SIG_DIR/sig.b64" sig_bin="$TMP_SIG_DIR/sig.bin"
+  # 签名缺失或畸形须拒绝，不能降级为 pin 校验。
+  if [[ "$IS_REMOTE" -eq 1 ]]; then
+    download_file "$sig_src" "$sig_b64" || return 1
+  else
+    [[ -f "$sig_src" ]] || return 1
+    cp "$sig_src" "$sig_b64" || return 1
+  fi
+  signature="$(tr -d '[:space:]' < "$sig_b64")" || return 1
+  [[ "$signature" =~ ^[A-Za-z0-9+/]{85}[AQgw]==$ ]] || return 1
+  openssl_supports_ed25519 || return 2
+  printf '%s' "$signature" > "$sig_b64" || return 1
+  printf -- '-----BEGIN PUBLIC KEY-----\n%s\n-----END PUBLIC KEY-----\n' "$SIGN_PUBKEY_B64" > "$pem" || return 1
+  openssl base64 -d -A -in "$sig_b64" -out "$sig_bin" 2>/dev/null || return 1
+  openssl pkeyutl -verify -pubin -inkey "$pem" -rawin -in "$manifest" -sigfile "$sig_bin" >/dev/null 2>&1 || return 1
+  return 0
+}
+
 verify_checksum() {
-  local checksum_file expected actual manifest_actual count
+  local checksum_file expected actual manifest_actual count signature_verified=0
 
   # SHA256 校验对任何包无条件强制，不存在跳过分支。
   if [[ "$IS_REMOTE" -eq 1 ]]; then
@@ -359,15 +415,36 @@ verify_checksum() {
     exit 1
   fi
 
-  # 信任根校验：用固定哈希确认清单本身未被篡改（独立于发布源）。
-  if has_pinned && [[ "$manifest_actual" != "$(lower "$PINNED_MANIFEST_SHA256")" ]]; then
-    err "SHA256.txt 清单校验失败（疑似发布源被篡改），拒绝安装"
+  # 仅环境不支持验签时允许 pin 兜底，签名无效须拒绝。
+  if has_sign_pubkey; then
+    local sig_rc=0
+    verify_manifest_signature "$checksum_file" "$BASE/$VERSION/SHA256.txt.sig" || sig_rc=$?
+    case "$sig_rc" in
+      0) signature_verified=1; log "SHA256.txt 签名校验通过" ;;
+      2)
+        if has_pinned; then
+          warn "当前 openssl 不支持 ed25519 验签，改用包内固定的清单哈希作为信任根"
+        else
+          err "无法校验发布签名（需要支持 ed25519 的 openssl），且包内无固定清单哈希，拒绝安装"
+          exit 1
+        fi
+        ;;
+      *)
+        err "SHA256.txt 签名校验失败（签名缺失、无效或验签执行失败），拒绝安装"
+        exit 1
+        ;;
+    esac
+  fi
+
+  # 未验签则匹配固定清单哈希；二进制校验始终执行。
+  if [[ "$signature_verified" -eq 0 ]] && has_pinned && [[ "$manifest_actual" != "$(lower "$PINNED_MANIFEST_SHA256")" ]]; then
+    err "SHA256.txt 清单校验失败（发布物与包内固定哈希绑定不一致），拒绝安装"
+    err "  当前未完成发布签名校验；请更新 skill 或使用支持验签的安装方式"
     err "  期望: $PINNED_MANIFEST_SHA256"
     err "  实际: $manifest_actual"
     exit 1
   fi
 
-  # 取出目标平台在 SHA256.txt 中的哈希条目
   local expected="" h f cnt=0
   while read -r h f _; do
     [[ "$f" == "$ARTIFACT" ]] || continue
@@ -398,17 +475,22 @@ verify_checksum() {
 }
 verify_checksum
 
-if try_install_self; then
-  :   # CLI 已完成副本落盘与入口决策
+if has_channel; then
+  chmod 755 "$TMP_BIN"
+  run_install_self "$TMP_BIN" || exit $?
 else
-  # 每一步都必须校验：否则写入失败时会打印「已安装」并以 0 退出，
-  # 让调用方（agent / CI）误以为装好了，实际入口根本不存在。
+  # 无渠道开发包仅原子替换普通文件入口。
+  [[ "$NO_SWITCH" -eq 0 ]] || { err "无渠道安装不能保证 WESTOCK_NO_SWITCH，请使用带渠道标识的安装包"; exit 1; }
+  if [[ -L "$DEST" || ( -e "$DEST" && ! -f "$DEST" ) ]]; then
+    err "拒绝直接覆盖非普通文件入口: ${DEST}"; exit 1
+  fi
   mkdir -p "$INSTALL_DIR" || { err "无法创建安装目录: ${INSTALL_DIR}（权限不足？）"; exit 1; }
-  mv "$TMP_BIN" "$DEST" || { err "无法写入: ${DEST}（目录无写权限？）"; exit 1; }
-  TMP_BIN=""   # 已移动，避免 EXIT trap 误删刚安装的文件
-  chmod 755 "$DEST" || true
+  TMP_STAGE="$(mktemp "$INSTALL_DIR/.westock-install.XXXXXX")"
+  cp "$TMP_BIN" "$TMP_STAGE"
+  chmod 755 "$TMP_STAGE"
+  mv -f "$TMP_STAGE" "$DEST" || { err "无法写入: ${DEST}（目录无写权限？）"; exit 1; }
+  TMP_STAGE=""
   log "✅ 已安装 → ${DEST}（直接安装）"
 fi
 
-# ---- PATH ----
 path_hint

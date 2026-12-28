@@ -70,4 +70,4 @@ westock screen ranking --type disc_interval --asset etf --orderby EtfDiscAvgW # 
 
 - 用户带"标签/主题"（如"高股息 / 千亿基金 / 科创板占比高"）→ `westock screen label ... --asset etf`
 - 用户带"排序/榜单"（如"规模最大 / 涨幅前 10 / 估值最低"）→ `westock screen ranking ... --asset etf`
-- 跨市场行情/单只 ETF 维度 → 改用 `westock etf profile/market/holdings/...`
+- 跨市场行情/单只 ETF 维度 → 改用 `westock etf profile/overview/holdings/nav`

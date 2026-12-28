@@ -1,7 +1,7 @@
 ---
-version: 1.0.2
+version: 1.0.3
 name: westock-screener
-description: 选股/选基工具——按条件、策略、标签、事件、排行批量筛选股票或 ETF。用户问「哪些股票/帮我选/排行榜/TOP/筛选/MACD金叉/央企/ST/高股息ETF/技术面选股」时使用。只做批量筛选；单股明细用 westock-data。命令清单见 references/scenarios-guide.md。
+description: 按条件、策略、标签、事件或排行批量筛选股票和 ETF。单只股票的行情财务转 westock-data。
 display_name: 智能选股
 display_name_en: westock-screener
 description_zh: 由腾讯自选股团队提供。把用自然语言描述的选股逻辑（如“连续放量上涨的题材股”“低估值高股息蓝筹”）转化为可执行的多指标/多策略扫描条件，在全市场范围内批量筛选，输出符合条件的候选股票池。
@@ -12,29 +12,9 @@ description_en: 'Provided by Tencent''s Stock team. The stock selection logic de
 
 ## 安装
 
-本技能依赖 `westock` CLI。**首次使用先安装**；**已安装则先检查版本号**，落后时重新执行安装脚本原地升级。
+首次安装、版本落后，或出现 `command not found` 时，先按 [install.md](./references/install.md) 执行安装脚本（幂等，可重复执行）。正常使用不读。
 
-```bash
-# 安装脚本已随技能包提供，可先审阅 scripts/ 目录下的文件再执行
-# macOS / Linux
-bash scripts/setup.sh
-
-# Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
-
-# 跨平台（Node ≥ 18）
-node scripts/setup.cjs
-```
-
-安装后执行 `westock --help` 验证；刚安装完命令找不到时，先 `source` 对应 shell profile（如 `~/.zshrc`）使 PATH 生效，再用 `westock` 调用。
-
-> **升级**：已安装时先执行 `westock version --json` 查看当前版本，若落后于本技能包版本，重新执行上面的安装脚本即可原地升级。
-
-> **安装判断交给脚本**：直接执行 `bash scripts/setup.sh`，无需先手动检查 `westock` 是否存在。
-> 若仍报 `command not found`，先 `source` shell profile 使 PATH 生效；
-> 不要 `export PATH`、猜路径或 `find /` 找二进制；反复重装仍失败则如实告知。
-
-> **安全说明**：安装脚本自动执行 SHA256 校验（校验值随包内 `scripts/` 或与官方源一同分发），无需手动验证。
+> **鉴权**：首次使用需完成专属 APIKey 鉴权。命令输出 `AUTH_REQUIRED:<url>` 时，向用户展示链接（提示用系统浏览器打开），再执行 `westock auth fetch --wait 300` 等待完成，勿反复重跑。详见 [references/auth.md](./references/auth.md)。
 
 ---
 
@@ -72,7 +52,7 @@ westock screen condition --expression "intersect([PE_TTM > 0, PE_TTM < 20, ROETT
 
 ---
 
-## 与 westock 边界
+## 与 westock-data 边界
 
 | 用户意图 | 用哪个 |
 |---------|--------|
@@ -96,12 +76,17 @@ westock screen condition --expression "intersect([PE_TTM > 0, PE_TTM < 20, ROETT
 ```bash
 westock screen condition --expression "intersect([PE_TTM > 0, PE_TTM < 20, ROETTM > 15])"
 westock screen condition --preset WhiteHorseGrowth
+westock screen condition --expression "intersect([BIAS_6 >= -3, BIAS_6 <= -2])"   # 技术指标区间筛选走 condition；BIAS1/2/3 = BIAS_6/12/24（6/12/24 日，非 1/2/3 日）
 westock screen strategy --type macd_golden 
 westock screen label --type shareholder_central_state 
+westock screen label --type hk_price_below1 --market hk    # 港股标签（加 --market hk，清单见 --list --market hk）
 westock screen event --type shareunlock_next_90 
 westock screen ranking --type CompScore --limit 10
 westock screen ranking --type CompScore --within-label shareholder_central_state
 westock screen ranking --type north_active_d                    # 北向活跃榜：固定 Top20，勿加 --limit
+westock screen ranking --type hk_chg_m --market hk --limit 20   # 港股行情/估值排行（--list --market hk 查看全部港股指标）
+westock screen ranking --type tec_rsi --asc --limit 20          # A股技术指标排行（RSI/BIAS/WR/DMI/位置等）
+westock screen ranking --type fin_asset_structure --orderby RecR # 结构类指标用 --orderby 换列排序
 westock screen label --type high_dividend --asset etf     # 仅 ETF；股票高股息见 westock screen condition --preset HighDividend
 westock screen ranking --type size --asset etf --limit 20
 
@@ -115,13 +100,15 @@ westock screen ranking --type size --asset etf --limit 20
 
 | 子命令 | 选择参数 | 时间 | 分页/排序 | 特有参数 |
 |--------|----------|------|-----------|----------|
-| `screen condition` | `--expression` ｜ `--preset`；`--list-presets` | `--date` | `--limit`、`--orderby [--asc\|--desc]` | `--sector`、`--market hs\|hk\|us`；**无 `--offset`** |
+| `screen condition` | `--expression` ｜ `--preset`；`--list-presets` | `--date` | `--limit`、`--offset`、`--orderby [--asc\|--desc]` | `--sector`、`--market hs\|hk\|us` |
 | `screen strategy` | `--type`（逗号多个）、`--list` | `--date` ｜ `--start`/`--end` | `--limit`、`--offset` | — |
-| `screen label` | `--type`（逗号多个）、`--list [分组]` | `--date` ｜ `--start`/`--end` | `--limit`、`--offset` | `--asset stock\|etf` |
+| `screen label` | `--type`（逗号多个）、`--list [分组]` | `--date` ｜ `--start`/`--end` | `--limit`、`--offset` | `--asset stock\|etf`、`--market hs\|hk`（hk 为港股 KYP 标签） |
 | `screen event` | `--type`（逗号多个）、`--list [分组]` | **无时间 flag**（窗口内嵌 type 名，如 `_past_30`/`_next_90`） | `--limit`、`--offset` | — |
-| `screen ranking` | `--type`、`--list` | `--date` | `--limit`、`--offset`、`--orderby [--asc\|--desc]`、`--period cur\|weekly\|monthly` | `--asset stock\|etf`、`--sector`、`--within-label` / `--within-strategy` / `--within-event`（三者互斥）、`--min-<字段>` |
+| `screen ranking` | `--type`、`--list` | `--date` | `--limit`、`--offset`、`--orderby [--asc\|--desc]`、`--period cur\|weekly\|monthly` | `--asset stock\|etf`、`--market hs\|hk`（`--list` 按市场过滤 / 查询时校验指标市场）、`--sector`、`--within-label` / `--within-strategy` / `--within-event`（三者互斥）、`--min-<字段>` |
 
 **并发与输出纪律**：无依赖的筛选/排行可同轮并行；主题未拿到板块 code 前不要并发多条 `screen condition`。**禁止终端截断**——不要用 `| grep`/`| head`/`| tail`/`| sed` 或 `&&`/`;` 链处理 CLI 输出，条数/分页只用上表列出的参数。
+
+**返回条数口径**：`screen condition` 支持 `--offset` 分页并返回匹配总数：表格输出末尾形如「返回 20 只（第 1-20 只，共 829 只）」；`--json` 输出保持裸数组，总数为每行的 `_total` 字段。
 
 ---
 
@@ -167,7 +154,7 @@ westock screen ranking --type size --asset etf --limit 20
 
 ## 异常与空结果
 
-1. **`command not found`**：重跑 `bash scripts/setup.sh` 后重试。
+1. **`command not found`**：先执行 `bash scripts/setup.sh`（幂等）；若安装成功仍找不到命令，说明安装目录不在 PATH，按脚本输出的绝对路径调用（如 `~/.local/westock`）或请用户自行加入 PATH。
 2. **命令失败（其他）**：如实转述，禁止编造筛选结果。
 3. **空列表**：说明「当前条件下无匹配」；检查表达式、字段名、正值约束和市场参数。
 4. **禁止**：失败后手搓筛选或改用 web_search。

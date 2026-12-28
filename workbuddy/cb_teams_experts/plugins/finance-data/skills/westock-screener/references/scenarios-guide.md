@@ -25,10 +25,10 @@
 
 | 用户问 | ✅ westock | ❌ 不要用 westock |
 | --- | --- | --- |
-| "限售解禁的股票" | `westock screen event --type shareunlock_next_90 ` | `westock calendar --event lockup_release` |
+| "限售解禁的股票" | `westock screen event --type shareunlock_next_90 ` | `westock calendar --event share_unlock` |
 | "业绩预约披露的股票" | `westock screen event --type earnings_schedule ` | `westock calendar` / `westock disclosure` |
 | "近期回购的股票" | `westock screen event --type buyback ` | `westock buyback <代码>` |
-| "近期大宗交易/龙虎榜的股票" | `westock screen event --type block_past_30 ` / `westock screen event --type longhu_statis_past_15 ` | `westock fund block` / `westock lhb` |
+| "近期大宗交易/龙虎榜的股票" | `westock screen event --type block_past_30 ` / `westock screen event --type longhu_statis_past_15 ` | `westock capital block` / `westock lhb` |
 | "董监高变动/增减持的股票" | `westock screen event --type manager_change ` / `westock screen event --type manager_sharechg ` | `westock risk --types leaderchange,executivetransfer` |
 
 ### 0.3 清单查询（强制执行命令）
@@ -52,7 +52,7 @@
 | 用户口语 | 优先路由 | 说明 |
 |---------|---------|------|
 | "龙头" / "强势股" | `westock screen ranking`（如 `--type limitup_days`、`--type CompScore`）或 `westock screen strategy` 技术策略 | 若指**某板块龙头**，先 `westock sector constituent` 再 `westock screen ranking --sector` |
-| "白马" / "蓝筹" | `westock screen label` + `westock screen condition`/`westock screen ranking` | 如高 ROE → `westock screen label --type fin_high_roettm `；大市值 → `westock screen label --type marketcap_super_big ` |
+| "白马" / "蓝筹" | `westock screen label` + `westock screen condition`/`westock screen ranking` | 如高 ROE → `westock screen condition --preset HighROE`；大市值 → `westock screen label --type marketcap_super_big ` |
 | "黑马" / "妖股" | `westock screen ranking --type limitup_days` 或 `westock screen strategy` 放量突破类 | 偏主观，需结合用户是否指涨停/短线 |
 | "抄底" / "低估" | `westock screen condition --preset LowPE` 或 `westock screen ranking --type fin_valuation --asc` | 技术抄底 → `westock screen strategy` 中 MACD/均线类策略 |
 | "高股息" | `westock screen condition --preset HighDividend` 或 `westock screen condition --preset HighDividendLowValuation` | ETF → `westock screen label --type high_dividend --asset etf`（`high_dividend` 仅 ETF 主题池；股票高股息用 `--preset HighDividend`） |
@@ -63,7 +63,7 @@
 
 | 用户表述 | 推荐命令 | 说明 |
 |---------|---------|-----|
-| "低估值股有哪些" / "破净股" | `westock screen label --type valuation_lowpb ` / `westock screen label --type valuation_negpe ` | 静态分类，无需阈值 |
+| "低估值股有哪些" / "破净股" | 破净 → `westock screen condition --preset LowPB`（PB<1）；低 PE → `westock screen condition --preset LowPE` | 预设条件，无需手写阈值 |
 | "PE<20 且 ROE>15 的股" | `westock screen condition --expression "intersect([PE_TTM>0, PE_TTM<20, ROETTM>15])"` | 自定义阈值 |
 | "低 PE TOP 30" | `westock screen condition --preset LowPE --limit 30` | 参数化预设 |
 | "估值最低的 10 只" | `westock screen ranking --type fin_valuation --limit 10` | 排行榜（升序） |
@@ -78,6 +78,7 @@
 | "评分>70 的股票" | `westock screen ranking --type CompScore --min-CompScore 70` | 阈值筛选（不是 `--limit`） |
 | "看下一页" / "第二页" | 复用上次输出末尾提示的 `next offset` 作为 `--offset` | 分页 |
 | "近一周名单变化" | `--start <日期> --end <日期>` | 区间查询（避免单日 × N 次） |
+| "BIAS1 在 0~1 之间" / "bias2 在 -3~-2" | `westock screen condition --expression "intersect([BIAS_6 >= 0, BIAS_6 <= 1])"` | 序号是参数档位：BIAS1/2/3 = `BIAS_6`/`BIAS_12`/`BIAS_24`（6/12/24 日），**不是 1/2/3 日** |
 
 ---
 
@@ -259,8 +260,8 @@
 
 ```
 用户："找高ROE的公司"
-→ westock screen label --type fin_high_roettm --date 2026-04-10
-→ 返回 ROE(TTM) 处于高位的股票列表
+→ westock screen condition --preset HighROE --date 2026-04-10
+→ 返回 ROE 处于高位的股票列表
 ```
 
 ### 场景 6.3：多标签组合
@@ -269,6 +270,18 @@
 用户："找央企中的 ST 风险股"
 → westock screen label --type shareholder_central_state,risk_st --date 2026-04-10
 → 同时满足央企 + ST 两个标签
+```
+
+### 场景 6.4：港股标签
+
+```
+用户："找港股 1 元以下的仙股"
+→ westock screen label --type hk_price_below1 --market hk
+→ 返回港股 KYP 标签下的股票列表（港股标签须加 --market hk，短名带 hk_ 前缀）
+
+用户："港股里哪些是亏损 + 破净"
+→ westock screen label --type hk_valuation_negpe,hk_valuation_lowpb --market hk
+→ 逗号多个标签组合（港股同样支持）
 ```
 
 ---
@@ -302,7 +315,7 @@
 → westock screen ranking --type CapScore --limit 20
 → 返回按资金评分排序的股票列表
 → 解读：资金评分高代表主力资金关注度高
-→ 建议：结合 westock fund flow <code> 查看详细资金流向
+→ 建议：结合 westock capital flow <code> 查看详细资金流向
 ```
 
 ### 场景 7.4：高评分筛选
@@ -361,7 +374,7 @@
 → 在限售解禁股中按综合评分排行
 
 用户："半导体板块里估值最低的股票"
-→ westock screen ranking --type fin_valuation --sector pt11010001 --limit 10
+→ westock screen ranking --type fin_valuation --sector pt02003581 --limit 10
 → 在指定板块内按估值升序排行
 ```
 
@@ -429,7 +442,7 @@
 → westock screen ranking --type cap_main_5d --within-label shareholder_central_state --limit 10
 → 解读：先在央企标签内圈定股票池，再按主力 5 日累计净流入降序
 → 这是 ranking 命令的核心特色 — 范围限定 × 指标排序的二维交叉分析
-→ 类似组合：板块×指标（--sector pt11010001）/ 策略×指标（--within-strategy macd_golden）/ 事件×指标（--within-event shareunlock_next_90）
+→ 类似组合：板块×指标（--sector pt02003581）/ 策略×指标（--within-strategy macd_golden）/ 事件×指标（--within-event shareunlock_next_90）
 ```
 
 ### 场景 7.15：北向活跃股榜单（ranking north_*）
@@ -445,7 +458,7 @@
 → 按 AppearanceCnt 降序展示 Top20
 
 用户："贵州茅台北向资金持仓市值多少？"
-→ 不在本 Skill：改用 westock fund north-holding sh600519（季度持仓明细）
+→ 不在本 Skill：改用 westock capital north-holding sh600519（季度持仓明细）
 ```
 
 ---
@@ -540,6 +553,7 @@ AI 步骤：
    - 技术指标筛选（MACD/KDJ/RSI/BOLL）：沪深✅ 港股✅ 美股❌
    - 资金流向筛选（MainNetFlow等）：沪深✅ 港股部分✅ 美股❌
    - 神奇九转（NineTurn_Green9）：仅沪深
-   - 策略选股、标签选股、事件选股、排行选股：仅沪深A股
+   - 策略选股、事件选股、排行选股：仅沪深A股
+   - 标签选股：沪深A股（默认）+ 港股（`--market hk`，短名带 `hk_` 前缀）
 3. **日期格式**：统一使用 `YYYY-MM-DD`，不传则默认当天
 4. **数据时效**：选股数据基于收盘后更新，盘中查询可能使用前一交易日数据

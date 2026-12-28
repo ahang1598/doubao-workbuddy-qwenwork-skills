@@ -21,7 +21,7 @@ westock macro expect --area <iso3> [--year Y | --start --end]  # 海外预期日
 
 ## 指标清单（短名表）
 
-### 中国 (cn) — 按年查询指标（22 个）
+### 中国 (cn) — 按年查询指标（23 个）
 
 | 短名 | 完整代码 | 名称 | 分类 |
 | --- | --- | --- | --- |
@@ -47,15 +47,15 @@ westock macro expect --area <iso3> [--year Y | --start --end]  # 海外预期日
 | `cn_mlf` | `macro_mlf` | 货币供给指标(公开市场操作/MLF) | 货币 |
 | `cn_forecast` | `macro_forecast` | 宏观预测 | 综合 |
 | `cn_calendar_hist` | `macro_calendar_hist` | 宏观日历历史 | 综合 |
+| `cn_employment` | `macro_employment` | 就业情况 | 综合 |
 
-### 中国 (cn) — 按日期查询指标（11 个）
+### 中国 (cn) — 按日期查询指标（10 个）
 
 | 短名 | 完整代码 | 名称 | 分类 |
 | --- | --- | --- | --- |
 | `cn_core` | `macro_core_indicators_cur_p1/p2` | 最新核心宏观指标（聚合短名，一键拉 p1+p2） | 综合 |
 | `cn_core_p1` | `macro_core_indicators_cur_p1` | 最新核心宏观指标(1) | 综合 |
 | `cn_core_p2` | `macro_core_indicators_cur_p2` | 最新核心宏观指标(2) | 综合 |
-| `cn_employment` | `macro_employment` | 就业情况 | 综合 |
 | `cn_calendar_future` | `macro_calendar_future` | 宏观日历未来 | 综合 |
 | `cn_premium_curve` | `macro_premium_curve` | 溢价率曲线(红利/股债) | 估值 |
 | `cn_premium_value` | `macro_premium_value` | 溢价率水平(含10年分位) | 估值 |
@@ -107,9 +107,29 @@ westock macro expect --area <iso3> [--year Y | --start --end]  # 海外预期日
 
 | 区域 | 数量 | 短名 |
 | --- | --- | --- |
-| 港股 (hk) | 4 个 | `hk_eco_growth` / `hk_export_reserve` / `hk_monetary` / `hk_others` |
+| 港股 (hk) | 33 个 | 4 个主题（`hk_eco_growth` / `hk_export_reserve` / `hk_monetary` / `hk_others`）+ 29 个具体指标（见下表） |
 | 日本 (jp) | 6 个 | `jp_eco_growth` / `jp_inflation` / `jp_employment` / `jp_confidence` / `jp_monetary` / `jp_export_reserve` |
 | 欧元区 (eu) | 6 个 | `eu_eco_growth` / `eu_inflation` / `eu_monetary` / `eu_confidence` / `eu_export_reserve` / `eu_employment` |
+
+#### 港股具体指标（29 个，`--region hk` 一键或短名直查）
+
+| 短名 | 名称 | 短名 | 名称 |
+| --- | --- | --- | --- |
+| `hk_gdp_q` | 经济增长V2 | `hk_prosperity_q` | 行业景气 |
+| `hk_prosperity_y` | 产业结构 | `hk_consumption_m` | 消费内需 |
+| `hk_employment_m` | 就业 | `hk_employment_y` | 人口与收入 |
+| `hk_inflation_m` | 通胀与价格 | `hk_inflation_q` | 季度通胀与价格 |
+| `hk_export_m` | 进出口V2 | `hk_service_trade_q` | 季度服务贸易 |
+| `hk_service_trade_y` | 年度服务贸易 | `hk_capital_flow_q` | 资本流动 |
+| `hk_throughput_q` | 货柜吞吐量 | `hk_foreign_currency_d` | 日度汇率波动 |
+| `hk_foreign_currency_m` | 月度汇率波动 | `hk_monetary_m` | 货币政策V2 |
+| `hk_interest_rate_m` | 利率 | `hk_leverage_q` | 信贷与杠杆 |
+| `hk_realestate_q` | 季度地产 | `hk_realestate_m` | 月度地产 |
+| `hk_fiscal_m` | 月度财政 | `hk_fiscal_y` | 年度财政 |
+| `hk_market_d` | 资本市场 | `hk_electricity_use_m` | 用电量 |
+| `hk_people_struct_y` | 人口结构 | `hk_supplyment_y` | 年度补充 |
+| `hk_supplyment_m` | 月度补充 | `hk_hibor_d` | HIBOR日频 |
+| `hk_hibor_cnh_d` | 离岸人民币HIBOR日频 | | |
 
 > 这些主题指标返回**事件日历型数据**：每条记录对应一次具体的指标发布（如"美国 5 月 ISM 制造业 PMI"）。统一 schema：`IndicatorName / OccurDate / OccurTime / ActualValue / ForecastValue / FormerValue`。
 
@@ -136,7 +156,7 @@ westock macro expect --area <iso3> [--year Y | --start --end]  # 海外预期日
 
 ## 字段命名规律
 
-主题型指标（cn_*）字段名 = `指标_子项_口径`，多段用 `_` 连接，如 `CPI_YOY_FOOD` = CPI·同比·食品类。看懂规律后，绝大多数字段无需逐条查表。
+旧宽表主题指标（`cn_core`/`cn_premium_*`/`cn_term_spread` 等）字段名 = `指标_子项_口径`，多段用 `_` 连接，如 `CPI_YOY_FOOD` = CPI·同比·食品类。看懂规律后，绝大多数字段无需逐条查表。
 
 ### 口径后缀（通用）
 
@@ -183,7 +203,21 @@ westock macro expect --area <iso3> [--year Y | --start --end]  # 海外预期日
 
 ## 特殊 schema
 
-### 事件日历型（主题型 us_/hk_/jp_/eu_ + 海外预期 expect 共用）
+### 标准统计 / 利率指标型（如 cn_gdp、cn_pmi、us_inflation 等，以及 cn_yield_curve/cn_fundcost/cn_mlf/us_yield_curve）
+
+| 字段 | 说明 |
+| --- | --- |
+| `date` | 数据日期（`YYYY-MM-DD`） |
+| `unit` | 单位（如 `%`、`亿元`） |
+| `value` | 指标值 |
+| `清单` | 指标口径名（中文说明） |
+| `name` | 利率类指标名称 |
+
+> 以下标准统计/利率短名各对应**单条精确指标序列**（`date`/`unit`/`value`/`清单`；利率类另含 `name`）：`cn_gdp`、`cn_cpi_ppi`（仅 CPI 当期值指数）、`cn_pmi`（仅制造业 PMI 当期值）、`cn_profit`、`cn_valueadded`、`cn_consumption`、`cn_investment`、`cn_export`、`cn_fiscal`、`cn_power_consumption`、`cn_disposable_income`、`cn_capacity_utilization`、`cn_fundquantity`（M2）、`cn_employment`、`cn_financing`、`cn_caixin_pmi`、`cn_yield_curve`、`cn_fundcost`、`cn_mlf`、`us_yield_curve`，以及 `us_employment`/`us_eco_growth`/`us_inflation`/`us_confidence`/`us_monetary`/`us_fiscal`/`us_manufacturing`/`us_trade`、`jp_eco_growth`/`jp_inflation`/`jp_employment`/`jp_confidence`、`eu_eco_growth`/`eu_inflation`/`eu_employment`/`eu_confidence`。
+>
+> 其余指标（`cn_core`、`cn_premium_*`、`cn_term_spread`、`cn_calendar_*`、`cn_lpr` 等及港股/部分美股主题）仍返回旧宽表字段（上文「字段命名规律」与下文「估值/期限类」所列）。
+
+### 日历 / 海外预期型（`cn_lpr`、`cn_calendar_*`、`expect_*`）
 
 | 字段 | 说明 |
 | --- | --- |
@@ -193,7 +227,8 @@ westock macro expect --area <iso3> [--year Y | --start --end]  # 海外预期日
 | `ActualValue` | 实际值（已发布） |
 | `ForecastValue` | 市场预测值 |
 | `FormerValue` | 前值 |
-| `Importance` | 重要程度（仅海外预期，1=低 / 2=中 / 3=高） |
+| `Importance` | 重要程度（1=低 / 2=中 / 3=高） |
+| `清单` | 来源/地区清单名 |
 
 ### cn_core（聚合）
 

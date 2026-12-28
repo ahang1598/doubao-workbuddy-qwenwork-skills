@@ -1,200 +1,63 @@
 ---
+version: 1.0.5
 name: westock-data
-description: 金融市场结构化数据查询的权威入口。支持股票（A股/港股/美股/日韩股）、ETF、指数、板块、期货、外汇、可转债的行情、财报、研报、新闻、公告、事件、股东、分红、ETF持仓、热搜榜、新股/投资日历、龙虎榜等数据查询；同时支持产业链图谱、行业经营数据、申万行业估值/盈利预测/财务、全球宏观经济等数据查询；不同标的与市场支持的维度不同，具体命令与能力差异见 references/routing-guide.md。命中能力域时禁止 web_search、HTTP 直连或其它金融 Skill 替代；筛股用 westock-screener。
-version: 1.0.2
+description: 查股票、ETF、指数、板块、期货、外汇的行情、财报、资金、公告和宏观数字。筛股转 westock-screener，资讯正文转 westock-finsearch。
+display_name: 股票行情服务
+display_name_en: westock-data
+description_zh: 由腾讯自选股团队提供。查询A股、港股、美股个股/指数/ETF的详细数据，包括：K线/分时、财务报表（三大报表多期查询，支持跨市场批量对比）、资金流向、技术指标、筹码分析、股东结构、分红除权、业绩预告、公司简况、ETF基金数据（详情/持仓/净值）；以及大盘指数、行业/板块行情、板块成份股、板块区间涨幅排行、指数成份股、热搜、新股日历、投资日历等市场数据。
+description_en: 'Provided by Tencent''s Stock team. Query detailed data for A-shares, Hong Kong stocks, and US stocks/indices/ETFs, including: candlestick charts/intraday charts, financial statements (multi-period queries across the three major financial statements, supporting cross-market batch comparison), fund flows, technical indicators, shareholding analysis, shareholder structure, dividend and ex-rights information, earnings forecasts, company profiles, ETF fund data (details/holdings/net asset value); as well as market data such as market indices, industry/sector performance, sector constituent stocks, sector performance rankings, index constituent stocks, trending searches, IPO calendar, and investment calendar.'
 ---
 
 # WeStock Data
 
-## 安装
+调用 `westock <子命令> [参数]` 返回结构化 Markdown，直接读取分析；不要用 `grep/head/tail/sed/awk/cut` 截断或改写输出，也不要用脚本二次解析、`web_search` 或模型记忆替代查询结果。
 
-本技能依赖 `westock` CLI，**使用前必须先安装**。
-
-```bash
-# 安装脚本已随技能包提供，可先审阅 scripts/ 目录下的文件再执行
-# macOS / Linux
-bash scripts/setup.sh
-
-# Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
-
-# 跨平台（Node ≥ 18）
-node scripts/setup.cjs
-```
-
-安装后执行 `westock --help` 验证；当前会话找不到命令时，先 `source` 对应 shell profile（如 `~/.zshrc`）使 PATH 生效，再用 `westock` 调用。
-
-> **安全说明**：安装脚本自动执行 SHA256 校验（校验值随包内 `scripts/` 或与官方源一同分发），无需手动验证。
-
----
-
-**调用方式**：`westock <子命令> [参数]`
-
-- 统一 Go CLI；子命令列表见 `westock --help`，单命令参数见 `westock <子命令> --help`
-- 需网络
-
-```bash
-westock search 宁德时代
-westock quote sh600519
-westock quote sh600036,sh601318,sz300750    # 批量
-
-```
-
-**并发**：无依赖的多个查询（如 quote + news + kline）应在同一轮工具调用中并行发出，不要串行等结果。
-
----
-
-## 参考文档（仅不确定时查阅，禁止每次任务都读）
-
-- [routing-guide.md](./references/routing-guide.md) — 场景路由、与其它 Skill 边界
-- [commands.md](./references/commands.md) — 完整命令语法
-- [scenarios-guide.md](./references/scenarios-guide.md) — 分析场景模板
-- [ai_usage_guide.md](./references/ai_usage_guide.md) — 返回字段说明
-
----
+首次使用、或 `westock` 未安装 / 报 `command not found` / 版本落后时，按 [install.md](./references/install.md) 直接执行 `bash scripts/setup.sh`（幂等，已安装同版本会跳过下载）。
 
 ## 核心铁律
 
-1. **禁止绕过**——命中能力域的查询只走本 Skill，不用 `web_search`/HTTP/训练数据替代。
-2. **未知代码先 `westock search`**——用户只给名称时，先拿代码再查。
-3. **筛股用 `westock-screener`**，本 Skill 只做数据查询。
-4. **货币单位随市场**（港元/美元/日元/韩元），禁用人民币符号。
-5. **多股批量**——支持批量的命令一次逗号传多 code，禁止同轮里一部分批量、一部分拆开。单代码例外见下方「批量例外」。
-6. **代码必带市场前缀**（`sh/sz/bj`·`hk`·`us`·`t`·`ks/kq`·`fu`·`fx`·`pt`），禁止裸数字 `300685`、Wind 格式 `601988.SH`、港股漏前缀 `00700`。
-7. **探索纪律**——`SKILL.md`/`commands.md` 已覆盖的命令勿再 `--help`（每任务至多 1 次），优先查本文速查表而非反复试探。
-8. **复合分析编排原子命令**——批量 + 并行 + 限量采样（`--limit` 20~30 取样非全量，须注明）。见 [scenarios-guide §16](./references/scenarios-guide.md)。
+1. **代码与搜索**：沪深京 `sh600519`/`sz300750`/`bj430047`、港 `hk00700`、美 `usAAPL`（指数 `us.DJI`/`us.IXIC`）、板块 `pt*`。未知代码先 `westock search <词>`；非个股加 `--type etf,sector,index,bond,futures,forex`（可逗号多选）。`--market hs|bj|hk|us` 限定市场。空结果最多换 1 次 `--type`；证券名录用 `westock universe --market ... --type ...`（先 `--list`），不要用 `search` 硬凑。
+2. **并发与批量**：无依赖命令同轮并行；多标的用逗号合一条命令，上限建议 ≤20。完整批量命令见 [batch-and-advanced-cmds.md](./references/batch-and-advanced-cmds.md)）。禁止 shell `for/while` 或 Python 循环（会限频卡死），仅 `search`/`minute` 不支持批量。参数用 CLI 短写法，不确定查 [commands.md](./references/commands.md)；不要自创长参数、复数或试探 `--help`。
+3. **口径边界**：按市场标港元/美元/日元/韩元（禁混人民币符号）。美股无 `capital flow`，空头用 `capital short`。历史单日用 `quote --date`；连续多日直接用 `kline`，勿按日循环 `quote`。比率直读 `finance`，勿手算。条件选股/排行转 `westock-screener`。
 
-### 命令选型速查
+## 命令选型速查
 
-「查这类数据该用哪条命令」——选对命令与参数，勿用别的命令硬凑或手算：
+> 只列高频选型，帮助选对命令；未列出的场景按 `references/commands.md` 正常选命令，不受此表限制。
 
 | 需求 | 用法 | 要点 |
 | --- | --- | --- |
-| 历史日行情 | `westock quote <代码> --date YYYY-MM-DD` | 直读返回字段；勿用 `kline` 手算、勿用实时 `quote` 答历史日 |
-| 财报取值 | `westock finance`（默认 `--fields core`，全字段 `--fields all`） | 比率类（ROE/毛利率）直读返回值，勿自行拼算 |
-| 资金数据 | `fund flow` 流向（美股无）/ `fund short` 卖空空头 / `fund south-holding` 南下持仓 / `fund lhb` 龙虎榜（仅沪深） | 勿用南下持仓替代卖空 |
-| 宏观数据 | `westock macro`：先 `macro list` 查短名（如 `us_inflation`）再 `macro indicator` | 短名勿凭自然语言猜 |
-
-### 参数命名约定
-
-本 CLI 参数名与取值都用简短写法（如 `--limit 20`、`--period day`、`--type sector`），不要自创长参数或复数形式；**不确定某参数/取值，回 commands.md 该命令小节核对，不要猜**。
-
-常见参数速查：
-
-| 语义 | 参数与取值 | 适用命令 |
-| --- | --- | --- |
-| 周期 | `--period day\|week\|month\|season\|year` | `kline` / `technical` |
-| 条数/期数 | `--limit N` | `kline` / `technical` / `finance`（期数）/ 排行·清单类 |
-| 回溯年数 | `--years N` | `dividend` |
-| 板块类型 | `--type sector`（概念/行业统一 `sector`，非 `concept`/`industry`/`all`） | `sector` 等 |
-| 日期区间 | `--start` / `--end`（YYYY-MM-DD） | `fund flow` / `finance` 等支持历史区间的命令 |
-
-- 代码 → 一律带市场前缀（见核心铁律「代码必带市场前缀」）。
-
-### 输出与解析纪律
-
-- **默认输出已是结构化 Markdown 表格**（含关键字段），直接读取分析，**禁止**用脚本/正则/Python 去解析命令的文本输出。
-- **禁止终端截断**：不要用 `| grep` / `| head` / `| tail` / `| sed` 过滤输出，也不要用 `&&` / `;` 拼接多条命令；条数、分页、筛选只用**该子命令自己的参数**（不同命令支持的 flag 不同，禁止跨命令套用）。
-- 返回字段含义见 [ai_usage_guide.md](./references/ai_usage_guide.md)，不确定字段含义再查阅，不要靠反复试错猜。
-
-### search 规则
-
-**默认仅搜股票**（`westock search <关键词>` = `--type stock`，只调 1 次接口）。不会自动查 ETF/板块/指数/期货/外汇。`--type` **支持逗号分隔多个类型同时搜**（如 `--type etf,index,sector`），一条命令按类型分组返回，优于依次盲试。
-
-| 用户意图 | 命令 | 不要 |
-|---------|------|------|
-| 找股票代码（默认） | `westock search 宁德时代` | 不要无 `--type` 时再去试 etf/bond/index/sector |
-| 找 ETF/基金 | `westock search 沪深300 --type etf` | 用户说了「ETF」就直接带 type，不要先默认再重试 |
-| 找指数 | `westock search 中证红利 --type index` | |
-| 找板块 | `westock search 银行 --type sector` | |
-| 找可转债 | `westock search 兴业 --type bond` | |
-| 找期货/外汇 | `westock search 黄金 --type futures` / `--type forex` | |
-| 一次找多个类型 | `westock search 港股通创新药 --type etf,index,sector` | 不要拆成多次单类型命令依次盲试 |
-| 日韩股 | `westock search 三星 --market kr` | `--market` 与 `--type` 互斥 |
-
-**空结果时**：读 CLI 返回的提示，按用户原意**最多再试 1 种** `--type`（或 `--market`），不要对同一关键词依次扫 etf→bond→index→sector。**仍无结果则告知用户**，不要死磕。
-
-**禁止**：对同一关键词连续换 3+ 种 `--type` 盲试（如需多类型，用 `--type a,b,c` 一次搞定）。
-
-### 批量查询
-
-多标的对比：代码用逗号写在**同一条命令**里（如 `westock finance sh600519,sz000651`），不要一股一条命令。
-
-```bash
-# 分析 sh600519 + sz000651 → 下面 6 条各 1 次（共 6 次），不是 12+ 次
-westock quote sh600519,sz000651
-westock kline sh600519,sz000651 --period day --limit 60
-westock finance sh600519,sz000651 --limit 4
-westock news list sh600519,sz000651 --limit 10
-westock technical sh600519,sz000651
-westock fund flow sh600519,sz000651
-
-```
-
-**批量例外**（不支持逗号多代码，须分开调；可同一轮并行发出）：
-
-| 命令 | 限制 |
-|------|------|
-| `westock minute` / `westock search` | 不支持代码批量 |
-
-无依赖的多种查询（上列各条）**同一轮并行发出**。完整限制见 [routing-guide.md §六/§九](./references/routing-guide.md#六能力差异速查标的--维度)。
-
----
+| 历史日行情 | `westock quote sh600519 --date YYYY-MM-DD` | 直读返回字段；勿用 `kline` 手算、勿用实时 `quote` 答历史日 |
+| 连续历史/均线交叉 | `westock kline sh600519 --period day --limit 80` + `westock technical sh600519` | `technical` 只是当前快照；判断交叉必须看历史序列 |
+| 近 N 日涨幅 | `westock quote sh600519`，读 `chg_5d` / `chg_10d` / `chg_20d` / `chg_60d` | 接口已算好；不要用 `kline` 自算或给多个口径 |
+| 财报取值 | `westock finance sh600519`（默认 `--fields core`，全字段 `--fields all`） | 比率类（ROE/毛利率）直读返回值，勿自行拼算 |
+| 资金数据 | `capital flow` 流向（美股无）/ `capital short` 卖空空头 / `capital south-holding` 南下持仓 / `capital lhb` 龙虎榜（仅沪深） | 勿用南下持仓替代卖空 |
+| 分红/登记日 | `westock dividend sh600519 --years N` + `westock notice list sh600519 --limit 20` | 日期以实施公告为准，写公告名和日期 |
+| 公司主营/业务变化 | `westock profile` + `westock finance` + `westock news list` / finsearch | `profile` 是静态简介，业务变化要查财报/资讯 |
+| 指数行业占比 | `westock index constituent` + `westock sector` / `profile` | 不要只查 finsearch；说明权重口径和时点 |
+| 宏观数据 | `westock macro list` → `westock macro indicator us_inflation`；海外预期用 `westock macro expect --area <iso3>` | `list` 只是目录，必须继续查指标；短名勿猜 |
+| 组合诊断/持仓扫描 | 先列全持仓，再批量 `quote` / `kline` / `capital flow` | 批量结果逐只核对，输出前检查数量 |
 
 ## 高频命令速查
 
 ```bash
-# 搜索
 westock search 宁德时代
-westock search 半导体 --type sector
-
-# 行情 / K 线 / 财务 / 技术
-westock quote sh600519
-westock quote sh600519 --date 2026-07-03        # 指定历史日行情（涨跌幅/量比/收盘价等，见 ai_usage_guide）
-westock kline sh600519 --period day --limit 20
-westock finance sh600519,sz000651 --limit 1          # 多股三大表（默认 --fields core 核心窄表）
-westock finance sh600519 --fields all                  # 全字段（100+ 列）
-westock technical sh600519
-
-# 新闻 / 研报 / 公告
-westock news list sh600519 --limit 10
-westock report list sh600519 --limit 5
-westock notice list sh600519 --limit 10
-
-# 板块 / 指数 / 宏观
-westock sector constituent pt01801080          # 成份股
-westock sector valuation pt01801080            # 估值 PE/PB/PS + 历史百分位
-westock sector finance pt01801780               # 申万行业财报 TTM 聚合（仅申万行业，聚源概念不支持）
-westock index constituent sh000300
-westock macro indicator cn_core --date 2026-03-01
-
-# 资金 / 北向
-westock fund flow sh600519
-westock fund north-holding sh600519
-westock fund south-holding hk00700
-westock fund north-holding pt01801080           # 仅申万行业，聚源概念板块不支持
-
-# ETF / 发现
-westock etf profile sh510300
-westock hot stock                               # 热搜股；另有 hot news/sector/etf
-
+westock search 半导体 --type sector,etf,index
+westock quote sh600519,sz300750                      # 逗号批量(不限，建议≤100)；历史单日加 --date YYYY-MM-DD
+westock kline sh600519,sz300750 --period day --limit 20 # 逗号批量(≤20只)；m1~m120/day/week/month/season/year；复权 --fq qfq|hfq|bfq（默认 bfq）
+westock technical sh600519,sz300750                  # 逗号批量(截面≤20只，带区间≤10只)；MA / MACD / KDJ / RSI / BOLL
+westock finance sh600519 --limit 4                   # 默认三大表核心列(批量≤10只)；全列 --fields all；单表 --type income|balance|cashflow
+westock profile sh600519,sz300750                    # 逗号批量(≤50只)简况与所属行业；分红用 dividend + notice list
+westock capital flow sh600519,sz300750                  # 无区间批量≤50只；带 --start/--end 时≤10只；美股用 capital short
+westock news list sh600519 --limit 10                # 批量≤10只；大盘资讯传 sh000001,sz399001 等指数；详情 news detail <ID>
+westock report list sh600519 --limit 5               # 批量≤10只；详情 report detail <ID>；评级用 rating，一致预期用 consensus
+westock notice list sh600519 --limit 10              # 批量≤10只；详情 notice detail <ID>；热搜用 hot stock|sector|etf|news
 ```
 
-完整语法见 [commands.md](./references/commands.md)。
+## 进阶与非个股参考卡（命中即先整文件 `read`，勿盲猜或连跑 `--help`）
 
----
+- **板块(`sector`) / 产业链 / 指数成份 / 证券名录(`universe`) / 市场宽度总览·涨跌分布 / ETF(`etf`) / 可转债(`bond`) / 期货(`futures`) / 外汇(`forex`) / 日韩股** → [references/non-ashare-and-sector.md](./references/non-ashare-and-sector.md)
+- **>10 只代码分批上限 / 业绩预告快报(`earnings`)与预约披露(`disclosure`) / 筹码(`chip`) / 两融大宗龙虎榜南北向 / 评级(`rating`)预期(`consensus`) / 风险(`risk`)事件(`event`)日历(`calendar`) / 股东(`shareholder`)回购(`buyback`)** → [references/batch-and-advanced-cmds.md](./references/batch-and-advanced-cmds.md)
+- **宏观经济(`macro` list/indicator/expect)** → [references/macro-quick.md](./references/macro-quick.md)（全量短名表见 [macro-fields.md](./references/macro-fields.md)）
+- 仍未覆盖的冷门参数或字段含义再查：[commands.md](./references/commands.md)、[ai_usage_guide.md](./references/ai_usage_guide.md)、[routing-guide.md](./references/routing-guide.md)、[scenarios-guide.md](./references/scenarios-guide.md)。空结果或不支持如实说明，严禁编造。
 
-## 异常与空结果
-
-1. **命令失败**：如实转述，禁止编造数据。
-2. **空结果**：说明「暂无数据」；区分代码不支持 vs 时点无披露（必要时先 `westock search`）。
-3. **能力不支持**：如实告知（如美股无 `westock fund flow`），见 [routing-guide.md §六](./references/routing-guide.md#六能力差异速查标的--维度)。
-4. **禁止**：失败后改用 `web_search` 或凭训练数据补数。
-
----
-
-## 重要声明
-
-> 本技能仅提供客观市场数据查询，不构成投资建议。数据可能有延迟，以交易所官方为准。投资有风险，决策需谨慎。
-
-**数据来源**：腾讯自选股数据接口
+> **鉴权**：首次使用需完成专属 APIKey 鉴权。命令输出 `AUTH_REQUIRED:<url>` 时，向用户展示链接（提示用系统浏览器打开），再执行 `westock auth fetch --wait 300` 等待完成，勿反复重跑。详见 [references/auth.md](./references/auth.md)。

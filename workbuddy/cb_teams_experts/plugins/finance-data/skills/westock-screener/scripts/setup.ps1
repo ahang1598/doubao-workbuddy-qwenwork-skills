@@ -1,4 +1,38 @@
-#   WESTOCK_ALLOW_UNOFFICIAL_BASE   允许 WESTOCK_BASE 指向非官方域名（危险；SHA256 仍强制）
+<#
+.SYNOPSIS
+  westock 安装脚本（Windows，随技能包提供）。
+
+.DESCRIPTION
+  下载并校验 westock CLI，安装到 %USERPROFILE%\.local\bin。零参数执行即可。
+
+  固定约束（无开关可绕过）：
+    * SHA256 校验强制执行：清单拿不到、条目缺失 / 重复 / 畸形、哈希不匹配，一律拒绝安装。
+    * 二进制只从官方发布源下载（需 WESTOCK_ALLOW_UNOFFICIAL_BASE=1 才放行其它域名，校验照旧强制）。
+    * 不修改用户 PATH 或任何环境变量。
+
+  执行策略：若系统禁止运行未签名脚本，可仅对本次调用放行，不改变系统设置：
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+
+  环境变量（供部署方 / 平台注入，agent 无需设置）：
+    WESTOCK_BASE                    发布基址（默认官方发布源，其次脚本所在目录）
+    WESTOCK_ALLOW_UNOFFICIAL_BASE   允许 WESTOCK_BASE 指向非官方域名（危险；SHA256 仍强制）
+    WESTOCK_VERSION                 指定版本（默认包内固定版本，其次 latest.txt）
+    WESTOCK_BINDIR                  入口目录（默认 %USERPROFILE%\.local\bin）
+    WESTOCK_INSTALL_DIR             WESTOCK_BINDIR 的旧别名（后者优先）
+    WESTOCK_HOME                    数据根目录（默认 %USERPROFILE%\.westock）
+    WESTOCK_CHANNEL_ROOT            渠道根目录（默认 $WESTOCK_HOME/channels）
+    WESTOCK_CHANNEL_DIR             旧变量，仅兼容与规范渠道目录等价的值
+    WESTOCK_SWITCH                  设为默认入口
+    WESTOCK_NO_SWITCH               绝不改动入口（含首次安装）
+    WESTOCK_FORCE                   忽略「已安装」判断，强制重新下载
+    WESTOCK_YES                     跳过交互确认
+
+.PARAMETER DryRun
+  只打印计划，不下载、不落盘。
+
+.PARAMETER Help
+  显示本帮助。
+#>
 [CmdletBinding()]
 param(
   [switch]$DryRun,
@@ -7,7 +41,7 @@ param(
 
 if ([string]::IsNullOrEmpty($env:WESTOCK_BASE)) { $Base = "" } else { $Base = $env:WESTOCK_BASE }
 $Version = if ($env:WESTOCK_VERSION) { $env:WESTOCK_VERSION } else { "" }
-$Bindir = if ($env:WESTOCK_INSTALL_DIR) { $env:WESTOCK_INSTALL_DIR } else { "" }
+$Bindir = if ($env:WESTOCK_BINDIR) { $env:WESTOCK_BINDIR } elseif ($env:WESTOCK_INSTALL_DIR) { $env:WESTOCK_INSTALL_DIR } else { "" }
 $Yes = ($env:WESTOCK_YES -eq "1")
 $AllowUnofficialBase = ($env:WESTOCK_ALLOW_UNOFFICIAL_BASE -eq "1")
 $Switch = ($env:WESTOCK_SWITCH -eq "1")
@@ -25,19 +59,31 @@ if (-not $BaseExplicit) {
   if ($CliBaseDefault -match "^https?://") { $Base = $CliBaseDefault } else { $Base = $ScriptDir }
 }
 
-# 「SHA256.txt 清单文件」自身的预期哈希，作为独立于发布源的信任根。
-$PinnedManifestSha256 = "31c98307558da497b2077a796aebf6ae6864e75b7b38f173897c60a9bb35affd"
+# 未验签时使用的固定清单哈希。
+$PinnedManifestSha256 = "923c979ac3e3d776b8c804a4a5eca4bdb9a0dc3f6e20636216e5980d57d1d7ad"
 
-# 本包对应的发布版本 tag（与该版本 SHA256.txt 信任根配套）。
-$PinnedVersion = "v0.0.2"
+# 包内默认版本。
+$PinnedVersion = "v0.0.18"
 
 $Channel = "workbuddy"
+
+# 发布公钥：ed25519，SPKI DER base64。
+$SignPubkey = "MCowBQYDK2VwAyEAuUWTdpzqYIBKNNCrOYP4zZOjTaMxKz5vSrE5Gc+NUU0="
 
 
 $userProfile = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
 if ([string]::IsNullOrEmpty($Bindir)) { $Bindir = Join-Path $userProfile ".local\bin" }
 $WestockRoot = if ($env:WESTOCK_HOME) { $env:WESTOCK_HOME } else { Join-Path $userProfile ".westock" }
-$ChannelDir = if ($env:WESTOCK_CHANNEL_DIR) { $env:WESTOCK_CHANNEL_DIR } else { Join-Path $WestockRoot "channels\$Channel\bin" }
+$ChannelRoot = if ($env:WESTOCK_CHANNEL_ROOT) { $env:WESTOCK_CHANNEL_ROOT } else { Join-Path $WestockRoot 'channels' }
+
+function Get-AbsolutePath {
+  param([string]$Value)
+  return [IO.Path]::GetFullPath($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Value))
+}
+$Bindir = Get-AbsolutePath $Bindir
+$WestockRoot = Get-AbsolutePath $WestockRoot
+$ChannelRoot = Get-AbsolutePath $ChannelRoot
+$ChannelDir = Get-AbsolutePath (Join-Path $ChannelRoot "$Channel\bin")
 
 function Test-Channel {
   $sentinel = "__" + "CHANNEL__"
@@ -54,7 +100,6 @@ function Compare-Version {
 }
 
 
-
 # 提示如何调用（不修改 PATH）。
 function Show-PathHint {
   if (($env:Path -split ';') -contains $Bindir) {
@@ -69,64 +114,88 @@ function Show-PathHint {
 function Get-BinVersion {
   param([string]$Bin)
   if (-not (Test-Path $Bin)) { return '' }
-  $env:WESTOCK_NO_AUTO_UPGRADE = '1'
+  $previousNoAutoUpgrade = $env:WESTOCK_NO_AUTO_UPGRADE
   try {
+    $env:WESTOCK_NO_AUTO_UPGRADE = '1'
     $out = & $Bin version --json 2>$null | Out-String
-  } catch { return '' }
+    if ($LASTEXITCODE -ne 0) { return '' }
+  } catch { return '' } finally {
+    $env:WESTOCK_NO_AUTO_UPGRADE = $previousNoAutoUpgrade
+  }
   if ($out -match '"version":"([^"]+)"') { return $Matches[1] }
   return ''
 }
 
 
-
-
-
-
-
 function Invoke-InstallSelf {
   param([string]$Bin)
-  if (-not (Test-Channel)) { return $false }
-
-  $exe = $Bin
-  $tempCopy = $false
-  if (-not $exe.EndsWith('.exe', [StringComparison]::OrdinalIgnoreCase)) {
-    $exe = $Bin + '.exe'
-    try { Copy-Item -Force $Bin $exe } catch { return $false }
-    $tempCopy = $true
-  }
-
   $isArgs = @('install-self', '--channel', $Channel, '--bindir', $Bindir)
   if ($Version) { $isArgs += @('--version', $Version) }
   if ($Switch) { $isArgs += '--switch' }
   if ($NoSwitch) { $isArgs += '--no-switch' }
   if ($Force) { $isArgs += '--force' }
 
+  $previousHome = $env:WESTOCK_HOME
+  $previousChannelRoot = $env:WESTOCK_CHANNEL_ROOT
+  $previousNoAutoUpgrade = $env:WESTOCK_NO_AUTO_UPGRADE
   try {
-    $out = & $exe @isArgs 2>&1 | Out-String
-    if ($LASTEXITCODE -eq 0) {
-      Write-Green '✅ 安装由程序自身完成'
-      $out -split "`n" | Where-Object { $_.Trim() } | ForEach-Object { Write-Info "   $($_.Trim())" }
-      return $true
+    $env:WESTOCK_HOME = $WestockRoot
+    $env:WESTOCK_CHANNEL_ROOT = $ChannelRoot
+    $env:WESTOCK_NO_AUTO_UPGRADE = '1'
+    try {
+      $out = & $Bin @isArgs 2>&1 | Out-String
+    } catch {
+      throw "CLI 安装异常：$($_.Exception.Message)；请使用支持 install-self 的新版安装包，拒绝直接覆盖入口"
     }
-    if ($out -match 'unknown command|unknown flag') {
-      Write-Info '   当前产物不支持自行安装，回退到脚本直接写入'
-    } else {
-      Write-Info "   CLI 安装未成功（rc=${LASTEXITCODE}），回退到脚本内置安装逻辑"
+    $code = $LASTEXITCODE
+    if ($code -ne 0) {
+      if ($out -match 'unknown command|unknown flag') {
+        throw "当前产物不支持自行安装，请使用新版安装包；拒绝直接覆盖入口`n$out"
+      }
+      throw "CLI 安装未成功（rc=${code}）；拒绝直接覆盖入口`n$out"
     }
-  } catch {
-    Write-Info "   CLI 安装异常（$($_.Exception.Message)），回退到脚本内置安装逻辑"
+    Write-Green '安装由程序自身完成'
+    $out -split "`n" | Where-Object { $_.Trim() } | ForEach-Object { Write-Info "   $($_.Trim())" }
   } finally {
-    if ($tempCopy) { Remove-Item -Force $exe -ErrorAction SilentlyContinue }
+    $env:WESTOCK_HOME = $previousHome
+    $env:WESTOCK_CHANNEL_ROOT = $previousChannelRoot
+    $env:WESTOCK_NO_AUTO_UPGRADE = $previousNoAutoUpgrade
   }
-  return $false
+}
+
+function Install-Local {
+  param([string]$Source, [string]$Destination)
+  if ($NoSwitch) { throw '无渠道安装不能保证 WESTOCK_NO_SWITCH，请使用带渠道标识的安装包' }
+  New-Item -ItemType Directory -Force -Path $Bindir | Out-Null
+  $existing = Get-Item -LiteralPath $Destination -Force -ErrorAction SilentlyContinue
+  if ($existing -and ($existing.PSIsContainer -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint))) {
+    throw "拒绝直接覆盖非普通文件入口: $Destination"
+  }
+  $stageDir = Join-Path $Bindir ('.westock-install-' + [guid]::NewGuid().ToString())
+  New-Item -ItemType Directory -Path $stageDir | Out-Null
+  try {
+    $stage = Join-Path $stageDir $BinName
+    [IO.File]::Copy($Source, $stage, $false)
+    if ($existing) {
+      [IO.File]::Replace($stage, $Destination, $null)
+    } else {
+      [IO.File]::Move($stage, $Destination)
+    }
+  } finally {
+    Remove-Item -LiteralPath $stageDir -Recurse -Force
+  }
 }
 
 
-
-# 是否已配置 pinned 信任根（哨兵用拼接构造，避免比较基准与被检查的值一同被替换）。
+# 拼接哨兵，避免被构建时的占位符替换。
 function Test-Pinned {
   $sentinel = "__PINNED_" + "MANIFEST_SHA256__"
   return (-not [string]::IsNullOrEmpty($PinnedManifestSha256)) -and ($PinnedManifestSha256 -ne $sentinel)
+}
+
+function Test-SignPubkey {
+  $sentinel = "__SIGN_" + "PUBKEY_B64__"
+  return (-not [string]::IsNullOrEmpty($SignPubkey)) -and ($SignPubkey -ne $sentinel)
 }
 
 function Test-PinnedVersion {
@@ -144,20 +213,26 @@ if ($Help) {
   exit 0
 }
 
+if ((Test-Channel) -and $env:WESTOCK_CHANNEL_DIR) {
+  $legacyDir = (Get-AbsolutePath $env:WESTOCK_CHANNEL_DIR).TrimEnd('\', '/')
+  if (-not [string]::Equals($legacyDir, $ChannelDir.TrimEnd('\', '/'), [StringComparison]::OrdinalIgnoreCase)) {
+    throw "WESTOCK_CHANNEL_DIR 必须等于 ${ChannelDir}；请改用 WESTOCK_CHANNEL_ROOT"
+  }
+}
+
 if (($Base -match "^https?://") -and ($CliBaseDefault -match "^https?://")) {
   $officialHost = ([uri]$CliBaseDefault).Host
   $baseHost = ([uri]$Base).Host
   if ($officialHost -and ($baseHost -ne $officialHost)) {
     if (-not $AllowUnofficialBase) {
       Write-Err "拒绝从非官方域名下载: ${baseHost}（官方发布源: ${officialHost}）"
-      Write-Err "确需自建源请显式加 -AllowUnofficialBase"
+      Write-Err "确需自建源请设置环境变量 WESTOCK_ALLOW_UNOFFICIAL_BASE=1"
       exit 1
     }
-    Write-Warn "正在使用非官方基址 ${baseHost}（-AllowUnofficialBase）；SHA256 校验仍会强制执行"
+    Write-Warn "正在使用非官方基址 ${baseHost}（WESTOCK_ALLOW_UNOFFICIAL_BASE）；SHA256 校验仍会强制执行"
   }
 }
 
-# 与包内固定的 SHA256.txt 清单信任根失配。
 if ([string]::IsNullOrEmpty($Version)) {
   if (Test-PinnedVersion) {
     $Version = $PinnedVersion
@@ -171,7 +246,7 @@ if ([string]::IsNullOrEmpty($Version)) {
         Sort-Object { [version]($_.Name -replace '^v', '') } -Descending |
         Select-Object -First 1
       if ($null -eq $tag) {
-        Write-Err "未找到 latest.txt，且目录下无可用 v* 版本目录，请用 -Version 指定版本"
+        Write-Err "未找到 latest.txt，且目录下无可用 v* 版本目录，请设置环境变量 WESTOCK_VERSION 指定版本"
         exit 1
       }
       $Version = $tag.Name
@@ -207,13 +282,16 @@ if ((Test-Channel) -and (-not $Force) -and (Test-Path $realBin)) {
   $installedVer = Get-BinVersion -Bin $realBin
   if ($installedVer -and ((Compare-Version -A $Version -B $installedVer) -le 0)) {
     Write-Info "   已安装 ${installedVer}（不低于 ${Version}），跳过下载"
-    if (-not (Invoke-InstallSelf -Bin $realBin)) { Write-Green "已安装 → $realBin" }
+    Invoke-InstallSelf -Bin $realBin
     Show-PathHint
     exit 0
   }
 }
 
-$tmp = Join-Path ([IO.Path]::GetTempPath()) ("westock-install-" + [guid]::NewGuid().ToString())
+$tmpDir = Join-Path ([IO.Path]::GetTempPath()) ('westock-install-' + [guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $tmpDir | Out-Null
+$tmp = Join-Path $tmpDir $BinName
+$manifestPath = $null
 try {
   if ($Base -match "^https?://") {
     $url = "$Base/$relative"
@@ -225,11 +303,11 @@ try {
     Copy-Item -Force $src $tmp
   }
 
-  # ---- 校验 ----
-  $manifestText = $null
+  # 按原始字节校验清单，避免编码差异。
+  $manifestPath = "$tmp.SHA256.txt"
   if ($Base -match "^https?://") {
     try {
-      $manifestText = (Invoke-WebRequest -Uri "$Base/$Version/SHA256.txt" -UseBasicParsing).Content
+      Invoke-WebRequest -Uri "$Base/$Version/SHA256.txt" -OutFile $manifestPath -UseBasicParsing
     } catch {
       Write-Err "无法获取校验清单 $Base/$Version/SHA256.txt，拒绝安装"
       exit 1
@@ -240,20 +318,67 @@ try {
       Write-Err "未找到校验清单 ${checksumPath}，拒绝安装"
       exit 1
     }
-    $manifestText = Get-Content $checksumPath -Raw
+    Copy-Item -Force $checksumPath $manifestPath
+  }
+  $manifestText = [System.IO.File]::ReadAllText($manifestPath)
+
+  $signatureVerified = $false
+  if (Test-SignPubkey) {
+    # 签名缺失或畸形须拒绝，不能降级为 pin 校验。
+    $signaturePath = Join-Path $tmpDir 'SHA256.txt.sig'
+    try {
+      if ($Base -match '^https?://') {
+        Invoke-WebRequest -Uri "$Base/$Version/SHA256.txt.sig" -OutFile $signaturePath -UseBasicParsing
+      } else {
+        Copy-Item -LiteralPath (Join-Path $Base "$Version/SHA256.txt.sig") -Destination $signaturePath
+      }
+      $signatureText = [IO.File]::ReadAllText($signaturePath) -replace '\s', ''
+      if ($signatureText -cnotmatch '^[A-Za-z0-9+/]{85}[AQgw]==$') {
+        throw '签名不是合法的 64 字节 ed25519 base64'
+      }
+    } catch {
+      throw "SHA256.txt 签名校验失败（签名缺失、无法读取或格式无效），拒绝安装: $($_.Exception.Message)"
+    }
+
+    $nodeCommand = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($nodeCommand) {
+      # 路径和公钥以参数传入，不拼接到代码。
+      $verifyScript = @'
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const [manifestPath, signaturePath, publicKey] = process.argv.slice(1);
+const signatureText = fs.readFileSync(signaturePath, 'utf8').replace(/\s/g, '');
+const signature = Buffer.from(signatureText, 'base64');
+if (signature.length !== 64 || signature.toString('base64') !== signatureText) {
+  throw new Error('Invalid ed25519 signature encoding');
+}
+const key = crypto.createPublicKey({ key: Buffer.from(publicKey, 'base64'), format: 'der', type: 'spki' });
+if (key.asymmetricKeyType !== 'ed25519' || !crypto.verify(null, fs.readFileSync(manifestPath), key, signature)) {
+  throw new Error('Invalid ed25519 manifest signature');
+}
+'@
+      try {
+        & $nodeCommand.Source -e $verifyScript -- $manifestPath $signaturePath $SignPubkey
+        if ($LASTEXITCODE -ne 0) { throw "Node 验签进程返回 $LASTEXITCODE" }
+      } catch {
+        # 验签失败禁止降级为 pin 校验。
+        throw "SHA256.txt 签名校验失败（签名无效或验签执行失败），拒绝安装: $($_.Exception.Message)"
+      }
+      $signatureVerified = $true
+      Write-Info 'SHA256.txt 签名校验通过'
+    } elseif (Test-Pinned) {
+      Write-Warn '当前未找到 Node，无法校验 ed25519 签名，改用包内固定的清单哈希作为信任根'
+    } else {
+      throw '无法校验发布签名（需要 Node 内置 crypto），且包内无固定清单哈希，拒绝安装'
+    }
   }
 
-  # 信任根校验：用固定哈希确认 SHA256.txt 清单本身未被篡改（独立于发布源）。
-  if (Test-Pinned) {
-    $manifestBytes = [System.Text.Encoding]::UTF8.GetBytes($manifestText)
-    $sha = [System.Security.Cryptography.SHA256]::Create()
-    try {
-      $manifestActual = ([BitConverter]::ToString($sha.ComputeHash($manifestBytes))).Replace("-", "").ToLower()
-    } finally {
-      $sha.Dispose()
-    }
+  # 未验签则匹配固定清单哈希；二进制校验始终执行。
+  if ((-not $signatureVerified) -and (Test-Pinned)) {
+    $manifestActual = (Get-FileHash -Path $manifestPath -Algorithm SHA256).Hash.ToLower()
     if ($manifestActual -ne $PinnedManifestSha256.ToLower()) {
-      Write-Err "SHA256.txt 清单校验失败（疑似发布源被篡改），拒绝安装"
+      Write-Err "SHA256.txt 清单校验失败（发布物与包内固定哈希绑定不一致），拒绝安装"
+      Write-Err '  当前未完成发布签名校验；请更新 skill 或使用支持验签的安装方式'
       Write-Err "  期望: $PinnedManifestSha256"
       Write-Err "  实际: $manifestActual"
       exit 1
@@ -286,18 +411,14 @@ try {
   }
   Write-Green "SHA256 校验通过: $artifact"
 
-  if (Invoke-InstallSelf -Bin $tmp) {
-    Remove-Item -Force $tmp -ErrorAction SilentlyContinue
-    Show-PathHint
-    exit 0
+  if (Test-Channel) {
+    Invoke-InstallSelf -Bin $tmp
+  } else {
+    Install-Local -Source $tmp -Destination $dest
+    Write-Green "已安装 → ${dest}（直接安装）"
   }
-  New-Item -ItemType Directory -Force -Path $Bindir | Out-Null
-  Move-Item -Force $tmp $dest
 } finally {
-  if (Test-Path $tmp) { Remove-Item -Force $tmp }
+  Remove-Item -LiteralPath $tmpDir -Recurse -Force
 }
 
-Write-Green "已安装 → ${dest}（直接安装）"
-
-# ---- PATH ----
 Show-PathHint

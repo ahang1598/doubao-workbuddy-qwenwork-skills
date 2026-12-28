@@ -58,6 +58,8 @@
 | TotalMVDiluted     | 总市值(稀释) |  -  |  -  | ✅  |                         |
 | TotalSharesDiluted | 总股本(稀释) |  -  |  -  | ✅  |                         |
 
+> **单位**：`TotalMV`/`NegotiableMV`/`TotalMVDiluted` 单位**按市场不同**——**A股 = 元**（300 亿市值写 `TotalMV > 30000000000`）、**港股/美股 = 亿元**（300 亿市值写 `TotalMV > 300`）；币种随市场：HS 人民币 / HK 港元 / US 美元。`TotalShares`/`FloatShares`/`TotalSharesDiluted` = 股。
+
 ### 4. 估值指标
 
 | 字段名           | 描述          | HS  | HK  | US  |
@@ -126,6 +128,16 @@
 | DPO / MADPO                                            | 去趋势价格振荡       |                         |
 | PSY / PSYMA                                            | 心理线               |                         |
 | NineTurn_Red9 / NineTurn_Green9                        | 神奇九转信号         |                         |
+
+> **用户口语序号 → 字段（按行情软件惯例）**：用户说「BIAS1」「RSI1」「WR1」时，序号是参数档位，**不是周期天数**。
+>
+> | 用户口语 | 对应字段 | 实际周期 |
+> |---|---|---|
+> | BIAS1 / BIAS2 / BIAS3 | `BIAS_6` / `BIAS_12` / `BIAS_24` | 6 / 12 / 24 日 |
+> | RSI1 / RSI2 / RSI3 | `RSI_6` / `RSI_12` / `RSI_24` | 6 / 12 / 24 日 |
+> | WR1 / WR2 | `WR_6` / `WR_10` | 6 / 10 日 |
+>
+> 例：用户说「bias1 在 0 到 1 之间」→ `intersect([BIAS_6 >= 0, BIAS_6 <= 1])`，**不要**理解成 1 日乖离率。
 
 ### 8. 资金流向
 
@@ -319,7 +331,6 @@
 | ChineseName / EnglishName                       | 中文/英文名称        |  -  | ✅  | ✅  |
 | ListedDate                                      | 上市日期             | ✅  | ✅  | ✅  |
 | ListedState / ListedStatus                      | 上市状态             | ✅  | ✅  | ✅  |
-| ListedSector                                    | 上市板块             | ✅  | ✅  |  -  |
 | IssuePrice                                      | 发行价               | ✅  | ✅  |  -  |
 | MainBusiness / Business                         | 主营业务             | ✅  | ✅  |  -  |
 | Website                                         | 公司网址             | ✅  | ✅  | ✅  |
