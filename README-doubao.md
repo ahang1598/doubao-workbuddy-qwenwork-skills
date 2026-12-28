@@ -6,9 +6,9 @@
 
 - 平台目录：`doubao/`
 - 定时任务：`DoubaoSkillsDailySync`，每天 18:00 运行
-- 当前索引条目数：568
-- 当前索引文件数：13473
-- 最近变更：[2026-12-28-092608](doubao/change-logs/2026-12-28-092608.md) - Doubao 本次同步新增 3 个文件、修改 37 个文件、删除 53 个文件。 受影响范围：skills/doubao-private-company, skills/doubao-wealth-planning, skills/plugin-creator, skills/teaching-illustration。
+- 当前索引条目数：566
+- 当前索引文件数：13457
+- 最近变更：[2026-12-28-202426](doubao/change-logs/2026-12-28-202426.md) - Doubao 本次同步新增 0 个文件、修改 0 个文件、删除 16 个文件。 移除条目已归档：skills/siyu-calendar, skills/siyu-lifecycle。 受影响范围：skills/siyu-calendar, skills/siyu-lifecycle。
 
 ## 数据来源
 
@@ -505,8 +505,6 @@
 | simpy | `doubao/skills/simpy` | 硬件、制造与工程 | 3 | Build and validate discrete-event simulations for manufacturing, queues, logistics, capacity planning, and shared-resource systems. |
 | simulate-cpu-architecture | `doubao/skills/simulate-cpu-architecture` | 硬件、制造与工程 | 7 | 当需要设计或模拟小型 CPU 架构时，定义指令集架构、数据通路、控制信号及取指、译码、执行阶段，并通过手动追踪寄存器与存储器状态验证指令行为。 |
 | site-analysis-report | `doubao/skills/site-analysis-report` | 建筑工程 | 2 | 生成建设场地分析报告，系统梳理区位、交通、气候、地形、周边环境、法规限制与设计机会。 |
-| siyu-calendar | `doubao/skills/siyu-calendar` | 营销与电商 | 8 | 仅用于餐饮行业品牌（含餐饮连锁与单店），独立生成餐饮私域月度营销日历。用户提供品牌资料、固定栏目、推品计划、新品、会员活动、节日或门店节点，要求策划长期栏目、规划社群/朋友圈/1V1月度内容、设计待确认活动，或在确认后展开每日内容配置时使用。适用于“品牌大日历”“月度运营日历”“私域内容排期”“固定栏目策划”等餐饮场景；非餐饮行业不得触发，不要求先执行品牌初步策略或专项活动 Skill。 |
-| siyu-lifecycle | `doubao/skills/siyu-lifecycle` | 营销与电商 | 8 | 仅用于餐饮行业品牌（含餐饮连锁与单店），讲清顾客全生命周期营销方法论，并生成“五类状态→7大触达场景”的可落地 HTML 方案。用户需要理解新客黄金期与老客复购期、梳理人群状态、触达场景、权益方向、企微1V1文案和触达闭环时使用。非餐饮行业不得触发；也不用于泛品牌诊断、品牌内容大日历、精细排期或运营复盘。 |
 | siyu-strategy | `doubao/skills/siyu-strategy` | 营销与电商 | 10 | 专门为餐饮品牌做轻量私域经营诊断与策略规划。适用于餐饮品牌不知道私域先做什么、会员或企微规模已有但经营效果不清、需要确定季度重点或90天行动方向时；按用户需要直接给轻量建议，或通过固定六题的逐题开放交互识别优先经营问题；每题接受单选、多选或自然语言回答，正式策略按 iCC Grow 私域增长五步法生成《餐饮私域诊断与策略》HTML 报告。不适用于非餐饮行业，也不用于直接制作月度内容日历、具体会员机制、专项活动方案或运营复盘。 |
 | skill-creator-for-work | `doubao/skills/skill-creator-for-work` | 工具与平台 | 6 | 创建有效 Skill 的指南。当用户想要创建新的 Skill，或更新现有 Skill，以便通过专门知识、工作流程或工具集成来扩展 AI Agent 能力时，应使用此 Skill。 |
 | sleep-window-protocol | `doubao/skills/sleep-window-protocol` | 生活服务 | 2 | 睡眠作息重建：以固定起床时间为锚点（每日浮动不超过 30 分钟），结合作息型倒推入睡窗口，给出光照时点、卧室环境、咖啡因／酒精／进食截止时间与逐分钟睡前流程，并按「一次只改一个变量」做两周复盘。用于「入睡难」「凌晨三点总醒」「作息乱了怎么调」「睡多久都累」这类请求。属一般健康科普，不打鼾憋气、疑似呼吸暂停与慢性失眠的诊断，也不给褪黑素或安眠药剂量，红旗信号转睡眠专科。 |
@@ -599,6 +597,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-28-202426 | [2026-12-28-202426](doubao/change-logs/2026-12-28-202426.md) | Doubao 本次同步新增 0 个文件、修改 0 个文件、删除 16 个文件。 移除条目已归档：skills/siyu-calendar, skills/siyu-lifecycle。 受影响范围：skills/siyu-calendar, skills/siyu-lifecycle。 |
 | 2026-12-28-092608 | [2026-12-28-092608](doubao/change-logs/2026-12-28-092608.md) | Doubao 本次同步新增 3 个文件、修改 37 个文件、删除 53 个文件。 受影响范围：skills/doubao-private-company, skills/doubao-wealth-planning, skills/plugin-creator, skills/teaching-illustration。 |
 | 2026-12-25-180006 | [2026-12-25-180006](doubao/change-logs/2026-12-25-180006.md) | Doubao 本次同步新增 7 个文件、修改 7 个文件、删除 1 个文件。 受影响范围：skills/doubao-headlines-calendar, skills/doubao-lesson-plan, skills/doubao-map-moa, skills/electrical-estimating-review, skills/inci... |
 | 2026-12-24-214727 | [2026-12-24-214727](doubao/change-logs/2026-12-24-214727.md) | Doubao 本次同步新增 8825 个文件、修改 25 个文件、删除 21 个文件。 新增条目：skills/ab-experiment-analysis, skills/account-reconciliation-processing, skills/acoustical-engineer, skills/additive-manufacturi... |
@@ -618,4 +617,3 @@
 | 2026-11-30-113044 | [2026-11-30-113044](doubao/change-logs/2026-11-30-113044.md) | Doubao 本次同步新增 132 个文件、修改 160 个文件、删除 44 个文件。 新增条目：skills/dreamina-canvas-cli, skills/jianying-create, skills/jimeng-drama。 受影响范围：skills/browser-operator, skills/byted-mediakit-im... |
 | 2026-11-25-180008 | [2026-11-25-180008](doubao/change-logs/2026-11-25-180008.md) | Doubao 本次同步新增 9 个文件、修改 68 个文件、删除 3 个文件。 受影响范围：skills/doubao-coding-optimize-performance, skills/doubao-creative-drama, skills/doubao-critical-reading-companion, skills/doubao-he... |
 | 2026-11-24-180007 | [2026-11-24-180007](doubao/change-logs/2026-11-24-180007.md) | Doubao 本次同步新增 158 个文件、修改 95 个文件、删除 110 个文件。 新增条目：skills/miniapp-caocao-ride-hailing-moa。 受影响范围：skills/doubao-announcement-analysis, skills/doubao-market-hotspot, skills/doubao-p... |
-| 2026-11-22-173931 | [2026-11-22-173931](doubao/change-logs/2026-11-22-173931.md) | Doubao 本次同步新增 85 个文件、修改 69 个文件、删除 70 个文件。 新增条目：skills/browser-operator, skills/computer-operator。 受影响范围：skills/browser-operator, skills/computer-operator, skills/doubao-creative... |
