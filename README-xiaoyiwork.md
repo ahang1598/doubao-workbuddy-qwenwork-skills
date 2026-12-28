@@ -24,8 +24,6 @@
 
 ## 分类索引
 
-<a id="src-xiaoyiwork-skills"></a>
-
 ### Skills
 
 | Name | Directory | Category | Files | Description |
@@ -63,8 +61,6 @@
 | xiaoyi-vlog-gen-win | [`xiaoyiwork/skills/xiaoyi-vlog-gen-win`](xiaoyiwork/skills/xiaoyi-vlog-gen-win/) | 音视频创作 | 17 | 一键成片、vlog制作，支持批量导入多张图片，智能画面编排、自动匹配氛围感BGM、添加流畅转场与创意特效，一键渲染生成精美vlog短片。触发词：一键成片、vlog、照片剪辑、多图成片、图库生成视频。 |
 | xiaoyi-web-search-win | [`xiaoyiwork/skills/xiaoyi-web-search-win`](xiaoyiwork/skills/xiaoyi-web-search-win/) | 联网搜索与图像 | 6 | 使用华为云AI联网搜索API进行网页内容检索，获取实时网络信息 |
 | xiaoyi-xlsx-win | [`xiaoyiwork/skills/xiaoyi-xlsx-win`](xiaoyiwork/skills/xiaoyi-xlsx-win/) | 办公文档 | 57 | Create, edit, or fix spreadsheet files (.xlsx/.xlsm/.csv/.tsv). Trigger whenever the task produces or modifies a spreadsheet — even if the user never says 'Excel'. Covers: data analysis, sorting, filtering, pivot summ... |
-
-<a id="src-xiaoyiwork-experts"></a>
 
 ### Experts
 

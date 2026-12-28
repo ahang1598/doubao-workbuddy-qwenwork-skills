@@ -22,8 +22,6 @@
 
 ## 分类索引
 
-<a id="src-doubao-skills"></a>
-
 ### Skills
 
 | Name | Directory | Category | Files | Description |

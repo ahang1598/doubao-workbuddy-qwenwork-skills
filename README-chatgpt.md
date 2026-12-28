@@ -24,8 +24,6 @@
 
 ## 分类索引
 
-<a id="src-chatgpt-skills"></a>
-
 ### System Skills
 
 | Name | Directory | Category | Files | Description |
@@ -37,8 +35,6 @@
 | review-agent | [`chatgpt/skills/review-agent`](chatgpt/skills/review-agent/) | 开发辅助与文档 | 2 | Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review i... |
 | skill-creator | [`chatgpt/skills/skill-creator`](chatgpt/skills/skill-creator/) | 技能管理 | 9 | Create or update a Codex skill with appropriately scoped instructions and any needed supporting resources. |
 | skill-installer | [`chatgpt/skills/skill-installer`](chatgpt/skills/skill-installer/) | 技能管理 | 8 | Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private... |
-
-<a id="src-chatgpt-plugins"></a>
 
 ### Plugin Cache
 

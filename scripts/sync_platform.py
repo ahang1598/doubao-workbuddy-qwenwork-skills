@@ -1189,9 +1189,10 @@ def folder_cell(repo_root: Path, rel: str, link_prefix: str = "") -> str:
     return f"`{escape_cell(rel)}`"
 
 
-def readme_anchor(platform: PlatformSpec, source: SourceSpec) -> str:
-    """Explicit anchor of a source's section in the platform README."""
-    return f"src-{platform.name}-{source.name}"
+def heading_anchor(title: str) -> str:
+    """GitHub's auto-generated anchor of a ``### <title>`` heading: lowercased,
+    punctuation dropped, spaces turned into ``-``."""
+    return re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
 
 
 def render_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | None) -> str:
@@ -1220,10 +1221,7 @@ def render_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | No
         if not entries:
             if source.source_is_file and path_from_rel(platform_root, source.target).exists():
                 continue
-            sections.append(
-                f'<a id="{readme_anchor(platform, source)}"></a>\n\n'
-                f"### {source.title}\n\n暂无可索引目录。\n"
-            )
+            sections.append(f"### {source.title}\n\n暂无可索引目录。\n")
             continue
         total_items += len(entries)
         rows = ["| Name | Directory | Category | Files | Description |", "| --- | --- | --- | ---: | --- |"]
@@ -1239,10 +1237,7 @@ def render_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | No
                 f"{escape_cell(curated.get(id(entry)) or category)} | "
                 f"{file_count} | {described(description, remarks.get(id(entry)))} |"
             )
-        sections.append(
-            f'<a id="{readme_anchor(platform, source)}"></a>\n\n'
-            + f"### {source.title}\n\n" + "\n".join(rows) + "\n"
-        )
+        sections.append(f"### {source.title}\n\n" + "\n".join(rows) + "\n")
         if not source.source_is_file or source.summary_dir:
             summary_rel = rel_join(platform.root, source.summary_dir or source.target, SUMMARY_FILENAME)
             nav_lines.append(
@@ -1783,7 +1778,7 @@ def render_overview(repo_root: Path, previous: str) -> str:
             summary_rel = rel_join(
                 platform.root, source.summary_dir or source.target, SUMMARY_FILENAME
             )
-            links = [f"[完整目录表]({platform.readme}#{readme_anchor(platform, source)})"]
+            links = [f"[完整目录表]({platform.readme}#{heading_anchor(source.title)})"]
             if path_from_rel(repo_root, summary_rel).is_file():
                 links.insert(0, f"[目录说明与分类导航]({link_url(summary_rel)})")
             rows.append(

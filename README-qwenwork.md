@@ -27,8 +27,6 @@
 
 ## 分类索引
 
-<a id="src-qwenwork-experts"></a>
-
 ### Experts
 
 | Name | Directory | Category | Files | Description |
@@ -53,8 +51,6 @@
 | 中国民商事诉讼工具箱 | [`qwenwork/experts/qwenwork-cn-litigation`](qwenwork/experts/qwenwork-cn-litigation/) | 法律服务 | 57 | Full-lifecycle Chinese civil & commercial litigation toolkit for legal counsel and attorneys. 20 skills across four layers: routing (hub + onboarding interview + quick-config editor), document drafting (complaint, def... |
 | 财富管理 | [`qwenwork/experts/wealth-management`](qwenwork/experts/wealth-management/) | 金融投研 | 11 | 财富管理全场景工具，覆盖市场速览、资产配置、基金分析、客户报告、理财规划和税务筹划六大场景。面向理财经理、私行客户经理、基金研究员和家族办公室，提供从市场动态跟踪、客户画像分析到配置落地、定期报告的完整工作流。 |
 | 科技服务顾问 | [`qwenwork/experts/yqx-tech-service-suite`](qwenwork/experts/yqx-tech-service-suite/) | 财税与咨询 | 44 | A full-chain technology service toolkit bridging demand and supply in a closed loop. The demand side covers tech demand mining, results search & matching, value assessment, deal plan generation, full-lifecycle project... |
-
-<a id="src-qwenwork-skills"></a>
 
 ### Skills
 
@@ -237,8 +233,6 @@
 | 技术方案 | [`qwenwork/skills/wukong-doc-technical-solution`](qwenwork/skills/wukong-doc-technical-solution/) | 开发工具 | 1 | 触发词：「技术方案」「系统设计」「架构方案」「技术选型」。 围绕业务目标与约束，输出架构设计、关键模块、技术选型、风险与实施计划的完整技术方案， 最终生成结构清晰的钉钉在线文档。 |
 | xlsx | [`qwenwork/skills/xlsx`](qwenwork/skills/xlsx/) | 知识文档 | 53 | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, comp... |
 | 云栖大会参会助手 | [`qwenwork/skills/yunqi-agent`](qwenwork/skills/yunqi-agent/) | 效率工具 | 4 |  |
-
-<a id="src-qwenwork-connectors_registry"></a>
 
 ### Connectors / Installed Registry
 

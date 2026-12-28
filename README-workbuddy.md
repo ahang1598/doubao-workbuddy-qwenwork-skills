@@ -34,8 +34,6 @@
 
 ## 分类索引
 
-<a id="src-workbuddy-experts"></a>
-
 ### Marketplace Experts
 
 | Name | Directory | Category | Files | Description |
@@ -350,8 +348,6 @@
 | xtgxiso | [`workbuddy/experts/xtgxiso-windows-pc-care`](workbuddy/experts/xtgxiso-windows-pc-care/) | 工具与效率 | 9 | 一键体检出报告可存PDF、软件管理、C盘瘦身、断网急救、弹窗拦截、病毒查杀、驱动更新，优先系统工具 |
 | 全科医生 | [`workbuddy/experts/zl-expert-gp`](workbuddy/experts/zl-expert-gp/) | 生活与其他 | 5 | 全科医学知识助手：常见症状的就医思路梳理、慢病管理知识、体检指标解读与就医时机提示。 |
 
-<a id="src-workbuddy-official_external"></a>
-
 ### Official Experts / External Plugins
 
 | Name | Directory | Category | Files | Description |
@@ -506,8 +502,6 @@
 | web-scripting | [`workbuddy/official_experts/external_plugins/web-scripting`](workbuddy/official_experts/external_plugins/web-scripting/) | 语言与平台开发 | 3 | 使用 PHP 和 Ruby 进行 Web 脚本开发，支持 Web 应用、CMS 开发和后端服务 |
 | webapp-testing | [`workbuddy/official_experts/external_plugins/webapp-testing`](workbuddy/official_experts/external_plugins/webapp-testing/) | 代码质量与调试 | 7 | 使用 Playwright 测试本地 Web 应用，支持验证前端功能、调试 UI 行为和捕获浏览器截图。 |
 
-<a id="src-workbuddy-official_plugins"></a>
-
 ### Official Experts / Plugins
 
 | Name | Directory | Category | Files | Description |
@@ -574,8 +568,6 @@
 | weixin-minigame-helper | [`workbuddy/official_experts/plugins/weixin-minigame-helper`](workbuddy/official_experts/plugins/weixin-minigame-helper/) | 游戏开发 | 33 | 微信小游戏AI调试、预览、运行、真机测试上传发布微信小游戏 |
 | xlsx | [`workbuddy/official_experts/plugins/xlsx`](workbuddy/official_experts/plugins/xlsx/) | 办公文档 | 55 | 全面的电子表格创建、编辑和分析工具，支持公式、格式化、数据分析和可视化。适用于 .xlsx、.xlsm、.csv、.tsv 等表格文件的处理 |
 
-<a id="src-workbuddy-cb_teams_experts"></a>
-
 ### CB Teams Experts
 
 | Name | Directory | Category | Files | Description |
@@ -611,8 +603,6 @@
 | wealth-management | [`workbuddy/cb_teams_experts/plugins/wealth-management`](workbuddy/cb_teams_experts/plugins/wealth-management/) | 金融投研 | 8 | 财务规划和投资组合 |
 | webapp-testing | [`workbuddy/cb_teams_experts/plugins/webapp-testing`](workbuddy/cb_teams_experts/plugins/webapp-testing/) | 技术开发 | 3 | Web 应用测试 |
 
-<a id="src-workbuddy-skills"></a>
-
 ### Skills
 
 | Name | Directory | Category | Files | Description |
@@ -636,8 +626,6 @@
 | vibe-knowledge-film | [`workbuddy/skills/vibe-knowledge-film`](workbuddy/skills/vibe-knowledge-film/) | 视频创作 | 85 | 抖音「Vibe知识大赏」式的无旁白知识短片：2–5 分钟、16:9、没有人声，观众读底部一行字幕，同时看屏上把这句话演出来。 核心是讲解设计：给每个概念找一个外行认得的形象，画得像它本身（不用点、线、圈代替），句子里说到什么屏上就是什么、动词真的发生； 提问、命名、结论不硬配图。全片由代码逐帧画出（Canvas + seek(t) + Playwright + ffmpeg）。 内含四条参考片的逐句拆解、六种画法、找形象的方法、分... |
 | wechat-article-pro | [`workbuddy/skills/wechat-article-pro`](workbuddy/skills/wechat-article-pro/) | 写作与表达 | 2 | 微信公众号文章发布专业版。功能：1)联网搜索热点信息 2)AI生成微信公众号封面图 3)撰写3000-5000字深度文章 4)使用公众号AI配图功能自动生成并上传封面 5)参考刘润公众号风格写作 6)自动排版 7)不加话题标签。亦支持基于用户给定的稿件或链接改写 |
 | wedding-handcard-creator | [`workbuddy/skills/wedding-handcard-creator`](workbuddy/skills/wedding-handcard-creator/) | 旅行与生活 | 5 | 根据婚礼主持稿生成可直接打印的主持人手卡。输出 A5 竖版拼版（每张 A5 纸上下各一张小卡，对半裁开即得 12 张手卡），支持 HTML 和 PDF 两种格式，正面为台词+动作提示+页号，背面为红金囍字封面。适用于：用户要求制作婚礼主持手卡、把主持稿转成可打印卡片、生成司仪手卡/提词卡、设计婚礼手卡封面、输出 PDF，或已有主持稿需要配套现场手持卡片的场景。 |
-
-<a id="src-workbuddy-connectors_marketplace"></a>
 
 ### Connectors / Marketplace
 
