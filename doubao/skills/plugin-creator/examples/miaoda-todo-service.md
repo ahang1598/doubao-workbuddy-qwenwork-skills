@@ -17,11 +17,11 @@ cd ./todo-mcp
 
 ## 数据与工具
 
-使用 `lark-cli apps +db-execute` 在开发库建 `todos` 表。业务列为 `id`（UUID 主键，默认 `gen_random_uuid()`）、`title`（非空，最长 200 字符）、`completed`（非空，默认 false）、`owner_id`（非空 `user_profile`）。按工程数据库指引在同次建表时添加审计列和行级安全策略，再运行模板的 `npm run gen:db-schema`。以下代码使用 `server/database/schema.ts` 生成的列名。
+使用 `lark-cli apps +db-execute` 在开发库建 `todos` 表。业务列为 `id`（UUID 主键，默认 `gen_random_uuid()`）、`title`（非空，最长 200 字符）、`completed`（非空，默认 false）、`owner_id`（非空 `user_profile`）。按工程数据库指引在同次建表时添加审计列和行级安全策略，再运行模板的 `npm run gen:db-schema`。以下代码使用 `server/database/schema.ts` 生成的列名，创建时间 `_created_at` 对应 `createdAt`。
 
 ```ts
 import { Inject } from '@nestjs/common';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   DRIZZLE_DATABASE, McpTools, McpTool,
@@ -99,7 +99,7 @@ export class TodoTools {
         sql`(${todos.ownerId}).user_id = ${ownerId}`,
         completed === undefined ? undefined : eq(todos.completed, completed)
       ))
-      .orderBy(todos.id)
+      .orderBy(desc(todos.createdAt), desc(todos.id))
       .limit(limit + 1)
       .offset(offset);
     return {

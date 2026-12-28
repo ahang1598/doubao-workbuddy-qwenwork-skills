@@ -20,7 +20,7 @@
 
 ## 定位平台与工程
 
-从已有工程、平台列表或部署回执定位 Workspace 和 Branch，记录实际 HTTPS Branch URL 与 Function 名称。平台管理账号、服务访问凭据和业务用户身份分别核对。需要新建资源时按 `byted-supabase` 的流程创建；已有资源直接复用。
+从已有工程、平台列表或部署回执定位 Workspace 和 Branch，记录实际 HTTPS Branch URL 与 Function 名称。平台管理账号、服务访问凭据和业务用户身份分别核对。已有资源直接复用。
 
 从 `projects list` 读取 `REFERENCE ID` 填入 `--workspace-id` 或 `--project-ref`。
 
@@ -30,6 +30,18 @@ byted-supabase-cli endpoints list --workspace-id <workspace-id> --branch-id <bra
 ```
 
 修改已有服务前取得当前部署对应的源码与数据库结构。局部变更只更新受影响的 Function、表或策略，不重新创建整个 Workspace。
+
+### 新建火山 Supabase 工作区
+
+需要新建 Workspace 时，按 `byted-supabase` 的流程准备。每次创建前，必须先在对话中向用户展示以下收费说明和计费链接。
+
+> 开通并使用 Supabase 服务（通用算力、数据库、存储、大模型等）后，将按实际用量对您的火山账户扣费，详见 [计费项与价格](https://docs.volcengine.com/docs/aidap/billing-items-and-prices?lang=zh)。
+
+向用户展示收费说明和链接后，再执行以下命令创建工作区。实际命令必须显式传入 `--suspend-timeout-seconds 3600`，让算力空闲 1 小时后自动休眠。
+
+```sh
+byted-supabase-cli projects create "<project-name>" --suspend-timeout-seconds 3600
+```
 
 ## 业务工具与身份
 

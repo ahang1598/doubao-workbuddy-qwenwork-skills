@@ -71,9 +71,15 @@ dbx audit --source enterprise
 | --- | --- |
 | 标准协议插件主图标、`chatIcon`、Skill 和 MCP 图标 | 可选，PNG / JPEG，512×512，单张 ≤500 KB |
 | 豆包小程序插件主图标 | 首次创建豆包小程序插件时必填，GIF / JPEG / PNG / WebP，512×512，≤10 MiB，四角像素均不能完全透明 |
-| 工作台详情页预览图（`banner.images`） | 商店/企业工作台可选（Takeover 首页建议配置），PNG / JPEG，推荐 16:9、≥ 1280×720 px、单张 ≤ 5 MB（以平台校验回执为准），支持多张按序轮播 |
+| 工作台详情页预览图（`banner.images`） | 商店工作台和企业自建工作台可选配一张 PNG 或 JPEG 图片。文件和尺寸要求见[工作台详情页预览图](../protocols/doubao/package/plugin-json.md#工作台详情页预览图) |
 
-主图标和 `chatIcon` 可共用文件。商店或企业 Takeover 工作台上传提审前，主动引导开发者准备实景截图并配置到 `plugin.json` 的 `extensions["com.doubao"].banner.images`（截图时建议折叠左侧栏，避免带入个人头像与历史会话记录）；Overlay 工作台可按需选配，未配置时回退默认预览。预览图随版本保存并在正式上架后生效。字段位置和回退规则见[根清单](../protocols/doubao/package/plugin-json.md#展示字段)、[工作台详情页预览图](../protocols/doubao/package/plugin-json.md#工作台详情页预览图)和[业务 Skill](../protocols/doubao/package/business-skills.md#frontmatter-字段)。
+主图标和 `chatIcon` 可共用文件。
+
+Takeover 工作台建议用实际首页做预览图，Overlay 工作台可按需配图。运行 `dbx workbench screenshot --write-manifest` 可启动本地模拟器、截图并把图片路径写入 `plugin.json`。截图会保留页面内容，上传前请确认图中没有敏感信息。
+
+如果本机没有可用的 Chromium，可以运行 `dbx dev --agent`，在会话内用内置浏览器打开输出中的 `cleanUrl`，手动截取一张 3:2 图片（例如 1440 × 960），再按[预览图配置说明](../protocols/doubao/package/plugin-json.md#工作台详情页预览图)填写图片路径。
+
+如果 `plugin.json` 中还没有预览图，交互式 `dbx audit` 会提供自动截图、使用本地图片和跳过三个选项。选择图片后，CLI 会尝试打开预览。确认图片内容可公开后，CLI 会保存图片、重新上传整个项目以更新草稿，再继续提审。
 
 ## 提审当前草稿
 
@@ -84,13 +90,13 @@ dbx audit --source enterprise
 
 豆包小程序插件的提审结果以云构建状态和审核回执为准。已有审核记录时，按[查询与撤回审核](#查询与撤回审核)核对目标。
 
-复用草稿中的有效材料，只补缺项。按草稿发布域核对 `category_id`，商店插件用 `dbx categories`，企业插件用 `dbx categories --source enterprise`。工作台跳过类目查询，含 MCP 时须通过平台连通性检查。
+复用草稿中的有效材料，只补缺项。按草稿发布域核对 `category_id`，商店插件用 `dbx categories`，企业插件用 `dbx categories --source enterprise`。工作台跳过类目查询，商店工作台含 MCP 时须通过平台连通性检查。
 
 | 草稿模块 | `modules` 中对应的材料 |
 | --- | --- |
-| MCP / MCP Apps | `mcp.test_credential` 或 `mcp_app.mcp.test_credential`。标准协议插件的 OAuth 连接器缺少凭据时，提供真实测试账号或 Key。已有脱敏凭据可沿用 |
-| 业务 Skill / 豆包小程序插件 | 分别在 `skill` / `mini_app` 下填写 `evaluation_report_url`（开发者提供或草稿中已有的真实 HTTP 或 HTTPS 评测报告）和 `example_prompts`（5–10 条业务提示词；企业工作台随包 Skill 可省略 `example_prompts`） |
-| CLI | `cli.instruction_document_url`，填写 HTTP 或 HTTPS 使用说明文档地址 |
+| MCP / MCP Apps | `mcp.test_credential` 或 `mcp_app.mcp.test_credential`。商店插件或商店工作台中，OAuth 或含必填用户凭据字段的连接器**必填**（单字段填原文，多字段传 JSON 对象；已有脱敏凭据可沿用）；仅含可选用户凭据字段的连接器**可选**（可省略，或通过 `--input` 提供）；无鉴权、纯平台托管凭据及企业专属工程**无需填写** |
+| 业务 Skill / 豆包小程序插件 | 分别在 `skill` / `mini_app` 下填写 `evaluation_report_url`（商店必填，企业专属选填；填写时须为真实 HTTP 或 HTTPS 评测报告）和 `example_prompts`（商店与豆包小程序插件必填 5–10 条业务提示词；企业专属 Skill 可省略） |
+| CLI | `cli.instruction_document_url`（商店必填，企业专属选填；填写时须为 HTTP 或 HTTPS 使用说明文档地址） |
 
 使用 `dbx audit --input` 补充材料时，`modules[].module_id` 取自当前草稿。仅填写缺失材料对应的已定义字段；临时的 `--input` 文件（尤其是含真实 `test_credential` 时）必须放在插件工程目录外（如 `../audit-input.json`）并在提审后清理，避免被 `dbx upload` 打包上传。
 

@@ -4,12 +4,12 @@
 
 ## 能力边界与配置要点
 
-当前 SDK 的工作台 Manifest 定义了顶层 `appearance`（主题色 `themeId` 与代码块主题 `codeThemeId`，见[工作台外观](../protocols/doubao/workbench/configuration.md#工作台外观)）以及 `reconfig` 下的 `home`、`recommendations`、`nav.rail`、`composer.model-menu`、`settings.more-menu`。推荐问题的首位展示和曝光次数属于宿主策略，作者清单只填写已定义的字段。[工作台作者配置](../protocols/doubao/workbench/configuration.md#工作台作者配置)
+当前 SDK 的工作台 Manifest 定义了顶层 `appearance`（主题色 `themeId` 与代码块主题 `codeThemeId`，见[工作台外观](../protocols/doubao/workbench/configuration.md#工作台外观)）以及 `reconfig` 下的 `home`、`recommendations`、`nav.rail`、`settings.more-menu`。推荐问题的首位展示和曝光次数属于宿主策略，作者清单只填写已定义的字段。[工作台作者配置](../protocols/doubao/workbench/configuration.md#工作台作者配置)
 
-- **场景推荐** 两种首页的推荐入口统一使用与 `home` 同级的 [`reconfig.recommendations`](../protocols/doubao/workbench/configuration.md#输入框上方推荐位)，按需在首页、会话页或两处展示。场景需要指定插件或 Skill 时，用 `select-resource` 选中资源。同一页中该资源的提示词放在同一入口的 `items` 中，用 `prefill` 预填，由用户发送。自定义卡片只填入文本不会选中资源。
+- **场景推荐** 两种首页的推荐入口统一使用与 `home` 同级的 [`reconfig.recommendations`](../protocols/doubao/workbench/configuration.md#输入框上方推荐位)，按需在首页、会话页或两处展示。需要指定插件或 Skill 时，先点 `select-resource` 选中资源，再点 `items` 中的子问题预填，由用户发送。仅需一键填入正文时，可用[自定义首页预填](../protocols/doubao/workbench/runtime.md#标准化三段式-scheme豆包-deep-link)，不会自动选中资源。
 - **导航与菜单** 要在侧栏展示已预装的插件，另配导航入口。头像菜单可打开业务工具页面或 HTTPS 帮助链接。
 - **自定义首页** Takeover 随包页面只绘制首页主区。按可用宽度排版，为宿主的底部浮动输入框预留空间，可用[宿主主题变量](../protocols/specs/mcp-apps.mdx#theming)衔接外框。豆包推荐和常驻业务入口分开渲染，收到 `sug: null` 时清空旧推荐，保留常驻入口。[随包 HTML 示例](../../examples/workbench-custom-home.md) · [首页加载与上下文](../protocols/doubao/workbench/runtime.md#首页加载与上下文)
-- **当前工作台协议不支持**：输入框快捷按钮、右栏接管、任意自定义色值（主题色仅支持 `appearance.themeId` 预设枚举）、安装时强制授权/引导、按用户持久保存配置（`additionalContext` 为所有安装者共用的静态文本）。模型选单需按[选择工作台模型](../protocols/doubao/workbench/configuration.md#选择工作台模型)核对企业是否开放。
+- **当前工作台协议不支持**：输入框快捷按钮、右栏接管、任意自定义色值（主题色仅支持 `appearance.themeId` 预设枚举）、安装时强制授权/引导、按用户持久保存配置（`additionalContext` 为所有安装者共用的静态文本）。
 - **能力受限时** 说明替代方案的差异，不擅自改变交付形态或关键交互。例如，推荐位与快捷按钮的入口不同，首页弹窗也不能替代授权。
 
 ### Takeover 随包页面硬限制
@@ -78,7 +78,9 @@ curl -fsS -X PUT -H "Authorization: Bearer $token" -H 'Content-Type: application
 
 排查 4xx / 5xx 时先看状态码和响应正文，结合请求参数及异常堆栈定位原因。纯布局问题仍需看页面。
 
-当需要验证默认首页（`overlay`）原生组件、真实宿主上下文/权限，或用户明确要求真机预览时，可运行 `dbx dev --client` 在桌面客户端中实时预览（`takeover` 与 `overlay` 均支持）；仅排查客户端里已上线/运行中工作台的报错或网络异常时，使用 `dbx inspect --client`（见[客户端只读诊断](../cli/development.md#客户端只读诊断)）。两者输出的诊断地址与上述 `/__dbx/diagnostics` 接口完全一致，可直接沿用同一套 `curl` 命令或读取终端打印的 `~/.dbx/diagnostics/session-*.jsonl` 排查。宿主导航绑定、新增 MCP 服务与账号授权变更仍须保存/同步开发版后验证。
+运行 `dbx dev` 可在本地模拟器里检查 Overlay 和 Takeover 工作台的界面及主题。需要截图时，见[生成预览图](../cli/release.md#上传物料与图标)。验证真实对话或宿主权限时，运行 `dbx dev --client` 在桌面客户端预览。
+
+如果工作台已在桌面客户端运行，可用 [`dbx inspect --client`](../cli/development.md#客户端只读诊断) 只读排查报错或网络异常。两个桌面客户端入口都可使用上面的 `curl` 命令查询 `/__dbx/diagnostics`，也可直接读取终端提示的日志文件。宿主导航绑定、新增 MCP 服务和账号授权的变更需要先保存或同步开发版，再验证。
 
 ## PC 验收
 
@@ -90,9 +92,8 @@ curl -fsS -X PUT -H "Authorization: Bearer $token" -H 'Content-Type: application
 
 新建或更换首页时，先核对首屏是否为用户选定的对话首页或自定义首页，再验证本次改动涉及的交互。
 
-- 改了**推荐或场景卡片**时，资源入口核对选中的插件或 Skill 及预填内容（如有），链接入口核对落地页。涉及多个资源时切换场景，确认选中项随之变化。需要调用时核对实际返回结果。随包 Skill 无需单独安装。
-- 改了**自定义首页**时，从页面完成一次核心操作，依赖 MCP 时对照实际返回数据。例如，验证看板下钻时，先切换筛选条件再点汇总数字，确认明细与当前筛选和汇总值一致。缩矮窗口、把底部输入框展开到多行后再操作一次，确认关键信息仍可见、按钮仍可点。用到宿主推荐时，同时验证推荐被清空后常驻入口仍可用。商店或企业发布前，按[上传物料与图标](../cli/release.md#上传物料与图标)引导开发者配置实景首页图。
+- 改了**推荐或场景卡片**时，分别核对首次点击选中的资源、填入的正文及是否仍待发送。需要再点一次时说明实际步骤。链接入口核对落地页。涉及多个资源时切换场景，确认选中项随之变化。需要调用时核对实际返回结果。
+- 改了**自定义首页**时，从页面完成一次核心操作，依赖 MCP 时对照实际返回数据。例如，验证看板下钻时，先切换筛选条件再点汇总数字，确认明细与当前筛选和汇总值一致。缩矮窗口、把底部输入框展开到多行后再操作一次，确认关键信息仍可见、按钮仍可点。用到宿主推荐时，同时验证推荐被清空后常驻入口仍可用。商店和企业自建工作台可在[提审前生成详情页预览图](../cli/release.md#上传物料与图标)。
 - 需要**用户录入数据**时，默认不预填示例，空列表也要提供新增入口。新增一条记录，核对明细和相关统计。若提供示例数据，明确标注并支持单独清除，验证清除示例后用户录入的记录仍在。
-- 改了**侧栏或头像菜单**时，点击新增或修改的入口。在业务页面操作一次关键控件，打开帮助链接时核对落地页。
-- 改了**模型配置**时，打开输入框的模型选单，核对可选模型和默认选中项。
+- 改了**侧栏或头像菜单**时，点击新增或修改的入口。打开帮助链接时核对落地页。业务页面须显示可操作的界面并完成一次关键操作。只显示 JSON 时，按[MCP Apps 接入验收](../protocols/doubao/mcp/apps/integration.md#调试与验收)检查工具关联的 UI 资源和宿主渲染。
 - 改了**工作台外观**时，核对工作台整体主题色与对话内代码块的配色主题是否按 `appearance` 生效。

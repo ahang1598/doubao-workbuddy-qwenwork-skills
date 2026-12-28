@@ -1,0 +1,229 @@
+{
+  "version": 15,
+  "case_type": "private-market-project-evaluation",
+  "default_mode": "auto",
+  "modes": {
+    "快速初筛": {
+      "required_payload": [
+        "company"
+      ],
+      "required_sections": []
+    },
+    "完整 Screening": {
+      "required_payload": [
+        "company"
+      ],
+      "required_sections": []
+    },
+    "聚焦核查": {
+      "required_payload": [
+        "company"
+      ],
+      "required_sections": []
+    }
+  },
+  "capability_gates": {
+    "can_form_research_view": {
+      "required": [
+        "payload.company"
+      ],
+      "blockers": [
+        "payload.identity.object_ambiguous"
+      ],
+      "blocked_slots": [
+        "project_specific_research_view",
+        "valuation_conclusion"
+      ]
+    },
+    "can_recommend_management_meeting": {
+      "required": [
+        "payload.company",
+        "payload.meeting.kill_questions"
+      ],
+      "blockers": [
+        "payload.identity.object_ambiguous",
+        "payload.fund_mandate.hard_pass_confirmed",
+        "payload.meeting.no_real_contact_window",
+        "payload.meeting.counterparty_refuses_identity_or_authenticity"
+      ],
+      "blocked_slots": [
+        "management_meeting"
+      ]
+    },
+    "can_recommend_data_room_access": {
+      "required": [
+        "payload.company",
+        "payload.data_room.initial_meeting_completed",
+        "payload.data_room.public_evidence_positive",
+        "payload.data_room.high_value_requests"
+      ],
+      "blockers": [
+        "payload.identity.object_ambiguous",
+        "payload.fund_mandate.hard_pass_confirmed",
+        "payload.data_room.counterparty_refuses_basic_authenticity"
+      ],
+      "blocked_slots": [
+        "information_access"
+      ]
+    },
+    "can_recommend_investment_progression": {
+      "required": [
+        "payload.fund_mandate",
+        "payload.deal_terms.instrument",
+        "payload.deal_terms.price_or_valuation",
+        "payload.deal_terms.investor_rights",
+        "payload.key_commercial_data",
+        "payload.exit_framework"
+      ],
+      "blockers": [
+        "payload.identity.object_ambiguous",
+        "payload.fund_mandate.hard_pass_confirmed",
+        "payload.transaction.no_real_window"
+      ],
+      "blocked_slots": [
+        "deal_quality",
+        "investment_progression"
+      ]
+    },
+    "can_compute_returns": {
+      "required": [
+        "payload.deal_terms.entry_equity_value",
+        "payload.deal_terms.instrument",
+        "payload.deal_terms.investor_rights",
+        "payload.return_inputs.dilution",
+        "payload.return_inputs.exit_equity_value",
+        "payload.return_inputs.exit_timing"
+      ],
+      "blockers": [],
+      "blocked_slots": [
+        "return_calculation"
+      ]
+    }
+  },
+  "privacy_scan": true,
+  "banned_patterns": [],
+  "direct_response": {
+    "route_only_max_chars": 800,
+    "forbid_blanket_refusal_on_local_gaps": true,
+    "forbid_internal_markers": true
+  },
+  "success_contract": {
+    "快速初筛": {
+      "success": "分别完成公开研究观点、信息收集型初会、条件式核实公司内部材料和投资推进能力判断，并先回答可答部分。",
+      "degraded": "私有材料或交易输入不足时只暂停受影响槽位，保留公开研究、条件式初会和适用时的核实公司内部材料建议。",
+      "stop": "请求实际是上市公司研究或正式IC审批。"
+    },
+    "完整 Screening": {
+      "success": "商业、市场、单位经济、团队、交易、情景、重大风险、尽调问题与条件建议一致。",
+      "degraded": "缺条款时can_compute_returns=false，只给公式和数据需求。",
+      "stop": "材料身份不明或命中基金Hard Pass。"
+    },
+    "聚焦核查": {
+      "success": "围绕单位经济、团队、估值条款或指定重大风险给出证据、反方和验证请求。",
+      "degraded": "管理层数据只作management claim。",
+      "stop": "用户要求完整LBO、正式IC Memo或专项尽调。"
+    }
+  },
+  "expected_artifacts": [],
+  "delivery_form_policy": "explicit_user_requirements_else_model_by_task_needs_no_default_medium",
+  "artifact_selection": "according_to_selected_delivery_form",
+  "future_adjacent_skills": [
+    "lbo-analysis",
+    "ic-memo",
+    "cap-table-modeling",
+    "commercial-due-diligence",
+    "legal-tax-due-diligence"
+  ],
+  "rubric_id": "private-market-project-evaluation-v1",
+  "loading_profile": "config/loading-profile.json",
+  "degraded_artifacts": "references/capability-gates.md",
+  "deterministic_tool": "scripts/private_market_engine.py",
+  "tool_contract": "references/deterministic-tool-contract.md",
+  "delivery_tiers": {
+    "direct": {
+      "slots": [
+        "decision",
+        "key_evidence",
+        "next_step"
+      ]
+    },
+    "brief": {
+      "slots": [
+        "decision",
+        "business_reasoning",
+        "decision_changing_unknowns",
+        "next_step"
+      ]
+    },
+    "full": {
+      "slots": [
+        "decision",
+        "business_case",
+        "evidence_limits",
+        "transaction_questions",
+        "next_step",
+        "evidence_appendix"
+      ]
+    }
+  },
+  "provider_safety_ceiling": {
+    "failure_statuses": [
+      "incomplete"
+    ],
+    "failure_finish_reasons": [
+      "length",
+      "max_tokens"
+    ],
+    "target_overrun_is_failure": false
+  },
+  "intake_preflight": "scripts/intake_preflight.py",
+  "intake_required_inputs": {
+    "快速初筛": [
+      "inputs.project",
+      "inputs.business_description"
+    ],
+    "完整 Screening": [
+      "inputs.project",
+      "inputs.business_description"
+    ],
+    "聚焦核查": [
+      "inputs.project",
+      "inputs.focus_question"
+    ]
+  },
+  "conditional_tool_policy": "仅在具备订单、BOM、成本或现金预算等结构化输入时运行单位经济工具；公开预筛与SaaS缺数据任务不得套硬件Fixture。",
+  "seed_finance_lookup": {
+    "reference": "references/source-policy.md",
+    "schema_policy": "use_host_actual_schema_do_not_invent_parameters",
+    "allowed_scope": [
+      "public_funding",
+      "industry",
+      "listed_comparables",
+      "public_financial_clues"
+    ],
+    "forbidden_substitutions": [
+      "bp",
+      "data_room",
+      "cap_table",
+      "term_sheet",
+      "mandate",
+      "transaction_terms"
+    ],
+    "private_data_gap_policy": "local_degradation_no_blanket_refusal",
+    "library_result_is_primary": false
+  },
+  "search_contract": {
+    "routing_policy": "query_only_for_current_decision",
+    "fixed_call_budget": false,
+    "mandatory_claim_ledger": false,
+    "two_independent_sources_for_key_facts": "when_practical",
+    "single_source_policy": "identify_source_and_limit_claim_strength",
+    "conflict_policy": "show_material_disagreement",
+    "reader_facing_output_contract": {
+      "irrelevant_experiment_details_in_main_text": false,
+      "verbatim_copy_into_summary": false,
+      "fixed_section_titles": false,
+      "claim_ledger_required": false
+    }
+  }
+}

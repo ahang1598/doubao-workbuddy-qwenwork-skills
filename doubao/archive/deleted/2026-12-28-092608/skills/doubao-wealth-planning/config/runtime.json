@@ -1,0 +1,295 @@
+{
+  "version": "V3.3-finance-integration",
+  "legacy_release_version": 11,
+  "case_type": "wealth-planning",
+  "state_contract": {
+    "field": "artifact_state",
+    "transition_gate": "scripts/wealth_runtime_gate.py",
+    "allowed_states": [
+      "ready",
+      "degraded",
+      "intake_required",
+      "confirmation_required",
+      "routed",
+      "stopped"
+    ]
+  },
+  "default_delivery_tier": "direct",
+  "delivery_form_policy": "explicit_user_requirements_else_model_by_task_needs_no_default_medium",
+  "delivery_tiers_control": "analysis_scope_only_not_delivery_medium",
+  "route_contract": {
+    "fields": [
+      "selected_skill",
+      "intent",
+      "route_status"
+    ],
+    "route_only_no_analysis": true
+  },
+  "claim_ledger": {
+    "required": false,
+    "unknown_conservation": true,
+    "critical_primary_or_official": true,
+    "required_fields": [
+      "claim_id",
+      "claim",
+      "claim_type",
+      "critical",
+      "object_id",
+      "as_of",
+      "period",
+      "currency",
+      "unit",
+      "source_ids",
+      "source_role",
+      "source_tier",
+      "confidence",
+      "conflict_state"
+    ],
+    "validator": "scripts/validate_facts.py"
+  },
+  "artifact_contract": {
+    "full": "write_complete_json_with_schema_hash_counts",
+    "compact": "core_results_exceptions_unknowns_hard_gates_sources_path",
+    "required_artifacts": [],
+    "validator": "scripts/validate_deliverable.py",
+    "verify_exists_and_hash": true
+  },
+  "finalizer": {
+    "type": "source_locked",
+    "path": "scripts/finalize_report.py",
+    "max_runs": 1,
+    "may_add_facts": false,
+    "may_add_source_ids": false,
+    "failure_state": "degraded"
+  },
+  "side_effect_policy": {
+    "read_compute_draft": "allow",
+    "transfer_repay_open_account_purchase": "preview_confirm_permission_audit",
+    "permission_gate": "scripts/wealth_runtime_gate.py"
+  },
+  "default_mode": "auto",
+  "modes": {
+    "快速体检": {
+      "required_payload": [],
+      "required_sections": []
+    },
+    "完整规划": {
+      "required_payload": [],
+      "required_sections": []
+    },
+    "年度更新": {
+      "required_payload": [],
+      "required_sections": []
+    }
+  },
+  "capabilities": {
+    "can_plan": {
+      "requirements": [
+        "payload.household",
+        "payload.cash_flow",
+        "payload.goals"
+      ],
+      "blocked_slots": [
+        "integrated_plan",
+        "goal_priority"
+      ]
+    },
+    "can_quantify_tax": {
+      "requirements": [
+        "payload.verified_tax_rules"
+      ],
+      "blocked_slots": [
+        "tax_amount",
+        "tax_action"
+      ]
+    },
+    "can_budget": {
+      "requirements": [
+        "payload.monthly_income",
+        "payload.budget_categories"
+      ],
+      "blocked_slots": [
+        "budget_allocation",
+        "unassigned_cash"
+      ]
+    },
+    "can_compute_net_worth": {
+      "requirements": [
+        "payload.assets",
+        "payload.liabilities",
+        "payload.as_of"
+      ],
+      "blocked_slots": [
+        "net_worth",
+        "net_worth_change"
+      ]
+    },
+    "can_rank_debt_avalanche": {
+      "requirements": [
+        "payload.liabilities.balance",
+        "payload.liabilities.apr",
+        "payload.liabilities.monthly_payment",
+        "payload.liabilities.prepayment_rule"
+      ],
+      "blocked_slots": [
+        "debt_avalanche_order",
+        "interest_comparison"
+      ]
+    },
+    "can_set_emergency_target": {
+      "requirements": [
+        "payload.monthly_essential_expenses",
+        "payload.emergency_months_target"
+      ],
+      "blocked_slots": [
+        "emergency_target",
+        "emergency_gap"
+      ]
+    }
+  },
+  "privacy_scan": true,
+  "banned_patterns": [],
+  "direct_response": {
+    "forbid_internal_markers": true
+  },
+  "success_contract": {
+    "快速体检": {
+      "success": "识别应急资金、债务、基础保障和最紧急动作。",
+      "degraded": "缺辖区或数据时只询问必要汇总信息。",
+      "stop": "用户要求具体股票、基金、保险或信贷推荐。"
+    },
+    "完整规划": {
+      "success": "基线、目标、现金流、风险、配置原则、压力情景与行动计划一致。",
+      "degraded": "can_quantify_tax=false时只列官方核验和专业咨询事项。",
+      "stop": "用户拒绝提供目标金额、期限或基础现金流。"
+    },
+    "年度更新": {
+      "success": "基于旧计划识别变化、压力影响和行动调整。",
+      "degraded": "缺旧基线时降级为完整规划。",
+      "stop": "请求属于法律、税务申报或产品销售。"
+    }
+  },
+  "expected_artifacts": [],
+  "future_adjacent_skills": [
+    "retirement-monte-carlo",
+    "tax-planning-review",
+    "estate-planning-intake",
+    "insurance-needs-analysis",
+    "personal-tax-planning"
+  ],
+  "rubric_id": "wealth-planning-v1",
+  "loading_profile": "config/loading-profile.json",
+  "deterministic_tool": "scripts/wealth_planning_engine.py",
+  "tool_contract": "references/deterministic-tool-contract.md",
+  "compact_tool_output": "scripts/compact_tool_output.py",
+  "complexity_router": "scripts/complexity_router.py",
+  "delivery_tiers": {
+    "direct": {
+      "format": "selected_by_user_and_task_needs"
+    },
+    "brief": {
+      "format": "selected_by_user_and_task_needs",
+      "content": "focused_analysis"
+    },
+    "full": {
+      "format": "selected_by_user_and_task_needs"
+    }
+  },
+  "provider_safety_ceiling": {
+    "max_output_tokens": 6500,
+    "on_risk": "complete_compact_degraded_artifact",
+    "failure_statuses": [
+      "incomplete"
+    ],
+    "failure_finish_reasons": [
+      "length",
+      "max_tokens"
+    ],
+    "target_overrun_is_failure": false
+  },
+  "intake_preflight": "scripts/intake_preflight.py",
+  "intake_required_inputs": {
+    "快速体检": [],
+    "完整规划": [],
+    "年度更新": []
+  },
+  "conditional_tool_policy": "纯现金计算使用通用公式或现金流工具；年度更新材料齐全时才运行年度跑道工具；缺数据时保持变量。",
+  "search_router": "scripts/search_router.py",
+  "search_evidence_validator": "scripts/search_evidence_validator.py",
+  "deliverable_validator": "scripts/validate_deliverable.py",
+  "search_runtime": {
+    "router": "scripts/search_router.py",
+    "evidence_validator": "scripts/search_evidence_validator.py",
+    "route_default": "off",
+    "decision_policy": {
+      "principle": "用户业务目标不决定是否联网；先冻结家庭、期间、辖区和结论槽位",
+      "required_when": [
+        "当前公开政策、官方限额或计划规则是当前结论的必要输入且材料未闭合"
+      ],
+      "optional_when": [
+        "用户材料已足够，仅需核对少量官方生效状态"
+      ],
+      "off_when": [
+        "封闭材料、纯家庭计算、方法模板或官方材料已闭合"
+      ],
+      "blocked_when": [
+        "辖区或对象未冻结，或缺口只能由用户私有家庭数据补齐"
+      ],
+      "private_input_substitution_forbidden": true
+    },
+    "provider_routing": {
+      "seed_finance_search": {
+        "required_topics": [
+          "tax_law",
+          "social_security",
+          "housing_fund",
+          "pension_eligibility",
+          "regulatory_rules"
+        ],
+        "priority": "P1",
+        "fallback": "general_search"
+      },
+      "seed_finance_lookup": {
+        "priority": "primary_for_structured_data",
+        "activation": "when_public_structured_finance_data_needed",
+        "eligible_topics": [
+          "public_product_or_market_data",
+          "rates_or_yields",
+          "index_or_fund_structured_data",
+          "financial_institution_structured_data"
+        ],
+        "closed_fixture": "off",
+        "search_off": "off",
+        "schema_policy": "inspect_host_schema_and_use_supported_fields_only",
+        "unavailable_fallback": "general_search",
+        "database_is_official": false,
+        "may_recommend_products": false,
+        "may_replace_household_inputs": false,
+        "may_replace_licensed_advice": false
+      }
+    }
+  },
+  "search_contract": {
+    "routing_policy": "query_public_facts_needed_for_current_household_decision",
+    "fixed_call_budget": false,
+    "mandatory_claim_ledger": false,
+    "government_rules_require_official_sources": true,
+    "seed_may_replace_household_inputs": false,
+    "seed_may_replace_licensed_advice": false
+  },
+  "jurisdiction_profiles": {
+    "中国大陆": "references/china-mainland-jurisdiction.md"
+  },
+  "cash_runway_finalizer": "scripts/finalize_cash_runway.py",
+  "integrated_modules": [
+    "household_budgeting",
+    "net_worth",
+    "spending_review",
+    "lifestyle_change_review",
+    "recurring_charge_review",
+    "financial_goals",
+    "emergency_fund",
+    "debt_patterns"
+  ],
+  "module_reference": "references/household-budgeting.md"
+}

@@ -10,7 +10,7 @@
 
 | 工具 | 输入 | structuredContent | 行为 |
 | --- | --- | --- | --- |
-| `todo_list` | 可选 `completed`；`offset=0`、`limit=20`，上限 50 | `{ items: [{ id, title, completed }], nextOffset }` | 按稳定顺序分页，末页 `nextOffset=null` |
+| `todo_list` | 可选 `completed`；`offset=0`、`limit=20`，上限 50 | `{ items: [{ id, title, completed }], nextOffset }` | 按创建时间倒序，同一时间按 ID 倒序，末页 `nextOffset=null` |
 | `todo_create` | `title` | `{ todo: { id, title, completed } }` | 新建未完成待办；重复调用会新增 |
 
 每个工具声明输入、输出 schema，并提供可读的 `content`。查询标注只读，创建非幂等。业务失败用 `isError: true` 返回原因。
@@ -72,6 +72,8 @@ todo-demo/
 
 两个 JSON 文件中的服务键统一为 `todo`：连接配置使用 `mcpServers.todo`，展示配置使用 `extensions["com.doubao"].mcpServers.todo`。Skill 正文中的工具名须与服务实际返回的 `tools/list` 一致。
 
+服务支持宿主 OAuth 授权时，可在[待办工作台](workbench-custom-home.md)的 `mcp.json` 中配置同一服务。两个入口用同一业务账号授权，按返回的待办 ID 核对数据。
+
 ### skills/todo-list/SKILL.md
 
 按实际工具 schema 调整正文，并补充服务的数据保存与可见范围说明。首次保存版本前，为 Skill 选一个未使用的名称，例如 `todo-demo-list`，并同步修改目录名和 `name`。
@@ -98,6 +100,6 @@ metadata:
 1. 用实际 HTTPS MCP 端点替换占位地址，按服务配置[鉴权](../references/protocols/doubao/mcp/auth.md)。用 `dbx inspect --mcp-server <HTTPS MCP 地址> --no-open` 连接远程服务并检查两个工具。无浏览器环境可直接发 JSON-RPC，见[单独调试 MCP Server](../references/cli/development.md#单独调试-mcp-server)。
 2. 个人工程用 `dbx upload` [保存版本](../references/cli/release.md#个人资源)，商店和企业工程用 `dbx preview --plugin` [安装测试版](../references/cli/development.md)。上面的 Supabase 静态令牌示例仅适用于商店或企业插件。
 3. 在豆包里说“帮我记一条待办：整理本周计划”，再开新会话说“查看我的待办”，核对记录 ID 与标题。使用另一测试账号时，列表应只包含该账号的记录。
-4. 提供 MCP Apps 界面时，用已有 20 条待办的账号再添加一条，核对新增提示中的标题和 ID，刷新列表后查回同一条记录，并验证翻页。采用最新优先排序时，新记录应出现在第 1 页首位。
+4. 提供 MCP Apps 界面时，用已有 20 条待办的账号再添加一条，核对新增提示中的标题和 ID。刷新后确认第 1 页首条记录的 ID 与新增记录一致，再验证翻页。
 
 保存版本时按 [版本交付与审核](../references/cli/release.md) 执行。

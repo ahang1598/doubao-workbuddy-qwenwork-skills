@@ -143,10 +143,9 @@ team-project-workbench/
 
 填写要点：
 
-- `nav.rail`、`composer.model-menu`、`settings.more-menu` 均为 `reconfig` 第一层的完整 JSON 键，不可拆成嵌套对象。
-- `recommendations` 的 `select-resource` 目标（外部预装按 `type + id`，随包 Skill 按 `type: "skill"` + `name`）须与 `preinstall-resources.json` 或 `skills/<name>/SKILL.md` 对应；详见 [输入框上方推荐位](../references/protocols/doubao/workbench/configuration.md#输入框上方推荐位)。
+- `nav.rail`、`settings.more-menu` 均为 `reconfig` 第一层的完整 JSON 键，不可拆成嵌套对象。
+- `recommendations` 的 `select-resource` 目标须填写 `type` 和 `id`，并与 `preinstall-resources.json` 中的同一条预装声明一致。详见[输入框上方推荐位](../references/protocols/doubao/workbench/configuration.md#输入框上方推荐位)。
 - 图标路径（如 `assets/welcome.png`）相对 `com.doubao/workbench/`；未准备图标时省略 `icon` 字段，回退到工作台图标。
-- 需要限制可选模型或指定默认模型时，通过 `dbx workbench models list --json` 和 `dbx workbench models config --input ../models.json` 写入 `reconfig["composer.model-menu"]`，见 [选择工作台模型](../references/protocols/doubao/workbench/configuration.md#选择工作台模型)。
 - 需要定制工作台主题色或代码块主题时，运行 `dbx workbench appearance --theme <theme> --code-theme <codeTheme>`（或交互执行 `dbx workbench appearance`），写入根对象（与 `reconfig` 同级）的 `appearance`，见 [工作台外观](../references/protocols/doubao/workbench/configuration.md#工作台外观)。
 
 ## 2. 调试与 PC 验收

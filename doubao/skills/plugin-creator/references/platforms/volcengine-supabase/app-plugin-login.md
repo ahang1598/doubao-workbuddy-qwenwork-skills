@@ -1,5 +1,7 @@
 # 豆包小程序插件接入火山 Supabase
 
+需要新建 Workspace 时，遵循[新建火山 Supabase 工作区](mcp-service.md#新建火山-supabase-工作区)中的用户提示与命令要求。
+
 ## 选择认证模式
 
 | 场景 | 使用模式 | 身份来源 | 详细文档 |

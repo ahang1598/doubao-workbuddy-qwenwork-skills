@@ -4,12 +4,15 @@
 
 ## 选择调试目标
 
-`takeover` 工作台自测优先用本地模拟器。仅获本地操作授权时，不保存或安装远端版本。需要保存、安装测试版、更新草稿或连接客户端时，先按[开发前确认](../../SKILL.md#开发前确认)核对授权。工作台包在 `workbench/` 子目录时，可在外层目录启动调试。
+调试 Overlay 或 Takeover 工作台的界面时，运行 `dbx dev` 启动本地模拟器，无需工作台 ID。工作台包在 `workbench/` 子目录时，也可以从外层目录运行。Agent 可用 `dbx dev --agent` 获取预览地址 `previewUrl` 和供内置浏览器截图的地址 `cleanUrl`。
+
+需要保存版本、安装测试版、更新草稿或连接客户端时，先按[开发前确认](../../SKILL.md#开发前确认)核对授权。
 
 | 任务 | 命令 |
 | --- | --- |
-| 自测 `takeover` 工作台界面和 MCP 服务，无需工作台 ID | `dbx dev`，反代前端开发服务加 `--url` |
-| 预览 `overlay` 原生组件、验证真实宿主权限或按用户要求真机联调 | [`dbx dev --client`](#桌面客户端本地预览) |
+| 本地模拟器自测 `overlay` / `takeover` 工作台界面和 MCP 服务，无需工作台 ID | `dbx dev`（反代前端开发服务加 `--url`，Agent 输出 JSON 加 `--agent`） |
+| 生成 3:2 的工作台预览图并写入 `plugin.json` | `dbx workbench screenshot --write-manifest` |
+| 在桌面客户端验证真实对话或宿主权限 | [`dbx dev --client`](#桌面客户端本地预览) |
 | 商店或企业的标准协议插件，安装测试版并持续同步 Skill / MCP | `dbx dev --plugin` |
 | 商店或企业的标准协议插件、工作台，单次安装测试版到当前账号 | `dbx preview` |
 | [保存个人版](release.md#个人资源)、保存可提审草稿或扫码试用豆包小程序插件 | [`dbx upload`](release.md#上传与预览)，豆包小程序插件需等待云构建成功 |
@@ -22,7 +25,7 @@
 
 豆包小程序插件工程在交互终端选择前端调试时会同时启动 Skill / MCP 同步。仅调试前端时显式传 `--app`。
 
-Agent 操作豆包小程序插件真机时，保持 `dbx dev --app --agent` 运行，用 `dbx app devices qr-code` 连接、`status` 查询目标，再推送页面或卡片并检查效果。工程级操作沿用启动时的工程目录和 `--dev-id`。查询 JSB 调用时，`list-jsb-calls` 按渲染目标执行，可在任意目录运行，不传 `--cwd`。标准协议插件和工作台不使用这些设备指令。具体流程见 [Agent 真机调试](../app/app-development.md#agent-真机调试)。
+Agent 操作豆包小程序插件真机时，保持 `dbx dev --app --agent` 运行，先用 `dbx app devices status --json` 查询目标，按 [连接与验证](../app/app-development.md#连接与验证) 判断是否需要扫码，确认安装后再推送页面或卡片并检查效果。工程级操作沿用启动时的工程目录和 `--dev-id`。查询 JSB 调用时，`list-jsb-calls` 按渲染目标执行，可在任意目录运行，不传 `--cwd`。标准协议插件和工作台不使用这些设备指令。
 
 ## 开放平台登录
 
@@ -47,7 +50,7 @@ Agent 操作豆包小程序插件真机时，保持 `dbx dev --app --agent` 运�
 
 ### 桌面客户端本地预览
 
-用户要求预览但未指定方式时，按是否依赖真实宿主推荐并确认可行的方式。模拟器已接入 `mcp.json` 远程服务、`startupCalls`、`com.doubao/auth/*.json`，并模拟 `doubao/context` 和 `doubao/home.sug`。真实对话流和完整 OAuth 授权链路需在桌面客户端验证。
+本地模拟器可连接 `mcp.json` 中的远程服务，支持 `startupCalls` 和 `com.doubao/auth/*.json`，并模拟 `doubao/context` 和 `doubao/home.sug`。验证真实对话或完整 OAuth 授权流程时，运行 `dbx dev --client`。
 
 桌面预览优先复用当前账号已关联的个人工作台或已安装的商店、企业测试版。已有目标时只替换预览资源，沿用宿主身份和业务权限。缺少目标时，先核对工作台和账号，未获保存或安装授权时不要接受相应提示。
 
@@ -70,18 +73,25 @@ Agent 操作豆包小程序插件真机时，保持 `dbx dev --app --agent` 运�
 
 ## 标准协议插件体验
 
-个人插件保存版本后，或商店、企业插件安装开发版后，在豆包输入框下方点“插件”，或输入 `@` 从“插件”候选中选择对应插件，以客户端实际显示名为准（开发版带测试版后缀，个人插件无此后缀）。用一条符合插件用途的请求检查输出。涉及连接器时，若提示未授权，从该插件详情完成连接后重试原请求。MCP Apps 还要打开界面并操作一次关键控件。
+按顺序核对本次交付。客户端实测须先获授权，跳过与本项目无关的环节。
 
-交接时给出插件名称、测试输入、预期结果和已经观察到的结果。只能核实保存或安装时，把客户端操作留给用户试用。
+| 环节 | 怎么核实 | 未达到时 |
+| --- | --- | --- |
+| 账号与版本 | 个人插件核对保存回执。商店或企业工程核对本次测试版安装或同步回执，测试包 ID 仅用于定位该次安装。账号或版本不明时用 `dbx auth status` 和 `dbx status --json` 核对 | `dbx status` 不查询客户端安装状态。只有草稿时，按[调试目标](#选择调试目标)从相应工程完成已授权的试用安装，勿反复上传草稿 |
+| 启用与选择 | 用同一账号新开会话，在输入框下方点“插件”或输入 `@`，按完整显示名选择。测试版带「测试版」后缀，个人版无此后缀 | 找不到时核对插件管理中的安装和启用状态。只有旧版时先核对本次发布域和同步结果 |
+| 连接与授权 | 在插件详情查看连接器状态。需要授权时由用户在豆包内完成，再回到原任务。不要用开发者的终端登录态替代 | 授权后仍不可用时，先核对回跳结果和连接器启动报错，按[失败环节](../protocols/doubao/mcp/auth.md#按失败环节排查)排查，保留连接器名、脱敏报错和可用的 LogID |
+| 工具与结果 | 从选中该插件的会话发起一条真实业务请求，确认命中目标工具并返回预期结果。MCP Apps 还要操作约定的控件 | 工具不可见时，在相同授权条件下对照同一服务的[工具列表](#单独调试-mcp-server)与宿主可见工具。服务端可枚举但会话不可用时，继续核对授权、工具可见范围和宿主加载情况 |
+
+无法确认的环节标为待验。若使用前需手动重启或重新启用，交接时如实说明原因和恢复步骤。
 
 ## 配置变更的同步边界
 
-| 命令 | 涉及同步的文件 |
+| 命令 | 会同步的常用文件 |
 | --- | --- |
 | `dbx dev --plugin` / `dbx preview --plugin` | `skills/`、`mcp.json`、`plugin.json` |
-| `dbx preview --workbench` | `com.doubao/workbench/`、`skills/`、`mcp.json`、`plugin.json` |
+| `dbx preview --workbench` | `com.doubao/workbench/`、`mcp.json`、`plugin.json` |
 
-修改范围以外的文件（如 `com.doubao/auth/` 或插件图标）后，重新执行对应 `dbx preview` 或重启 `dbx dev --plugin` 会话并等待同步完成。
+商店或企业工程运行 `dbx preview` 时，每次都会重新打包并安装测试版，实际入包的文件见[路径与打包](project.md#路径与打包)；个人工程用 `dbx upload --source personal` 保存新版本。使用 `dbx dev --plugin` 时，改了不在监听范围内的文件（如 `com.doubao/auth/` 或插件图标），重启调试会话后再试。
 
 各能力的检查方法见[业务验证](#业务验证)。授权交互和运行效果在支持对应能力的目标宿主验证。
 
@@ -115,19 +125,20 @@ Inspector 从本机连接 Streamable HTTP 服务，可使用本地端点。携�
 
 ## 业务验证
 
-按用户目标确定关键操作和可观察的预期结果。打开目标宿主实测前先取得用户同意，已授权的范围直接验证。核对工程、账号、版本和组件归属，从用户实际入口执行操作，对照预期核实结果。各组件的检查方法见下表。
+首版交付前，按授权范围从约定入口执行用户的第一个关键动作，核对操作对象、步骤和可见结果。指定点击某个控件时，另发指令或改用其他入口得到相同数据不能算通过。打开目标宿主实测前先取得用户同意，已授权的范围直接验证。
 
 | 组件 | 验证指引 |
 | --- | --- |
+| 标准协议插件安装与会话调用 | [标准协议插件体验](#标准协议插件体验) |
 | 业务 Skill、附件及包内脚本 | [业务 Skill](../protocols/doubao/package/business-skills.md#修改与验证) |
 | MCP 连接与业务权限 | [MCP 配置](../protocols/doubao/package/mcp-json.md#修改与验证)、[鉴权排查](../protocols/doubao/mcp/auth.md#按失败环节排查) |
 | MCP Apps 工具与界面 | [接入验收](../protocols/doubao/mcp/apps/integration.md#调试与验收) |
 | 工作台首页、推荐与导航 | [工作台 PC 验收](../guides/workbench-ui.md#pc-验收) |
-| 工作伙伴 | [工作伙伴声明](../protocols/doubao/package/managed-agents.md#修改与验证) |
+| Managed Agents | [Managed Agents 声明](../protocols/doubao/package/managed-agents.md#修改与验证) |
 | 业务 CLI | [连接器验证](../protocols/doubao/package/cli-connectors.md#修改与验证) |
 | 豆包小程序插件页面、卡片与设备交互 | [实现与验证](../app/app-development.md#实现与验证) |
 
-涉及写入或持久化时，在授权范围内操作后读回。多人或跨会话需求用对应身份或新会话读回。结果不符时，定位最早偏离预期的环节，修复后从原入口复验。写入结果不明时先查状态，避免重复写入。
+界面操作需要保留状态时，切换视图再返回，确认结果未被重新渲染覆盖。涉及写入或持久化时，在授权范围内操作后读回。多人或跨会话需求用对应身份或新会话读回。结果不符时，定位最早偏离预期的环节，修复后从原入口复验。写入结果不明时先查状态，避免重复写入。
 
 工程、版本、身份和环境未变时复用有效证据，局部修改只复验受影响的操作。记录目标版本、实际输入和结果，区分通过、失败和未验证的环节。受阻时说明卡在哪一步、已知原因和继续验证所需的最小操作。本地模拟、保存、部署或安装成功均不能证明宿主内的业务操作成功。
 
@@ -139,6 +150,7 @@ Inspector 从本机连接 Streamable HTTP 服务，可使用本地端点。携�
 
 ## 常见坑
 
+- **工作台链接无效**。检查实际生成的[工作台链接](../protocols/doubao/workbench/runtime.md#标准化三段式-scheme豆包-deep-link)。仅预填正文时移除续开应用参数。动态拼接的链接仍须在宿主点击并核对输入框。
 - **`takeover` 随包首页（含纯静态页）漏做宿主握手会在真机卡加载**：首屏调用 `app.connect()` 完成握手。`dbx dev` 本地模拟器在握手前保持页面隐藏，并在 5 秒超时后报错。`dbx preview` / `dbx upload` 会静态预检，真机排查可用 `dbx inspect --client` 检查 `sdk_handshake` 阶段。见[宿主初始化握手](../protocols/doubao/workbench/configuration.md#宿主初始化握手必填)。
 - **随包静态资源与沙箱红线**：不要在 JS 内写相对 `fetch()`、带 query 的模块导入或在外部 CSS 内写相对 `url()`/`@import`（`dbx dev`、`dbx dev --client` 与线上均会 403），也不要遗留缺失的 HTML 静态资源引用或依赖 `localStorage`/`cookie`/`history.pushState`/`alert`/`window.open`/`eval`（真机沙箱直接抛 `SecurityError` 或静默无效），见[Takeover 随包页面硬限制](../guides/workbench-ui.md#takeover-随包页面硬限制)。
 - **监听范围外改动不会自动同步**：修改 `com.doubao/auth/` 或图标后，必须重新执行 `dbx preview` 或重启 `dbx dev --plugin` 会话并等待同步完成，见[配置变更的同步边界](#配置变更的同步边界)。

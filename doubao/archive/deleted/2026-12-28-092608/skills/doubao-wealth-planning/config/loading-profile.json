@@ -1,0 +1,113 @@
+{
+  "version": 10,
+  "initial_files": [
+    "SKILL.md"
+  ],
+  "mode_references": {
+    "快速体检": [
+      "household-budgeting.md",
+      "goal-and-risk-gates.md"
+    ],
+    "完整规划": [
+      "household-budgeting.md",
+      "goal-and-risk-gates.md",
+      "multi-goal-priority-protocol.md"
+    ],
+    "年度更新": [
+      "household-budgeting.md",
+      "annual-review.md"
+    ]
+  },
+  "search": {
+    "default": "auto",
+    "route_only": "off",
+    "closed_fixture": "off",
+    "freeze_object_before_search": true,
+    "router": "scripts/search_router.py",
+    "evidence_validator": "scripts/search_evidence_validator.py",
+    "tool_order": [],
+    "seed_finance_lookup": {
+      "priority": "primary_for_structured_data",
+      "activation": "when_public_structured_finance_data_needed",
+      "eligible_topics": [
+        "public_product_or_market_data",
+        "rates_or_yields",
+        "index_or_fund_structured_data",
+        "financial_institution_structured_data"
+      ],
+      "forbidden_topics": [
+        "tax_law",
+        "social_security",
+        "housing_fund",
+        "pension_eligibility",
+        "regulatory_rules"
+      ],
+      "closed_fixture": "off",
+      "search_off": "off",
+      "schema_policy": "inspect_host_schema_and_use_supported_fields_only",
+      "unavailable_fallback": "general_search",
+      "database_is_official": false,
+      "may_recommend_products": false,
+      "may_replace_household_inputs": false,
+      "may_replace_licensed_advice": false
+    },
+    "source_order": [
+      "government_rule",
+      "regulator",
+      "official_program",
+      "professional_secondary"
+    ]
+  },
+  "runtime_profiles": {
+    "full_runtime": {
+      "requires_task_execution_success": true,
+      "requires_task_artifacts": true,
+      "help_or_import_counts_as_execution": false
+    },
+    "hybrid_runtime": {
+      "validation": "executed_scripts_plus_inline_fallback",
+      "may_claim_unexecuted_scripts_ran": false
+    },
+    "agent_only": {
+      "validation": "SKILL.md",
+      "may_claim_scripts_ran": false,
+      "global_degrade_because_scripts_unavailable": false
+    }
+  },
+  "tool_context": {
+    "full_output": "write_to_workdir",
+    "model_input": "compact_summary_only",
+    "include": [
+      "core_results",
+      "exceptions",
+      "unknowns",
+      "hard_gates"
+    ]
+  },
+  "delivery_tiers": {
+    "direct": {
+      "format": "selected_by_user_and_task_needs"
+    },
+    "brief": {
+      "format": "selected_by_user_and_task_needs",
+      "content": "focused_analysis"
+    },
+    "full": {
+      "format": "selected_by_user_and_task_needs"
+    }
+  },
+  "provider_safety_ceiling": {
+    "failure_statuses": [
+      "incomplete"
+    ],
+    "failure_finish_reasons": [
+      "length",
+      "max_tokens"
+    ],
+    "target_overrun_is_failure": false
+  },
+  "complexity_router": "scripts/complexity_router.py",
+  "jurisdiction_references": {
+    "中国大陆": "china-mainland-jurisdiction.md"
+  }
+}

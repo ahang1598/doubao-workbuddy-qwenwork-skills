@@ -23,13 +23,14 @@ my-plugin/
 │   │   └── shopping.json            # 同名 MCP 服务的静态凭据声明
 │   ├── cli.json                     # CLI 连接器
 │   ├── agents/
-│   │   └── contract-review.json     # 已有工作伙伴引用
-│   └── app/                         # 可选：豆包小程序插件前端工程
+│   │   └── contract-review.json     # 已有 Managed Agents 引用
+│   └── app/                         # 可选：豆包小程序插件前端工程（须用 dbx init --app 创建）
 │       ├── manifest.yaml           # 识别豆包小程序插件的固定入口
 │       ├── package.json            # 前端依赖；随包提供包管理器锁文件
 │       ├── tools.json              # 使用端工具时提供
 │       ├── business-templates.yaml # 可选：业务模板
 │       └── src/
+│           ├── app.ts               # 可选：应用入口（需配置生命周期时提供，省略时自动使用默认空入口）
 │           ├── app.config.ts        # 页面、卡片和端工具入口
 │           ├── pages/
 │           ├── widgets/
@@ -57,7 +58,7 @@ my-plugin/
 | MCP 服务端声明 | [Profile 与资源搜索](../protocols/doubao/mcp/profile-and-resource-search.md)、[MCP Apps 界面](../protocols/doubao/mcp/apps/integration.md)、[MCP Events](../protocols/doubao/mcp/events.md) |
 | `com.doubao/auth/<服务键>.json` | [MCP 静态凭据与 OAuth](../protocols/doubao/mcp/auth.md) |
 | `com.doubao/cli.json` | [业务 CLI 连接器](../protocols/doubao/package/cli-connectors.md) |
-| `com.doubao/agents/*.json` | [工作伙伴引用](../protocols/doubao/package/managed-agents.md) |
+| `com.doubao/agents/*.json` | [Managed Agents 引用](../protocols/doubao/package/managed-agents.md) |
 | `com.doubao/app/` | 豆包小程序插件项目与配置见 [项目与配置](../app/app-development.md#项目与配置)（仅在 `dbx init <name> --app` 或已有豆包小程序插件工程运行 `dbx skills` 后生成于 `.agents/skills/doubao-plugin-app/`；若宿主已提供该文档链接则直接查阅） |
 | `com.doubao/workbench/` | 工作台包配置见 [工作台包协议](../protocols/doubao/workbench/configuration.md) |
 
@@ -121,7 +122,14 @@ dbx workbench recent --json             # 查询最近使用的工作台
 
 ### 本地开发指引
 
-业务 Skill 放在 `skills/<name>/SKILL.md`。本地开发指引在 `.agents/skills/`，链接缺失时运行 `dbx skills` 恢复。
+插件的业务 Skill 放在 `skills/<name>/SKILL.md`。本地开发指引在 `.agents/skills/`，链接缺失时运行 `dbx skills` 恢复。
+
+## 数据可见范围
+
+随包配置、业务 Skill、附件和静态页面会随工程分发，后续安装者可能看到或共用其中的内容。即使先做个人版，也不要把个人资料写进这些文件。示例使用虚构数据。
+
+- 仅本次使用的记录由用户在使用时提供。需要跨会话保存时，用安装用户的身份读写隔离存储，先核对实际读写权限。存储不可用时说明限制，按需提供由用户自行保管的文件或可复制文本。
+- 需要多人共享时，先确认共享对象和字段，按实际权限控制读写。交付时说明数据存在哪里、谁能看到、能否长期保存。
 
 ## 路径与打包
 

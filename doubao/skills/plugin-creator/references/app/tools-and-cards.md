@@ -12,6 +12,7 @@
 | `plugin.json` | 根清单及 `extensions["com.doubao"].mcpServers` 服务展示信息 |
 | `com.doubao/app/manifest.yaml` | 声明远端 MCP、工具输出、实体 schema 及卡片绑定；Kit 从 `tools.json` 补充端工具配置 |
 | `com.doubao/app/tools.json` | 仅接入端工具时提供：工具名称、说明、入参、输出 schema 和卡片绑定 |
+| `com.doubao/app/src/app.ts` | 可选：应用入口（需配置 App 生命周期时提供，默认导出 `defineApp({})`；省略时自动生成默认空入口） |
 | `com.doubao/app/src/app.config.ts` | `widgets` 注册卡片，`pages` 注册页面，`tools` 注册端工具名称和入口 |
 | `com.doubao/app/src/tools/<name>/index.ts` | 仅接入端工具时提供：默认导出 handler，接收解析后的参数对象，返回结果对象或 Promise |
 | `skills/<name>/SKILL.md` | 业务触发条件、参数规则、结果与失败处理 |

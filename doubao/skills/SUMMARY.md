@@ -7,8 +7,8 @@
 - 目录：`doubao/skills/`
 - 来源：`/mnt/c/Users/15805/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.skills`
 - 条目数：568
-- 文件数：13523
-- 最近同步：2026-12-25 18:00:06 +0800
+- 文件数：13473
+- 最近同步：2026-12-28 09:26:08 +0800
 
 ## 目录说明
 
@@ -524,7 +524,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 - **quiz-generator** — 根据学习主题生成不同难度的测验题目，包括选择题、判断题与简答题，附带答案与解析。
 - **rubric-builder** — 根据作业或项目类型设计评分量规，包含评价维度、等级描述与分值，便于教师或评审使用。
 - **study-abroad-program-planning** — 规划留学申请、研学路线、选校、材料和时间线。
-- **teaching-illustration** — 面向中小学教师的教学图片生成与编辑技能。适用于课堂配图、板书、知识笔记、手抄报、小报、思维导图、时间轴、教学漫画、科学示意图、课文插画、词汇闪卡、看图写话、校园海报及图片修改。当用户提出画图、生图、配图、做小报、做知识图等教学图片需求时使用。不适用于视频、完整课件、交互组件及仅检索真实原图的需求。
+- **teaching-illustration** — 生成与编辑教学图片，支持单图、课文组图、成套教学配图、连续分镜、手抄报和小报。适用于课堂配图、板书、知识笔记、思维导图、时间轴、教学漫画、科学示意图、课文插画、词汇闪卡、看图写话、校园海报及图片修改。当用户提出教学图片需求时使用。不适用于视频、完整课件、交互组件及仅检索真实原图的需求。
 
 ### 产品与设计
 
@@ -915,7 +915,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | doubao-pia-assistant | `doubao/skills/doubao-pia-assistant` | 法律与合规 | doubao-pia-assistant | 7 | 开展中国法域个人信息保护影响评估（PIA/DPIA）：判断处理活动是否触发或建议开展 PIA，基于业务材料生成精简、可复核的评估报告，将既有合规意见转为 PIA，或解释不开展 PIA 的风险。用户提到 PIA、DPIA、个人信息保护影响评估、个人信息安全影响评估、个保法第55条、GB/T 39335、敏感个人信息、自动化决策、委托处理、对外提供、公开个人信息、个人信息出境或高风险个人信息处理时使用。 |
 | doubao-poster-design | `doubao/skills/doubao-poster-design` | 产品与设计 | doubao-poster-design | 132 | 用于活动、宣传、招聘、科普、榜单、人物简介、社媒封面、主视觉 KV、喜报、节庆海报及通知公告、邀请函的创建、编辑与复刻。海报上传参考图时用 image-edit 参考生成；普通单张默认完整生图，长图、套图或明确可编辑走 AI + Coding，参考图不触发代码路线。 |
 | doubao-privacy-compliance | `doubao/skills/doubao-privacy-compliance` | 法律与合规 | doubao-privacy-compliance | 8 | 基于用户问题、业务材料和公开现行法源开展中国大陆数据与个人信息合规分析。用于评估个人信息处理、敏感个人信息、第三方共享与委托、SDK、自动化决策、算法、数据出境、个人信息保护影响评估、未成年人、生物识别、保存删除、数据安全事件等问题，并形成带来源、风险等级和上线建议的答复或评估报告。 |
-| doubao-private-company | `doubao/skills/doubao-private-company` | 金融投研 | doubao-private-company | 40 | 评估一级市场、私募股权或创业项目的初步投资价值，基于项目材料和相关公开资料形成商业判断、重大风险与下一步核实建议。适用于项目初筛、管理层会前准备及聚焦问题核查；不替代完整尽调或正式投资决策。 |
+| doubao-private-company | `doubao/skills/doubao-private-company` | 金融投研 | doubao-private-company | 15 | 评估一级市场、私募股权或创业项目的初步投资价值，基于项目材料和相关公开资料形成商业判断、重大风险与下一步核实建议。适用于项目初筛、管理层会前准备及聚焦问题核查；不替代完整尽调或正式投资决策。 |
 | doubao-product-analysis | `doubao/skills/doubao-product-analysis` | 产品与设计 | doubao-product-analysis | 7 | 围绕具体产品、产品想法或存量方案，产出用于产品进入、定位、竞争策略、上市路径、能力建设与路线图决策的证据型分析报告。适用于“值不值得做或发布”“进入哪个细分”“目标用户和市场是否成立”“竞品为何这样设计”“该借鉴、差异化或放弃什么”“核心能力与 Roadmap 怎么定”“如何调整已有产品”等请求，也适用于将用户研究、市场信息、竞品实测、内部资料和业务约束整合为决策建议。支持 0→1、存量产品调整、竞品专项与组合分析；默认交付为可独... |
 | doubao-product-content | `doubao/skills/doubao-product-content` | 营销与电商 | doubao-product-content | 21 | 面向电商商家、品牌和店铺运营者，生成或优化用于商品经营的标题、详情文案和商品页静态图片。 |
 | doubao-product-manager | `doubao/skills/doubao-product-manager` | 产品与设计 | doubao-product-manager | 15 | 将产品想法、用户反馈、研究数据、云文档、附件和已有方案转化为有依据的产品判断、策略、MVP、优先级、Roadmap、PRD、用户故事、验收标准或方案评审。任务涉及产品决策、需求取舍、存量产品修改、范围变更、上线复盘或产品文档交付时使用，即使用户没有说‘产品经理’；纯转写、翻译、校对、格式转换、资料摘要或已定方案的技术实现不由本 Skill 主导，除非仍需产品判断。用户提供链接、文件、截图、脑图、表格、评论或旧产物时，先读取真实内容。 |
@@ -940,7 +940,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | doubao-video-extract | `doubao/skills/doubao-video-extract` | 视频与影像创作 | doubao-video-extract | 53 | 可提取、下载、解析、理解在线视频或本地视频文件。支持快手、B 站、AcFun、芒果 TV、梨视频、微博、X 平台、Facebook、Instagram、TikTok、Twitch、YouTube等视频平台、视频直链和本地视频。可提取内容包含视频的音频、字幕、逐字稿、文案、脚本、总结、时间轴。可理解的视频内容包含画面、人物、物体、动作、界面等视觉元素。 |
 | doubao-visual-creative | `doubao/skills/doubao-visual-creative` | 产品与设计 | doubao-visual-creative | 29 | 输出品牌、时尚、空间、包装、文旅 IP、活动视觉等设计企划案，交付高视觉密度 PPT/飞书 Slides（也叫 lark-slide-pro）或飞书文档；也支持只要生图/只要提示词、以及文档载体；延续修改同样触发。不用于普通汇报 PPT、数据图表、视频、前端与纯格式转换。 |
 | doubao-visualization | `doubao/skills/doubao-visualization` | 数据分析 | doubao-visualization | 17 | 用图表、图解、原图标注或动态演示呈现数据、流程、机制、关系和证据。确定性图表、图解与交互按需求选 ECharts、HTML/SVG、原图叠加或 Canvas 2D。用户有明确打印诉求时不使用本 Skill。不承接地图、附件交付、海报、头像、写实图片和纯艺术插画。 |
-| doubao-wealth-planning | `doubao/skills/doubao-wealth-planning` | 金融投研 | doubao-wealth-planning | 42 | 为个人或家庭分析现金流、应急资金、债务、保障、教育和养老目标，并制定财富规划或年度复盘。涉及当地规则或资产配置时核对辖区与风险承受能力；不替代持牌投资、税务、保险或法律意见。 |
+| doubao-wealth-planning | `doubao/skills/doubao-wealth-planning` | 金融投研 | doubao-wealth-planning | 14 | 为个人或家庭分析现金流、应急资金、债务、保障、教育和养老目标，并制定财富规划或年度复盘。涉及当地规则或资产配置时核对辖区与风险承受能力；不替代持牌投资、税务、保险或法律意见。 |
 | doubao-wechat-writing | `doubao/skills/doubao-wechat-writing` | 内容与写作 | doubao-wechat-writing | 12 | 生成、润色、改写、策划和评估非商业微信公众号文章，并在用户明确要求时上传至微信公众号、保存草稿、发送预览或发表。写公众号稿、标题、排版、配图、文章评估，或要求上传、预览、发布到微信公众平台时使用。正式成品先以飞书在线文档交付。 |
 | douyin-content-analysis | `doubao/skills/douyin-content-analysis` | 营销与电商 | douyin-content-analysis | 3 | 按用户的问题查看抖音视频、评论、话题或热榜，分析内容和传播，按需承接热点判断、脚本创作或传播复盘。适用于视频链接、分享文案、话题词和登录后继续原任务。 |
 | douyin-live-inspect | `doubao/skills/douyin-live-inspect` | 营销与电商 | douyin-live-inspect | 282 | 抖音直播实时质检与视频单项、批量质检，识别画面、话术及内容风险。支持按品牌或账号名查找抖音直播间，按直播间和日期查询本机历史报告中的商品、报价与二创片段；交付质检报告及含评分的内容复盘与优化建议。 |
@@ -1225,7 +1225,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | talent-sourcing-and-shortlist | `doubao/skills/talent-sourcing-and-shortlist` | 人力资源 | talent-sourcing-and-shortlist | 11 | 按岗位画像从外部公开信息、授权校招库或社招库中筛选并产出可推进短名单；渠道策略只作为短名单流程的一部分。 在用户需要人才寻访、竞对/赛道 Mapping 后形成候选短名单、校招或社招短名单时使用。 不提供违法爬取指导；不直接执行约面/外呼/群发或 ATS 写操作；不承担面试执行、Offer、完整入职、薪酬、绩效、组织规划、员工政策或人才数据分析。 |
 | tax-compliance-planning | `doubao/skills/tax-compliance-planning` | 财务、会计与税务 | tax-compliance-planning | 4 | 归集税务申报材料，分析适用税种、跨境规则和合规行动。 |
 | tax-planning | `doubao/skills/tax-planning` | 财务、会计与税务 | tax-planning | 7 | When the user wants to optimize tax liability or ensure tax compliance. Also use when the user mentions "tax strategy," "lowering taxes," "tax credits," "deductions," "filing prep," "corporate tax," "VAT audit," or "c... |
-| teaching-illustration | `doubao/skills/teaching-illustration` | 教育教学 | teaching-illustration | 5 | 面向中小学教师的教学图片生成与编辑技能。适用于课堂配图、板书、知识笔记、手抄报、小报、思维导图、时间轴、教学漫画、科学示意图、课文插画、词汇闪卡、看图写话、校园海报及图片修改。当用户提出画图、生图、配图、做小报、做知识图等教学图片需求时使用。不适用于视频、完整课件、交互组件及仅检索真实原图的需求。 |
+| teaching-illustration | `doubao/skills/teaching-illustration` | 教育教学 | teaching-illustration | 8 | 生成与编辑教学图片，支持单图、课文组图、成套教学配图、连续分镜、手抄报和小报。适用于课堂配图、板书、知识笔记、思维导图、时间轴、教学漫画、科学示意图、课文插画、词汇闪卡、看图写话、校园海报及图片修改。当用户提出教学图片需求时使用。不适用于视频、完整课件、交互组件及仅检索真实原图的需求。 |
 | team-assembler | `doubao/skills/team-assembler` | 人力资源 | team-assembler | 5 | 根据任务目标、能力需求与协作关系组建团队，明确角色分工、接口、节奏和交付责任。 |
 | team-communications | `doubao/skills/team-communications` | 经营战略与管理 | team-communications | 5 | 撰写团队内部沟通文案，包括邮件、周报、公告、项目启动/收尾通知，语气专业且友好。 |
 | technical-research-poc-validation | `doubao/skills/technical-research-poc-validation` | 编程开发 | technical-research-poc-validation | 5 | 技术调研与方案验证候选版。当用户明确选择本版，并需要比较技术方案、判断是否保留或替换依赖、设计可行性实验（PoC）、复核调研或实测能否支持决策时使用。独立功能开发、线上事故处理和产物规范审查不在范围内。 |

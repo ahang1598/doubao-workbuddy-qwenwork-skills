@@ -1,0 +1,34 @@
+{
+  "version": 15,
+  "initial_files": [
+    "SKILL.md"
+  ],
+  "mode_references": {
+    "快速初筛": [
+      "source-policy.md",
+      "output-structure.md"
+    ],
+    "完整 Screening": [
+      "source-policy.md",
+      "analysis-framework.md",
+      "output-structure.md"
+    ],
+    "聚焦核查": [
+      "source-policy.md",
+      "output-structure.md"
+    ]
+  },
+  "reference_policy": "read_only_what_the_current_decision_requires",
+  "delivery_tiers": {
+    "direct": {
+      "format": "selected_by_user_and_task_needs"
+    },
+    "brief": {
+      "format": "selected_by_user_and_task_needs",
+      "content": "decision_with_key_reasons"
+    },
+    "full": {
+      "format": "selected_by_user_and_task_needs"
+    }
+  }
+}

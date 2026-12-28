@@ -10,6 +10,7 @@
 `plugin.json` 所在目录是插件根目录，前端位于 `com.doubao/app/`；下文的 `src/` 相对此目录。`dbx` 可以在根目录或前端目录运行。每包最多一个豆包小程序插件，不同时包含 `com.doubao/app/` 与 `com.dola/app/`，并提供配套业务 Skill。
 
 - 存在 `manifest.yaml` 才启用豆包小程序插件；AppID 由工具链与平台管理，源清单和前端配置无需手填。
+- `src/app.ts` 为可选应用入口，仅在需要自定义 App 生命周期时创建（默认导出 `defineApp({})`）；省略时构建工具会自动生成默认空入口。
 - `dbx init <name> --app` 创建工程并安装前端依赖（选项见 `dbx init --help`）；Kit 无需加入前端依赖，在首次 `dbx dev --app` 时由 CLI 按需安装。遇到权限错误时先处理报错路径权限再重跑。
 - 初始化工程已接入支持匿名工具发现的官方咖啡菜单远程 MCP 示例（同步配置了根目录 `mcp.json`、`plugin.json` 与 `com.doubao/app/manifest.yaml`）。运行 `dbx upload`，云构建成功后直接在豆包工作会话中发送“打开咖啡菜单”验证出卡。
 - `package.json` 声明前端依赖，随包提供对应锁文件，已有项目沿用自身包体系和版本。Hooks 从 `@doubao-dev/framework` 导入，端能力从 `@doubao-dev/framework/api` 导入。
@@ -105,13 +106,13 @@ dbx dev --app --agent --dev-id app-agent --cwd /path/to/project
 
 ### 连接与验证
 
-先生成本次开发服务的授权二维码，使用命令返回的真实图片路径交给用户扫码：
+保持 dev 运行。已有目标手机的调试连接时直接复用。新连接按[连接手机](single-page-verification.md#连接手机)选择方式。仅在走局域网扫码时执行下方命令，展示返回的二维码图片供用户扫码。
 
 ```sh
 dbx app devices qr-code --cwd /path/to/project --dev-id app-agent
 ```
 
-保持 dev 运行，扫码后查询设备、渲染目标和可推送的入口：
+连接后查询设备、渲染目标和可推送的入口。
 
 ```sh
 dbx app devices status --cwd /path/to/project --dev-id app-agent
@@ -121,9 +122,13 @@ dbx app devices status --cwd /path/to/project --dev-id app-agent
 
 后续快照、日志、CSS、截图、节点查询、点击、输入、滚动和 SelectorQuery 子命令及完整参数见 `dbx app devices -h` 与 `dbx app devices <子命令> -h`。所有设备指令均支持 `--json`（在 stdout 输出完整 JSON 供脚本解析）。操作项目时使用与开发服务相同的 `--cwd` 和 `--dev-id`。先用本次 `take-snapshot` 或 `inspect-elements` 定位元素再执行后续操作；console 尚未建立监听时先取一次快照。
 
+排查整页或整张卡片的布局时，用实际会话替换 `7:5`，运行 `dbx app devices inspect-elements --target 7:5 --json`。一次获取当前会话的精简节点树，按 `elements[].parentId` 关联父节点的 `nodeId`。父节点排在子节点之前，根节点的 `parentId` 为 `null`。通过 `tag` 和可用的 `id`、`class` 定位元素。
+
+查看 `elements[].boxModel` 中的 `margin`、`border`、`padding`、`content` 外接矩形（`x`、`y`、`width`、`height`，单位 CSS px）。核对卡片外沿用 `border`，核对内容起点用 `content`。缺失值不能按零处理。需要详细属性或引擎不支持整页布局时，用 `--node-id`、`--uid` 或 `--query-selector` 定向查询。`box` 在定向查询中仍表示内容区，只有定向查询可加 `--with-snapshot` 附带子树。
+
 若扫码后无法连接、设备反复掉线，或排查后仍无法安装、推送、渲染或检视，经用户授权后，在 Agent 服务仍运行时执行一次 `dbx app devices feedback --cwd /path/to/project --dev-id app-agent --content "<脱敏的问题摘要>"`。使用与开发服务相同的工程和实例。摘要写明失败步骤、错误码及已尝试的操作，移除凭据、二维码和业务数据。
 
-未发现服务时，先检查原 dev 进程是否运行、是否启用 `--agent`，以及两边的工程与 dev-id 是否一致。没有连接设备时，用二维码流程连接；没有渲染目标时，先推送或打开一个页面或卡片，再查询状态。断线后先等待恢复，需要重新授权时重新发起 `qr-code`。结束本次调试时，用原进程句柄发送 Ctrl+C 或 SIGTERM。
+未发现服务时，先检查原 dev 进程是否运行、是否启用 `--agent`，以及两边的工程与 dev-id 是否一致。断线后先等待恢复，按原连接方式重新连接。没有渲染目标时，先推送或打开一个页面或卡片，再查询状态。结束本次调试时，用原进程句柄发送 Ctrl+C 或 SIGTERM。
 
 - **`input`**：不传 `--uid` 和 `--node-id` 时，直接调用 CDP `Input.insertText` 向当前焦点插入文本，不主动点击、聚焦或读回完整输入值。指定元素时，依次执行 touch、focus、setValue、getValue 并派发 BTS input 绑定，返回实际读到的值（输入框没有 tap 绑定时仍继续 focus）；`--value ''` 仅在指定元素时清空输入框。
 - **`scroll-to`**：使用快照 `uid` 对应的真实节点 ID，在 MTS 调用 `scrollIntoView`。可通过快照或截图确认平滑动画结束后的实际位置。

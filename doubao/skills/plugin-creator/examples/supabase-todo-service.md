@@ -2,7 +2,7 @@
 
 用火山 Supabase（PostgreSQL RLS + Deno Edge Function）实现个人待办 Streamable HTTP MCP 服务，沿用 [待办插件的业务契约](todo-plugin.md#业务契约)。CLI 安装、平台登录与排障见 [火山 Supabase 托管 MCP 服务](../references/platforms/volcengine-supabase/mcp-service.md)。
 
-本例使用每位用户自己的 Bearer JWT，仅适用于支持[静态凭据](../references/protocols/doubao/mcp/auth.md)的商店或企业自建标准协议插件。豆包小程序插件见[豆包账号登录示例](supabase-app-auth/doubao-account-auth/README.md)。
+本例使用每位用户自己的 Bearer JWT，仅适用于支持[静态凭据](../references/protocols/doubao/mcp/auth.md)的商店或企业自建标准协议插件。个人工作台和 `dbx preview --workbench` 安装的测试版均不支持随包静态凭据。要与[待办工作台](workbench-custom-home.md)共用数据，请选用支持宿主 OAuth 授权的服务。豆包小程序插件见[豆包账号登录示例](supabase-app-auth/doubao-account-auth/README.md)。
 
 ## 1. 建表与 RLS
 

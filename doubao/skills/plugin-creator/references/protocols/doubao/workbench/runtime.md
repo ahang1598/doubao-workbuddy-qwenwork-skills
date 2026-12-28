@@ -93,14 +93,23 @@ Host Context 的 `openai/deepLink` / `doubao/deepLink` 是 `{url:string}` 的应
 | --- | --- | --- |
 | 聊天页 | `sslocal://flow/chat/chat_page` | 可选 `conversation_id`（与 `open_new_conversation=1` 互斥）、`model_item_key`；`doubao/deepLink` V1 拒绝 `artifact_info` |
 | 插件/工作台/技能商店详情 | `sslocal://flow/agent/skill_store` | 必填 `detail_type`（`plugin` / `workbench` / `skill`）与 `resource_id`；`skill` 须传 `skill_type`、`plugin` 须传 `plugin_type`（`1` 个人、`2` 系统、`3` 企业、`5` 商店），`plugin` 可选 `plugin_version`；`workbench` 不传类型参数 |
-| 使用工作台（可选续开应用） | `sslocal://flow/agent/workbench` | 必填 `workbench_action=use`、`workbench_plugin_id`，可选 `version`；续开应用时须同时传 `connector_id` 与 `tool_name`，可选 `plugin_id`、`deep_link`（整段内部路径编码一次）、`entrypoint`（`global` / `thread`）、`placement`（`page` / `right_sidebar`） |
+| 使用工作台或预填输入框 | `sslocal://flow/agent/workbench` | 必填 `workbench_action=use`、`workbench_plugin_id`，可选 `version`。预填正文用 `input_text`，不要传任何续开应用参数，包括 `entrypoint=global` |
+| 使用工作台并续开应用 | `sslocal://flow/agent/workbench` | 在工作台参数基础上，同时传 `connector_id` 和 `tool_name`。可选 `plugin_id`、`deep_link`（整段内部路径编码一次）、`entrypoint`、`placement`。PC 端仅支持全局页面（`global` / `page`）。上述六个续开参数中任意一个都会触发应用校验 |
 | 插件应用直达 | `sslocal://flow/agent/plugin_extension` | 必填 `connector_id`、`tool_name`；可选 `plugin_id`、`entrypoint`（默认 `global`，`thread` 绑定会话）、`placement`（`global` 对应 `page`，`thread` 对应 `right_sidebar`）、`deep_link`、`client_session_id`（`thread` 用）、`entry_id`、`preferred_sidebar_width`、`plugin_type`（仅 `global/page` 且带 `plugin_id` 时用于状态预检） |
 
 `chat_page`、`workbench` 与 `plugin_extension`（全页）还可附加输入框子组件参数（参数名与类型须严格匹配，重复参数或非法 JSON 会导致整次输入框参数被忽略）：
 
 - `input_text`（预填正文，与 `auto_send_text` 互斥）与 `selected_text`（须为 `input_text` 内的连续原文子串）；
 - `auto_send_text`（请求自动发送；**注意：PC 端当前尚未支持、Web 暂不支持外链、移动端组合输入仅预填不自动发送**）；
-- `inline_skills`（JSON 数组：`[{ name, skill_id, skill_type, display_name? }]`）、`inline_plugins`（`[{ plugin_id, plugin_type, plugin_version? }]`）、`inline_workmates`（`[{ agent_uid, name }]`）与 `model_item_key`；按「伙伴 → 插件 → Skill → 正文」顺序写入。
+- `inline_skills`（JSON 数组：`[{ name, skill_id, skill_type, display_name? }]`）、`inline_plugins`（`[{ plugin_id, plugin_type, plugin_version? }]`）、`inline_workmates`（`[{ agent_uid, name }]`）与 `model_item_key`；按「Managed Agents → 插件 → Skill → 正文」顺序写入。
+
+仅预填并等待用户发送时，从[应用上下文](../mcp/apps/runtime.md#应用上下文)的 `hostContext["doubao/context"]?.pluginId` 读取实际工作台插件 ID，与待填正文一起构造 `doubao/deepLink` 的 `params.url`（缺失时回退到复制入口，不要用 `plugin.json.name` 替代）。
+
+```js
+const url = `sslocal://flow/agent/workbench?workbench_action=use&workbench_plugin_id=${encodeURIComponent(workbenchPluginId)}&input_text=${encodeURIComponent(promptText)}`;
+```
+
+Scheme 返回 `{}` 时无法确认正文是否已写入。不要据此提示“已填入”，需要复制兜底时保留可手动打开的复制入口。
 
 ### Workbench 调用
 
@@ -108,7 +117,7 @@ Host Context 的 `openai/deepLink` / `doubao/deepLink` 是 `{url:string}` 的应
 
 | 方法 | 语义与条件 |
 | --- | --- |
-| `doubao/claimStartup` | 要求 `startupClaims`。按声明领取启动调用结果，重复领取复用同一次调用，包括失败。无匹配声明时失败 |
+| `doubao/claimStartup` | 要求 `startupClaims`。领取启动时预取的结果，重复领取不会重新执行工具 |
 | `doubao/callServerTool` | 要求 `serverRouting`。发起一次新的工具执行，适用于用户主动刷新 |
 
 参数对象定义如下，拒绝未定义的顶层字段：
@@ -145,7 +154,9 @@ server 精确匹配包内 `mcp.json.mcpServers` 的已批准别名，由可信 H
 }
 ```
 
-用户主动刷新时，App 可以用相同的业务参数发送新的 `doubao/callServerTool` 请求。宿主重新执行工具并返回标准 `CallToolResult`。
+如果 `result._meta?.['doubao/startup']?.status === 'miss'`，表示没有可领取的启动结果。此时 `content` 为空，不能据此判断业务数据为空。
+
+用户主动刷新时，若宿主支持 `serverRouting`，App 可用相同的业务参数发送新的 `doubao/callServerTool` 请求。宿主重新执行工具并返回标准 `CallToolResult`。
 
 ```json
 {
@@ -164,8 +175,9 @@ server 精确匹配包内 `mcp.json.mcpServers` 的已批准别名，由可信 H
 | --- | --- |
 | 方法未注册或旧 Host 不支持 | `-32601`，按缺失能力处理 |
 | 参数或服务别名非法 | `-32602`；未知别名的 `data.code` 为 `invalid_server_alias` |
-| 没有匹配的已声明启动调用 | claim 失败；只有确实需要新执行时才选择 callServerTool |
-| 工具返回 `isError: true` | 保留业务错误，不视为 JSON-RPC 传输失败 |
+| 没有匹配的启动声明 | `doubao/claimStartup` 返回 `miss` |
+| 启动预取失败、超时或工具返回 `isError: true` | 领取结果时，豆包客户端返回 `miss`。本地模拟器可能返回 JSON-RPC 错误或保留工具返回的 `isError: true` |
+| 主动调用 `doubao/callServerTool` 得到 `isError: true` | 按工具返回的业务错误处理 |
 | 作用域失效或执行结果未知 | 按 [错误、限额与生命周期](../mcp/apps/runtime.md#错误限额与生命周期)处理，不重放可能产生副作用的新调用 |
 
 未知服务别名通过 JSON-RPC 的 `error` 返回。以下是一个响应示例。

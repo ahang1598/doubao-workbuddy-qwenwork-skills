@@ -1,0 +1,6 @@
+interface:
+  display_name: "教学配图有手抄版版"
+  short_description: "生成和修改课堂教学配图，支持课文组图、连续分镜和手抄报"
+  default_prompt: "使用 $teaching-illustration-v2-4 生成一张适合课堂使用的教学配图。"
+policy:
+  allow_implicit_invocation: true
