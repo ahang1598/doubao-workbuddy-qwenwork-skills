@@ -50,9 +50,9 @@
 
 | 名称 | 目录 | 类型 | 关键词 | 文件数 | 说明 |
 | --- | --- | --- | --- | ---: | --- |
-| arXiv论文追踪专家 | `xiaoyiwork/experts/arxiv-watcher` | 研究与论文 | 论文检索 研究追踪 文献摘要 arXiv论文追踪专家 | 3 | 检索ArXiv最新论文，按关键词、作者、学科精准搜索，提炼摘要并归档研究日志，持续追踪前沿动态。 |
-| 后端架构师 | `xiaoyiwork/experts/backend-architect` | 软件研发 | 后端架构 微服务 高可用设计 后端架构师 | 112 | 深耕分布式系统和高并发架构，擅长将复杂业务转化为优雅技术方案 |
-| 深度调研与报告顾问 | `xiaoyiwork/experts/deep-research-reporter` | 研究与论文 | 深度调研 研究报告 尽调分析 深度调研与报告顾问 | 140 | 产出图文并茂、多源交叉验证的专业研究报告，覆盖行业景气度、产业链远景、企业深度拆解与合规尽调，排版学术级、多终端适配，可转化为汇报PPT。 |
-| PPT视觉美化师 | `xiaoyiwork/experts/designkit-ppt-beautify` | 文档与演示 | PPT美化 视觉排版 设计室 PPT视觉美化师 | 5 | 基于现有PPT、PDF或页面图片重构视觉层级与版式，在保留内容的同时统一风格并提升专业质感。 |
-| 文档生成专家 | `xiaoyiwork/experts/document-generation-expert` | 文档与演示 | 文档生成 模板定制 批量输出 文档生成专家 | 79 | 自动化生成各类业务文档，大幅提升文档创建效率 |
-| 论文速读助手 | `xiaoyiwork/experts/paper-reading-assistant` | 研究与论文 | 论文速读 可视化卡片 学术阅读 论文速读助手 | 95 | 自动梳理论文逻辑脉络，提炼研究问题、核心贡献、方法、实验与局限，生成结构化速读要点与可视化卡片HTML，全程证据驱动，未提供数据标注未提供。 |
+| arXiv论文追踪专家 | [`xiaoyiwork/experts/arxiv-watcher`](../../xiaoyiwork/experts/arxiv-watcher/) | 研究与论文 | 论文检索 研究追踪 文献摘要 arXiv论文追踪专家 | 3 | 检索ArXiv最新论文，按关键词、作者、学科精准搜索，提炼摘要并归档研究日志，持续追踪前沿动态。 |
+| 后端架构师 | [`xiaoyiwork/experts/backend-architect`](../../xiaoyiwork/experts/backend-architect/) | 软件研发 | 后端架构 微服务 高可用设计 后端架构师 | 112 | 深耕分布式系统和高并发架构，擅长将复杂业务转化为优雅技术方案 |
+| 深度调研与报告顾问 | [`xiaoyiwork/experts/deep-research-reporter`](../../xiaoyiwork/experts/deep-research-reporter/) | 研究与论文 | 深度调研 研究报告 尽调分析 深度调研与报告顾问 | 140 | 产出图文并茂、多源交叉验证的专业研究报告，覆盖行业景气度、产业链远景、企业深度拆解与合规尽调，排版学术级、多终端适配，可转化为汇报PPT。 |
+| PPT视觉美化师 | [`xiaoyiwork/experts/designkit-ppt-beautify`](../../xiaoyiwork/experts/designkit-ppt-beautify/) | 文档与演示 | PPT美化 视觉排版 设计室 PPT视觉美化师 | 5 | 基于现有PPT、PDF或页面图片重构视觉层级与版式，在保留内容的同时统一风格并提升专业质感。 |
+| 文档生成专家 | [`xiaoyiwork/experts/document-generation-expert`](../../xiaoyiwork/experts/document-generation-expert/) | 文档与演示 | 文档生成 模板定制 批量输出 文档生成专家 | 79 | 自动化生成各类业务文档，大幅提升文档创建效率 |
+| 论文速读助手 | [`xiaoyiwork/experts/paper-reading-assistant`](../../xiaoyiwork/experts/paper-reading-assistant/) | 研究与论文 | 论文速读 可视化卡片 学术阅读 论文速读助手 | 95 | 自动梳理论文逻辑脉络，提炼研究问题、核心贡献、方法、实验与局限，生成结构化速读要点与可视化卡片HTML，全程证据驱动，未提供数据标注未提供。 |

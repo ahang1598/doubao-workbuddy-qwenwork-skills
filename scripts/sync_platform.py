@@ -1159,6 +1159,41 @@ def write_change_log(
     return path
 
 
+def nav_line(entry: tuple, remark: str | None) -> str:
+    """Navigation list line for one entry, with its optional remark."""
+    line = f"- **{escape_cell(entry[0])}** — {escape_cell(entry[4])}"
+    if remark:
+        line += f" ⚠️ {remark}"
+    return line
+
+
+def described(description: str, remark: str | None) -> str:
+    """Description cell of an index table, with the optional remark appended."""
+    cell = escape_cell(description)
+    if remark:
+        cell += f" ⚠️ {remark}"
+    return cell
+
+
+def link_url(path: str) -> str:
+    """Markdown-safe relative URL for a repo path."""
+    return path.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+
+
+def folder_cell(repo_root: Path, rel: str, link_prefix: str = "") -> str:
+    """Directory cell of an index table: a link to the folder when it exists
+    (registry-style sources use virtual paths such as ``mcp.json#<id>``).
+    ``link_prefix`` is the path from the table's file up to the repo root."""
+    if path_from_rel(repo_root, rel).is_dir():
+        return f"[`{escape_cell(rel)}`]({link_url(link_prefix + rel)}/)"
+    return f"`{escape_cell(rel)}`"
+
+
+def readme_anchor(platform: PlatformSpec, source: SourceSpec) -> str:
+    """Explicit anchor of a source's section in the platform README."""
+    return f"src-{platform.name}-{source.name}"
+
+
 def render_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | None) -> str:
     platform_root = repo_root / platform.root
     change_logs_dir = platform_root / "change-logs"
@@ -1185,22 +1220,29 @@ def render_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | No
         if not entries:
             if source.source_is_file and path_from_rel(platform_root, source.target).exists():
                 continue
-            sections.append(f"### {source.title}\n\n暂无可索引目录。\n")
+            sections.append(
+                f'<a id="{readme_anchor(platform, source)}"></a>\n\n'
+                f"### {source.title}\n\n暂无可索引目录。\n"
+            )
             continue
         total_items += len(entries)
         rows = ["| Name | Directory | Category | Files | Description |", "| --- | --- | --- | ---: | --- |"]
         note = load_directory_note(repo_root, platform, source)
         curated = curated_labels(entries, note) if note and note.categories else {}
+        remarks = entry_remarks(entries, note) if note and note.remarks else {}
         for entry in entries:
             name, directory, category, file_count, description, _keywords = entry
             total_files += file_count
             target_dir = rel_join(platform.root, source.target, directory)
             rows.append(
-                f"| {escape_cell(name)} | `{escape_cell(target_dir)}` | "
+                f"| {escape_cell(name)} | {folder_cell(repo_root, target_dir)} | "
                 f"{escape_cell(curated.get(id(entry)) or category)} | "
-                f"{file_count} | {escape_cell(description)} |"
+                f"{file_count} | {described(description, remarks.get(id(entry)))} |"
             )
-        sections.append(f"### {source.title}\n\n" + "\n".join(rows) + "\n")
+        sections.append(
+            f'<a id="{readme_anchor(platform, source)}"></a>\n\n'
+            + f"### {source.title}\n\n" + "\n".join(rows) + "\n"
+        )
         if not source.source_is_file or source.summary_dir:
             summary_rel = rel_join(platform.root, source.summary_dir or source.target, SUMMARY_FILENAME)
             nav_lines.append(
@@ -1264,6 +1306,7 @@ def write_readme(platform: PlatformSpec, repo_root: Path, latest_log: Path | Non
 # Entries missing from the table fall back to the keyword rules.
 NOTES_DIRNAME = "directory_notes"
 NOTE_CATEGORY_HEADING = "## 分类"
+NOTE_REMARK_HEADING = "## 条目备注"
 
 
 @dataclass(frozen=True)
@@ -1273,28 +1316,31 @@ class DirectoryNote:
     prose: str
     # (label, one-line summary, entry directory names or display names)
     categories: tuple[tuple[str, str, tuple[str, ...]], ...]
+    # (entry directory name or display name, remark shown next to that entry)
+    remarks: tuple[tuple[str, str], ...]
 
 
 def parse_directory_note(text: str, rel_path: str) -> DirectoryNote:
-    """Split a note into its prose (定位/使用建议) and its 分类 table rows.
+    """Split a note into its prose (定位/使用建议) and its two tables:
+    分类 (label, summary, members) and 条目备注 (entry, remark).
 
     Cells are split on ``" | "`` so an entry name holding a bare ``|`` (e.g.
     ``金山文档|WPS云文档``) stays intact.
     """
     updated = ""
     prose: list[str] = []
-    rows: list[str] = []
-    in_table = False
+    rows: list[tuple[str, str]] = []
+    table: str | None = None
     for line in text.splitlines():
         stripped = line.strip()
-        if stripped == NOTE_CATEGORY_HEADING:
-            in_table = True
+        if stripped in (NOTE_CATEGORY_HEADING, NOTE_REMARK_HEADING):
+            table = stripped
             continue
-        if in_table and stripped.startswith("#"):
-            in_table = False
-        if in_table:
+        if table and stripped.startswith("#"):
+            table = None
+        if table:
             if stripped.startswith("|"):
-                rows.append(stripped)
+                rows.append((table, stripped))
             continue
         stamp = re.match(r"整理日期[:：]\s*(.+)", stripped)
         if stamp:
@@ -1304,9 +1350,15 @@ def parse_directory_note(text: str, rel_path: str) -> DirectoryNote:
             continue
         prose.append("### " + line[3:] if line.startswith("## ") else line)
     categories: list[tuple[str, str, tuple[str, ...]]] = []
-    for row in rows:
+    remarks: list[tuple[str, str]] = []
+    for heading, row in rows:
         cells = [cell.strip() for cell in row[1:-1].split(" | ")]
-        if len(cells) < 3 or set(cells[1]) <= set("-: ") or cells[0] == "分类":
+        if len(cells) < 2 or set(cells[1]) <= set("-: ") or cells[0] in ("分类", "条目"):
+            continue
+        if heading == NOTE_REMARK_HEADING:
+            remarks.append((cells[0].strip("`* "), cells[1]))
+            continue
+        if len(cells) < 3:
             continue
         members = re.findall(r"`([^`]+)`", cells[2]) or [
             part.strip() for part in re.split(r"[,，]", cells[2]) if part.strip()
@@ -1314,7 +1366,9 @@ def parse_directory_note(text: str, rel_path: str) -> DirectoryNote:
         label = cells[0].strip("*` ")
         if label and members:
             categories.append((label, cells[1], tuple(members)))
-    return DirectoryNote(rel_path, updated, "\n".join(prose).strip(), tuple(categories))
+    return DirectoryNote(
+        rel_path, updated, "\n".join(prose).strip(), tuple(categories), tuple(remarks)
+    )
 
 
 def load_directory_note(
@@ -1331,16 +1385,34 @@ def curated_labels(entries: list[tuple], note: DirectoryNote) -> dict[int, str]:
     """Map ``id(entry)`` to its curated label. A table member matches either an
     entry's directory name (checked first, so same-named entries can be split
     apart) or its display name."""
+    return match_tokens(
+        entries,
+        (
+            (member, label)
+            for label, _summary, members in note.categories
+            for member in members
+        ),
+    )
+
+
+def entry_remarks(entries: list[tuple], note: DirectoryNote) -> dict[int, str]:
+    """Map ``id(entry)`` to the remark from the note's 条目备注 table."""
+    return match_tokens(entries, note.remarks)
+
+
+def match_tokens(entries: list[tuple], pairs) -> dict[int, str]:
+    """Map ``id(entry)`` to the value paired with a matching token. A token
+    matches an entry's directory name (checked first, so same-named entries
+    can be told apart) or its display name."""
     by_dir: dict[str, str] = {}
     by_name: dict[str, str] = {}
-    for label, _summary, members in note.categories:
-        for member in members:
-            by_dir.setdefault(member, label)
-            by_name.setdefault(member, label)
+    for token, value in pairs:
+        by_dir.setdefault(token, value)
+        by_name.setdefault(token, value)
     return {
-        id(entry): label
+        id(entry): value
         for entry in entries
-        if (label := by_dir.get(entry[1]) or by_name.get(entry[0]))
+        if (value := by_dir.get(entry[1]) or by_name.get(entry[0]))
     }
 
 
@@ -1401,12 +1473,12 @@ def render_summary(
     note = load_directory_note(repo_root, platform, source)
     note_section = render_note_section(note, target_dir_rel)
     curated = curated_labels(entries, note) if note and note.categories else {}
-    if curated:
+    remarks = entry_remarks(entries, note) if note and note.remarks else {}
+    if note:
         known = {entry[0] for entry in entries} | {entry[1] for entry in entries}
-        stale = [
-            member for _label, _summary, members in note.categories for member in members
-            if member not in known
-        ]
+        tokens = {member for _label, _summary, members in note.categories for member in members}
+        tokens.update(token for token, _remark in note.remarks)
+        stale = sorted(token for token in tokens if token not in known)
         if stale:
             print(
                 f"WARNING: {note.rel_path} lists entries missing from "
@@ -1448,10 +1520,7 @@ def render_summary(
             lines = [f"### {label}", ""]
             if summary:
                 lines += [summary, ""]
-            lines += [
-                f"- **{escape_cell(entry[0])}** — {escape_cell(entry[4])}"
-                for entry in block
-            ]
+            lines += [nav_line(entry, remarks.get(id(entry))) for entry in block]
             scenario_blocks.append("\n".join(lines))
         automatic = [pair for pair in entry_scenarios if id(pair[0]) not in curated]
         if automatic:
@@ -1459,8 +1528,7 @@ def render_summary(
                 "\n".join(
                     ["### 自动归类（未列入 AI 分类表）", ""]
                     + [
-                        f"- **{escape_cell(entry[0])}** — {escape_cell(entry[4])}"
-                        f"〔{escape_cell(scen[0])}〕"
+                        f"{nav_line(entry, remarks.get(id(entry)))}〔{escape_cell(scen[0])}〕"
                         for entry, scen in automatic
                     ]
                 )
@@ -1475,8 +1543,7 @@ def render_summary(
         if not members:
             continue
         lines = [f"### {label}"]
-        for (name, _directory, _category, _file_count, description, _kw), _scen in members:
-            lines.append(f"- **{escape_cell(name)}** — {escape_cell(description)}")
+        lines += [nav_line(entry, remarks.get(id(entry))) for entry, _scen in members]
         scenario_blocks.append("\n".join(lines))
     scenario_section = "\n\n".join(scenario_blocks) if scenario_blocks else "暂无条目。"
 
@@ -1488,10 +1555,14 @@ def render_summary(
         # Registry-style sources (connectors) already carry the file name in
         # ``directory`` (``mcp.json#<id>``), so join against summary_dir.
         full_dir = rel_join(platform.root, source.summary_dir or source.target, directory)
+        # Folder links are relative to this SUMMARY.md, which sits in summary_dir.
+        prefix = "../" * len(
+            PurePosixPath(rel_join(platform.root, source.summary_dir or source.target)).parts
+        )
         rows.append(
-            f"| {escape_cell(name)} | `{escape_cell(full_dir)}` | "
+            f"| {escape_cell(name)} | {folder_cell(repo_root, full_dir, prefix)} | "
             f"{escape_cell(primary)} | {escape_cell(keywords)} | {file_count} | "
-            f"{escape_cell(description)} |"
+            f"{described(description, remarks.get(id(entry)))} |"
         )
     full_table = "\n".join(rows)
 
@@ -1586,11 +1657,13 @@ def commit_and_maybe_push(repo_root: Path, platform: PlatformSpec, timestamp: da
 
 
 def write_root_readme(repo_root: Path) -> bool:
+    """Bootstrap README.md when missing, then refresh the navigation overview
+    between the overview markers. Returns True when the file changed."""
     path = repo_root / "README.md"
-    if path.exists():
-        return False
-    return write_if_changed(
-        path,
+    changed = False
+    if not path.exists():
+        changed = write_if_changed(
+            path,
         """# AI Skills & Experts Archive
 
 归档本机各 AI 工具（Doubao、WorkBuddy、QwenWork、ChatGPT、XiaoyiWork）的 skills、experts 及插件市场内容，通过定时任务每日自动同步、提交并推送。
@@ -1614,15 +1687,12 @@ def write_root_readme(repo_root: Path) -> bool:
 - `change-logs/` — 每次同步的变更记录
 - `archive/deleted/` — 已删除内容归档
 
-## 平台索引
+## 导航概览
 
-| Platform | Directory | Index |
-| --- | --- | --- |
-| Doubao | `doubao/` | [README-doubao.md](README-doubao.md) |
-| WorkBuddy | `workbuddy/` | [README-workbuddy.md](README-workbuddy.md) |
-| QwenWork | `qwenwork/` | [README-qwenwork.md](README-qwenwork.md) |
-| ChatGPT | `chatgpt/` | [README-chatgpt.md](README-chatgpt.md) |
-| XiaoyiWork | `xiaoyiwork/` | [README-xiaoyiwork.md](README-xiaoyiwork.md) |
+每个条目的名称、所在文件夹和用途说明见各平台的「完整目录表」；按用途分类的导航和目录说明见各目录的 `SUMMARY.md`。下表由同步脚本自动刷新。
+
+<!-- overview:start -->
+<!-- overview:end -->
 
 ## 最近同步
 
@@ -1650,7 +1720,78 @@ Windows 计划任务每天 18:00 在 WSL 中运行各平台同步（范围互不
 powershell -File scripts/register-windows-task.ps1
 ```
 """,
-    )
+        )
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return changed
+    start = text.find(OVERVIEW_START)
+    end = text.find(OVERVIEW_END)
+    if start == -1 or end == -1 or end < start:
+        return changed
+    block = f"{OVERVIEW_START}\n{render_overview(repo_root, text)}\n{OVERVIEW_END}"
+    if text[start : end + len(OVERVIEW_END)] != block:
+        path.write_text(text[:start] + block + text[end + len(OVERVIEW_END) :], encoding="utf-8")
+        changed = True
+    return changed
+
+
+OVERVIEW_START = "<!-- overview:start -->"
+OVERVIEW_END = "<!-- overview:end -->"
+
+
+def render_overview(repo_root: Path, previous: str) -> str:
+    """Root README overview: one row per synced directory with its entry
+    count, main categories and links to its index files. ``previous`` is the
+    README text before this refresh; a row is carried over from it when its
+    directory cannot be read right now."""
+    rows = [
+        "| Platform | Directory | Entries | Main categories | Index |",
+        "| --- | --- | ---: | --- | --- |",
+    ]
+    for platform in PLATFORMS.values():
+        platform_root = repo_root / platform.root
+        if not platform_root.is_dir():
+            continue
+        cb_analysis = parse_cb_teams_analysis(
+            platform_root / "cb_teams_experts" / "plugins_analysis_company_analysis.md"
+        )
+        for source in platform.sources:
+            directory = f"`{rel_join(platform.root, source.summary_dir or source.target)}/`"
+            try:
+                entries = source_entries(platform_root, source, cb_analysis)
+                note = load_directory_note(repo_root, platform, source)
+                if note and note.categories:
+                    labels = Counter(curated_labels(entries, note).values())
+                else:
+                    labels = Counter()
+            except Exception:
+                # Another platform's sync may be mid-copy in a concurrent run;
+                # keep this directory's last rendered row instead of failing.
+                old = [line for line in previous.splitlines() if f"| {directory} |" in line]
+                if old:
+                    rows.append(old[0])
+                continue
+            if not entries:
+                continue
+            if labels:
+                main = " / ".join(label for label, _n in labels.most_common(5))
+                if len(labels) > 5:
+                    main += " 等"
+            else:
+                main = source.item_kind
+            summary_rel = rel_join(
+                platform.root, source.summary_dir or source.target, SUMMARY_FILENAME
+            )
+            links = [f"[完整目录表]({platform.readme}#{readme_anchor(platform, source)})"]
+            if path_from_rel(repo_root, summary_rel).is_file():
+                links.insert(0, f"[目录说明与分类导航]({link_url(summary_rel)})")
+            rows.append(
+                f"| {platform.title} | {directory} | {len(entries)} | {main} | "
+                + " · ".join(links)
+                + " |"
+            )
+    return "\n".join(rows)
 
 
 def sync_platform(args: argparse.Namespace) -> int:
@@ -1708,7 +1849,6 @@ def sync_platform(args: argparse.Namespace) -> int:
         docs_changed = False
         _readme_path, readme_changed = write_readme(platform, repo_root, latest_log)
         docs_changed = docs_changed or readme_changed
-        docs_changed = write_root_readme(repo_root) or docs_changed
         cb_analysis = parse_cb_teams_analysis(
             platform_root / "cb_teams_experts" / "plugins_analysis_company_analysis.md"
         )
@@ -1719,6 +1859,9 @@ def sync_platform(args: argparse.Namespace) -> int:
             result = write_summary_file(platform, repo_root, source, entries, sync_time)
             if result and result[1]:
                 docs_changed = True
+        # Last, so the overview can link to the SUMMARY files and the README
+        # section anchors written above.
+        docs_changed = write_root_readme(repo_root) or docs_changed
 
         if not changes.has_changes and not docs_changed:
             # Reached here via --refresh-docs with no source changes, and every
