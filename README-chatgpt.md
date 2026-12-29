@@ -8,7 +8,7 @@
 - 定时任务：`ChatgptSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：27
 - 当前索引文件数：785
-- 最近变更：[2026-12-28-202426](chatgpt/change-logs/2026-12-28-202426.md) - ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。
+- 最近变更：[2026-12-29-180003](chatgpt/change-logs/2026-12-29-180003.md) - ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。
 
 ## 数据来源
 
@@ -65,6 +65,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-29-180003 | [2026-12-29-180003](chatgpt/change-logs/2026-12-29-180003.md) | ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。 |
 | 2026-12-28-202426 | [2026-12-28-202426](chatgpt/change-logs/2026-12-28-202426.md) | ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。 |
 | 2026-12-25-180006 | [2026-12-25-180006](chatgpt/change-logs/2026-12-25-180006.md) | ChatGPT 本次同步新增 16 个文件、修改 0 个文件、删除 16 个文件。 新增条目：plugins/openai-curated-remote/audiogen/1.0.25。 移除条目已归档：plugins/openai-curated-remote/audiogen/1.0.24。 受影响范围：plugins/openai-curated... |
 | 2026-12-24-212135 | [2026-12-24-212135](chatgpt/change-logs/2026-12-24-212135.md) | ChatGPT 本次同步新增 67 个文件、修改 0 个文件、删除 67 个文件。 新增条目：plugins/openai-bundled/browser/26.1218.51550, plugins/openai-bundled/codex-app-tools/26.1218.51550, plugins/openai-bundled/compute... |
