@@ -25,9 +25,9 @@
 
 ### 查询与分类
 
-- 候选、主题查询只消费 `assets/fonts/font-curated-pool.json`；`font_key` 不是 CSS family。完整资源按需读catalogs/ 下的 `chinese.json`、`latin.json`、`multilingual.json`，以及 assets/fonts/ 下的 `font-cdn-manifest.json`、`web-font-manifest.json`，不复制目录。
+- 候选、主题查询只消费 `assets/fonts/font-curated-pool.json`；`font_key` 不是 CSS family。完整资源按需读同组平铺的 `chinese.json`、`latin.json`、`multilingual.json`、`font-cdn-manifest.json`、`web-font-manifest.json`，不复制目录。
 - 旧登记规模：中文／CJK 187、拉丁 874、多语种 500、推荐 157、平台 70 family。
-- `scripts/runtime/select_fonts.py` 仅查询候选、缺口与诊断；`scripts/runtime/resolve_font.py` 按通道解析精确身份、face 与资源状态。仅用已部署能力，不假定脚本或参数存在。`local_paths` 是预期位置，缓存缺失不等于目录损坏；未解析 ID 不得编造文件、URL、face 或授权。
+- `scripts/select_fonts.py` 仅查询候选、缺口与诊断；`scripts/resolve_font.py` 按通道解析精确身份、face 与资源状态。仅用已部署能力，不假定脚本或参数存在。`local_paths` 是预期位置，缓存缺失不等于目录损坏；未解析 ID 不得编造文件、URL、face 或授权。
 - 正向分类以候选池 `tags` 为准；`style_classification` 仅说明元数据整理、字样审核或证据不足，不是另一套标签或可用状态。补充判断须有明确描述，或相同文案、字号、无特效字样依据；新审核展示体先限主标题，不凭大字样开放正文。
 
 ### 许可与就绪状态

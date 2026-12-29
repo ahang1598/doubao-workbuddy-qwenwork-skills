@@ -36,7 +36,7 @@ For each content angle, include:
 - cultural or regulatory caution;
 - what needs official or user verification.
 
-Describe localization quality honestly: distinguish a machine draft, a bilingual meaning check, and native local review. Use detailed line-by-line checks only when the copy is claim-sensitive, safety-sensitive, or ready for publication.
+Describe localization quality honestly: distinguish a machine draft, a bilingual meaning check, and native local review. Use detailed line-by-line checks only when the copy is claim-sensitive, safety-sensitive, or ready for publication; for parallel language versions follow SKILL.md §4 Localization Gate.
 
 ## Do Not
 

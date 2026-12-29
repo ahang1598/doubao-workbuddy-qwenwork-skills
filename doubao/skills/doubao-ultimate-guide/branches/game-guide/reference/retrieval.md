@@ -52,10 +52,10 @@
 - 官方/权威：游戏官网、官方公告、Patch Notes、活动页、官方论坛、官方社区、客服 FAQ、发行商或平台公告。
 - 大型攻略站/媒体：游民星空、3DM、游侠网、17173、18183、九游、TapTap、IGN、GameSpot、Polygon、Eurogamer、PowerPyx、Game8、GameWith 等。
 - 玩家社区：小黑盒、NGA、贴吧、TapTap 社区、米游社或对应游戏官方社区、Steam 社区、Reddit、Discord/官方论坛、各游戏高活跃玩家论坛。
-- 视频/实机：B站、抖音、小红书、YouTube、Twitch/录播、玩家实机视频、直播切片。
+- 视频/实机：B站、抖音、YouTube、Twitch/录播、玩家实机视频、直播切片。
 - Wiki/数据库：官方 Wiki、Fandom、灰机 Wiki、BG Wiki、专项数据库、物品/地图/成就数据库、维护良好的社区百科。
 
-中文游戏或国内玩家生态强的游戏，优先补搜小黑盒、NGA、贴吧、TapTap、游民星空、3DM、游侠网、B站、抖音、小红书；海外或全球游戏优先补搜官方论坛、Steam 社区、Reddit、YouTube、Fandom/专项 Wiki、IGN/PowerPyx/Game8 等。不同游戏有自己的核心社区，按实际玩家聚集地调整，不用机械搜完整清单。
+中文游戏或国内玩家生态强的游戏，优先补搜小黑盒、NGA、贴吧、TapTap、游民星空、3DM、游侠网、B站、抖音；海外或全球游戏优先补搜官方论坛、Steam 社区、Reddit、YouTube、Fandom/专项 Wiki、IGN/PowerPyx/Game8 等。不同游戏有自己的核心社区，按实际玩家聚集地调整，不用机械搜完整清单。
 
 候选攻略池最低要求：
 - 稳定低争议事实：至少 `1 个高可信/数据库来源 + 1 个实际攻略或实机来源`。

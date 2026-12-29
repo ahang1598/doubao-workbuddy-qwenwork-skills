@@ -1,6 +1,6 @@
 # Generated platform demos
 
-These are independent image-model generations for the same `Website Skill / 快速建站` brief. Each one was regenerated for its platform surface rather than being resized from the Xiaohongshu image.
+These are independent image-model generations for the same `Website Skill / 快速建站` brief. Each one was regenerated for its platform surface rather than being resized from a single source image.
 
 ![Generated platform demos](./generated-platform-contact-sheet.jpg)
 

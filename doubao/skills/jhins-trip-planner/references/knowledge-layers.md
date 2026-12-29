@@ -97,7 +97,7 @@ When Local Knowledge cannot be verified, output a search advisory card instead o
 ```
 ### 🔍 [类别] 搜索建议
 
-**平台：** [最适合的搜索平台，如携程/大众点评/小红书]
+**平台：** [最适合的搜索平台，如携程/大众点评]
 **关键词：** [具体搜索词]
 **筛选条件：**
 - [条件1，如：评分4.5+]

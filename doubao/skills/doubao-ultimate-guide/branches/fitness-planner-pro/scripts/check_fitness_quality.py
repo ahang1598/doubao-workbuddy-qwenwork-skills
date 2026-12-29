@@ -300,7 +300,7 @@ def main() -> int:
     )
     real_visual_assets = real_image_count + real_bookmark_hits
     is_xml = args.xml or args.file.suffix.lower() == ".xml" or has(r"<title>|<callout|<bookmark", text)
-    domestic_hits = count(r"bilibili|b23\.tv|哔哩哔哩|B站|小红书|xiaohongshu|xhslink|中国居民膳食指南|中国营养学会|疾控", text)
+    domestic_hits = count(r"bilibili|b23\.tv|哔哩哔哩|B站|社媒平台|中国居民膳食指南|中国营养学会|疾控", text)
     core_action_hits = count(r"核心动作|动作库|动作要点|起始姿势|执行路径|常见错误|目标肌群", text)
     adherence_hits = count(r"漏练|低动力|坚持|没动力|吃超|补救|最低完成|常见问题|Q&A|FAQ|酸痛|器械被占|平台期|忘记打卡|连续漏|应酬|出差", text)
     explanation_hits = count(r"为什么|因为|目的|作用|优先|不建议|避免|为了|核心抓手|关键|服务|取舍|更适合|不适合", text)
@@ -543,7 +543,7 @@ def main() -> int:
         failures.append("Learning resources appear fewer than the covered core actions")
 
     if (training_hits >= 8 or diet_hits >= 8) and media_promises >= 1 and domestic_hits == 0:
-        warnings.append("No domestic Chinese learning/resource source detected; prefer Bilibili/Xiaohongshu or Chinese authoritative sources when available")
+        warnings.append("No domestic Chinese learning/resource source detected; prefer Bilibili/Chinese authoritative sources when available")
 
     if is_xml and (training_hits >= 8 or diet_hits >= 8 or plan_hits >= 5):
         if real_image_count == 0 and real_bookmark_hits < 3:

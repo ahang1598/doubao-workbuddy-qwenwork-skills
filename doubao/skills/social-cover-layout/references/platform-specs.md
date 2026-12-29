@@ -12,13 +12,13 @@ The `source_status` values are explicit:
 
 | Platform | Surface | Ratio | Recommended canvas | Source status | Layout profile |
 | --- | --- | --- | --- | --- | --- |
-| Xiaohongshu | note cover | 3:4 | 1080×1440 | working-default | `headline-first`, short Chinese title, strong first-screen subject |
+| Other (generic) | note cover | 3:4 | 1080×1440 | working-default | `headline-first`, short Chinese title, strong first-screen subject |
 | X/Twitter | organic post image | 16:9 or 1:1 | 1200×675 or 1200×1200 | verified-official | one-second comprehension, no X UI |
 | X/Twitter | image ad | 1.91:1, 1:1, 4:5, 2:3, 16:9, 9:16 | 1200×628, 1200×1200, 1440×1800, 1080×1620, 1920×1080, 1080×1920 | verified-official | choose one ad placement before composing |
 | YouTube | video thumbnail | 16:9 | 3840×2160; 1280×720 fallback | verified-official | very short title, largest subject, high contrast |
 | YouTube | Shorts frame | 9:16 | video frame, no custom-thumbnail claim | verified-official | center-safe title; do not promise an uploadable custom thumbnail |
 | Bilibili | video cover | 16:9 | 1280×720 working canvas | surface-dependent | keep bottom metadata band quiet; keep top-right safe |
-| WeChat | article cover | about 21:9 | 900×383 working canvas | working-default | wide editorial band; never stretch XHS |
+| WeChat | article cover | about 21:9 | 900×383 working canvas | working-default | wide editorial band; recompose rather than stretching a vertical cover |
 | WeChat | share card | 1:1 | 900×900 working canvas | working-default | square proof card; title and subject centered in the safe area |
 | Instagram | feed post | 1.91:1–3:4 | 1080×1350 default | verified-official | keep text inside feed-safe center; 4:5 is the practical default |
 | Instagram | Reel cover | 9:16 | 1080×1920 | verified-official | center-safe title because profile/grid crops can differ |
@@ -36,13 +36,13 @@ The `source_status` values are explicit:
 - **Instagram:** Meta documents a width up to 1080 and a supported range from 1.91:1 to 3:4 for feed images. Reels promotion is a separate full-screen 9:16 surface.
 - **LinkedIn:** LinkedIn documents 1200×627 for website sharing previews and 2000×600 as the optimal article-cover size. Ads have additional square and 4:5 variants.
 - **TikTok:** TikTok's current image-ad documentation includes 720×1280 vertical creatives; the organic product is primarily video-first, so this Skill treats 9:16 as a video-cover default rather than claiming a universal static-post rule.
-- **Xiaohongshu and WeChat:** no stable public first-party note-cover/share-card specification was verified for this test. The defaults above are intentionally labeled `working-default`; re-check the current uploader or campaign surface before publishing. Xiaohongshu's public open-platform product-image documentation does show 1:1 and 3:4 image variants, but that is not the same as a universal note-cover guarantee.
+- **Generic note covers and WeChat:** the 3:4 note-cover canvas is a design default, not a platform specification. WeChat defaults remain labeled `working-default`; re-check the current uploader or campaign surface before publishing.
 
 ## Safe-area rules used in tests
 
 - Keep the primary title inside the central 80% of width unless a platform-specific profile says otherwise.
 - For 9:16 video-like surfaces, keep title and face/product proof away from the bottom 18% and top 10%.
-- For wide cards, use one horizontal reading band and do not stack an XHS-style vertical title block into the crop.
+- For wide cards, use one horizontal reading band and do not stack a dense vertical title block into the crop.
 - For RTL scripts, reserve the reading-safe side after text shaping; do not mirror a finished LTR composition.
 - For every platform, test the image at a small preview size before delivery. Technical compliance does not guarantee thumbnail readability.
 
@@ -55,5 +55,4 @@ The `source_status` values are explicit:
 - LinkedIn website sharing: https://www.linkedin.com/help/linkedin/answer/a521928/making-your-website-shareable-on-linkedin?lang=en
 - LinkedIn single-image ads: https://www.linkedin.com/help/lms/answer/a426534
 - Bilibili creator training cover guidance: https://activity.hdslb.com/blackboard/static/20220506/c74857cd3d199e15a1fbada58d8a9a44/PSTScCKhoW.pdf
-- Xiaohongshu open-platform product images: https://school.xiaohongshu.com/en/open/product/create-spl.html
 - TikTok image and carousel ad playbook: https://ads.tiktok.com/business/library/Image_Ads_Carousel_Ads_Playbook.pdf

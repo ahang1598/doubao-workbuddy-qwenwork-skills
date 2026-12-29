@@ -20,7 +20,6 @@ Define the canonical set of travel information sources used for research, cross-
 | 马蜂窝 (Mafengwo) | Destination guides, user itineraries, attraction tips | mafengwo.cn | Strong community reviews; good for off-beaten-path insights |
 | 携程 (Ctrip / Trip.com) | Hotel booking, flight/train prices, package tours | ctrip.com / trip.com | Price data is real-time; reliable for transport and hotel pricing |
 | 去哪儿 (Qunar) | Price comparison for flights, hotels, trains | qunar.com | Good for budget comparison; cross-check with Ctrip |
-| 小红书 (Xiaohongshu / RED) | Local tips, food recommendations, hidden gems, specialties | xiaohongshu.com | User-generated; verify popularity claims with a second source |
 | 大众点评 (Dianping) | Restaurant ratings, local shops, services | dianping.com | China's Yelp — strong for dining and local business verification |
 | 飞猪 (Fliggy) | Flights, hotels, travel packages | fliggy.com | Alibaba ecosystem; good for domestic China deals |
 | 12306 | China rail schedules and tickets | 12306.cn | Official and authoritative for all China rail |
@@ -28,7 +27,7 @@ Define the canonical set of travel information sources used for research, cross-
 
 ### Login-Wall Fallback (Search Aggregators)
 
-Travel platforms — Chinese (Dianping, Ctrip, Mafengwo, Xiaohongshu, Amap) **and international (Booking.com, TripAdvisor, Google Maps, Tabelog)** — routinely gate their result pages behind a **login wall / 302 redirect / blank response / captcha / cookie-consent wall / rate-limit / geo-block** for anonymous fetches. The rule keys on the **failure mode**, not the brand — the platforms named here are examples, not an exhaustive list. When it happens, do **not** treat it as "no data" — climb the channel ladder below before degrading.
+Travel platforms — Chinese (Dianping, Ctrip, Mafengwo, Amap) **and international (Booking.com, TripAdvisor, Google Maps, Tabelog)** — routinely gate their result pages behind a **login wall / 302 redirect / blank response / captcha / cookie-consent wall / rate-limit / geo-block** for anonymous fetches. The rule keys on the **failure mode**, not the brand — the platforms named here are examples, not an exhaustive list. When it happens, do **not** treat it as "no data" — climb the channel ladder below before degrading.
 
 **Channel ladder — try in order; use the most capable rung the environment offers, fall through on failure.** The skill names *capabilities*, not specific tools — a runtime missing a rung simply skips to the next. A failure on one rung is a signal to climb, **not** to degrade to an advisory card.
 
@@ -102,9 +101,9 @@ Output a Case-B restaurant **with a visible tier qualifier**: `（经聚合器�
 | Train schedules (Japan) | Navitime / Jorudan | Google Maps |
 | Train schedules (Europe) | National rail site | Trainline / Rome2Rio |
 | Hotel pricing and reviews | Booking.com / Ctrip / Trip.com | TripAdvisor / Google Maps / Agoda |
-| Restaurant recommendations | Dianping (China) / Tabelog (Japan) / TripAdvisor (intl) | 小红书 / Google Maps |
+| Restaurant recommendations | Dianping (China) / Tabelog (Japan) / TripAdvisor (intl) | Google Maps |
 | Any platform login-walled / blocked (302 / blank / captcha / consent wall) | See §Login-Wall Fallback (canonical channel order) | — |
-| Local specialties | 马蜂窝 / 小红书 | Dianping / TripAdvisor / Lonely Planet |
+| Local specialties | 马蜂窝 | Dianping / TripAdvisor / Lonely Planet |
 | Attraction info and tickets | Official site / Klook | 马蜂窝 / TripAdvisor |
 | Visa and entry | Embassy / government site | Travel forum cross-check |
 | Weather | Weather service for the destination | Seasonal averages from Lonely Planet / travel guides |

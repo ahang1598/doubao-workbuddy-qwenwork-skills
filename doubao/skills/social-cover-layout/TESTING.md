@@ -46,7 +46,7 @@ Change one visual variable at a time. A template-composited preview is not evide
 
 ## Cross-platform test case
 
-See [`PLATFORM_TEST_REPORT.md`](./PLATFORM_TEST_REPORT.md) for the `Website Skill / 快速建站` test across Xiaohongshu, X, YouTube, WeChat, Instagram, LinkedIn, and TikTok. The rendered demo assets are published under [`demo/technical-platform-tests/`](./demo/technical-platform-tests/); the deterministic browser harness remains under `output/platform-tests/` and is intentionally ignored from the package.
+See [`PLATFORM_TEST_REPORT.md`](./PLATFORM_TEST_REPORT.md) for the `Website Skill / 快速建站` test across X, YouTube, WeChat, Instagram, LinkedIn, and TikTok. The rendered demo assets are published under [`demo/technical-platform-tests/`](./demo/technical-platform-tests/); the deterministic browser harness remains under `output/platform-tests/` and is intentionally ignored from the package.
 
 ## Multilingual regression matrix
 

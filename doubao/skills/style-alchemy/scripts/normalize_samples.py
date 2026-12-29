@@ -282,7 +282,7 @@ def main() -> int:
     ap.add_argument("input_dir", type=Path, help="原始素材目录")
     ap.add_argument("--out", type=Path, default=None, help="输出目录（默认: <input>/../samples_normalized）")
     ap.add_argument("--author", default="未知", help="作者/账号名（统一应用到所有样本）")
-    ap.add_argument("--platform", default="未知", help="平台名（公众号/知乎/小红书/Twitter/X/博客/学术/个人散文/新闻媒体/其他）")
+    ap.add_argument("--platform", default="未知", help="平台名（公众号/知乎/Twitter/X/博客/学术/个人散文/新闻媒体/其他）")
     args = ap.parse_args()
 
     input_dir: Path = args.input_dir

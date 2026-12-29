@@ -253,7 +253,7 @@ scene_extras:
     debate_posture: 引战 | 调和 | 中立
     formatting: { bold_heavy: true, uses_lists: true }
   
-  小红书:
+  社交短帖:
     emoji_density: high
     emoji_typical: [✨, 💡, 🔥]
     tag_strategy: 文末密集
@@ -305,7 +305,7 @@ tunables:                # 生成的写作 skill 会暴露给用户调节
   
   emoji_enable:
     default: false
-    description: 是否使用 emoji（小红书风格档案默认 true）
+    description: 是否使用 emoji（社交短帖如有稳定的 emoji 用法，可设为 true）
   
   length_target:
     default: 2000

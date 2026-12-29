@@ -1,7 +1,7 @@
 # Social Cover Layout
 
 > **Platform-aware social cover Skill for AI Agents**  
-> An open-source Agent Skill that turns a finished content brief into an original, platform-adapted cover plan or generated cover for Xiaohongshu, X/Twitter, YouTube, WeChat, Instagram, LinkedIn, TikTok, and other media surfaces.
+> An open-source Agent Skill that turns a finished content brief into an original, platform-adapted cover plan or generated cover for X/Twitter, YouTube, WeChat, Instagram, LinkedIn, TikTok, and other media surfaces.
 >
 > Created and maintained by **Chuluu**.
 
@@ -28,8 +28,8 @@ Install the folder into a compatible Agent Skills directory, or point your agent
 Invoke:
 
 ```text
-Use $social-cover-layout to turn this finished Xiaohongshu brief into a 3:4 cover.
-Platform: Xiaohongshu.
+Use $social-cover-layout to turn this finished note brief into a 3:4 cover.
+Platform: other. Surface: note-cover.
 Topic: Content Creation Skill.
 Title: 内容创作 Skill / 写笔记还能做封面。
 Visual subject: a person, laptop, note card, and cover card.
@@ -68,7 +68,7 @@ See the full [Demo Gallery](./demo/README.md).
 
 | Output | What It Contains |
 |---|---|
-| Platform route | Surface, ratio, safe area, and thumbnail priority for Xiaohongshu, X/Twitter, YouTube, WeChat, Bilibili, or another media surface. |
+| Platform route | Surface, ratio, safe area, and thumbnail priority for X/Twitter, YouTube, WeChat, Bilibili, or another media surface. |
 | Visual route | `headline-first`, `proof-first`, or `bridge-hybrid` inside one `adaptive-composite` system. |
 | Title system | Semantic line breaks, two-group maximum, keyword color emphasis, stable baselines, and no accidental single-character drops. |
 | Layer system | Background, type-and-proof, and foreground layers with explainable person/type/object overlap. |
@@ -82,7 +82,7 @@ See the full [Demo Gallery](./demo/README.md).
 
 | Scenario | Typical Request |
 |---|---|
-| Xiaohongshu note cover | "Use the note brief to make a 3:4 cover with a bold result promise." |
+| Generic note cover | "Use the note brief to make a 3:4 cover with a bold result promise." |
 | X/Twitter post image | "Adapt this idea into a square or horizontal social card with one-second comprehension." |
 | YouTube thumbnail | "Make a 16:9 thumbnail with a shorter title, larger subject, and stronger contrast." |
 | Instagram feed / Reel cover | "Use 4:5 for feed or 9:16 for Reels, keeping the title in the center-safe area." |
@@ -146,7 +146,7 @@ direction: "ltr | rtl | auto"
 text_mode: "controlled-typeset | model-rendered | hybrid"
 font_preferences: []
 break_policy: "locale-default"
-platform: "xiaohongshu | x | youtube | wechat | bilibili | instagram | linkedin | tiktok | other"
+platform: "x | youtube | wechat | bilibili | instagram | linkedin | tiktok | other"
 surface: "note-cover | post-image | thumbnail | shorts-frame | video-cover | reel-cover | article-cover | share-card | profile-cover | image-ad"
 ratio: ""
 layout_family: "vertical | wide | square | auto"

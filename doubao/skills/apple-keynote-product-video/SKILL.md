@@ -20,7 +20,7 @@ Ask the customer to provide these three minimum inputs:
 Then offer these optional inputs:
 
 - 视频时长：6–8 秒、10–15 秒或 20–30 秒
-- 画面比例与平台：16:9、9:16 or 1:1; Douyin, Xiaohongshu, Tmall, JD, website, launch event
+- 画面比例与平台：16:9、9:16 or 1:1; Douyin, Tmall, JD, website, launch event
 - 产品材质、颜色、结构和需要重点展示的细节
 - 目标人群与使用场景
 - 需要出现的品牌文案、价格、活动信息或 official slogan

@@ -98,7 +98,7 @@
 - 生成或编辑图片逐字使用素材记录中准出的最终 HTTP(S) 短链。原结果可用则保留原链；真实处理产生新文件才使用回填结果链，不为插入 HTML 下载重传、复制换链。
 - 素材项、采用版本及消费者记录按 [quality.md](quality.md) 维护；仅使用真实记录中的就绪版本，不凭记忆、旧 Prompt 或预览地址猜测。
 - 最终图片引用须为核验有效的 HTTP(S) 地址，覆盖 `img src`、`srcset` 每项、实际生效的 CSS 背景／蒙版（含外部样式、伪元素）、SVG `image href`／`xlink:href`。禁止本地、相对路径、`file://`、位图 `data:`、Base64、Blob、临时预览或占位 URL；用户资产缺有效链接时先取得并核验，不假装上传。
-- 自包含静态 SVG 是唯一数据地址例外：由 [inline-svg-assets.py](../scripts/runtime/inline-svg-assets.py) 生成百分号编码的 `data:image/svg+xml,`，可用于 `src`、`href` 或 CSS 背景／蒙版，不用于 `srcset`。SVG 不含外部图像、字体、样式、脚本或动态引用；来源与消费者仍须核对，需要节点可编辑时使用内嵌 SVG DOM。检查器的结构验证不替代来源核验与实际渲染。
+- 自包含静态 SVG 是唯一数据地址例外：由 [inline-svg-assets.py](../scripts/inline-svg-assets.py) 生成百分号编码的 `data:image/svg+xml,`，可用于 `src`、`href` 或 CSS 背景／蒙版，不用于 `srcset`。SVG 不含外部图像、字体、样式、脚本或动态引用；来源与消费者仍须核对，需要节点可编辑时使用内嵌 SVG DOM。检查器的结构验证不替代来源核验与实际渲染。
 - 同资产消费者复用同链；替换时按真实资产与授权范围同步记录、全部相关引用并重预览，不因同 URL 就无差别替换。可访问仍须核身份、用途、版本、尺寸、清晰度与 Alpha。
 
 ### 透明素材与混合模式

@@ -1,9 +1,8 @@
 ---
 name: doubao-social-marketing-design
-description: 用于小红书、公众号、朋友圈、抖音等平台封面、营销配图、轮播套图与连续长图的创建和编辑。支持逐页规划、系列一致性、多平台适配及可编辑文字，包含澄清、素材管理、design-cli 与整套交付校验。
+description: 用于图文笔记、公众号、朋友圈、抖音等发布场景的单张封面与营销配图、社媒套图／轮播、社媒连续长图的创作、既有源编辑、复刻、系列延展与多平台适配；支持逐页规划与系列一致性，交付完整图片或可编辑 HTML。
 ---
-
-# 社媒营销设计
+# doubao-social-marketing-design
 
 ## 最高优先级：图像结果直接交付
 
@@ -47,10 +46,10 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 
 | 产物类型 | 默认路线 |
 |---|---|
-| 需要生成视觉素材并配合文字排版的通知、公告、邀请或名单；信息文字主导的喜报／捷报／非分析型成果战报 | pure-image |
-| 节庆贺图、视觉主导的喜报／捷报／简短成果战报、普通海报、单张社媒封面 | pure-image |
+| 普通海报、单张社媒封面 | pure-image |
 | 社媒套图／轮播 | pure-image |
-| 社媒连续长图 | image-coding |
+| 连续长图 | image-coding |
+| 其他确定性代码图形／功能表达 | pure-coding |
 
 ### 纯图生产与产物区分
 
@@ -59,6 +58,14 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 横版手抄报按 **1.414∶1**（宽∶高）生成；用户明确指定其他尺寸时采用指定尺寸。
 
 “导出 PNG”仅指定输出格式；“用 AI 做”本身未指定生产方式。字数、素材现成和实现便利不单独决定路线。套图按页独立阅读，长图连续阅读；系统按交付职责成立，不按图片数量成立，多张表情不自动扩为手册，独立 IP 不强制附带 Logo。
+
+### 包装、品牌应用与 A+ 按成品归类
+
+- 独立效果图、商品场景、应用展示图及独立 A+ 视觉模块：pure-image。
+- 普通宣传海报：沿海报职责；分析模块：沿数据任务。
+- 连续详情／A+ 长页：默认 image-coding。
+- 包装多面信息排版、应用规范展示等结构化交付：默认 image-coding。
+- 刀模、制造文件、交互功能：核验真实规格与能力，不以效果图替代。名片、折页、画册等明确职责不被“品牌应用”改道。
 
 ## 交付环境与画布
 
@@ -75,6 +82,8 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 
 ## 按需读取地图
 
+先读本入口裁定路线，再集中读取当前阶段已知必需的共用、题材、生产与交付规范；上下文已有完整有效内容时复用，不无故重读。依赖用户确认、资源选择或新增范围的文件待条件明确后补读，不全库加载；模板仍按检索结果只完整读取所选正文及必要依赖。
+
 | 类别／触发 | 文件与职责 |
 |---|---|
 | 共用：实际制作 | [common](references/common.md)：需求与 Brief 适用范围、事实与扩写、澄清、创意构图、身份母版 |
@@ -84,8 +93,6 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 | 品牌、促销、活动宣传、人物／艺术海报及对应 Banner、单张社媒封面 | [poster](references/poster.md)：以形象、主题吸引或宣传表达为主 |
 | 社媒套图／轮播 | [social-carousel](references/social-carousel.md) |
 | 社媒连续长图 | [social-long](references/social-long.md) |
-| 信息图、关系图与流程图 | [信息图与图解规范](references/infographic.md) |
-| 筛选、比较、趋势、多图表分析为主要任务 | 按需读取信息图与图解规范中的[内容结构](references/infographic.md#content-structure)、[图表表达](references/infographic.md#chart-expression)，只取相关数据条款 |
 | 图像生成／编辑、完整位图、拼接 | [produce-image](references/produce-image.md) |
 | 混合路线 | [produce-hybrid](references/produce-hybrid.md)：KV、封面、素材与组装前置 |
 | 纯代码及所有 HTML 实现 | [produce-code](references/produce-code.md)：固定画布、原生层、完整源 |
@@ -93,48 +100,6 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 | HTML 新建／整体重做；局改受影响项 | [templates](references/templates.md)：发布资源比较、完整读取与采用 |
 | 发布平台、版位、裁切约束 | [platforms](references/platforms.md)：尺寸、安全区及内部旧基准 |
 | 使用对应图像模型 | [model-adapters](references/model-adapters.md)：实际输入适配，不改变权限 |
-
-## 垂类设计参考
-
-以下资料用于本品类的构图、内容与视觉表达。工具调用、澄清、批准、Brief 适用范围与交付单元统一执行本入口及其上表所列生产协议。
-
-长图首屏默认由图像模型把背景、主角、获准主标题及短引导一体设计，HTML 负责后续正文、规则、比较、行动区。用户要求标题可编辑时，把该文字排除出图像 Prompt，保留同样的主视觉关系，由 DOM 实现；不要整张 Hero 生完又盖一遍标题，也不要拿获批 Hero 当装饰后换成平庸无字底＋全原生排字。后续正文图不能冒充 Hero。素材职责须在首次图像调用前写清。
-
-封面在真实信息流缩略尺度判断：先看出主题和钩子，再看主体和辅助信息。拼图突出一张主照片，辅图证明不同信息；装饰只承担连接、标记或节奏，不默认胶囊、爆炸贴、贴纸、话题和促销标签全加。品牌专业温和时，字体、留白和主体比例要体现该气质，不能套所有“网感”装饰。
-
-知识内页的细节深度来自定义、关系、例子、流程或条件；每页至少回答一个实际问题，准确文案完整展开。涉及结构、操作、流程或比较时，两条图像路线都先读[解释性图像规则](references/style/shared/composition-principles.md#explanatory-visuals)，区分识别图与解释图，先定可见关系再定素材和容器；不要用主题小图替代本页承诺的解释。同一套用稳定的标题／页码与视觉母题，内部结构服从内容：流程画路径，比较用同维度对照，清单按组扫描；不十页都用同一等权卡片表。
-
-视觉机制尚未锁定的新建／整体重做，或用户明确要求更有创意、减少模板感、增强视觉冲击时，先读[创意概念生成系统](references/style/shared/creative-concept-system.md)：在内部形成机制不同的候选，通常收敛为一个主创意再进入构图门禁；仅适用长图 KV 确认时可保留 1–2 个完整候选，各自通过构图门禁，确认后收敛为一个正式方向；用户已锁定概念、严格复刻、尺寸适配和局部编辑不重新发散。需要强展示体、书法／手写／像素字、跨语种搭配、参考字形继承或标题特效时，再读[字体视觉选型与搭配](references/style/coding/font-selection.md)；普通中性排版直接从[字体推荐入口](references/rendering/font-recommendation-list.md)选择即可，pure-image 只借用可见字形与搭配判断。
-
-仅 ai-coding 连续长图的新建与整体重做保留 [KV 确认](references/workflow/visual-kv-clarification.md)，待确认单独记录，不算整图完成。首屏与正文职责见 [长图 Spec](references/style/coding/social-long-image-spec.md)，可编辑轮播见 [套图 Spec](references/style/coding/social-carousel-spec.md)；[Social Visual](references/style/coding/social-visual-system.md) 按任务查章节，不全文加载。Brief 按载体读 [完成范例](example/quality-briefs.md)；可编辑套图首次规划参照 [完整教学范例](example/quality-briefs.md#editable-carousel-full-example) 的决策精度，不复制其内容、配色或通过状态。
-
-平台命中后只读一个平台文件：[小红书](references/style/pure-image/media-xiaohongshu.md)、[公众号](references/style/pure-image/media-wechat-official.md)、[朋友圈](references/style/pure-image/media-wechat-moments.md)、[抖音](references/style/pure-image/media-douyin.md)、[快手](references/style/pure-image/media-kuaishou.md)、[B 站](references/style/pure-image/media-bilibili.md)、[H5](references/style/pure-image/media-h5.md)或[横向 Banner](references/style/pure-image/media-banner.md)。`pure-image` 读取平台视觉规则与纯图补充；`ai-coding` 只读取文件内 `platform-visual-rules` 区段的视觉特征、参考转译、可见文案与红线，遇到其他路线章节即停止，生产顺序仍服从本路线。小红书两条路线共用一个平台文件，`ai-coding` 还读其中的[可编辑平台补充](references/style/pure-image/media-xiaohongshu.md#editable-platform-rules)，避免把纯图生产步骤带入 HTML 路线。
-
-只要实际调用图像模型，无论最终路线是 pure-image 还是 ai-coding，均在品类／平台规则和图片职责确定后，读取实际模型对应的 [4.5／5.0 Flash](references/style/image-models/model-4.5&5.0flash.md) 或 [5.0 Pro](references/style/image-models/model-5.0-pro.md) 改写文件；一次只读一个。模型文件只调整 Prompt 表达，不能重选路线、构图、页链、文字归属或身份边界。
-
-## 主动补写文案：纯图与 AI + Coding 共用
-
-用户文案是内容依据和创作起点。只有主题、主标题或零散要点时，执行者按传播目标、受众与平台主动补写有作用的标题、副标题、说明、标签、图注、步骤、过渡和行动引导，直接推进设计，不等待额外授权或回复“继续”。内容已充分时收敛，不为填空、凑页或套模板堆字。详细边界见[内容创作与事实边界](references/workflow/brief-contract.md#内容创作与事实边界)。
-
-用户明确“仅用原文／不要加字／无字”或限定局部修改时遵守范围；保留锁定原文与核心含义，真实身份、价格、日期、功效、数据、联系方式及业务承诺须有来源。单纯提供一段文案不等于禁止补写。补写范围是本次作品所需文案，独立发布帖正文、话题文案仍按用户所需交付范围处理。
-
-新增文字先逐字写入同一 Brief，标“本次创作文案”（`agent_generated`），记录补写作用、页次／位置、次数、换行与图内／原生归属；用户原文与本次创作进入同一准确清单，复查图文容量后冻结。
-
-- **pure-image**：封面和内页都先补齐有用文字，再编译整张图片 Prompt；模型只渲染当前准确清单，不临场扩写，也不把内容缺口推给用户。
-- **ai-coding**：Hero 图内文字、后续正文、标签和行动区均适用主动补写。按已选职责把同一 Brief 的文字分别交给图像 Prompt 或原生 DOM；无字素材要求只约束该素材，不禁止为最终作品撰写文案，同一文字不在两处重复覆盖。
-- **发现缺口**：编译 Prompt 或 HTML 时返回同一 Brief 补写，复查受影响的图文关系并同步消费者；“只用清单内文字”约束执行版本，不禁止设计阶段完善内容。用户已确认的文字、KV 范围及局部改稿边界继续保留。
-
-| 真实数据分析报表 | pure-coding | 原生数据图形；普通知识卡不据此改道 |
-
-套图逐页独立阅读，长图连续滚动；图片多、正文多、信息清晰都不是纯 Coding 的理由。单张封面不加载套图 Spec，轮播不能只交封面。做图不包含发布和投放。
-
-可编辑套图先规划整套，但首图确认前仅制作首图，不生产内页专属素材或内页 HTML。确认对象是已真实渲染并展示的当前首图，不是抽象风格或候选 KV；首图修改后需重新展示并确认，详见[套图首图确认门禁](references/style/coding/social-carousel-spec.md#封面确认门禁)。
-
-封面在真实信息流缩略尺度判断：先看出主题和钩子，再看主体和辅助信息。拼图突出一张主照片，辅图证明不同信息；装饰只承担连接、标记或节奏，不默认胶囊、爆炸贴、贴纸、话题和促销标签全加。品牌专业温和时，字体、留白和主体比例要体现该气质，不能套所有“网感”装饰。
-
-新建、整体重做和参考驱动重建必须先按[逐层构图选择门禁](references/style/shared/composition-principles.md#选择顺序)：按顺序锁定产物形态、每个实际单元的唯一主构图、按需辅助构图、整套结构与页链、阅读动线、主次视觉、真实光影、文字版式、色彩、材质与载体尺寸。每个候选内部的上一层仍有并列方案时，不得编译该候选 Prompt。仅适用长图 KV 时允许候选之间保留差异并分别生成 KV；该长图的正式素材清单和 HTML 必须等当前版本确认、正式方向唯一后再开始。无 KV 路线在生产前直接收敛；不适用项明确写“无／不适用”。局部编辑只重开受影响层及其下游。
-
-<a id="执行与交付"></a>
 
 ## 必要生产顺序
 
@@ -152,6 +117,8 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 
 混合新建／整体重做须有承担实际视觉职责并绑定成品的生成／编辑素材。通知、公告、邀请、喜报／捷报／成果战报、节庆贺图已有合适真实底图且无需新图时允许直接复用；局部改字、间距不生成无关图。素材现成不将混合新建降为纯代码；用户禁用图像能力与必需生产冲突时，停止依赖并说明。
 
+模板只消费自包含发布 manifest、所选正文及必要依赖；HTML 新建／整体重做在真实内容明确后、Brief 冻结前比较。候选资源、本地脚本测试不证明在线部署或生产验证通过。
+
 ## 批准触发与执行门禁
 
 - **混合 KV**：仅新建或整体重做电商详情页、社媒长图。完整候选 Brief 后，生成 **1–2 张1920×1080横版真实 KV**，展示并取得当前版本明确批准，再冻结采用方向。方向已锁定仍生成1张并批准。“直接开始”、普通参考、旧版本批准不批准新版本；续做仅在真实设计、版本、范围与确认依据可核验匹配时复用。
@@ -165,6 +132,22 @@ description: 用于小红书、公众号、朋友圈、抖音等平台封面、�
 - **成功图像逐项展示。** 母版、KV、候选、草稿、中间结果及有质量问题的图像均先展示真实结果，不等修好再展示。混合路线未准出的素材暂不组装；路径和文字描述不代替图像呈现。
 - **按依赖推进。** 串行步骤等当前结果展示成功并满足采用条件后继续；并行仅用于输入已锁定、相互独立的固定批次，逐项展示后汇合，不引用未来结果。归档不作为展示或素材准出的前置。
 - **批准条件沿用入口。** 工具成功、展示和内部检查不代替用户批准，也不额外增加通用确认环节。获准修改后的新结果仍履行原有展示与批准条件。
+
+## 脚本与资源入口
+
+按当前任务调用，不全量运行。脚本提供查询、处理或检查结果，不替代路线裁决、真实展示与交付。
+
+| 任务 | 入口与边界 |
+|---|---|
+| 模板查询 | `scripts/query-template-library.py`；按 templates 执行 match、describe、read，消费发布索引与完整依赖 |
+| 字体选型与解析 | `scripts/select_fonts.py`、`scripts/resolve_font.py`；按 fonts 区分候选与可用资源，选型池、分类目录及 Web／本地资源清单各保留职责 |
+| HTML 检查 | `scripts/shot.py`；内部调用 `web_font_check.py` 与字体解析模块，执行条件和结果解释见 quality |
+| 混合素材记录检查 | `scripts/validate_asset_manifest.py`；检查字段和就绪声明，不证明图像质量、用户批准或真实交付 |
+| SVG 接入、纯图拼接 | `scripts/inline-svg-assets.py`、`scripts/stitch-images.py`；分别按 produce-code、produce-image 执行 |
+| 配方实现 | `scripts/derive-cleaned-palette.py`、`scripts/make-craft-texture.py`、`scripts/make-text-arc.py`；仅按已采用配方使用，`cleaned_palette.py` 为配色内部模块 |
+| 区域母版维护 | `scripts/render-regions.py --layout <layout.json> --output <新目录>`；从 layout.json 在指定目录重建结构示意，非成品渲染，不纳入常规生产流程 |
+
+模板资源以 `assets/模板库/manifest.json` 为发布检索入口，SVG 按 `assets/svg/catalog.json` 的实际条目筛选。历史来源不作为额外运行依赖；依赖受阻资源不进入生产，未核验资源不标可用。
 
 ## 交付规范
 

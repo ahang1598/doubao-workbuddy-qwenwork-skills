@@ -1,7 +1,6 @@
 {
   "version": 2,
   "path_base": "skill-root",
-  "ref_bindings": "assets/templates/ref-bindings.json",
   "usage": "按当前 ref_key 与目标效果筛选；只有 最终 HTML 已绑定消费者时才读取或内嵌对应 SVG。",
   "entries": [
     {
@@ -18,8 +17,14 @@
         "shape.binder-clip"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "menu",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -35,8 +40,14 @@
         "shape.folder"
       ],
       "ref_keys": [
+        "ecommerce-detail-page",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "vi-system"
       ]
     },
     {
@@ -52,8 +63,14 @@
         "shape.folder"
       ],
       "ref_keys": [
+        "ecommerce-detail-page",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "vi-system"
       ]
     },
     {
@@ -69,8 +86,14 @@
         "shape.folder"
       ],
       "ref_keys": [
+        "ecommerce-detail-page",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "vi-system"
       ]
     },
     {
@@ -86,8 +109,14 @@
         "shape.folder"
       ],
       "ref_keys": [
+        "ecommerce-detail-page",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "vi-system"
       ]
     },
     {
@@ -103,8 +132,14 @@
         "shape.folder"
       ],
       "ref_keys": [
+        "ecommerce-detail-page",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "vi-system"
       ]
     },
     {
@@ -121,8 +156,17 @@
         "material.glass"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -140,8 +184,17 @@
         "surface.light-paper"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -157,8 +210,14 @@
         "shape.torn-paper"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "menu",
+        "personal-card",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -175,8 +234,17 @@
         "material.plastic"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -193,6 +261,9 @@
         "layout.route-flow"
       ],
       "ref_keys": [
+        "ecommerce-detail-page",
+        "flowchart",
+        "mind-map",
         "social-carousel",
         "social-long-image"
       ]
@@ -211,8 +282,18 @@
         "surface.screen-grain"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "knowledge-graph",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -228,13 +309,19 @@
         "text.arc"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "logo-system",
+        "menu",
+        "personal-card",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
       "id": "svg.invite-ceremony-mask",
-      "name": "仪式遮罩",
+      "name": "仪式邀请函遮罩",
       "path": "assets/svg/invite-ceremony-mask.svg",
       "tags": [
         "invite-ceremony-mask"
@@ -243,13 +330,22 @@
         "shape.ceremony-edge"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
       "id": "svg.invite-wave-mask",
-      "name": "波浪遮罩",
+      "name": "波浪邀请函遮罩",
       "path": "assets/svg/invite-wave-mask.svg",
       "tags": [
         "invite-wave-mask"
@@ -258,8 +354,83 @@
         "shape.sweeping-band"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
+      ]
+    },
+    {
+      "id": "svg.resume-3899116ad59e17",
+      "name": "简历几何资源 3899116ad59e17",
+      "path": "assets/svg/resume-3899116ad59e17.svg",
+      "tags": [
+        "resume-3899116ad59e17"
+      ],
+      "css_consumer_ids": [],
+      "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
+        "social-carousel",
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
+      ]
+    },
+    {
+      "id": "svg.resume-c0728a36f2c5ec",
+      "name": "简历几何资源 c0728a36f2c5ec",
+      "path": "assets/svg/resume-c0728a36f2c5ec.svg",
+      "tags": [
+        "resume-c0728a36f2c5ec"
+      ],
+      "css_consumer_ids": [],
+      "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
+        "social-carousel",
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
+      ]
+    },
+    {
+      "id": "svg.resume-f932e5fdcc7fcc",
+      "name": "简历几何资源 f932e5fdcc7fcc",
+      "path": "assets/svg/resume-f932e5fdcc7fcc.svg",
+      "tags": [
+        "resume-f932e5fdcc7fcc"
+      ],
+      "css_consumer_ids": [],
+      "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
+        "social-carousel",
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     },
     {
@@ -273,8 +444,17 @@
         "surface.worn-ink"
       ],
       "ref_keys": [
+        "announcement-poster",
+        "ecommerce-detail-page",
+        "logo-system",
+        "menu",
+        "mind-map",
+        "personal-card",
+        "resume",
         "social-carousel",
-        "social-long-image"
+        "social-long-image",
+        "tri-fold",
+        "vi-system"
       ]
     }
   ]

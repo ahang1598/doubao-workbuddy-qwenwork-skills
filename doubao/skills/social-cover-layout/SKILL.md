@@ -1,6 +1,6 @@
 ---
 name: social-cover-layout
-description: "把完成的内容 brief 变成适配小红书、X/Twitter、YouTube、微信及其他媒体表面的原创社交封面方案或生成封面。根据内容目的、平台比例、视觉主体和素材授权选择可质检的排版、配色和层叠路线。"
+description: "把完成的内容 brief 变成适配X/Twitter、YouTube、微信及其他媒体表面的原创社交封面方案或生成封面。根据内容目的、平台比例、视觉主体和素材授权选择可质检的排版、配色和层叠路线。"
 ---
 
 # Social Cover Layout
@@ -20,7 +20,7 @@ description: "把完成的内容 brief 变成适配小红书、X/Twitter、YouTu
 可以直接调用：
 
 ```text
-使用 $social-cover-layout，把这篇小红书笔记做成封面
+使用 $social-cover-layout，把这篇图文笔记做成封面
 ```
 
 也可以由 `$content-creation-workflow` 在用户明确要求配图时传入 handoff brief。
@@ -40,7 +40,7 @@ direction: "ltr | rtl | auto"
 text_mode: "controlled-typeset | model-rendered | hybrid"
 font_preferences: []
 break_policy: "locale-default"
-platform: "xiaohongshu | x | youtube | wechat | bilibili | instagram | linkedin | tiktok | other"
+platform: "x | youtube | wechat | bilibili | instagram | linkedin | tiktok | other"
 surface: "note-cover | post-image | thumbnail | shorts-frame | video-cover | reel-cover | article-cover | share-card | profile-cover | image-ad"
 ratio: ""
 layout_family: "vertical | wide | square | auto"
@@ -62,12 +62,12 @@ generation_mode: "prompt-only | generate"
 ### 2. 再判断平台表面和规格
 
 - 先读取 `references/platform-specs.md`，同时确认 `platform` 和 `surface`；同一平台的 organic、广告、缩略图和文章封面不能混用规格。
-- 小红书首图：默认 3:4，优先首屏停留和收藏；默认一个主标题、一个主体，不塞正文小字。该比例在本 Skill 中标为工作默认值，发布前以当前上传器为准。
+- 图文笔记首图：默认 3:4，优先首屏停留和收藏；默认一个主标题、一个主体，不塞正文小字。该比例在本 Skill 中标为工作默认值，发布前以当前上传器为准。
 - X/Twitter organic 帖子图：优先 16:9 或 1:1，一秒理解和转发；不画入 X 的界面按钮。X 广告另走广告比例，不自动复用帖子图。
 - YouTube thumbnail：16:9，标题更短、主体更大、对比更强；不画播放条或平台 UI。
 - YouTube Shorts：只输出 9:16 可选视频帧，不承诺可以上传自定义 Shorts 缩略图。
 - Bilibili 视频封面：默认 16:9；保留底部元数据安全带，并避开右上角重要信息；不能把 YouTube 封面直接换 Logo。
-- 微信公众号文章封面：按约 21:9 重新构图；微信公众号分享卡：按 1:1 重新构图；两者都不能把小红书图拉伸过去，比例在本 Skill 中标为工作默认值。
+- 微信公众号文章封面：按约 21:9 重新构图；微信公众号分享卡：按 1:1 重新构图；两者都不能把竖版封面拉伸过去，比例在本 Skill 中标为工作默认值。
 - Instagram feed：默认 4:5；Reel cover 走 9:16，并把标题和主体放在中间安全区以应对个人主页裁切。
 - LinkedIn 分享卡：默认 1.91:1；文章封面走超宽版，标题减少、证据优先。
 - LinkedIn 广告：先确认 1.91:1、1:1 或 4:5 placement，再选择画布；不能把分享卡默认当广告图。
@@ -107,7 +107,7 @@ generation_mode: "prompt-only | generate"
 ## 标题规则
 
 - 先从正文提炼一个结果承诺，不把工具类别和结果混成含义不清的一句话。
-- 小红书主标题通常 4–12 个汉字，最多两组主视觉文字；英文产品名可以作为第二层关键词。
+- 图文笔记主标题通常 4–12 个汉字，最多两组主视觉文字；英文产品名可以作为第二层关键词。
 - 多字标题必须保持同一行或明确的整行分组：所有汉字共享同一基线，不允许单个字下坠、漂浮、错位或被模型拆成无意的断行。
 - 可以使用“主体压字”：人物、电脑、网页卡片或道具有意识地遮盖标题约 5%–12%，形成前后层叠；遮盖必须来自主体与文字的前后关系，不能通过让某个字自身下移来制造错位。
 - 例如 Website Skill 应写成 `Website Skill / 快速建站`，而不是 `Website / 快速出图`。

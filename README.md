@@ -28,7 +28,7 @@
 <!-- overview:start -->
 | Platform | Directory | Entries | Main categories | Index |
 | --- | --- | ---: | --- | --- |
-| Doubao | `doubao/skills/` | 566 | 营销与电商 / 生活服务 / 硬件、制造与工程 / 视频与影像创作 / 编程开发 等 | [目录说明与分类导航](doubao/skills/SUMMARY.md) · [完整目录表](README-doubao.md#skills) |
+| Doubao | `doubao/skills/` | 565 | 营销与电商 / 生活服务 / 硬件、制造与工程 / 视频与影像创作 / 编程开发 等 | [目录说明与分类导航](doubao/skills/SUMMARY.md) · [完整目录表](README-doubao.md#skills) |
 | WorkBuddy | `workbuddy/experts/` | 309 | 工程技术 / 营销增长 / 金融投研 / 内容创意 / 学术科研 等 | [目录说明与分类导航](workbuddy/experts/SUMMARY.md) · [完整目录表](README-workbuddy.md#marketplace-experts) |
 | WorkBuddy | `workbuddy/official_experts/external_plugins/` | 149 | 斜杠命令集 / 语言与平台开发 / 专家智能体合集 / 代码质量与调试 / 自动化钩子 等 | [目录说明与分类导航](workbuddy/official_experts/external_plugins/SUMMARY.md) · [完整目录表](README-workbuddy.md#official-experts--external-plugins) |
 | WorkBuddy | `workbuddy/official_experts/plugins/` | 61 | 开发工作流 / 语言服务器 / 技能与插件管理 / 安全防护 / 界面与交互 等 | [目录说明与分类导航](workbuddy/official_experts/plugins/SUMMARY.md) · [完整目录表](README-workbuddy.md#official-experts--plugins) |

@@ -55,4 +55,4 @@
 - `references/validation-and-deliverables.md` ← `skills/thermal-machinery-dynamic-modeling/references/validation-and-deliverables.md`
 - `references/workflow-and-scope.md` ← `skills/thermal-machinery-dynamic-modeling/references/workflow-and-scope.md`
 
-完整省略清单见 omitted-files.json；逐文件原始/交付哈希及修改状态见 file-manifest.json。
+本包列出的省略项见 omitted-files.json；逐文件原始/交付哈希及修改状态见 file-manifest.json。

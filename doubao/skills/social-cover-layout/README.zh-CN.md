@@ -1,7 +1,7 @@
 # Social Cover Layout
 
 > **面向 AI Agent 的社交媒体封面 Skill**  
-> 把已经完成的内容 brief 路由成适配小红书、X/Twitter、YouTube、微信公众号、Instagram、LinkedIn、TikTok 及其他媒体表面的原创封面方案或生成封面。
+> 把已经完成的内容 brief 路由成适配X/Twitter、YouTube、微信公众号、Instagram、LinkedIn、TikTok 及其他媒体表面的原创封面方案或生成封面。
 >
 > 由 **Chuluu** 创建和维护。
 
@@ -26,8 +26,8 @@ cd social-cover-layout
 把仓库根目录或 Skill 文件夹放到兼容 Agent Skills 的目录中，然后调用：
 
 ```text
-使用 $social-cover-layout，把这篇已经完成的小红书笔记做成 3:4 封面。
-平台：小红书。
+使用 $social-cover-layout，把这篇已经完成的图文笔记做成 3:4 封面。
+平台：other；用途：note-cover。
 主题：内容创作 Skill。
 标题：内容创作 Skill / 写笔记还能做封面。
 视觉主体：人物、电脑、笔记卡片和封面卡片。
@@ -66,7 +66,7 @@ cd social-cover-layout
 
 | 输出 | 内容 |
 |---|---|
-| 平台路线 | 小红书、X/Twitter、YouTube、微信或其他媒体的比例、安全区和缩略图重点。 |
+| 平台路线 | X/Twitter、YouTube、微信或其他媒体的比例、安全区和缩略图重点。 |
 | 视觉路线 | 一个统一 `adaptive-composite` 系统中的 `headline-first`、`proof-first` 或 `bridge-hybrid`。 |
 | 标题系统 | 语义换行、最多两组主视觉文字、关键词变色、稳定基线，避免单字下坠。 |
 | 层叠系统 | 背景、文字/证据、前景三层，以及可解释的人物/文字/道具关系。 |
@@ -78,7 +78,7 @@ cd social-cover-layout
 
 ## 典型场景
 
-- 小红书笔记首图：突出首屏停留、收藏价值和结果承诺。
+- 图文笔记首图：突出首屏停留、收藏价值和结果承诺。
 - X/Twitter 配图：突出一秒理解和转发，不画平台按钮。
 - YouTube 缩略图：16:9，更短标题、更大主体和更强冲突。
 - Instagram：信息流默认 4:5，Reel 封面走 9:16，并预留主页裁切安全区。
@@ -120,7 +120,7 @@ direction: "ltr | rtl | auto"
 text_mode: "controlled-typeset | model-rendered | hybrid"
 font_preferences: []
 break_policy: "locale-default"
-platform: "xiaohongshu | x | youtube | wechat | bilibili | instagram | linkedin | tiktok | other"
+platform: "x | youtube | wechat | bilibili | instagram | linkedin | tiktok | other"
 surface: "note-cover | post-image | thumbnail | shorts-frame | video-cover | reel-cover | article-cover | share-card | profile-cover | image-ad"
 ratio: ""
 layout_family: "vertical | wide | square | auto"

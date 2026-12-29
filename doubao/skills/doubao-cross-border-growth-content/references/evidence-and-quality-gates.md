@@ -26,6 +26,7 @@ Rules:
 - `assumption` may support a hypothesis or test design, but not a factual product statement.
 - `missing` remains `null`, `[待确认]`, or outside final copy.
 - Previous-turn model output is not evidence.
+- Claims inside copy supplied for rewriting, translating or imitating are `assumption` unless independently supported (SKILL.md §2).
 - Category knowledge is not product evidence.
 - A public listing can support visible listing facts, but not backend status, certifications, rights, or true included accessories unless independently confirmed.
 

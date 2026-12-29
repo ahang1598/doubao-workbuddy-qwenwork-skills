@@ -6,7 +6,7 @@
 
 核验实际 `design-cli`、认证、`FileBatchUpload`、`present_files` 与当前 Workspace。已有唯一有效 ID 直接复用；多个 ID 无法确认归属时先澄清，不借用其他任务。`+get-workspace` 仅用于查询、恢复或排障，不作默认初始化入口。
 
-没有 ID 时按 [workspace-create](cli/workspace-create.md) 创建：
+没有 ID 时按 [workspace-create](../cli/workspace-create.md) 创建：
 
 ```bash
 design-cli design-workspace +workspace-create --title "画布标题"

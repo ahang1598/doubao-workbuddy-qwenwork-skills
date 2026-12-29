@@ -16,7 +16,7 @@
 
 Not just a prompt — a **hand-editable, portable, verifiable** structured asset.
 
-Works on any long-form text: blog posts, newsletters, academic papers, essays, Twitter/X threads, Substack pieces, Chinese platforms (公众号, 知乎, 小红书), or anything else you've collected.
+Works on any long-form text: blog posts, newsletters, academic papers, essays, Twitter/X threads, Substack pieces, Chinese platforms (公众号, 知乎), or anything else you've collected.
 
 ### Input / Output
 
@@ -197,7 +197,7 @@ Different platforms look very different on the surface, but the underlying "lang
 | Personal essay | imagery density, sensory word distribution, time handling |
 | 公众号 (WeChat) | header/footer, community naming, fixed sections, CTA placement |
 | 知乎 (Zhihu) | answer opening strategy, credential display, debate posture |
-| 小红书 (RedNote) | emoji density, tag strategy, persona implant, micro-line breaks |
+| Social short posts | emoji density, tag strategy, persona implant, micro-line breaks |
 
 Details: [`references/analysis-framework.md`](references/analysis-framework.md).
 

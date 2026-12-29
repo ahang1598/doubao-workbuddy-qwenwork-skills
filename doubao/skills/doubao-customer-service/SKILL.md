@@ -47,7 +47,7 @@ references/
 9. 未核实前不认责、不定责、不判真假、不自行辟谣。质量、安全、健康、监管、群体舆情或大额争议优先承接并升级。
 10. 知识库完整时直接使用真实信息；部分缺失时只对缺失字段用 `【】` 占位；完全没有知识库时仍要给安全初稿，不能只给空模板。
 11. 图文只服务理解和执行。禁止伪造聊天截图、订单/物流凭证、商品问题证据；所有隐私必须脱敏。
-12. 正式交付默认使用飞书文档；客户案例文档第一屏必须先给可直接复制发送的话术，再给推荐策略、操作步骤和风险边界。开始创建文档前先确认当前环境是否有可用飞书能力；飞书工具、认证、权限或创建命令不可用时，生成可独立打开的 HTML 作为降级交付。禁止把普通聊天文本、纯 Markdown、提纲或摘要当作正式产物。
+12. 正式交付默认使用飞书文档；客户案例文档第一屏必须先给可直接复制发送的话术，再给推荐策略、操作步骤和风险边界。按 ref 70 第一节的单次交付流程执行（一次能力检查、一次写入、一次创建、失败即 HTML）。禁止把普通聊天文本、纯 Markdown、提纲或摘要当作正式产物。
 13. 客户可见话术必须是一段可复制发送的首轮回复，不能只给一句话、不能只追问、不能把有效回复建立在客户多轮补充之后。先判断是信息型还是补救型；催促、投诉、售后异常、退款补偿、反复沟通等相近问题优先用补救型回复，覆盖情绪承接、当前动作、节点/边界、可选方案、补偿/申请路径和跟进方式。
 14. 内部检查只能用于生成过程，禁止在正式产物中输出校验痕迹、阶段编号、模型工作流说明或任何说明自身遵循了某套规则的元话语。
 15. 使用者上传图片时，优先作为真实材料处理：读取、下载或引用、脱敏、裁剪、编号和标注；禁止对聊天截图、订单/物流凭证、商品问题图等证据类图片做图生图或改造成新证据。处理后清理非必要临时文件，文档中只保留脱敏后的必要引用。
@@ -109,6 +109,7 @@ references/
 
 0. 先执行边界路由；未通过边界路由时，不读取 reference，不创建正式文档。
 1. 读取 `references/00-routing-and-input.md`，识别 `product_type`、`business_scene`、输入材料关系和事实分类。
+   按 00 第一节第 4 条填写 6 项路由卡；话术策略只按 05 第七节填写。
 2. 读取 `references/01-knowledge-and-freshness.md`，判断知识库状态、来源优先级、动态信息时效和是否需要联网核验。
 3. 读取 `references/03-risk-permission-escalation.md`，判断权限状态、不可承诺项、风险等级和升级路径。
 4. 按 `business_scene` 读取一个主场景文件：
@@ -139,39 +140,6 @@ references/
 - `transaction_fulfillment`：已下单但交付未完成，涉及发货、物流、改地址、催单、缺货、预售、包裹异常。
 - `aftersales_dispute`：已收货，或提出退换货、质量问题、补偿、差评、投诉、平台介入等售后诉求。
 - `not_applicable`：纯 SOP、Bot 或私聊舆情处置整理，暂不依附具体客户案例。
-
-## 内部路由卡
-
-路由卡用于内部处理，不必原样展示：
-
-```text
-product_type:
-business_scene:
-specific_issue:
-public_opinion_overlay:
-knowledge_status:
-risk_level:
-
-input_materials:
-known_facts:
-customer_claims:
-missing_information:
-risk_signals:
-required_references:
-template:
-```
-
-含客户可见话术、话术改写或复杂对话策略时，再补充：
-
-```text
-service_relationship_status:
-primary_response_goal:
-secondary_response_goals:
-customer_effort_level:
-permission_status:
-primary_reply_skeleton:
-language_style:
-```
 
 ## 交付要求
 

@@ -1,6 +1,6 @@
 ---
 name: doubao-cross-border-growth-content
-description: 依托实证依据开展跨境电商内容运营，覆盖短视频与直播脚本、用户原创内容（UGC）或达人创作简报、多语言字幕、本地化内容切入点、图文 / 视频创作简报、内容排期表、引流钩子矩阵、创意测试、Spark 或达人内容复用以及制作交接。
+description: 用于跨境电商脚本、达人简报与本地化文案；用户要求跨境内容创作时调用，纯投放仅校验、不执行。适用于 TikTok Shop、Amazon、Instagram/Reels、Meta、Shopify、Shopee、Lazada、AliExpress、Ozon 等渠道。支持短视频与直播脚本、UGC 达人简报、多语言字幕、内容日历、创意测试、达人素材复用及图片和视频制作简报。依据已确认的产品事实生成内容，不编造功效、配件、优惠、使用权或平台状态；不直接承担广告账户操作或图片、视频制作。
 ---
 
 # Cross-Border Content Ops V2.1
@@ -23,7 +23,7 @@ Before drafting, extract:
 
 1. `required_deliverables`: every explicit item the user requested.
 2. `evidence_ledger`: facts using only these states:
-   - `confirmed`: stated in the current user input, identified attachment, visible evidence, or authoritative product document;
+   - `confirmed`: a fact about the user's own product, offer, rights or account that the user states directly, or that an identified attachment, visible evidence or authoritative product document shows. A claim that appears only inside copy the user asks to translate, rewrite or imitate (a reference or competitor script, supplier text, another listing) is an `assumption` until such a source supports it. That copy's usage steps, warnings and plain specifications of the user's own product stay `confirmed`.
    - `assumption`: a labeled working hypothesis;
    - `missing`: not provided or not verified.
 
@@ -74,6 +74,13 @@ Label localized copy as exactly one of:
 - `native_reviewed`.
 
 Do not imply native review unless a named reviewer or user-provided confirmation exists.
+
+When the answer gives the same copy in two or more languages:
+
+1. Finish the claims in one version first. Write the other version from that finished text, sentence for sentence.
+2. When you later change a claim, number or product fact, change the paired sentence in every version in the same edit. Never revise one language alone.
+3. Use `bilingual_meaning_checked` only after comparing each claim-bearing sentence pair once. Otherwise label the version `machine_draft`.
+4. Text the user asked to keep unchanged stays unchanged in every version, and each hard length limit is checked on the version it applies to.
 
 ### Performance Gate
 

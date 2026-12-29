@@ -11,7 +11,7 @@
 - **限定混合模式。** 人物、商品及多色插画不以混合冒充透明。普通Logo展示仅按Logo专项例外使用节点级混合，VI独立Logo层不适用。艺术标题按 `produce-hybrid.md` 的稳定背景例外接入；透明导出、跨背景或严格保色使用真实透明结果，混合不作用于父容器或整页。
 - **核对实际消费者。** 素材项保持一个 `output`，同结果多处共用，不同采用结果分项；维护 `asset_id`、`consumers`、`reference_inputs` 与 `postprocess`。检查img、srcset、CSS背景/蒙版、伪元素及SVG image实际引用，不因同URL而全部替换。
 
-- **检查当前采用的素材。** 混合制作的正式素材生成前运行 [validate_asset_manifest.py](../scripts/runtime/validate_asset_manifest.py)；候选 KV 按入口先生成，不要求正式素材清单。用重复的 `--asset-id` 指定当前素材及全部依赖，编写或组装当前范围 HTML 前加 `--require-ready` 检查这些素材均为 ready／reused；不指定 ID 时检查整份清单。`unresolved_blockers` 中，文字条目表示整体阻断，局部阻断用 `{"asset_ids":["受影响素材ID"],"reason":"原因"}` 记录，不删除其他范围或历史记录来通过检查。仅改字或间距且不处理素材时，沿用未变资产，不补建整份历史清单。脚本通过不代替实际加载、展示与视觉核验。
+- **检查当前采用的素材。** 混合制作的正式素材生成前运行 [validate_asset_manifest.py](../scripts/validate_asset_manifest.py)；候选 KV 按入口先生成，不要求正式素材清单。用重复的 `--asset-id` 指定当前素材及全部依赖，编写或组装当前范围 HTML 前加 `--require-ready` 检查这些素材均为 ready／reused；不指定 ID 时检查整份清单。`unresolved_blockers` 中，文字条目表示整体阻断，局部阻断用 `{"asset_ids":["受影响素材ID"],"reason":"原因"}` 记录，不删除其他范围或历史记录来通过检查。仅改字或间距且不处理素材时，沿用未变资产，不补建整份历史清单。脚本通过不代替实际加载、展示与视觉核验。
 
 ### HTML 成品
 

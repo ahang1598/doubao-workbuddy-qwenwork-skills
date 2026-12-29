@@ -43,7 +43,7 @@
 
 - Initial standalone release of `social-cover-layout`.
 - Added the unified `adaptive-composite` route system.
-- Added platform routing for Xiaohongshu, X/Twitter, YouTube, WeChat, and other surfaces.
+- Added platform routing for X/Twitter, YouTube, WeChat, and other surfaces.
 - Added semantic title grouping, keyword color roles, layer-depth rules, and quality gates.
 - Added English and Simplified Chinese repository documentation.
 - Added originality, asset-rights, and publishing boundaries.

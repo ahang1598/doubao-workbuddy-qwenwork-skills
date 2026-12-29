@@ -108,7 +108,7 @@ Google Maps/Flights、Apartments、Zillow、Redfin、KBB、Edmunds、CarGurus、
 
 **C：社区体验**
 
-Reddit、学校/城市 Discord、Facebook Groups、微信群、小红书公开经验。
+Reddit、学校/城市 Discord、Facebook Groups、微信群、社交媒体公开经验等。
 
 规则：
 
