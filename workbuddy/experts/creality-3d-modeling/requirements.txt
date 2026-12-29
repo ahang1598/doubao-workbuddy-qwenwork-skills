@@ -1,0 +1,24 @@
+# 核心：SDF 建模、网格校验、预览与交付包
+numpy>=1.24,<3
+scipy>=1.10,<2
+scikit-image>=0.23,<0.27
+trimesh>=4.9,<6
+fast-simplification>=0.1.9,<0.3
+matplotlib>=3.7,<4
+networkx>=3,<4
+pillow>=11.3.0,<14
+
+# 推荐：shapely+mapbox_earcut 供轴对齐板类零件的 2D 轮廓精确挤出
+# （尺寸零偏差，远优于 marching cubes 的体素量化）；manifold3d 供精确布尔开孔与装配干涉检查
+shapely>=2.0,<3
+mapbox-earcut>=1.0,<3
+manifold3d>=3.0,<4
+
+# 推荐：lxml 供 trimesh 3MF 写入器（含 parts_to_3mf 多对象导出）；lib3mf 是 3MF 官方 SDK，
+# 彩色 3MF 生成/读取优先走它
+# 缺失时相关回归用例跳过；包内提供纯 Python 兜底（仅标准逐三角形 base materials）
+lxml>=4.9.1,<7
+lib3mf>=2.2,<3
+
+# 可选：装配间隙最近表面查询的空间索引后端；缺失时该项保持 unverified
+rtree>=1.2,<2

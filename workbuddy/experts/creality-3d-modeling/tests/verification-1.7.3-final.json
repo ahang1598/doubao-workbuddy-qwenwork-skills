@@ -1,0 +1,114 @@
+{
+  "version": "1.7.3",
+  "release_policy": "This security and production-acceptance hardening remains within version 1.7.3; no version bump was made.",
+  "checked_at_utc": "2026-11-28T14:14:51.986256+00:00",
+  "regression_tests": {
+    "command": "PYTHONUTF8=1 python -m unittest discover -s tests -v",
+    "count": 83,
+    "passed": 75,
+    "skipped": 8,
+    "failures": 0,
+    "errors": 0,
+    "status": "pass_with_optional_skips",
+    "log": "regression-1.7.3-final.log",
+    "skipped_reason": "lib3mf unavailable; four SDK transform checks and four 3MF color SDK checks skipped."
+  },
+  "security_regressions": {
+    "test_file": "test_security_173.py",
+    "count": 4,
+    "passed": 4,
+    "failures": 0,
+    "coverage": [
+      "HTML raw-text script terminator escaping and JSON roundtrip",
+      "single-pass template replacement prevents placeholder re-entry",
+      "missing template tokens fail closed",
+      "malicious 3MF node name, title, note and spec metadata; Chromium DOM injection check when available"
+    ],
+    "status": "pass"
+  },
+  "static_package_validation": {
+    "status": "pass",
+    "checks": {
+      "plugin_json": {
+        "status": "pass",
+        "path": ".codebuddy-plugin/plugin.json"
+      },
+      "version_consistency": {
+        "status": "pass",
+        "plugin_version": "1.7.3",
+        "manifest_version": "1.7.3"
+      },
+      "plugin_metadata": {
+        "status": "pass",
+        "missing_keys": []
+      },
+      "agent_skill_references": {
+        "status": "pass",
+        "missing": [],
+        "agent_count": 1,
+        "skill_count": 4
+      },
+      "avatar": {
+        "status": "pass",
+        "path": "avatars/expert.png",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "skill_metadata": {
+        "status": "pass",
+        "errors": []
+      }
+    },
+    "failed_checks": [],
+    "scope": "static_package_validation_only"
+  },
+  "production_acceptance": {
+    "report": "production-acceptance-1.7.3-final.json",
+    "overall_status": "partial_runtime_validation",
+    "checks": {
+      "static_package": "pass",
+      "workbuddy_host_load": "manual_required",
+      "browser_webgl_and_preview": "blocked",
+      "slicer": "unavailable",
+      "assembly_geometry_backends": "unavailable"
+    },
+    "notes": [
+      "WorkBuddy host loading remains manual_required; it cannot be certified from this container.",
+      "Browser/WebGL preview status is blocked; WebGL context and Three.js CDN loading did not complete in this environment.",
+      "Slicer status is unavailable; no slicer CLI was detected and no slice was run.",
+      "Assembly geometry backend status is unavailable; manifold3d and/or rtree are unavailable.",
+      "No printer was connected, no G-code was uploaded, and no print was started."
+    ]
+  },
+  "environment": {
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "playwright": true,
+    "chromium": "/usr/bin/chromium",
+    "webgl_available": false,
+    "manifold3d": false,
+    "rtree": false,
+    "lib3mf": false
+  },
+  "source_sha256": {
+    ".codebuddy-plugin/plugin.json": "bf347e9704af522665ba7b7784bf8b5434d7d9ac5fd1eb8f6fa9e48334710b3f",
+    "manifest.yaml": "d57eb67c9e0e751e74cd18766fd828c82011a56976fe2fe282964c64624b8ccf",
+    "README.md": "637aa2f52737bd507d0445f5811c29a15d902d872ac737ccd8b4dff26e84b933",
+    "WORKFLOW.md": "afcf9b9cc7d7817f511a66168807609279955d51574243cb7c611c28e275820a",
+    "skills/sdf-modeling/SKILL.md": "e557cb977528876b7997829df1eae3e34caba69ff7b070bc9a6462169a140c51",
+    "skills/sdf-modeling/scripts/make_preview.py": "872a599b87707397cb77e029f6811222d0de5942882e867438a5f90a5f323c97",
+    "skills/sdf-modeling/scripts/assembly_validation.py": "505354a80d96bfc24d7b24a42ca4a115fa395cfd6b5bbdbb31398e15c2fccfc0",
+    "skills/model-search/scripts/download_model.py": "b863f3b69e831a981d14becca2404607ee578875fac34db1e07e7ceae3e5074c",
+    "skills/creality-printing/SKILL.md": "d1c10828dfd899da83b5d7b9a31268562492cd469fe4d303cca1a57f43924dc5",
+    "skills/creality-printing/scripts/probe_environment.py": "3f0ff7069f80132d25cde45839c8fb024926af4be8c43e98486b79afda6c44cc",
+    "tests/test_regression_173.py": "bd5e2442bdb6cdc4a7618d372239400a8b85e94d601823d0845671fa77ced53b",
+    "tests/test_security_173.py": "72605ee69d0eec2555b63fe9ef2a7f8ca7eda09a21669320898bacd6f3c26710",
+    "tests/test_production_acceptance_173.py": "7fa32ffd12af1df51a1b3c1d193ac8dcfdd87122e102f366febc6cd3219cd71b",
+    "tests/production_acceptance.py": "27b4947d1d0a41cb57e5467f99460f77d5669a22bf4d597d2efb3ee387e5d112",
+    "tests/PRODUCTION_ACCEPTANCE.md": "e520fc9429a021ed5438c410836ac1276e7d538358a069b26c113bcc9f1b1ce9",
+    "tests/regression-1.7.3-final.log": "c209936e41ad5971ce1089150922b314e0ca09160665385c78b8d5ef2d17b2b4",
+    "tests/production-acceptance-1.7.3-final.json": "9d72ee04055987210b9404a1b2da843852f007477c618d545a960ca5dbbc7b51"
+  }
+}

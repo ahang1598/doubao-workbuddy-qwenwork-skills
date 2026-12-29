@@ -1,0 +1,300 @@
+{
+  "checked_date": "2026-11-28",
+  "version": "1.7.3",
+  "upgrade_note": {
+    "target_version": "1.7.3",
+    "status": "revalidated_with_optional_backend_skips",
+    "scope": "修复装配态几何检查器、多对象 3MF 场景变换、无材料颜色语义、模型下载内容识别和环境能力探测；新增 1.7.3 定向回归。当前验证环境未安装 manifold3d、rtree、lib3mf，因此装配布尔/间隙后端及 lib3mf SDK 专项测试仍为 unverified/skipped。",
+    "document_hashes_note": "documentation_validation.document_hashes 已按 1.7.3 文档重新计算；source_hashes 已更新本次变更文件。"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "os": "Linux",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-image": "0.26.0",
+      "trimesh": "4.11.1",
+      "fast-simplification": null,
+      "matplotlib": "3.10.8",
+      "networkx": "3.6.1",
+      "pillow": "12.3.0",
+      "shapely": "2.1.2",
+      "mapbox-earcut": null,
+      "manifold3d": null,
+      "lxml": "6.1.1",
+      "lib3mf": null,
+      "rtree": null
+    },
+    "capability_backend_availability": {
+      "manifold3d": false,
+      "rtree": false,
+      "lib3mf": false
+    }
+  },
+  "regression_tests": {
+    "command": "PYTHONUTF8=1 python -m unittest discover -s tests -v",
+    "count": 74,
+    "passed": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 8,
+    "status": "pass_with_optional_skips",
+    "log": "regression-1.7.3.log"
+  },
+  "targeted_regressions": {
+    "file": "test_color_geometry_166.py",
+    "count": 16,
+    "baseline_version": "1.6.6",
+    "baseline_result": "failed",
+    "baseline_failure_count_including_subtests": 19,
+    "baseline_errors": 2,
+    "fixed_result": "pass",
+    "coverage": [
+      "pure and SDK affine transforms",
+      "rotation, translation, nonuniform scale, reflection",
+      "repeated build instances",
+      "nested SDK component composition",
+      "invalid transform rejection",
+      "axis cuts on x/y/z and multiple planes",
+      "zones box boundaries and first-match priority",
+      "Z-band boundaries",
+      "shared vertices and existing edges",
+      "watertightness, winding, bounds, volume and component count",
+      "pure-Python writer material roundtrip",
+      "nonfinite boundaries rejected"
+    ]
+  },
+  "model_scenarios": [
+    {
+      "name": "default_65mm",
+      "actual_dimensions_mm": [
+        250.0,
+        140.0,
+        65.0006351552438
+      ],
+      "triangles": 45000,
+      "geometry_status": "pass",
+      "checks": [
+        {
+          "name": "finite_nonempty_geometry",
+          "status": "pass",
+          "value": {
+            "vertices": 22502,
+            "faces": 45000
+          },
+          "expected": "nonempty and finite"
+        },
+        {
+          "name": "watertight",
+          "status": "pass",
+          "value": true,
+          "expected": true
+        },
+        {
+          "name": "consistent_winding",
+          "status": "pass",
+          "value": true,
+          "expected": true
+        },
+        {
+          "name": "positive_volume",
+          "status": "pass",
+          "value": 357029.73090064625,
+          "expected": "> 0 mm³"
+        },
+        {
+          "name": "connected_components",
+          "status": "pass",
+          "value": 1,
+          "expected": 1
+        },
+        {
+          "name": "design_dimensions",
+          "status": "pass",
+          "value": [
+            250.0,
+            140.0,
+            65.0006351552438
+          ],
+          "expected": {
+            "dimensions_mm": [
+              250.0,
+              140.0,
+              65.0
+            ],
+            "tolerance_mm": 0.75
+          }
+        },
+        {
+          "name": "minimum_wall_thickness",
+          "status": "unverified",
+          "reason": "Requires a separate measurement or target-environment check"
+        },
+        {
+          "name": "self_intersections",
+          "status": "unverified",
+          "reason": "Requires a separate measurement or target-environment check"
+        },
+        {
+          "name": "supports_and_bridging",
+          "status": "unverified",
+          "reason": "Requires a separate measurement or target-environment check"
+        },
+        {
+          "name": "assembly_clearances",
+          "status": "unverified",
+          "reason": "Requires a separate measurement or target-environment check"
+        },
+        {
+          "name": "structural_strength",
+          "status": "unverified",
+          "reason": "Requires a separate measurement or target-environment check"
+        },
+        {
+          "name": "target_slicer_import",
+          "status": "unverified",
+          "reason": "Requires a separate measurement or target-environment check"
+        },
+        {
+          "name": "sampled_top_bulge",
+          "status": "pass",
+          "value": -5.115907697472721e-13,
+          "tolerance_mm": 0.75
+        }
+      ]
+    }
+  ],
+  "color_delivery_smoke": {
+    "source_triangles": 45000,
+    "colored_triangles": 45818,
+    "backend": "lib3mf",
+    "geometry_status": "pass",
+    "format_validation": {
+      "geometry_roundtrip": "pass",
+      "materials_roundtrip": "pass"
+    },
+    "preview_html_generation": "pass",
+    "validated_zip_packaging": "pass",
+    "browser_rendering": "unverified"
+  },
+  "not_validated": [
+    "target host plugin loading",
+    "browser WebGL rendering",
+    "Creality Print import",
+    "actual slicing",
+    "LAN printer control",
+    "physical printing",
+    "minimum local wall thickness",
+    "structural strength",
+    "self intersections",
+    "assembly clearances",
+    "1.7.3 assembly boolean and pullout geometry runtime (manifold3d unavailable in validation environment)",
+    "1.7.3 nearest-surface clearance runtime (rtree unavailable in validation environment)",
+    "WorkBuddy host loading and browser WebGL rendering",
+    "Creality Print import, actual slicing, LAN printer control and physical printing"
+  ],
+  "source_hashes": {
+    "skills/creality-printing/scripts/probe_environment.py": "3f0ff7069f80132d25cde45839c8fb024926af4be8c43e98486b79afda6c44cc",
+    "skills/sdf-modeling/scripts/colorize_3mf.py": "2804eeabf97a0db47d88f97d15f6669ae17d9d29b71460b220334b5f96bdaaf7",
+    "skills/sdf-modeling/scripts/make_preview.py": "41a168659aed1f8f4f845f35714f1b9c06b6eeb81f547cd400aeb5fd9bbf5df9",
+    "skills/sdf-modeling/scripts/mesh_io.py": "263537ad6f6b15518663162314ed8950a02307658405e9ae64e78470cf1fa31a",
+    "skills/sdf-modeling/scripts/mesh_validation.py": "87db7cc1b11822beed57d5d7897c433f758dc1972580cee43ce4243d525b52f9",
+    "skills/sdf-modeling/scripts/package_delivery.py": "a943f27a39de9f9183aa425e62c0ad271c234cda772012cbc3add1328ea54c5a",
+    "skills/sdf-modeling/scripts/parts_to_3mf.py": "285653715b89f5a771d13a779ca8a1bd122f6456a0e2859174638b64176942e9",
+    "skills/sdf-modeling/scripts/sdf_check.py": "b98a5f8ca8c4de43ee8ece43884dc98e9323a3c91e6b4366511aeb9936a33842",
+    "skills/sdf-modeling/scripts/sdf_plate_legs.py": "653de92193764e817b14e51b76d7be5eaa4c7c5c30cf5ab0fca4ddd9a3cadccb",
+    "skills/sdf-modeling/scripts/stl_to_3mf.py": "5ebe1ee3cb3f33b31344e8df24a3f9399fd5a306866d969d2f0b4ac253402fff",
+    "skills/sdf-modeling/scripts/three_mf_color.py": "fa0e2414a2536dac1e3ad48a3c79f05184662026373de2781075a977e3bc4847",
+    "tests/test_color_geometry_166.py": "9b6b880453d0db310e34b7e7418ac53f704bbcb62fb9b1418595e25491f98272",
+    "tests/test_delivery_166.py": "6c31b4c5776b98b00b9ef9fe2c940de5827068719ea853aaaf51cd341d2fc666",
+    "tests/test_modeling.py": "3859da034c098fc2f9fc89853b95a71004379bbe27e92b30aea16247d78d05f3",
+    "skills/design-rules/scripts/query_rules.py": "4721aef1b6b5429444c993ab7dedb13ef33698f4bf8fc5bbe9bc120c0d21983b",
+    "skills/design-rules/SKILL.md": "1a7b7c5d84e12a277a8d913c3b65a1c6bd5dc18ea4afae5cc536dfb43b84023a",
+    "skills/design-rules/references/data-provenance.md": "e2d2ec68ed8d790d9ee87a19cd94cfdba0e62224391882294939faaf66d5ef83",
+    "skills/model-search/scripts/search_models.py": "bd3730959641b456257bd30e7de4d8d16ea2c19e4f6fee3dda8b7e737fc27b1a",
+    "skills/model-search/scripts/download_model.py": "b863f3b69e831a981d14becca2404607ee578875fac34db1e07e7ceae3e5074c",
+    "skills/model-search/SKILL.md": "cb749bae55baca0a791d9de237596aef344867d35160ae13a173d948e39f8608",
+    "skills/model-search/references/sites.md": "05065e40f6d2312013911da486c313469c3dc6e746001bfc10f1e1110f308319",
+    "skills/model-search/references/ecosystem-resources.md": "9158221fe7c768464bfe3a6af48ac17bb7d2e3114c11fb4182c68007976cc012",
+    "skills/model-search/references/awesome-3d-printing-upstream.md": "567de158f7428558106d394b36bc79f6bfa642520031ea294ff6045311df24b5",
+    "skills/sdf-modeling/scripts/assembly_validation.py": "505354a80d96bfc24d7b24a42ca4a115fa395cfd6b5bbdbb31398e15c2fccfc0",
+    "tests/test_regression_173.py": "bd5e2442bdb6cdc4a7618d372239400a8b85e94d601823d0845671fa77ced53b",
+    "requirements.txt": "9d3cf0bc21917dc11d96e9733aa2acc69d1be51c6dc4b39df7fc1d432d26145e"
+  },
+  "documentation_validation": {
+    "status": "pass_with_documented_placeholder",
+    "scope": "1.7.3 relative file-link check, version consistency, Python syntax and functional-fix documentation",
+    "checks": {
+      "relative_markdown_file_links": "pass; the only apparent miss is the literal example placeholder ![名称](url) in model-search/SKILL.md",
+      "version_consistency": "pass",
+      "python_syntax": "pass",
+      "regression_tests": "pass_with_optional_skips (66 passed, 8 skipped, 0 failed)"
+    },
+    "document_hashes": {
+      "README.md": "ded96cca3fec3d16d192eb05f5165419e40dc39e61f33ec3c289e0438e117651",
+      "WORKFLOW.md": "afcf9b9cc7d7817f511a66168807609279955d51574243cb7c611c28e275820a",
+      "agents/creality-3d-modeling.md": "6f241761b9cfa5fa715206012568da9f95e7405e740974ac70015276c0402940",
+      "skills/creality-printing/SKILL.md": "598ee4127f7c1e1f306e2692a960a804181f40463b01b81ec3448055d0bcdb50",
+      "skills/creality-printing/references/device-notes.md": "a651581746a6c74fd4b0be36fcfd682a877f4db660428733a9ce00207bc4eec2",
+      "skills/sdf-modeling/SKILL.md": "e942ecbfddde931cbba244526d1d690e48f47f292017771e72455d89cce0d2a5",
+      "skills/sdf-modeling/references/joint-design-notes.md": "1f2d7372d2b47b9ea75db06ef07a0c0bed60d73f40c09edfa110cfff17503ac5",
+      "skills/sdf-modeling/references/mesh-assembly-lessons.md": "2bfc62af5cb2c4f95273697fa1d3a9ff1cab8eebb3374be6d19dea8ccb26d238",
+      "skills/sdf-modeling/references/sand3d-api-notes.md": "adc6f565a0f50a746b3e810d9886f7d09f76dc7934916287d25a151bb8e45bb8",
+      "skills/sdf-modeling/references/sdf-cookbook.md": "cf390ac4b531f06907d16ae2158dd9513a7c079923da2d2f183b7106578c234e",
+      "skills/design-rules/SKILL.md": "1a7b7c5d84e12a277a8d913c3b65a1c6bd5dc18ea4afae5cc536dfb43b84023a",
+      "skills/model-search/SKILL.md": "cb749bae55baca0a791d9de237596aef344867d35160ae13a173d948e39f8608",
+      "skills/model-search/references/sites.md": "05065e40f6d2312013911da486c313469c3dc6e746001bfc10f1e1110f308319",
+      "skills/model-search/references/ecosystem-resources.md": "9158221fe7c768464bfe3a6af48ac17bb7d2e3114c11fb4182c68007976cc012",
+      "skills/sdf-modeling/references/assembly-interface-guide.md": "b79a074dfc2a52fd76ab951acf00a31de59372998786256b8cfcd0674ba737ef",
+      "manifest.yaml": "d57eb67c9e0e751e74cd18766fd828c82011a56976fe2fe282964c64624b8ccf",
+      ".codebuddy-plugin/plugin.json": "bf347e9704af522665ba7b7784bf8b5434d7d9ac5fd1eb8f6fa9e48334710b3f"
+    }
+  },
+  "design_rules_dataset": {
+    "path": "skills/design-rules/data/design-rules.json",
+    "sha256": "46113a55fede02d91741d21c85f8120b816f9c3529f8e28e999519a04092e6cc",
+    "bytes": 536730,
+    "rules": 760,
+    "note": "upstream GitHub snapshot; see skills/design-rules/references/data-provenance.md"
+  },
+  "functional_fixes_173": {
+    "assembly_validation": [
+      "manifest schema and relative mesh paths",
+      "4x4 assembly transforms applied to source meshes",
+      "SHA-256 provenance for each part",
+      "interference, sampled clearance and pullout geometry report statuses",
+      "missing manifold3d/rtree reported as unverified, not pass",
+      "physical strength always remains unverified"
+    ],
+    "preview_scene": [
+      "scene graph nodes enumerated instead of geometry resources",
+      "world transforms applied per instance",
+      "repeated references to shared geometry retained",
+      "declared non-mm scene units converted to mm"
+    ],
+    "preview_color_semantics": [
+      "base material colors labelled separately from object palette",
+      "object palette explicitly marked as non-material colors",
+      "object, material group and unique color counts distinguished"
+    ],
+    "download_detection": [
+      "non-2xx responses rejected",
+      "HTML and JSON error bodies rejected regardless of misleading MIME",
+      "ZIP structure and CRC checked and model member required",
+      "STL/OBJ/PLY/3MF/GLB/STEP content signatures recognized",
+      "unknown application payloads rejected",
+      "UTF-8 BOM-prefixed JSON gateway errors rejected"
+    ],
+    "environment_probe": [
+      "added shapely, mapbox_earcut, manifold3d, networkx, Pillow and rtree",
+      "capability matrix derived from dependency presence",
+      "output explicitly states dependency presence is not runtime verification"
+    ],
+    "runtime_backend_limits": {
+      "manifold3d": "not installed; boolean and pullout geometry not executed in this environment",
+      "rtree": "not installed; nearest-surface clearance not executed in this environment",
+      "lib3mf": "not installed; 8 existing SDK-specific tests skipped"
+    }
+  }
+}

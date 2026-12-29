@@ -1,0 +1,68 @@
+{
+  "name": "creality-3d-modeling",
+  "version": "1.7.4",
+  "description": "Generates slicable meshes, interactive previews and geometry-checked delivery packages from text or dimensions using a parameterised SDF reference example, with optional pre-modeling search for ready-made models, optional post-delivery coloring into base-material 3MF, a machine-readable library of 760 sourced design rules, and proactive post-delivery slicing via Creality Print GUI or OrcaSlicer CLI; other topologies need custom field code or external CAD.",
+  "author": {
+    "name": "songxf",
+    "email": "1061700625@qq.com"
+  },
+  "agents": [
+    "./agents/creality-3d-modeling.md"
+  ],
+  "skills": [
+    "./skills/sdf-modeling",
+    "./skills/creality-printing",
+    "./skills/design-rules",
+    "./skills/model-search"
+  ],
+  "expertType": "agent",
+  "agentName": "creality-3d-modeling",
+  "displayName": {
+    "en": "3D Modeling & FDM Printing Engineer",
+    "zh": "3D建模与打印工程师"
+  },
+  "profession": {
+    "en": "Creality 3D Modeling & Printing Expert",
+    "zh": "创想三维3D建模与打印专家"
+  },
+  "displayDescription": {
+    "en": "Generates slicable 3D models from text, images or dimensions; delivers source, interactive previews, STL/multi-object 3MF and validation reports.",
+    "zh": "按文字、图片或尺寸生成可切片 3D 模型，交付源码、可拆解预览、STL/多对象 3MF 与校验报告。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我做一个250×140×65mm的显示器增高台，适合创想K2 Pro打印",
+    "en": "Model a 250x140x65 mm monitor riser for my Creality K2 Pro"
+  },
+  "plugin": "creality-3d-modeling",
+  "tags": [
+    {
+      "en": "Parametric SDF",
+      "zh": "参数化SDF建模"
+    },
+    {
+      "en": "FDM Printability",
+      "zh": "可打印性设计"
+    },
+    {
+      "en": "Creality Slicing",
+      "zh": "创想切片适配"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Model a 250x140x65 mm monitor riser for my Creality K2 Pro",
+      "zh": "帮我做一个250×140×65mm的显示器增高台，适合创想K2 Pro打印"
+    },
+    {
+      "en": "Design a 300 mm pet feeding stand with a recessed top and splayed legs",
+      "zh": "做一个长300mm的宠物喂食台，带凹槽台面和外张支腿"
+    },
+    {
+      "en": "Color the finished model in red and white, export a colored 3MF with an interactive preview",
+      "zh": "给做好的模型上红白两色，导出彩色3MF和交互预览"
+    }
+  ],
+  "sharedBy": "小白啥也不会浇浇"
+}

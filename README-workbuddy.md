@@ -6,9 +6,9 @@
 
 - 平台目录：`workbuddy/`
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
-- 当前索引条目数：866
-- 当前索引文件数：25502
-- 最近变更：[2026-12-28-202426](workbuddy/change-logs/2026-12-28-202426.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
+- 当前索引条目数：867
+- 当前索引文件数：25557
+- 最近变更：[2026-12-29-180003](workbuddy/change-logs/2026-12-29-180003.md) - WorkBuddy 本次同步新增 55 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/creality-3d-modeling。 受影响范围：experts/creality-3d-modeling, experts/designkit-lesson-plan-to-ppt, skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -95,6 +95,7 @@
 | 腾讯电子签合同法务专家 | [`workbuddy/experts/contract-legal-expert`](workbuddy/experts/contract-legal-expert/) | 法律合规 | 27 | 腾讯电子签合同法务专家：起草、审查、对比、提取、法规检索、发起签署，并导流模板、印章、验签等基础功能 |
 | 育才才 | [`workbuddy/experts/corporate-training-designer`](workbuddy/experts/corporate-training-designer/) | 人力与求职 | 6 | 设计系统化企业培训课程和学习路径，让员工技能快速提升 |
 | 企鹅教师助手 | [`workbuddy/experts/courseware-presentation-designer`](workbuddy/experts/courseware-presentation-designer/) | 教育学习 | 34 | 腾讯SSV×北大出品，专注AI互动课件设计，融合智能生成、动态演示、情境模拟与即时反馈，让知识可视、操作可感、课堂互动更有深度 |
+| 3D建模与打印工程师 | [`workbuddy/experts/creality-3d-modeling`](workbuddy/experts/creality-3d-modeling/) | 02-Engineering | 55 | 按文字、图片或尺寸生成可切片 3D 模型，交付源码、可拆解预览、STL/多对象 3MF 与校验报告。 |
 | 企鹅教师助手 | [`workbuddy/experts/creative-teaching-designer`](workbuddy/experts/creative-teaching-designer/) | 教育学习 | 28 | 腾讯SSV×北大出品。围绕课题和班情，比较项目式、情境式、探究式与跨学科教法，生成可视化创意教学活动，并按教师反馈精简、扩写和调整。 |
 | 对公贷前尽调专家团 | [`workbuddy/experts/credit-due-diligence-report`](workbuddy/experts/credit-due-diligence-report/) | 金融投研 | 24 | 对公信贷尽调专家团：信息核查、财务分析、报告撰写、合规校验四角色协作，产出尽调报告，行内数据待补充。 |
 | 法大大·睿契提供的刑事辩护专家 | [`workbuddy/experts/criminal-defense-expert`](workbuddy/experts/criminal-defense-expert/) | 法律合规 | 663 | 【法大大·睿契】面向刑辩律师，按阶段调度材料分析、辩护研究、文书起草、庭审质证与成果校验，覆盖侦查至二审全流程。 |
@@ -934,6 +935,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-29-180003 | [2026-12-29-180003](workbuddy/change-logs/2026-12-29-180003.md) | WorkBuddy 本次同步新增 55 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/creality-3d-modeling。 受影响范围：experts/creality-3d-modeling, experts/designkit-lesson-plan-to-ppt, skills/vibe-knowledge-film。 |
 | 2026-12-28-202426 | [2026-12-28-202426](workbuddy/change-logs/2026-12-28-202426.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-28-092608 | [2026-12-28-092608](workbuddy/change-logs/2026-12-28-092608.md) | WorkBuddy 本次同步新增 7 个文件、修改 20 个文件、删除 0 个文件。 受影响范围：cb_teams_experts/finance-data, skills/vibe-knowledge-film。 |
 | 2026-12-25-180006 | [2026-12-25-180006](workbuddy/change-logs/2026-12-25-180006.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
@@ -953,4 +955,3 @@
 | 2026-12-10-142721 | [2026-12-10-142721](workbuddy/change-logs/2026-12-10-142721.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-08-180008 | [2026-12-08-180008](workbuddy/change-logs/2026-12-08-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-07-180007 | [2026-12-07-180007](workbuddy/change-logs/2026-12-07-180007.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-11-30-180005 | [2026-11-30-180005](workbuddy/change-logs/2026-11-30-180005.md) | WorkBuddy 本次同步新增 246 个文件、修改 1 个文件、删除 0 个文件。 新增条目：experts/chip-tech-explainer, experts/deep-research-team, experts/disc-0819, experts/disc-1404, experts/instrument-expert, expert... |

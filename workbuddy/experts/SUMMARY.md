@@ -6,9 +6,9 @@
 
 - 目录：`workbuddy/experts/`
 - 来源：`/mnt/c/Users/15805/.workbuddy/plugins/marketplaces/experts/plugins`
-- 条目数：309
-- 文件数：14770
-- 最近同步：2026-12-28 20:24:26 +0800
+- 条目数：310
+- 文件数：14825
+- 最近同步：2026-12-29 18:00:03 +0800
 
 ## 目录说明
 
@@ -430,6 +430,10 @@ HR 全模块运营、招聘、薪酬绩效、培训、模拟面试、简历与�
 - **组小学** — 专注抗体药物设计与结构优选，协同IgGM、Protenix或Boltz完成候选生成、结构预测与排序。
 - **组小学** — 专注小分子一体化研发，协同开展性质建模、连接体设计、骨架跃迁与逆合成规划，输出优选结构及合成路线。
 
+### 自动归类（未列入 AI 分类表）
+
+- **3D建模与打印工程师** — 按文字、图片或尺寸生成可切片 3D 模型，交付源码、可拆解预览、STL/多对象 3MF 与校验报告。〔设计可视化〕
+
 ## 完整目录表
 
 | 名称 | 目录 | 类型 | 关键词 | 文件数 | 说明 |
@@ -491,6 +495,7 @@ HR 全模块运营、招聘、薪酬绩效、培训、模拟面试、简历与�
 | 腾讯电子签合同法务专家 | [`workbuddy/experts/contract-legal-expert`](../../workbuddy/experts/contract-legal-expert/) | 法律合规 | 合同起草 合同审查 合同对比 合同提取 法规检索 电子签 Contract Drafting Contract Review Legal Research tencent-esign 腾讯电子签合同法务专家 | 27 | 腾讯电子签合同法务专家：起草、审查、对比、提取、法规检索、发起签署，并导流模板、印章、验签等基础功能 |
 | 育才才 | [`workbuddy/experts/corporate-training-designer`](../../workbuddy/experts/corporate-training-designer/) | 人力与求职 | 企业培训 课程体系 教学设计 育才才 | 6 | 设计系统化企业培训课程和学习路径，让员工技能快速提升 |
 | 企鹅教师助手 | [`workbuddy/experts/courseware-presentation-designer`](../../workbuddy/experts/courseware-presentation-designer/) | 教育学习 | 教案转课件 课件结构规划 逐页内容设计 企鹅教师助手 | 34 | 腾讯SSV×北大出品，专注AI互动课件设计，融合智能生成、动态演示、情境模拟与即时反馈，让知识可视、操作可感、课堂互动更有深度 |
+| 3D建模与打印工程师 | [`workbuddy/experts/creality-3d-modeling`](../../workbuddy/experts/creality-3d-modeling/) | 设计可视化 | 参数化SDF建模 可打印性设计 创想切片适配 3D建模与打印工程师 | 55 | 按文字、图片或尺寸生成可切片 3D 模型，交付源码、可拆解预览、STL/多对象 3MF 与校验报告。 |
 | 企鹅教师助手 | [`workbuddy/experts/creative-teaching-designer`](../../workbuddy/experts/creative-teaching-designer/) | 教育学习 | 创意教学设计 多方案对比 课堂活动设计 企鹅教师助手 | 28 | 腾讯SSV×北大出品。围绕课题和班情，比较项目式、情境式、探究式与跨学科教法，生成可视化创意教学活动，并按教师反馈精简、扩写和调整。 |
 | 对公贷前尽调专家团 | [`workbuddy/experts/credit-due-diligence-report`](../../workbuddy/experts/credit-due-diligence-report/) | 金融投研 | 贷前尽调 对公信贷 信贷风控 对公贷前尽调专家团 | 24 | 对公信贷尽调专家团：信息核查、财务分析、报告撰写、合规校验四角色协作，产出尽调报告，行内数据待补充。 |
 | 法大大·睿契提供的刑事辩护专家 | [`workbuddy/experts/criminal-defense-expert`](../../workbuddy/experts/criminal-defense-expert/) | 法律合规 | 刑事辩护 庭审质证 文书起草 法大大·睿契提供的刑事辩护专家 | 663 | 【法大大·睿契】面向刑辩律师，按阶段调度材料分析、辩护研究、文书起草、庭审质证与成果校验，覆盖侦查至二审全流程。 |

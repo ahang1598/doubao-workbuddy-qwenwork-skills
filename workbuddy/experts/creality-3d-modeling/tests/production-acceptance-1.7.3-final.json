@@ -1,0 +1,113 @@
+{
+  "checked_at_utc": "2026-11-28T16:22:45.902371+00:00",
+  "package_version": "1.7.4",
+  "overall_status": "partial_runtime_validation",
+  "environment": {
+    "os": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.12",
+    "playwright_available": true,
+    "chromium_path": null
+  },
+  "checks": {
+    "static_package": {
+      "status": "pass",
+      "checks": {
+        "plugin_json": {
+          "status": "pass",
+          "path": ".codebuddy-plugin/plugin.json"
+        },
+        "version_consistency": {
+          "status": "pass",
+          "plugin_version": "1.7.4",
+          "manifest_version": "1.7.4"
+        },
+        "plugin_metadata": {
+          "status": "pass",
+          "missing_keys": []
+        },
+        "agent_skill_references": {
+          "status": "pass",
+          "missing": [],
+          "agent_count": 1,
+          "skill_count": 4
+        },
+        "avatar": {
+          "status": "pass",
+          "path": "avatars/expert.png",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        "skill_metadata": {
+          "status": "pass",
+          "errors": []
+        }
+      },
+      "failed_checks": [],
+      "scope": "static_package_validation_only"
+    },
+    "workbuddy_host_load": {
+      "status": "manual_required",
+      "reason": "The WorkBuddy host runtime is not part of this Python process and cannot be certified from package files alone.",
+      "checklist": [
+        "Import this ZIP through the WorkBuddy expert-package installer.",
+        "Confirm the expert name, avatar, description, and all four Skills appear.",
+        "Start a fresh chat and invoke each Skill through a representative task.",
+        "Confirm tool execution uses the installed package paths and produces expected artifacts."
+      ]
+    },
+    "browser_webgl_and_preview": {
+      "status": "not_run",
+      "reason": "disabled by caller"
+    },
+    "slicer": {
+      "status": "detected_unverified",
+      "discovered": {
+        "commands": {
+          "orcaslicer_cli": null,
+          "creality_print_cli": null
+        },
+        "mac_apps": {
+          "OrcaSlicer.app": "/Applications/OrcaSlicer.app",
+          "Creality Print.app": "/Applications/Creality Print.app"
+        }
+      },
+      "reason": "Only presence was checked; no slice was run. Supply --slicer-cli and --slicer-args-json for a real G-code smoke test."
+    },
+    "assembly_geometry_backends": {
+      "status": "pass",
+      "checks": {
+        "manifold_intersection": {
+          "status": "pass",
+          "actual_volume_mm3": 500.0,
+          "expected_volume_mm3": 500.0,
+          "backend": "trimesh/manifold3d"
+        },
+        "rtree_clearance": {
+          "status": "pass",
+          "result": {
+            "min_mm": 1.0,
+            "p05_mm": 1.0,
+            "mean_mm": 6.010144818053067,
+            "sample_count_per_part": 5000
+          },
+          "expected_minimum_gap_mm": 1.0,
+          "backend": "trimesh/rtree"
+        },
+        "pullout_profile": {
+          "status": "pass",
+          "first_volume_mm3": 64.0,
+          "final_volume_mm3": 0.0,
+          "samples": 9
+        }
+      },
+      "backend_modules": {
+        "manifold3d": true,
+        "rtree": true
+      },
+      "scope": "real_geometry_backend_smoke_not_physical_strength_validation"
+    }
+  },
+  "interpretation": "pass means every automated and host-runtime check passed; partial_runtime_validation means one or more target-runtime checks are unavailable or require manual execution. Unavailable/manual_required are never treated as pass."
+}
