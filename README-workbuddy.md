@@ -8,7 +8,7 @@
 - 定时任务：`WorkbuddySkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：867
 - 当前索引文件数：25557
-- 最近变更：[2026-12-29-180003](workbuddy/change-logs/2026-12-29-180003.md) - WorkBuddy 本次同步新增 55 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/creality-3d-modeling。 受影响范围：experts/creality-3d-modeling, experts/designkit-lesson-plan-to-ppt, skills/vibe-knowledge-film。
+- 最近变更：[2026-12-30-180002](workbuddy/change-logs/2026-12-30-180002.md) - WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。
 
 ## 数据来源
 
@@ -935,6 +935,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-30-180002 | [2026-12-30-180002](workbuddy/change-logs/2026-12-30-180002.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-29-180003 | [2026-12-29-180003](workbuddy/change-logs/2026-12-29-180003.md) | WorkBuddy 本次同步新增 55 个文件、修改 2 个文件、删除 0 个文件。 新增条目：experts/creality-3d-modeling。 受影响范围：experts/creality-3d-modeling, experts/designkit-lesson-plan-to-ppt, skills/vibe-knowledge-film。 |
 | 2026-12-28-202426 | [2026-12-28-202426](workbuddy/change-logs/2026-12-28-202426.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-28-092608 | [2026-12-28-092608](workbuddy/change-logs/2026-12-28-092608.md) | WorkBuddy 本次同步新增 7 个文件、修改 20 个文件、删除 0 个文件。 受影响范围：cb_teams_experts/finance-data, skills/vibe-knowledge-film。 |
@@ -954,4 +955,3 @@
 | 2026-12-10-180006 | [2026-12-10-180006](workbuddy/change-logs/2026-12-10-180006.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-10-142721 | [2026-12-10-142721](workbuddy/change-logs/2026-12-10-142721.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
 | 2026-12-08-180008 | [2026-12-08-180008](workbuddy/change-logs/2026-12-08-180008.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |
-| 2026-12-07-180007 | [2026-12-07-180007](workbuddy/change-logs/2026-12-07-180007.md) | WorkBuddy 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：skills/vibe-knowledge-film。 |

@@ -8,7 +8,7 @@
 - 来源：`/mnt/c/Users/15805/.workbuddy/plugins/marketplaces/experts/plugins`
 - 条目数：310
 - 文件数：14825
-- 最近同步：2026-12-29 18:00:03 +0800
+- 最近同步：2026-12-30 18:00:02 +0800
 
 ## 目录说明
 
