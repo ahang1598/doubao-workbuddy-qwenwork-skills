@@ -8,7 +8,7 @@
 - 定时任务：`ChatgptSkillsDailySync`，每天 18:00 运行
 - 当前索引条目数：27
 - 当前索引文件数：785
-- 最近变更：[2026-12-29-180003](chatgpt/change-logs/2026-12-29-180003.md) - ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。
+- 最近变更：[2026-12-30-180002](chatgpt/change-logs/2026-12-30-180002.md) - ChatGPT 本次同步新增 67 个文件、修改 0 个文件、删除 67 个文件。 新增条目：plugins/openai-bundled/browser/26.1218.102019, plugins/openai-bundled/codex-app-tools/26.1218.102019, plugins/openai-bundled/compu...
 
 ## 数据来源
 
@@ -40,11 +40,11 @@
 
 | Name | Directory | Category | Files | Description |
 | --- | --- | --- | ---: | --- |
-| browser | [`chatgpt/plugins/openai-bundled/browser/26.1218.51550`](chatgpt/plugins/openai-bundled/browser/26.1218.51550/) | 浏览器与桌面操作 | 54 | Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.51550. |
-| codex-app-tools | [`chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.51550`](chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.51550/) | 开发工具 | 5 | Provides Codex desktop app tools. Version: 26.1218.51550. |
-| computer-use | [`chatgpt/plugins/openai-bundled/computer-use/26.1218.51550`](chatgpt/plugins/openai-bundled/computer-use/26.1218.51550/) | 浏览器与桌面操作 | 6 | Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.51550. |
+| browser | [`chatgpt/plugins/openai-bundled/browser/26.1218.102019`](chatgpt/plugins/openai-bundled/browser/26.1218.102019/) | 浏览器与桌面操作 | 54 | Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.102019. |
+| codex-app-tools | [`chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.102019`](chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.102019/) | 开发工具 | 5 | Provides Codex desktop app tools. Version: 26.1218.102019. |
+| computer-use | [`chatgpt/plugins/openai-bundled/computer-use/26.1218.102019`](chatgpt/plugins/openai-bundled/computer-use/26.1218.102019/) | 浏览器与桌面操作 | 6 | Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.102019. |
 | plan | [`chatgpt/plugins/openai-bundled/plan/0.45.2`](chatgpt/plugins/openai-bundled/plan/0.45.2/) | 其他功能 | 12 | /plan is now @Plan Version: 0.45.2. |
-| unified-computer-use | [`chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.51550`](chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.51550/) | 浏览器与桌面操作 | 2 | App-managed browser automation runtime. Version: 26.1218.51550. |
+| unified-computer-use | [`chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.102019`](chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.102019/) | 浏览器与桌面操作 | 2 | App-managed browser automation runtime. Version: 26.1218.102019. |
 | visualize | [`chatgpt/plugins/openai-bundled/visualize/1.1.1`](chatgpt/plugins/openai-bundled/visualize/1.1.1/) | 网站与可视化 | 51 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.1. |
 | audiogen | [`chatgpt/plugins/openai-curated-remote/audiogen/1.0.25`](chatgpt/plugins/openai-curated-remote/audiogen/1.0.25/) | 音视频 | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.25. |
 | github | [`chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37`](chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37/) | 开发工具 | 6 | Inspect repositories, triage pull requests and issues, debug CI, and publish changes through a hybrid GitHub connector and CLI workflow. Version: 0.1.13-77c10e110b37. |
@@ -65,6 +65,7 @@
 
 | Date | Change Log | Summary |
 | --- | --- | --- |
+| 2026-12-30-180002 | [2026-12-30-180002](chatgpt/change-logs/2026-12-30-180002.md) | ChatGPT 本次同步新增 67 个文件、修改 0 个文件、删除 67 个文件。 新增条目：plugins/openai-bundled/browser/26.1218.102019, plugins/openai-bundled/codex-app-tools/26.1218.102019, plugins/openai-bundled/compu... |
 | 2026-12-29-180003 | [2026-12-29-180003](chatgpt/change-logs/2026-12-29-180003.md) | ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。 |
 | 2026-12-28-202426 | [2026-12-28-202426](chatgpt/change-logs/2026-12-28-202426.md) | ChatGPT 本次同步新增 0 个文件、修改 1 个文件、删除 0 个文件。 受影响范围：plugins/openai-bundled/unified-computer-use/26.1218.51550。 |
 | 2026-12-25-180006 | [2026-12-25-180006](chatgpt/change-logs/2026-12-25-180006.md) | ChatGPT 本次同步新增 16 个文件、修改 0 个文件、删除 16 个文件。 新增条目：plugins/openai-curated-remote/audiogen/1.0.25。 移除条目已归档：plugins/openai-curated-remote/audiogen/1.0.24。 受影响范围：plugins/openai-curated... |

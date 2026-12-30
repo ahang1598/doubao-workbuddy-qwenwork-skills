@@ -8,7 +8,7 @@
 - 来源：`/mnt/c/Users/15805/.codex/plugins/cache`
 - 条目数：20
 - 文件数：730
-- 最近同步：2026-12-29 18:00:03 +0800
+- 最近同步：2026-12-30 18:00:02 +0800
 
 ## 目录说明
 
@@ -41,9 +41,9 @@ Word、PDF、演示文稿、表格的创建与编辑，以及官方模板和个�
 
 内置浏览器、Windows 桌面应用控制，以及应用托管的浏览器自动化运行时
 
-- **browser** — Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.51550.
-- **computer-use** — Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.51550.
-- **unified-computer-use** — App-managed browser automation runtime. Version: 26.1218.51550.
+- **browser** — Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.102019.
+- **computer-use** — Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.102019.
+- **unified-computer-use** — App-managed browser automation runtime. Version: 26.1218.102019.
 
 ### 网站与可视化
 
@@ -58,7 +58,7 @@ Word、PDF、演示文稿、表格的创建与编辑，以及官方模板和个�
 
 GitHub 仓库与 PR 操作、Codex 桌面端工具、插件目录搜索与管理
 
-- **codex-app-tools** — Provides Codex desktop app tools. Version: 26.1218.51550.
+- **codex-app-tools** — Provides Codex desktop app tools. Version: 26.1218.102019.
 - **github** — Inspect repositories, triage pull requests and issues, debug CI, and publish changes through a hybrid GitHub connector and CLI workflow. Version: 0.1.13-77c10e110b37.
 - **plugin-management** — Search the ChatGPT plugin directory, suggest useful plugins to the user, and manage connections. Version: 0.1.2-proactive.1.
 
@@ -80,11 +80,11 @@ GitHub 仓库与 PR 操作、Codex 桌面端工具、插件目录搜索与管理
 
 | 名称 | 目录 | 类型 | 关键词 | 文件数 | 说明 |
 | --- | --- | --- | --- | ---: | --- |
-| browser | [`chatgpt/plugins/openai-bundled/browser/26.1218.51550`](../../chatgpt/plugins/openai-bundled/browser/26.1218.51550/) | 浏览器与桌面操作 | browser automation chrome iab node-repl browser-client browser | 54 | Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.51550. |
-| codex-app-tools | [`chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.51550`](../../chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.51550/) | 开发工具 | codex-app-tools | 5 | Provides Codex desktop app tools. Version: 26.1218.51550. |
-| computer-use | [`chatgpt/plugins/openai-bundled/computer-use/26.1218.51550`](../../chatgpt/plugins/openai-bundled/computer-use/26.1218.51550/) | 浏览器与桌面操作 | computer-use desktop-control windows automation node-repl accessibility computer-use | 6 | Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.51550. |
+| browser | [`chatgpt/plugins/openai-bundled/browser/26.1218.102019`](../../chatgpt/plugins/openai-bundled/browser/26.1218.102019/) | 浏览器与桌面操作 | browser automation chrome iab node-repl browser-client browser | 54 | Browser / browser-use plugin Aliases: @browser, @browser-use, browser-use, Browser, in-app browser. Use Browser, the ChatGPT in-app browser, when the user asks to open, inspect, navigate, test, click, type, or screens... Version: 26.1218.102019. |
+| codex-app-tools | [`chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.102019`](../../chatgpt/plugins/openai-bundled/codex-app-tools/26.1218.102019/) | 开发工具 | codex-app-tools | 5 | Provides Codex desktop app tools. Version: 26.1218.102019. |
+| computer-use | [`chatgpt/plugins/openai-bundled/computer-use/26.1218.102019`](../../chatgpt/plugins/openai-bundled/computer-use/26.1218.102019/) | 浏览器与桌面操作 | computer-use desktop-control windows automation node-repl accessibility computer-use | 6 | Control desktop apps on Windows from ChatGPT through Computer Use. Version: 26.1218.102019. |
 | plan | [`chatgpt/plugins/openai-bundled/plan/0.45.2`](../../chatgpt/plugins/openai-bundled/plan/0.45.2/) | 其他功能 | plan | 12 | /plan is now @Plan Version: 0.45.2. |
-| unified-computer-use | [`chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.51550`](../../chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.51550/) | 浏览器与桌面操作 | unified-computer-use | 2 | App-managed browser automation runtime. Version: 26.1218.51550. |
+| unified-computer-use | [`chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.102019`](../../chatgpt/plugins/openai-bundled/unified-computer-use/26.1218.102019/) | 浏览器与桌面操作 | unified-computer-use | 2 | App-managed browser automation runtime. Version: 26.1218.102019. |
 | visualize | [`chatgpt/plugins/openai-bundled/visualize/1.1.1`](../../chatgpt/plugins/openai-bundled/visualize/1.1.1/) | 网站与可视化 | visualize data visualization chart map diagram simulation 3d model interactive dashboard data explorer ui preview visualize | 51 | Create visualizations and interactive tools directly in conversation. Proactively use to show how something works; explore 'what happens when', 'what changes', or 'help me understand'; compare or inspect; create simul... Version: 1.1.1. |
 | audiogen | [`chatgpt/plugins/openai-curated-remote/audiogen/1.0.25`](../../chatgpt/plugins/openai-curated-remote/audiogen/1.0.25/) | 音视频 | audiogen | 16 | Bring your 3D worlds, games, videos, and animations to life with sound. Generate sound effects, soundtracks, ambience, and speech in ChatGPT and Codex. Version: 1.0.25. |
 | github | [`chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37`](../../chatgpt/plugins/openai-curated-remote/github/0.1.13-77c10e110b37/) | 开发工具 | github microsoft git repositories source control pull requests github actions ci/cd pull-request code-review issues ci actions github | 6 | Inspect repositories, triage pull requests and issues, debug CI, and publish changes through a hybrid GitHub connector and CLI workflow. Version: 0.1.13-77c10e110b37. |
