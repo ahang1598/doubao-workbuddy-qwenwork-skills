@@ -181,7 +181,7 @@ def table_item(p, sheet, table, total=False, cols=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--theme", default=c.DEFAULT_REPORT_THEME, help="主题预设名，见 ref-excel-visual-standards 第 4 节")
+    ap.add_argument("--theme", default=c.DEFAULT_REPORT_THEME, help="主题预设名，见 ref-excel-visual-standards「配色与主题」")
     ap.add_argument("--primary", help="按主色生成主题，如 #C83E3B")
     ap.add_argument("--sheet", help="子表名；和 --table 一起给时输出 styles 项")
     ap.add_argument("--table", help="表头行到末行的区域，如 B5:H40")

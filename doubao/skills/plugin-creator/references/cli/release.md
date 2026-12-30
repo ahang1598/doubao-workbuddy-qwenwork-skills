@@ -77,7 +77,7 @@ dbx audit --source enterprise
 
 Takeover 工作台建议用实际首页做预览图，Overlay 工作台可按需配图。运行 `dbx workbench screenshot --write-manifest` 可启动本地模拟器、截图并把图片路径写入 `plugin.json`。截图会保留页面内容，上传前请确认图中没有敏感信息。
 
-如果本机没有可用的 Chromium，可以运行 `dbx dev --agent`，在会话内用内置浏览器打开输出中的 `cleanUrl`，手动截取一张 3:2 图片（例如 1440 × 960），再按[预览图配置说明](../protocols/doubao/package/plugin-json.md#工作台详情页预览图)填写图片路径。
+如果本机没有可用的 Chromium，可以运行 `dbx dev --agent`，在会话内用内置浏览器打开输出中的 `cleanUrl`，手动截取宽高比为 5:4 的图片（例如 1280 × 1024 px），再按[预览图配置说明](../protocols/doubao/package/plugin-json.md#工作台详情页预览图)填写图片路径。
 
 如果 `plugin.json` 中还没有预览图，交互式 `dbx audit` 会提供自动截图、使用本地图片和跳过三个选项。选择图片后，CLI 会尝试打开预览。确认图片内容可公开后，CLI 会保存图片、重新上传整个项目以更新草稿，再继续提审。
 
@@ -113,6 +113,39 @@ Takeover 工作台建议用实际首页做预览图，Overlay 工作台可按需
 工作台省略 `category_id`。仅企业专属工程且用户明确要求变更可见范围时，才填写 `"visibility_config": { "type": 1 }`（仅本人）或 `{ "type": 2 }`（全企业）。参数组合见 `dbx audit -h`。
 
 商店上架前按[根清单](../protocols/doubao/package/plugin-json.md#商店上架合规声明)补齐合规声明。更新草稿声明前按[上传与预览](#上传与预览)核对整包内容。
+
+### 商店隐私政策生成与导出
+
+商店提审缺少有效 HTTPS `privacyPolicyUrl` 时，先询问开发者是否已有现成隐私政策链接；已有则直接复用。缺失时优先通过 `dbx audit privacy` 基于开放平台法务模板生成正文并导出为公网可读飞书云文档（或引导开发者前往开放平台草稿页「基础信息 → 隐私合规声明 → 生成隐私政策」；选项详见 `dbx audit privacy --help`）。**未经开发者明确要求，不得擅自起草隐私政策正文或绕过 `dbx audit privacy` 直接创建云文档**；即便开发者明确要求自行起草，也不得替其编造主体名称、个人信息处理事实或联系方式，须逐项确认后再落地：
+
+1. **提取已知并集中询问缺项**：结合 `plugin.json` 与 `skills/*/SKILL.md` 整理产品名称、业务场景和处理目的供开发者核对；**不得替开发者推测个人信息处理事实**，须一次集中确认以下问卷内容：
+   - **个人信息处理（2.1）**：是否涉及个人信息（`involves_personal_info`）；涉及时确认信息类别（`personal_info_categories`）、普通字段（`personal_info_fields`）、敏感字段（`sensitive_info_fields`，渲染时自动加粗）、是否用于模型训练（`used_for_training`）及训练数据类型（`training_data_types`）和拒绝/撤回路径（`training_opt_out_path`）。
+   - **向其他方提供（2.2）**：是否向第三方提供（`share_with_third_party`）；提供时逐项收集最多 5 个接收方（`third_parties[]`：`name`、`purpose`、`data_fields`、`collection_method`、`privacy_url`，禁止填插件自身链接）。
+   - **存储与出境（2.3）**：是否部署在中国大陆（`deploy_in_mainland_china`）；在中国大陆时确认是否同时满足境内存储、不出境且必要期间后删除（`confirm_domestic_no_cross_border`，不满足时填 `storage_rules`）；不在中国大陆时填具体存储时限（`storage_duration`）与具体境外国家/地区（`overseas_region`，不能只填“非中国大陆”）。
+   - **联系渠道（2.4）**：填写邮箱、电话或在线行权入口（`contact_channel`）；如服务面向未成年人，可补充 `minor_protection_terms`。
+2. **生成并导出**：将问卷 JSON 写入工程目录外的临时文件（`base_info.ability_name` 可省略由 CLI 从 `plugin.json` 兜底，`business_scenario` 与 `processing_purpose` 可选，显式传入优先），使用 `--json` 执行导出（正文同样保存到工程目录外）：
+   ```json
+   {
+     "base_info": {
+       "ability_name": "中译英助手",
+       "business_scenario": "将用户输入文本翻译为英文",
+       "processing_purpose": "提供中译英翻译服务"
+     },
+     "answers": {
+       "involves_personal_info": true,
+       "personal_info_fields": ["用户主动输入的待翻译文本"],
+       "used_for_training": false,
+       "share_with_third_party": false,
+       "deploy_in_mainland_china": true,
+       "confirm_domestic_no_cross_border": true,
+       "contact_channel": "privacy@example.com"
+     }
+   }
+   ```
+3. **按 `--json` 状态处理后续**：
+   - `exported`：已生成公网可读 `document_url`（带 `--write` 时已写入 `plugin.json`），交付链接供开发者查看，确认后继续 `dbx upload --source store` → `dbx audit --source store`。
+   - `need_auth`：将返回的 `auth_url` 交给开发者本人在浏览器中用同一开放平台账号完成飞书授权，授权完成后携带同一份已保存正文路径以 `--export <out_path>` 重试导出（无需重新生成）。
+   - `restricted`：文档已创建但受组织或密级策略限制无法公网可读，**不得将未公开链接写入 `plugin.json`**；向开发者展示 `sharing_message`、`document_url` 和本地正文路径，引导其在飞书调整公开权限或复制正文自行托管为公开 HTTPS 页面后再补填。
 
 企业专属工程若用户只说“给同事用”，先用业务语言确认是「仅自己可见」「全企业可见」还是「指定同事可见（名单在开放平台设置）」，不直接暴露参数名；要沿用当前范围，交互时选择标注为当前范围的选项，非交互时省略 `--visibility` 和 `visibility_config`。指定对象名单在平台管理。
 

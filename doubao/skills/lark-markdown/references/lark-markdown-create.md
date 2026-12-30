@@ -1,6 +1,8 @@
 # markdown +create
 
-在 Drive 中创建一个原生 Markdown 文件（`.md`），支持创建到普通 Drive 文件夹或 Wiki 节点下。
+创建 Markdown；根据用户灰度创建旧 Drive 文件或 docx-md，支持指定 Drive 文件夹或 Wiki 节点。创建结果的类型由服务端灰度决定。
+
+创建 docx-md 时，文档标题取自 `--name` 或本地文件名。`--content` 和文件内容只提供正文，无需额外插入 `<title>`。正文中的 `# 一级标题` 会保留，即使它与文件名相同。
 
 ## 命令
 
@@ -86,11 +88,14 @@ lark-cli markdown +create \
 }
 ```
 
+> [!IMPORTANT]
+> **不要擅自执行 owner 转移。** 如果用户需要把 owner 转给自己，必须单独确认。
+
 ## 失败处理
 
 - `not_found` / `1061044`：父目录或 wiki 节点不存在，或 token 类型放错参数。修正 `--folder-token` / `--wiki-token` 后再试，不要重复提交同一参数。
 - `quota_exceeded` / `1061101`：目标存储空间配额已满。释放空间、换父目录/节点或请管理员扩容后再试。
-- `permission_denied` / `missing_scope`：`--as user` 看用户授权和目标 ACL。
+- `permission_denied` / `missing_scope`：检查当前用户的授权，以及目标目录或 Wiki 节点的写入权限。
 - `rate_limit`：停止立即重试，使用退避。
 - `server_error` / `233523001`：可以稍后有限重试；若重复出现，保留 `log_id` / request id 给服务端排查。
 

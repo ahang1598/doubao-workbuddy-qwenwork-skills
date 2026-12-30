@@ -1,6 +1,6 @@
 ---
 name: ppt
-version: 1.0.149
+version: 1.0.170
 description: 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。
 metadata:
   requires:
@@ -20,10 +20,10 @@ metadata:
 2. **按当前场景、需求和步骤选中的必读文档必须完整读完，尾部有重要信息，不要中途截断**。Read 工具单次返回有 token 上限，`limit` 单位为行数；大文件需用 `offset` + `limit` 分段续读，直到返回 `[End of file.]` 为止。
 3. 牢记幻灯片 URL 和关键 ID（`xml_presentation_id`、`slide_id`、`revision_id`、`file_token`、`block_id`、`obj_token`）。
 4. 牢记每一页幻灯片的真实完成状态，区分「已落本地 XML 文件」「已写入幻灯片」；以写入响应的 `ok` 和页面 ID 确认落库，不把请求跳过 lint 描述成通过校验。编辑任务保留原稿 XML 和内容快照，后续读取另存。素材同理，区分「已取到本地」「已去底色（或确认无需抠 / 已回退原图）」「已上传拿到 `file_token`」。
-5. **新增或修改页面时，默认启用服务端 lint。** 若提交被 lint 拒绝，修复实际问题后重提。若报错问题为有意设计，或继承自模板、原稿且应保留，可对该页加 `--no-lint` 重提。详见[写入失败处理](references/workflow/error-handling.md#失败处理顺序)。lint 包含视觉效果检测，无需再截图校验。
+5. **新增或修改页面时，默认启用服务端 lint。** 若提交被 lint 拒绝，修复实际问题后重提。若报错问题为有意设计，或继承自模板、原稿且应保留，可对该页加 `--no-lint` 重提。详见[写入失败处理](references/workflow/error-handling.md#失败处理顺序)。
 6. 用户指定的模板、品牌规范与视觉要求优先；按确定的设计方向制作，并遵守下文[通用设计要求](#通用设计要求)。各 style 可规定更大的字号与具体层级，不能降低正文可读性下限；字号统一用 px，多行正文默认双倍行距。
 7. **本地电脑模式背景补充**：运行环境只看最后一个含 `Main project directory` 的 `<system-reminder>`（忽略更早 SR）：`Computer OS` 为 `Windows` / `macOS` 判为本地电脑；无 `Computer OS` 时，`Main project directory` 为 `/home/user/Doubao/...` 判为云电脑，`/Users/...`、`C:\...` 等判为本地电脑。判为本地电脑时，**在阅读完本 SKILL后，必须完整 Read [`workflow/local-compat.md`](references/workflow/local-compat.md)，查看在本地电脑模式下执行命令所需要知道的背景，否则会出现大面积报错**。
-8. **Windows 平台差异**：按「本地电脑模式背景补充」中的规则判定当前环境为 Windows 时，**在阅读完 local-compat.md 后，必须完整 Read [`workflow/windows-compat.md`](references/workflow/windows-compat.md)，查看在 windows 平台上执行命令所必须要注意的问题，否则会出现大面积报错**。
+8. **Windows 平台差异**：Windows 下新建稿默认字体用 `微软雅黑`（有模板/指定字体/编辑原稿除外），`lark-cli` 路径参数只传 CWD 内相对路径（`./xxx`），下载网图用 Python `urllib.request` 不用 `curl`。**仅当会话无 `Bash`、只有 `PowerShell` 时**，再 Read [`workflow/windows-compat.md`](references/workflow/windows-compat.md)；有 `Bash` 时直接用 `Bash`，不读该文件。
 9. 跨轮编辑后的交付（强制）：只要本轮对用户可见的幻灯片发生了实际写入或更新，写入成功后必须在本轮再次调用 present_files 交付最新版本。即使该幻灯片链接已在前序轮次交付、URL 没有变化，也不得复用前轮产物卡片或只提示用户刷新。
 10. **Organizer 仅用于用户明确要求的审查或优化任务**：默认新建、编辑和模板制作在写入成功后直接交付。
 11. **模板专属规则**：模板任务的解析、读取频次、逐页制作、发布和复核，按 [workflow.md](references/template/workflow.md) 执行。
@@ -261,7 +261,7 @@ lark-cli drive +export --token "$xml_presentation_id" --doc-type slides --file-e
 | [模板制作流程](references/template/workflow.md)                    | L1–L9 唯一制作入口：解析资产 → 内容与版式配方 → 逐页发布 → 完整稿复核与交付  |
 | [`error-handling.md`](references/workflow/error-handling.md) | XML 语法/接口/错误码排障与失败处理                           |
 | [`validation-xml.md`](references/workflow/validation-xml.md) | 写入响应确认、失败状态处理及按需读取原稿                           |
-| [`windows-compat.md`](references/workflow/windows-compat.md) | windows 本地电脑操作报错兼容说明                           |
+| [`windows-compat.md`](references/workflow/windows-compat.md) | Windows 仅提供 PowerShell（无 Bash 工具）时的命令兼容说明   |
 | [`local-compat.md`](references/workflow/local-compat.md)     | windows/mac 本地电脑模式操作背景说明                       |
 
 

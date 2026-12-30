@@ -68,15 +68,7 @@ lark-cli im +flag-batch-query --as user --items '[{"item_id":"oc_xxx","item_type
 
 ### Finding Message ID Efficiently
 
-If you have message content but not the message ID:
-
-1. **Use `+messages-search`** to find the message by content, then extract `message_id` from the result
-2. **Do NOT use `+flag-list`** to find the message — it requires full pagination and is very inefficient
-
-```bash
-# Search by message content to find message_id
-lark-cli im +messages-search --as user --query "message content here" -q '.data.items[0].message_id'
-```
+If you only have message content, follow [Searching Messages](../SKILL.md#消息搜索) to find the original message. Check the chat, sender and content before using its `message_id`. Avoid scanning `+flag-list` for a message ID.
 
 ### Finding Chat ID
 
@@ -154,15 +146,7 @@ Canceling a flag that does not exist succeeds as long as the user can access the
 
 ### Finding Message ID Efficiently
 
-If you have message content but not the message ID:
-
-1. **Use `+messages-search`** to find the message by content, then extract `message_id` from the result
-2. **Do NOT use `+flag-list`** to find the message — it requires full pagination and is very inefficient
-
-```bash
-# Search by message content to find message_id
-lark-cli im +messages-search --as user --query "message content here" -q '.data.items[0].message_id'
-```
+If the message ID is unknown, follow [Searching Messages](../SKILL.md#消息搜索). Verify the chat, sender and content before using the original message’s `message_id` to cancel its flag.
 
 ## im +flag-list
 

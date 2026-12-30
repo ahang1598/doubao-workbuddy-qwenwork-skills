@@ -72,6 +72,8 @@
 `scripts/pptx_fx.py` 是一套已在实战中跑通的辅助函数（python-pptx + lxml）：
 - `set_morph(slide, dur_ms, adv_ms=None)`：平滑切换转场，只给成对设计的页面用；带淡化兜底
 - `set_fade(slide, dur_ms)`：淡入淡出转场，其他页面都用它
+- `add_video_autoplay(slide, video_path, poster_path, left, top, width, height, title_shapes=(), video_ms=None)`：开场/视频页用 add_video_autoplay；嵌入静音视频，播完停在最后一帧，再淡入 title_shapes；poster 用最后一帧或不剧透的一帧，video_ms 写完整时长（毫秒），不传时需 ffprobe
+- `add_jump_button(slide, shape, target_slide, current=False, accent_rgb=None)`：规格/配色切换的按钮用 add_jump_button，每页都放同一组按钮，当前档 current=True；链接放在自选形状上，当前档实心加粗，其余只描边
 - `add_anim(slide, shape, start_ms, kind, dur_ms, **kw)`：进页自动播放的动画，按开始时间排队；`kind` 支持：
   - `fade` 淡化进入；`wipe` 自左向右擦除进入（E11、E14、E22）
   - `zoom` 缩放进入，`from=3` 表示从 300% 缩到 100%（E13、E22）；`from=0.6` 表示从 60% 放大（声场圈）
@@ -80,4 +82,4 @@
 - `build_timing(slide)`：所有对象加完后调用一次，写入动画
 - `make_spot_mask.py`：生成 E08 聚光灯遮罩 PNG
 
-组装顺序：先加形状 → 记录动画 → 最后统一 `set_morph` 和 `build_timing`。平滑切换要生效，前后页同一对象必须同名（`!!名称`）。
+组装顺序：先加形状 → 记录动画与视频 → 保存前调用一次 `finalize(prs)`（写入所有转场、动画和视频播放）。平滑切换要生效，前后页同一对象必须同名（`!!名称`）。

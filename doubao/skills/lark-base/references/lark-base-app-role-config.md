@@ -1,6 +1,6 @@
 # BaseApp 权限 CLI 协议
 
-覆盖角色 `+app-role-list/get/create/update/delete`、成员 `+app-role-member-list/add/remove`、分享与申请 `+app-advperm-share-get/update/apply`。配置前按 [Scene](../scenes/app-permission.md)确定目标；示例不提供授权依据。BaseApp 使用 `app_token`、`AdvPermBaseAppRoleConfig`，不得套普通 Base 的 `+role-*`、`table_rule_map` 或 Dashboard / Docx 顶层；`/app/` 链接先用 `+url-resolve` 取 token。
+覆盖角色 `+app-role-list/get/create/update/delete`、成员 `+app-role-member-list/add/remove`、分享与申请 `+app-advperm-share-get/update/apply`。配置前按 [Scene](../scenes/app-permission.md)确定目标；示例不提供授权依据。BaseApp 使用 `app_token`、`AdvPermBaseAppRoleConfig`，不得套普通 Base 的 `+role-*`、`table_rule_map` 或 Dashboard / Docx 顶层；`/app/` 链接先[区分 BaseApp 和妙搭](../SKILL.md#区分-baseapp-和妙搭)，确认是 BaseApp 后再使用解析出的 token。
 
 按需读 [角色 JSON](#角色-json-与字段取值)、[子规则](#表记录与字段)、[示例](#请求示例)、[更新](#更新请求与覆盖语义)、[返回](#角色命令的返回结构)、[回读](#回读与报错)；模板与成员见末尾。
 

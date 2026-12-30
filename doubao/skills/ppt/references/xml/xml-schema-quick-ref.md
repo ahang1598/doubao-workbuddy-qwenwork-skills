@@ -545,6 +545,7 @@
 
 **注意事项**
 
+- **柱状图 `<chartAxis>` 必须同时设 `orientation` 和 `crosses`**：x 轴 `orientation="minMax" crosses="autoZero"`、y 轴 `position="left" orientation="minMax" crosses="autoZero"`（右侧次轴用 `crosses="max"`）；`orientation` 取 `minMax`（正序）/`maxMin`（逆序），`crosses` 取 `autoZero`（零点）/`min`/`max`；条形图方向相反：x 轴 `crosses="max"`、y 轴 `orientation="maxMin"`。
 - 需要使用到树状图时优先走 `scripts/gen_svg_relations.py`，支持范围以 `relation_help()` / CLI `--list` 的实时输出为准；用 atomized 输出得到可编辑 `<shape>` / `<line>` / `<shape type="custom">` / 文本框。自定义机制、流程和实验设计使用手写 SVG，再调用 `atomize_svg_to_slide`，保留文字、节点和连线的编辑能力；节点旁配 `<shape type="text">` 标注文字（不要塞进小节点里），线条止于节点边缘。
 - 环形图不是独立类型：它就是 `<chartPlot type="pie">` 再给 `<chartSectors>` 设 `innerRadius`（如 `innerRadius="0.55"`）挖空中心得到的——**没有 `type="doughnut"` 或 `donut` 这种类型**，画环图照抄范例里「环形图 · Donut」那页即可。
 - 隐藏 `<chart>` 的图例只能通过不写或删除 `<chartLegend>` 实现，`<chartLegend>` 不支持 `position="none"`（`position` 只有 `top` / `bottom` / `left` / `right`）。

@@ -53,10 +53,10 @@
             <chartExtra/>
           </chartPlot>
           <chartAxes>
-            <chartAxis type="x">
+            <chartAxis type="x" orientation="minMax" crosses="autoZero">
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
-            <chartAxis type="y" position="left">
+            <chartAxis type="y" position="left" orientation="minMax" crosses="autoZero">
               <chartGridLine color="rgb(243, 243, 243)"/>
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
@@ -250,10 +250,10 @@
             <chartExtra/>
           </chartPlot>
           <chartAxes>
-            <chartAxis type="x">
+            <chartAxis type="x" orientation="minMax" crosses="autoZero">
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
-            <chartAxis type="y" position="left">
+            <chartAxis type="y" position="left" orientation="minMax" crosses="autoZero">
               <chartGridLine color="rgb(243, 243, 243)"/>
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
@@ -305,10 +305,10 @@
             </chartExtra>
           </chartPlot>
           <chartAxes>
-            <chartAxis type="x">
+            <chartAxis type="x" orientation="minMax" crosses="autoZero">
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
-            <chartAxis type="y" position="left">
+            <chartAxis type="y" position="left" orientation="minMax" crosses="autoZero">
               <chartGridLine color="rgb(243, 243, 243)"/>
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
@@ -368,10 +368,10 @@
             </chartSeriesList>
           </chartPlot>
           <chartAxes>
-            <chartAxis type="x">
+            <chartAxis type="x" orientation="minMax" crosses="autoZero">
               <chartLabel fontSize="9" color="rgb(154, 154, 154)"/>
             </chartAxis>
-            <chartAxis type="y" position="left">
+            <chartAxis type="y" position="left" orientation="minMax" crosses="autoZero">
               <chartGridLine color="rgb(243, 243, 243)"/>
               <chartLabel fontSize="9" color="rgb(154, 154, 154)" format="0%"/>
             </chartAxis>

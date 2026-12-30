@@ -21,18 +21,9 @@
 - **不要用搜索来了解表格结构**：要了解表头和数据结构时，应使用 `+csv-get` 读取前几行，而不是用 `+cells-search` 逐个猜测字段名
 - **注意正则特殊字符**：使用正则匹配时，`.`、`*`、`(`、`)` 等特殊字符需要转义
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+cells-search` | read | 单元格 |
-| `+cells-replace` | write | 单元格 |
-
 ## Flags
 
 ### `+cells-search`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -42,26 +33,20 @@ _公共四件套 · 系统：`--dry-run`_
 | `--match-entire-cell` | bool | optional | 完全匹配整个单元格 |
 | `--regex` | bool | optional | 把 `--find` 按正则解释 |
 | `--include-formulas` | bool | optional | 也在公式文本中搜索 |
-| `--max-matches` | int | optional | 防爆，默认 5000（隐藏 flag：不在 `--help` 列出，但可正常传入） |
 | `--offset` | int | optional | 跳过前 N 个匹配（分页用），默认 0 |
 
 ### `+cells-replace`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--find` | string | required | 待替换文本 |
 | `--replacement` | string | required | 替换为；传空字符串 `""` 等价于「删除内容」 |
 | `--range` | string | optional | 替换范围（A1 格式）；省略时整表 |
-| `--match-case` | bool | optional | 大小写敏感 |
-| `--match-entire-cell` | bool | optional | 完全匹配整个单元格 |
-| `--regex` | bool | optional | 把 `--find` 按正则解释 |
 | `--include-formulas` | bool | optional | 也在公式文本中替换 |
 
-## Examples
+_同 `+cells-search`：`--match-case`、`--match-entire-cell`、`--regex`_
 
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR 规则）。
+## Examples
 
 ### `+cells-search`
 
@@ -103,9 +88,8 @@ lark-cli sheets +cells-replace --url "https://example.feishu.cn/sheets/shtXXX" \
 
 > `+cells-replace` 虽然 Risk = write，但范围大或正则写错可能批量修改大量非目标单元格。**建议工作流**：先 `+cells-search` 看匹配数，再 `+cells-replace --dry-run` 预览，最后真正执行。
 
-### Validate / DryRun / Execute 约束
+### 校验约束
 
-- `Validate`：XOR 公共四件套；`--find` 非空；正则模式下 `--find` 必须是合法正则。
-- `DryRun`：`+cells-search` 输出请求模板；`+cells-replace` 额外返回预估替换数（`would_replace_count`）。
+- `--find` 非空（正则模式须合法正则）；`+cells-replace --dry-run` 返回预估替换数 `would_replace_count`。
 
-===== 全文完（共 111 行）=====
+===== 全文完（共 95 行）=====

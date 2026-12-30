@@ -27,7 +27,7 @@ lark-cli task +search --query "release" --due "-1d,+7d"
 | `--assignee <ids>` | No | Assignee open_ids, comma-separated. |
 | `--follower <ids>` | No | Follower open_ids, comma-separated. |
 | `--completed=<bool>` | No | Filter by completion state. |
-| `--due <range>` | No | Due time range in `start,end` form. Each side supports ISO/date/relative/ms input. |
+| `--due <range>` | No | Due time range in `start,end` form. Each side supports ISO/date/relative/s input. |
 | `--page-token <string>` | No | Page token for pagination. |
 | `--page-all` | No | Automatically paginate through all pages (max 40). |
 | `--page-limit <int>` | No | Max page limit (default 20). |

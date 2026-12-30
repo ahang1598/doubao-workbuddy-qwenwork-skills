@@ -1,5 +1,4 @@
-"""
-Extract form structure from a non-fillable PDF.
+"""Extract form structure from a non-fillable PDF using pdfplumber.
 
 This script analyzes the PDF to find:
 - Text labels with their exact coordinates
@@ -9,20 +8,22 @@ This script analyzes the PDF to find:
 Output: A JSON file with the form structure that can be used to generate
 accurate field coordinates for filling.
 
-Coordinates use PyMuPDF (MuPDF) page space: the origin is at the top-left and
-y increases downward. Bounding boxes store y0 as "top" (the upper edge) and y1
-as "bottom" (the lower edge), so top < bottom for a valid box.
+Coordinates use top-left origin in PDF points (y increases downward): "top"
+stores the upper edge and "bottom" stores the lower edge, so top < bottom for a
+valid box.
 
 Usage: python extract_form_structure.py <input.pdf> <output.json>
 """
 
 import argparse
 import json
+import logging
 
-import pymupdf
+import pdfplumber
 
 
 def extract_form_structure(pdf_path):
+    logging.getLogger("pdfminer").setLevel(logging.ERROR)
     structure = {
         "pages": [],
         "labels": [],
@@ -31,67 +32,72 @@ def extract_form_structure(pdf_path):
         "row_boundaries": []
     }
 
-    with pymupdf.open(pdf_path) as document:
-        for page_num, page in enumerate(document, 1):
+    with pdfplumber.open(pdf_path) as pdf:
+        for page_num, page in enumerate(pdf.pages, start=1):
+            page = page.crop(page.bbox, strict=False)
+            page_width = float(page.width)
+            page_height = float(page.height)
             structure["pages"].append({
                 "page_number": page_num,
-                "width": float(page.rect.width),
-                "height": float(page.rect.height)
+                "width": page_width,
+                "height": page_height
             })
 
-            words = page.get_text("words", sort=True)
-            for word in words:
+            for word in page.extract_words():
                 structure["labels"].append({
                     "page": page_num,
-                    "text": word[4],
-                    "x0": round(float(word[0]), 1),
-                    "top": round(float(word[1]), 1),
-                    "x1": round(float(word[2]), 1),
-                    "bottom": round(float(word[3]), 1)
+                    "text": word["text"],
+                    "x0": round(float(word["x0"]), 1),
+                    "top": round(float(word["top"]), 1),
+                    "x1": round(float(word["x1"]), 1),
+                    "bottom": round(float(word["bottom"]), 1)
                 })
 
-            for drawing in page.get_drawings():
-                for item in drawing["items"]:
-                    operator = item[0]
-                    if operator == "l":
-                        start, end = item[1], item[2]
-                        midpoint_y = float((start.y + end.y) / 2)
-                        if (
-                            abs(float(start.y) - float(end.y)) <= 1
-                            and abs(float(end.x) - float(start.x)) > page.rect.width * 0.5
-                            and 0 <= midpoint_y <= page.rect.height
-                            and max(float(start.x), float(end.x)) >= 0
-                            and min(float(start.x), float(end.x)) <= page.rect.width
-                        ):
-                            structure["lines"].append({
-                                "page": page_num,
-                                "y": round(midpoint_y, 1),
-                                "x0": round(float(min(start.x, end.x)), 1),
-                                "x1": round(float(max(start.x, end.x)), 1)
-                            })
-                    elif operator == "re":
-                        rect = pymupdf.Rect(item[1])
-                        width = float(rect.width)
-                        height = float(rect.height)
-                        center = pymupdf.Point(
-                            (rect.x0 + rect.x1) / 2,
-                            (rect.y0 + rect.y1) / 2,
-                        )
-                        if (
-                            5 <= width <= 15
-                            and 5 <= height <= 15
-                            and abs(width - height) < 2
-                            and page.rect.contains(center)
-                        ):
-                            structure["checkboxes"].append({
-                                "page": page_num,
-                                "x0": round(float(rect.x0), 1),
-                                "top": round(float(rect.y0), 1),
-                                "x1": round(float(rect.x1), 1),
-                                "bottom": round(float(rect.y1), 1),
-                                "center_x": round(float((rect.x0 + rect.x1) / 2), 1),
-                                "center_y": round(float((rect.y0 + rect.y1) / 2), 1)
-                            })
+            for line in page.lines:
+                x0 = float(line["x0"])
+                x1 = float(line["x1"])
+                top = float(line["top"])
+                bottom = float(line["bottom"])
+                midpoint_y = (top + bottom) / 2
+                if (
+                    abs(bottom - top) <= 1.5
+                    and abs(x1 - x0) > page_width * 0.5
+                    and 0 <= midpoint_y <= page_height
+                    and max(x0, x1) >= 0
+                    and min(x0, x1) <= page_width
+                ):
+                    structure["lines"].append({
+                        "page": page_num,
+                        "y": round(midpoint_y, 1),
+                        "x0": round(min(x0, x1), 1),
+                        "x1": round(max(x0, x1), 1)
+                    })
+
+            for rect in page.rects:
+                x0 = float(rect["x0"])
+                top = float(rect["top"])
+                x1 = float(rect["x1"])
+                bottom = float(rect["bottom"])
+                width = x1 - x0
+                height = bottom - top
+                center_x = (x0 + x1) / 2
+                center_y = (top + bottom) / 2
+                if (
+                    5 <= width <= 15
+                    and 5 <= height <= 15
+                    and abs(width - height) < 2
+                    and 0 <= center_x <= page_width
+                    and 0 <= center_y <= page_height
+                ):
+                    structure["checkboxes"].append({
+                        "page": page_num,
+                        "x0": round(x0, 1),
+                        "top": round(top, 1),
+                        "x1": round(x1, 1),
+                        "bottom": round(bottom, 1),
+                        "center_x": round(center_x, 1),
+                        "center_y": round(center_y, 1)
+                    })
 
     lines_by_page = {}
     for line in structure["lines"]:
@@ -126,7 +132,7 @@ def main():
     structure = extract_form_structure(args.input_pdf)
 
     with open(args.output_json, "w", encoding="utf-8") as f:
-        json.dump(structure, f, indent=2)
+        json.dump(structure, f, ensure_ascii=False, indent=2)
 
     print(f"Found:")
     print(f"  - {len(structure['pages'])} pages")

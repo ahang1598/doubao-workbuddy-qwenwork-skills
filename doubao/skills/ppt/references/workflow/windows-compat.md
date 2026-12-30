@@ -1,6 +1,6 @@
 # Windows 兼容性
 
-用于按 `SKILL.md`「权威经验」中的运行环境规则判定当前设备是 Windows 的会话。**Windows 环境提供 PowerShell 工具，没有 Bash 工具，命令通过 PowerShell 工具执行。** 本 Skill 中的命令示例（`jq --rawfile`、`--data "$(...)"`、`&&` 组合、`--output C:\...`、`ls -la`、`$PID` 等）会直接失败，故需要替换成 PowerShell 支持的命令来执行。macOS / Linux 不受本文件约束。
+仅用于 Windows 且**无 `Bash`、只有 `PowerShell`** 的会话；macOS / Linux 及已提供 `Bash`（Git Bash）的 Windows 会话直接跳过本文。以下规则用于将本 Skill 中的 Bash 示例替换为 PowerShell 兼容写法。
 
 ## 硬规则
 
@@ -36,7 +36,7 @@
 |---|---|
 | `jq -n --rawfile c slide.xml '{slide:{content:$c}}'` | Write 一段 `build_payload.py`（`json.dump({'slide':{'content':open(sys.argv[1],encoding='utf-8').read()}}, open(sys.argv[2],'w',encoding='utf-8'), ensure_ascii=False)`），再 `--data "@payload.json"` |
 | `wget URL -O file` | `python3 -c "import urllib.request; urllib.request.urlretrieve('URL','file')"` |
-| `curl -L -o file URL` | 同上；或显式 `curl.exe -L -o file URL`（`.exe` 后缀绕过 PS 别名） |
+| `curl -L -o file URL` | 同上（用 Python `urllib.request`，不用 `curl` / `curl.exe`） |
 | `unzip file.zip` | `python3 -c "import zipfile; zipfile.ZipFile('file.zip').extractall('.')"` |
 | `sed -i` / `awk` | Python `re.sub` / 处理逻辑 |
 | `pdftotext file.pdf -` | `python3 -c "import fitz; print(''.join(p.get_text() for p in fitz.open('file.pdf')))"` |

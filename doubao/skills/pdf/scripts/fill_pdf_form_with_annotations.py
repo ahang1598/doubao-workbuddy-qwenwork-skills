@@ -1,101 +1,173 @@
-"""Fill non-interactive PDF forms with positioned free-text annotations."""
+"""Fill non-interactive PDF forms by overlaying text into page content.
+
+Uses ReportLab to draw positioned text onto a transparent overlay and pypdf to
+merge it onto the target pages while respecting CropBox origin, /UserUnit, and
+page rotation. Built-in CID fonts are used automatically for CJK text so output
+PDFs stay compact without embedding multi-megabyte system font files.
+"""
 
 import argparse
+import hashlib
+import io
 import json
+from pathlib import Path
 
-import pymupdf
-
-
-def transform_from_image_coords(bbox, image_width, image_height, pdf_width, pdf_height):
-    x_scale = pdf_width / image_width
-    y_scale = pdf_height / image_height
-
-    left = bbox[0] * x_scale
-    right = bbox[2] * x_scale
-
-    top = bbox[1] * y_scale
-    bottom = bbox[3] * y_scale
-
-    return left, top, right, bottom
+from pypdf import PdfReader, PdfWriter
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
 
 
-def transform_from_pdf_coords(bbox):
-    return tuple(bbox)
+def page_geometry(page):
+    """Return displayed visible page size in points and inverse transform to user space."""
+    media, crop = page.mediabox, page.cropbox
+    left = max(float(media.left), float(crop.left))
+    bottom = max(float(media.bottom), float(crop.bottom))
+    right = min(float(media.right), float(crop.right))
+    top = min(float(media.top), float(crop.top))
+    width, height = right - left, top - bottom
+    unit = float(page.get("/UserUnit", 1))
+    rotation = int(page.get("/Rotate", 0)) % 360
+    scale = 1 / unit
+    transforms = {
+        0: (scale, 0, 0, scale, left, bottom),
+        90: (0, scale, -scale, 0, left + width, bottom),
+        180: (-scale, 0, 0, -scale, left + width, bottom + height),
+        270: (0, -scale, scale, 0, left, bottom + height),
+    }
+    if rotation in (90, 270):
+        width, height = height, width
+    return width * unit, height * unit, transforms.get(rotation, transforms[0])
+
+
+def transform_topleft_to_pdf(bbox, pdf_width, pdf_height, src_width=None, src_height=None):
+    """Convert top-left [x0, top, x1, bottom] to bottom-left (left, bottom, right, top)."""
+    x_scale = 1.0 if src_width is None else pdf_width / float(src_width)
+    y_scale = 1.0 if src_height is None else pdf_height / float(src_height)
+    left = float(bbox[0]) * x_scale
+    right = float(bbox[2]) * x_scale
+    top_pdf = pdf_height - float(bbox[1]) * y_scale
+    bottom_pdf = pdf_height - float(bbox[3]) * y_scale
+    return left, bottom_pdf, right, top_pdf
 
 
 def color_from_hex(value):
-    value = value.lstrip("#")
-    return tuple(int(value[index:index + 2], 16) / 255 for index in (0, 2, 4))
+    value = str(value).lstrip("#")
+    if len(value) != 6:
+        return (0.0, 0.0, 0.0)
+    return tuple(int(value[index:index + 2], 16) / 255.0 for index in (0, 2, 4))
 
 
-def font_for_text(requested_font, text):
-    if any("\u3400" <= char <= "\u9fff" for char in text):
-        return "china-s"
+def contains_non_latin1(text):
+    return any(ord(char) > 255 for char in text)
+
+
+def resolve_font(entry_text, text):
+    """Select a compact ReportLab font for the given text."""
+    font_path = entry_text.get("font_path")
+    if font_path:
+        resolved = Path(font_path).expanduser().resolve()
+        font_name = "PDFForm_" + hashlib.sha256(str(resolved).encode()).hexdigest()[:12]
+        if font_name not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont(font_name, str(resolved)))
+        return font_name
+
+    if contains_non_latin1(text):
+        cid_name = "STSong-Light"
+        if cid_name not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(UnicodeCIDFont(cid_name))
+        return cid_name
+
+    requested = str(entry_text.get("font", "Helvetica")).lower()
     aliases = {
-        "arial": "helv",
-        "helvetica": "helv",
-        "times": "tiro",
-        "times new roman": "tiro",
-        "courier": "cour",
+        "arial": "Helvetica",
+        "helvetica": "Helvetica",
+        "helvetica-bold": "Helvetica-Bold",
+        "times": "Times-Roman",
+        "times new roman": "Times-Roman",
+        "times-roman": "Times-Roman",
+        "courier": "Courier",
     }
-    return aliases.get(requested_font.lower(), requested_font)
+    return aliases.get(requested, "Helvetica")
 
 
 def fill_pdf_form(input_pdf_path, fields_json_path, output_pdf_path):
     with open(fields_json_path, "r", encoding="utf-8") as f:
         fields_data = json.load(f)
 
-    with pymupdf.open(input_pdf_path) as document:
-        annotation_count = 0
-        for field in fields_data["form_fields"]:
-            page_num = field["page_number"]
-            page = document[page_num - 1]
-            page_info = next(
-                item for item in fields_data["pages"]
-                if item["page_number"] == page_num
-            )
+    writer = PdfWriter(clone_from=input_pdf_path)
+    pages_meta = {item["page_number"]: item for item in fields_data["pages"]}
+
+    fields_by_page = {}
+    for field in fields_data["form_fields"]:
+        entry_text = field.get("entry_text", {})
+        text = entry_text.get("text")
+        if not text:
+            continue
+        fields_by_page.setdefault(field["page_number"], []).append(field)
+
+    entry_count = 0
+    for page_num, page_fields in sorted(fields_by_page.items()):
+        page = writer.pages[page_num - 1]
+        page_info = pages_meta[page_num]
+        pdf_width, pdf_height, inverse = page_geometry(page)
+
+        buffer = io.BytesIO()
+        overlay_canvas = canvas.Canvas(buffer, pagesize=(pdf_width, pdf_height))
+
+        for field in page_fields:
+            entry_text = field["entry_text"]
+            text = str(entry_text["text"])
+            font_size = float(entry_text.get("font_size", 14))
+            font_name = resolve_font(entry_text, text)
+            r, g, b = color_from_hex(entry_text.get("font_color", "000000"))
 
             if "pdf_width" in page_info:
-                transformed_entry_box = transform_from_pdf_coords(
-                    field["entry_bounding_box"]
+                left, bottom, _, top = transform_topleft_to_pdf(
+                    field["entry_bounding_box"],
+                    pdf_width,
+                    pdf_height,
                 )
             else:
-                transformed_entry_box = transform_from_image_coords(
+                left, bottom, _, top = transform_topleft_to_pdf(
                     field["entry_bounding_box"],
-                    page_info["image_width"],
-                    page_info["image_height"],
-                    float(page.rect.width),
-                    float(page.rect.height),
+                    pdf_width,
+                    pdf_height,
+                    src_width=page_info["image_width"],
+                    src_height=page_info["image_height"],
                 )
 
-            entry_text = field.get("entry_text", {})
-            text = entry_text.get("text")
-            if not text:
-                continue
+            overlay_canvas.setFont(font_name, font_size)
+            overlay_canvas.setFillColorRGB(r, g, b)
 
-            requested_font = entry_text.get("font", "Arial")
-            page.add_freetext_annot(
-                pymupdf.Rect(transformed_entry_box),
-                text,
-                fontname=font_for_text(requested_font, text),
-                fontsize=float(entry_text.get("font_size", 14)),
-                text_color=color_from_hex(entry_text.get("font_color", "000000")),
-                fill_color=None,
-                border_color=None,
-                border_width=0,
-            )
-            annotation_count += 1
+            lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+            leading = font_size * 1.2
+            baseline = max(top - font_size * 0.85, bottom)
+            for line in lines:
+                overlay_canvas.drawString(left, baseline, line)
+                baseline -= leading
+            entry_count += 1
 
-        document.save(output_pdf_path, garbage=4, deflate=True)
+        overlay_canvas.save()
+        buffer.seek(0)
+        overlay_page = PdfReader(buffer).pages[0]
+        page.merge_transformed_page(overlay_page, inverse, expand=False)
+
+    if hasattr(writer, "compress_identical_objects"):
+        writer.compress_identical_objects()
+
+    with open(output_pdf_path, "wb") as f:
+        writer.write(f)
 
     print(f"Successfully filled PDF form and saved to {output_pdf_path}")
-    print(f"Added {annotation_count} text annotations")
+    print(f"Added {entry_count} text entries")
 
 
 def main():
     """Parse arguments and fill a non-interactive PDF form."""
     parser = argparse.ArgumentParser(
-        description="Fill a non-interactive PDF form using positioned annotations."
+        description="Fill a non-interactive PDF form by overlaying text onto pages."
     )
     parser.add_argument("input_pdf", help="Path to the input PDF")
     parser.add_argument("fields_json", help="Path to the fields JSON file")

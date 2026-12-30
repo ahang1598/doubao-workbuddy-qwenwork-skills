@@ -1,8 +1,4 @@
-"""Inspect the canonical AcroForm field tree.
-
-This is an intentional pypdf exception: parent/kid relationships and export
-states are more important here than page rendering or visible text extraction.
-"""
+"""Inspect the canonical AcroForm field tree with pypdf."""
 
 import argparse
 import json
@@ -38,10 +34,13 @@ def make_field_dict(field, field_id):
     elif ft == "/Ch":
         field_dict["type"] = "choice"
         states = field.get("/_States_", [])
-        field_dict["choice_options"] = [{
-            "value": state[0],
-            "text": state[1],
-        } for state in states]
+        options = []
+        for state in states:
+            if isinstance(state, (list, tuple)) and len(state) >= 2:
+                options.append({"value": state[0], "text": state[1]})
+            else:
+                options.append({"value": state, "text": state})
+        field_dict["choice_options"] = options
     else:
         field_dict["type"] = f"unknown ({ft})"
     return field_dict
@@ -65,17 +64,22 @@ def get_field_info(reader: PdfReader):
     for page_index, page in enumerate(reader.pages):
         annotations = page.get("/Annots", [])
         for ann in annotations:
-            field_id = get_full_annotation_field_id(ann)
+            ann_obj = ann.get_object() if hasattr(ann, "get_object") else ann
+            field_id = get_full_annotation_field_id(ann_obj)
             if field_id in field_info_by_id:
                 field_info_by_id[field_id]["page"] = page_index + 1
-                field_info_by_id[field_id]["rect"] = ann.get("/Rect")
+                rect = ann_obj.get("/Rect")
+                field_info_by_id[field_id]["rect"] = (
+                    [float(v) for v in rect] if rect is not None else None
+                )
             elif field_id in possible_radio_names:
                 try:
-                    on_values = [v for v in ann["/AP"]["/N"] if v != "/Off"]
+                    on_values = [v for v in ann_obj["/AP"]["/N"] if v != "/Off"]
                 except KeyError:
                     continue
                 if len(on_values) == 1:
-                    rect = ann.get("/Rect")
+                    rect = ann_obj.get("/Rect")
+                    rect = [float(v) for v in rect] if rect is not None else None
                     if field_id not in radio_fields_by_id:
                         radio_fields_by_id[field_id] = {
                             "field_id": field_id,
@@ -116,7 +120,7 @@ def write_field_info(pdf_path: str, json_output_path: str):
     reader = PdfReader(pdf_path)
     field_info = get_field_info(reader)
     with open(json_output_path, "w", encoding="utf-8") as f:
-        json.dump(field_info, f, indent=2)
+        json.dump(field_info, f, ensure_ascii=False, indent=2)
     print(f"Wrote {len(field_info)} fields to {json_output_path}")
 
 

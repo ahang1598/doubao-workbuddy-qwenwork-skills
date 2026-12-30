@@ -40,20 +40,9 @@
 - **落点不能覆盖任何已有数据（不只是 `--source` 范围）**：透视表创建后会向右下**展开**，展开区域哪怕只盖到一个已有单元格（即便已避开源数据），也会报「目标位置不能与数据源重叠」并产生 `#REF!`。创建前无法精确预知展开尺寸，故**强烈优先默认策略**（不传 `--target-sheet-id/-name` 与 `--target-position`/`--range`，后端自动新建空白子表），零覆盖风险；非要落到已有子表，必须挑一片足够大的纯空白区
 - **创建 / 更新后等待就绪**：调用 `+pivot-list --sheet-id/--sheet-name <落点表> --pivot-table-id <id>`。`Loading` / `ServiceCalcLoading` 是瞬态，继续轮询到 `info.loaded=true` 且 `error_state=None`；`Cover` / `Shrink` 等终态错误再删除重建。后续操作需要结果时，用 `info.content_range/page_range` 读取展开区。
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+pivot-list` | read | 对象 |
-| `+pivot-create` | write | 对象 |
-| `+pivot-update` | write | 对象 |
-| `+pivot-delete` | high-risk-write | 对象 |
-
 ## Flags
 
 ### `+pivot-list`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -61,11 +50,11 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+pivot-create`
 
-_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+_无 sheet 定位（仅 URL/token）_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--properties` | string + File + Stdin（复合 JSON） | required | JSON：{"rows":[...],"columns":[...],"values":[...],"filters":[...],"show_row_grand_total":true,"show_col_grand_total":true}（数据源走 --source，不要再放进 properties.source） |
+| `--properties` | json(@/-) | required | JSON：{"rows":[...],"columns":[...],"values":[...],"filters":[...],"show_row_grand_total":true,"show_col_grand_total":true}（数据源走 --source，不要再放进 properties.source） |
 | `--target-position` | string | optional | 透视表落点子表内的起始 cell（A1 格式，如 `A1`），默认 `A1`（值为 A1 时不下发）。它与 `--range` 落在同一 wire 字段 `properties.range`，给非默认值时优先于 `--range`；两者同时给非默认值会被拒绝，只传其一 |
 | `--target-sheet-id` | string | xor | 透视表落点目标子表的 reference_id（与 `--target-sheet-name` 互斥，优先于 --target-sheet-name；都不传时自动新建一张子表放置透视表——推荐）。与数据源 sheet 区分：数据源 sheet 写在 --source 的 A1 引用里（带 sheet 前缀，形如 `'Sheet1'!A1:D100`）。 |
 | `--target-sheet-name` | string | xor | 透视表落点目标子表的名称（与 `--target-sheet-id` 互斥；都不传时自动新建一张子表放置透视表——推荐）。与数据源 sheet 区分：数据源 sheet 写在 --source 的 A1 引用里（带 sheet 前缀，形如 `'Sheet1'!A1:D100`）。 |
@@ -74,16 +63,12 @@ _公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
 
 ### `+pivot-update`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--pivot-table-id` | string | required | 目标透视表 id |
-| `--properties` | string + File + Stdin（复合 JSON） | required | 完整或足够完整的配置（先 `+pivot-list --pivot-table-id <id>` 回读再 patch） |
+| `--properties` | json(@/-) | required | 完整或足够完整的配置（先 `+pivot-list --pivot-table-id <id>` 回读再 patch） |
 
-### `+pivot-delete`
-
-_公共四件套 · 系统：`--yes`、`--dry-run`_
+### `+pivot-delete`（high-risk）
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -91,15 +76,15 @@ _公共四件套 · 系统：`--yes`、`--dry-run`_
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+pivot-create` `--properties` / `+pivot-update` `--properties`
 
 _创建/更新的透视表属性_
 
 **顶层字段**：
-- `range` (string?) — 放置透视表的左上角单元格 A1 地址（例如：'F1'）（仅 create 时有效） — ⚠️ 已拎为独立 flag `--range`，请勿在此 JSON 内重复填写（同名以独立 flag 为准）
-- `source` (string?) — 源数据区域地址，格式为 'SheetName!StartCell:EndCell'（例如：'Sheet1!A1:D100'） — ⚠️ 已拎为独立 flag `--source`，请勿在此 JSON 内重复填写（同名以独立 flag 为准）
+- `range` (string?) — 放置透视表的左上角单元格 A1 地址（例如：'F1'）（仅 create 时有效） — ⚠️ 已独立为 `--range`，勿重复填
+- `source` (string?) — 源数据区域地址，格式为 'SheetName!StartCell:EndCell'（例如：'Sheet1!A1:D100'） — ⚠️ 已独立为 `--source`，勿重复填
 - `rows` (array<object>?) — 纵向分组字段（行字段） each: { field: string, display_name?: string, sort?: object, filter?: object, condition_filter?: object, …共 6 项 }
 - `columns` (array<object>?) — 横向分组字段（列字段） each: { field: string, display_name?: string, sort?: object, filter?: object, condition_filter?: object, …共 6 项 }
 - `filters` (array<object>?) — 筛选区域字段（页字段） each: { field: string, display_name?: string, filter?: object, condition_filter?: object, group?: object }
@@ -114,7 +99,7 @@ _创建/更新的透视表属性_
 
 ## Examples
 
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`，其中 `--sheet-id` / `--sheet-name` 在 `+pivot-update` / `+pivot-delete` / `+pivot-list` 上是公共四件套语义（定位透视表所在 sheet，XOR 必传一个）。
+`--sheet-id` / `--sheet-name` 在 `+pivot-update` / `+pivot-delete` / `+pivot-list` 上定位透视表所在 sheet（XOR 必填），`+pivot-create` 用 `--target-sheet-id/name`（至多一个、可省略）。
 
 **`+pivot-create` 例外**：placement 选择器用 `--target-sheet-id` / `--target-sheet-name`（至多一个、都可省略；省略时后端自动新建子表，推荐）。数据源 sheet 写在 `--source` 的 `'SheetName'!Range` 里。
 
@@ -174,12 +159,11 @@ lark-cli sheets +pivot-create --url "..." \
 lark-cli sheets +pivot-delete --url "..." --sheet-id "$SHEET_ID" --pivot-table-id "$PIVOT_TABLE_ID" --yes
 ```
 
-### Validate / DryRun / Execute 约束
+### 校验与异步轮询约束
 
-- `Validate`：`--url` / `--spreadsheet-token` XOR 必填；update/delete/list 的 `--sheet-id` / `--sheet-name` XOR 必填；create 的 target selector 至多一个、可都省略；`--source` 与合法 `--properties` 必填；delete 强制 `--yes` 或 `--dry-run`。schema 校验类型与枚举，但允许创建空壳配置，创建参数需包含所需分组与聚合字段。
-- `DryRun`：输出将发送的 pivot 请求模板和本地 placement_warning；不联网、不预估实际展开尺寸。
-- `Execute`：create/update 后按落点 sheet + pivot id 轮询 `+pivot-list` 到 `info.loaded=true` 且 `error_state=None`；`Loading` / `ServiceCalcLoading` 继续等待，终态错误按上方规则处理。
+- schema 允许创建空壳配置，创建参数须包含所需分组与聚合字段；`--dry-run` 返回本地 `placement_warning`，不预估实际展开尺寸。
+- create/update 后按落点 sheet + pivot id 轮询 `+pivot-list` 至 `info.loaded=true` 且 `error_state=None`（`Loading` / `ServiceCalcLoading` 继续等待）。
 
-> ⚠️ pivot 输出包含总计 / 小计行；后续 chart 引用 pivot 时，`snapshot.data.refs` 必须排除这些行（见 `references/lark-sheets-chart.md` 的「⚠️ chart 数据源引用 pivot 时必须排除总计行」段）。
+> ⚠️ pivot 输出包含总计 / 小计行；后续 chart 引用 pivot 时，`snapshot.data.refs` 必须排除这些行（见 `references/lark-sheets-chart.md`）。
 
-===== 全文完（共 185 行）=====
+===== 全文完（共 169 行）=====

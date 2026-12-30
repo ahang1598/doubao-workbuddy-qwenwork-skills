@@ -10,17 +10,17 @@ metadata:
 
 # im (v1)
 
-## Core Concepts
+## 核心概念
 
-- **Message**: A single message in a chat, identified by `message_id` (om_xxx). Supports types: text, post, image, file, audio, video, sticker, interactive (card), share_chat, share_user, merge_forward, etc.
-- **Chat**: A group chat or P2P conversation, identified by `chat_id` (oc_xxx).
-- **Thread**: A reply thread under a message, identified by `thread_id` (om_xxx or omt_xxx).
-- **Reaction**: An emoji reaction on a message.
-- **Flag**: A bookmark on a message, thread, or chat.
-- **Feed Shortcut**: A chat pinned to the current user's feed sidebar, identified by `feed_card_id` (an `oc_xxx` open_chat_id for CHAT type).
-- **Feed Group**: A tag that groups feed cards in the feed list, identified by `feed_group_id` (ofg_xxx). Members are feed cards, each identified by `feed_id` + `feed_type`. Two types: `normal` (members managed explicitly) and `rule` (members auto-derived from rules).
+- **Message** 会话中的单条消息`message_id` (om_xxx)，支持 text, post, image, file, audio, video, sticker, interactive (卡片), share_chat, share_user, merge_forward 等。
+- **Chat** 群聊或单聊(P2P) `chat_id` (oc_xxx)。
+- **Thread** 消息下的回复串`thread_id` (om_xxx 或 omt_xxx)。
+- **Reaction** 消息的表情回复。
+- **Flag** 消息、话题或会话标记。
+- **Feed Shortcut** 当前用户侧栏置顶会话。CHAT 的`feed_card_id`为 open_chat_id (`oc_xxx`)。
+- **Feed Group** 会话列表标签`feed_group_id` (ofg_xxx)。成员是 Feed 卡片，以`feed_id` + `feed_type`标识。`normal`手动管理成员，`rule`按规则自动确定。
 
-## Resource Relationships
+## 资源关系
 
 ```
 Chat (oc_xxx)
@@ -31,141 +31,117 @@ Chat (oc_xxx)
 └── Member (user)
 ```
 
-## Important Notes
+## 权威经验
 
-### AppLink and Share Links
+### 效率优先
 
-Messages may contain navigation links, shared message snapshots, or links to other resources. When reading or summarizing messages, read linked content needed for the task rather than treating the link label as its contents. A message's own `message_app_link` opens that message; links embedded in its content may reference additional material. Follow [AppLink identification and reading](references/lark-im-applinks.md) to identify the resource and choose the reading workflow.
+在完整满足用户需求的前提下，优先采用最简单、最直接的方式。
 
-When returning links, prefer CLI-returned values: use `chat_app_link` to open joined conversations, `message_app_link` to open messages, and `share_link` to invite others to groups. If manually building a joined-conversation AppLink, use `https://<applink_host>/client/chat/open?openChatId=<oc_xxx>`, never `chatId=<oc_xxx>` or `lark://...chat_id=<oc_xxx>`.
+**关注路径权限**：本文件所在 skill 目录为**只读权限**，需新建或落盘文件时（如执行 `im_messages_search.py`、`im_messages_to_text.py`）须切换到 `SystemPrompt` 中可写的 `Main project directory`，并用 skill 的实际绝对路径定位脚本；勿在只读 skill 目录创建输出。
 
-### Message Output
+### 相关技能
 
-Check the exit status or `ok == true` before reading `data`, keep stderr separate from JSON stdout, and do not truncate JSON before parsing. On failure, preserve the original error.
+查询用户信息可读取`lark-contact` skill。创建、读取或编辑文件时，飞书文档读取`lark-doc` skill，Word 文档读取`word` skill，Sheets/Excel 读取`sheet` skill，PPT/Slides 读取`ppt` skill，HTML 文件读取`html` skill。其他格式读取对应的 skill。
 
-The following rules apply to `+chat-messages-list`, `+messages-mget`, `+messages-search` and `+threads-messages-list`.
+### AppLink 与分享链接
 
-- **Sender names.** The CLI exposes `sender_name` as `sender.name` and falls back to the sender ID without a contact lookup or error. No contact scope or `application:bot.basic_info:read` is needed for name resolution. The CLI keeps `sender_i18n_names` for all locales and optional `open_bot_id` for bot senders. System messages have no sender name.
-- **Reactions and edits.** Messages with reactions include `reactions` (counts and details). Only edited messages include `update_time`. Expanded `thread_replies` use the same enrichment. No separate `im.reactions.batch_query` call is needed. Pass `--no-reactions` to opt out. See [message enrichment](references/lark-im-message-enrichment.md) for `im:message.reactions:read`, output fields and missing data.
+当任务需要读取飞书链接指向的内容时，按 [AppLink 指引](references/lark-im-applinks.md) 识别并读取所需资源。`message_app_link`指向消息本身，正文链接可另有所指。
 
-`+chat-messages-list` and `+messages-mget` return `messages` and `total` for the current result. Each message includes `message_id`, `msg_type`, `create_time`, `sender` and `content`. Use `--format json` for full content. Table output may truncate it. For rich-text posts, `content` is rendered text, including attachment markers.
+优先返回 CLI 链接。`chat_app_link`打开已加入的会话，`message_app_link`打开消息，`share_link`邀人入群。手动拼接已加入会话的链接用`https://<applink_host>/client/chat/open?openChatId=<oc_xxx>`，禁用`chatId=<oc_xxx>`或`lark://...chat_id=<oc_xxx>`。
 
-### Searching Messages
+### 消息输出
 
-When searching historical messages by topic or content (keywords, semantic recall, conclusions, etc.), first load and follow the `doubao-enterprise-search` skill (Enterprise Knowledge), whether or not the search is restricted to a specific chat, and even when a group name or `chat_id` is already known. Do not start with repeated `+messages-search` calls; use it only as a fallback when `doubao-enterprise-search` fails to find the requested information, because `+messages-search` only supports keyword search while `doubao-enterprise-search` can do semantic retrieval. Direct `lark-cli im` commands remain appropriate for reading a known `message_id` or thread, the latest messages, complete enumeration or exact counts, attachments, and message writes.
+保存 JSON 时，命令成功才解析，失败报告 stderr 原始错误。stderr 与 JSON stdout 分离，解析前禁止截断。有`ok`时确认`ok == true`再读`data`。
 
-### Citation Requirements
+程序解析时用管道将 stdout 直传解析器，或在原命令中重定向到文件。自动保存的`Bash_*.txt`可能是截断预览。
 
-Whenever the final response uses, paraphrases, or summarizes information returned by a tool, preserve the original URL from the tool result’s `citations` field (inside `<url>...</url>`) and cite it immediately after the corresponding statement using `<RichMediaReference>["url"]</RichMediaReference>`.
+以下适用于`+chat-messages-list`/`+messages-mget`/`+messages-search`/`+threads-messages-list`。
 
-Use default JSON when citations are required. For compact Markdown, check `--help` for `--concise`. It omits the JSON envelope and `citations`. Do not combine it with an explicit `--format`, an enabled `--json`, or a non-empty `--jq`.
+- **发送者** CLI 把`sender_name`映射为`sender.name`，缺失用 ID，不查通讯录、不报错。无需通讯录权限或`application:bot.basic_info:read`。保留各语言`sender_i18n_names`和机器人可选的`open_bot_id`。系统消息无发送者名。
+- **表情与编辑** 有表情时含`reactions`计数和明细，仅编辑过的消息含`update_time`，展开的`thread_replies`同理。无需另调`im.reactions.batch_query`。`--no-reactions`不返回表情。`im:message.reactions:read`、字段及缺失情况见[说明](references/lark-im-message-enrichment.md)。
 
-### Resource Rendering
+`+chat-messages-list` 和 `+messages-mget` 的 JSON 输出含本次的 `messages` 和 `total`。各条含 `message_id`、`msg_type`、`create_time`、`sender` 和 `content`。JSON 保留完整正文，表格可能截断。富文本 `content` 为含附件标记的渲染文本。
 
-- **Manual download.** For one attachment or a custom path, you **MUST** read [resource download](#im-messages-resources-download) first.
-- **Auto-download.** `+chat-messages-list`, `+messages-mget` and `+threads-messages-list` accept `--download-resources`. By default, no binaries are downloaded and no `resources` array is returned. Prefer `+messages-mget --download-resources` for selected known messages. Eligible images, files, audio, video and media (including embedded post images and media) are saved to `./lark-im-resources/`. Each entry contains `message_id`, `key`, `type`, `local_path` and `size_bytes` on success. Check each [`resources[]` entry](references/lark-im-message-enrichment.md#resource-auto-download---download-resources-opt-in) for `error` and `local_path`. A failed attachment does not abort the pull.
+### 消息资源与下载
 
-Use the resource key in the rendered `content` with the matching `--type`.
+- **手动下载** 下载单个附件或指定保存路径时，**必须先阅读[资源下载说明](references/lark-im-messages-resources-download.md)**，并同时传入与该附件匹配的 `--message-id`、`--file-key` 和 `--type`。
+- **自动下载（默认关闭）** 在 `+chat-messages-list`、`+messages-mget` 或 `+threads-messages-list` 中加上 `--download-resources`，即可将符合条件的附件保存到 `./lark-im-resources/`，并在对应消息中返回 `resources` 数组。已知目标消息 ID 时，优先用 `+messages-mget --download-resources`。逐项检查 `error` 和 `local_path`。单个附件下载失败不会中断消息拉取。输出格式见[消息增强说明](references/lark-im-message-enrichment.md#resource-auto-download---download-resources-opt-in)。
+- **特殊情况** 表情包无法下载。[文件夹](#文件夹与富文本附件)无法直接下载，自动下载会跳过其中的文件。先用 `lark-cli im files folder --recursive --file-key <folder_key> --srctype message --srcid <message_id>` 展开文件夹，再用 `+messages-resources-download` 按各文件的 key 逐个下载。
 
-| Resource | Marker in content | `--type` |
-|---|---|---|
-| Image | `[Image: img_xxx]` or `![Image](img_xxx)` in a post | `image` |
-| File | `<file key="file_xxx" .../>` | `file` |
-| Audio | `<audio key="file_xxx" duration="Xs"/>` | `file` |
-| Video | `<video key="file_xxx" .../>` | `file` |
-| Folder | `<folder key="file_xxx" ...>…</folder>` | Download each child file separately with `file` |
-| Sticker | `[Sticker]` | Not downloadable |
+### 交互卡片
 
-Folders expand one level. Automatic downloads skip folder children. See [folder and post attachments](#folder-and-post-attachments) for examples.
+**发送、回复或更新`interactive`卡片 (`+messages-send`/`+messages-reply`/`messages.patch`) 前必须先读 [`references/card/lark-im-card-create.md`](references/card/lark-im-card-create.md) 并遵循其流程。** 发送或回复的`--msg-type interactive --content`、更新的`messages.patch --data`只能用流程生成的 JSON，严禁手写或复制。
 
-### Card Messages (Interactive)
+### 语音消息
 
-**Before sending, replying with, or updating any `interactive` card (`+messages-send` / `+messages-reply` / `messages.patch`), you MUST read [`references/card/lark-im-card-create.md`](references/card/lark-im-card-create.md) and follow its workflow.** The card JSON passed to `--msg-type interactive --content` (send/reply) or `messages.patch --data` (update) must be the output of that workflow — never hand-write or copy a card payload.
+`--audio`发语音仅支持 Opus，如`.opus`、Ogg Opus (`.ogg`)。`mp3`、`wav`等非 Opus 音频先转`.opus`再用`--audio`，或用`--file`发原件。
 
-### Audio Messages
+### 发送文档内容
 
-`--audio` sends a voice message and supports only Opus audio files, for example `.opus` files or Ogg Opus (`.ogg`) files. For `mp3`, `wav`, or other non-Opus audio, either convert to `.opus` first and keep using `--audio`, or send the original file as an attachment with `--file`.
+发飞书文档内容用 --doc-format im-markdown 读取，所得即 Markdown，用 --markdown 发送。任何转发均用 --markdown 原样发送，保留 type="user" 的 cite 标签。
 
-### Sending Doc Content as a Message
+### 标记类型
 
-When sending content fetched from a Lark doc as a message, fetch the doc with --doc-format im-markdown, then send it as a message using the --markdown format. The fetched content is already in markdown; in any content-forwarding scenario, keep the fetched original text and send it in the --markdown format. Note: if the doc contains a cite tag with type="user", keep it as-is and do not strip the tag.
+标记分两层。
 
-### Flag Types
+- **消息层** `(ItemTypeDefault, FlagTypeMessage)`标记普通消息。
+- **Feed 层** `(ItemTypeChat/ItemTypeThread/ItemTypeMsgThread, FlagTypeFeed)`标记会话或话题。
 
-Flags support two layers:
+Feed 层对象类型
+- **ItemTypeChat** (1) 会话，`item_id`为`oc_`会话 ID（`+flag-create` / `+flag-cancel`用`--chat-id`）。
+- **ItemTypeThread** (4) 话题群中的话题。
+- **ItemTypeMsgThread** (11) 普通群中的话题。
 
-- **Message-layer flag**: `(ItemTypeDefault, FlagTypeMessage)` — regular message bookmark
-- **Feed-layer flag**: `(ItemTypeChat/ItemTypeThread/ItemTypeMsgThread, FlagTypeFeed)` — chat or thread as feed-layer bookmark
+查指定项的标记状态用`+flag-batch-query`传`item_id` / `item_type` / `flag_type`三元组，不扫描`+flag-list`。
 
-Item types for feed-layer flags:
-- **ItemTypeChat** (1) = the chat itself; `item_id` is its `oc_` chat ID (`--chat-id` on `+flag-create` / `+flag-cancel`)
-- **ItemTypeThread** (4) = thread in a topic-style chat
-- **ItemTypeMsgThread** (11) = thread in a regular chat
+### Feed 置顶
 
-To check whether specific items are flagged, use `+flag-batch-query` with their `item_id` / `item_type` / `flag_type` triples rather than scanning `+flag-list`.
-
-### Feed Shortcut
-
-- Only **CHAT-type** (`feed_card_id` is `oc_xxx`) is exposed via OpenAPI; doc/app/subscription shortcuts exist internally but are not yet whitelisted.
-- All three operations (create/remove/list) are **user-identity only** — they sign with `user_access_token`.
-- Batch size is **10 per call** for create/remove; list is a one-page wrapper with opaque `page_token` pagination.
+- OpenAPI 仅开放 **CHAT**（`feed_card_id`为`oc_xxx`），文档、应用、订阅置顶仅内部可用。
+- 创建、移除、列表**仅限用户身份**，用`user_access_token`签名。
+- 创建或移除**每次最多 10 项**，列表每次一页，以不透明`page_token`翻页。
 
 ## Shortcuts（推荐优先使用）
 
 Shortcut 是对常用操作的高级封装（`lark-cli im +<verb> [flags]`）。有 Shortcut 的操作优先使用。下表以用户身份为例，标记和标签命令仅支持用户身份。点击命令名查看参数和限制。
 
-群管理、消息分享与转发、表情、话题、文件与图片、Pin 和标签等原生接口见 [API Resources](references/lark-im-api.md)。调用原生 API 前，必须先运行 `lark-cli schema im.<resource>.<method>` 查看 `--data` 和 `--params` 参数结构。
+群管理、消息分享与转发、表情、话题、文件与图片、Pin 和标签等原生接口见 [API 资源](references/lark-im-api.md)。调用原生 API 前，必须先运行 `lark-cli schema im.<resource>.<method>` 查看 `--data` 和 `--params` 参数结构。
 
-> **Pro 私有路由**：仅当上下文出现固定标注 `合并转发消息 ID: <copied_id>，共 <message_count> 条` 时提取 `copied_id`。同一上下文可按出现顺序收集 1～10 个 ID，并按[私有命令说明](references/lark-im-shared-message-mget.md)调用 `im +shared-message-mget --message-ids ...`；普通数字或 `om_` Message ID 不触发。裸调用默认读取消息快照、话题回复和 reaction；仅当用户明确要求不读取话题回复或 reaction 时，分别增加 `--no-thread-replies` 或 `--no-reactions`。二进制资源在用户需要时增加 `--download-resources`，多个选项可组合使用。
+> **Pro 私有路由**：仅当上下文出现固定标注 `合并转发消息 ID: <copied_id>，共 <message_count> 条` 时提取 `copied_id`。同一上下文可按出现顺序收集 1～10 个 ID，并按[私有命令说明](references/lark-im-shared-message-mget.md)调用 `im +shared-message-mget --message-ids ...`；普通数字或 `om_` Message ID 不触发。裸调用默认读取消息快照、话题回复和表情回复；仅当用户明确要求不读取话题回复或表情回复时，分别增加 `--no-thread-replies` 或 `--no-reactions`。二进制资源在用户需要时增加 `--download-resources`，多个选项可组合使用。
 
-| Shortcut | 说明 |
-|----------|------|
-| [`+chat-create`](references/lark-im-chat.md#im-chat-create) | 创建普通群或话题群，邀请成员 |
-| [`+chat-list`](references/lark-im-chat.md#im-chat-list) | 列出已加入的群聊，使用 `--types=p2p,group` 包含单聊 |
-| [`+chat-members-list`](references/lark-im-chat.md#im-chat-members-list) | 按成员类型列出群成员，检查 `truncations[]` |
-| [`+chat-messages-list`](#im-chat-messages-list) | 按会话和时间范围读取群聊或单聊消息 |
-| [`+chat-search`](references/lark-im-chat.md#im-chat-search) | 按群名或成员搜索群，获取 `chat_id` |
-| [`+chat-update`](references/lark-im-chat.md#im-chat-update) | 更新群名或群描述 |
-| [`+messages-edit`](references/lark-im-messages-edit.md) | 编辑自己发送的文本、富文本及其附件 |
-| [`+message-read-users`](references/lark-im-message-read-status.md) | 查看一条消息的已读用户 |
-| [`+messages-mget`](#im-messages-mget) | 按 ID 批量读取 1～50 条消息详情 |
-| [`+shared-message-mget`](references/lark-im-shared-message-mget.md) | 读取合并转发快照，仅限上方 Pro 私有场景 |
-| [`+messages-read-status`](references/lark-im-message-read-status.md) | 查询自己对 1～50 条消息的已读状态 |
-| [`+messages-reply`](references/lark-im-messages-send-reply.md#im-messages-reply) | 回复消息，可在话题内回复 |
-| [`+messages-resources-download`](#im-messages-resources-download) | 下载指定消息的图片或文件 |
-| [`+messages-search`](references/lark-im-messages-search.md) | 搜索消息优先使用 `doubao-enterprise-search` 技能；该技能无法使用或检索不到所需信息时，可用本指令按关键词、发送者、时间等条件搜索（见 [Searching Messages](#searching-messages)） |
-| [`+messages-send`](references/lark-im-messages-send-reply.md#im-messages-send) | 向群聊或个人发送消息 |
-| [`+threads-messages-list`](references/lark-im-threads-messages-list.md) | 按话题或消息 ID 分页读取话题回复 |
-| [`+flag-create`](references/lark-im-flag.md#im-flag-create) | 标记消息、会话或话题 |
-| [`+flag-cancel`](references/lark-im-flag.md#im-flag-cancel) | 取消标记，未指定 `--flag-type` 时取消消息两层的有效标记 |
-| [`+flag-list`](references/lark-im-flag.md#im-flag-list) | 按更新时间列出标记，`has_more=true` 表示未取完 |
-| [`+flag-batch-query`](references/lark-im-flag.md#im-flag-batch-query) | 批量检查 1～50 项的标记状态 |
-| [`+feed-shortcut-create`](references/lark-im-feed-shortcut.md#im-feed-shortcut-create) | 置顶会话，可指定列表头部或尾部 |
-| [`+feed-shortcut-remove`](references/lark-im-feed-shortcut.md#im-feed-shortcut-remove) | 取消会话置顶，重复移除视为成功 |
-| [`+feed-shortcut-list`](references/lark-im-feed-shortcut.md#im-feed-shortcut-list) | 分页查看置顶会话，`--no-detail` 跳过详情 |
-| [`+feed-group-list`](references/lark-im-feed-groups.md#feed-group-list) | 列出当前用户的标签 |
-| [`+feed-group-list-item`](references/lark-im-feed-groups.md#feed-group-list-item) | 分页列出指定标签中的会话 |
-| [`+feed-group-query-item`](references/lark-im-feed-groups.md#feed-group-query-item) | 按 ID 查询标签中的指定会话 |
+|Shortcut|说明|
+|---|---|
+|[`+chat-create`](references/lark-im-chat.md#im-chat-create)|创建普通群或话题群，邀请成员|
+|[`+chat-list`](references/lark-im-chat.md#im-chat-list)|列出已加入的群聊，使用 `--types=p2p,group` 包含单聊|
+|[`+chat-members-list`](references/lark-im-chat.md#im-chat-members-list)|按成员类型列出群成员，检查 `truncations[]`|
+|[`+chat-messages-list`](#im-chat-messages-list)|按会话和时间范围读取群聊或单聊消息|
+|[`+chat-search`](references/lark-im-chat.md#im-chat-search)|按群名或成员搜索群，获取 `chat_id`|
+|[`+chat-update`](references/lark-im-chat.md#im-chat-update)|更新群名或群描述|
+|[`+messages-edit`](references/lark-im-messages-edit.md)|编辑自己发送的文本、富文本及其附件|
+|[`+message-read-users`](references/lark-im-message-read-status.md)|查看一条消息的已读用户|
+|[`+messages-mget`](#im-messages-mget)|按 ID 批量读取 1～50 条消息详情|
+|[`+shared-message-mget`](references/lark-im-shared-message-mget.md)|读取合并转发快照，仅限上方 Pro 私有场景|
+|[`+messages-read-status`](references/lark-im-message-read-status.md)|查询自己对 1～50 条消息的已读状态|
+|[`+messages-reply`](references/lark-im-messages-send-reply.md#im-messages-reply)|回复消息，可在话题内回复|
+|[`+messages-resources-download`](references/lark-im-messages-resources-download.md)|下载指定消息的图片或文件|
+|[`+messages-search`](#im-messages-search)|搜索指定会话中的消息（统一通过 [`scripts/im_messages_search.py`](scripts/im_messages_search.py) 执行）|
+|[`+messages-send`](references/lark-im-messages-send-reply.md#im-messages-send)|向群聊或个人发送消息|
+|[`+threads-messages-list`](references/lark-im-threads-messages-list.md)|按话题或消息 ID 分页读取话题回复|
+|[`+flag-create`](references/lark-im-flag.md#im-flag-create)|标记消息、会话或话题|
+|[`+flag-cancel`](references/lark-im-flag.md#im-flag-cancel)|取消标记，未指定 `--flag-type` 时取消消息两层的有效标记|
+|[`+flag-list`](references/lark-im-flag.md#im-flag-list)|按更新时间列出标记，`has_more=true` 表示未取完|
+|[`+flag-batch-query`](references/lark-im-flag.md#im-flag-batch-query)|批量检查 1～50 项的标记状态|
+|[`+feed-shortcut-create`](references/lark-im-feed-shortcut.md#im-feed-shortcut-create)|置顶会话，可指定列表头部或尾部|
+|[`+feed-shortcut-remove`](references/lark-im-feed-shortcut.md#im-feed-shortcut-remove)|取消会话置顶，重复移除视为成功|
+|[`+feed-shortcut-list`](references/lark-im-feed-shortcut.md#im-feed-shortcut-list)|分页查看置顶会话，`--no-detail` 跳过详情|
+|[`+feed-group-list`](references/lark-im-feed-groups.md#feed-group-list)|列出当前用户的标签|
+|[`+feed-group-list-item`](references/lark-im-feed-groups.md#feed-group-list-item)|分页列出指定标签中的会话|
+|[`+feed-group-query-item`](references/lark-im-feed-groups.md#feed-group-query-item)|按 ID 查询标签中的指定会话|
 
-### Plain-text message lists
+### 读取指定消息的上下文
 
-For a long list, do not parse a truncated tool preview. If you only need to read the conversation, use the compact output documented in [Message Output](#message-output) and the [`+chat-messages-list`](#im-chat-messages-list) examples; do not repeat the same read command here with a placeholder chat ID.
+[`scripts/im_around.py`](scripts/im_around.py) 依赖`lark-cli`，自动选会话或话题，默认读已知`message_id`前后各最多 25 条。
 
-To convert full JSON into one line per message, first fetch it with `--format json` from [`+chat-messages-list`](#im-chat-messages-list), `+messages-mget`, or `+threads-messages-list` (follow pagination in the command reference), redirect **stdout only** to a `.json` file, then run the formatter:
-
-```bash
-python3 scripts/im_messages_to_text.py messages.json -o today_msgs.txt
-```
-
-Examples use `python3`. On Windows without the `python3` alias, use `py -3` or the full Python 3 path for this and every later `scripts/*.py` command.
-
-The same JSON can instead be piped into the script on stdin. Keep stderr and the exit status separate from stdout; never write `Exit code`, logs, or a rendered/table view into the JSON file.
-
-The formatter accepts only raw CLI JSON (a `.json` file or stdin). Do not pass its own `.txt` output, a rendered/table view, or an auto-saved transcript prefixed with `Exit code`. If the saved file is not valid JSON, re-run the read command with a clean stdout redirect instead of repeatedly cleaning, decoding or tail-reading the bad file. The script prints one line per message in ascending Beijing time; add `--include-replies` for embedded thread replies or `--with-id` for source lookup. Keep the JSON for `citations`, attachments and pagination, and check stderr for incomplete results.
-
-### Get Messages Around a Specific Message
-
-Use [`scripts/im_around.py`](scripts/im_around.py) to read up to 25 messages before and after a known `message_id` by default. The script automatically selects the chat or thread. Requires `lark-cli`.
+Windows 上若无 `python3`，以下脚本可用 `py -3` 或 Python 3 完整路径。
 
 ```bash
 python3 scripts/im_around.py --message-id om_xxx
@@ -173,157 +149,281 @@ python3 scripts/im_around.py --message-id om_xxx --before 10 --after 30
 python3 scripts/im_around.py --message-id om_xxx --chat-id oc_xxx --anchor-time "2026-12-16T12:00:00+08:00"
 ```
 
-- When the chat and message time are known, pass `--chat-id` with `--anchor-time` or `--anchor-time-ms` to skip the initial lookup.
-- `>>` marks the target. Check stderr for `anchor_found=false`, `complete=false`, `truncated=true` or warnings before treating results as complete. For a full thread, use [`+threads-messages-list`](references/lark-im-threads-messages-list.md) with pagination.
-- The script prints text snippets without `citations`. For the target alone, full content or citation sources, fetch the relevant IDs with [`+messages-mget`](#im-messages-mget).
+- 已知会话和时间时，`--chat-id`配合`--anchor-time`或`--anchor-time-ms`跳过首次查询。
+- `>>`标记目标。确认完整前检查 stderr 的`anchor_found=false`、`complete=false`、`truncated=true`或警告。完整话题用 [`+threads-messages-list`](references/lark-im-threads-messages-list.md) 分页读。
+- 片段无`citations`。仅取目标、需全文或引用来源时用 [`+messages-mget`](#im-messages-mget) 按 ID 取。
+
+### im +messages-search
+
+命令自动查消息 ID (`POST /open-apis/im/v1/messages/search`)、批量取详情 (`GET /open-apis/im/v1/messages/mget`) 并补充会话信息。
+
+#### 消息搜索
+
+- **限定具体会话**时，在可写目录用绝对路径执行 [`scripts/im_messages_search.py`](scripts/im_messages_search.py) 并传 `--chat-id`；**禁止直接跑 `lark-cli im +messages-search` 或追加 `2>&1`/`head`/`tee`/重定向**。
+  - **默认语义搜索**。查事实、建议、决策、讨论或进展时传 `--search-mode semantic`。`--query` 必须是完整、可独立理解的自然语言。查特定主题无需拉取全部历史再本地筛选。模式不明时直接用语义搜索，不追问。语义结果足够时无需另取原消息。
+  - **仅当用户明确要求统计字词出现次数或列举出现次数时，才用关键词搜索**。`--query`传原文，省略`--search-mode`。
+  - 同一任务禁止混用语义和关键词搜索；语义结果已足够（尤其 `has_more=false`）时直接作答，勿再补跑关键词或 `+chat-messages-list --page-all`。
+  - **直接阅读脚本输出，禁止接管道（json.load/`jq`/`head`/`tee`）或重定向** 输出超长时脚本返回的是带中文提示的摘要而非纯 JSON，需用脚本做统计或解析时，直接读取提示中保存的 .json 原文件
+- **未限定具体会话**时，即使精确匹配也用`doubao-enterprise-search`。仅限发送者、时间范围或“所有群聊”均属此类。
+
+**尽量一次搜全，限制补查次数**：
+先按检索目标确定调用次数：围绕同一主题、依赖相同上下文且可由同一批资料回答的多个内部子问题，应合并为一次调用；主题、对象或所需资料相互独立的问题，应分别调用。同一检索目标默认只调用一次，仅在以下情况可以或必须补查：
+
+   - 后续查询明确依赖首次结果中的新实体、新线索或新材料；
+   - 用户对该检索目标新增或澄清了查询要求；
+   - 对于有限候选集，首次结果未覆盖全部必要候选对象，此时必须针对未覆盖对象补查，不得用“信息不足”或免责声明代替。
+   - 首次结果为空或明显未覆盖用户问题，且能识别具体的 query 构造问题。有效修正包括补全遗漏上下文、修正实体或指代、移除错误限定，或将范围过大的目标拆分为可独立检索的子目标。
+
+补查必须具有明确的有效变化，只包含缺失对象、新增要求、新线索或已识别问题的修正，不得重复已覆盖范围，也不得新增用户未表达的范围、维度或结论。不得仅替换同义词、调整关键词顺序，或在检索范围和意图未发生实质变化时重复调用；无法识别新的有效修正时，应停止重试。补查后仍无信息时，才能将对应对象标记为“未确认”。
+
+|请求|模式|查询参数|
+|---|---|---|
+|群里有人建议过 SKILL.md 最好写多长吗？|语义搜索|`--search-mode semantic --query "群里对 SKILL.md 的合适篇幅有什么建议？"`|
+|群里讨论 SKILL.md 时说的 7500 是篇幅建议还是截断上限？|语义搜索|`--search-mode semantic --query "讨论 SKILL.md 时提到的 7500 是建议篇幅还是截断上限？"`|
+|统计这个群里“7500”这个字符串一共出现了几次。|关键词搜索|`--query "7500" --page-all`|
+|列出这个群里“暂停灰度发布”原文每次出现时的上下文。|关键词搜索|`--query "暂停灰度发布" --page-all`|
+
+```bash
+# 限两个指定群、发送者和时间
+python3 "/绝对路径/lark-im/scripts/im_messages_search.py" --chat-id oc_xxx,oc_yyy --search-mode semantic --query "项目审批通过后，团队最终确定的上线时间是什么时候？" --sender ou_xxx --start "2026-03-13T00:00:00+08:00" --end "2026-03-20T23:59:59+08:00" --format json
+```
+
+“找一下上周谁提过版本延期”未指定会话，用`doubao-enterprise-search`限上周。
+
+#### 搜索参数
+
+|参数|必填|说明|
+|---|---|---|
+|`--chat-id <ids>`|是|会话 ID，逗号分隔`oc_xxx,oc_yyy`|
+|`--search-mode <mode>`|条件|默认`--search-mode semantic`，仅[统计或列举原文出现情况](#消息搜索)时省略|
+|`--query <text>`|是|不能为空。语义搜索用完整、可独立理解的自然语言，关键词搜索用原词或短语|
+|`--sender <ids>`|否|发送者 open_id，逗号分隔，如`ou_xxx`|
+|`--include-attachment-type <type>`|否|筛选`file`/`image`/`video`/`link`|
+|`--chat-type <type>`|否|`--chat-type group`未指明具体群，必传`--chat-id`|
+|`--sender-type <type>`|否|发送者`user`/`bot`|
+|`--exclude-sender-type <type>`|否|排除`user`/`bot`的消息|
+|`--is-at-me`|否|只看提及`@me`的消息|
+|`--at-chatter-ids <ids>`|否|被 @ 用户的 open_id，逗号分隔`ou_xxx,ou_yyy`，也匹配`@all`|
+|`--start <time>`|否|起点须带本地时区偏移，如`2026-03-24T00:00:00+08:00`|
+|`--end <time>`|否|终点须带本地时区偏移，如`2026-03-25T23:59:59+08:00`|
+|`--page-size <n>`|否|每页 1-50 条，默认 20|
+|`--page-token <token>`|否|起始游标，通常取上次返回值|
+|`--page-all`|否|自动翻至末页，最多 40 页|
+|`--page-limit <n>`|否|自动翻页上限为 1–40 页。单独设置即可启用自动翻页，与 `--page-all` 同用时以 `--page-limit` 为准|
+|`--format <fmt>`|否|`json`(默认)/`pretty`/`table`/`ndjson`/`csv`|
+|`--as <identity>`|否|身份`user`/`bot`|
+|`--dry-run`|否|只打印请求，不执行|
+|`--limit <n>`|否|落盘阈值（字符数，默认 `12000`）|
+|`--output-dir <dir>`|否|落盘相对目录，默认 `im_messages_search_tmp`|
+
+#### 搜索结果
+
+[`scripts/im_messages_search.py`](scripts/im_messages_search.py) 在子进程调用 CLI 并分离 stdout/stderr：< 12000 字符直出 JSON；>= 12000 字符将原始 stdout 存至 `im_messages_search_tmp/*.json`，返回路径、简略消息（保留 `_citation`/`message_app_link`、`content`、`context_messages_count` 及分页）与结构示意，需全文再读原文件。
+
+成功响应含 `ok: true` 和 `data.messages` 数组。各项含[公共字段](#消息输出)、[消息详情](#消息列表输出)和会话信息。
+
+- 会话 ID 为`chat_id`，`chat_type`为`group`或`p2p`。
+- `chat_name`为群名或单聊对方姓名。单聊`chat_partner`含对方`open_id`和`name`。
+- 可含`context_messages`，`{"ref":"om_xxx"}`指本页已展开的消息。
+- pretty 的`chat`列显示群名或单聊的`"p2p"`。
+
+附件标记见[资源下载说明](references/lark-im-messages-resources-download.md)。搜索不下载附件。
+
+答复使用、转述或总结本命令的结果时，保留`citations`中`<url>...</url>`内的原始 URL（超长摘要保留同值 `_citation.url`），紧跟对应陈述用`<RichMediaReference>["url"]</RichMediaReference>`引用。
+
+#### 分页
+
+- **按页读取** 默认先查一页（20 条）。若已满足用户要求，即使还有后续页也无需继续读取。
+- **分批读取** 预计需要多页时，可单独用 `--page-limit`。建议每批最多 5 页或 100 条，以先达到者为准。默认每页 20 条时可用 `--page-limit 5`，每页 50 条时可用 `--page-size 50 --page-limit 2`。
+  - 需要更大批次时，建议单次不超过 200 条。逐批判断是否需要下一批，累计读取 400 条时再评估一次。以上条数均为建议值，CLI 按页数限制自动翻页。
+- **完整覆盖** 仅明确要求全量枚举/统计出现次数时才用 `--page-all`；探索式找观点禁用，优先单页或 `--page-limit`。
+
+命令成功退出也可能只返回部分结果。从每次返回的 JSON 或落盘摘要中查看 `data.has_more`。
+
+- `data.has_more=true` 表示有后续页。仍需更多时，将返回的 `data.page_token` 传给 `--page-token`，保持会话 ID、模式、查询、筛选条件和每页条数不变。
+- 若返回 `meta.pagination.complete`，可据此判断是否翻完。`meta.pagination.next_token` 是续查游标。服务限制见 `data.notice`（如有）。
+- `partial_error` 或 `missing_message_ids` 表示结果不全。若续查所需的游标缺失或重复，停止并说明缺口。
+
+#### 总结与报告
+
+- 主题总结即使引用原文也用语义搜索。
+  - 简短总结在信息足够时即可停止，说明实际覆盖范围。
+  - 完整的主题报告需覆盖指定范围内的所有结果。仍有后续页时，按[分页](#分页)规则用返回的游标续查。未能查全时说明限制。
+- 指定群的完整周报用 [`+chat-messages-list`](#im-chat-messages-list) 按指定日期读取，检查分页是否完整。周报未给日期取本周一至今。按需本地筛选发送者。
+- 按主题或话题分组，说明影响总结的信息缺口。
+- 完整历史或消息总数用[消息列表](#im-chat-messages-list)分页读取。
+
+#### 搜索错误
+
+|现象|原因|处理|
+|---|---|---|
+|No literal match|可能无此词|不可用语义相关消息代替精确命中|
+|Unknown flag `--search-mode`|此版 CLI 不支持语义搜索|说明限制，不得擅自省略参数或扩大范围|
+|Permission denied|未授权搜索|请智能体平台授予`search:message`|
 
 ### im +chat-messages-list
 
-Fetch the message list for a conversation. Supports both group chats and direct messages.
+`lark-cli im +chat-messages-list` 调用 `GET /open-apis/im/v1/messages` 读取群聊或单聊消息，按需自动解析 P2P 会话 ID。勿用占位会话 ID 重复读取。
 
-This skill maps to the shortcut: `lark-cli im +chat-messages-list` (internally calls `GET /open-apis/im/v1/messages`, and automatically resolves the p2p chat_id when needed).
+- **默认优先使用 `--concise`**。阅读、筛选、提取待办或总结时，直接使用精简 Markdown，无需调用解析脚本。该格式不含 JSON 外层和 `citations`。
+- **仅当需要引用来源、结构化字段或按行导出文本时**，省略 `--concise`，改用 `--format json`。
+  - 拿到 JSON 后，如需将正文转成逐行文本供筛选或导出，优先使用 [`scripts/im_messages_to_text.py`](scripts/im_messages_to_text.py)，勿自行重写正文解析逻辑。
+  - 答复使用、转述或总结本命令的结果时，保留`citations`中`<url>...</url>`内的原始 URL，紧跟对应陈述用`<RichMediaReference>["url"]</RichMediaReference>`引用。
+- **限制 `--page-all`**：默认 10 页 × 50 条 = 500 条，**探索式找观点不要用**，仅保留给「完整周报 / 全量枚举」。找上下文优先 [`im_around.py`](#读取指定消息的上下文)（`--message-id`），或窄时间窗 + `--page-all --page-limit 2`。
 
-#### Chat message commands
+#### 消息列表命令
 
 ```bash
-# Get group chat messages (json output by default)
-lark-cli im +chat-messages-list --chat-id oc_xxx
-
-# Get direct messages with a user (pass open_id and resolve p2p chat_id automatically)
-lark-cli im +chat-messages-list --user-id ou_xxx
-
-# Read message context as compact Markdown
+# 群聊
 lark-cli im +chat-messages-list --chat-id oc_xxx --concise
 
-# Specify a time range (ISO 8601)
-lark-cli im +chat-messages-list --chat-id oc_xxx --start "2026-03-10T00:00:00+08:00" --end "2026-03-11T00:00:00+08:00"
+# 单聊，凭 open_id 自动解析 P2P 会话 ID
+lark-cli im +chat-messages-list --user-id ou_xxx --concise
 
-# Specify a time range (date only)
-lark-cli im +chat-messages-list --chat-id oc_xxx --start 2026-03-10 --end 2026-03-11
+# ISO 8601 时间范围
+lark-cli im +chat-messages-list --chat-id oc_xxx --start "2026-03-10T00:00:00+08:00" --end "2026-03-11T00:00:00+08:00" --concise
 
-# Control sort order and page size (max 50)
-lark-cli im +chat-messages-list --chat-id oc_xxx --order asc --page-size 20
+# 仅日期
+lark-cli im +chat-messages-list --chat-id oc_xxx --start 2026-03-10 --end 2026-03-11 --concise
 
-# Fetch multiple pages automatically, up to 10 pages by default
-lark-cli im +chat-messages-list --chat-id oc_xxx --page-all
+# 排序和页大小（≤50）
+lark-cli im +chat-messages-list --chat-id oc_xxx --order asc --page-size 20 --concise
 
-# JSON output
+# 自动翻页，默认上限 10 页
+lark-cli im +chat-messages-list --chat-id oc_xxx --page-all --concise
+
+# 需要保留引用来源或结构化字段
 lark-cli im +chat-messages-list --chat-id oc_xxx --format json
 ```
 
-#### Chat message parameters
+#### 消息列表参数
 
-| Parameter | Required | Description |
-|------|------|------|
-| `--chat-id <id>` | One of two | Specify the conversation by its chat_id directly (e.g., group chat `oc_xxx`) |
-| `--user-id <id>` | One of two | Resolve the P2P chat from the user’s `open_id` |
-| `--start <time>` | No | Start time (ISO 8601 or date only) |
-| `--end <time>` | No | End time (ISO 8601 or date only) |
-| `--order <order>` | No | Sort order: `asc` / `desc` (default `desc`) |
-| `--page-size <n>` | No | Page size (default 50, max 50) |
-| `--page-token <token>` | No | Starting cursor, normally returned by a previous response |
-| `--page-all` | No | Automatically fetch and merge subsequent pages; capped by `--page-limit` |
-| `--page-limit <n>` | No | Maximum pages fetched by `--page-all` (default 10, range 1-1000) |
+|参数|必填|说明|
+|---|---|---|
+|`--chat-id <id>`|二选一|指定 chat_id，如群聊`oc_xxx`|
+|`--user-id <id>`|二选一|按`open_id`解析 P2P 会话|
+|`--start <time>`|否|起点，ISO 8601 或日期|
+|`--end <time>`|否|终点，ISO 8601 或日期|
+|`--order <order>`|否|`asc`/`desc`，默认`desc`|
+|`--page-size <n>`|否|每页默认 50，最多 50|
+|`--page-token <token>`|否|起始游标，通常取上次返回值|
+|`--page-all`|否|自动翻页（默认 10 页 = 500 条），仅限完整周报/全量枚举，探索式找观点勿用|
+|`--page-limit <n>`|否|`--page-all`页数上限 1-1000，默认 10|
+|`--concise`|否|不得与显式 `--format`（含 `--format json`）、启用的 `--json` 或非空 `--jq` 同用|
 
-> Rule: `--chat-id` and `--user-id` are mutually exclusive. You must provide exactly one of them.
+> `--chat-id`和`--user-id`必须二选一。
 
-Use [message output options](#message-output) for `--no-reactions`, [compact output](#citation-requirements) for `--concise`, and [resource downloads](#resource-rendering) for `--download-resources`.
+另见[`--no-reactions`](#消息输出)、[`--download-resources`](#消息资源与下载)。
 
-Use `--order asc` or `--order desc` to sort by creation time. The command rejects `--sort sender` and sorting by other fields. If asked to group or sort by sender, do so locally and disclose that step.
+`--order asc`或`--order desc`仅按创建时间排序，不支持`--sort sender`等其他字段。按发送者分组或排序须本地处理并说明。
 
-#### Thread Expansion (`thread_id`)
+#### 展开话题 (`thread_id`)
 
-In JSON output, a message may contain a `thread_id` (`omt_xxx`) field, which means the message has replies in a thread. Use [`im +threads-messages-list`](references/lark-im-threads-messages-list.md) to inspect replies in that thread:
-
-```bash
-lark-cli im +threads-messages-list --thread omt_xxx
-```
-
-| Scenario | Recommendation |
-|------|------|
-| You need context | Call `im +threads-messages-list --order desc --page-size 10` for the discovered thread_id to inspect recent replies |
-| The user asks for the "full discussion" | Use `im +threads-messages-list --order asc --page-size 50`, then paginate if needed |
-| You only need an overview | Skip thread expansion |
-
-#### Chat message output
-
-In addition to the [shared message fields](#message-output), check these fields on each message.
-
-| Field | Description |
-|------|------|
-| `deleted` | Whether the message has been recalled (always present, `true` = recalled) |
-| `updated` | Whether the message has been edited after sending |
-| `mentions` | Array of @mentions in the message; each item contains `{id, key, name}`. Present only when the message contains @mentions |
-| `thread_id` | Thread ID (`omt_xxx`) if the message has replies in a thread. Present only when replies exist |
-
-#### Pagination (`has_more` / `page_token`)
-
-By default, `im +chat-messages-list` fetches one page. It returns `has_more` and `page_token` when more data is available. Use `--page-token` to continue:
+JSON 有`thread_id` (`omt_xxx`) 表示有话题回复，用 [`im +threads-messages-list`](references/lark-im-threads-messages-list.md) 查看。
 
 ```bash
-lark-cli im +chat-messages-list --chat-id oc_xxx --page-token <PAGE_TOKEN>
+lark-cli im +threads-messages-list --thread omt_xxx --concise
 ```
 
-With `--page-all`, `--page-token` sets the starting cursor. If `meta.pagination.complete=false`, resume from `meta.pagination.next_token` or raise `--page-limit`.
+|需求|建议|
+|---|---|
+|上下文|按该 thread_id 用`im +threads-messages-list --order desc --page-size 10 --concise`看最近回复|
+|完整讨论|`im +threads-messages-list --order asc --page-size 50 --concise`，按需翻页|
+|仅概览|跳过话题展开|
 
-You can also fall back to the generic API:
+#### 消息列表输出
+
+读取 JSON 时，除[公共字段](#消息输出)外，逐条检查下列字段。
+
+|字段|含义|
+|---|---|
+|`deleted`|必有，`true`表示已撤回|
+|`updated`|发送后是否编辑|
+|`mentions`|仅 @ 时有，数组元素`{id, key, name}`|
+|`thread_id`|仅有话题回复时返回`omt_xxx`|
+
+**按需将 JSON 转成逐行文本** 可直接复用已有的完整 JSON 或工具落盘文件，也可将 `--format json` 的 stdout 单独保存为 `messages.json`。
+
+```bash
+python3 scripts/im_messages_to_text.py messages.json -o today_msgs.txt
+# 或直接读取完整的工具落盘文件，保留消息 ID 方便回查
+python3 scripts/im_messages_to_text.py Bash_xxx.txt --with-id -o today_msgs.txt
+```
+
+脚本从文件或 stdin 读取完整 JSON，兼容首尾独立的 `Exit code 0`、`warning: citation meta report failed` 和 `warning: reactions_partial_failed` 行。告警本身可能含 JSON，勿从第一个 `{` 开始解析。勿传截断预览、精简 Markdown、表格或已转换的文本。默认按北京时间升序，`--include-replies` 包含内嵌回复，`--with-id` 显示消息 ID。完整性提示见 stderr，引用、附件和分页信息见原 JSON。
+
+#### 分页 (`has_more` / `page_token`)
+
+`im +chat-messages-list` 默认一页。JSON 中 `has_more=true` 时，可将 `page_token` 传给 `--page-token` 续取。
+
+```bash
+lark-cli im +chat-messages-list --chat-id oc_xxx --page-token "<PAGE_TOKEN>" --concise
+```
+
+`--page-all`用`--page-token`指定起点。若`meta.pagination.complete=false`，从`meta.pagination.next_token`续取或增大`--page-limit`。
+
+可回退到通用 API。
 
 ```bash
 lark-cli api GET /open-apis/im/v1/messages \
   --params 'container_id_type=chat&container_id=oc_xxx&page_size=50&page_token=<PAGE_TOKEN>'
 ```
 
-#### Chat message errors
+#### 消息列表错误
 
-| Symptom | Root Cause | Solution |
-|---------|---------|---------|
-| `specify --chat-id <chat_id> or --user-id <open_id>` | Neither `--chat-id` nor `--user-id` was provided | You must provide exactly one |
-| `--chat-id and --user-id cannot be specified together` | Both parameters were provided | Use only one |
-| `P2P chat not found for this user` | `--user-id` was used but no p2p chat exists for the current identity and that user | Confirm the target direct-message relationship exists for the current identity |
-| `--start: invalid time format` | Invalid time format | Use ISO 8601 or date-only format such as `2026-03-10` |
-| Permission denied | Message read permissions are missing | Ensure the app has `im:message:readonly` and `im:chat:read` enabled |
+|现象|原因|处理|
+|---|---|---|
+|`specify --chat-id <chat_id> or --user-id <open_id>`|`--chat-id`和`--user-id`均未传|二选一|
+|`--chat-id and --user-id cannot be specified together`|同时传入|只传一个|
+|`P2P chat not found for this user`|当前身份与`--user-id`指定用户无 p2p 会话|确认单聊关系|
+|`--start: invalid time format`|格式错误|用 ISO 8601 或日期，如`2026-03-10`|
+|Permission denied|缺读消息权限|确认应用已开通`im:message:readonly`和`im:chat:read`|
 
-#### Resolving a chat name
+#### 按名称查找群聊
 
-When the user refers to a chat by name and you don't have the `chat_id`, use [`+chat-search`](references/lark-im-chat.md#im-chat-search) first.
+按群名查找且未知`chat_id`时，先用 [`+chat-search`](references/lark-im-chat.md#im-chat-search)。
 
 ```bash
-# Find chat_id by name, then list messages
+# 按名查 chat_id 再列消息
 lark-cli im +chat-search --query "<chat name keyword>" --format json
-lark-cli im +chat-messages-list --chat-id <chat_id>
+lark-cli im +chat-messages-list --chat-id "<chat_id>" --concise
 ```
 
-**Do not use `im chats search` or `+chat-list` — always use the `+chat-search` shortcut.**
+**按名查群只用`+chat-search`，禁用`im chats search`或`+chat-list`。**
 
-If the `chat_id` is already known, use it directly to avoid extra API calls.
+已知`chat_id`直接用，避免额外调用。
 
 ### im +messages-mget
 
-Fetch message details in batch. Pass 1–50 comma-separated `om_` message IDs to `--message-ids`. Fetching multiple IDs in one request is more efficient than calling the API repeatedly.
+批量取详情时`--message-ids`传 1–50 个逗号分隔的`om_`消息 ID，比逐条调用高效。
 
-This skill maps to the shortcut: `lark-cli im +messages-mget` (internally calls `GET /open-apis/im/v1/messages/mget`).
+`lark-cli im +messages-mget`调用`GET /open-apis/im/v1/messages/mget`。
 
-#### Batch lookup examples
+答复使用、转述或总结本命令的结果时，保留`citations`中`<url>...</url>`内的原始 URL，紧跟对应陈述用`<RichMediaReference>["url"]</RichMediaReference>`引用。
+
+#### 批量查询示例
 
 ```bash
-# Fetch a single message
+# 单条
 lark-cli im +messages-mget --message-ids om_xxx
 
-# Fetch multiple messages in batch (comma-separated)
+# 批量，逗号分隔
 lark-cli im +messages-mget --message-ids "om_aaa,om_bbb,om_ccc"
 
-# JSON output
+# JSON
 lark-cli im +messages-mget --message-ids "om_aaa,om_bbb" --format json
 
-# Preview the request without executing it
+# 仅预览，不执行
 lark-cli im +messages-mget --message-ids "om_aaa" --dry-run
 ```
 
-See [message output](#message-output) for shared fields and `--no-reactions`, and [resource rendering](#resource-rendering) for `--download-resources`.
+如需每条消息一行，可将原始 JSON 保存为 `messages.json`，用 `python3 scripts/im_messages_to_text.py messages.json -o messages.txt` 转换。
 
-#### Folder and post attachments
+见[公共字段和`--no-reactions`](#消息输出) 及 [`--download-resources`](#消息资源与下载)。
 
-For `folder` messages, `content` carries a folder key; `mget` expands the folder one level (`GET /files/:file_key/folder`), rendering first-level children inside the folder tag. For individual downloads, see [`+messages-resources-download`](#im-messages-resources-download).
+#### 文件夹与富文本附件
+
+`folder`的`content`含目录 key。`mget`用`GET /files/:file_key/folder`在目录标签内展开一层。逐项下载见 [`+messages-resources-download`](references/lark-im-messages-resources-download.md)。
 
 ```
 <folder key="file_v3_...g" name="assets" child_count="5">
@@ -332,99 +432,35 @@ For `folder` messages, `content` carries a folder key; `mget` expands the folder
 </folder>
 ```
 
-- `child_count` on the root folder is the total first-level item count reported by the API; when a folder has more first-level children than the render cap (10), the tag carries `has_more="true"`.
-- `child_count` on a nested `<folder>` child is that child's own child count (a depth hint; nested folders are not expanded further).
-- A genuinely empty folder renders as `<folder key="..." name="..." child_count="0"/>`.
+- 根目录`child_count`为 API 返回的直接子项总数。超过展示上限 10 项时带`has_more="true"`。
+- 嵌套`<folder>`的`child_count`指自身子项数，提示深度，不再展开。
+- 空目录显示`<folder key="..." name="..." child_count="0"/>`。
 
-For `post` messages, the attachment zone (top-level `files` array) is rendered as trailing lines in `content`, one per attachment:
+`post`顶层`files`数组中的附件渲染在`content`末尾，每项一行。
 
-- `<file key="file_xxx" name="report.pdf"/>` — a file with a display name (same tag style as a standalone `file` message)
-- `<file key="file_xxx"/>` — a file with an empty display name (the server always backfills names, so this branch is rare but valid on the wire)
-- `<folder key="file_xxx" name="assets"/>` — a folder attachment (`is_folder: true`). Like folder messages, the attachment is expanded one level (children rendered inside the tag) when runtime + message id are available; otherwise it degrades to this single-line tag.
+- `<file key="file_xxx" name="report.pdf"/>`有显示名，同独立`file`。
+- `<file key="file_xxx"/>`无显示名，协议允许，因服务端回填而少见。
+- `<folder key="file_xxx" name="assets"/>`目录附件 (`is_folder: true`)，有运行时和消息 ID 时在标签内展开一层，否则仅此单行。
 
-#### Fetch details after listing messages
+独立文件、`post`顶层`files[]`附件和`<folder>...</folder>`内文件均调用`GET /messages/:id/resources/:file_key`。
 
-First get message IDs via `+chat-messages-list`, then fetch full content via `+messages-mget`:
+#### 获取列表后查询详情
+
+需要按 ID 读取详情时，可从已有列表的 JSON 中提取 `message_id`，再用 `+messages-mget` 批量获取。
 
 ```bash
-# Get the message list
+# 需要从列表提取 message_id
 lark-cli im +chat-messages-list --chat-id oc_xxx --format json
 
-# Fetch specific message details
+# 取指定消息详情
 lark-cli im +messages-mget --message-ids "om_aaa,om_bbb"
 ```
 
-#### Batch lookup errors
+#### 批量查询错误
 
-| Symptom | Root Cause | Solution |
-|---------|---------|---------|
-| `--message-ids requires at least one message ID` | No message ID was provided | Provide at least one message ID |
-| `invalid message ID: must start with om_` | Invalid message ID format | Message IDs must start with `om_` |
-| Permission denied | Message read permission is missing | Ensure the app has `im:message:readonly` and `contact:user.base:readonly` enabled |
-| Empty result | Message IDs do not exist or are not accessible | Verify the IDs and access permissions |
-
-### im +messages-resources-download
-
-Download an image or file attached to a message.
-
-#### Match the resource before calling
-
-- Pass all three required arguments together: `--message-id`, `--file-key`, `--type`. Take the ID and key from the same returned message. Match [resource markers](#resource-rendering) to the type, or use `image_key` from raw image content when available. Rendered `content` is not necessarily JSON.
-- Reuse the saved complete response when display truncation hides the key. Otherwise read only the selected message with `+messages-mget`. Do not probe with a keyless download command or re-fetch the entire chat to recover one key.
-- For forwarded resources, use the top-level `merge_forward` container’s `message_id`. With `--download-resources`, the same ID is also reported as `resources[].message_id`. Online document and slide links belong to their respective skills.
-- For a folder, expand it with `lark-cli im files folder --recursive --file-key <folder_key> --srctype message --srcid <message_id>` first, then download individual files by their own keys. A folder itself cannot be downloaded.
-
-The command fetches `GET /messages/:id/resources/:file_key` for standalone files, top-level `post` attachments in `files[]`, and files inside `<folder>...</folder>`.
-
-#### Download commands
-
-```bash
-# Download an image (save to the current directory)
-lark-cli im +messages-resources-download --message-id om_xxx --file-key img_v3_xxx --type image
-
-# Download a file
-lark-cli im +messages-resources-download --message-id om_xxx --file-key file_v3_xxx --type file
-
-# Specify the output path
-lark-cli im +messages-resources-download --message-id om_xxx --file-key img_v3_xxx --type image --output ./photo.png
-
-# Preview the request without executing it
-lark-cli im +messages-resources-download --message-id om_xxx --file-key img_v3_xxx --type image --dry-run
-```
-
-#### Download parameters
-
-| Parameter | Required | Description |
-|------|------|------|
-| `--message-id <id>` | Yes | Message ID (`om_xxx` format) |
-| `--file-key <key>` | Yes | Resource key (`img_xxx` or `file_xxx`) |
-| `--type <type>` | Yes | Resource type: `image` or `file` |
-| `--output <path>` | No | Output path, relative or absolute, that must resolve inside the built-in allowed roots (the working directory, `/tmp`, `~/files`); system and credential directories stay refused. When omitted, the command uses the attachment name when available and otherwise falls back to the resource key |
-| `--dry-run` | No | Print the request only, do not execute it |
-
-#### Download output
-
-After [checking the exit status](#message-output), read `data.saved_path` (local path) and `data.size_bytes` (saved byte count).
-
-#### Extract and download an image from a message
-
-```bash
-# Read one selected message, or reuse its saved complete response.
-lark-cli im +messages-mget --message-ids om_xxx --format json
-# From that SAME message: standalone images render as [Image: img_v3_xxx].
-# Images embedded in a rich-text post render as ![Image](img_v3_xxx).
-
-# Supply message ID, image key and type together.
-lark-cli im +messages-resources-download --message-id om_xxx --file-key img_v3_xxx --type image --output ./photo.png --format json
-```
-
-After success, use `data.saved_path` to inspect the image; downloading does not mean its content was read.
-
-#### Download errors
-
-| Symptom | Root Cause | Solution |
-|---------|---------|---------|
-| Missing required flag / invalid argument | The command is incomplete or malformed | Read the full validation error and correct the named parameter; do not retry unchanged or invent other commands |
-| Resource does not match the message | `file_key` and `message_id` came from different messages | Recheck the matched tuple in the saved response; for forwarded resources, check the top-level container before fetching the selected message again |
-| Attachment unavailable | The message or resource is deleted, hidden, restricted, or inaccessible to the caller | Do not retry unchanged; report the exact CLI error |
-| Retryable network error | The transfer did not complete | Only within the remaining task budget, make a bounded retry using the same matched IDs, type and output path; stop on validation or permission errors |
+|现象|原因|处理|
+|---|---|---|
+|`--message-ids requires at least one message ID`|缺消息 ID|至少传一个|
+|`invalid message ID: must start with om_`|格式错误|须以`om_`开头|
+|Permission denied|缺读消息权限|确认应用已开通`im:message:readonly`和`contact:user.base:readonly`|
+|Empty result|消息不存在或不可见|核对 ID 和权限|

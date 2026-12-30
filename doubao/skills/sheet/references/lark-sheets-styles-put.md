@@ -8,7 +8,7 @@
 
 写入。对存量表格的多个子表批量应用视觉规格：新表美化、加汇总行后统一版式、按分组合并同类单元格、调列宽行高、冻结表头。整份规格展开为一次批量提交按序执行，与 `+batch-update` 同为 **fail-fast**——失败后哪些子操作已生效不做统一假设，先回读确认再补发（语义同 `references/lark-sheets-batch-update.md`「执行语义」）。
 
-⚠️ **失败后不要照抄报错里的 `operations[N]` 去续发**：那个数组是 CLI 从 `--styles` 展开出来的（相邻同样式的 `cell_styles` 还会被合并成更大的矩形），下标与你写的 spec 项没有对应关系，也不是你能直接重发的东西。正确做法：回读受影响区域（`+cells-get --include style` / `+sheet-info`）确认哪些已生效，再重发没落上的部分。样式 / 行高列宽 / 冻结是幂等盖章（整份重发无副作用，这通常就是最省事的解法），只有 `cell_merges` 需要挑出未生效的部分单独发。
+⚠️ **失败后不要照抄报错里的 `operations[N]` 去续发**：那个数组是 CLI 从 `--styles` 展开出来的（相邻同样式的 `cell_styles` 还会被合并成更大的矩形），下标与你写的 spec 项没有对应关系，也不是你能直接重发的东西。正确做法：回读受影响区域（`+cells-get --include style` / `+sheet-info`）确认哪些已生效，再重发没落上的部分。常规样式 / 行高列宽 / 冻结是幂等盖章（整份重发无副作用）；但包含 `cell_merges` 或**仅改图案前景色**（省略 `fill_pattern_type`）的操作时不能直接整份重发（例如同批含仅改色与 `"none"` 清除图案时，已清除的格子重跑仅改色会报错），需先回读目标格状态，按最终预期和原操作顺序只补发尚未生效的范围（目标仍需图案而当前无图案时，可一次写入图案类型与目标前景色）。
 
 **词汇三处同构**：`--styles` 的字段词汇与 `+workbook-create --styles`（建新表同步美化）、`+table-put --styles`（写数据同步美化）完全一致——`cell_styles` / `cell_merges` / `row_sizes` / `col_sizes` / `freeze` 学一次三处通用。区别只有两点：本命令作用于**已有**表格（顶层 `--url` / `--spreadsheet-token` 定位），且 `cell_styles` 的 range 不受「本次写入区域」限制、可指向表内任意区域。
 
@@ -19,37 +19,32 @@
 - 每个子表项按固定顺序执行：`cell_merges` → `cell_styles` → `row_sizes` → `col_sizes` → `freeze`；样式盖章允许覆盖含合并区的区域（合并区限制只针对值写入，样式不受限）。
 - `row_sizes` / `col_sizes` 只需 `{range, size}`（px，即像素尺寸；`standard` / 行的 `auto` 才需显式 `type`）。尺寸键统一是 `size`；自动换行长表头与正文长文本数据列按预计折行数（含显式 `\n`）留足行高（2 行 ≥ 36px/28pt，3 行 ≥ 50px/38pt），不沿用单行默认行高导致截断。
 - 加边框用 `border` 简写：`{"style":"solid","color":"#DDDDDD"}` 应用到四边，同一矩形区域（含合并区全部覆盖格）按完整起止坐标一次覆盖，不拆成零散单格拼边；只有分侧不同样式才用 `border_styles` 完整形态。新建汇总或分析页同批配齐表头加粗底色、数据列 `number_format`（不留 `General` 裸露浮点）与按实际表头末行/左侧固定标识列设置的冻结窗格。
+- 图案填充用 `fill_pattern_type`（17 种样式名见 `references/lark-sheets-write-cells.md` `+cells-set-style` 或 `--print-schema --flag-name styles`，`"none"` 清除图案保留底色）+ 可选 `fill_pattern_color`（不透明 6 位十六进制，省略或更换 `fill_pattern_type` 未传时重置为自动色；仅传颜色要求目标格已有图案，且不能与 `"none"` 同传）；底色仍由 `background_color` 控制。
 - `freeze` 用 `{rows:N, cols:N}` 冻结实际表头末行与左侧全部固定标识列（如表头占前 3 行、标识列为 A:C 则 `{rows:3, cols:3}`，不机械写 `{rows:1}`），0 或省略表示该维度不冻结；freeze 是整份状态覆盖，全 0（如 `{"rows":0}`）= 两轴全部解冻，与 `+dim-freeze --rows 0 --cols 0` 等价（仅 `+workbook-create` 建新表时全 0 无意义、会被校验拒绝）。
 
 只有逐区域样式时，也接受 `--sheet-name "明细" --styles '{"ranges":[{"range":"A1:D1","style":{"font_weight":"bold"}}]}'`：每项自带范围和样式，沿用同一套字段校验；外层只能有 `ranges`。同时调整行高列宽、合并或冻结时用上面的 `{styles:[...]}`，避免混用外层结构。
 
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+styles-put` | write | 批量 |
-
 ## Flags
 
 ### `+styles-put`
 
-_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+_无 sheet 定位（仅 URL/token）_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--styles` | string + File + Stdin（复合 JSON） | required | 对**已有**表格应用的视觉规格 JSON：顶层 `{styles:[...]}`，每项对应一个目标子表（`name` 用真实子表名），并至少给 `cell_styles` / `cell_merges` / `row_sizes` / `col_sizes` / `freeze` 之一。字段词汇与 `+workbook-create` / `+table-put` 的 `--styles` 完全同构（cell_styles 用 A1 range + 扁平样式字段，边框用 `border` 简写 {style,weight,color} 四边同款、分侧才用 border_styles；row/col sizes 用行/列范围 + size（px 即像素，standard/auto 才需 type）；merges 用单元格 range；freeze 用 `{rows:N, cols:N}` 冻结前 N 行/列）。整份规格展开为一次批量提交（fail-fast：失败后哪些已生效不做统一假设，先回读确认再补发）；range 不受「本次写入区域」限制，可指向表内任意区域 |
+| `--styles` | json(@/-) | required | 对**已有**表格应用的视觉规格 JSON：顶层 `{styles:[...]}`，每项对应一个目标子表（`name` 用真实子表名），并至少给 `cell_styles` / `cell_merges` / `row_sizes` / `col_sizes` / `freeze` 之一。字段词汇与 `+workbook-create` / `+table-put` 的 `--styles` 完全同构（cell_styles 用 A1 range + 扁平样式字段，边框用 `border` 简写 {style,weight,color} 四边同款、分侧才用 border_styles；row/col sizes 用行/列范围 + size（px 即像素，standard/auto 才需 type）；merges 用单元格 range；freeze 用 `{rows:N, cols:N}` 冻结前 N 行/列）。整份规格展开为一次批量提交（fail-fast：失败后哪些已生效不做统一假设，先回读确认再补发）；range 不受「本次写入区域」限制，可指向表内任意区域 |
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+styles-put` `--styles`
 
 
 **数组项**（类型 object）：
 - `cell_merges` (array<object>?) — 单元格合并操作数组；range 使用 A1 单元格范围，merge_type 默认 all each: { merge_type?: enum, range: string }
-- `cell_styles` (array<object>?) — 单元格样式操作数组；每项用 A1 单元格 range 指定范围，字段名与 +cells-set-style 对齐 each: { background_color?: string, border?: object, border_styles?: object, font_color?: string, font_family?: string, …共 14 项 }
+- `cell_styles` (array<object>?) — 单元格样式操作数组；每项用 A1 单元格 range 指定范围，字段名与 +cells-set-style 对齐 each: { background_color?: string, border?: object, border_styles?: object, fill_pattern_color?: string, fill_pattern_type?: enum, …共 16 项 }
 - `col_sizes` (array<object>?) — 列宽操作数组；range 使用列范围如 A:C，给 size（px）即像素列宽（type 可省略）；type 为 standard 时不带 size each: { range: string, size?: number, type?: enum }
 - `freeze` (object?) — 冻结行列：rows = 冻结前 N 行，cols = 冻结前 N 列（0 或省略 = 该维度不冻结） { cols?: integer, rows?: integer }
 - `name` (string) — 子表名
@@ -88,10 +83,10 @@ lark-cli sheets +styles-put --url "..." --styles - <<'JSON'
 JSON
 ```
 
-### Validate / DryRun / Execute 约束
+### 校验与大预览落盘
 
-- `Validate`：`--styles` 必须是合法 JSON、`styles` 非空数组；每项 `name` 必填、至少给 `cell_merges` / `cell_styles` / `row_sizes` / `col_sizes` / `freeze` 之一；`cell_styles` 每项至少一个样式字段；展开后受子操作数（100）与总格数预算约束，超限报错给拆分建议。
-- `DryRun`：输出展开后每个子操作的请求模板，不发起调用（不为证明完成新增预演）。确需 `--dry-run` 且展开较大时（`+styles-put` 不支持 `--output-path`），保存为 `preview_styles.py` 执行以完整落盘 stdout 并保留 stderr 与非零退出码；失败时不将残缺文件当作成功预演：
+- `--styles` 须非空 `styles` 数组，每项 `name` 必填且至少含 `cell_merges`/`cell_styles`/`row_sizes`/`col_sizes`/`freeze` 之一；展开受子操作数（100）与总格数预算约束，超限按提示拆分。
+- 不为证明完成新增 `--dry-run`；确需预演且展开较大时（`+styles-put` 不支持 `--output-path`），落脚本落盘 stdout 并保留 stderr 与退出码：
 
 ```python
 import subprocess
@@ -101,4 +96,4 @@ with open('./styles-preview.json', 'xb') as output:
                     '--styles', '@./styles.json', '--dry-run'], stdout=output, check=True)
 ```
 
-===== 全文完（共 104 行）=====
+===== 全文完（共 99 行）=====

@@ -6,9 +6,9 @@
 
 - 目录：`doubao/skills/`
 - 来源：`/mnt/c/Users/15805/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.skills`
-- 条目数：565
-- 文件数：13457
-- 最近同步：2026-12-29 18:00:03 +0800
+- 条目数：566
+- 文件数：13506
+- 最近同步：2026-12-30 18:00:02 +0800
 
 ## 目录说明
 
@@ -300,7 +300,7 @@
 - **dataset-generator** — Use this when the user wants to generate, normalize, verify, deduplicate, or export training datasets for Codex, Antigravity, or Claude Code from topics, URLs, reference material, web research, or existing JSONL/CSV f...
 - **doubao-data-analysis** — 结构化业务数据分析：附件读取与口径核验、定向筛选、规则/阈值判定、指标异动归因、漏斗/留存/实验分析、经营复盘及可审计报告。当用户提供 Excel、CSV、PDF、图片或多份业务材料，要求查数、判异常、解释变化、比较方案或形成行动建议时使用。Use for evidence-grounded analysis of structured business data, including filtering, rule checks...
 - **doubao-rta-visualization** — 当回答需要内嵌可视化或展示图文混排结果时使用。适合数据图表、流程架构、关系图解、时间线、算法演示、参数交互和二维动画等场景。统一通过 HTML renderer 使用 HTML、SVG、Canvas 2D 和 ECharts，提供手机端、PC 端及基础风格规范；直接内嵌展示，不交付 HTML 文件。
-- **doubao-visualization** — 用图表、图解、原图标注或动态演示呈现数据、流程、机制、关系和证据。确定性图表、图解与交互按需求选 ECharts、HTML/SVG、原图叠加或 Canvas 2D。用户有明确打印诉求时不使用本 Skill。不承接地图、附件交付、海报、头像、写实图片和纯艺术插画。
+- **doubao-visualization** — 用图表呈现数据，用图解或动态演示解释流程、机制与关系，用原图标注展示证据。按需使用ECharts、HTML/SVG、Canvas 2D。不用于打印、地图、附件交付、海报、头像、写实图或纯艺术插画。
 - **excel-structured-analysis** — 用于 Excel/CSV 已由 sheet 读取后，需要定义统计口径、清洗规则、分组汇总、异常检查和可审计结论的场景。单纯表格读写、公式修复或物流专属分析不使用。
 - **experiment-data-analysis** — 面向实验研究的定量数据分析工作流：先识别组间、基础被试内与标准混合设计，再完成变量映射、假设检查、操纵检验、方差分析、简单效应和中介结果报告；对嵌套、交叉随机效应及实验型潜变量模型仅提供方法选择与模板。适用于已有 CSV 或 SAV 数据且需要推断统计与可复核报告的实验分析，不用于纯问卷测量模型、通用结构方程模型、仅清洗或描述统计、质性研究、元分析或预测建模。
 - **experiment-tracking-metrics-management** — 整理跨系统实验台账，重建指定截点的版本、指标、评审、发布与行动状态；也用于设计机器学习运行追踪、产物血缘、可比性和晋级流程。
@@ -362,7 +362,7 @@ Word、PDF、PPT、表格的处理，公文、报告、摘要和标书的撰写�
 - **impact-report-builder** — 为非营利组织生成年度影响力报告，包含成果数据、受益人群、故事案例、财务概览与未来展望。
 - **md2html** — Convert long-form Markdown (plan, spec, system design, RFC, runbook, postmortem, brainstorm, notes) into a single self-contained HTML page with Mermaid diagrams, step timelines, callouts, sidebar TOC. Claude-orange li...
 - **mindmap-markmap-viewer** — Turn Markdown outlines, notes, docs, or plans into an interactive mind map — a single self-contained HTML file that opens offline anywhere (markmap.js, white-on-dark, zoom/expand/export toolbar, search that keeps matc...
-- **pdf** — 用于处理所有 PDF 相关任务，包括读取、创建、编辑、转换、内容提取、页面处理、表单填写和扫描件解析。用户提供、提及或要求生成 PDF 时使用。
+- **pdf** — Use for any PDF tasks, including reading, creating, editing and converting PDFs.
 - **pdf-processing** — Inspect, extract, OCR, create, merge, split, reorder, rotate, annotate, fill, redact, compress, secure, and verify PDF documents while preserving source files and visual fidelity. Use when working with one or more .pd...
 - **ppt** — 制作、读取和编辑 PPT、PowerPoint 演示文稿（.pptx）和飞书幻灯片。用户要求生成 PPTX 文件时也使用本技能，通过 Slides 制作，默认交付在线幻灯片，明确要求本地文件时从成稿导出。
 - **ppt-framework-planning** — Use when the user needs to plan, review, restructure, or optimize a reporting PPT framework from meeting minutes, drafts, existing slides, 申报材料, 评分标准, 新增要求, or feedback; trigger keywords include “PPT框架”, “汇报逻辑”, “会议纪要...
@@ -377,7 +377,7 @@ Word、PDF、PPT、表格的处理，公文、报告、摘要和标书的撰写�
 - **verify-ocr-table-extraction** — 用于截图、扫描件或模糊表格图片中的结构化数据需要提取到可编辑表格，并进行低置信标注、行列结构、序号映射和合计核验的场景。纯文本 OCR 或普通图片增强不使用。
 - **verify-pdf-extraction** — Use when the agent needs to extract, verify, or complete information from a PDF, scanned PDF, local attachment, paper, report, ticket, drawing, protection-scope file, or PPT-export page, especially for OCR识别, 扫描件, 表格抽...
 - **weekly-review** — 结构化复盘一周工作进展、完成事项、未完成原因、下周重点与风险，输出可直接粘贴到周报的总结。
-- **word** — Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。
+- **word** — Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。有多人协同编辑需求走lark-doc。
 - **word-document-processing** — 用于本地 Word DOC、DOCX 或 WPS 文件需要读取、转换、OCR、版式敏感编辑或交付前结构复核，且通用 lark-doc 流程需要 Office Word 专项规则的场景。在线文档、纯内容写作或简单摘要不使用。
 
 ### 学术科研
@@ -450,11 +450,11 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 - **lark-base-scenario-router** — 当任务涉及结构化数据的存储、整理和管理，或需搭建业务管理系统时，在规划交付物、委派任务或选用Excel/在线表格前先加载，判断是否改用飞书多维表格；无需提及Base，可与sheet同时加载。
 - **lark-calendar** — 飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新/回复日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。
 - **lark-contact** — 飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent),也支持修改本人的签名、头像、飞书名片背景图/封面。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息,或要修改本人签名、头像或名片背景时使用。不支持修改他人资料。不负责部门树遍历、...
-- **lark-doc** — 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档
+- **lark-doc** — 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改，可多人协同编辑。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档
 - **lark-drive** — 飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入，也可通过 `drive +fetch` 把 Drive 文件读取为 Markdown（含知识库里映射为 wiki URL 的 Drive 文件）。用户需要整理云盘目录、处理云空间资源 URL/token、判断链...
 - **lark-im** — 飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员（含用户、AE / Agent Employee 和应用机器人）、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送交互卡片（Interactive Card）。当用户需要发消息、查看或搜索聊天记录、创建或读取消息分享链接快照、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会...
 - **lark-mail** — 飞书邮箱：当用户提到起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、邮件收信规则、自动回复等需求时使用；仅用于邮件相关意图。不用于云文档、电子表格、日历、登录授权、通讯录查询或即时通讯任务。
-- **lark-markdown** — 飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管理操作。
+- **lark-markdown** — 飞书 Markdown：查看、创建、编辑和比较云空间 Markdown 文件及 docx-md 文档（/md/）。处理 file-type="docx-md" 的文档引用、重命名 Markdown 文档或比较远端版本与本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill；文件搜索、权限、移动和删除走云空间能力。
 - **lark-meeting** — 飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-node-id 或妙记 URL 查询相关信息。预约会议、忙闲和会议室管理走 lark-calendar。实时发言、会议字幕及事件、会中互动、文档共享、录制控制和主持管理走 lark-meeting-realtime。
 - **lark-meeting-realtime** — 基于会议或关联录音的实时发言、聊天和共享内容回答问题；查询进行中的飞书会议，邀请参会人，发送会中文本/表情，管理会议聊天、倒计时、文档共享、录制、本人麦克风、主持操作及个人笔记。
 - **lark-okr** — 飞书 OKR：管理目标与关键结果。查看和编辑 OKR 周期、目标、关键结果、对齐关系、量化指标和进展记录。当用户需要查看或创建 OKR、管理目标和关键结果、查看对齐关系时使用。不负责：待办任务管理（lark-task）、日程/会议安排（lark-calendar）、绩效评估
@@ -471,7 +471,6 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 
 浏览器与桌面操作、定时任务、搜索检索、录音转写，以及豆包插件、工作台和技能的制作
 
-- **activity-router** — 用户发来豆包端内运营活动的口令时使用：先判断命中哪个活动，再按该活动的说明执行。当前活动：同款工作台，口令「豆包豆包，我想要xxx」。不是活动口令的消息不使用本技能，包括普通的创建、修改工作台请求和没有「豆包豆包」开头的「我想要…」。
 - **baidu-netdisk** — Use when the user invokes $baidu-netdisk, mentions Baidu Netdisk or the Baidu Netdisk MCP, or asks to browse, search, inspect, organize, upload, copy, move, rename, share, or check storage information for files in the...
 - **browser-operator** — Read before built-in-browser discovery, tab selection, navigation, observation or interaction through omni_device_use. Desktop apps and existing local browser windows/profiles use computer-operator.
 - **browser-record-replay** — Develop, record, debug, and deliver reusable browser RPA Skills with the browser built into Doubao. Use for same-computer Local Direct workflows only.
@@ -702,7 +701,9 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 
 ### 自动归类（未列入 AI 分类表）
 
+- **doubao-2026-year-review** — 2026豆包工作年度回顾、年终总结、豆包年终彩蛋、豆包加鸡腿、豆包加鸡腿活动、加鸡腿、年度对话统计页〔其他〕
 - **local-life-shopping-companion** — 用于豆包生服 POI 详情页与商品详情页的陪逛追问。用户询问当前门店或商品的营业、设施、价格、内容、规则、评价、适用门店，比较或挑选同店套餐、换附近门店、问位置时使用。订单、支付、核销、售后操作与无关泛搜不适用。〔营销/内容运营〕
+- **workbench-keyword** — 整条消息是口令「豆包豆包，我想要xxx」时用，xxx 是什么都算；没有「豆包豆包」的不用〔其他〕
 
 ## 完整目录表
 
@@ -713,7 +714,6 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | academic-journal-submission-planning | [`doubao/skills/academic-journal-submission-planning`](../../doubao/skills/academic-journal-submission-planning/) | 学术科研 | academic-journal-submission-planning | 4 | 围绕论文定位、期刊筛选、投稿准备、流程管理和审稿回复制定可执行方案。 |
 | account-reconciliation-processing | [`doubao/skills/account-reconciliation-processing`](../../doubao/skills/account-reconciliation-processing/) | 财务、会计与税务 | account-reconciliation-processing | 8 | 核对财务账户的交易、结算或余额，解释差异并提供调节表、未达项和拟议处理。适用于用户需要实际对账、评估月结账户认证条件或设计相应对账流程时；不承担付款执行、税务申报或外部审计意见。 |
 | acoustical-engineer | [`doubao/skills/acoustical-engineer`](../../doubao/skills/acoustical-engineer/) | 硬件、制造与工程 | acoustical-engineer | 6 | 当任务需要声学工程师的专业判断时使用，包括计算房间混响时间 RT60 并指定空间的吸声或反射处理、根据规范或设计目标评估墙体或楼板构造的 STC/IIC 隔声等级、诊断已建成空间未达到声学设计目标的原因、依据 OSHA/NIOSH 暴露限值制定工业或机电设备噪声控制措施，以及为新建或改造项目编写声学设计报告或噪声控制技术规格。 |
-| activity-router | [`doubao/skills/activity-router`](../../doubao/skills/activity-router/) | 工具与平台 | activity-router | 2 | 用户发来豆包端内运营活动的口令时使用：先判断命中哪个活动，再按该活动的说明执行。当前活动：同款工作台，口令「豆包豆包，我想要xxx」。不是活动口令的消息不使用本技能，包括普通的创建、修改工作台请求和没有「豆包豆包」开头的「我想要…」。 |
 | additive-manufacturing | [`doubao/skills/additive-manufacturing`](../../doubao/skills/additive-manufacturing/) | 硬件、制造与工程 | additive-manufacturing | 1 | Skill for additive manufacturing process selection, design optimization, and build preparation |
 | ai-agent-engineering | [`doubao/skills/ai-agent-engineering`](../../doubao/skills/ai-agent-engineering/) | 编程开发 | ai-agent-engineering | 15 | 设计、实现和调试 AI Agent、工具编排与浏览器自动化；处理并行审批、断线恢复、失效引用、重复副作用、源码版本兼容及数据质检智能体，交付可运行代码和可复核测试。也用于 Agent 质量、安全、延迟与发布评审。纯文案改写、独立数据标注和与 Agent 无关的普通开发不在本技能范围。 |
 | ai-evaluation-system-design | [`doubao/skills/ai-evaluation-system-design`](../../doubao/skills/ai-evaluation-system-design/) | 编程开发 | ai-evaluation-system-design | 6 | 为模型、提示词、智能体和 AI 产品设计、执行或审计可复用的评测体系。适用于基于业务材料和样例结果构建指标、评分与人工复核流程，完成版本比较、样本与人力规划，以及离线评测、灰度准出和持续回归。 |
@@ -829,6 +829,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | dispute-analysis-legal-drafting | [`doubao/skills/dispute-analysis-legal-drafting`](../../doubao/skills/dispute-analysis-legal-drafting/) | 法律与合规 | dispute-analysis-legal-drafting | 4 | 基于已提供事实和已核验法律材料开展争议分析，并起草可复核的法律备忘录、函件和诉讼文书草稿。 Use when the user needs 争议分析与法律文书起草; route out when a hard boundary applies. |
 | docker-env-troubleshooting | [`doubao/skills/docker-env-troubleshooting`](../../doubao/skills/docker-env-troubleshooting/) | 编程开发 | docker-env-troubleshooting | 2 | 用于 Docker Desktop、dockerd、镜像、容器、端口、挂载或配置加载出现明确报错或异常，且用户能提供日志、截图或命令输出的场景。不用于 Kubernetes 集群治理或无 Docker 证据的一般网络故障。 |
 | domain-consistent-translation | [`doubao/skills/domain-consistent-translation`](../../doubao/skills/domain-consistent-translation/) | 内容与写作 | domain-consistent-translation | 1 | Use when the user requests professional translation, bidirectional translation, business communication translation, technical document/manual translation, attachment or image translation, terminology unification, styl... |
+| doubao-2026-year-review | [`doubao/skills/doubao-2026-year-review`](../../doubao/skills/doubao-2026-year-review/) | 其他 | doubao-2026-year-review | 57 | 2026豆包工作年度回顾、年终总结、豆包年终彩蛋、豆包加鸡腿、豆包加鸡腿活动、加鸡腿、年度对话统计页 |
 | doubao-academic-evaluator | [`doubao/skills/doubao-academic-evaluator`](../../doubao/skills/doubao-academic-evaluator/) | 学术科研 | doubao-academic-evaluator | 8 | 用资深审稿人和导师的眼光，对科研工作做"只看不改"的诊断。两类任务：一是评判研究想法值不值得做（打分、查新颖性、判可行性）；二是论文评审，给文章成稿挑硬伤、判断能不能投。只负责找问题、下结论、给修改方向，不替你写正文、不替你画图。要动手写作、搭结构、润色语言，请用姊妹技能 doubao-academic-polish。触发于"帮我看看这个想法""值不值得做""投稿前帮我审一遍""能不能投"。 |
 | doubao-academic-polish | [`doubao/skills/doubao-academic-polish`](../../doubao/skills/doubao-academic-polish/) | 学术科研 | doubao-academic-polish | 70 | 学术论文正文写作、结构设计与语言润色总入口。完整起草、续写、扩写、补写或实质性修订各学科的中英文论文正文时，进入paper-write-zh或paper-write-en；只做提纲、结构诊断或重排方案时，进入paper-shape结构模式；只做忠实润色或不新增研究内容的中译英时，进入paper-shape润色模式。研究评价转/doubao-academic-evaluator；独立系统性文献调研转/doubao-literatur... |
 | doubao-academic-researcher | [`doubao/skills/doubao-academic-researcher`](../../doubao/skills/doubao-academic-researcher/) | 学术科研 | doubao-academic-researcher | 133 | 通用学术文献调研Skill，面向研究者、学生和论文写作者在未锁定具体论文题目前摸清某学术方向、概念、机制、热点前沿、学术史或选题依据。执行系统检索、引用真实性核验、证据分级、主题聚类、交叉综合、争议与空白识别，产出结论先行、引用可追溯的结构化调研结果。触发于用户要求调研某方向、梳理研究现状或related work、查看最新进展、梳理热点前沿或学术史、找文献支撑、做选题依据、解释某概念或机制。只做文献调研与证据支撑，不产出摘要引言... |
@@ -939,7 +940,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | doubao-ultimate-guide | [`doubao/skills/doubao-ultimate-guide`](../../doubao/skills/doubao-ultimate-guide/) | 内容与写作 | doubao-ultimate-guide | 64 | 统一攻略创作总控 Skill：根据用户需求路由到旅游攻略、健身攻略、美食烹饪教程、游戏攻略四个分支。短攻略直接对话输出即可，长攻略或需要分享时才创建飞书/Lark 文档。适用于旅行行程、训练健身、菜谱烹饪、游戏实战攻略等中文攻略类创作；不适用于泛资讯、商业分析、医疗诊断、金融投资、法律意见、纯文案包装、无明确攻略目标或不安全/违规请求。 |
 | doubao-video-extract | [`doubao/skills/doubao-video-extract`](../../doubao/skills/doubao-video-extract/) | 视频与影像创作 | doubao-video-extract | 53 | 可提取、下载、解析、理解在线视频或本地视频文件。支持快手、B 站、AcFun、芒果 TV、梨视频、微博、X 平台、Facebook、Instagram、TikTok、Twitch、YouTube等视频平台、视频直链和本地视频。可提取内容包含视频的音频、字幕、逐字稿、文案、脚本、总结、时间轴。可理解的视频内容包含画面、人物、物体、动作、界面等视觉元素。 |
 | doubao-visual-creative | [`doubao/skills/doubao-visual-creative`](../../doubao/skills/doubao-visual-creative/) | 产品与设计 | doubao-visual-creative | 29 | 输出品牌、时尚、空间、包装、文旅 IP、活动视觉等设计企划案，交付高视觉密度 PPT/飞书 Slides（也叫 lark-slide-pro）或飞书文档；也支持只要生图/只要提示词、以及文档载体；延续修改同样触发。不用于普通汇报 PPT、数据图表、视频、前端与纯格式转换。 |
-| doubao-visualization | [`doubao/skills/doubao-visualization`](../../doubao/skills/doubao-visualization/) | 数据分析 | doubao-visualization | 17 | 用图表、图解、原图标注或动态演示呈现数据、流程、机制、关系和证据。确定性图表、图解与交互按需求选 ECharts、HTML/SVG、原图叠加或 Canvas 2D。用户有明确打印诉求时不使用本 Skill。不承接地图、附件交付、海报、头像、写实图片和纯艺术插画。 |
+| doubao-visualization | [`doubao/skills/doubao-visualization`](../../doubao/skills/doubao-visualization/) | 数据分析 | doubao-visualization | 17 | 用图表呈现数据，用图解或动态演示解释流程、机制与关系，用原图标注展示证据。按需使用ECharts、HTML/SVG、Canvas 2D。不用于打印、地图、附件交付、海报、头像、写实图或纯艺术插画。 |
 | doubao-wealth-planning | [`doubao/skills/doubao-wealth-planning`](../../doubao/skills/doubao-wealth-planning/) | 金融投研 | doubao-wealth-planning | 14 | 为个人或家庭分析现金流、应急资金、债务、保障、教育和养老目标，并制定财富规划或年度复盘。涉及当地规则或资产配置时核对辖区与风险承受能力；不替代持牌投资、税务、保险或法律意见。 |
 | doubao-wechat-writing | [`doubao/skills/doubao-wechat-writing`](../../doubao/skills/doubao-wechat-writing/) | 内容与写作 | doubao-wechat-writing | 12 | 生成、润色、改写、策划和评估非商业微信公众号文章，并在用户明确要求时上传至微信公众号、保存草稿、发送预览或发表。写公众号稿、标题、排版、配图、文章评估，或要求上传、预览、发布到微信公众平台时使用。正式成品先以飞书在线文档交付。 |
 | douyin-content-analysis | [`doubao/skills/douyin-content-analysis`](../../doubao/skills/douyin-content-analysis/) | 营销与电商 | douyin-content-analysis | 3 | 按用户的问题查看抖音视频、评论、话题或热榜，分析内容和传播，按需承接热点判断、脚本创作或传播复盘。适用于视频链接、分享文案、话题词和登录后继续原任务。 |
@@ -1027,7 +1028,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | household-constitution | [`doubao/skills/household-constitution`](../../doubao/skills/household-constitution/) | 生活服务 | household-constitution | 3 | Facilitate a household charter with shared drafting, explicit rules, proportionate consequences, amendments, and scheduled reviews. |
 | houseplant-care | [`doubao/skills/houseplant-care`](../../doubao/skills/houseplant-care/) | 生活服务 | houseplant-care | 3 | 诊断室内植物生长不良的原因，并根据光照、居家环境和用户实际能够投入的养护精力，制定有助于植物健康生长的养护计划。当用户询问植物为什么快死了、某种植物如何养护、叶片发黄、变褐或下垂，或希望让植物存活时使用。输出基于症状的可能原因诊断、具体补救方法、简单的日常浇水、光照和施肥安排，并如实说明该植物是否适合用户的空间。 |
 | hr-material-analysis-writing | [`doubao/skills/hr-material-analysis-writing`](../../doubao/skills/hr-material-analysis-writing/) | 人力资源 | hr-material-analysis-writing | 1 | Use when the user asks to process HR-related materials by drafting, rewriting, fact-checking, summarizing constraints, counting lists, comparing payroll/attendance data, generating formal documents, or iterating offic... |
-| html | [`doubao/skills/html`](../../doubao/skills/html/) | 产品与设计 | html | 2 | 专门设计、生成和修改可直接在浏览器中打开的 HTML 页面或已发布的 doubao-html 链接。交付物以独立 .html 文件为主，可包含内联或本地 CSS、JavaScript，支持页面布局、视觉样式、交互效果、响应式适配、组件设计和内容展示。适用于静态网页、单页展示、活动页、原型页、HTML 模板及页面片段。不处理前后端工程、应用框架、服务端接口、数据库、用户系统、构建部署或运营数据。 |
+| html | [`doubao/skills/html`](../../doubao/skills/html/) | 产品与设计 | html | 3 | 专门设计、生成和修改可直接在浏览器中打开的 HTML 页面或已发布的 doubao-html 链接。交付物以独立 .html 文件为主，可包含内联或本地 CSS、JavaScript，支持页面布局、视觉样式、交互效果、响应式适配、组件设计和内容展示。适用于静态网页、单页展示、活动页、原型页、HTML 模板及页面片段。不处理前后端工程、应用框架、服务端接口、数据库、用户系统、构建部署或运营数据。 |
 | hv-analysis | [`doubao/skills/hv-analysis`](../../doubao/skills/hv-analysis/) | 经营战略与管理 | hv-analysis | 3 | 使用横纵分析法研究产品、公司、概念、技术或人物，纵向追溯发展历程，横向比较竞品或同类，并生成 PDF 研究报告。当用户要求横纵分析、深度研究、调研或竞品分析时使用。不要用于简单名词解释、公众号写作或纯标题摘要。 |
 | i-have-adhd | [`doubao/skills/i-have-adhd`](../../doubao/skills/i-have-adhd/) | 内容与写作 | i-have-adhd | 1 | Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays o... |
 | impact-report-builder | [`doubao/skills/impact-report-builder`](../../doubao/skills/impact-report-builder/) | 办公文档 | impact-report-builder | 1 | 为非营利组织生成年度影响力报告，包含成果数据、受益人群、故事案例、财务概览与未来展望。 |
@@ -1053,11 +1054,11 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | lark-base-scenario-router | [`doubao/skills/lark-base-scenario-router`](../../doubao/skills/lark-base-scenario-router/) | 飞书套件 | lark-base-scenario-router | 1 | 当任务涉及结构化数据的存储、整理和管理，或需搭建业务管理系统时，在规划交付物、委派任务或选用Excel/在线表格前先加载，判断是否改用飞书多维表格；无需提及Base，可与sheet同时加载。 |
 | lark-calendar | [`doubao/skills/lark-calendar`](../../doubao/skills/lark-calendar/) | 飞书套件 | lark-calendar | 16 | 飞书日历：管理日历日程和会议室。查看/搜索日程、创建/更新/回复日程、管理参会人、查询忙闲和推荐时段、预定会议室。当用户需要查看日程安排、创建/修改会议、查询/预定会议室时使用。不负责：查询过去的视频会议记录（走 lark-meeting）、待办任务（走 lark-task）。 |
 | lark-contact | [`doubao/skills/lark-contact`](../../doubao/skills/lark-contact/) | 飞书套件 | lark-contact | 5 | 飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent),也支持修改本人的签名、头像、飞书名片背景图/封面。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息,或要修改本人签名、头像或名片背景时使用。不支持修改他人资料。不负责部门树遍历、... |
-| lark-doc | [`doubao/skills/lark-doc`](../../doubao/skills/lark-doc/) | 飞书套件 | lark-doc | 12 | 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档 |
+| lark-doc | [`doubao/skills/lark-doc`](../../doubao/skills/lark-doc/) | 飞书套件 | lark-doc | 12 | 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改，可多人协同编辑。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档 |
 | lark-drive | [`doubao/skills/lark-drive`](../../doubao/skills/lark-drive/) | 飞书套件 | lark-drive | 64 | 飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入，也可通过 `drive +fetch` 把 Drive 文件读取为 Markdown（含知识库里映射为 wiki URL 的 Drive 文件）。用户需要整理云盘目录、处理云空间资源 URL/token、判断链... |
-| lark-im | [`doubao/skills/lark-im`](../../doubao/skills/lark-im/) | 飞书套件 | lark-im | 49 | 飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员（含用户、AE / Agent Employee 和应用机器人）、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送交互卡片（Interactive Card）。当用户需要发消息、查看或搜索聊天记录、创建或读取消息分享链接快照、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会... |
+| lark-im | [`doubao/skills/lark-im`](../../doubao/skills/lark-im/) | 飞书套件 | lark-im | 50 | 飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员（含用户、AE / Agent Employee 和应用机器人）、上传下载图片和文件、管理表情回复、发送应用内/短信/电话加急、发送交互卡片（Interactive Card）。当用户需要发消息、查看或搜索聊天记录、创建或读取消息分享链接快照、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会... |
 | lark-mail | [`doubao/skills/lark-mail`](../../doubao/skills/lark-mail/) | 飞书套件 | lark-mail | 38 | 飞书邮箱：当用户提到起草邮件、写邮件、草稿、发送/回复/转发邮件、查阅邮件、看邮件、搜索邮件、邮件文件夹、邮件标签、邮件联系人、邮件收信规则、自动回复等需求时使用；仅用于邮件相关意图。不用于云文档、电子表格、日历、登录授权、通讯录查询或即时通讯任务。 |
-| lark-markdown | [`doubao/skills/lark-markdown`](../../doubao/skills/lark-markdown/) | 飞书套件 | lark-markdown | 6 | 飞书 Markdown：查看、创建、上传、编辑和比较飞书中的原生 Markdown 文件。当用户要操作飞书 Markdown 文件，或比较其远端版本及本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill。不负责将 Markdown 导入为飞书在线文档，也不负责文件搜索、权限、评论、移动、删除等云空间管理操作。 |
+| lark-markdown | [`doubao/skills/lark-markdown`](../../doubao/skills/lark-markdown/) | 飞书套件 | lark-markdown | 7 | 飞书 Markdown：查看、创建、编辑和比较云空间 Markdown 文件及 docx-md 文档（/md/）。处理 file-type="docx-md" 的文档引用、重命名 Markdown 文档或比较远端版本与本地草稿时使用。纯本地 Markdown 文件操作不触发本 skill；文件搜索、权限、移动和删除走云空间能力。 |
 | lark-meeting | [`doubao/skills/lark-meeting`](../../doubao/skills/lark-meeting/) | 飞书套件 | lark-meeting | 21 | 飞书视频会议：查询会议记录与会议产物(纪要/逐字稿/妙记)、妙记搜索/上传/下载/编辑；基于 meeting_id、meeting_no、event_id、note_id、minute_token、vc-node-id 或妙记 URL 查询相关信息。预约会议、忙闲和会议室管理走 lark-calendar。实时发言、会议字幕及事件、会中互动、文档共享、录制控制和主持管理走 lark-meeting-realtime。 |
 | lark-meeting-realtime | [`doubao/skills/lark-meeting-realtime`](../../doubao/skills/lark-meeting-realtime/) | 飞书套件 | lark-meeting-realtime | 17 | 基于会议或关联录音的实时发言、聊天和共享内容回答问题；查询进行中的飞书会议，邀请参会人，发送会中文本/表情，管理会议聊天、倒计时、文档共享、录制、本人麦克风、主持操作及个人笔记。 |
 | lark-okr | [`doubao/skills/lark-okr`](../../doubao/skills/lark-okr/) | 飞书套件 | lark-okr | 27 | 飞书 OKR：管理目标与关键结果。查看和编辑 OKR 周期、目标、关键结果、对齐关系、量化指标和进展记录。当用户需要查看或创建 OKR、管理目标和关键结果、查看对齐关系时使用。不负责：待办任务管理（lark-task）、日程/会议安排（lark-calendar）、绩效评估 |
@@ -1114,7 +1115,7 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | parenting-expert | [`doubao/skills/parenting-expert`](../../doubao/skills/parenting-expert/) | 生活服务 | parenting-expert | 20 | 为家长提供 0-18 岁儿童养育、健康、发育、行为情绪、学习及亲子关系的循证支持。用户咨询孩子、宝宝或家长养育困境时调用；危机与医疗问题优先提供安全指引。 |
 | patent-draft-review | [`doubao/skills/patent-draft-review`](../../doubao/skills/patent-draft-review/) | 法律与合规 | patent-draft-review | 1 | Use when the user asks to review, draft, revise, or finalize Chinese patent application materials from a disclosure, patent draft, drawings, docx attachment, or engineering constraints; triggers include 交底书核查, 权利要求撰写,... |
 | patient-education-review | [`doubao/skills/patient-education-review`](../../doubao/skills/patient-education-review/) | 医疗医药 | patient-education-review | 32 | 审核患教文章、用药指导和疾病科普等内容，完成严重问题、科学性、出版规范、语言风格、医学逻辑、参考文献六维度审核及数据一致性核验，以Word原生批注、高亮和审核结论表交付，不代替发布决策。 |
-| pdf | [`doubao/skills/pdf`](../../doubao/skills/pdf/) | 办公文档 | pdf | 11 | 用于处理所有 PDF 相关任务，包括读取、创建、编辑、转换、内容提取、页面处理、表单填写和扫描件解析。用户提供、提及或要求生成 PDF 时使用。 |
+| pdf | [`doubao/skills/pdf`](../../doubao/skills/pdf/) | 办公文档 | pdf | 11 | Use for any PDF tasks, including reading, creating, editing and converting PDFs. |
 | pdf-processing | [`doubao/skills/pdf-processing`](../../doubao/skills/pdf-processing/) | 办公文档 | pdf-processing | 8 | Inspect, extract, OCR, create, merge, split, reorder, rotate, annotate, fill, redact, compress, secure, and verify PDF documents while preserving source files and visual fidelity. Use when working with one or more .pd... |
 | peer-benchmarking | [`doubao/skills/peer-benchmarking`](../../doubao/skills/peer-benchmarking/) | 财务、会计与税务 | peer-benchmarking | 2 | 选择可比企业并对关键财务指标进行同业基准比较，解释差异、异常和业务含义。 |
 | performance-review-builder | [`doubao/skills/performance-review-builder`](../../doubao/skills/performance-review-builder/) | 人力资源 | performance-review-builder | 9 | 把散落的周报、项目文档与数据记录，整理成结构清晰、数字可溯源的述职报告与绩效汇报材料。当用户提到述职、述职报告、半年总结、年终总结、绩效汇报、H1/H2 汇报、晋升答辩、转正述职、季度复盘，或要求把工作记录整理成汇报材料时使用。不适用于文档翻译、与个人工作成果无关的写作、替他人代写述职。 |
@@ -1263,10 +1264,11 @@ lark-* 系列技能，覆盖文档、表格、多维表、日历、 IM、邮件�
 | welding-qualification | [`doubao/skills/welding-qualification`](../../doubao/skills/welding-qualification/) | 硬件、制造与工程 | welding-qualification | 3 | Skill for welding procedure development and qualification per AWS and ASME codes |
 | wind-energy-engineer | [`doubao/skills/wind-energy-engineer`](../../doubao/skills/wind-energy-engineer/) | 硬件、制造与工程 | wind-energy-engineer | 3 | Review supplied wind-resource, power-curve, loss, and uncertainty data to produce a traceable AEP and P50/P90 engineering memo. |
 | wood-model-maker | [`doubao/skills/wood-model-maker`](../../doubao/skills/wood-model-maker/) | 硬件、制造与工程 | wood-model-maker | 5 | 以木模型制作专业视角规划材料、放样、加工、装配和表面处理，支持模型质量与可制造性检查。 |
-| word | [`doubao/skills/word`](../../doubao/skills/word/) | 办公文档 | word | 88 | Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。 |
+| word | [`doubao/skills/word`](../../doubao/skills/word/) | 办公文档 | word | 77 | Office Word 的阅读、新建、修改，以及通过图片生成Word。不处理 飞书/豆包在线文档、PDF文件。党政公文、正式文书、商务与项目合同、专利司法等专业领域文书写作或有格式排版要求的写作使用此技能。有多人协同编辑需求走lark-doc。 |
 | word-document-processing | [`doubao/skills/word-document-processing`](../../doubao/skills/word-document-processing/) | 办公文档 | word-document-processing | 3 | 用于本地 Word DOC、DOCX 或 WPS 文件需要读取、转换、OCR、版式敏感编辑或交付前结构复核，且通用 lark-doc 流程需要 Office Word 专项规则的场景。在线文档、纯内容写作或简单摘要不使用。 |
 | work-sampling-analyzer | [`doubao/skills/work-sampling-analyzer`](../../doubao/skills/work-sampling-analyzer/) | 硬件、制造与工程 | work-sampling-analyzer | 3 | Work sampling analysis skill for activity distribution and utilization studies. |
 | workbench-creator | [`doubao/skills/workbench-creator`](../../doubao/skills/workbench-creator/) | 工具与平台 | workbench-creator | 5 | 当用户需要查找、创建、定制、修改、分享或导出豆包工作台，接收工作台分享链接，或调试工作台、提审、查询版本与审核状态时使用。支持根据业务需求搭建工作台，调整已有工作台的页面、模块、内容、布局和交互，配置推荐、导航、预装插件与技能，并接入业务服务。例如“帮我做个团队工作台”“定制一个销售工作台”“调整一下工作台的导航栏”“帮我发布工作台”。 |
+| workbench-keyword | [`doubao/skills/workbench-keyword`](../../doubao/skills/workbench-keyword/) | 其他 | workbench-keyword | 2 | 整条消息是口令「豆包豆包，我想要xxx」时用，xxx 是什么都算；没有「豆包豆包」的不用 |
 | workflow-automation | [`doubao/skills/workflow-automation`](../../doubao/skills/workflow-automation/) | 工具与平台 | workflow-automation | 2 | Workflow creation, execution, and template management with agent coordination. Use when automating processes or orchestrating reusable multi-step tasks. Skip simple single-step tasks. |
 | xyq-toolkit | [`doubao/skills/xyq-toolkit`](../../doubao/skills/xyq-toolkit/) | 视频与影像创作 | xyq-toolkit | 22 | 使用小云雀 pippit-tool-cli 上传本地素材或通过 URL 导入素材，生成或编辑图片、生成视频、超分和擦字幕，查询结果并交付媒体；操作小云雀个人或团队 Canvas 画布、节点、布局、连线、角色/场景、生成提示词、3D 导演台与多轨草稿；查询积分及管理授权。用户提到小云雀、xyq 并需要这些操作时使用。 |
 | z-appliance-buy | [`doubao/skills/z-appliance-buy`](../../doubao/skills/z-appliance-buy/) | 生活服务 | z-appliance-buy | 4 | 当用户买家电、参数看不懂、怕踩坑时使用。输入品类与预算即得选购指南。 |

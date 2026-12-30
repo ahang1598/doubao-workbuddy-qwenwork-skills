@@ -43,7 +43,7 @@
 2. **不要对已合并区域重复 merge**：对已合并的区域再次调用 merge 会报错或产生不可预期结果。
 3. **仅变更合并范围时拆合并**：范围不变时保留原合并区，内容写左上角，样式按第 4 项设置；确需改变范围时才 `unmerge` → 调整内容 / 布局 → `merge`，不为新增结果列扩并原区或覆盖已有值 / 公式。
 4. **对合并区域设置样式**：只对完整 range 设置一次 `cell_styles`（写在左上角单元格），其余位置用 `{}` 占位。
-5. **新增合并时数据保护**：合并前确认目标区域只有左上角有数据，其余单元格为空，否则合并会导致非左上角的数据丢失。
+5. **新增合并时数据保护**：**合并仅限明确指定的分组/标识列**（不得顺带合并数值/明细列）；合并前确认目标区域只有左上角有数据，其余单元格为空，否则合并会导致非左上角的数据丢失。
 6. **批量取消合并一次调用即可**：当一个范围（整列 `A:A`、整行 `3:3`、矩形 `A1:D100`）内存在多个合并区域，直接调一次 `+cells-unmerge` 传入这个大范围，会一次性取消该范围内所有合并区域；**不要**为每个合并区域单独调用 unmerge，也不要用 `+batch-update` 拆成多次 unmerge。
 
 **⚠️ 多区域合并不要逐个调用**：对**多个**不同区域执行 `+cells-merge` 时，写成一份 `+styles-put --styles` 的 `cell_merges` 一次交付（合并与样式 / 行高列宽 / 冻结同属一份声明式规格，见 `references/lark-sheets-styles-put.md`）；只有当合并夹在**跨类型、有顺序依赖**的操作链里（如插列 → 合并 → 写表头）才用 `+batch-update`（fail-fast，失败处置与入参格式见 `references/lark-sheets-batch-update.md`）。行高列宽同理**不需要** `+batch-update`：多行 / 多列不同尺寸直接用 `+rows-resize --heights` / `+cols-resize --widths` 的 map 形态，一次调用完成。
@@ -72,25 +72,9 @@
    - 简单场景（货币、千分位、单位前缀）：新增辅助列，用公式提取数值（如 `=VALUE(SUBSTITUTE(SUBSTITUTE(A2,"¥",""),",",""))`），再用 `+range-sort` 按辅助列原子排序；排完可按需删除辅助列。
    - 复杂场景（多段表达式、中文单位、混合格式）：先写辅助数值列，再用 `+range-sort`；无法可靠提取时保留原顺序并说明，禁止整块覆盖回写。
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+cells-clear` | high-risk-write | 单元格 |
-| `+cells-merge` | write | 单元格 |
-| `+cells-unmerge` | write | 单元格 |
-| `+rows-resize` | write | 工作表 |
-| `+cols-resize` | write | 工作表 |
-| `+range-move` | write | 区域 |
-| `+range-copy` | write | 区域 |
-| `+range-fill` | write | 区域 |
-| `+range-sort` | write | 区域 |
-
 ## Flags
 
-### `+cells-clear`
-
-_公共四件套 · 系统：`--yes`、`--dry-run`_
+### `+cells-clear`（high-risk）
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -99,8 +83,6 @@ _公共四件套 · 系统：`--yes`、`--dry-run`_
 
 ### `+cells-merge`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 待合并 / 取消合并的范围（A1 格式） |
@@ -108,37 +90,29 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+cells-unmerge`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 待合并 / 取消合并的范围（A1 格式） |
 
 ### `+rows-resize`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--height` | int | xor | 统一行高（像素，例：30 / 40 / 60；不是磅/points），配 `--range` 使用。传了 `--height` 就是像素模式，可以省略 `--type`；显式 `--type pixel` 也行（等价）。多行不同高用 `--heights` |
-| `--heights` | string + File + Stdin（复合 JSON） | xor | 差异化行高：map 的键是单行/列或闭区间，值为整数像素或"auto" / "standard"；也接受配合连续 --range 的等长尺寸列表、或逐项带坐标的尺寸列表。map 与 --range 同给时必须完整覆盖相同范围。与 --height / --type 互斥；每批最多 100 项，失败后先回读再重发。单位为像素 |
+| `--heights` | json(@/-) | xor | 差异化行高：map 的键是单行/列或闭区间，值为整数像素或"auto" / "standard"；也接受配合连续 --range 的等长尺寸列表、或逐项带坐标的尺寸列表。map 与 --range 同给时必须完整覆盖相同范围。与 --height / --type 互斥；每批最多 100 项，失败后先回读再重发。单位为像素 |
 | `--type` | string | xor | 尺寸方式 enum：`pixel`（需配 `--height`）/ `standard`（重置为默认行高）/ `auto`（自动适应内容）。常规写法直接给 `--height` 即可省略本 flag；`--type standard` / `--type auto` 不能与 `--height` 同时给（可选值：`pixel` / `standard` / `auto`） |
 | `--range` | string | xor | 行闭区间（1-based，如 2:10 或 5）。统一尺寸或按顺序的尺寸列表必填；map 形态可省略，同给时必须完整覆盖相同范围 |
 
 ### `+cols-resize`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--width` | int | xor | 统一列宽（像素，例：80 / 120 / 200；不是 Excel 字符单位），配 `--range` 使用。传了 `--width` 就是像素模式，可以省略 `--type`；显式 `--type pixel` 也行（等价）。多列不同宽用 `--widths` |
-| `--widths` | string + File + Stdin（复合 JSON） | xor | 差异化列宽：map 的键是单行/列或闭区间，值为整数像素或"standard"；也接受配合连续 --range 的等长尺寸列表、或逐项带坐标的尺寸列表。map 与 --range 同给时必须完整覆盖相同范围。与 --width / --type 互斥；每批最多 100 项，失败后先回读再重发。单位为像素，列宽不得低于 20px，不是 Excel 字符单位 |
+| `--widths` | json(@/-) | xor | 差异化列宽：map 的键是单行/列或闭区间，值为整数像素或"standard"；也接受配合连续 --range 的等长尺寸列表、或逐项带坐标的尺寸列表。map 与 --range 同给时必须完整覆盖相同范围。与 --width / --type 互斥；每批最多 100 项，失败后先回读再重发。单位为像素，列宽不得低于 20px，不是 Excel 字符单位 |
 | `--type` | string | xor | 尺寸方式 enum：`pixel`（需配 `--width`）/ `standard`（重置为默认列宽）。常规写法直接给 `--width` 即可省略本 flag；`--type standard` 不能与 `--width` 同时给（可选值：`pixel` / `standard`） |
 | `--range` | string | xor | 列闭区间（列字母，如 A:E 或 C）。统一尺寸或按顺序的尺寸列表必填；map 形态可省略，同给时必须完整覆盖相同范围 |
 
 ### `+range-move`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -148,18 +122,13 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+range-copy`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--source-range` | string | required | 源 A1 范围 |
-| `--target-sheet-id` | string | optional | 目标子表 id；省略时同源 sheet |
-| `--target-range` | string | required | 目标 A1 范围（传起点 cell 即可，按源尺寸自动推断） |
 | `--paste-type` | string | optional | 粘贴内容（仅 `+range-copy`）（可选值：`values` / `formulas` / `formats` / `all`）（默认 `all`） |
 
-### `+range-fill`
+_同 `+range-move`：`--source-range`、`--target-sheet-id`、`--target-range`_
 
-_公共四件套 · 系统：`--dry-run`_
+### `+range-fill`
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -169,17 +138,15 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+range-sort`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 排序范围（A1 格式；含或不含表头由 `--has-header` 决定） |
-| `--sort-keys` | string + File + Stdin（复合 JSON） | required | JSON 数组：`[{"column":"<列字母>","ascending":<bool>}, ...]` |
+| `--sort-keys` | json(@/-) | required | JSON 数组：`[{"column":"<列字母>","ascending":<bool>}, ...]` |
 | `--has-header` | bool | optional | 第一行是表头不参与排序，默认 false |
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+rows-resize` `--heights`
 
@@ -202,8 +169,6 @@ _排序条件列表（仅 sort 操作）_
 ## Examples
 
 > ⚠️ 本 reference 派生的 shortcut 跨 3 个分组：`+rows-resize` / `+cols-resize` → 工作表，`+cells-*` → 单元格，`+range-*` → 区域。这里统一从区域操作视角讲解。
-
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR）。
 
 ### `+cells-clear`
 
@@ -286,9 +251,8 @@ lark-cli sheets +range-fill --url "..." --sheet-id "$SID" --source-range "A1:A2"
 lark-cli sheets +range-sort --url "..." --sheet-id "$SID" --range "A1:E100" --has-header --sort-keys '[{"column":"C","ascending":false}]'
 ```
 
-### Validate / DryRun / Execute 约束
+### 校验约束
 
-- `Validate`：XOR 公共四件套；`+cells-clear` 强制 `--yes` 或 `--dry-run`；`+range-*` 校验源 / 目标 range 在同一 spreadsheet；`+range-sort` 的 `--sort-keys` 必须合法 JSON 数组且 col 都在 `--range` 内；`+rows-resize` / `+cols-resize` 两种形态二选一——统一形态必须给 `--range` 且至少给 `--height`/`--width` 或 `--type` 之一（`--type standard`/`auto` 不能与像素 flag 同给，`--type pixel` 共存 OK），map 形态（`--heights`/`--widths`）不能与 `--height`/`--width`/`--type` 混用，额外的 `--range` 必须与 map 完整覆盖同一范围，map 键必须与命令维度一致（行数字 / 列字母）、不得重复，值为正整数像素或模式字符串；列宽 < 20px 拒绝（疑似 Excel 字符单位）；`+cols-resize` 不接受 `auto`（列宽不支持自适应）。map 形态在 `+batch-update` 子操作里不可用（它本身就是批量提交）。
-- `DryRun`：所有写操作输出"将要 PATCH 的 range + 受影响 cell 数估算"。
+- `+range-*` 源/目标 range 须在同一 spreadsheet；`+range-sort` 的 `--sort-keys` 各 col 须在 `--range` 内；`+rows-resize` / `+cols-resize` 统一形态（`--range` + `--height`/`--width` 或 `--type`；`standard`/`auto` 禁与像素同传）与 map 形态（`--heights`/`--widths`，键须与维度一致且不重复、不可嵌入 `+batch-update`）二选一；列宽 `< 20px` 拒绝（防误传 Excel 字符宽），`+cols-resize` 不接受 `auto`。
 
-===== 全文完（共 294 行）=====
+===== 全文完（共 258 行）=====

@@ -52,7 +52,7 @@ App命令为 `lark-cli base +app-* / +workspace-*`，参数/枚举/基础示例�
 
 ## 定位与数据读取
 
-- /app/链接url-resolve复用真实App/Workspace/Page，无全局app-list，仅已知Workspace列type=baseapp。
+- BaseApp 链接用 `+url-resolve` 获取 App、Workspace 和 Page 坐标。若 `+app-get` 报 `91402 NOTEXIST`，先[核对是否为妙搭](../../SKILL.md#区分-baseapp-和妙搭)。没有全局 app-list，仅已知 Workspace 时列 type=baseapp。
 - Page空名表示无权限，停止该页读写；unsupported只认列表摘要，不get/get-data/update。
 - 图表Base取本组件data_config.base_token，AI取ai_config.data_sources[0].base_token，不任取ref；非图表有chart_token不代表可取数。
 - list/view/text/button/容器不套图表取数，列表/视图按配置真实来源读效果，配置/计算/运行/渲染分证。

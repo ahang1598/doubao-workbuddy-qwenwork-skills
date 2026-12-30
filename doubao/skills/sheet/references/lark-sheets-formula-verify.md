@@ -30,17 +30,11 @@
 | 把 `partial` 当全量健康 | `partial` 仅表示**已扫描部分**无错误，剩余区域未知；缩小 ranges 或按 sheet 拆分，直到本次普通公式范围全部 success。 |
 | 编译失败 vs 运行时错误 | 同一份报告里 `compile_errors[]` 与 `error_summary` 并存。语义层先解决 `compile_errors[]`、再定位运行时错误。 |
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+formula-verify` | read | 工作簿 |
-
 ## Flags
 
 ### `+formula-verify`
 
-_公共四件套_
+_无 `--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -56,4 +50,4 @@ lark-cli sheets +formula-verify --url "https://example.feishu.cn/sheets/shtXXX" 
   --sheet-name "汇总" --range "A1:Z200"
 ```
 
-===== 全文完（共 59 行）=====
+===== 全文完（共 53 行）=====

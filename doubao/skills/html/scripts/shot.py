@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """
-HTML 快速语法检查、控制台报错查找与 Playwright 交互测试工具（适配豆包云电脑 Linux 容器与本地 Mac / Windows）。
+Fast HTML syntax check, console error inspection, and Playwright interaction testing tool (works in Linux cloud containers and local Mac / Windows).
 
-一、命令行快速用法：
-  1. 语法与运行时报错快检（内联 JS 语法 + HTML 标签闭合 + 控制台报错 + 裂图）：
+1. Command-line quick usage:
+  1) Syntax & runtime error check (inline JS syntax + HTML tag closure + console errors + broken images):
      python3 <SKILL_DIR>/scripts/shot.py page.html
 
-  2. 页面加载后执行一段 JS 验证状态或返回值：
+  2) Evaluate a JS expression or statement after page load:
      python3 <SKILL_DIR>/scripts/shot.py page.html --eval "document.title"
 
-  3. 快检并输出截图（传 1 个路径存桌面图，传 2 个路径存桌面+手机图）：
+  3) Check and save screenshots (1 path = desktop screenshot, 2 paths = desktop + mobile screenshots):
      python3 <SKILL_DIR>/scripts/shot.py page.html ./desk.png [./mob.png]
 
-二、Python 交互测试用法（复杂交互 / 游戏 / 多状态验证，直接复用预配置的 Playwright）：
-  通过 PYTHONPATH=<SKILL_DIR>/scripts 导入本模块：
-  - 导入 `shot` 时会自动为 Playwright Chromium 的 `launch()` 打补丁，自动寻路云电脑
-    `/usr/local/bin/chromium` 并注入 `--no-sandbox --disable-gpu` 及防弹窗参数，
-    无需再执行 `which` / `find` 探测浏览器环境。
-  - 使用 `open_page()` 上下文管理器可直接获得绑定好错误收集器的原生 Playwright `Page`：
+2. Python interactive testing usage (for complex interactions / games / multi-state checks, reusing pre-configured Playwright):
+  Import this module via PYTHONPATH=<SKILL_DIR>/scripts:
+  - Importing `shot` automatically patches Playwright Chromium's `launch()` to locate `/usr/local/bin/chromium`
+    in cloud containers and inject `--no-sandbox --disable-gpu` and anti-popup flags, so you do not need to run
+    `which` / `find` to probe browser paths.
+  - Use the `open_page()` context manager to get a native Playwright `Page` with error collectors attached:
 
      PYTHONPATH=<SKILL_DIR>/scripts python3 - <<'PY'
      from shot import open_page
@@ -25,8 +25,8 @@ HTML 快速语法检查、控制台报错查找与 Playwright 交互测试工具
      with open_page("page.html", width=1440, height=900) as pg:
          pg.click("#startBtn")
          pg.wait_for_timeout(300)
-         print("errors:", pg.errors)      # list[str]：自动捕获的 pageerror + console.error 文本
-         # pg.console_errors / pg.page_errors 为带行列号的 list[dict]
+         print("errors:", pg.errors)      # list[str]: captured pageerror + console.error messages
+         # pg.console_errors / pg.page_errors provide list[dict] with line/column numbers
      PY
 """
 
@@ -50,7 +50,7 @@ import time
 from urllib.parse import unquote, urlparse
 import urllib.request
 
-# Windows 本地 stdout 按 cp936 编码，回显源码含非 GBK 字符时防 UnicodeEncodeError 崩溃
+# Configure stdout/stderr with errors='replace' on Windows cp936 to prevent UnicodeEncodeError
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         try:
@@ -58,10 +58,10 @@ for _stream in (sys.stdout, sys.stderr):
         except Exception:
             pass
 
-# 关闭 Chrome 首次运行、组件更新与系统钥匙串访问，避免：
-# 1) macOS 弹出「想要访问钥匙串中的 Chrome Safe Storage」授权框
-# 2) macOS TCC 弹出「已阻止修改 Mac 上的 App」拦截框
-# 3) 容器内 crashpad / dbus / shm 挂起
+# Disable Chrome first-run, component updates, and system keychain access to prevent:
+# 1) macOS Keychain authorization popups
+# 2) macOS TCC app-modification popups
+# 3) Container crashpad / dbus / shm hangs
 _CHROME_QUIET_FLAGS = [
     "--disable-background-networking",
     "--disable-component-update",
@@ -82,7 +82,7 @@ _CONTAINER_SAFE_FLAGS = [
 
 
 def _system_browser_candidates():
-    """跨平台常见系统浏览器路径（按优先级排序）。"""
+    """Common cross-platform system browser executable paths (ordered by priority)."""
     sysname = platform.system()
     paths = []
     if sysname == "Darwin":
@@ -135,7 +135,7 @@ def _system_browser_candidates():
 
 
 def _find_chromium_fallback():
-    """在云电脑预装目录、Playwright 缓存与系统路径中寻找可用 Chromium。"""
+    """Locate an available Chromium binary in preinstalled container paths, Playwright cache, or system paths."""
     candidates = []
     for p in ("/usr/local/bin/chromium", "/usr/local/bin/chromium-browser", "/opt/browser/chrome"):
         if os.path.exists(p) and os.access(p, os.X_OK):
@@ -168,8 +168,8 @@ try:
 
     HAVE_PLAYWRIGHT = True
 
-    # 仅对 Chromium 的 BrowserType.launch 打补丁（不影响 firefox / webkit）：
-    # 注意 _impl 层参数名为驼峰 `executablePath`（而非公开 API 的 `executable_path`）。
+    # Patch BrowserType.launch for Chromium only (leaving firefox / webkit untouched):
+    # Note that the _impl layer parameter name is camelCase `executablePath`.
     if not getattr(_PWBrowserType, "_shot_patched", False):
         _orig_pw_launch = _PWBrowserType.launch
 
@@ -185,7 +185,7 @@ try:
             try:
                 return await _orig_pw_launch(self, **kwargs)
             except Exception:
-                # 仅在调用方未显式指定 executablePath / channel 时回退到系统/预装 Chromium
+                # Fall back to system/preinstalled Chromium only when caller did not specify executablePath / channel
                 if not kwargs.get("executablePath") and not kwargs.get("channel"):
                     fb = _find_chromium_fallback()
                     if fb:
@@ -201,7 +201,7 @@ except Exception:
 
 
 def _file_uri_to_local_path_str(uri_or_path: str, *, is_windows: bool = (os.name == "nt")) -> str:
-    """将本地路径或 file:// URI 转为本地文件系统路径字符串（兼容 Windows 盘符与 UNC 路径）。"""
+    """Convert a local path or file:// URI to a local filesystem path string (compatible with Windows drive letters and UNC paths)."""
     if not uri_or_path.startswith("file://"):
         return uri_or_path
     u = urlparse(uri_or_path)
@@ -217,7 +217,7 @@ def _file_uri_to_local_path_str(uri_or_path: str, *, is_windows: bool = (os.name
 
 
 def _local_path(src: str):
-    """若 src 是本地文件（或 file:// 本地路径），返回 Path；若是 http(s) 返回 None。"""
+    """Return a Path if src is a local file (or local file:// URI); return None for http(s) URLs."""
     if src.startswith(("http://", "https://")):
         return None
     return Path(_file_uri_to_local_path_str(src)).expanduser()
@@ -229,22 +229,22 @@ def to_url(src: str) -> str:
     if src.startswith("file://"):
         p = _local_path(src)
         if p is not None and not p.exists():
-            raise FileNotFoundError(f"文件不存在：{src} (resolved: {p})")
+            raise FileNotFoundError(f"File not found: {src} (resolved: {p})")
         return src
     p = Path(src).expanduser().resolve()
     if not p.exists():
-        raise FileNotFoundError(f"文件不存在：{src} (resolved: {p})")
+        raise FileNotFoundError(f"File not found: {src} (resolved: {p})")
     return p.as_uri()
 
 
 def parse_size(s: str):
     m = re.fullmatch(r"(\d+)x(\d+)", s.strip().lower())
     if not m:
-        raise ValueError(f"尺寸格式应为 WxH（如 1440x900），收到：{s}")
+        raise ValueError(f"Size format must be WxH (e.g. 1440x900), got: {s}")
     return int(m.group(1)), int(m.group(2))
 
 
-# ==================== 1. 静态检查：HTML 标记完整性 + 内联 JS 语法 ====================
+# ==================== 1. Static Check: HTML Markup Integrity + Inline JS Syntax ====================
 
 class _SourceTags(HTMLParser):
     _RAW = {"script", "style", "textarea", "title", "xmp", "iframe", "noembed", "noframes", "plaintext"}
@@ -316,7 +316,7 @@ def _mark_token(line: str, col: int):
 
 
 class _MarkupIntegrity(HTMLParser):
-    """检测浏览器不报错但会静默吞掉 DOM 的三类致命 HTML 标记错误。"""
+    """Detect critical HTML markup errors that browsers silently swallow without throwing console errors."""
     _RAW = {"script", "style", "textarea", "title", "xmp", "iframe", "noembed", "noframes"}
     _INERT = _SourceTags._INERT
     _VOID = _SourceTags._VOID
@@ -477,7 +477,7 @@ process.stdout.write(JSON.stringify({ count: items.length, errors }));
 
 
 def check_static_source(src_path: str) -> dict:
-    """对本地 HTML 文件执行静态标记完整性检查与内联 JS 语法校验。"""
+    """Run static HTML markup integrity checks and inline JS syntax validation on a local HTML file."""
     out = {
         "scriptCount": 0,
         "scriptCheckStatus": "not_applicable",
@@ -490,13 +490,13 @@ def check_static_source(src_path: str) -> dict:
     text = p.read_text(encoding="utf-8", errors="replace")
     lines = text.split("\n")
 
-    # 1. HTML 标记完整性
+    # 1. HTML markup integrity
     try:
         out["markupIntegrity"] = _MarkupIntegrity(text).hits
     except Exception:
         pass
 
-    # 2. 内联 JS 语法
+    # 2. Inline JS syntax
     try:
         scripts = _inline_javascript(text)
     except Exception:
@@ -547,7 +547,7 @@ def check_static_source(src_path: str) -> dict:
     return out
 
 
-# ==================== 2. CDP 截图与分片（零 Pillow 依赖，防 4000px 超限） ====================
+# ==================== 2. CDP Screenshot & Slicing (zero Pillow dependency, prevents 4000px limit) ====================
 
 def _plan_slices(page_h: int, scale: float, slice_out_h: int):
     step_css = max(1, int(slice_out_h / scale))
@@ -582,7 +582,7 @@ def _capture_with_clip(
     out_w = max(1, round(page_w * scale))
     out_h = max(1, round(page_h * scale))
 
-    # Chromium 整张位图硬上限约 30000px，超出时整页主图直接跳过，只出分片
+    # Chromium full-page bitmap hard limit is ~30000px; skip full-page capture and emit slices only when exceeded
     main_ok = False
     main_err = None
     if out_h <= 30000:
@@ -626,10 +626,10 @@ def _capture_with_clip(
             break
 
     if not main_ok and not result["slices"]:
-        raise RuntimeError(f"截图失败：{main_err}")
+        raise RuntimeError(f"Screenshot failed: {main_err}")
 
-    # 若主图高度超过 Read 单边硬上限（4000px）且分片已成功生成，
-    # 不向模型暴露超限主图路径（避免模型 Read 主图触发 oversized image filtered）
+    # When full-page height exceeds Read single-side limit (4000px) and slices succeeded,
+    # omit the oversized main path so reading slices does not trigger oversized-image errors
     if over_h and result["slices"]:
         result["oversizedFullPath"] = result["path"]
         result["path"] = None
@@ -646,7 +646,7 @@ def _page_content_size(send, evaluate, viewport):
             page_h = max(h, int(sz[1] or h))
     except Exception:
         pass
-    # 不在此处截断 30000px：保留真实文档高度供 _plan_slices 完整切片
+    # Preserve full document height here so _plan_slices can slice the entire page
     return page_w, page_h
 
 
@@ -715,7 +715,7 @@ def _capture_playwright_page(
             pass
 
 
-# ==================== 3. 页面内轻量探针（仅查裂图与页面尺寸，零主观视觉规则） ====================
+# ==================== 3. In-Page Lightweight Probe (broken images & document dimensions only) ====================
 
 _LIGHT_DOM_PROBE = r"""
 () => {
@@ -747,7 +747,7 @@ _LIGHT_DOM_PROBE = r"""
 """
 
 
-# ==================== 4. Python 交互测试接口：with open_page(...) as pg ====================
+# ==================== 4. Python Interactive Testing API: with open_page(...) as pg ====================
 
 @contextmanager
 def _open_context_page(
@@ -833,18 +833,18 @@ def _open_context_page(
             is_timeout = "Timeout" in type(exc).__name__ or "Timeout" in msg
             if is_timeout and pg.url and pg.url != "about:blank":
                 pg.load_timed_out = True
-                # 若连 DOM 都没解析完（比如被挂死的外网同步 <script src> 阻塞），记为明确错误
+                # Record an explicit error if DOM parsing is blocked by a hanging synchronous <script src>
                 try:
                     rs = pg.evaluate("document.readyState")
                 except Exception:
                     rs = "loading"
                 if rs == "loading":
-                    pg.navigation_error = f"页面加载超时 ({nav_timeout}ms)，外部同步资源阻塞导致内联脚本未执行"
+                    pg.navigation_error = f"Page load timed out ({nav_timeout}ms); blocked by external synchronous resources before inline scripts could run"
                     pg.errors.append(pg.navigation_error)
                     if not allow_load_timeout:
                         raise RuntimeError(pg.navigation_error) from exc
             else:
-                pg.navigation_error = f"导航失败: {msg.splitlines()[0][:240]}"
+                pg.navigation_error = f"Navigation failed: {msg.splitlines()[0][:240]}"
                 pg.errors.append(pg.navigation_error)
                 if not allow_load_timeout:
                     raise
@@ -872,9 +872,9 @@ def open_page(
     timeout_ms: int = 15000,
     **context_kwargs,
 ):
-    """打开本地 HTML 或 URL 并返回原生 Playwright Page 对象（已挂载 pg.errors 与 pg.shot()）。"""
+    """Open a local HTML file or URL and return a native Playwright Page object (with pg.errors and pg.shot() attached)."""
     if not HAVE_PLAYWRIGHT:
-        raise RuntimeError("当前环境未安装 Python playwright；请直接使用 CLI 模式运行 shot.py（会自动降级到系统 Chrome CDP）。")
+        raise RuntimeError("Python playwright is not installed in this environment; run shot.py in CLI mode (which falls back to system Chrome CDP automatically).")
     url = to_url(src)
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -901,7 +901,7 @@ def open_page(
                 pass
 
 
-# ==================== 5. 纯标准库 CDP 兜底（无 Playwright 的本地 Mac / Win 环境） ====================
+# ==================== 5. Standard-Library CDP Fallback (for local Mac / Win without Playwright) ====================
 
 def _pick_free_port():
     with socket.socket() as s:
@@ -923,11 +923,11 @@ def _cdp_wait_target(port: int, timeout: float = 8.0):
         except Exception as e:
             last_err = str(e)
         time.sleep(0.15)
-    raise RuntimeError(f"等待 Chrome DevTools 端点超时 ({timeout}s): {last_err}")
+    raise RuntimeError(f"Timed out waiting for Chrome DevTools endpoint ({timeout}s): {last_err}")
 
 
 class _WSClient:
-    """纯标准库 WebSocket 客户端（支持分帧重组、控制帧穿插、半帧超时保护与绝对截止时间）。"""
+    """Standard-library WebSocket client (supports fragmented frames, control frames, partial-frame timeout protection, and deadlines)."""
 
     def __init__(self, url: str):
         self.url = url
@@ -957,7 +957,7 @@ class _WSClient:
         while b"\r\n\r\n" not in resp:
             chunk = self.sock.recv(4096)
             if not chunk:
-                raise RuntimeError("WebSocket 握手断开")
+                raise RuntimeError("WebSocket handshake disconnected")
             resp += chunk
         self._buf = resp[resp.index(b"\r\n\r\n") + 4 :]
         return self
@@ -985,7 +985,7 @@ class _WSClient:
         self.sock.sendall(bytes(header) + masked)
 
     def _ensure_bytes(self, n: int, deadline: float):
-        """确保 self._buf 至少有 n 字节；在完整帧到齐前不从 _buf 消费，防止半帧超时破坏帧边界。"""
+        """Ensure self._buf has at least n bytes without consuming partial frames on timeout."""
         while len(self._buf) < n:
             rem = deadline - time.monotonic()
             if rem <= 0:
@@ -993,11 +993,11 @@ class _WSClient:
             self.sock.settimeout(rem)
             chunk = self.sock.recv(max(4096, n - len(self._buf)))
             if not chunk:
-                raise RuntimeError("WebSocket 读取断开")
+                raise RuntimeError("WebSocket read disconnected")
             self._buf += chunk
 
     def _recv_one_frame(self, deadline: float):
-        """读取单个 WebSocket 帧（原子消费 _buf，半帧超时时不丢失已读字节）。"""
+        """Read a single WebSocket frame atomically from _buf."""
         self._ensure_bytes(2, deadline)
         b0, b1 = self._buf[0], self._buf[1]
         fin = (b0 & 0x80) != 0
@@ -1027,7 +1027,7 @@ class _WSClient:
         return fin, opcode, payload
 
     def _recv_message(self, deadline: float) -> bytes:
-        """读取完整 WebSocket 消息（支持 FIN=0 分片与 continuation 帧重组，期间自动处理 ping/pong/close）。"""
+        """Read a complete WebSocket message (reassembling fragmented continuation frames and handling ping/pong/close)."""
         while True:
             fin, opcode, payload = self._recv_one_frame(deadline)
             if opcode == 0x9:  # ping -> pong
@@ -1036,7 +1036,7 @@ class _WSClient:
             if opcode == 0xA:  # pong -> ignore
                 continue
             if opcode == 0x8:  # close
-                raise RuntimeError("WebSocket 收到 close 帧")
+                raise RuntimeError("WebSocket received close frame")
             if opcode in (0x1, 0x2):
                 if fin and not self._frag_chunks:
                     return payload
@@ -1068,7 +1068,7 @@ class _WSClient:
                 continue
             if parsed.get("id") == req_id:
                 if "error" in parsed:
-                    raise RuntimeError(f"CDP {method} 报错: {parsed['error']}")
+                    raise RuntimeError(f"CDP {method} error: {parsed['error']}")
                 return parsed
             if "method" in parsed:
                 self._events.append(parsed)
@@ -1102,8 +1102,8 @@ def _run_cdp_view(
     w, h = viewport
     port = _pick_free_port()
     user_data_dir = tempfile.mkdtemp(prefix="shot_cdp_")
-    # 预置 Local State 跳过 Windows Chromium/Edge 153+ 新建配置时的空密码 LogonUser 探测，
-    # 防止本地密码账户累计产生 4625 登录失败事件触发 4740 账户锁定（crbug.com/541310282）
+    # Pre-populate Local State to skip Chromium/Edge 153+ blank-password LogonUser probes on Windows,
+    # preventing cumulative 4625 failed-logon events from triggering 4740 account lockouts (crbug.com/541310282)
     try:
         win_epoch_us = str((int(time.time()) + 11644473600 + 86400) * 1_000_000)
         with open(os.path.join(user_data_dir, "Local State"), "w", encoding="utf-8") as f:
@@ -1118,7 +1118,7 @@ def _run_cdp_view(
             )
     except OSError:
         pass
-    # stderr 重定向到 DEVNULL，防止浏览器或包装脚本输出大量日志填满管道导致死锁
+    # Redirect stderr to DEVNULL so verbose browser logs do not fill the pipe buffer
     proc = subprocess.Popen(
         [
             exec_path,
@@ -1182,7 +1182,7 @@ def _run_cdp_view(
                 "reason": reason,
             })
             if rtype.lower() == "document":
-                navigation_error = f"主文档加载失败: {reason} ({req_url})"
+                navigation_error = f"Main document failed to load: {reason} ({req_url})"
 
     try:
         ws_url = _cdp_wait_target(port, timeout=8.0)
@@ -1199,7 +1199,7 @@ def _run_cdp_view(
             nav_res = ws.call("Page.navigate", {"url": url})
             nav_err_text = (nav_res.get("result") or {}).get("errorText")
             if nav_err_text:
-                navigation_error = f"导航失败: {nav_err_text}"
+                navigation_error = f"Navigation failed: {nav_err_text}"
 
             deadline = time.monotonic() + 6.0
             got_load = False
@@ -1213,7 +1213,7 @@ def _run_cdp_view(
                     break
 
             time.sleep(0.5)
-            # 限制排空阶段的最大时长（0.3s）与最大事件数（200），防止高频定时器 console.log 导致死循环
+            # Cap drain phase duration (0.3s) and max events (200) to avoid infinite loops from high-frequency timers
             drain_deadline = time.monotonic() + 0.3
             drained = 0
             while time.monotonic() < drain_deadline and drained < 200:
@@ -1226,7 +1226,7 @@ def _run_cdp_view(
             probe_r = ws.call("Runtime.evaluate", {"expression": f"({_LIGHT_DOM_PROBE.strip()})()", "returnByValue": True}, timeout=10.0)
             probe = ((probe_r.get("result") or {}).get("result") or {}).get("value") or {}
             if not got_load and not navigation_error and probe.get("readyState") == "loading":
-                navigation_error = "页面加载超时 (6000ms)，外部同步资源阻塞导致内联脚本未执行"
+                navigation_error = "Page load timed out (6000ms); blocked by external synchronous resources before inline scripts could run"
 
             eval_res = None
             if eval_code:
@@ -1290,7 +1290,7 @@ def _run_cdp_view(
         shutil.rmtree(user_data_dir, ignore_errors=True)
 
 
-# ==================== 6. 主检查流程（Playwright 优先 + CDP 兜底 + 源码行号对齐） ====================
+# ==================== 6. Main Check Flow (Playwright first + CDP fallback + source line mapping) ====================
 
 def _annotate_console_errors_with_source(console_errors: list, src_path: str, page_url: str):
     p = _local_path(src_path)
@@ -1404,7 +1404,7 @@ def check_html(
             engine = "cdp_fallback"
             exec_path = _find_chromium_fallback()
             if not exec_path:
-                raise RuntimeError(f"Playwright 启动失败且未找到系统 Chrome/Chromium: {pw_err}")
+                raise RuntimeError(f"Playwright launch failed and no system Chrome/Chromium was found: {pw_err}")
             for vname, (vw, vh), vshot, _ in views_spec:
                 vrep = _run_cdp_view(
                     exec_path,
@@ -1422,7 +1422,7 @@ def check_html(
         engine = "cdp"
         exec_path = _find_chromium_fallback()
         if not exec_path:
-            raise RuntimeError("未安装 Playwright 且未找到系统 Chrome / Edge / Chromium 可执行文件")
+            raise RuntimeError("Neither Playwright nor a system Chrome / Edge / Chromium executable was found")
         for vname, (vw, vh), vshot, _ in views_spec:
             vrep = _run_cdp_view(
                 exec_path,
@@ -1576,13 +1576,13 @@ def main(argv=None):
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    ap.add_argument("src", help="本地 HTML 文件路径或 URL")
+    ap.add_argument("src", help="Local HTML file path or URL")
     ap.add_argument("shots", nargs="*", help=argparse.SUPPRESS)
-    ap.add_argument("--eval", dest="eval_code", default=None, help="页面加载后执行的 JS 表达式或语句")
-    ap.add_argument("--eval-file", dest="eval_file", default=None, help="从文件读取要执行的 JS 代码")
-    ap.add_argument("--only", choices=["desktop", "mobile", "both"], default=None, help="检查指定视口（desktop / mobile / both）")
-    ap.add_argument("--desktop", default="1440x900", help="桌面视口尺寸 WxH，默认 1440x900")
-    ap.add_argument("--mobile", default="390x844", help="手机视口尺寸 WxH，默认 390x844")
+    ap.add_argument("--eval", dest="eval_code", default=None, help="JS expression or statement to evaluate after page load")
+    ap.add_argument("--eval-file", dest="eval_file", default=None, help="Read JS code to evaluate from a file")
+    ap.add_argument("--only", choices=["desktop", "mobile", "both"], default=None, help="Viewport to check (desktop / mobile / both)")
+    ap.add_argument("--desktop", default="1440x900", help="Desktop viewport size WxH (default: 1440x900)")
+    ap.add_argument("--mobile", default="390x844", help="Mobile viewport size WxH (default: 390x844)")
     ap.add_argument("--shot", dest="shot_opt", help=argparse.SUPPRESS)
     ap.add_argument("--mobile-shot", dest="mobile_shot_opt", help=argparse.SUPPRESS)
     ap.add_argument("--outdir", help=argparse.SUPPRESS)
@@ -1591,7 +1591,7 @@ def main(argv=None):
     ap.add_argument("--format", choices=["jpg", "png"], default="jpg", help=argparse.SUPPRESS)
     ap.add_argument("--max-width", type=int, default=1000, help=argparse.SUPPRESS)
     ap.add_argument("--include", default=None, help=argparse.SUPPRESS)
-    ap.add_argument("--json", "--format-report", dest="json_out", nargs="?", const="json", default=None, help="输出完整 JSON 报告")
+    ap.add_argument("--json", "--format-report", dest="json_out", nargs="?", const="json", default=None, help="Output full JSON report")
 
     if hasattr(ap, "parse_intermixed_args"):
         args = ap.parse_intermixed_args(argv)

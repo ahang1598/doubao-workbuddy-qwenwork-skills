@@ -68,7 +68,7 @@ lark-cli drive +task_result --scenario import --ticket <TICKET>
 
 必须从服务端 xml-get 重新读取，禁止复用上一轮本地 XML、`slide_id`、`block_id` 或 `revision_id`；用户可能已手改，旧状态会覆盖新改动或报 3350001/3350002。首次写入前，读取并保留本次编辑所需范围的原稿 XML 及同次完整响应，用于定位对象和保留原有内容。单页任务可只读取目标页；涉及全稿内容或页序时读取整稿。
 
-文件保存在当前工作目录 `<CWD>` 下，命令用相对路径；每轮按任务区分文件名，后续回读另存，不能覆盖已有文件或基线。以下是读取整稿的 Bash 示例；Windows 按 [`windows-compat.md`](windows-compat.md) 使用 Python 保存响应和编排命令，保持 UTF-8 编码。
+文件保存在当前工作目录 `<CWD>` 下，命令用相对路径；每轮按任务区分文件名，后续回读另存，不能覆盖已有文件或基线。以下是读取整稿的 Bash 示例；仅无 `Bash` 的 Windows 按 [`windows-compat.md`](windows-compat.md) 用 Python 保存响应和编排命令，保持 UTF-8 编码。
 
 ```bash
 PRES="xml_presentation_id"

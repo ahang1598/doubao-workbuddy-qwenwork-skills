@@ -20,20 +20,9 @@
 - **不要与 SPARKLINE() 公式混淆**：飞书表格的 `SPARKLINE()` 公式函数已被禁用，迷你图只能通过 `+sparkline-create` 的对象方式创建
 - **胜负 / count 迷你图原生支持**：`config.type="win_loss"`——别因速查表没列就判"不支持"绕路
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+sparkline-list` | read | 对象 |
-| `+sparkline-create` | write | 对象 |
-| `+sparkline-update` | write | 对象 |
-| `+sparkline-delete` | high-risk-write | 对象 |
-
 ## Flags
 
 ### `+sparkline-list`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -41,24 +30,18 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+sparkline-create`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--properties` | string + File + Stdin（复合 JSON） | required | JSON：`{config（共享样式配置）, sparklines（迷你图数组）}`；完整字段结构跑 `--print-schema` |
+| `--properties` | json(@/-) | required | JSON：`{config（共享样式配置）, sparklines（迷你图数组）}`；完整字段结构跑 `--print-schema` |
 
 ### `+sparkline-update`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--group-id` | string | required | 目标组 id |
-| `--properties` | string + File + Stdin（复合 JSON） | required | JSON：`{config, sparklines}`；先 `+sparkline-list --group-id <id>` 回读再 patch；完整字段结构跑 `--print-schema` |
+| `--properties` | json(@/-) | required | JSON：`{config, sparklines}`；先 `+sparkline-list --group-id <id>` 回读再 patch；完整字段结构跑 `--print-schema` |
 
-### `+sparkline-delete`
-
-_公共四件套 · 系统：`--yes`、`--dry-run`_
+### `+sparkline-delete`（high-risk）
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -66,7 +49,7 @@ _公共四件套 · 系统：`--yes`、`--dry-run`_
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+sparkline-create` `--properties` / `+sparkline-update` `--properties`
 
@@ -78,7 +61,7 @@ _创建/更新/部分删除的迷你图属性_
 
 ## Examples
 
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR）。迷你图用 **两层 id** 管理——`group_id` 选组（一组同形态的迷你图共享类型 / 样式 / 数据源映射），`sparkline_id` 在组内选具体某一项。注意：不等同于已禁用的 `SPARKLINE()` 公式函数。
+迷你图用**两层 id** 管理——`group_id` 选组（一组同形态迷你图共享类型/样式/数据源映射），`sparkline_id` 选组内单项；不等同于已禁用的 `SPARKLINE()` 公式函数。
 
 > **何时需要先 `+sparkline-list`：**
 > - `+sparkline-update`：**总是**需要——拿到组内每一项的 `sparkline_id`，回填到 `properties.sparklines[i]`，server 用它做映射。
@@ -137,14 +120,9 @@ lark-cli sheets +sparkline-update --url "..." --sheet-id "$SID" --group-id "grpA
 lark-cli sheets +sparkline-delete --url "..." --sheet-id "$SID" --group-id "grpA" --yes
 ```
 
-### Validate / DryRun / Execute 约束
+### 校验约束
 
-- `Validate`：
-  - XOR 公共四件套；`+sparkline-update` / `+sparkline-delete` 必须 `--group-id`。
-  - **`+sparkline-update`**：当 `properties.sparklines` 非空时，每一项必须含 `sparkline_id`（CLI 预检，错误信息会指回 `+sparkline-list`，避免命中服务端的不可读拒绝）；只传 `properties.config`（config-only update）合法、不触发 sparkline_id 检查。
-  - **`+sparkline-delete`**：只接 `--group-id`（整组删除），**没有** `--properties`，无法删组内单项。
-  - `--properties`（仅 `+sparkline-create` / `+sparkline-update`）顶层只接 `config`（同组共享样式）和 `sparklines`（迷你图项数组）；`+sparkline-create` 要求每个 `sparklines[i]` 含 `position` 与 `source`（或 `source_range`，二选一）。
-  - `+sparkline-delete` 强制 `--yes` 或 `--dry-run`。
-- `DryRun`：写操作输出"将要 POST/PATCH/DELETE 的 sparkline group 请求模板"。
+- `+sparkline-update` 若 `properties.sparklines` 非空，每项必含 `sparkline_id`（可先 `+sparkline-list` 获取）；仅传 `properties.config` 合法。
+- `+sparkline-delete` 只接 `--group-id`（整组删除，不支持删单项）；`+sparkline-create` 的 `sparklines[i]` 必含 `position` 与 `source`（或 `source_range` 二选一）。
 
-===== 全文完（共 150 行）=====
+===== 全文完（共 128 行）=====

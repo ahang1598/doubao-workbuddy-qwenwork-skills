@@ -13,17 +13,11 @@
 - `--end-revision` 是"编辑后"版本；**省略时默认取最新 revision**，返回从 start 到最新的全部 changeset。
 - **版本差上限 20**：`end - start + 1 ≤ 20`，超出会被拒绝（服务端同样以 20 兜底）。复核大跨度变更时请分段拉取。
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+changeset-get` | read | 变更记录 |
-
 ## Flags
 
 ### `+changeset-get`
 
-_公共：URL/token（无 sheet 定位）_
+_无 sheet 定位（仅 URL/token） · 无 `--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -98,10 +92,8 @@ lark-cli sheets +changeset-get --spreadsheet-token shtXXX --start-revision 120 -
 - `start_revision` / `end_revision` — 实际查询区间（省略 `--end-revision` 时 `end_revision` = 最新版本）
 - `changesets[]` — 按版本顺序排列；每项含 `revision` / `create_time` / `actions`（原始操作列表）/ `is_self_edit` / `is_ai_edit`
 
-### Validate / DryRun / Execute 约束
+### 校验约束
 
-- `Validate` 阶段只做 XOR 检查（`--url` / `--spreadsheet-token` 二选一）与版本上限校验（`--start-revision ≥ 1`，传了 `--end-revision` 时 `end ≥ start` 且 `end - start + 1 ≤ 20`）；**禁止**联网。
-- `DryRun` 输出请求模板，不实际拉取 changeset。
-- `Execute` 阶段才发起 changeset 查询；省略 `--end-revision` 时由服务端解析为最新 revision。
+- `--start-revision ≥ 1`，传 `--end-revision` 时须 `end ≥ start` 且 `end - start + 1 ≤ 20`；省略 `--end-revision` 时由服务端解析为最新 revision。
 
-===== 全文完（共 107 行）=====
+===== 全文完（共 99 行）=====

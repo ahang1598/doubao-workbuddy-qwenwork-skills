@@ -1,8 +1,4 @@
-"""Fill canonical AcroForm values with pypdf.
-
-PyMuPDF remains the primary library elsewhere in this skill; this script keeps
-pypdf for appearance-sensitive AcroForm updates.
-"""
+"""Fill canonical AcroForm values with pypdf."""
 
 import argparse
 import json
@@ -29,9 +25,13 @@ def fill_pdf_fields(input_pdf_path: str, fields_json_path: str, output_pdf_path:
         writer.update_page_form_field_values(writer.pages[page - 1], field_values, auto_regenerate=False)
 
     writer.set_need_appearances_writer(True)
+    if hasattr(writer, "compress_identical_objects"):
+        writer.compress_identical_objects()
 
     with open(output_pdf_path, "wb") as f:
         writer.write(f)
+
+    print(f"Successfully filled AcroForm fields and saved to {output_pdf_path}")
 
 
 def monkeypatch_pypdf_method():

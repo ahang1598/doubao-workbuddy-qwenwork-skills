@@ -120,6 +120,8 @@ dbx app devices status --cwd /path/to/project --dev-id app-agent
 
 需要推送时，从结果选择真实的页面路径、卡片 ID 和设备 clientId，再执行 `push-page` 或 `push-widget`。页面渲染后用 `status` 获取当前的 `clientId:sessionId` 作为 `--target`。
 
+排查保存后卡片内容未更新时，查看 `dbx app devices push-widget --json` 返回的 `lynxCompileAtPush`。它记录开发服务在发送卡片请求前后确认的同一轮 Lynx 编译。用 `status`、`finishedAt` 和 `modified` 核对编译结果、完成时间和变更文件。记录缺失或编译失败时查看编译日志。手机实际显示的内容仍需在目标会话中核对。
+
 后续快照、日志、CSS、截图、节点查询、点击、输入、滚动和 SelectorQuery 子命令及完整参数见 `dbx app devices -h` 与 `dbx app devices <子命令> -h`。所有设备指令均支持 `--json`（在 stdout 输出完整 JSON 供脚本解析）。操作项目时使用与开发服务相同的 `--cwd` 和 `--dev-id`。先用本次 `take-snapshot` 或 `inspect-elements` 定位元素再执行后续操作；console 尚未建立监听时先取一次快照。
 
 排查整页或整张卡片的布局时，用实际会话替换 `7:5`，运行 `dbx app devices inspect-elements --target 7:5 --json`。一次获取当前会话的精简节点树，按 `elements[].parentId` 关联父节点的 `nodeId`。父节点排在子节点之前，根节点的 `parentId` 为 `null`。通过 `tag` 和可用的 `id`、`class` 定位元素。

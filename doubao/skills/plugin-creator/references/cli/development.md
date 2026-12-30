@@ -11,7 +11,7 @@
 | 任务 | 命令 |
 | --- | --- |
 | 本地模拟器自测 `overlay` / `takeover` 工作台界面和 MCP 服务，无需工作台 ID | `dbx dev`（反代前端开发服务加 `--url`，Agent 输出 JSON 加 `--agent`） |
-| 生成 3:2 的工作台预览图并写入 `plugin.json` | `dbx workbench screenshot --write-manifest` |
+| 生成工作台预览图并写入 `plugin.json` | `dbx workbench screenshot --write-manifest` |
 | 在桌面客户端验证真实对话或宿主权限 | [`dbx dev --client`](#桌面客户端本地预览) |
 | 商店或企业的标准协议插件，安装测试版并持续同步 Skill / MCP | `dbx dev --plugin` |
 | 商店或企业的标准协议插件、工作台，单次安装测试版到当前账号 | `dbx preview` |

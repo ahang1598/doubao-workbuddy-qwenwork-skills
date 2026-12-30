@@ -1,14 +1,12 @@
-> ⚠️ **强制前置条件**：本文档共 374 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
-
 # Lark Sheet Read Data
 
 ## 目标与范围明确时直接读取
 
-仅当目标子表和读取范围已明确、只需显示值时，才可跳过结构查询直接 `+csv-get`。尚需了解结构才能确定目标、范围或后续处理方式时，先 `+workbook-info`；它提供的不只是子表 ID，URL 带子表 ID 也不代表结构信息已齐备。
+仅当目标子表和读取范围已明确、只需显示值时，才可跳过结构查询直接 `+csv-get`；主入口已给出该路径，无需预读本页。尚需了解结构才能确定目标、范围或后续处理方式时，先 `+workbook-info`；它提供的不只是子表 ID，URL 带子表 ID 也不代表结构信息已齐备。
 
 精确编号、原始标量用配套新版 CLI 的 `+cells-get --value-render-option raw_value`；默认 `+cells-get` 或 `--include value` 仍可能返回格式化显示值。公式表达式用 `+cells-get --include formula`，此模式仅含公式的普通单元格同时返回原始标量，不代替整片原值读取。显式 `--value-render-option` 优先于 `--include formula`。类型化数据用 `+table-get`；单元格样式用 `+cells-get --include style`，合并信息用 `+sheet-info --include merges`；`+table-get` 不返回公式表达式、单元格样式或合并信息。原值读取不能恢复源数据已丢失的精度或前导零，不将数值编号自行转换为文本编号；旧版 CLI 不支持此选项时不能以默认显示值做精确比较。
 
-选表遵循主入口「公共 flag（定位资源）」：用户点名或已确认的目标优先，只有链接所指子表就是目标时才复用其 ID。下例为兼容 Skill 与 CLI 独立升级而显式传入目标。`+sheet-delete` 必须显式选择；`+table-get` 省略子表参数会读取所有子表，不按 URL 的 `?sheet=` 限定。
+选表遵循主入口「公共与系统 flag」：用户点名或已确认的目标优先，只有链接所指子表就是目标时才复用其 ID。下例为兼容 Skill 与 CLI 独立升级而显式传入目标。`+sheet-delete` 必须显式选择；`+table-get` 省略子表参数会读取所有子表，不按 URL 的 `?sheet=` 限定。
 
 ```bash
 lark-cli sheets +csv-get --url "https://.../sheets/shtXXX?sheet=<子表ID>" --sheet-id "<子表ID>" --range "A1:F30"
@@ -17,7 +15,7 @@ lark-cli sheets +csv-get --url "https://.../sheets/shtXXX?sheet=<子表ID>" --sh
 lark-cli sheets +cells-get --url "https://.../sheets/shtXXX?sheet=A" --sheet-name "汇总" --range "A1:F30" --include formula
 ```
 
-`+csv-get` 的 `data.csv` 是显示值，坐标看 `actual_range` / `row_indices` / `col_indices`；`--output-path ./out.json` 保存 data JSON，不是裸 CSV。未指定路径时大结果仍可能自动落盘，直接消费回执的 `output_path`，不重复读取。同一轮无数据依赖的读取可并行，已有完整结果直接复用；范围选择、公式输入与高危授权有依赖时按顺序执行。
+`+csv-get` 的 `data.csv` 是显示值，坐标取 `actual_range` / `row_indices` / `col_indices`。小结果解析 stdout；大结果用 `--output-path ./out.json`，不传 CLI `--jq`，从落盘 JSON 本地筛选字段。未指定路径而自动落盘时直接消费回执的 `output_path`，不重复读取。同一轮无数据依赖的读取可并行，已有完整结果直接复用；范围选择、公式输入与高危授权有依赖时按顺序执行。
 
 ## 按输入类型设计公式与条件
 
@@ -50,82 +48,18 @@ lark-cli sheets +cells-get --url "https://.../sheets/shtXXX?sheet=A" --sheet-nam
 - 需要公式/样式/批注 → `+cells-get`
 - 查看某区域下拉框的选项、多选开关或胶囊配色 → 读 `references/lark-sheets-dropdown.md`（`+dropdown-get`）
 
-## 读表理解脚本（Agent 优先入口）
+## 可选读表辅助脚本（按需使用，CLI 等价直调优先）
 
-当目标是"先理解表格内容 / 结构 / 子表边界"，且本地存在 `scripts/lark_*.py`（只随仓库版 skill 分发，二进制内嵌版不含 `scripts/`），可优先用这组只读脚本，再决定是否直接调用上述 shortcut。脚本是可选捷径，不是必经入口——脚本不可用时直接按下表右列的 CLI 等价路径执行：如果任务很小，或需要公式 / 样式 / 批注 / 精确原始值等脚本未覆盖的信息，可以直接用 CLI 做等价或更精细读取。
+常规任务直接使用 `+workbook-info` / `+sheet-info` / `+csv-get` / `+cells-get` / `+table-get` 即可。仅在多块表/复杂表头需要离线画像且本地存在仓库版 `scripts/` 时，可选用以下只读脚本（参数见 `--help`）：
+- `scripts/lark_inspect_workbook.py --url "<URL>"`：预检子表摘要、布局与 `data.selection`（未点名仅从 `resource_type=sheet && is_hidden=false` 选）。
+- `scripts/lark_detect_subtables.py --url "<URL>" --sheet-name "<名>" --range "A1:H200"`：未截断窗口识别多表块/汇总块/备注块候选 range。
+- `scripts/lark_profile_table.py --url "<URL>" --sheet-name "<名>" --range "A1:H200"`：输出表头、数据范围、列类型、特殊行及 `risk_warnings`（可加 `--header-row N --key-cols A,C --value-cols F,G` 查键冲突）。
 
-| 脚本 | 底层 shortcut | 适用场景 |
-| --- | --- | --- |
-| `scripts/lark_inspect_workbook.py` | `+workbook-info` / `+sheet-info` / `+csv-get` | 飞书表格第一步预检：输出所有 sheet summary、布局、预览和 `data.selection`；未点名时仅从 `resource_type=sheet && is_hidden=false` 的 visible_grid 候选中选，唯一才自动使用，多候选不得按 index 猜。 |
-| `scripts/lark_detect_subtables.py` | `+workbook-info` / `+sheet-info --include merges,hidden_rows,hidden_cols` / 小窗口 `+csv-get` | 同一 sheet 可能有多个表格区域、汇总块、备注块时，在**已知且未截断的窗口**内识别候选子表 range |
-| `scripts/lark_profile_table.py` | `+csv-get` / `+sheet-info --include hidden_rows,hidden_cols`（默认包含隐藏行列时；必要时再手工 `+cells-get` / `+table-get`） | 对**已确认且未截断的候选 range**做表头、数据范围、列类型、特殊行画像，并输出 `summary` / `field_map` / `risk_warnings` / `write_hints` |
-
-`lark_profile_table.py` 提供候选表头、数据范围、列类型及特殊行信息。结合任务语义和已有数据选择实际处理范围；存在影响本轮操作的歧义时补读对应区域。已有信息足够时直接处理，不重复画像或采样。
-
-`lark_profile_table.py` 的使用口径：
-
-| 任务类型 | 建议 |
-| --- | --- |
-| 只读取或修改用户明确指定的单个单元格 / 很小范围，且不需要理解整表 | 可直接用 CLI |
-| 批量写入、公式 / 计算、排序、筛选、删除、仅保留、去重、lookup / 匹配、条件高亮、透视表、图表、汇总 | 已有读取结果足以确定表头、数据范围、字段列、列类型和特殊行时直接使用；信息不足时，可用 `lark_profile_table.py` 或等价 CLI 补充。去重 / lookup 若目标列含 `long_numeric_like_id`、前导 0 或格式化数字，profile 只能定位列，比较值必须改用 `+cells-get` 或 `+table-get` |
-| 多块表、表头不确定、存在合并 / 汇总 / 空行 / 备注块、选区是单格但任务语义是整表 | 先 `lark_detect_subtables.py` 或补充 CLI 确认候选范围，再对目标 range 跑 `lark_profile_table.py` |
-| 需要公式、样式、批注、数据验证、精确原始值、长数字 ID 精确比较 | 原值用 `+cells-get --value-render-option raw_value`，公式用 `+cells-get --include formula`，样式用 `+cells-get --include style`，其他单元格信息用 `+cells-get`；`+table-get` 仅用于类型化数据，纯显示值批量读取可用 `+csv-get` |
-
-推荐链路（大表先定窗口，脚本不接受截断结果）：
-
-```bash
-python3 scripts/lark_inspect_workbook.py --url "<表格URL>"
-# 先用 +workbook-info 和小窗口 +csv-get 确认真实 sheet、列边界和起始区域；大表按行窗口推进。
-python3 scripts/lark_detect_subtables.py --url "<表格URL>" --sheet-name "<子表名>" --range "A1:H200"
-python3 scripts/lark_profile_table.py --url "<表格URL>" --sheet-name "<子表名>" --range "A1:H200"
-```
-
-`lark_detect_subtables.py` / `lark_profile_table.py` 显式传小 `--max-chars` 控制体量，因此仍可能命中 `has_more`；命中时它们以错误退出并报告已读取的 `actual_range`，绝不基于半截数据给出候选范围或画像。遇到此错误，以 `actual_range` 为已完成窗口，缩小列数或从其末行之后继续读；跨窗口的候选范围、汇总行和写入落点必须再用 CLI 核对，不能把单个窗口结果当整表结论。
-
-脚本只读，不做任何写入。它们的输出用于降低 token 和定位错误；后续需要公式、样式、批注、精确原始值时，仍按本文件规则直接调用 `+cells-get` / `+table-get` / `+csv-get`。写入前如果使用了 `lark_profile_table.py`，至少读取并使用这些字段：`summary.header_row`、`summary.data_range`、`summary.data_row_segments`、`field_map`、`risk_warnings`、`visibility`、`write_hints.safe_append_col` 和 `special_rows`。`data_range` 保留表头后至最后非空行，`data_rows` 是该候选范围内实际读到的行数；`special_rows` 只是关键词线索，确认语义后再排除真实汇总 / 签名行，不按关键词删记录。确认业务边界且 `risk_warnings` 不含 `data_range_has_gaps` 时，才可按连续范围写入；有缺口时按 `data_row_segments` 分段读写。
-
-**关联前检查键与返回值集合**：已确认范围和表头、且比较值在 CSV 中保真时，可同时画像并检查键关系：
-
-```bash
-python3 scripts/lark_profile_table.py --url "<表格URL>" --sheet-name "<子表名>" \
-  --range "A1:H200" --header-row 1 --key-cols A,C --value-cols F,G
-```
-
-`--header-row` 是工作表绝对行号，`0` 表示所读范围没有表头；键诊断必须显式给出，避免把首条记录误作表头。列参数是工作表列字母；`key_profile` 区分同键同值重复与同键不同返回值，样例保留整组字段对应和源行号，不自动取首项、去空格或转换类型；样例有展示上限，生成结果须使用完整来源。疑似汇总行不会自动排除，先按任务确定范围；仅窗口内唯一不代表全表唯一。长数字或格式化显示值仍按上文改用精确原值读取，并对全量键做同样分组核验。
-
-脚本关键 flag：
-
-| Flag | 脚本 / 默认 | 何时调整 |
-| --- | --- | --- |
-| `--skip-hidden` | profile / detect，关闭（默认包含隐藏行列） | 只分析可见数据时开启；此时必须使用 profile 的 `data_row_segments`，不要把连续 `data_range` 直接用于写入。 |
-| `--max-chars` | inspect `8000`；profile / detect `25000` | 输出过大时缩小范围或降低值；profile / detect 若截断会报错并给 `actual_range`，按窗口继续。 |
-| `--header-row` / `--key-cols` / `--value-cols` | profile，默认不启用键诊断 | 显式表头（0为无表头）、联合键列及整组返回字段；返回字段可省略，此时只统计重复键。 |
-| `--header-scan-rows` | profile `20` | 表头前有多行标题、说明或空行时提高；过大时结合 `possible_multi_row_header` 补读确认，不要仅凭评分结果写入。 |
-| `--max-sheets` | inspect `3` | 未指定 sheet 时仅前 N 个 sheet 带 layout / preview，其余仍返回摘要并在 warnings 说明。 |
-| `--max-merge-components` | detect `2000` | 超限会跳过 gap 合并并告警；需缩小窗口或人工复核子表边界。 |
-| `--gap-rows` / `--gap-cols` | detect `1` / `0` | 子表被切碎或粘连时调整；每次调整后复核候选范围。 |
-
-detect 最多确认 10 个跨窗口合并锚点；超限会在 `warnings` 中说明跳过的数量。遇到该 warning，缩小扫描窗口后再复核受影响的子表边界。
-
-`lark_profile_table.py` 输出触发补读的规则：
-
-- `risk_warnings` 非空时，不要把画像当最终事实；按下表补读或调整，不在表内的 warning 也先保守复核。
-
-| Warning | 必做动作 |
-| --- | --- |
-| `mixed_value_types` / `long_numeric_like_id` / `formula_or_value_errors` | 原始值用 `+cells-get --value-render-option raw_value`，类型化数据用 `+table-get`；需要公式表达式时用 `+cells-get --include formula`。 |
-| `duplicate_headers` / `unnamed_columns` / `header_not_detected` / `header_row_not_first` / `many_empty_cells` | 补 `+csv-get` 读取表头附近和空值样本，确认真正表头与字段列。 |
-| `data_range_not_detected` / `special_rows_present` / `empty_rows_present` | 补 `+csv-get` 读取尾部和特殊行样本，确认有效数据末行。 |
-| `possible_multi_row_header` | 补读表头上下各 1-2 行；必要时 `+sheet-info --include merges` 核对跨列合并。 |
-| `hidden_rows_in_range` / `hidden_columns_in_range` | 写入前用 `+sheet-info --include hidden_rows,hidden_cols` 确认是覆盖还是跳过隐藏内容。 |
-| `data_range_has_gaps` | 不按连续 `data_range` 写；用 `summary.data_row_segments` 对每个实际读取行段单独读写。 |
-| `data_range_has_col_gaps` | 返回的列不连续（`--skip-hidden` 跳过了隐藏列）；不要把 `data_range` 当连续列区写回，按 `summary.data_col_segments` 分列段处理，否则缺口右侧的值会整体错位。 |
-
-- `write_hints.safe_append_col` 只是候选追加列。新增列或覆盖区域前，依据已有的值、公式、样式、隐藏列和对象信息确定目标占用及授权范围；信息不足时才用 `+csv-get` / `+cells-get` / `+sheet-info` 补读。该字段已跳过隐藏列（见 `write_hints.skipped_hidden_cols`）；`--skip-hidden` 下，数据右边缘的隐藏列可能不在返回网格中，也不触发 `data_range_has_col_gaps`，不能直接用「最后一列 +1」推落点。
+辅助脚本须知：① 命中 `has_more` 报错并返 `actual_range`，须缩窗口续读并核对跨窗口边界；② `risk_warnings` 含 `long_numeric_like_id`/`mixed_value_types`/`formula_or_value_errors` 时改用 `+cells-get --value-render-option raw_value` / `+table-get`；③ `--skip-hidden` 或 `data_range_has_gaps`/`data_range_has_col_gaps` 按 `data_row_segments`/`data_col_segments` 分段读写；④ `safe_append_col` 仅作候选。
 
 ⚠️ **解析 CLI 输出只读 stdout**：数据走 stdout、诊断与警告走 stderr，解析 JSON 时别用 `2>&1` 合流（警告混进去会解析失败），用管道或单独重定向 stdout。命令失败先读 stderr 再调整，别原样重发。
 
-⚠️ **大数据不要灌进上下文**：`+csv-get` / `+cells-get` 都受调用方 Bash / 终端的单命令 stdout 输出上限约束（常见默认约 30000 字符）。默认读全量时，结果超出 stdout 阈值会自动落盘，回执给出 `output_path`，后续用本地脚本处理该文件、再用 `+csv-put` 分批回写。只要结果直接进上下文，就显式给 `--max-chars 25000` 主动截断取样本。
+⚠️ **大数据不要灌进上下文**：`+csv-get` / `+cells-get` 都受调用方 Bash / 终端的单命令 stdout 输出上限约束（常见默认约 30000 字符）。默认读全量时，结果超出 stdout 阈值会自动落盘，回执给出 `output_path`——**不要将落盘文件或大表格快照整份读入上下文**，一律用本地 Python 脚本处理并只打印紧凑摘要。结果直接进上下文时，显式给 `--max-chars 25000` 主动截断取样本；需要全量则落盘处理。
 
 > **`complete` 是唯一读全判据**——内联结果与落盘回执都带这个字段（没有单独的 `truncated` 标志，那是同一事实的第二个名字；要做什么看 `note`）。别拿 `warning_message` 的文字当判据：它是上游文案、随语言变化。`--output-path` 只决定落点，不影响读多少。内部分批有任一批重试耗尽时命令以非零码退出，回执 `complete:false` 并给出已完成边界；多子表读取还会用 `unread_sheets` 列出没读到的子表。**不要用文件行数或 `wc -l` 判断读全**——多行文本单元格会让物理行数虚高于逻辑行数。
 
@@ -165,19 +99,13 @@ for offset, group in groupby(enumerate(record_rows), key=lambda item: item[1] - 
 - 要判断单元格内容是否被行高列宽挤到显示不全（排版检查、调整行高列宽前），给 `+cells-get` 加 `--include truncation`：会按字号 / 自动换行 / 行高列宽估算并返回被截断单元格的 `isRowTruncated` / `isColTruncated`（未返回视为未截断）。有额外计算开销，仅需要时才开
 
 **常见配置错误（必须注意）**：
-- **别把大表读进上下文**：大表（数百行以上）默认读全量会自动落盘，用回执里的 `output_path` 交给本地脚本处理，不要试图让整表进上下文；只需要样本时显式给 `--max-chars`。`scripts/lark_sheet_read_cli.py` 的 `run_sheets()` 已透明处理这个回执（自动读回文件），基于它的脚本无需各自适配
-- **了解结构与业务取数分开**：已有信息能确定目标字段、行标签与范围时直接复用；结构不明时按本次任务补读：
-  - **横向（列头）**：读取待处理字段的完整表头层级；任务涉及全表字段或目标列未知时才扩展列范围，不默认读到物理末列。
-  - **纵向（行标）**：需要按日期、类别或编号定位行时，读取目标范围内尚未知的行标签；涉及全部行时才读全，已知指定行不另扫整列。业务范围不明时按下方「确定数据范围的正确流程」定位。
-  - 数据量大时按回执的 `output_path` 走本地处理 + 分批回写，不要一口气拉全表到上下文。
-- **按读取目的选命令**：只需显示文本时用 `+csv-get`；需要原始标量、公式、样式或批注时用 `+cells-get`，原值需显式传 `--value-render-option raw_value`。
-- **拿部分数据当全量**：`has_more=true` 只在显式给了 `--max-chars` 时出现，说明这是你主动要的样本；任务需要完整数据就去掉 `--max-chars` 重读，不要拿样本直接写入
-- **直接按 `+cells-get` 返回二维数组下标推导真实位置**：`ranges[n].cells[i][j]` 里的 `i/j` 只是返回数组下标，不等于真实表格行列。定位真实行号必须用 `ranges[n].row_indices[i]`，定位真实列字母必须用 `ranges[n].col_indices[j]`；若 `--skip-hidden=true`、请求范围越界被裁剪，或最后一行是部分返回，错误地自己数下标会立刻错位
-- **CSV 行号计数错误**：`+csv-get` 返回的 CSV 遵循 RFC 4180 标准，被双引号 `"..."` 包裹的字段中的换行符属于**字段内容的一部分**（即单元格内换行），不代表新的一行。计算行号时必须按**逻辑记录**计数，而非按物理换行符 `\n` 计数
-- **手动数列确定列号**：禁止通过在 CSV 表头中手动数逗号/字段来确定目标列的列字母。当列数超过 10 时，手动计数极易产生 off-by-one 偏移（例如把 W 列误判为 X 列）。**必须使用 `col_indices`**：先在 CSV 表头中找到目标字段名是第 j 个字段（0-based），再用 `col_indices[j]` 获取该列的实际列字母
-- **用数据列的值推导行号（常被巧合掩盖）**：CSV 中常见"序号 / ID / 编号 / No."等形似行号的列，其值与实际表格行号**没有任何绑定关系**——序号可能跳号（1,2,3,5,6...）、可能从非 1 开始、可能有重复或被中途重置。此规则适用于**所有需要行号的下游操作**：合并单元格、区间写入/清空/格式化、插入/删除行、条件格式范围、筛选器范围、图表数据源、透视表范围、搜索替换范围等等——**凡是要把行号填进任何工具参数的场景，行号一律取自 `row_indices`（或加 `--include-row-prefix` 后读行首 `[row=N]` 前缀）**，禁止用"序号=行号"、"表头占 1 行所以数据从第 2 行开始"、"第 N 个序号就在第 N+1 行"等心算，也禁止先心算再"事后核对"。**危险特征**：前几十行中序号恰好等于表格行号（典型成因：表头 +1 与一次跳号 -1 的偏移互相抵消形成巧合），模型一旦把这个巧合当作规律，会在后续所有行沿用；而中间再出现跳号时，从该行起整块区域全部错位。**正确工作流**：①在 `csv` 里定位目标逻辑行（按字段内容匹配）；②取同下标的 `row_indices[i]` 得到真实表格行号（开了 `--include-row-prefix` 就直接读该行的 `[row=N]`）；③把这个行号填进下游工具参数。区间操作时，起止行各取各自的行号。
-- **`row_count` 与 `current_region` 都不能单独定末行**：`+workbook-info` 的 `row_count` 是网格物理行数，通常大于真实数据末行；`current_region` 可能在空行处停止，也可能包含标题、汇总和备注。二者都不能直接等同于目标表的纯明细范围；已有完整读取或用户指定范围时直接使用，边界仍不明时再按下方流程定位。
-- **current_region 当作纯数据范围**：`current_region` 是从请求范围扩展的连续块。它包含区域内**所有非空行**——不仅包含数据行，还可能包含标题行、汇总行（如"总计"）、签名行（如"编制人/审批人"）、脚注等非数据内容。**严禁直接将 `current_region` 的末尾行作为数据范围的结束行**。正确做法见下方「确定数据范围的正确流程」
+- **纯值别滥用 `+cells-get`**：仅需显示值用 `+csv-get`（token 约为 `+cells-get` 的 1/5）；原值用 `+cells-get --value-render-option raw_value`；大表由自动落盘的 `output_path` 交本地脚本处理（`scripts/lark_sheet_read_cli.py` 的 `run_sheets()` 已透明处理），需样本才传 `--max-chars`；`has_more=true` 表示主动截断，需完整数据就去掉 `--max-chars` 重读。
+- **结构探查与业务取数分开**：已知字段/范围直接复用；结构不明时只补读未知表头层级或目标行标签，不默认扫到物理末列。
+- **严禁手数下标 / 逗号 / 拿“序号”当行号**：
+  - `+cells-get` 二维数组 `cells[i][j]` 的下标不等于真实表格行列，必用 `ranges[n].row_indices[i]` / `col_indices[j]`；
+  - `+csv-get` 为 RFC 4180 CSV（双引号内换行是单元格内容），必须按逻辑记录与 `row_indices` 对应，列字母必用 `col_indices[j]`（禁止手数逗号）；
+  - CSV 中“序号/ID/编号”常跳号或重置（前几十行可能因表头偏移巧合相等），**所有下游工具参数的行号一律取 `row_indices[i]`（或 `--include-row-prefix` 的 `[row=N]`）**，禁心算“序号=行号”或“表头+N”。
+- **`row_count` 与 `current_region` 都不能直接当纯明细末行**：`+workbook-info` 的 `row_count` 是网格物理行数；`current_region` 可能在空行截断，也可能混入标题、合计（总计）、签名（编制人/审批人）和脚注，边界不明按下方流程确认。
 
 ### 确定数据范围的正确流程（边界不明时补读）
 
@@ -194,19 +122,9 @@ for offset, group in groupby(enumerate(record_rows), key=lambda item: item[1] - 
 - Row 51: "总经理：...", "编制人：..." → ❌ 签名行
 - **正确数据范围 = A3:N49**（而非 A3:N51）
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+cells-get` | read | 单元格 |
-| `+csv-get` | read | 单元格 |
-| `+table-get` | read | 单元格 |
-
 ## Flags
 
 ### `+cells-get`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -219,28 +137,26 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+csv-get`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | optional | A1 范围，如 `A1:F30`（不带 sheet 前缀；用 `--sheet-id` / `--sheet-name` 指定 sheet）。**可省略：缺省读取整个子表**（按表格实际边界裁剪，返回的 actual_range 标注实际读取范围）；大表配合 --max-chars / --output-path 控制体量 |
-| `--max-chars` | int | optional | 单次返回字符上限。**不传即读全量**——CLI 内部按 1000000 字符分批取回并拼接，返回始终完整。**显式传值则视为要求截断**：只返回该上限内的内容并给出 `has_more`，用于取样本或控制进入上下文的体量（如 25000）。传 0 等价于不传。 |
 | `--output-path` | string | optional | 把完整读取结果写入本地路径（如 `./out.json`），文件内容为 data 载荷的 JSON；stdout 只回含 `output_path` / 字节数 / `complete` 的确认信息。读取本身默认就是全量（CLI 内部自动分页拼接），本 flag 只决定落点，不再影响字符上限。结果超出 stdout 阈值时即使不传本 flag 也会自动落盘，路径见回执。落盘的是 data 载荷的 JSON（CSV 文本是其中一个字段），不是直接可用的 .csv 文件。 |
 | `--include-row-prefix` | bool | optional | 额外输出带 `[row=N]` 行号前缀的 `annotated_csv`，默认 `false`。主载荷 `csv` 恒为标准 CSV（可直接喂 csv.reader）；行号按 `actual_range` 起始行 + 行序推算，行号不连续时（如 `--skip-hidden`）读 `row_indices`。只有要按字面行号逐行定位、又不想自己算时才开——它会让返回体大约翻倍。 |
-| `--skip-hidden` | bool | optional | 跳过隐藏行列，默认 `false` |
+
+_同 `+cells-get`：`--max-chars`、`--skip-hidden`_
 
 ### `+table-get`
 
-_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+_无 sheet 定位（仅 URL/token）_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--sheet-id` | string | optional | 只读该子表（按 id）；省略则读所有子表 |
 | `--sheet-name` | string | optional | 只读该子表（按名）；省略则读所有子表 |
 | `--range` | string | optional | 读取的 A1 范围；省略则读每个子表的完整 used range（会跨过表中部的整行空行 / 整列空列，不会被截断） |
-| `--max-chars` | int | optional | 单次返回字符上限。**不传即读全量**——CLI 内部按 1000000 字符分批取回并拼接，返回始终完整。**显式传值则视为要求截断**：只返回该上限内的内容并给出 `has_more`，用于取样本或控制进入上下文的体量（如 25000）。传 0 等价于不传。 |
-| `--output-path` | string | optional | 把完整读取结果写入本地路径（如 `./out.json`），文件内容为 data 载荷的 JSON；stdout 只回含 `output_path` / 字节数 / `complete` 的确认信息。读取本身默认就是全量（CLI 内部自动分页拼接），本 flag 只决定落点，不再影响字符上限。结果超出 stdout 阈值时即使不传本 flag 也会自动落盘，路径见回执。 |
 | `--no-header` | bool | optional | 把第一行当数据而非表头（列名取 col1/col2 …） |
+
+_同 `+cells-get`：`--max-chars`、`--output-path`_
 
 ## Examples
 
@@ -257,21 +173,18 @@ lark-cli sheets +csv-get --url "https://example.feishu.cn/sheets/shtXXX" --sheet
 # 按原表名定位，请求保留 sheet_name，不做模糊匹配
 lark-cli sheets +csv-get --spreadsheet-token shtXXX --sheet-name "销售明细" --range "A1:F30"
 
-# 全量读：省略 --range 即读整个子表（按实际边界裁剪，返回 actual_range 标注实读范围），
-# 无需先 +workbook-info 探行列再拼 range；默认读全量，大表自动落盘
-lark-cli sheets +csv-get --spreadsheet-token shtXXX --sheet-name "销售明细"
+# 全量读：省略 --range 即读整个子表，无需先查行列数；文件是 JSON，不是裸 CSV
+lark-cli sheets +csv-get --spreadsheet-token shtXXX --sheet-name "销售明细" --output-path ./out.json
 ```
 
 输出契约（envelope.data）：
 
 - `csv` — 标准 CSV 主入口；`annotated_csv` — 含 `[row=N]` 前缀的同一份数据，仅 `--include-row-prefix` 时返回
 - `col_indices` / `row_indices` — 列字母 / 行号映射数组
-- `current_region` — 请求范围扩展出的连续块的 A1 范围，不是整表扫描上界；具体边界及空表含义见上方说明。需要单独取字段时用 `--jq '.data.current_region'`，不以 `head -c` 截断 JSON。
+- `current_region` — 请求范围扩展出的连续块的 A1 范围，不是整表扫描上界；内联结果取 `data.current_region`，落盘文件取顶层 `current_region`，不以 `head -c` 截断 JSON。
 - `actual_range` — **本次实际读到的 A1 范围**。续读 / 校验覆盖度一律以它为准：`actual_range` 小于请求范围时，哪怕 `has_more=false` 也说明只拿到部分窗口，不能把 `row_count` 当成"已读全"
 - `row_count` / `col_count` — **本次返回的行 / 列数**（= `actual_range` 的尺寸，随 `--range` 变），**不是整表物理总行列数**；整表物理尺寸取 `+workbook-info`
 - `has_more` — 仅在显式给了 `--max-chars` 时才可能为 true，表示本次按你要求截断了；不传 `--max-chars` 时恒为 `false`（已读全量）。它不反映整表边界——覆盖到哪里一律看 `actual_range`
-
-> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
 
 > 要按列类型结构化读出（喂 DataFrame、或 round-trip 回 `+table-put`）用 `+table-get`（见下）；`+csv-get` 给的是带 `[row=N]` 前缀的纯值快照，下游需要行号/列坐标时直接从前缀与 `col_indices` 取。
 
@@ -282,7 +195,7 @@ lark-cli sheets +csv-get --spreadsheet-token shtXXX --sheet-name "销售明细"
 示例：
 
 ```bash
-# 读 A1:F10 的公式 + 样式，显式传入已确认目标以兼容旧版
+# 读 A1:F10 的公式 + 样式，显式传入已确认目标以兼容旧版（有图案时 cell_styles 返回 fill_pattern_type，有显式前景色时同时返回 fill_pattern_color，省略颜色表示自动）
 lark-cli sheets +cells-get --url "https://example.feishu.cn/sheets/shtXXX" --sheet-name "Sheet1" \
   --range "A1:F10" --include formula,style
 ```
@@ -365,10 +278,4 @@ subprocess.run(["lark-cli","sheets","+table-put","--url",URL,"--sheets","-"],
 
 `sheet_to_df(sheet)` 消费 `(columns, data, dtypes)`，`df_to_sheet(df, name, formats=...)` 重新生成同样三个字段——读 / 写完全对偶，只有 `formats` 需要手工透传一次。
 
-### Validate / DryRun / Execute 约束
-
-- `Validate` 阶段只做 XOR 检查、Enum 合法性、防爆参数上限校验；**禁止**联网（如不能用 `--sheet-name` 提前去查 `sheet-id`）。
-- `DryRun` 输出请求模板：显式 `--sheet-name` 保留为 `sheet_name`；配套新版 CLI 的 URL-only 读取可输出链接中的 `sheet_id`，不联网查询唯一可见表。
-- `Execute` 阶段才进行 sheet-name → sheet-id 解析与 API 调用。
-
-===== 全文完（共 374 行）=====
+===== 全文完（共 281 行）=====

@@ -2,7 +2,7 @@
 
 ## 公开子类型
 
-`chart_type` 固定为 `line`。所有 subtype 至少 1 个度量；除 `verticalLine` 恰好 1 个分类维度外，维度不限制上限。
+`chart_type` 固定为 `line`。所有 subtype 至少 1 个度量；除 `verticalLine` 恰好 1 个分类维度外，维度不限制上限。单系列 subtype（`line`、`smoothLine`、`stepLine`、`verticalLine`）只接受 1 个度量；多系列 subtype 也可用 1 个维度 + 至少 2 个度量，每个度量为一条线。
 
 | sub_chart_type | 最少维度 | 形态 | Dashboard 已覆盖 |
 |---|---:|---|---|
@@ -10,14 +10,14 @@
 | smoothLine | 1 | 平滑曲线 | 是 |
 | stepLine | 1 | 阶梯线 | 是 |
 | verticalLine | 1 | 转置坐标轴 | 否 |
-| multiSeriesLine | 2 | 多系列 | 是 |
-| nonStackedLine | 2 | 非堆叠多系列 | 是 |
-| percentLine | 2 | 百分比堆叠 | 否 |
-| stackedLine | 2 | 堆叠 | 否 |
+| multiSeriesLine | 2 或 1 维 + ≥2 度量 | 多系列 | 是 |
+| nonStackedLine | 2 或 1 维 + ≥2 度量 | 非堆叠多系列 | 是 |
+| percentLine | 2 或 1 维 + ≥2 度量 | 百分比堆叠 | 否 |
+| stackedLine | 2 或 1 维 + ≥2 度量 | 堆叠 | 否 |
 
 ## 数据角色
 
-角色由 `data_sources[0].dimensions/measures` 顺序推导：首个维度为分类，多维系列型的末位维度为系列；首个度量为数值。多度量不能替代 subtype 的最少维度要求。
+角色由 `data_sources[0].dimensions/measures` 顺序推导：首个维度为分类。多系列 subtype 的系列来自末位维度（此时只放 1 个度量），或在只有 1 个维度时来自多个度量（每个度量一条线，图例显示度量名），两种方式不能同时使用。例：“按月看销售额和利润走势”是一张 `multiSeriesLine`，`dimensions` 为 `[月份]`，`measures` 为销售额、利润。
 
 ## ECharts 样式 option
 
@@ -45,3 +45,5 @@
 - 是否堆叠由 subtype 决定：`multiSeriesLine`/`nonStackedLine` 与 `stackedLine` 之间可通过 patch `series[].stack` 切换；单系列折线堆叠没有视觉差异。百分比轴可用 `axisLabel.formatter:"{value}%"`，但格式化不负责数值归一化。
 - 常用配置包括 `lineStyle.color/width/type`、`label.show/position/fontSize/color`、`legend.show`。仅改样式时用 spec patch，不重写数据源。
 - 数据标签默认不显示；“标签放底部”写 `series[].label:{"show":true,"position":"bottom"}`，不是 `legend.bottom`。单位写进组件名称或 `yAxis.axisLabel.formatter`，有图例时不写 `yAxis.name`（会与顶部图例重叠）。
+- 只有一个数值轴，不写 `yAxis`/`xAxis` 多轴数组或非 0 的 `yAxisIndex`；多个度量共用该轴，量级差异很大时仍建一张图，并告诉用户可拆图。
+- 按月、季度、年或周统计日期（如“按启动月份”“月度趋势”）时，分类维度用年月等公式字段，不直接用日期字段，见 [数据源](../ai-block.md#数据源)。

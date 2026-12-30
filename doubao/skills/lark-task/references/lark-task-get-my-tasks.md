@@ -46,9 +46,9 @@ lark-cli task +get-my-tasks --page-token "pt_xxx"
 |-----------|----------|-------------|
 | `--query <string>` | No | Search for tasks by summary. Returns exact matches if any; otherwise returns partial matches. |
 | `--complete=<bool>` | No | Optional. If not provided, it fetches all tasks (both incomplete and completed). Set to `true` to fetch only completed tasks, or `false` for incomplete tasks. |
-| `--created_at <string>` | No | Query tasks created after this time. Supports date: `YYYY-MM-DD`, relative: `-2d`, or ms timestamp. |
-| `--due-start <string>` | No | Query tasks with a due date after this time. Supports date: `YYYY-MM-DD`, relative: `-2d`, or ms timestamp. |
-| `--due-end <string>` | No | Query tasks with a due date before this time. Supports date: `YYYY-MM-DD`, relative: `-2d`, or ms timestamp. |
+| `--created_at <string>` | No | Query tasks created after this time. Supports date: `YYYY-MM-DD`, relative: `-2d`, or s timestamp. |
+| `--due-start <string>` | No | Query tasks with a due date after this time. Supports date: `YYYY-MM-DD`, relative: `-2d`, or s timestamp. |
+| `--due-end <string>` | No | Query tasks with a due date before this time. Supports date: `YYYY-MM-DD`, relative: `-2d`, or s timestamp. |
 | `--page-all` | No | Automatically paginate through all pages (max 40). |
 | `--page-limit <int>` | No | Max page limit (default 20). |
 | `--page-token <string>` | No | Start from the specified page token (useful for resuming a previous query). |

@@ -1,6 +1,8 @@
 # markdown +diff
 
-比较 Drive 中原生 Markdown 的两个历史版本，或比较远端 Markdown 与本地 `.md` 草稿。需要历史版本号时，先用 [`drive +version-history`](../../lark-drive/references/lark-drive-version-history.md) 获取 `version`，不要使用 `tag`。
+比较远端 Markdown 的两个历史版本，或比较远端 Markdown 与本地 `.md` 草稿。旧 Drive 文件使用 [`drive +version-history`](../../lark-drive/references/lark-drive-version-history.md) 的 `version`；docx-md 使用 `markdown +history-list` 返回的 `revision_id`，不要使用 `history_version_id` 或 Drive 的 `tag`。
+
+docx-md 只比较 Markdown 正文。仅修改文档标题时，正文差异为空。
 
 ## 命令
 
@@ -94,7 +96,7 @@ lark-cli markdown +diff \
 | 字段 | 层级 | 含义 |
 |------|------|------|
 | `ok` | 顶层 | CLI 通用成功标记；`true` 表示命令执行成功 |
-| `identity` | 顶层 | 本次执行使用的身份，通常是 `user` 或 `bot` |
+| `identity` | 顶层 | 本次执行使用的用户身份 `user` |
 | `data` | 顶层 | 本次 diff 的业务结果对象 |
 | `changed` | `data` | 是否存在差异；`true` 表示两侧内容不同，`false` 表示完全一致 |
 | `mode` | `data` | 比较模式；`remote_vs_remote` = 远端对远端，`remote_vs_local` = 远端对本地 |

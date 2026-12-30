@@ -4,7 +4,7 @@
 
 ## 第 1 步：定位并读原配置
 
-- 可信 app_token/page_id 直接复用；`/app/` URL 先 `+url-resolve`；只有 Workspace 时 `+workspace-entity-list --type baseapp` 分页收齐；没有全局 app-list，不按标题猜 token。
+- 可信 app_token/page_id 直接复用；`/app/` URL 先[区分 BaseApp 和妙搭](../../SKILL.md#区分-baseapp-和妙搭)，确认目标后再修改；只有 Workspace 时 `+workspace-entity-list --type baseapp` 分页收齐；没有全局 app-list，不按标题猜 token。
 - `+app-get` 读页面摘要与 ref（key 是已被引用的 base_token）；按名称用 `+app-block-list`，同名时结合 Page/Tab 和坐标找真实 ID。Page name 为空表示无权限，不继续读取/写入该页。
 - 用 `+app-block-get` 读目标原配置。涉及布局、容器或结构时再读完整 `+app-structure-get`，确认父级、rect、顺序、邻居和同行关系；改完与原值比较。
 

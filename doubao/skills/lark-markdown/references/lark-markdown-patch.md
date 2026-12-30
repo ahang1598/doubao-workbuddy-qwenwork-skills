@@ -2,6 +2,8 @@
 
 对 Drive 中已有的原生 Markdown 文件做局部文本替换，并返回是否实际写入了新版本。
 
+docx-md 不支持此命令；请使用 [`+update`](lark-markdown-docx.md)。不要通过 `+fetch` 加 `+overwrite` 模拟局部更新，否则会替换正文 block。
+
 ## 命令
 
 ```bash
@@ -148,7 +150,7 @@ lark-cli markdown +patch \
 
 ## 不适用场景
 
-- 需要 rename / move / delete / permission / comment 管理：切到 [`lark-drive`](../../lark-drive/SKILL.md)
+- 重命名 docx-md 请用 [`markdown +update` 修改文档标题](lark-markdown-docx.md#修改文档标题)。旧 Drive 文件重命名，以及移动、删除、权限和评论管理，交给 [`lark-drive`](../../lark-drive/SKILL.md)。
 - 需要多组 patch 一次完成：当前不支持，改为多次调用 `markdown +patch`
 - 需要真正原子更新：当前能力不提供
 

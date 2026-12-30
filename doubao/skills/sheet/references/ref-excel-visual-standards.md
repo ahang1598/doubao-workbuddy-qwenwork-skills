@@ -1,111 +1,65 @@
 # Excel 视觉输出规范
 
-## 0. 按需求最小充分美化，默认不加装饰
+## 0. 最小充分美化与优先级
 
-**美化是为了降低阅读成本，不是默认动作。** 先确定授权范围与必要格式，在首次构建 / 写入时设置并保存；已保存文件的布局满足需求且没有具体异常时，直接继续交付，不重新引入逐格行高估算或截图。标准模式新建普通工作簿、清单或台账默认使用简洁常规 openpyxl 构建，不强制调用 `Book` 组件，也不擅自增加总览页、KPI 卡或图表；**仅当用户明确要求美观 / 好看 / 美化 / 看板 / 仪表盘 / 可视化展示 / 汇报级模板，或明确要求 KPI 卡片、月历、甘特图等视觉组件时**，才读取 `references/ref-excel-components.md` 并调用 `Book` 组件（`book.page()` / `book.table()` / `book.calendar()` / `book.gantt()`），启用组件时不要仅调 `load_theme()` 取色后整页手写样式。已有结构内编辑数据或单独调整样式、图表属性时，无需读取组件参考，沿用原结构并按对应对象参考操作。选择随包构建器时读 `references/guide-excel-build.md`，后续操作需要计算值时读 `references/guide-excel-calculation.md`；只有用户要求 PDF / PNG 产物或预览，或已有具体版式异常需定位时，才用 `excel_lo_convert.py`，不直接调 `soffice`，不主动渲染预览图或导全簿 PDF 逐页验收。
+**美化为降低阅读成本，不是默认动作**；在首次构建/写入时一次设齐，布局满足需求且无异常直接交付，不重新引入逐格行高估算或截图。标准模式新建普通工作簿默认用常规 openpyxl 简洁建表（不强制调用 `Book` 视觉组件）；**仅当用户明确要求美观 / 美化 / 看板 / 仪表盘 / 可视化展示 / 汇报级模板，或明确要 KPI、月历、甘特图组件时**，才读 `references/ref-excel-components.md` 并调用 `Book` 组件。构建与重算/发布脚本边界按主文档入口表执行（常规重算/发布直调免预读，不因新建常规表读 `references/guide-excel-build.md`）；只有用户要求 PDF / PNG 产物或预览，或定位已知版式异常才用 `excel_lo_convert.py`（禁直调 `soffice`）。
 
-> **格式优先级：用户明确要求 ＞ 原表已有风格 ＞ 本文默认规范。** 当用户在 Prompt 中指定颜色、字体、字号、边框、列宽、合并方式、图表或其他视觉格式时，必须以用户要求为准；修改既有文件时优先沿用原表风格；本规范只补充前两者未明确指定的部分。
+> **最高优先级：用户明确指定的格式要求 ＞ 原表已有风格 ＞ 本文默认规范**（颜色/字体/字号/边框/列宽/合并/图表等与本文冲突时以用户为准）。
 
-- 以下场景默认只保留必要的数字格式和列宽适配，无需额外添加背景色、斑马纹、数据条或图表（长表/宽表仍按第 3 节设置冻结窗格，原样补值模板保持原状态）：
-  - 用户只要求计算、补充或统计结果。
-  - 临时明细、原始数据导出。
-  - 用户提供的源文件本身无样式，且没有要求制作正式报表。
-- 需要主动进行**最小充分的可视化增强**的场景：
-  - 用户明确要求美化、可视化、报表、模板、汇报或打印展示。
-  - 产物需要交付他人阅读、填写。
-  - 产物属于分组明细、排行、对比、经营分析或统计汇总，格式能明显表达数据关系。
-- **斑马纹或交替行底色不属于默认美化手段，不要主动添加。** 适用例外仅限用户明确要求，或源文件已经使用且新增内容需要延续；不能因为行数多、表格长或“看起来更专业”而启用。
-- 不要给简单小表同时套用深色表头、冻结窗格、数据条和多套底色。每一种格式都必须有明确含义。
+- **默认只保数字格式与列宽适配**（长/宽表仍按第 3 节冻结窗格，原样补值模板保持原状态）：仅要求计算/统计结果、临时明细/原始导出、源文件本身无样式且未要求做正式报表。
+- **主动最小充分增强**：要求美化/可视化/报表/模板/汇报/打印；交付他人阅读填写；分组明细/排行/对比/经营分析/统计汇总。
+- **禁默认斑马纹/交替行底色**（仅用户明确要求或源文件已有需延续时使用，不因表长启用）；不对简单小表堆叠深色表头、冻结、数据条与多套底色。
 
-## 1. 保护用户源文件
+## 1. 保护用户源文件与 openpyxl 常用接口
 
-- 修改已有文件前，先观察字体、颜色、边框、对齐、列宽、数字格式和整体布局；源文件风格优先于通用样式。
-- 新建区域遵循相邻区域和同列的样式体系；已有待填格仅补值 / 公式时保留该格原样式（openpyxl 只赋 `.value`，不新建或覆写原 `.alignment`（含垂直对齐与 `wrap_text`）、`.font`、`.border` 或 `.fill`），不能因原值为空就套邻格模板，也不因填完内容自动清除原提示色。局部回填或标注原表时只对授权目标列/格写值或设样式，禁止对整表或非目标区执行统一样式、字体或边框循环，不要对整个工作簿重新套用主题、列宽、字体或配色。
-- 跨工作簿复制样式时，用 `copy()` 分别复制 `font`、`fill`、`border`、`alignment`、`protection`，直接赋 `number_format`；不要跨工作簿复制内部 `_style` 索引。公式引用、合并范围、行高列宽与数据验证须按目标映射单独处理。
-- 清空内容只将目标格 `value` 置空；仅用户明确要求重置格式时才重置样式，不把清空混同于删除行列。
-- 保留公式、数据验证、条件格式、筛选、表格、合并区域、隐藏行列和 Sheet 结构；不要修改任务范围外的内容。
-- 插入、删除或移动行列后，检查相关公式和功能范围。无法安全保持时，采用不改变原结构的方案。
-- 本规范中的辅助函数默认用于新建表或用户明确要求重排的区域；处理源文件时必须限制作用范围并保留既有样式。
-- **openpyxl 常用接口注意**：清空填充使用 `PatternFill(fill_type=None)`（不能赋 `cell.fill = None` 或 `Fill()`）；颜色值传 6/8 位十六进制不带 `#`（如 `'FF0000'`）；`StyleProxy`（如 `cell.font`/`cell.fill`）不可哈希，跨格复用或作 dict/set 键前先 `copy()`；遍历写值或清空时跳过 `isinstance(cell, MergedCell)`；调整行高直接赋 `ws.row_dimensions[r].height = N`（`customHeight` 为只读属性，不要直接赋值）；`read_only=True` 工作表不含 `merged_cells` / `dimensions` / `column_dimensions` / `freeze_panes`。
+**修改已有文件时保留原有内容和样式**：
+- **禁刷原表头与非目标区样式**：先观察源文件风格（优先于通用样式）；已有待填格仅补值/公式时只赋 `.value`，**严禁覆写原 `.alignment`/`.font`/`.border`/`.fill`**，不因原值为空套邻格模板或清除原提示色；局部回填/标色只改授权格，**严禁对整表或非目标区套用下文新建表头模板、主题、列宽、字体或边框**。
+- **原表已有公式列一律不动**：非目标列的既有公式（含外链/数组/VLOOKUP）原样保留，**严禁改写或擅自套 `IFERROR`**；保留任务外数据验证、条件格式、筛选、合并、隐藏行列与结构。
+- **长文本回填同步调足行高**：双语/多行长文本回填后按折行数设足行高（每折行 15–18pt + 留白），防止新增截断溢出破坏原表可读性。
+
+- 新建区遵循邻区/同列体系；跨簿复制样式逐组件 `copy()`（`font`/`fill`/`border`/`alignment`/`protection`）并直接赋 `number_format`（或用 `from scripts.sheet_data import copy_cell_style; copy_cell_style(src, dst)`），禁跨簿复制 `_style` 索引；清空内容仅置空 `.value`，不混同删行列。
+- **openpyxl / Python 接口用法**：
+  - 边框导入 `from openpyxl.styles import Side, Border`（**无 `BorderSide`**）；
+  - 清空填充用 `PatternFill(fill_type=None)`（禁 `cell.fill = None` 或 `Fill()`）；
+  - 颜色用 6/8 位十六进制**不带 `#`**（如 `'FF0000'`）；
+  - `StyleProxy`（`cell.font`/`cell.fill`）不可哈希，复用或入 dict/set 前先 `copy()`；
+  - 遍历写值/清空跳过 `isinstance(cell, MergedCell)`；调行高直接赋 `ws.row_dimensions[r].height = N`（`customHeight` 只读）；`read_only=True` 无 `merged_cells`/`dimensions`/`column_dimensions`/`freeze_panes`；
+  - 读 PDF 用 `pdfplumber` 或 `pypdf`（禁 `import fitz`）。工作表转图用下文 `excel_lo_convert.py` 的 `png` 模式。
 
 ## 2. 基础样式与数据格式
 
-新统计区域即使原格为空也可能带日期格式；在首次写入时对整个新数值列显式设置对应数字格式，覆盖所有写入行，不只设置首格或根据 `has_style` 跳过。计数/均值不能沿用日期格式；只改现有内容且保留格式的任务不套用这一规则。
-
-需要复制新区域或用户指定格式时，可在现有写入循环中用 `from scripts.sheet_data import copy_cell_style; copy_cell_style(source_cell, target_cell)`，逐组件复制字体、填充、边框、对齐、数字格式和保护，不改值/公式，不复制跨工作簿的样式索引。只补内容且保持原样时不调用。自定义样式函数使用命名参数，`number_format` 为格式字符串，`fill` 为 `PatternFill` 等样式对象，不将 `Alignment`、`StyleArray` 或源簿数字ID误传给其他字段。
-
-### 标题、表头和数据区
-
-- 各工作表按自身阅读窗口独立规划宽度。新建展示页综合本页有效主体表、单行标题与图表的可读宽度，确定统一正文边界 `min_col:max_col`，宽明细的全部字段另页保留。标题、节标题、表头、底色带、汇总行及允许使用的外框复用本页边界，不为某个标题单独延长色带。
-- `Book` 新建表页与看板页的页头均采用 18pt 粗体、左对齐、无底色（融入白底或浅灰画布，主色偏深文字），由 `Book` 统一排版；裸 openpyxl 兜底手写传统独立报表页时，按需采用浅灰底（`surface-sunken`）或深蓝底（财务规范）配高对比度标题字。正文默认 10pt。先扩宽空白页的统一正文范围，仍过长时缩短主标题，把期间、方法与单位放入副标题，不缩字或把大标题换成多行。已有模板及用户指定样式优先，普通筛选表头不得合并。
-- 首页指标按业务重要性选择，由调用方通过 `row.card(span, ...).metric(...)` 显式声明每张卡的栏数。看板指标卡和独立指标卡都用主题卡面色，不铺主色；读数用主题正文色，卡间保留实际空列。宽度不足时调整页面或该卡占比。
-- 明细表仍保持每字段一物理列；少字段的汇总/对比展示表放入 `book.page()` 的 `card.table(...)` 按卡片宽度自适应排布，独立完整明细用 `book.table(...)`。数据源保留未合并结构，不直接合并图源。正文边界不从 `ws.max_column`、长备注、隐藏列或残留格式推断。
-- 表头与数据区保持明确层级，使用低饱和度底色、加粗和清晰对齐。
-- **用户明确要求“第一行为表头”或纯数据明细表时，表头直接置于第 1 行，不在首行额外插大标题行**；无表头源表先插入表头行再填字段名，不覆盖第一条数据。多单位列在表头注明单位。
-- 新建结果区按标题、完整表头区和数据区分别定位，写入、冻结和筛选共用该布局；单行字段表的数据从 `header_row + 1` 开始，多行表头或既有模板沿用其实际数据起点，不压平重写。
-- **数据区默认不使用斑马纹或交替行底色。** 只有用户明确要求，或源文件已经使用且新增内容需要延续时才保留；数据行较多、表格较长或希望提升可读性，都不能单独作为添加斑马纹的理由。
-- `book.table()` / `book.options()` 默认采用水平浅灰细线、比横线淡一级的竖线和外框分隔各列（见下方「合并和分组边界」），总览页 `card.table` 小表仅用横线。裸 openpyxl 手写普通明细表时，行间不逐行加厚分隔线，仅在表头底部、分组起始和汇总行使用连续实线并减少垂直线；除非用户明确要求或源文件已有同类样式，不使用 `hair`、`dotted`、`dashed`、`dashDot` 等点状或虚线边框。
-- 文本左对齐，数值右对齐，日期和短分类居中，所有内容垂直居中。用户明确要求全表或指定列居中/统一对齐时优先覆盖默认规则。
-- 沿用源文件字体；完全新建文件时默认中文使用`微软雅黑`，英文、数字使用 `Arial`。
-
-### 数据类型与显示
-
-- 百分比必须同时转换**存储值**并设置显示格式：Excel 的 `0%`、`0.0%` 只负责显示，并会把存储值乘以 100；要显示 `50%`，单元格实际值必须是 `0.5`。
-  - 来源是 `"50%"` 或语义明确的“百分数 50”时，写入 `0.5`；来源已经是比例值 `0.5` 时直接写入，不要再次除以 100。
-  - 严禁写入数值 `50` 后直接设置百分比格式（会显示为 `5000%`），也不要把 `"50%"` 作为文本写入，否则无法可靠参与计算。
-  - 纯数值的量纲不明确时，不要猜测它是百分数还是比例值；根据列名、单位、上下文或用户说明确认。
-- 日期：写入 `date`/`datetime` 并保持用户需要的日期格式。图表引用日期时，日期轴或类别标签同时设置对应年月格式，月份标签可用 `TEXT` 公式生成，避免把日期序列号直接显示为月份。
-- 货币和普通数值：保持数值类型，无数据或零值按口径留空（`None`）或写数值 `0`（由 `number_format` 显示 `"-"`），禁止写入 `"—"`、`"无记录"`、`"N/A"` 等文本占位符破坏整列数值类型与下游汇总公式；金额列默认带千分位（如 `#,##0.00`）和一致小数位，百分比字段始终用百分比格式（不留 `0.9500` 类裸小数），同工作簿内同类指标小数位保持一致。未指定精度时常规比率与数值默认统一保留 1–2 位小数、极小统计量（如 `p < 1e-4`）以科学计数法（`0.00E+00`）显示；**用户明确指定固定 N 位小数时，全部相关指标（含净值、仓位、百分比及极小 p 值，不按默认 `0%` 或 `0.0000` 例外）统一使用 N 个 `0` 的补零格式（如 `0.00` / `0.00%` / `0.0000`），不使用省略尾零的 `#` 也不改用科学计数法**；ROUND改变值，不替代显示格式，单元格始终保留完整原始精度。
-- 身份证号、电话号码、邮编、员工编号、订单号等虽然可能只包含数字，但属于标识符而非可计算数值。必须以字符串写入并设置文本格式 @，以保留前导零、完整位数和原始字符 
-- 用户要求标准化或转换格式时，以用户指令为准；否则保持原始显示。
+- **统一视觉边界 `min_col:max_col`**：以最宽有效主体表确定（不直接用 `ws.max_column`，排除长标题/备注/隐藏列/残留格式）；同表大标题、分节标题、表头、底色带、汇总行及允许的外边框须复用该边界。
+- **标题与表头**：大标题可在边界内跨列合并（深色白字加粗居中；`Book` 页头由组件统一排版）；普通筛选表头不合并。**用户要求“第一行为表头”或纯数据明细表时表头直放第 1 行，不另插大标题**；无表头补表头先在数据上方插行。表头低饱和底色加粗居中并在多单位列表头注单位；数据起点按单行表头 `header_row + 1` 或多行表头/既有模板实际起点。
+- **边框、对齐与字体**：普通明细行间与末行不加分隔线，仅表头底、分组起、汇总行用连续实线并减少竖线（除非用户/源文件要求不用 `hair`/`dotted`/`dashed`/`dashDot`）。文本左对齐、数值右对齐、日期/短分类居中、全部垂直居中（用户指定全局/列对齐优先）。沿用源字体；新建默认中文 `微软雅黑`、英数 `Arial`。
+- **新统计区显式设 `number_format`**：首次写入覆盖整列全部写入行（防原空格遗留日期格式，不靠 `has_style` 跳过）。
+- **数据类型与显示**：
+  - **百分比**：存小数（`"50%"` → `0.5`，已是 `0.5` 不再除 100）+ `0%`/`0.0%`；禁存 `50` 配百分比格式或写 `"50%"` 文本。
+  - **数值/货币/小数精度**：无数据或零值按口径留 `None` 或写 `0`（由格式显 `"-"`），禁写 `"—"`/`"无记录"`/`"N/A"` 破坏数值列；金额默认千分位（`#,##0.00`），同簿同类小数位一致。未指定精度默认 1–2 位小数、`p < 1e-4` 用 `0.00E+00`；**用户指定固定 N 位小数时，全部相关指标（含净值/仓位/百分比/极小 p 值）统一用 N 个 `0` 补零格式（如 `0.00`/`0.00%`/`0.0000`），不用 `#` 也不转科学计数**；单元格存完整精度，`ROUND` 不替代格式。
+  - **日期与标识符**：日期存 `date`/`datetime` 配日期格式；身份证/电话/邮编/工号/订单号等标识符存字符串配 `@`。
 
 ```python
-# 以下原生 openpyxl 示例适用于普通新建工作簿、已有工作簿局部编辑及组件未覆盖的异构单元格；
-# 仅在用户明确要求美化 / 看板 / 视觉展示或月历、甘特图等组件时，才走 ref-excel-components 的 Book。
+# 仅限新建表！修改已有源文件时禁套用此表头模板
 from copy import copy
 from openpyxl.styles import Alignment, Font, PatternFill, Side
-from scripts.excel_components import color_argb, load_theme
 
-# 新建表头示例；修改源文件时先继承原样式，不要整表套用。
-theme_name = '简约暖橙'  # 本例选择的主题；与本页组件使用同一主题
-palette = load_theme(theme_name)
-line = Side(style='thin', color=color_argb(palette['line']))
+palette = {'header': 'E1EAFF', 'header_text': '1F3550', 'line': 'B8C7D9'}
+line = Side(style='thin', color=palette['line'])
 for cell in ws[header_row][min_col - 1:max_col]:
-        cell.fill = PatternFill('solid', fgColor=color_argb(palette['header']))
-        cell.font = Font(name=cell.font.name, bold=True,
-                         color=color_argb(palette['header_text']), size=11)
-        cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
-        border = copy(cell.border)
-        border.bottom = line
-        cell.border = border
+    cell.fill = PatternFill('solid', fgColor=palette['header'])
+    cell.font = Font(name=cell.font.name, bold=True, color=palette['header_text'], size=11)
+    cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+    b = copy(cell.border); b.bottom = line; cell.border = b
 
 def write_percentage(cell, value, source_scale='percent', decimals=0):
-    if isinstance(value, str) and value.strip().endswith('%'):
-        stored_value = float(value.strip()[:-1].replace(',', '')) / 100
-    else:
-        stored_value = float(value) / 100 if source_scale == 'percent' else float(value)
-    cell.value = stored_value
+    s = float(value.strip()[:-1].replace(',', '')) / 100 if isinstance(value, str) and value.strip().endswith('%') else (float(value) / 100 if source_scale == 'percent' else float(value))
+    cell.value = s
     cell.number_format = '0%' if decimals == 0 else '0.' + '0' * decimals + '%'
 ```
 
-## 3. 布局与主动可视化
+## 3. 布局、条件格式、合并与配色
 
-### 列宽、换行和冻结
-
-- 新建表先按字段类型与页面正文宽度设置列宽、换行与必要行高，组件负责其区域的内容适配；手写补充区域按需估宽时，使用格式化后的显示内容，中文和全角字符按2个字符估算。数值包含千分位、负号/括号、小数、百分号和货币符号，预留粗体、字号与字体替换余量，不能只按原始数字长度定宽。按字段语义指定整数或小数位，避免整数后显示无意义的小数点。
-- 横向合并标题不参与单列宽度计算，避免长标题撑宽首列；纵向合并标签仍参与所在列计算。
-- 表外长说明沿正文宽度横向排布，按段使用 `page.note(...)` / `cal.note(...)` / `gantt.note(...)` 或 `card.text(...)`。明细备注按本列宽度换行并设置足够行高。长编号等文本标识优先按完整长度安排单行列宽，确需换行时按实际换行数增高。短文本行按实际内容高度安排，避免整列统一套用长备注的高行高。
-- 同一展示表内的常规记录保持统一行高，长段落按实际换行另设高度。新建表优先使用组件的行高归档规则，保留同一内容层级的稳定间距。
-- 文本列通常限制在7–43，长文本优先换行，保留完整内容；数值/日期不靠换行、缩小字号或省略有效数字塞入窄列，改用更宽字段跨度或明确单位的展示列。已确定的数值宽度不再被统一列宽或打印辅助函数缩回。
-- 修改源文件时默认保留已有行高列宽；新增区域优先继承，已适配的不重设。不要调整隐藏行列或任务范围外的尺寸。
-- `book.table()` 默认冻结表头行（`freeze_cols=0`，传 `freeze_cols=False` 可关闭）；裸 openpyxl 新建分析表、多期模型和长明细默认冻结实际表头及左侧固定标识列，长明细同时开启自动筛选；单屏简表和原样补值模板保持原状态。冻结会固定锚点上方全部行和左侧全部列，明细表头前有较长摘要时，将摘要另表或放到明细后部，避免冻结区占满阅读窗口。
-- 用户明确要求打印、指定尺寸或全文可见时按要求处理；已知表头、关键数值或内容遮挡等具体异常，只修受影响区域。预览器异常不直接证明源表有错；交付所需的排障可用最小副本区分文件与渲染问题。用户未要求预览且无已知异常时，不额外创建诊断用表。
-
-### 主动做可视化增强场景
-
-- 同量纲数值需要比较：对销售额、完成率、数量、占比等明细区使用数据条或色阶；排除编号、日期、标题和小计。
-- 存在业务阈值或按条件高亮：按数值阈值、重复值、异常或对比条件标色时，使用条件格式规则（`conditional_formatting`）实现随数据联动更新，不以静态字体色或底色替代条件规则；阈值须来自用户规则或数据语义。公式必须引用用户指定的**实际判定指标列**（如折算后统一币种列、变化值列），不误引原始列；标红/标黄/正负差异着色使用协调语义色（如红底 `#FFC7CE`/深红字 `#9C0006`、正绿负红），不使用黑底白字（`000000`）等异常底色。
-- 公式条件格式按应用区域左上角解释相对引用。复用规则到其他区域时同时平移公式、保留 `$` 绝对引用；例如在 `A1` 定义的规则应用到 `G2:G40`：
+- **列宽、换行与冻结**：普通新建表按字段类型一次设合理列宽（8–50，中文/全角按 2 字符估，横向合并标题不参与单列估宽）；长文本开 `wrap_text=True` 并按折行数（结合显示宽度与 `\n`，每折行 15–18pt + 留白）设足行高，不留在默认 15pt 截断。修改源文件保留既有行列尺寸（新增宽列/长文本列按需设足）。新建分析/多期/长明细表默认设 `freeze_panes` 于**表头末行下一行 + 左侧固定标识列右侧一格**（如表头 1–3 行、A:C 为标识列 → `D4`，不机械写 `A2`），长明细同时开 `auto_filter`。
+- **条件格式（随数据联动）**：同量纲明细比较可用数据条/色阶（排除编号/日期/标题/小计）；阈值/重复/异常/正负差异用 `conditional_formatting`（引用实际判定列、用协调语义色如红底 `#FFC7CE`/深红字 `#9C0006`，禁黑底白字）。纯色填充同时设同色的 `start_color` 和 `end_color`，避免在线导入丢底色。公式条件格式按应用区左上角解释相对引用，跨区复用须用 `Translator` 平移（或 `excel_format_range.py` 配 `"origin":"A1"`）：
 
 ```python
 from openpyxl.formula.translate import Translator
@@ -113,200 +67,56 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import PatternFill
 
 target_range = 'G2:G40'
-target_anchor = target_range.split(':')[0]
-formula = Translator('=A1>$B$1', origin='A1').translate_formula(target_anchor)
+formula = Translator('=A1>$B$1', origin='A1').translate_formula(target_range.split(':')[0])
 ws.conditional_formatting.add(target_range, FormulaRule(
-    formula=[formula[1:]], fill=PatternFill('solid', fgColor='FFF2CC')))
+    formula=[formula[1:]], fill=PatternFill('solid', start_color='FFF2CC', end_color='FFF2CC')))
 ```
 
-已有 `excel_format_range.py` 调用可在 `--cond-format` 的 formula 规格加 `"origin":"A1"`，脚本按目标范围平移 `params.formula`；不提供 origin 时公式已按目标锚点编写。不在每个区域继续硬写 `A1`，有意固定的查找列用 `$A1`。
-- 行数据存在连续分组：使用同一主题的浅色层级、顶部边框、小标题或分项汇总行；不要插入纯空白行分隔。
-- “维度—类别—数值/占比”汇总：可纵向合并维度名称，并增加简短的特征说明列。
-- 长明细：突出表头、保持筛选区域连续，必要时增加小计行。
-
-### 合并和分组边界
-
-- 操作型明细需要排序、筛选或逐行复制时，不使用纵向合并；保留重复分类值并用边框或底色分组。
-- 展示型汇总才使用纵向合并。合并前确认目标区域没有不同值，仅在首行保留值或公式、清空其余覆盖格后再合并，不以覆盖行重复填值代替合并，避免数据丢失。
-- **合并区域边框与标题扩展**：为合并单元格设置边框或填充时，须遍历该合并矩形内的**全部单元格**（不仅是左上角锚点），避免合并区被覆盖格缺失边框或底色；在已有表右侧新增同属该表的结果列时，若顶部存在横跨原全表的标题合并区，同步将其横向扩展至新末列。
-- 分组底色使用同一主题的 2~3 个浅色层级；不要为每组使用一种高饱和主色。
-- `book.table` / `book.options` 生成的明细表自带比横线淡一级的竖线和外框，用来分开长文本和相邻列，不再另加或去掉；手写的常规单一连续表格不添加闭合外边框。仅在用户提及打印，或同一 Sheet 存在多个相互独立且容易混淆的内容区域时，才为每个完整区域添加浅灰色细实线外边框；连续表格内的分组不是独立区域，不要逐组套框。
-- 修改边框时复制原边框并只替换目标边，避免覆盖其他边框。
+- **合并与分组边界**：操作型明细（需排序/筛选）禁纵向合并；展示型汇总纵向合并前确认无不同值、仅首行留值清空其余覆盖格。**合并区设边框/填充须遍历矩形内全部单元格**；已有表新增结果列时同步横向扩展顶部跨全表标题合并区。连续分组用同主题 2–3 档浅色/顶框/小计，不插空行分隔；单一连续表不加闭合外边框（仅打印或同页多独立区域时各加浅灰细外框）；改边框复制原边框只换目标边。
+- **配色与主题**：优先沿用源配色，新建同表 ≤3 主色，深底白字/浅底深灰字，颜色不作唯一信息载体；启用组件或需要主题预设（晴空明蓝/深海藏青/青松柠绿/湖蓝珊瑚/森氧鲜绿/薰衣草紫/焦糖暖棕/简约暖橙/苔原橄榄/豆沙玫瑰/墨蓝灰/石墨灰/`financial` 或 `Book(primary="#...")`）时按 `assets/excel-report-theme.json`（`load_theme`）按角色取色。
 
 ```python
 import unicodedata
-from copy import copy
 from openpyxl.cell.cell import MergedCell
-from openpyxl.styles import Alignment, Side
+from openpyxl.styles import Alignment
 from openpyxl.utils import get_column_letter
 
-def display_width(value):
-    return sum(2 if unicodedata.east_asian_width(ch) in ('F', 'W') else 1
-               for ch in str(value or ''))
-
-def fit_one_column(ws, col, min_row, max_row, min_w=7, max_w=43,
-                   display_samples=(), font_size=10, bold=False, indent=0):
-    cells = [ws.cell(row, col) for row in range(min_row, max_row + 1)]
-    values = [cell.value for cell in cells
-              if cell.value is not None and not isinstance(cell, MergedCell)
-              and cell.data_type != 'f']
-    # 公式结果、数值和日期通过 display_samples 提供按最终格式呈现的代表文本。
-    samples = values + list(display_samples)
-    base = max((display_width(v) for v in samples), default=0) + indent * 3 + 3
-    style_factor = max(1, font_size / 10) * (1.08 if bold else 1) * 1.20
-    target = max(min_w, min(base * style_factor, max_w))
-    letter = get_column_letter(col)
-    ws.column_dimensions[letter].width = max(ws.column_dimensions[letter].width or 0, target)
-
-def set_top_border(cell, color):        # color 传当前主题的 line，经 color_argb 转换
-    border = copy(cell.border)          # 只替换目标边，保留其余三边
-    border.top = Side(style='thin', color=color)
-    cell.border = border
+def fit_one_column(ws, col, min_row, max_row, min_w=8, max_w=50):
+    anchors = {m.min_row for m in ws.merged_cells.ranges if m.min_col == col < m.max_col}
+    cells = (ws.cell(r, col) for r in range(min_row, max_row + 1) if r not in anchors)
+    vals = (c.value for c in cells if not isinstance(c, MergedCell) and c.data_type != 'f' and c.value is not None)
+    w = max((sum(2 if unicodedata.east_asian_width(c) in ('F', 'W') else 1 for c in str(v)) for v in vals), default=0)
+    dim = ws.column_dimensions[get_column_letter(col)]
+    dim.width = max(dim.width or 0, min_w, min(w + 3, max_w))
 
 def merge_group_label(ws, start_row, end_row, col=1):
-    values = [ws.cell(row, col).value for row in range(start_row, end_row + 1)
-              if ws.cell(row, col).value not in (None, '')]
-    if len({str(value) for value in values}) > 1:
+    vals = [ws.cell(r, col).value for r in range(start_row, end_row + 1) if ws.cell(r, col).value not in (None, '')]
+    if len({str(v) for v in vals}) > 1:
         raise ValueError('合并区域包含不同值，停止合并')
-    value = values[0] if values else None
-    ws.merge_cells(start_row=start_row, start_column=col,
-                   end_row=end_row, end_column=col)
-    ws.cell(start_row, col, value=value).alignment = Alignment(
-        horizontal='center', vertical='center', wrap_text=True)
+    ws.merge_cells(start_row=start_row, start_column=col, end_row=end_row, end_column=col)
+    ws.cell(start_row, col, value=vals[0] if vals else None).alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
 ```
 
-## 4. 配色
+## 4. 图表与 Sheet 组织
 
-- 用户指定配色、品牌色和源文件样式优先。
-- 新建通用工作簿时，从表里记录的东西出发联想颜色：物件本身的颜色、所属行业或学科的惯用色、这件事带来的情绪、季节或节日。再从下表挑色相和气质最接近的一套。「联想」一列只示范怎么联想，表里没列的主题照同样的思路选。表格的用途和语气（正式、内部、要打印）由版式承担，选色只看内容。
-- 用户未指定分类配色时，同一工作簿的实际、预测/假设和预算数据沿用同一主题，通过标题、表头或说明文字区分。
-- 看板在可见内容范围内用 `stripe` 铺整页画布，卡片用 `paper`，卡片之间的横纵留白都属于画布。同一工作簿各新建页共用所选主题；标题、表头、卡片和输入区按各自颜色角色取色。
-- 组件与手写补充样式共用 `assets/excel-report-theme.json`。手写表头、分组、汇总和条件格式也通过 `excel_components.load_theme(theme_name)` 按 `header`、`secondary_header`、`group`、`subtotal`、`warning` 等角色取色，用 `color_argb` 转为 openpyxl 颜色；不另定义一套主色或逐组任意换色。主色浅底只给表头用，数据格白底；分区标题用加粗字和留白区分，不铺色条，整行也不铺主色。主题取色不替代适用组件的实际调用。
+> 交付飞书表格时本地原生图表随工作簿导入，确需补建再按 `references/lark-sheets-chart.md` 用 CLI；标题提及指标均须绑系列，补图例与轴标题，禁 matplotlib/PNG 替代原生图。启用 `Book` 视觉组件或需要组件主题时，用 `card.chart()` / `t.chart()` / `book.chart()` / `excel_components.add_chart()` 或 `style_chart(chart, theme)`；普通简洁建表可直接使用 `openpyxl.chart`，同时设标题、图例、轴标题与清晰配色。
 
-| 预设 | 主色与观感 | 联想 |
-| --- | --- | --- |
-| 晴空明蓝 | 明快天蓝，清爽可信 | 天空、办公协作、互联网产品、客服 |
-| 深海藏青 | 深藏青配柠黄，稳重专业 | 制服、警务、科研、政务 |
-| 青松柠绿 | 墨绿青配柠绿，沉稳自然 | 松林、医药、能源电力、化工材料 |
-| 湖蓝珊瑚 | 湖蓝配珊瑚橙，开阔有水汽 | 海边、游泳、航海、水族 |
-| 森氧鲜绿 | 鲜绿，有生机 | 草木、环保、健身、营养饮食 |
-| 薰衣草紫 | 中紫，优雅有想象力 | 花、设计创意、心理、文艺课程 |
-| 焦糖暖棕 | 焦糖棕配杏黄，温暖有烟火气 | 咖啡、烘焙、家居木作、酒店客房 |
-| 简约暖橙 | 暖橙配灰蓝，活泼亲和 | 橘子、少儿课程、亲子活动、家庭开支 |
-| 苔原橄榄 | 橄榄绿，朴素低调 | 军绿、户外露营、五金工具、园艺 |
-| 豆沙玫瑰 | 豆沙红，柔和温情 | 口红、花艺、女装、纪念日 |
-| 墨蓝灰 | 墨黑蓝，冷静严肃 | 墨水、钢笔、夜空、法律文书 |
-| 石墨灰 | 中性灰，存在感最低 | 只在用户要求黑白、灰色或尽量克制时用 |
+- 类别对比用柱/条形（单系列需逐类着色设 `chart.varyColors = True`），趋势用折线，占比（≤5 类互斥）用饼图/环形图（图例放底部，按最长标签加宽，过多改 Top-N/条形）。折线及组合图折线系列默认关逐点标签（仅按需设末点/峰值）；其他基础图默认开标签。Y 轴默认自动适配；组合图小量级/不同单位系列放右轴。
+- **openpyxl `Reference` 防吞首行**：`chart.add_data(data_ref, titles_from_data=...)` 仅当 `data_ref` 的 `min_row` 包含列标题行时才传 `titles_from_data=True`；若 `min_row` 从首条数据行开始**必须传 `titles_from_data=False`**，严防吞掉首行数据导致系列与类别错位。
+- **图表优先与汇总、分析或总览同页**，多图按网格排布，避开表格。只有密集明细或同页空间不足时再建图表页，跨页引用源数据。用户指定布局时按要求排版。
+- **Sheet 组织**：每 Sheet 主题清晰，不堆叠无关表也不为少量行机械拆页。
 
-补充规则：
-- 给财务专业人员看的正式报表与模型（三大报表、预算、投融资与估值、银行信贷与风险）用 `financial` 财务蓝。门店、作坊和个人的记账、成本、工资台账按记录的内容联想。
-- 主题需要预设里没有的鲜明色相时，用 `Book(primary="#...")` 按主色生成主题。例如高考、考研、考公冲刺这类热血拼搏的主题用正红 `Book(primary="#C83E3B")`；节庆喜庆同理。
-- 工程、制造、物流这类偏工业的主题，按产品或原材料本身联想（化肥想到化学，家具厂想到木作，果蔬加工想到草木），不一律用深海藏青。
-- 联想到两种颜色时，选更贴近这份表核心内容的那一种；实在拿不准用晴空明蓝。
+## 5. 打印版式与按需预览
 
-各主题的画布、文字、卡片、状态和数据色按统一角色定义：主色用于关键数据和标题强调，中性色承担背景与次要信息，红、橙、绿等状态色按异常、预警、成功等业务含义使用。组件和手写样式统一按角色读取。
-
-- 深色背景使用白字，浅色背景使用深灰字，次要信息使用中性灰。
-- 页面标题、卡片和表头使用同一主题的角色色。图表比较独立类别时按主题系列色区分；表达强弱或等级时使用有序深浅。
-- 条件格式、状态色和分组色不要争夺注意力；已有明确状态色时减少其他填充。
-- 颜色不能是唯一信息载体，异常和状态同时保留文字、数值或符号。
-
-## 5. 图表
-
-> 引擎与交付载体按主文档判定。本地构建的原生图表随工作簿导入；确需补建或更新在线图表对象时，按 `references/lark-sheets-chart.md` 使用 CLI，不为统一载体重复创建已有可用图表。图表标题提及的全部指标均须绑定为实际数据系列，补齐图例与轴标题，不以静态截图替代用户需要的原生图表。
-
-- 只有图表能比表格更快表达关系时才添加；简单明细和小型对照表不主动加图。
-- 类别比较优先条形图/柱形图（单系列按分类区分颜色时设 `chart.varyColors = True`），时间趋势使用折线图，总量构成优先饼图/环形图。构成类别互斥、无负值且分母完整，类别较多时按业务意义归并“其他”并保留明细；不以“超过5类”直接改成不表达构成的图。多个对象分别提供各自构成图，需要跨对象比较时再补堆叠图。
-- 系列来自可追溯的数据区或计算区，分类与所有系列一起排序/筛选；不混入重复总计，表格与图表一致区分空白未录入和真实0，不把未录入绘成归零趋势。记录或期间范围扩展时，汇总公式与图表源范围同步更新。系列使用业务名称。输入会更新或需要继续编辑时，使用绑定工作簿数据的原生图表；只有所需统计图型或视觉层级不适合原生图时才用静态图片，并标明快照口径与重建方式。
-- 折线图及组合图中的折线系列默认关闭整系列的逐点标签，仅用户明确要求时开启；末点、峰值、关键点等单点标签可按展示需要单独设置；饼图默认只显示饼内百分比，环形图默认关闭数据标签，两者保留底部分类图例；其他基础图默认开启数据标签，密集时依次采用建议尺寸、稀疏标签、Top-N 或拆图。
-- Y 轴显示范围默认自动适配，不按数据源单列的最小值 / 最大值主动设限；组合图先比较系列单位和量级，把会被压扁的系列放到右轴。
-- 饼图/环图及多系列图例默认放底部；单系列且标题/轴已说明指标时可省略冗余图例。饼区保持相对固定，主要按最长标签增加两侧留白，不随类别数线性加宽。用户明确要求自定义饼环标签时传 `slice_labels="preserve"` 保留配置，不注入固定坐标强行搬动标签。
-- 标题、坐标轴标签与多系列图例是必备项，不因「图意已明显」省略；单位等补充信息避免与轴标签重复表达。
-- 图表沿用工作簿主题，白色绘图区、无外框或浅色细外框，保留必要的浅色主网格线。标题/轴标题/图例显式 `overlay=False`，可见轴显式 `delete=False`；默认自动绘图区布局，不套用固定 `manualLayout` 比例。启用 `Book` 视觉组件或需要组件主题时，在 `book.page()` 用 `card.chart()`，其他工作表用 `t.chart()` / `book.chart()` / `excel_components.add_chart()`；原生组合图配置完成后调用 `excel_components.style_chart(chart, theme)` 应用主题与布局。普通简洁建表可直接使用 `openpyxl.chart`，同时设置标题、图例、轴标题与清晰配色，无需为建图额外启用组件。
-
-```python
-from scripts.excel_components import add_chart, style_chart
-add_chart(ws, "col", anchor="B24:J38", theme="焦糖暖棕", title="月度对照", cats=..., series=...)
-# 若已有原生组合图对象：style_chart(chart, "焦糖暖棕")  # 同时完成主题着色与显式布局
-```
-
-### 图表与汇总正文共同排版
-
-已有汇总、分析或总览页时，相关图表默认放在该页。需要对照同一批类别、名次或金额时，可将图表和紧凑读数表放在同一并排区块；宽度不足或需要展示长明细时上下排列。动态榜单的名称、金额、顺序和图表序列均取同一排名结果。只有用户明确要求独立图表页，或扩宽空白展示区、上下排布后仍无法清晰容纳时，才单独建页；不以图表数量为拆页条件。
-
-图表源数据可放未合并的辅助区或数据子表，图表展示位置仍按正文安排；“图源单独存放”不等于“图表单独成页”。长明细单独保留，不把整段明细复制到汇总页或挂在其右侧。
-
-总览先确定读者打开表格后要判断或处理的事项。把结论和支持它的短表或近期事项放在同一阅读区，提供明细入口。持续更新的均值、排名和期限提示与明细共用期间、有效记录和分母，空白、真实零与未来记录分别处理。
-
-先确定正文宽度、图表尺寸和所在行的显式行高，再计算锚点与间距。看板页内通过 `row.card(span, ...).chart(...)` 单图或并排，表页下方通过 `t.chart(...)` / `book.chart(...)` / `excel.add_chart(...)` 贴合表宽；空间不足则上下排列。多图统一尺寸、锚点对齐，预留行数随实际图高与行高确定，不手猜固定锚点。独立图表块之间建议留 41px 或以上空隙；整页看板中的卡片间距由 `book.page()` 统一分配，避开标题、表格与备注。放置后不再单独改动覆盖区的行高列宽。
-
-## 6. Sheet 组织
-
-- 新建多子表工作簿时，可按总览、明细、参数等用途，选用当前主题色设置子表标签颜色，便于定位（openpyxl 用 `ws.sheet_properties.tabColor`）。
-- 一个 Sheet 应有清晰的阅读主题，但不要机械拆分相关的小型内容。
-- 原始明细与正式汇总、不同对象/周期且阅读路径明显不同、单表过长难以浏览时，拆分到独立 Sheet。
-- 相关的简短摘要、说明和同主题明细可以放在同一 Sheet，通过标题、间距和分区表达层级。
-- 不要把大量逻辑无关的表堆叠在同一 Sheet，也不要为了“整洁”创建大量只有几行内容的 Sheet。
-
-### 组件化展示页
-
-仅在标准模式下用户明确要求美观 / 美化 / 看板 / 可视化展示或特定展示组件时，使用 `references/ref-excel-components.md` 提供的组件（普通新建表默认用简洁常规 openpyxl，不强套组件）。启用组件时，标题、KPI、图表和展示表共享统一正文边界；明细表用 `book.table(...)` 保持一字段一列，汇总/对比等展示表放进 `book.page()` 的 `card.table(...)` 按卡片宽度自适应排布。多分区看板通过 `book.page(..., width_px=...)` 按阅读窗口选宽度，1440px 只是默认起点而非上限，通过列数调整整页，不因字段少而收成窄条。
-
-新建总览或摘要页包含指标卡时，指标卡默认紧接标题与简短期间口径，位于子表导航、长篇口径定义和声明之前，页面顺序按 `references/ref-excel-components.md`。核心指标通常选与正文列数及实际宽度匹配的2–6个。读者需要在输入、计算、结果等页面之间切换，或在较长、较宽的内容间快速定位时，提供导航，优先放在已有汇总或分析页（独立子页可用页眉 `back=` 返回链接）。仅修改已有表的局部内容时，保留原有页面结构。需要导航表时，使用“子表名、子表作用、关键指标（可选）”三列，首列子表名直接加内部超链接。作用说明子表定位及其与上下游子表的数据关系，指标摘要包含名称、数值、单位及必要的期间或业务含义。无可靠指标时省略该列。输入明细和辅助计算表放在分析/结果页之后。用户指定顺序和既有模板位置优先。
-
-汇总页放聚合指标、Top-N、关键结论和导航，逐行明细独立保存；数字用公式引用明细区。计划指标与完成指标分别命名并使用对应日期、状态及筛选条件，卡片、表格和图表沿用同一口径，不将计划量标为完成量。图表与汇总正文的排布统一按第5节执行。
-
-多项可相加成本的总量构成优先用饼图或环形图；多个对象分别创建各自的构成图，同类项目保持同色，需要跨对象比较时再补堆叠图。基础图表配色与所选主题的系列色保持一致；显式系列/数据点颜色优先。
-
-新建甘特图统一使用 `book.gantt(...)`：日期格默认约27px、任务行约20pt，文本列独立设宽；日期区使用淡色四边框，连续相同项目与组内负责人合并，计划色带和实际完成圆点由明细日期及状态驱动。
-
-## 7. 打印场景的可见版式
-
-用户要求打印、PDF 或指定页面版式时，按目标范围设置必要的布局、纸张方向和缩放参数；为完成交付或定位已知异常，可做必要的渲染诊断。用户未要求且无已知异常时，不主动给整簿增加打印配置或预览流程。
-
-只有用户要求 PDF / PNG 产物或预览，或需定位已知具体版式异常时，才用随技能分发的脚本隔离 LibreOffice profile，不直接调用共享 profile 的 `soffice --convert-to`；未触发上述条件时不主动渲染预览，也不导全簿 PDF 逐页验收：
+只有用户要求 PDF / PNG 产物或预览，或定位已知具体版式异常时执行（普通数据导出不套用页面限制，不主动加预览）：
 
 ```bash
 python3 scripts/excel_lo_convert.py ./output.xlsx pdf --outdir ./preview
 python3 scripts/excel_lo_convert.py ./output.xlsx png --sheet 汇总 --outdir ./preview
 ```
 
-png 只渲染一个子表的首页、csv只导出一个子表（默认第一个可见子表），`--sheet`选子表；按所需格式选一条命令，不为表格交付同时做PDF/PNG预览，也不循环逐表调 `png --sheet` 串行启多次 LibreOffice（确需多表预览时单次转整簿 PDF 或只转已知异常页）。stdout为一行JSON：`exit_code=0`及`status=success`时使用`output`；`3`为转换失败，`4`为缺引擎/导出格式不可用。非零回执含`action`与`retry_without_change=false`，不把已有旧文件当本次成功。PDF/PNG转换成功才替换同名目标，失败保留源文件与旧预览，但不因此宣称旧预览包含本次修改。
+- `png` 仅渲染单表首页、`csv` 导单表（`--sheet` 选表）；不循环逐表串行调 `png`（多表预览单次转整簿 PDF 或只转异常页）；stdout 为单行 JSON（`exit_code=0` 且 `status=success` 消费 `output`；`3` 失败、`4` 缺引擎/格式不可用），禁接 `2>&1 | tail` 掩盖退出码。
+- **可选预览超时/失败停该分支**：不换目录/删锁/加长超时重试，保留已完成表格继续交付。缺 LibreOffice 不装引擎，**明文禁止改用其他引擎计算/转换/视觉校验（Excel App、Excel COM / `win32com` / `xlwings`、WPS、Numbers / AppleScript、Python 公式库 `formulas`/`xlcalculator`/`pycel`、HTML/浏览器截图等）**。
+- **A4 版式要求**：未指定方向默认纵向（宽表纵向下截字/字号 <10pt 再改横向并说明）；一页 A4 宽约 81–95（纵向）/ 119–140（横向）；禁斑马纹，完整内容区加浅灰细外框，字号 ≥10pt，不截字/不显 `####`/不被遮挡；修改源表只清已确认斑马纹，不删语义填充。
 
-直接执行命令或用`subprocess.run(..., capture_output=True, text=True)`保存结果；不接`2>&1 | tail`，其退出码属于tail而非转换器。需要后处理时只在转换进程退出0后使用回执`output`，不凭目录里存在文件继续。后台沿原任务取回执，不重启同一转换。已得到本次所需预览则直接使用；仅为再看一次不重转。
-
-**可选预览失败后停止该分支**：`timeout`不靠换目录、删锁文件/旧产物或加长超时恢复；保留已完成表格，继续不依赖预览的保存、导入和交付。用户要求的格式未生成时说明未完成，实际修正输入、参数或运行条件后才恢复。缺少 LibreOffice 时不安装引擎，**明文禁止改用任何其他引擎做计算、转换或视觉校验（包括 Excel App、Excel COM / `win32com` / `xlwings`、WPS、Numbers / AppleScript、Python 公式计算库如 `formulas`/`xlcalculator`/`pycel`、HTML 镜像或浏览器截图链路）**；仅导出格式不支持可用已有能力或说明限制。已知版式异常按受影响范围处理，不扩展成全表验收。
-
-- 先确定视觉版式方向：用户明确指定纵向或横向时严格遵循；只提及 A4/打印而未指定时默认纵向。仅当宽表在纵向下会出现截字、过度换行或字号低于 10pt 时，才采用横向视觉密度，并在交付说明中注明。
-- 以一页 A4 的信息密度为目标：纵向列宽总和约 81，横向约 119；内容过多时重组为摘要，不压成不可读的小字。需要打印 / PDF 输出时再按要求设置对应纸张方向与缩放，普通数据导出不套用页面限制。
-- 默认不使用斑马纹和大面积装饰底色，只保留表头、分组、小计和异常等语义强调。
-- 为完整内容区增加浅灰色细实线闭合外边框；保证字号不小于 10pt。
-- 用户要求的打印范围内，标题、正文、备注和合计必须完整可见，不得截字、溢出、显示 `####` 或被图表/图片遮挡；不将本节的打印要求用于普通数据导出。
-- 修改源文件时只清除已确认属于斑马纹的行，不要清除状态色、分组色或其他语义填充。
-
-```python
-from copy import copy
-from openpyxl.styles import PatternFill
-
-def prepare_print_visual_layout(ws, min_row, max_row, min_col, max_col,
-                                confirmed_zebra_cells=()):
-    """只调整可见版式；不要写入打印配置或清除语义填色。"""
-    ws.sheet_view.showGridLines = False
-    for cell in confirmed_zebra_cells:  # 仅清除已确认的斑马纹单元格
-        cell.fill = PatternFill(fill_type=None)
-
-    for row in ws.iter_rows(min_row=min_row, max_row=max_row,
-                            min_col=min_col, max_col=max_col):
-        for cell in row:
-            font = copy(cell.font)
-            font.size = max(font.size or 10, 10)
-            cell.font = font
-            if isinstance(cell.value, str) and not cell.value.startswith('='):
-                alignment = copy(cell.alignment)
-                alignment.wrap_text = True
-                cell.alignment = alignment
-
-    # 保留已按显示内容确定的列宽；不要为打印把数值列统一缩窄。
-```
-
-===== 全文完（共 312 行）=====
+===== 全文完（共 122 行）=====

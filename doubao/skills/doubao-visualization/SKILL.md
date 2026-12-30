@@ -1,6 +1,6 @@
 ---
 name: doubao-visualization
-description: 用图表、图解、原图标注或动态演示呈现数据、流程、机制、关系和证据。确定性图表、图解与交互按需求选 ECharts、HTML/SVG、原图叠加或 Canvas 2D。用户有明确打印诉求时不使用本 Skill。不承接地图、附件交付、海报、头像、写实图片和纯艺术插画。
+description: 用图表呈现数据，用图解或动态演示解释流程、机制与关系，用原图标注展示证据。按需使用ECharts、HTML/SVG、Canvas 2D。不用于打印、地图、附件交付、海报、头像、写实图或纯艺术插画。
 ---
 
 # 统一可视化

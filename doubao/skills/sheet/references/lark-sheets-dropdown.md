@@ -58,20 +58,9 @@ lark-cli sheets +cells-set \
 >
 > ⚠️ **`--ranges` 的 sheet 前缀支持标准 A1 单引号写法**——`+dropdown-update` / `+dropdown-delete` 的 `--ranges` 每项必须带 sheet 前缀；普通表名可裸写（如 `明细!A2:A100`），**表名含 `!` 等特殊字符时必须用单引号包裹**（如 `'Q1!预算'!A2:A100`），去掉引号会导致表名与范围拆错。`--source-range` 与 `--range` 同样遵循标准 A1 写法。
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+dropdown-get` | read | 对象 |
-| `+dropdown-set` | write | 对象 |
-| `+dropdown-update` | write | 对象 |
-| `+dropdown-delete` | high-risk-write | 对象 |
-
 ## Flags
 
 ### `+dropdown-get`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -79,41 +68,38 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+dropdown-set`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 目标范围（A1 格式，如 `A2:A100`） |
-| `--options` | string + File + Stdin（复合 JSON） | xor | 下拉选项 JSON 数组，例如 `["opt1","opt2"]`。服务端不限制选项数量，也不限制单个选项长度；含逗号的选项可以接受（写入时会自动转义）。大量选项建议改用 `--source-range`。 |
-| `--colors` | string + File + Stdin（简单 JSON） | optional | 下拉胶囊背景色，RGB hex 数组。新建时默认不要传：省略即使用内置 10 色色板；仅在用户明确要求或选项有清晰语义配色时传。胶囊文字默认黑色，应选浅色、低饱和度背景。长度可短不可长——超长 Validate 拦截（`--colors length (N) must not exceed dropdown source size (M)`），未指定项按内置色板循环补色。单独传即生效；`--highlight=false` 时被忽略。 |
+| `--options` | json(@/-) | xor | 下拉选项 JSON 数组，例如 `["opt1","opt2"]`。服务端不限制选项数量，也不限制单个选项长度；含逗号的选项可以接受（写入时会自动转义）。大量选项建议改用 `--source-range`。 |
+| `--colors` | json-arr(@/-) | optional | 下拉胶囊背景色，RGB hex 数组。新建时默认不要传：省略即使用内置 10 色色板；仅在用户明确要求或选项有清晰语义配色时传。胶囊文字默认黑色，应选浅色、低饱和度背景。长度可短不可长——超长 Validate 拦截（`--colors length (N) must not exceed dropdown source size (M)`），未指定项按内置色板循环补色。单独传即生效；`--highlight=false` 时被忽略。 |
 | `--multiple` | bool | optional | 启用多选；默认 `false`。本 flag 只设置验证规则，不会写入选中值；后续用 `+cells-set` 写值时必须传 `multiple_values` 数组，不要传逗号拼接的 `value` |
 | `--highlight` | bool | optional | 下拉胶囊背景色高亮开关。**不传 = 开**（按内置 10 色色板循环上色）；`--highlight=false` 关闭得到纯白下拉。配色用 `--colors` 覆盖。 |
 | `--source-range` | string | xor | listFromRange 模式的下拉源 range，A1 表示法 + sheet 前缀（如 `'Sheet1'!T1:T3`）。映射到 server `data_validation.range`，搭配 server `data_validation.type='listFromRange'` 自动生效。跟 `--options` 二选一：传 `--options` 走 inline 列表（type=list），传本 flag 走 range 引用（type=listFromRange）。`--colors` 长度规则不变（≤ 源 range 单元格数），`--highlight` / `--multiple` 行为相同。当 `--highlight` 开启且 source 覆盖单元格数超过 2000 时，服务端会将该下拉判为 option-error（这是不支持的组合）；CLI 会在返回结果的 `data.warnings` 中给出 warning。如需取消，传 `--highlight=false`。 |
 
 ### `+dropdown-update`
 
-_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+_无 sheet 定位（仅 URL/token）_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--ranges` | string + File + Stdin（简单 JSON） | required | 目标范围 JSON 数组（最多 100 个），每项必须带 sheet 前缀（如 ["Sheet1!A2:A100","'Q1!预算'!C2:C100"]，支持标准 A1 单引号，表名含 ! 等特殊字符时须用单引号包裹）；前缀必须与 sheet 真实显示名完全一致（含大小写），不接受 sheet reference_id |
-| `--options` | string + File + Stdin（复合 JSON） | xor | 下拉选项 JSON 数组，例如 `["opt1","opt2"]`。服务端不限制选项数量，也不限制单个选项长度；含逗号的选项可以接受（写入时会自动转义）。大量选项建议改用 `--source-range`。 |
-| `--colors` | string + File + Stdin（简单 JSON） | optional | 下拉胶囊背景色，RGB hex 数组（按选项位置对应）。更新会重写整条验证规则：若用户未要求重置配色，先用 +dropdown-get 回读（listFromRange 须在变更前另读旧源区域单元格值），按「原选项值 → 颜色」映射依新顺序组装本 flag（切勿在删减/重排选项后原样回传旧 highlight_colors）；若回读到 enable_highlight: false 则改传 --highlight=false；省略会按内置 10 色色板重建。用户明确要求新配色或选项有清晰语义配色时，应选浅色、低饱和度背景以适配黑色文字。长度可短不可长——超长 Validate 拦截（--colors length (N) must not exceed dropdown source size (M)），未指定项按内置色板循环补色。单独传即生效；--highlight=false 时被忽略。 |
+| `--ranges` | json-arr(@/-) | required | 目标范围 JSON 数组（最多 100 个），每项必须带 sheet 前缀（如 ["Sheet1!A2:A100","'Q1!预算'!C2:C100"]，支持标准 A1 单引号，表名含 ! 等特殊字符时须用单引号包裹）；前缀必须与 sheet 真实显示名完全一致（含大小写），不接受 sheet reference_id |
+| `--colors` | json-arr(@/-) | optional | 下拉胶囊背景色，RGB hex 数组（按选项位置对应）。更新会重写整条验证规则：若用户未要求重置配色，先用 +dropdown-get 回读（listFromRange 须在变更前另读旧源区域单元格值），按「原选项值 → 颜色」映射依新顺序组装本 flag（切勿在删减/重排选项后原样回传旧 highlight_colors）；若回读到 enable_highlight: false 则改传 --highlight=false；省略会按内置 10 色色板重建。用户明确要求新配色或选项有清晰语义配色时，应选浅色、低饱和度背景以适配黑色文字。长度可短不可长——超长 Validate 拦截（--colors length (N) must not exceed dropdown source size (M)），未指定项按内置色板循环补色。单独传即生效；--highlight=false 时被忽略。 |
 | `--multiple` | bool | optional | 启用多选。本 flag 只更新验证规则，不会写入选中值；后续用 `+cells-set` 写值时必须传 `multiple_values` 数组，不要传逗号拼接的 `value` |
-| `--highlight` | bool | optional | 下拉胶囊背景色高亮开关。**不传 = 开**（按内置 10 色色板循环上色）；`--highlight=false` 关闭得到纯白下拉。配色用 `--colors` 覆盖。 |
-| `--source-range` | string | xor | listFromRange 模式的下拉源 range，A1 表示法 + sheet 前缀（如 `'Sheet1'!T1:T3`）。映射到 server `data_validation.range`，搭配 server `data_validation.type='listFromRange'` 自动生效。跟 `--options` 二选一：传 `--options` 走 inline 列表（type=list），传本 flag 走 range 引用（type=listFromRange）。`--colors` 长度规则不变（≤ 源 range 单元格数），`--highlight` / `--multiple` 行为相同。当 `--highlight` 开启且 source 覆盖单元格数超过 2000 时，服务端会将该下拉判为 option-error（这是不支持的组合）；CLI 会在返回结果的 `data.warnings` 中给出 warning。如需取消，传 `--highlight=false`。 |
 
-### `+dropdown-delete`
+_同 `+dropdown-set`：`--options`、`--highlight`、`--source-range`_
 
-_公共：URL/token（无 sheet 定位） · 系统：`--yes`、`--dry-run`_
+### `+dropdown-delete`（high-risk）
+
+_无 sheet 定位（仅 URL/token）_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--ranges` | string + File + Stdin（简单 JSON） | required | 目标范围 JSON 数组（最多 100 个），每项必须带 sheet 前缀（如 ["Sheet1!E2:E6","'Q1!预算'!E2:E6"]，支持标准 A1 单引号，表名含 ! 等特殊字符时须用单引号包裹）；前缀必须与 sheet 真实显示名完全一致（含大小写），不接受 sheet reference_id |
+| `--ranges` | json-arr(@/-) | required | 目标范围 JSON 数组（最多 100 个），每项必须带 sheet 前缀（如 ["Sheet1!E2:E6","'Q1!预算'!E2:E6"]，支持标准 A1 单引号，表名含 ! 等特殊字符时须用单引号包裹）；前缀必须与 sheet 真实显示名完全一致（含大小写），不接受 sheet reference_id |
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+dropdown-set` `--options` / `+dropdown-update` `--options`
 
@@ -194,4 +180,4 @@ lark-cli sheets +dropdown-delete --url "https://example.feishu.cn/sheets/shtXXX"
   --ranges '["明细!A2:A100"]' --dry-run
 ```
 
-===== 全文完（共 197 行）=====
+===== 全文完（共 183 行）=====

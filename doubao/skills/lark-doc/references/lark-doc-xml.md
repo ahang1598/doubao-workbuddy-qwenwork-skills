@@ -85,7 +85,7 @@ OKR block 可用 XML 格式完整表达。创建前先参考 [`lark-okr`](../../
 获取时，XML 结构示例如下：
 
 ```xml
-<okr cycle-id="" cycle-name="CYCLE_NAME" user-name="USER_NAME">
+<okr cycle-id="" cycle-name="CYCLE_NAME" user-name="USER_NAME" progress-fill-mode="both" progress-status-visible="false" score-visible="false">
   <okr-objective objective-id="OBJECTIVE_ID" status="normal" percent="80" score="75">
     <p>O 描述</p>
     <okr-progress>
@@ -93,7 +93,7 @@ OKR block 可用 XML 格式完整表达。创建前先参考 [`lark-okr`](../../
       <checkbox done="true">事项</checkbox>
       <ul><li>列表项内可包含 <a href="https://example.com">链接</a></li></ul>
     </okr-progress>
-    <okr-key-result key-result-id="KEY_RESULT_ID" status="risk" percent="60" score="80">
+    <okr-key-result key-result-id="KEY_RESULT_ID" visible="false" status="risk" percent="60" score="80">
       <p>KR 描述</p>
       <okr-progress>
         <p>KR 进展</p>
@@ -104,9 +104,13 @@ OKR block 可用 XML 格式完整表达。创建前先参考 [`lark-okr`](../../
 ```
 
 - `cycle-id` 仅用于创建时挂载已有当前周期 OKR；`cycle-name`、`user-name` 只读。
+- `progress-fill-mode` 控制进展填写范围，取值 `kr|o|both|none`，默认 `none`。
+- `progress-status-visible`（状态与进度）、`score-visible`（分数）取值 `true|false`，默认 `true`。
+- 创建时可用 `hidden-objective-ids` / `hidden-key-result-ids` 隐藏 O / KR，多个 ID 用逗号分隔。
 - `objective-id`、`key-result-id` 为只读业务 ID，更新已有 OKR 时保持不变。
 - `okr-objective` / `okr-key-result`
   - 可更新 `status`、`percent`、`score`；`percent` / `score` 取值 0-100，`status` 取值 `unset`/`normal`/`risk`/`extended`。
+  - `visible` 控制单条显隐，取值 `true|false`，默认 `true`。
   - 不可更新 objective 和 key-result 内容描述。
 - `okr-progress` 承载进展内容，支持更新。直接子节点支持 `<p>`、`<checkbox>`、`<grid>`、`<img>`、`<source>`、`<ol>`、`<ul>`、`<h1>` 到 `<h9>`。
 

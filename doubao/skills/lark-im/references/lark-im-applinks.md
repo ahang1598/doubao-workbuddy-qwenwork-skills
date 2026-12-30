@@ -61,7 +61,7 @@ Reading the containing message alone does not read the linked snapshot. Use this
 ### 1. Find the sharing URL
 
 - If the user supplied the URL directly, go to query. If the complete containing message is already available, reuse it.
-- Otherwise, read the containing message with [`+messages-mget`](../SKILL.md#im-messages-mget), or locate it with [`+chat-messages-list`](../SKILL.md#im-chat-messages-list). Use `--format json` to avoid table truncation. Restrict conversation reads to the user's requested scope.
+- Otherwise, read the containing message with [`+messages-mget`](../SKILL.md#im-messages-mget), or locate it with [`+chat-messages-list`](../SKILL.md#im-chat-messages-list). For `+chat-messages-list`, prefer `--concise` for reading. To extract the full `content` field, use `--format json` without `--concise` to avoid table truncation. Restrict conversation reads to the user's requested scope.
 
 ```bash
 lark-cli im +messages-mget --message-ids om_REPLACE_WITH_MESSAGE_ID --format json

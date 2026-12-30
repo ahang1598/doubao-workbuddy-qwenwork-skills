@@ -37,7 +37,7 @@
 
 - 版本冲突就用当前内容和版本继续。
 - 命令不支持时，查用法或换一个能完成同一改动的工具。
-- **`str_replace` 报 `4000002`（`match count=0`）**：多因目标文本跨文本块、行内对象隔断、页眉页脚范围外或标点/空白/弯引号转义失配；最多核对 1 次原文并确认传参无误，仍失配且已定位到单块时**立即改用 `block_replace`（传最新 block XML）**，禁止原地反复试 `str_replace`。注意：**`--pattern` 当前不支持 `@file` 或 `-`（stdin）**；Windows 下含中文弯引号（`“”‘’`）严禁直接拼进 PowerShell 双引号字符串，必须用 Python `subprocess.run(argv, shell=False)` 参数数组传参（见[Windows 兼容性](windows-compat.md)）。
+- **`str_replace` 报 `4000002`（`match count=0`）**：多因目标文本跨文本块、行内对象隔断、页眉页脚范围外或标点/空白/弯引号转义失配；最多核对 1 次原文并确认传参无误，仍失配且已定位到单块时**立即改用 `block_replace`（传最新 block XML）**，禁止原地反复试 `str_replace`。注意：**`--pattern` 当前不支持 `@file` 或 `-`（stdin）**；使用 PowerShell 且参数含中文弯引号（`“”‘’`）时，严禁直接拼进 PowerShell 双引号字符串，必须用 Python `subprocess.run(argv, shell=False)` 参数数组传参（见[Windows 兼容性](windows-compat.md)）。
 
 整份 DOCX 提交超时或结果丢失时，继续跟进原请求，别再提交一次。
 

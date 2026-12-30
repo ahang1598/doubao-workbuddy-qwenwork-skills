@@ -16,7 +16,7 @@
 - **读取频次**：首次进入模板流程，完整读取 SKILL.md 和本文。`tools.md` 以章节为阅读单位，只完整读取当前实际使用的部分；首次发布读普通发布与结果处理，用整稿配方再读配方，有指标填值再读指标，严格诊断仅在需要时读对应部分。后续继续同稿、同工具时沿用已读说明，先核对目标 ID 与原有内容；新模板、新接口或参数问题再查相关节或 help，不为每页重复加载全文。本条仅规定模板分支的读取方式。
 - **轻量发布**：`template_publish.py` 以业务 ACK 和真实页面 ID 登记写入。视觉、密度、源几何和风格检查默认提供诊断；`--no-lint` 可直接跳过误报，理由用可选 `--reason` 简记；`--strict` 才启用严格检查。已 ACK 的差异作为可选诊断，状态未知时只读恢复，避免重复新增。全部页面写入完成后进入 Step 6 交付，默认不主动执行成稿回读、全页截图验收或循环修复；用户明确要求检查或排障时再按需处理。逐页配方、具体参数及交付步骤见 Step 5–6。
 
-**本地电脑模式**：按 `SKILL.md`「权威经验」中的运行环境规则判为本地电脑时，读完本文档后必须完整 Read [`local-compat.md`](../workflow/local-compat.md) 与（若 Windows）[`windows-compat.md`](../workflow/windows-compat.md)。
+**本地电脑模式**：判为本地电脑时，按 `SKILL.md`「权威经验」7–8 读 [`local-compat.md`](../workflow/local-compat.md)（仅无 `Bash` 的 Windows 再读 [`windows-compat.md`](../workflow/windows-compat.md)）。
 
 
 ## CWD 与产物目录

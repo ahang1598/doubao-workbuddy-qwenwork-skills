@@ -43,7 +43,7 @@
 
 ## 图表与可视化
 
-- 分析/统计/建模任务需要图表（趋势、分布、相关、ROC、对比等）时，图表的类型选择、载体（Excel 原生图表或 Matplotlib 静态图片）、样式、轴/图例/网格和布局按 `references/ref-excel-visual-standards.md` 第 5 节执行。需要动态联动优先原生图表；复杂统计图可用 Matplotlib，但必须标明静态快照并保留生成口径。
-- 图表所需的坐标序列、展开数据等中间区，按 `references/ref-excel-visual-standards.md` 第 6 节放到独立 Sheet 或主表下方，不要顶在结果表右侧与之并排。
+- 分析/统计/建模任务需要图表（趋势、分布、相关、ROC、对比等）时，原生图表的类型、样式和布局见 `references/ref-excel-visual-standards.md`「图表与 Sheet 组织」。需要动态联动优先原生图表；复杂统计图可用 Matplotlib，但必须标明静态快照并保留生成口径。
+- 图表所需的坐标序列、展开数据等中间区放到独立 Sheet 或主表下方，不要顶在结果表右侧与之并排。
 
 ===== 全文完（共 49 行）=====

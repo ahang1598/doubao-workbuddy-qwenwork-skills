@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -39,6 +39,26 @@ MISSING_LIBREOFFICE_GUIDANCE = (
     "New-Object -ComObject Excel.Application、WPS、Numbers / AppleScript、"
     "Python 公式计算库（formulas/xlcalculator/pycel）等替代计算或校验。"
 )
+
+MAX_FORMULA_SAMPLE_CHARS = 200
+MAX_DIAGNOSTIC_ENTRIES = 8
+FORMULA_REF_AND_QUOTE_RE = re.compile(r'"(?:""|[^"])*"|\'(?:\'\'|[^\'])*\'|\[[^\]]*\]')
+FORMULA_FUNC_RE = re.compile(r'(?<![A-Za-z0-9_.])([A-Za-z_][A-Za-z0-9_.]*)\s*\(')
+FULLWIDTH_FORMULA_CHARS = frozenset(('“', '”', '‘', '’', '（', '）', '，'))
+MODERN_EXCEL_FUNCTIONS = frozenset((
+    'XLOOKUP', 'XMATCH', 'LET', 'LAMBDA', 'FILTER', 'SORT', 'SORTBY', 'UNIQUE', 'SEQUENCE',
+    'TEXTJOIN', 'TEXTSPLIT', 'TEXTBEFORE', 'TEXTAFTER', 'VSTACK', 'HSTACK', 'TOCOL', 'TOROW',
+    'IFS', 'SWITCH', 'MAXIFS', 'MINIFS', 'CONCAT', 'IFNA',
+    'STDEV.S', 'STDEV.P', 'VAR.S', 'VAR.P', 'COVARIANCE.S', 'COVARIANCE.P',
+    'NORM.S.DIST', 'NORM.DIST', 'NORM.S.INV', 'NORM.INV',
+    'CHISQ.DIST', 'CHISQ.DIST.RT', 'CHISQ.INV', 'CHISQ.INV.RT', 'CHISQ.TEST',
+    'T.DIST', 'T.DIST.2T', 'T.DIST.RT', 'T.INV', 'T.INV.2T', 'T.TEST',
+    'F.DIST', 'F.DIST.RT', 'F.INV', 'F.INV.RT', 'F.TEST',
+    'RANK.EQ', 'RANK.AVG', 'PERCENTILE.INC', 'PERCENTILE.EXC',
+    'QUARTILE.INC', 'QUARTILE.EXC', 'WORKDAY.INTL', 'NETWORKDAYS.INTL',
+    'CEILING.MATH', 'FLOOR.MATH', 'FORECAST.LINEAR', 'AGGREGATE',
+    'CONFIDENCE.NORM', 'CONFIDENCE.T', 'BETA.DIST', 'BETA.INV', 'GAMMA.DIST', 'GAMMA.INV',
+))
 
 RECALCULATE_MACRO = """<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
@@ -215,6 +235,412 @@ def _read_calculated_ranges(output, selections):
         workbook.close()
 
 
+def _sparse_sheet_errors(workbook, sheet):
+    from openpyxl.utils.cell import get_column_letter
+    from _excel_ranges import _RangeWorkSheetParser, is_typed_error
+
+    with sheet._get_source() as source:
+        parser = _RangeWorkSheetParser(source, getattr(sheet, '_shared_strings', ()),
+                                       data_only=getattr(workbook, 'data_only', True), epoch=workbook.epoch,
+                                       date_formats=getattr(sheet, '_date_formats', set()),
+                                       timedelta_formats=getattr(sheet, '_timedelta_formats', set()))
+        for _, cells in parser.parse():
+            for cell in cells:
+                if is_typed_error(cell['data_type'], cell['value']):
+                    yield get_column_letter(cell['column']) + str(cell['row']), cell['value']
+
+
+def _iter_sheet_errors(workbook, sheet):
+    from _excel_ranges import is_typed_error
+
+    read_only = getattr(workbook, 'read_only', False)
+    if read_only and hasattr(sheet, '_get_source'):
+        yield from _sparse_sheet_errors(workbook, sheet)
+        return
+    if read_only:
+        sheet.reset_dimensions()
+    for row in sheet.iter_rows():
+        for cell in row:
+            if is_typed_error(cell.data_type, cell.value):
+                yield cell.coordinate, cell.value
+
+
+def scan_formula_errors(wb, *, max_errors=50):
+    """Count typed Excel error cells, retaining at most max_errors samples."""
+    if max_errors < 0:
+        raise ValueError('max_errors must be non-negative')
+    total, by_sheet, by_error_type = 0, {}, {}
+    samples = []
+    for sheet in wb.worksheets:
+        for coord, error in _iter_sheet_errors(wb, sheet):
+            by_error_type[error] = by_error_type.get(error, 0) + 1
+            total += 1
+            # Prefer one sample per error, then a second and third for diagnostics.
+            # Within each priority preserve the earliest cells in scan order.
+            rank = min(by_error_type[error], 4)
+            if len(samples) < max_errors:
+                samples.append((rank, sheet.title, coord, error))
+            elif rank < 4 and samples:
+                worst = max(item[0] for item in samples)
+                if rank < worst:
+                    idx = next(i for i in reversed(range(len(samples))) if samples[i][0] == worst)
+                    samples.pop(idx)
+                    samples.append((rank, sheet.title, coord, error))
+    for _, title, coord, error in samples:
+        by_sheet.setdefault(title, []).append({'cell': coord, 'error': error})
+    out = {'total_error_cells': total, 'by_sheet': by_sheet, 'truncated': total > max_errors}
+    if total > 0:
+        out['by_error_type'] = dict(sorted(by_error_type.items(), key=lambda kv: (-kv[1], kv[0])))
+    return out
+
+
+def _format_formula_text(text):
+    text = text.replace('\r', '\\r').replace('\n', '\\n')
+    if len(text) > MAX_FORMULA_SAMPLE_CHARS:
+        text = text[:MAX_FORMULA_SAMPLE_CHARS - 1] + '…'
+    return text
+
+
+def _parse_xml_formula_element(f_el, coord, shared_anchors):
+    """Parse an OOXML <f> element -> (formula_str, formula_type, formula_ref)."""
+    f_type_attr = (f_el.get('t') or '').lower()
+    f_ref = f_el.get('ref')
+    f_si = f_el.get('si')
+    inner = (f_el.text or '').strip()
+
+    if f_type_attr == 'datatable':
+        parts = []
+        if f_ref:
+            parts.append(str(f_ref))
+        parts.extend('{}={}'.format(key, f_el.get(key)) for key in ('r1', 'r2') if f_el.get(key))
+        return _format_formula_text('DataTable({})'.format(', '.join(parts))), 'data_table', f_ref
+
+    if f_type_attr == 'array':
+        if inner:
+            raw_f = inner if inner.startswith('=') else '=' + inner
+        else:
+            raw_f = 'ArrayFormula({})'.format(f_ref) if f_ref else 'ArrayFormula()'
+        return _format_formula_text(raw_f), 'array', f_ref
+
+    if f_type_attr == 'shared':
+        if f_si is not None and inner:
+            shared_anchors[f_si] = (coord, inner)
+        if inner:
+            raw_f = inner if inner.startswith('=') else '=' + inner
+            return _format_formula_text(raw_f), 'normal', None
+        if f_si is not None and f_si in shared_anchors and coord:
+            anchor_coord, base_text = shared_anchors[f_si]
+            base_eq = base_text if base_text.startswith('=') else '=' + base_text
+            try:
+                from openpyxl.formula.translate import Translator
+                translated = Translator(base_eq, origin=anchor_coord).translate_formula(coord)
+            except Exception:
+                translated = base_eq
+            return _format_formula_text(translated), 'normal', None
+        return _format_formula_text('SharedFormula(si={})'.format(f_si or '?')), 'shared', None
+
+    raw_f = (inner if inner.startswith('=') else '=' + inner) if inner else '='
+    return _format_formula_text(raw_f), 'normal', None
+
+
+def _split_address(coord):
+    from openpyxl.utils.cell import coordinate_from_string, column_index_from_string
+
+    column, row = coordinate_from_string(coord)
+    return row, column_index_from_string(column)
+
+
+def _address_column(address):
+    from openpyxl.utils.exceptions import CellCoordinatesException
+
+    try:
+        return _split_address(address)[1]
+    except (CellCoordinatesException, ValueError):
+        return 0
+
+
+def _worksheet_cells(stream, last_needed_row):
+    """Yield sparse OOXML cells, including implicitly addressed cells, through the last needed row."""
+    from openpyxl.utils.cell import get_column_letter
+    from openpyxl.xml.functions import iterparse
+    from _excel_ranges import infer_worksheet_row
+
+    events = iterparse(stream, events=('start', 'end'))
+    _, root = next(events)
+    namespace = root.tag.rpartition('}')[0] + '}' if '}' in root.tag else ''
+    row_tag, cell_tag = namespace + 'row', namespace + 'c'
+    sheet_data = None
+    row = 0
+    for event, element in events:
+        if element.tag == namespace + 'sheetData':
+            if event == 'end':
+                break
+            sheet_data = element
+        elif element.tag == row_tag and sheet_data is not None:
+            row_attr = element.get('r', '')
+            if event == 'start':
+                if row_attr.isdecimal() and int(row_attr) > last_needed_row:
+                    break
+                continue
+            row = int(row_attr) if row_attr.isdecimal() else infer_worksheet_row(element, cell_tag, row + 1)
+            if row > last_needed_row:
+                break
+            column = 0
+            last_address = None
+            for cell in element.iterfind(cell_tag):
+                address = cell.get('r')
+                if address:
+                    last_address = address.upper()
+                    yield last_address, cell, namespace
+                else:
+                    if last_address:
+                        column = _address_column(last_address)
+                        last_address = None
+                    column += 1
+                    yield get_column_letter(column) + str(max(1, row)), cell, namespace
+            sheet_data.remove(element)
+            if row == last_needed_row:
+                break
+
+
+def _formula_coverage(formula_type, reference):
+    from openpyxl.utils.cell import range_boundaries
+
+    if not reference or formula_type not in ('array', 'data_table'):
+        return None
+    try:
+        left, top, right, bottom = range_boundaries(reference)
+    except ValueError:
+        return None
+    if None not in (left, top, right, bottom) and (left < right or top < bottom):
+        return top, bottom, left, right
+    return None
+
+
+def _is_formula_anchor(formula):
+    kind = formula.get('t', '').lower()
+    if kind == 'shared':
+        return bool((formula.text or '').strip())
+    return kind in ('array', 'datatable') and bool(formula.get('ref'))
+
+
+def _attribute_sheet_errors(stream, pending, allow_static):
+    from _excel_ranges import is_typed_error
+
+    anchors, direct, covered, literals = {}, {}, [], set()
+    last_needed_row = max(target[0] for target in pending.values())
+    for address, cell, namespace in _worksheet_cells(stream, last_needed_row):
+        formula = cell.find(namespace + 'f')
+        if formula is None:
+            if address in pending and is_typed_error(cell.get('t'), cell.findtext(namespace + 'v')):
+                literals.add(address)
+            continue
+        if address not in pending and not _is_formula_anchor(formula):
+            continue
+        text, kind, reference = _parse_xml_formula_element(formula, address, anchors)
+        if address in pending:
+            direct[address] = (address, text, kind)
+        bounds = _formula_coverage(kind, reference)
+        if bounds:
+            covered.append((bounds, (address, text, kind)))
+
+    for address, (row, column, item) in pending.items():
+        match = direct.get(address)
+        if not match:
+            match = next((origin for (top, bottom, left, right), origin in covered
+                          if top <= row <= bottom and left <= column <= right), None)
+        if match:
+            anchor, item['formula'], kind = match
+            if kind and kind != 'normal':
+                item['formula_type'] = kind
+            if anchor != address:
+                item['formula_anchor'] = anchor
+        elif allow_static and address in literals:
+            item['is_static_error'] = True
+
+
+def _attribute_archive_errors(archive, parts, needed_by_sheet, inspected_sheets):
+    for name, targets in needed_by_sheet.items():
+        pending = {coord: target for coord, target in targets.items()
+                   if 'formula' not in target[2] and not target[2].get('is_static_error')}
+        if name not in parts or not pending:
+            continue
+        with archive.open(parts[name]) as stream:
+            _attribute_sheet_errors(stream, pending, name not in inspected_sheets)
+        inspected_sheets.add(name)
+
+
+def _lookup_error_formulas(by_sheet, candidate_paths):
+    """Read formula text for sampled error cells in one sparse XML pass per error sheet."""
+    from _xlsx_compat import open_checked_xlsx_zip, resolve_ooxml_sheet_parts
+
+    needed_by_sheet = {}
+    for sheet_name, items in by_sheet.items():
+        targets = {}
+        for item in items:
+            coord = item['cell'].upper()
+            row_num, col_num = _split_address(coord)
+            targets[coord] = (row_num, col_num, item)
+        if targets:
+            needed_by_sheet[sheet_name] = targets
+    if not needed_by_sheet:
+        return True, None
+
+    last_err = None
+    any_candidate_opened = False
+    inspected_sheets = set()
+    for cand in candidate_paths:
+        if not cand:
+            continue
+        p = Path(cand)
+        if not p.is_file() or p.suffix.lower() not in ('.xlsx', '.xlsm'):
+            continue
+        try:
+            with open_checked_xlsx_zip(str(p)) as zf:
+                sheet_parts = resolve_ooxml_sheet_parts(zf)
+                if not sheet_parts:
+                    raise ValueError('workbook has no readable worksheet parts')
+                any_candidate_opened = True
+                _attribute_archive_errors(zf, sheet_parts, needed_by_sheet, inspected_sheets)
+
+            has_unresolved = any(
+                'formula' not in it and not it.get('is_static_error')
+                for targets in needed_by_sheet.values()
+                for _, _, it in targets.values()
+            )
+            if not has_unresolved:
+                return True, None
+        except Exception as exc:
+            last_err = str(exc)
+    if any_candidate_opened:
+        unresolved = [
+            '{}!{}'.format(sn, coord)
+            for sn, targets in needed_by_sheet.items()
+            for coord, (_, _, it) in targets.items()
+            if 'formula' not in it and not it.get('is_static_error')
+        ]
+        if not unresolved:
+            return True, None
+        return False, 'Could not attribute formula or static value for {} error cell(s): {}'.format(
+            len(unresolved), ', '.join(unresolved[:5])
+        )
+    return False, last_err
+
+
+def _analyze_name_formula(formula_str):
+    """Detect unprefixed modern Excel functions via FUNC tokens and outside-quote full-width punctuation."""
+    modern_hits = []
+    has_fullwidth = False
+    try:
+        from openpyxl.formula import Tokenizer
+        tok = Tokenizer(formula_str)
+        for item in tok.items:
+            if item.type == 'FUNC' and item.subtype == 'OPEN':
+                name = item.value[:-1].upper() if item.value.endswith('(') else item.value.upper()
+                if name in MODERN_EXCEL_FUNCTIONS and name not in modern_hits:
+                    modern_hits.append(name)
+            elif item.type != 'OPERAND' or item.subtype != 'TEXT':
+                val = item.value or ''
+                if item.type == 'OPERAND' and item.subtype == 'RANGE':
+                    val = re.sub(r"'(?:''|[^'])*'|\[[^\]]*\]", '', val)
+                if any(ch in val for ch in FULLWIDTH_FORMULA_CHARS):
+                    has_fullwidth = True
+        return modern_hits, has_fullwidth
+    except Exception:
+        stripped = FORMULA_REF_AND_QUOTE_RE.sub(' ', formula_str)
+        for m in FORMULA_FUNC_RE.finditer(stripped):
+            tok_name = m.group(1).upper()
+            if tok_name in MODERN_EXCEL_FUNCTIONS and tok_name not in modern_hits:
+                modern_hits.append(tok_name)
+        if any(ch in stripped for ch in FULLWIDTH_FORMULA_CHARS):
+            has_fullwidth = True
+        return modern_hits, has_fullwidth
+
+
+def _build_error_diagnostics(by_sheet, by_error_type):
+    """Build compact, actionable diagnostic entries grouped by error code."""
+    samples_by_err = {}
+    for sheet_name, items in by_sheet.items():
+        for item in items:
+            err = item['error']
+            samples_by_err.setdefault(err, []).append((sheet_name, item))
+
+    diagnostics = []
+    ordered_errors = sorted(by_error_type.items(), key=lambda kv: (-kv[1], kv[0]))
+    for err_code, count in ordered_errors[:MAX_DIAGNOSTIC_ENTRIES]:
+        entries = samples_by_err.get(err_code) or []
+        sample_cells = ['{}!{}'.format(sn, it['cell']) for sn, it in entries[:3]]
+        formulas = [it['formula'] for _, it in entries if it.get('formula')]
+        all_static = bool(entries) and all(it.get('is_static_error') for _, it in entries)
+        diag = {
+            'error': err_code,
+            'count': count,
+            'sample_cells': sample_cells,
+        }
+        if all_static:
+            diag['hint'] = 'Sampled cell(s) hold literal error values (no formula); check if inherited from source data.'
+            diagnostics.append(diag)
+            continue
+
+        if err_code == '#NAME?':
+            modern_hits = []
+            has_fullwidth = False
+            for f in formulas:
+                f_hits, f_fw = _analyze_name_formula(f)
+                for tok in f_hits:
+                    if tok not in modern_hits:
+                        modern_hits.append(tok)
+                if f_fw:
+                    has_fullwidth = True
+            if modern_hits:
+                diag['detected_tokens'] = modern_hits[:8]
+                diag['hint'] = (
+                    'Unprefixed Excel 2010+/365 function(s) {} may evaluate to #NAME? in openpyxl/LibreOffice; '
+                    'replace with classic compatible functions (e.g. STDEV/COVAR/NORMSDIST/INDEX+MATCH) '
+                    'or use required _xlfn. prefix.'
+                ).format(', '.join(modern_hits[:6]))
+            elif has_fullwidth:
+                diag['hint'] = 'Full-width/Chinese quotes or punctuation detected in formula; replace with ASCII quotes/commas/parentheses.'
+            else:
+                diag['hint'] = 'Unrecognized function name, misspelled defined name, or unquoted text/sheet name.'
+        elif err_code == '#DIV/0!':
+            diag['hint'] = 'Zero or blank denominator; fix upstream range/divisor or handle zero-denominator per business rule (do not hide real bugs with IFERROR).'
+        elif err_code == '#REF!':
+            diag['hint'] = 'Invalid sheet/cell reference; verify sheet name spelling/quoting and referenced row/column bounds.'
+        elif err_code == '#VALUE!':
+            diag['hint'] = 'Operand type or array mismatch; check text-vs-number inputs, range shapes, or plain-string array formulas needing ArrayFormula.'
+        elif err_code == '#N/A':
+            diag['hint'] = 'Lookup key not found or array/LINEST output shape mismatch (if prompt or source requires NA()/#N/A, preserve and document instead of masking).'
+        elif err_code == '#NUM!':
+            diag['hint'] = 'Numeric domain error (e.g. IRR/XIRR non-convergence, negative SQRT/LOG, or overflow); verify input signs and bounds.'
+        elif err_code in ('#SPILL!', '#CALC!'):
+            diag['hint'] = 'Dynamic array spill blocked or unsupported array calculation; clear obstructing cells or use classic non-spill formulas.'
+        elif err_code in ('Err:522', 'Err:523'):
+            diag['hint'] = 'Circular reference or iterative calculation failed to converge; break circular dependency (e.g. use beginning balance for interest).'
+        elif err_code.startswith('Err:'):
+            diag['hint'] = 'LibreOffice formula syntax/operator error ({}); check balanced parentheses, argument separators, and cell references.'.format(err_code)
+        else:
+            diag['hint'] = 'Inspect formula and referenced inputs at the sampled cells.'
+        diagnostics.append(diag)
+    return diagnostics
+
+
+def _add_workbook_errors(result, output, source=None):
+    try:
+        with contextlib.closing(_load_calculated_workbook(output)) as workbook:
+            errors = scan_formula_errors(workbook)
+        if errors['total_error_cells'] > 0:
+            ok, warn = _lookup_error_formulas(errors['by_sheet'], (source, output))
+            if not ok and warn:
+                errors['formula_lookup_warning'] = warn
+            errors['diagnostics'] = _build_error_diagnostics(
+                errors['by_sheet'], errors.get('by_error_type') or {}
+            )
+        result['workbook_errors'] = errors
+    except Exception as exc:
+        result['workbook_error_scan_warning'] = str(exc)
+
+
 def recalculate(filename, output=None, timeout=30, reuse=True, read_ranges=None):
     started = time.monotonic()
     try:
@@ -224,6 +650,8 @@ def recalculate(filename, output=None, timeout=30, reuse=True, read_ranges=None)
     result = _recalculate(filename, output, timeout, reuse)
     if result.get('status') == 'recalculated':
         result.update(source=str(Path(filename).resolve()), output_role='values_only')
+        if 'workbook_errors' not in result and 'workbook_error_scan_warning' not in result:
+            _add_workbook_errors(result, result['output'], source=filename)
         if selections:
             read_started = time.monotonic()
             try:
@@ -333,7 +761,10 @@ def _recalculate(filename, output, timeout, reuse):
             if target.parent != source.parent:
                 result["warning"] = "Temporary copy is outside source directory; relative workbook links may not resolve."
             if cache is not None:
-                cache.remember(result, produced_hash)
+                _add_workbook_errors(result, target, source=source)
+                # A failed scan can be retried on the next call.
+                receipt_result = {k: v for k, v in result.items() if k != 'workbook_error_scan_warning'}
+                cache.remember(receipt_result, produced_hash)
             return result
     except (OSError, RuntimeError, _WorkspaceError) as exc:
         return reuse_result({"status": "failed", "error": str(exc), "output": None}, cache, reason)

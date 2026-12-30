@@ -1,124 +1,90 @@
-> ⚠️ **强制前置条件**：本文档共 593 行，指令与约束分散在各处。必须读到末行「全文完」再执行任何其它操作——即使已找到当前所需的指令也不得提前停止；未见该标记前不得调用 Bash、`--help` 或任何其它工具，被截断就调整 `offset` 续读。本技能所有文档末行均有该标记。
-
 # Lark Sheet Write Cells
 
 ## 写入边界
 
-1. **明确写入边界**：写入前建议能回答"目标 range 的起止行列号是多少？是否落在用户授权范围内？"。已有区域改写不超出授权范围，未授权扩列时不在原表相邻空列新增中间辅助列（含隐藏列；优先公式内联或在本地工作文件中完成映射）；新增关联列紧邻对应基准列，既有非目标字段原值与文本类型原样保留；无对应落点的派生结果按第 2 条落到原表末字段右侧或新建结果子表。
-2. **护原表 · 派生产物落点（写排名 / 标记 / 汇总 / 改写列时易丢数据）**：用户指定了落点或模板已有对应待填字段时，按该范围填写；先区分行标签与输入格，不能把描述拼回标签列、合并空白输入列来腾版面。**没有对应落点的派生结果**才追加到该表有效字段之后或新建子表；在已确认的完整业务范围内，以目标表块的表头和数据中最右的有值列确定末字段；`current_region` 不能单独作为整表扫描上界，不把其他表块、`column_count` / `max_column` 或右侧空白占位当成末字段。已有读取结果足以确定落点、字段连续性与内容占用时直接复用；完整范围未知时，用不带 `--range` 的 `+table-get` 获取 used range 并按完整性回执取数，超出工具上限则以物理网格为界分段读取必要字段，具体见 `references/lark-sheets-read-data.md`。保留既有字段名和列序，不因溯源方便擅自扩列；中间映射可留在工作文件。覆盖仅限用户允许的单元格；局部定位信息不足时，用 `+sheet-info` / `+csv-get` 补齐。
+1. **授权范围与原表保护**：写入前明确目标起止行列号并核对授权范围；未授权扩列时不在原表相邻空列新增中间辅助列（含隐藏列；优先公式内联或留在本地工作文件）。新增关联列紧邻基准列，保留既有字段名、列序、非目标字段原值与文本类型，不把描述拼回标签列或合并空白输入列。
+2. **派生产物落点**：用户指定落点或模板已有待填字段时按位填写；无对应落点时，单个派生列追加到目标表块有效字段右侧，独立汇总或大块结果新建子表。目标表块末字段以表头和数据中最右有值列确定（`current_region` 不能单独作为整表扫描上界，不把其他表块、`column_count`/`max_column` 或右侧空白当末字段）。已有读取结果足够确认落点与占用时直接复用；完整范围未知时用不带 `--range` 的 `+table-get` 获取 used range，超出工具上限则以物理网格为界分段读取必要字段，局部定位不足用 `+sheet-info`/`+csv-get` 补读。
 
 **用户指定字体时先查再设**：先按 `references/lark-sheets-workbook.md` 的 `+font-list` 按名称或别名匹配目标样式，再取其 `styles[].write_value` 写入 `font_family`（不把检索别名直接写入；用户原名与 `write_value` 一致时原样保留，含中文，不擅自换字体）。
 
-## 新增列 / 新增行的样式继承（防止视觉风格不一致）
+## 新增列 / 新增行的样式继承
 
-新增列 / 行 / 结果区先铺样式再写值；已有区域仅补内容时保留原样式。目标是否属于待填模板不明时，用 `+cells-get --include style` 核对，不能凭“值为空”认定它是新区域。
+新增列/行/结果区先铺样式再写值；已有待填区仅补内容时保留原样式（是否属待填模板不明时先 `+cells-get --include style` 核对，不能凭值为空判新区域）。
 
-**新增辅助列表头必须对齐真实字段表头行**：先回读表头与合并范围，区分上方合并标题、多层表头和首条数据行；表头写在字段所在层，继承相邻表头的字体、对齐、底色与边框，公式从首条数据行开始，不把表头或合并标题纳入填充范围。
-
-新增列属于同一报表时，核对横跨全表的标题 / 分节 / 说明合并区是否需要扩展到新边界；只扩展对应跨度，不把字段表头或原本分列填写的数据区合成一格。
-
-**新区域或明确要求继承格式时**：用 `+range-copy --paste-type formats` 复制模板样式，不动值；仅补内容的已有待填格不走此路径。目标区域尺寸由**源区域**推断，`--target-range` 只给目标左上角锚点单元格；要铺满整列，源区域就要覆盖整列（如 `C1:C100`）。命令要带完整定位（`--url`/`--spreadsheet-token` 与 `--sheet-id`/`--sheet-name` 各一）：
+- **表头与合并区对齐**：新增辅助列表头对齐真实字段表头行（区分上方合并标题、多层表头与首条数据行），继承相邻表头字体、对齐、底色与边框，公式从首条数据行起填。同报表新增列需核对横跨全表的标题/分节/说明合并区是否扩展到新边界，不合并字段表头或分列数据区。
+- **快捷复制格式（新区域或明确要求继承格式时）**：用 `+range-copy --paste-type formats` 只复制样式不动值（`--target-range` 仅填左上角锚点，目标尺寸由源区域决定；铺满整列则源区域覆盖整列；参数见 `references/lark-sheets-range-operations.md`）：
 
 ```bash
-# 新列 D — 把 C 列的样式铺到 D 列（源 100 行 → 目标从 D1 起 100 行）
+# 新列 D：把 C1:C100 样式铺到 D1:D100
 lark-cli sheets +range-copy --url "<表格URL>" --sheet-name "<真实表名>" \
   --source-range "C1:C100" --target-range "D1" --paste-type formats
 
-# 新行 20 — 把第 19 行的样式铺到第 20 行
+# 新行 20：把 A19:Z19 样式铺到第 20 行
 lark-cli sheets +range-copy --url "<表格URL>" --sheet-name "<真实表名>" \
   --source-range "A19:Z19" --target-range "A20" --paste-type formats
 ```
 
-目标锚点 + 源尺寸决定落区，无需在 `--target-range` 里写出完整范围。参数细节见 `references/lark-sheets-range-operations.md`。
+- **精确手动继承**：先 `+cells-get --include style` 读原样式，再在 `+cells-set --cells` 随值写回所需且可主动设置的 `cell_styles`（跨引擎先核单位见 `references/lark-sheets-visual-standards.md`；主动设字号须在 1..409 pt 且 0.5 pt 步长，保留超出范围/步长的历史 `cell_styles.font_size` 用 `+range-copy --paste-type formats`），需覆齐：① `font_family`/`font_size`/`font_weight`/`font_color`/`font_style`；② `horizontal_alignment`/`vertical_alignment`；③ `number_format`；④ `cell_styles.background_color`（源格带图案填充一并继承 `cell_styles.fill_pattern_type` 与显式 `cell_styles.fill_pattern_color`，`+cells-set --cells`、`+cells-set-style` 与 `+styles-put --styles` 均支持）；⑤ `border_styles`；⑥ **`merged_cells`**（续写必查 `+sheet-info --include merges`，原行跨列合并需单独调 `+cells-merge` 落地；涉 `+cells-merge`/`+cells-unmerge`/`+cols-resize`/`+rows-resize`/`+range-sort` 须同轮并行 Read `references/lark-sheets-range-operations.md`）。
+- **新建区域反模式**（已有待填格只补内容不按此刷样式）：新建表头格只传 `{"value":"四级菜单"}` 丢加粗居中；新公式列只传 `formula` 丢对齐与数字格式。
 
-**手动做法（需要精确控制时）**：用 `+cells-get --include style` 读源区样式，在 `+cells-set --cells` 中随值写回所需且可主动设置的 `cell_styles` 属性。跨引擎复制先核单位（见 `references/lark-sheets-visual-standards.md`）。主动设置单元格字号须在 1..409 pt 内并符合 0.5 pt 步长（只填整数或以 `.5` 结尾的数）。同工作簿内保留超出范围或步长的历史 `cell_styles.font_size`（如 `11.25`、`11.9`）时用 `+range-copy --paste-type formats`。逐格复制时按需继承以下字段：
+## 长数字防科学计数法与类型选择
 
-1. `cell_styles.font_family` / `cell_styles.font_size` / `cell_styles.font_weight` / `cell_styles.font_color` / `cell_styles.font_style`
-2. `cell_styles.horizontal_alignment` / `cell_styles.vertical_alignment` — 漏继承会导致新列对齐与原列不一致（常见）
-3. `cell_styles.number_format` — 漏继承会导致同列数值格式混乱
-4. `cell_styles.background_color`；源格带图案填充时一并继承 `cell_styles.fill_pattern_type` 与显式 `cell_styles.fill_pattern_color`（仅 `+cells-set --cells` 支持，`+cells-set-style --style` / `+styles-put --styles` 不支持）
-5. `border_styles`
-6. **`merged_cells`（合并范围）**——续写场景必查：用 `+sheet-info --include merges` 读原数据区域的合并信息。原行有跨列合并时，新行用 `+cells-merge` 复制相同合并模式。仅传 cells 数组的样式不够——合并范围要单独靠 `+cells-merge` 落地。
+可能产生 ≥12 位整数或高精度小数的数值列，须显式设 `number_format` 防止飞书转科学计数法丢精度：
 
-**以下反模式仅针对新建区域；已有待填格只补内容，不按此补刷样式**：
-- 只传 `{"value": "四级菜单"}` 给 D1，不传 `cell_styles` → D1 默认非加粗、非居中，与 A1/B1/C1 风格断裂
-- 新列 M5 写入 `=SUM(F5:L5)` 时只传 `formula`，不传样式 → M 列对齐变 `H:right`，数字格式变默认
-
-## 长数字防科学计数法（数值列写入必查）
-
-写入或计算结果可能产生长数字（≥ 12 位整数 / 高精度小数）的列，建议在 `cell_styles.number_format` 显式设置非通用格式，否则飞书会自动用科学计数法显示，用户看到的就是"内容被截断 / 看不清原值"。
-
-| 场景 | 必加的 `number_format` |
+| 场景 | 必加 `number_format` |
 |---|---|
-| 编号（订单号 / 身份证 / 单据号） | 以文本值写入并设 `"@"`；仅改显示格式不能阻止数值精度丢失 |
+| 编号（订单/身份证/单据号） | 文本写入并设 `"@"`（仅改显示格式不能防数值丢精度） |
 | 金额 / 千分位 | `"#,##0.00"` |
 | 百分比 | `"0.00%"` |
-| 数量 / 计数 | `"0"`（整数） |
+| 数量 / 计数 | `"0"` |
 | 日期 | `"yyyy-mm-dd"` 或 `"yyyy/m/d"` |
 
-**典型反例**：长数字列（如审批单号、流水号）未设 `number_format`，飞书显示为 `1.23E+15`，用户复制出来已经丢失精度。
+> **数字 vs 文本按数据本质二选一（与当前是否计算无关）**：金额/百分比/比率/计数/度量一律按**数字**写入（百分比存 `0.54` + `number_format:"0%"`，不设 `@` 或拼 `"$1,234.50"`/`"54%"` 文本走 `+csv-put`）。编号 `001`、规格 `3-1`、点分标签 `12.10`、证件/电话/单据号等**标识符**按**字符串**写入（`+table-put` 设 `dtypes:"object"` 或 `+cells-set` 配 `number_format:"@"`）保前导零/尾零。
 
-> **数字还是文本，按"数据本质是量值还是标识符"二选一 —— 不看当下要不要计算**：金额 / 百分比 / 比率 / 计数 / 度量这类**本质是量值**的数据，优先以**数字类型**写入（百分比存小数 `0.54` 配 `number_format:"0%"`），避免设 `@` 文本格式。**这与"用户当下是否要排序 / 求和"无关**——数据类型由数据本质决定、不由当下用途决定：表格数据几乎总会被后续排序 / 图表 / 二次计算复用，`"54%"` 文本与数值列混排本就破坏一致性，且数字 + `number_format` 显示效果与文本**完全相同**，没有任何理由选文本。**最常见的误判就是"这只是 leaderboard / 报表 / 看板展示，又不用算，写成 `54%` 字符串就行"——这是错的，展示用途不改变"百分比是数值"的事实。**（`+table-put` 用 `dtypes` 声明 `int64` / `float64`；版式 `+table-put` 装不下时用 `+cells-set` 传数字 + `number_format`；都别在本地拼成带 `$` / `%` 的字符串走 `+csv-put`。）反过来，编号 `001`、规格 `3-1`、身份证 / 电话 / 单据号等**本质是标识符 / 标签**、要原样保留不被飞书自动解释的内容（否则 `001`→`1`、`3-1`→日期、点分日期 `12.10`→`12.1`（尾零丢失）、长号→科学计数），才以**字符串类型**写入（`dtypes` 设 `object`）并把 `number_format` 设为 `"@"`（文本格式），字面保真。
-
-**typed 列必须显式声明类型**：金额、百分比、日期、布尔、计数，以及后续参与排序 / 聚合 / 图表的量值列，在 `+table-put` 的 `dtypes` 中逐列声明类型，并用 `formats` 控制显示；不要依赖字符串外观或自动猜型。纯文本/标识符表可全部声明 `object`。mixed 列先保留原值并新增清洗结果/失败标记，统计总数、成功、失败和空值；均值/比例必须说明分母，禁止静默把失败值丢掉后改变口径。
-
-**追加数据**：普通表尾追加可用 `+table-put` 的 `mode:"append"` 自动定位末行（或同批附带 `--styles`）；用户要求在中间物理插行、扩展合并结构，或需严格继承原行边框/字体/对齐时，用 `+dim-insert --inherit-style` 或 `+range-copy --paste-type formats` 铺样式后以不带 `cell_styles` 的 `+cells-set` 写入。
+- **typed 列显式声明**：量值/日期/布尔/排序聚合列在 `+table-put` 的 `dtypes` 逐列声明并用 `formats` 控显；纯文本/标识符可全声明 `object`。mixed 列保留原值并增清洗结果/失败标记，统计总数/成功/失败/空值，均值/比例说明分母、禁静默丢弃失败值。
+- **追加数据**：普通表尾追加用 `+table-put` 的 `mode:"append"`（可同批带 `--styles`）；需中间物理插行、扩展合并结构或严格继承原行边框/字体/对齐时，用 `+dim-insert --inherit-style` 或 `+range-copy --paste-type formats` 铺样式后以不带 `cell_styles` 的 `+cells-set` 写入。
 
 ## 使用场景
 
-写入。向飞书表格的单元格区域写入值、公式、样式、批注或图片，也可批量写入 CSV / DataFrame。本 reference 覆盖 5 个 shortcut（下拉列表见 `references/lark-sheets-dropdown.md`），按数据来源 + 内容形态选：
+覆盖 5 个写入 shortcut（下拉列表见 `references/lark-sheets-dropdown.md`）：
 
-> ⚠️ **计算结果默认写公式，不写静态值**：需要计算得出的数字 / 统计量 / 排名 / 占比，默认写公式到单元格，不要用 Python 算好数值再硬编码写入。多值匹配或查找处理无命中状态时，用 `COUNTIF(...)=0` 等显式条件分支返回空或“未匹配”，不用外层 `IFERROR(..., "")` 掩盖数组函数或引用在跨引擎重算时的报错。公式优先原则的例外：直接来自输入或外部来源的原始值、固定常量，或用户明确要求固定结果。修复或重构已有公式时，不只消除 `#VALUE!/#DIV/0!/#NAME?` 等显性报错或沿用旧公式结构，须对照列标题、业务含义与下游依赖公式（如阈值判定方向、均值或占比分母）确定符号方向与数学逻辑。需保留联动的原地调整先在允许位置保留原值，再写引用原值的公式；自引用不能直接作为静态化理由。完整表述见 `references/guide-execution-flow.md` §1 第 3 条。
+> ⚠️ **计算结果默认写公式，不写静态值**：可计算的数字/统计/排名/占比默认写公式，不硬编码 Python 计算值。查找无命中用 `COUNTIF(...)=0` 显式分支返回空或“未匹配”，不用外层 `IFERROR(..., "")` 掩盖数组或跨引擎报错。例外仅限原始输入值、固定常量或用户明确要求静态结果。修旧公式须对照列标题、业务含义与下游依赖确定符号方向与逻辑；需保留联动的原地调整先在允许位置保留原值再写引用公式，自引用不是静态化理由。完整表述见 `references/guide-execution-flow.md` §1 第 3 条。
 
-| 场景 | 用这个 shortcut | 原因 |
-|------|----------------|------|
-| 模型手里已经有 CSV 文本（小规模手动构造、从 `+csv-get` 取到后简单加工） | `+csv-put` | 直接传 CSV 文本 + `--start-cell`，不用自己拼二维 cells 数组；必要时自动扩容行列 |
-| 列里有数值语义的数据（数字 / 金额 / 百分比 / 日期 / 计数）→ 飞书，要类型保真（来源不限：DataFrame、Counter、dict、list 都算） | `+table-put` | typed 协议每项必含 `name/columns/data`，可带 `start_cell/mode/header/allow_overwrite/dtypes/formats`；数值语义列显式声明 `dtypes`，`formats` 控制千分位 / 百分比 / 日期。date 落真日期、数值列可排序 / 求和 / 入图表，string 保前导零，多 sheet 一次写。不支持公式；仅在已有区域局部补值且需严格保留原逐格样式时改用不带 `cell_styles` 的 `+cells-set --writes` |
-| 写入含样式、批注、图片、数据校验等任意富写入 | `+cells-set` | 唯一支持完整富字段的 shortcut（公式 `+csv-put` 也能写） |
-| 只改已有 cell 的样式，不动 value/formula | `+cells-set-style` | 拍平 10 个样式字段为独立 flag；不触发不必要的值写入 |
-| 单 cell 嵌入图片 | `+cells-set-image` | 比 `+cells-set` 参数更简短 |
-| 在**已有区域**局部补表头样式/边框 | 直接用 `+cells-set-style`（单区域局部）或 `+styles-put`（多区域成套） | 不回写单元格值，避免覆盖原内容与原格式 |
-| **新建子表 / 整表成套美化**（哪怕全是纯文本） | `+table-put --sheets … --styles …` 一步带值 + 全套样式（区域底色 / 边框 / 列宽 / 行高 / 合并；payload 里不存在的 sheet 名自动建子表） | `--styles` 与列是否 typed 无关，纯文本同样适用；比「写值 + 多次刷样式」少好几次调用 |
+| 场景 | shortcut | 要点 |
+|---|---|---|
+| 已有小规模纯文本 CSV（无类型歧义） | `+csv-put` | 传 CSV + `--start-cell` 自动扩容；含逗号/引号公式需 RFC 4180 转义易错位，改用 `+cells-set`；金额/百分比文本或 `001`/`12.10` 标识符禁裸走 |
+| 含数值/日期/百分比/计数语义的成表写入（DataFrame/dict/Counter/list） | `+table-put` | typed 协议每项必含 `name/columns/data`，可选 `start_cell/mode/header/allow_overwrite/dtypes/formats`；类型保真且一次写多 sheet；不支持公式，版式装不下或已有区局部补值保原样式改用 `+cells-set` |
+| 含公式/样式/批注/图片/富文本，或已有区局部补值保留逐格样式 | `+cells-set` | 唯一支持完整富字段；仅补内容不带 `cell_styles`，多列/多区合入单次 `--writes` |
+| 单区域仅改样式不动值/公式 | `+cells-set-style` | 样式字段（含图案填充）拍平为独立 flag；多区域成套改样式用 `+styles-put` |
+| 单 cell 嵌入图片 | `+cells-set-image` | 参数比 `+cells-set` 简短 |
+| **新建子表 / 整表成套美化**（含纯文本表） | `+table-put --sheets … --styles …` | 一步写值+全套样式（底色/边框/列宽/行高/合并），缺 sheet 自动新建，省多次往返 |
 
-**选命令按内容形态分流（不设"默认首选"）**：① 写公式、样式 / 批注 / 图片 / 富文本，或已有区域仅局部补值且需严格保留原逐格样式 → `+cells-set`（仅补内容时不带 `cell_styles`，同表多列/多区合并为单次 `--writes` 批量提交）；② 列有数值语义（金额 / 百分比 / 日期 / 计数）的成表写入 → `+table-put`（`dtypes` 声明类型 + `formats` 设展示格式；派生/分组汇总列仍写公式），版式装不下时 → `+cells-set` 传数字 + `number_format`；③ **仅**全文本、无数值语义的内容平铺 → `+csv-put`（入参最短）。判据详见上方「数字还是文本」。
+**只提交本轮变更**：编辑已有表只提交本轮改动的坐标与属性；非连续目标用 `--writes`，不凑矩形填 `""`/`null`。翻译/分类等分块结果保留真实行号按连续行段批量写回，跳过行不压紧；插列后按生效坐标落格，不回写原文；仅改样式不回写值，已有公式区不以 CSV 求值结果覆盖。
 
-⚠️ `+csv-put` 可写值或公式：以 `=` 开头的单元格会被当作公式计算（读回时 `formula` 字段保留、`value` 为计算结果）。**公式内部含逗号 / 引号 / 换行时建议按 RFC 4180 转义**——含逗号的字段整格用双引号包裹、字段内部的引号再翻倍：如 `=COUNTIF(D5:D22,"及格")` 建议写成 `"=COUNTIF(D5:D22,""及格"")"`。漏转义会被 CSV 解析器按逗号拆列、整块写入区域错位。**因此含逗号 / 引号 / 换行的公式优先用 `+cells-set`**；`+table-put` 不支持公式字段。
+## `+cells-set` 写入要点
 
-⚠️ **`+csv-put` 会把数值落成文本**：把金额 / 百分比 / 计数等在本地拼成带 `$` / `%` / 千分位的字符串（如 `"$1,234.50"` / `"+30.5%"`）再 `+csv-put` 灌进去，单元格就是**文本**——丢失排序 / 求和 / 图表能力，且与数值列混排无法参与计算。数值该怎么写、何时 `+table-put`、版式装不下时何时退 `+cells-set` 传数字 + `number_format`，判据与分流见上方「数字还是文本」；核心一句：**准备把数字 format 成字符串再写时就是走错了路，数值一律以数字写入 + `number_format` 控制显示。**
-
-⚠️ **`+csv-put` 也会把「看着像数字」的字段静默数值化**（与上一条相反的另一半坑）：CSV 里语义是**日期标签 / 编号 / 标识符**、内容却全是数字字符的列，会被按数值解析——`12.10`→`12.1`（点分日期尾零丢失）、`3.0`→`3`、`001`→`1`、长号→科学计数。**这类列即使已攒好 CSV 文本也不建议裸走 `+csv-put`**：优先 `+table-put` 把该列 `dtypes` 声明为 `object`（无年份的点分标签如 `12.10` / `3-1` 字面保真）或 `datetime64[ns]`（完整真日期），版式装不下再退 `+cells-set` + `number_format:"@"`。
-
-**只提交本轮变更**：读取范围由目标定位与业务计算所需的数据决定；编辑已有表只提交本轮要改的坐标与属性；非连续目标用下方 `--writes`，不要为凑矩形把保留格填成空串 / null。翻译、分类等分块结果保留真实行号，按连续行段合成批量写入，不因生成分了几块就逐块调用；跳过行不压紧写回。插入目标列后按生效后的坐标映射落格，原文仅用于取材，不随译文回写。仅改样式不回写值，已有公式区不以CSV求值结果覆盖。
+`--cells` 搭配 `--range` 时为二维数组（行 × 格，单格也是 `[[{"value":…}]]`）：裸 `--range A1`（或 `--start-cell`）为左上角**锚点**，落区由 `--cells` 行列数决定；矩形 `A1:B2` 为**边界**（数组小则收窄、大则拒绝）。
 
 ## 依赖 AI 公式结果时取值与回写
 
-仅用户要求 AI 计算结果或下一步确实依赖该值时走本节；只需写入公式时，成功回执即可交付，不因使用 AI 公式另加核验步骤。
-
-- **先固定回写映射**：原位编辑需要从中间结果区回写 AI 值时，在工作文件保留源记录键 / 原坐标、AI 公式单元格、授权目标单元格的一一对应。中间区域也须在授权范围内；不按筛选后的数组序号推算原行，不将结果写回标签列。
-- **按需等待并取值**：写入成功不代表异步计算完成。已有回执提示等待时先等待，再用 `+cells-get --include formula` 只取依赖的 AI 结果范围，从返回的原始标量 `value` 取值，不能把显示文本当成原值。读取结果明确为 pending / 计算中时保留公式，按返回的等待提示再取未完成范围，不重写同一公式触发重算。仍未完成、无法确认结果已就绪或调用失败时停止依赖步骤，交付可用部分并说明未完成范围；不把空值自行判成计算完成。
-- **只回写已就绪的结果**：需要写回 AI 值时，按已保存映射把读取到的值用 `+cells-set --writes` 写入原授权目标，不夹带样式或覆盖其它格。需要保留联动的结果仍保留公式；pending 不改成静态猜测值。
+仅用户要求 AI 计算结果或下一步依赖该值时走本节；只需写入公式时成功回执即交付，不因使用 AI 公式另加核验步骤。
+- **固定回写映射**：在工作文件保留源记录键 / 原坐标、AI 公式单元格、授权目标单元格的一一对应（不按筛选后序号推算，不写回标签列）。
+- **按需等待并取值**：写入后按等待提示用 `+cells-get --include formula` 只取依赖范围的原始标量 `value`；pending 保留公式继续等待，不重写公式；无法确认结果已就绪或调用失败时停止依赖步骤并说明未完成范围。
+- **仅回写就绪结果**：按映射用 `+cells-set --writes` 写回授权目标（如百分比显示 `40%`、原值数值 `0.4` 回写数值 `0.4` 而非字符串 `"40%"`）；pending 或结果类型无法确认时不生成该格的静态写入。
 
 ```bash
 lark-cli sheets +cells-get --url "<表格URL>" --sheet-id "<结果子表ID>" --range "H2:H20" --include formula
 lark-cli sheets +cells-set --url "<表格URL>" --sheet-id "<目标子表ID>" --writes @./ai-results.json
 ```
 
-`ai-results.json` 按下方 `--writes` 的结构组织，只包含本轮已就绪结果及其映射目标。例如百分比显示为 `40%`、原始 `value` 为数值 `0.4` 时回写数值 `0.4`，不写字符串 `"40%"`；pending 或结果类型无法确认时不生成该格的静态写入。
-
-## `+cells-set` 写入要点（常用模式 / 公式 / 样式）
-
-> 以下是用 `+cells-set`（及 `+cells-set-style`）做富写入时的常用模式与准则；选哪个 shortcut 见上方「使用场景」。
-
-`+cells-set` 为一块区域设置值 / 公式 / 批注 / 样式，也支持 `rich_text` 的 `type: "embed-image"` 嵌入单元格图片。**关键**：搭配 `--range` 时，`--cells` 用二维数组（行 × 格），单格也是 `[[{"value":…}]]`；裸 `--range A1`（或 `--start-cell`）是左上角**锚点**，落区由 `--cells` 自身的行列数决定；写成矩形（`A1:B2`）则是**边界**——数组比它小会收窄，比它大会被拒绝，而不是写到范围之外。
-
-**普通清空内容用 `+cells-clear`**（见 `references/lark-sheets-range-operations.md`），保留原格式时指定 `--scope content`：
+**普通清空内容用 `+cells-clear`**（见 `references/lark-sheets-range-operations.md`），保留格式加 `--scope content`：
 
 ```bash
 lark-cli sheets +cells-clear --url "<表格URL>" --sheet-name "Sheet1" \
   --range "A1" --scope content --yes
 ```
 
-`+cells-set` 底层也接受显式 `value:null`，用于承接下方 typed 空值写入。在允许覆盖时，其内容字段有三种不同语义：
+允许覆盖时，`+cells-set` 内容字段三种语义（如 `'[[ {"value":null},{"value":""},{} ]]'`：A1 清空、B1 写空串、C1 保留；勿用空串/null 占位跳过）：
 
 | 单元格输入 | 内容变化 |
 | --- | --- |
@@ -126,21 +92,16 @@ lark-cli sheets +cells-clear --url "<表格URL>" --sheet-name "Sheet1" \
 | `{"value":""}` | 写入空字符串，与真正的空单元格不同 |
 | `{}` 或只传 `cell_styles` 等非内容字段 | 保留原值或公式，只更新明示属性 |
 
-例如 `--cells '[[{"value":null},{"value":""},{}]]'` 从 A1 写入时，A1 清空、B1 保存空字符串、C1 内容保留；不要用空字符串或 null 给“跳过”占位。
+> **单元格图片 vs 浮动图片**：绑定某条记录/随行排序增删的图（凭证/证件照/每行配图）用本工具**单元格图片**（`+cells-set-image` 或 `rich_text` 的 `type:"embed-image"`）；自由装饰图（logo/水印/封面）才用浮动图片（`references/lark-sheets-float-image.md`）。
 
-> **单元格图片 vs 浮动图片**：图若**属于某条记录、要随那行排序 / 筛选 / 增删**（凭证 / 证件照 / 每行配图，话里带「对应 / 每行 / 这列」等绑定词）→ **单元格图片**（本工具）：用 `+cells-set-image`（最短）或 `+cells-set` 的 `rich_text` + `type: "embed-image"`。只是自由摆放的装饰（logo / 水印 / 封面）→ 浮动图片，见 lark-sheets-float-image。别因「浮动图更好控制 / 更熟」默认选浮动图——它承载"对应某记录"的图会随增删行 / 排序错位。
+**批量写入按改动属性分流**（不逐行调用）：
+- **内容+样式均可被模板覆盖**：在数据首行（如 `H2`）写模板再 `--copy-to-range "H2:H100"` 或 `"H:H"`，公式引用自动平移。⚠️ 模板 `--range` 只取数据行（如 `H2`，禁含表头如 `H1:H2`），否则表头会周期性重复平铺；目标为空不代表原样式可覆盖。
+- **仅改内容保留逐格样式**：按目标坐标生成值/公式，用不带样式字段的 `--writes` 合批写入。
+- **仅改样式保留值/公式**：用 `+cells-set-style` 或 `+styles-put`，勿用 `--copy-to-range`。
 
 **批量插图分段执行**：按宿主执行限制分段处理，不在单个长脚本中持续写入；按子表和单元格保存逐项成功回执，不以整批状态推断逐项结果。鉴权失败时停止无效重试，仅在取得有效凭证后恢复未完成部分，跳过已确认成功项；结果不明项不盲目重写，无法恢复时如实说明，不擅自减少用户要求的数量。
 
-**批量写入按允许改动的属性分流**，不逐行调用：
-
-- **内容与样式都可被模板覆盖**：在 `H2` 写模板，再用 `--copy-to-range "H2:H100"` 或 `--copy-to-range "H:H"` 填充，公式引用自动平移。该参数复制值 + 公式 + 样式，目标为空不代表原样式可覆盖。
-- **仅改内容，保留逐格样式**：按目标坐标生成值 / 公式，用不带样式字段的 `--writes` 分批写入（完整命令见下方）。
-- **仅改样式，保留值 / 公式**：用 `+cells-set-style` 或 `+styles-put` 只传允许改变的属性；不要用 `--copy-to-range`。
-
-⚠️ **模板 `--range` 从数据行起算、别把表头圈进去**：`--copy-to-range` 会把 `--range` 模板按目标区尺寸周期性平铺，模板里若含了表头行，表头会每隔几行重复铺进数据区。整列填充时模板只取一格数据样式（如 `H2`），不要取成 `H1:H2`。
-
-💡 **多个不连续区域写入（批量修公式的正解）**：散布多处（可跨 sheet）的值 / 公式写入，用 `--writes` 一次批量交付（fail-fast，失败后先回读再补发）——每项 `{sheet_name, range, cells}`（跨 sheet 的项把 sheet 定位写在项里，项内没写则取顶层 `--sheet-name` / `--sheet-id`），不要为此拼 `+batch-update` 的 `--operations`，也不要逐区域多次调用（多次往返、中途失败难恢复）：
+💡 **多个不连续区域 / 跨表写入用 `--writes`**：同一工作簿内，坐标和内容已定、互不依赖且写入选项一致的区域合成一次提交（fail-fast，失败后先回读再补发；勿拼 `+batch-update` 或逐格多次调用）。每项 `{sheet_name, range, cells}`（省略 `sheet_name` 取顶层定位）；单格项可直接写 `value`/`formula`（如 `--writes '[{"range":"B8","formula":"=SUM(B4:B7)"},{"range":"A10","value":"00123"}]'`，可同项带 `cell_styles`/`border_styles`，但矩形仍须用 `cells` 二维数组且不能与单格内容同传；`--print-schema --flag-name writes` 查规范结构）。只有确需改样式时才传样式字段或追加 `+styles-put`。
 
 ```bash
 lark-cli sheets +cells-set --url "..." --writes - <<'JSON'
@@ -151,118 +112,54 @@ lark-cli sheets +cells-set --url "..." --writes - <<'JSON'
 JSON
 ```
 
-只有本轮要求新设或修改样式时才接 `+styles-put`；仅补值 / 公式不追加刷样式步骤。`--writes` 的 `cells` 逐格样式字段只在确需改变该属性时携带。
+- **坐标数组形态**：输入逐项带 A1 坐标时，也支持 `--cells '[{"cell":"A2","value":"00123"},{"range":"C5","formula":"=SUM(C2:C4)"}]'`（未指定格保留，跨表可用 `'明细表'!A2`）；勿同传 `--range`/`--start-cell`/`--copy-to-range`/独立公式 flag，单格用 `value`/`formula`、矩形用项内 `cells`/`values`，在 `+batch-update` 中仍拆为 `range + cells`。
+- **公式迁移**：来自 Excel 或含数组场景的公式，先按 `references/lark-sheets-formula-translation.md` 改写再写入。
+- **样式部分合并**：`+cells-set-style`/`+styles-put` 及 `cell_styles`/`border_styles` 只更新显式传入属性（`border_styles` 按边合并，单改 `top` 保留其余三边；多维度美化优先一次 `+styles-put`；全新行无底边仍须显式传全所需边）。
+- **图案填充例外**：图案可与纯底色共存，但设置图案会清除该格已有渐变（传 `"none"` 不会恢复原渐变；需保留渐变时勿设置图案）。更换 `fill_pattern_type` 时省略 `fill_pattern_color` 会重置为自动色，需保留显式前景色时先回读并一并传入。仅改前景色要求每个目标格已有图案；使用 `--copy-to-range` 时，若主区域或前一个复制区域已给同一格设置图案类型（含 `"none"`），后续覆盖该格时同时传类型与颜色，或调整范围避免错位重叠。
+- **按依赖和载荷拆批**：生成 JSON 可分块，汇到 `--writes @./writes.json` 提交，不按固定行数拆请求。达到 `--writes` 项数或单次载荷限制时拆批；后一步需等前序回执或读取结果时按依赖顺序执行。
+- **常见坑**：① `--cells` 不可传字符串化 JSON；② `--allow-overwrite` 默认 `true`，保护非空加 `--allow-overwrite=false`；③ 合并单元格只写左上角（或先调整/取消合并）；④ `+csv-get` 中双引号包裹的多行字段是一个逻辑行，构造 `range` 按逻辑行号计算，不按物理换行计数。
 
-单格写入项也可直接携带 `value` / `formula`，例如 `--sheet-name "明细" --writes '[{"range":"B8","formula":"=SUM(B4:B7)"},{"range":"A10","value":"00123"}]'`。只更新明示的单格，数字、布尔值和文本保持 JSON 类型；`cell_styles` / `border_styles` 等单格属性可同项携带。矩形范围仍用 `cells` 二维数组，不能用单值隐式填满，也不能同时给同一项的 `cells` 和单格内容。`--print-schema --flag-name writes` 展示规范化后的二维 `cells` 结构，单格输入会在校验前转换。
+**公式书写与报错处理**：
+1. 区分真实公式错误与普通文本错误码：`#NAME?` 查函数名、`#VALUE!` 查类型、`#REF!` 查引用、`~CIRCULAR~REF~` 查闭环。
+2. 飞书支持 `UNIQUE`/`FILTER`（非 `DISTINCT`）；需随源表新增分类动态扩展的汇总标签列优先用 `=UNIQUE(...)`，大数据量分组也可用 `+pivot-create`。
+3. 聚合公式引用范围避开目标单元格自身及传递依赖（如 C3 写 `SUMIF(B:B,...,C:C)` 命中自身触发 `~CIRCULAR~REF~`，应排除自身或缩范围）。
+4. `LEFT`/`MID`/`FIND`/`SUBSTITUTE`/`TEXTSPLIT` 按实际源格式设计分支，未命中区分合法空值/输入异常/规则缺口，不改源文或静默静态化。
+5. 公式范围与指令字面对齐（“F 至 L 列求和”即 `SUM(F2:L2)`，不漏多错列）。
+6. **`formula_errors` 定位修复**：回执含 `formula_errors: [{cell, formula, error_type, detail}]` 时，`compile_failed` 多为语法错（飞书不支持数组下标 `[1]`，改用 `INDEX(<数组>, N)`），`non_formula` 表示 `=` 未解析为公式。结合输入类型与依赖定位根因，仅一并修复同根因受影响的本轮公式，其余正常区不动；修复通过即继续任务，不借机全表复验。
 
-已有输入逐项带 A1 坐标时，也接受 `--cells '[{"cell":"A2","value":"00123"},{"range":"C5","formula":"=SUM(C2:C4)"}]'`：只写明示位置，中间未指定的格子保留。此形态不要同时传 `--range`、`--start-cell`、`--copy-to-range` 或独立公式 flag；每项只给 `cell` / `range` 之一。单值和公式只能指向单格；矩形区间用项内 `cells` / `values` 数组。目标 sheet 取顶层选择器或项内限定坐标（如 `'明细表'!A2`）。沿用 `--writes` 的批量限制与失败后回读规则；在 `+batch-update` 中仍需拆成各自的 `range + cells` 子操作。
+**按完整目标表块范围判定新增行**。仅超出 `current_region` 不能判为新增，空行后的已有明细和汇总行保留原样式。真正新增的行默认无边框，需补边框时避免用 `{}` 跳过。
+- **汇总行双重判定**（同时满足，单格参考/逐行派生列不算，用户明确不加粗按意图）：① 语义含“合计/汇总/总计/底部总计/表尾追加聚合”；② 整行均做聚合公式（`SUM/AVERAGE/COUNT/MAX/MIN/SUBTOTAL`）。
+- 命中时按 `references/lark-sheets-visual-standards.md`「1A. 添加汇总行」配齐加粗/底色/上边框，先写值再整行 `+cells-set-style`/`+styles-put`，或同批每格（含空位）显式带 `cell_styles` + `border_styles`。
 
-💡 **写入公式前先按迁移规则改写**：如果公式来自 Excel 或包含数组场景，先读取并遵循 `references/lark-sheets-formula-translation.md` 的规则完成改写，再把最终公式写入 `formula` 字段。
+## 富文本单元格（`rich_text`）
 
-💡 **样式更新是「部分合并」，不是整体覆盖**：`+cells-set-style` / `+styles-put`（以及 `+cells-set` 的 `cell_styles` / `border_styles`）只改你**显式传入**的样式属性，未传的属性保留原值。两个实用推论：
-- **局部补改不冲掉未传属性**：例如只改字体色或只补背景色时，无需重传已有对齐与字号；但多维度美化收尾仍优先用一次 `+styles-put` 交付，避免拆成多次 `+cells-set-style` 往返。
-- **`border_styles` 按边合并**：只传 `{"top":{...}}` 只更新上边框，`bottom` / `left` / `right` 保留原状；不必为了「只改一条边」而把四边全部重传。（例外见下方「新增行的边框/样式避免用 `{}` 跳过」：**全新行**底子里没有边框，仍需把要显示的边都显式传出。）
-
-💡 **大批量数据分批写入（推荐）**：当需要写入大量行（如几十行以上）时，不要试图在一次调用中生成全部 `cells` 数据——`cells` 数组过大会让单次生成的内容过长，容易出错或被截断。应将数据拆分为多批，每批 20-50 行，分多次调用 `+cells-set` 逐批生成并写入（如先写 `A2:D21`，再写 `A22:D41`，依此类推）。每次只生成当前批次的数据，控制单次生成量。
-
-注意：
-
-- 不要把 `cells` 写成字符串化 JSON
-- `+cells-set` 默认即覆盖非空 cell（`--allow-overwrite` 默认 true）；若要**保护**非空 cell 不被覆盖，显式传 `--allow-overwrite=false`（遇非空 cell 报错）
-- 若目标区域涉及合并单元格，不要向合并区域中的非左上角单元格写入数据；如需写入，应改写合并区域左上角单元格，或先调整/取消合并区域
-- **构造 `range` 时行号建议基于逻辑行号**：如果之前通过 `+csv-get` 读取了数据，CSV 中被双引号包裹的多行字段（如 `"2026年3月2日\n星期一"`）是**一个单元格**，不是两行。写入时的行号建议按逻辑记录计算，不能按物理换行符计数，否则 `range` 会整体偏移导致写入到错误位置
-
-> 用户说"样式和原表一致 / 保持原表格式 / 边框继承"时同理：`cell_styles` 只覆盖字体和对齐、**不含边框**，边框建议用独立 `border_styles` 字段传——完整继承清单见上方「新增列 / 新增行的样式继承」。
-
-**公式书写与错误处理**：
-1. **先确认公式错误再修复**：普通文本中的错误码不代表公式失败。已确认的普通公式错误再按原因处理：`#NAME?` 查函数名与支持情况，`#VALUE!` 查类型，`#REF!` 查引用，`~CIRCULAR~REF~` 查依赖闭环。
-2. **去重 / 筛选函数**：飞书**支持** `UNIQUE` / `FILTER`（原生数组函数，详见 `references/lark-sheets-formula-translation.md`），可直接用；`DISTINCT` 不是飞书函数，去重用 `UNIQUE`。当用户要求汇总表随源表“新增人员/新增分类自动扩展”时，分组标签列优先用 `=UNIQUE(...)` 动态派生，不写死静态列表。大数据量去重 / 分组也可用透视表（`+pivot-create`，值字段聚合方式选 count）
-3. **公式引用避开自身**：写聚合公式（SUM / AVERAGE / COUNT 等）时，**引用范围不包含目标单元格自身或其传递依赖**。典型反例：在 C3 写 `=SUMIF(B:B,LEFT(B3,9)&"*",C:C)`，B 列匹配 B3 前 9 位时 C3 自己也命中，导致 C3 自引用 → `~CIRCULAR~REF~`。修法：用辅助列 / 显式排除自身（`SUMIFS(C:C, B:B, ..., A:A, "<>"&A3)`）/ 缩小范围避开自己
-4. **文本提取公式须覆盖源数据格式**：用 `LEFT` / `MID` / `FIND` / `SUBSTITUTE` / `TEXTSPLIT` 等提取文本时，按已读取源数据中的实际格式设计分支。未命中时区分合法空值、输入异常和规则缺口，补齐公式分支或说明未覆盖范围；不能为消除未命中而改写源文或把需联动的结果转为静态值。
-5. **公式范围与用户指令字面对齐**：用户说"对 F 至 L 列求和"优先写 `SUM(F2:L2)` 或 `F2+G2+H2+I2+J2+K2+L2`，**不能漏列、多列、错列**。
-6. **先统一单位与分母口径再运算**：来源的单位或计量基础不同时，先在公式中完成换算；按“单件量×数量”定义的指标引用实际数量列，不遗漏乘项，也不把每单位含量直接当成总量。
-
-
-**按 `formula_errors` 定位失败写入**：`+cells-set` 返回 `formula_errors: [{cell, formula, error_type, detail}]` 时，按回执给出的格址与原因处理。`compile_failed` 通常是语法错误；例如飞书不支持对数组结果直接写 `[1]` 下标，取第 N 项应使用 `INDEX(<数组表达式>, N)`。`non_formula` 表示以 `=` 开头的内容未解析为公式。
-
-1. **定位根因**：结合报错公式的输入类型、引用范围及业务分支修正错误；需要额外信息时，读取相关输入或依赖格。
-2. **修复受影响范围**：同一根因影响本轮多个公式时，一并修复这些位置；其余正常区域保持不变。仅有“公式相似”不足以扩大改写范围。
-3. **按修复回执继续任务**：处理仍返回的错误或未完成写入，成功后继续后续业务操作或交付；不把一次错误处理扩展为全表复验。
-
-⚠️ **新增行的边框/样式避免用 `{}` 跳过**：`cells` 数组里 `{}` 的语义是"**此单元格不做任何修改、保留原状态**"。这在写入**已有行**时是安全的（原有边框/样式保持不变），但在写入**新行**（比如表尾追加汇总行、扩展行）时，新行底子里本来就没边框，`{}` 不修改会保留无边框状态，导致该 cell 视觉断裂。
-
-⚠️ **"汇总行"识别 → 读 `references/lark-sheets-visual-standards.md` 拿完整样式规范**：下述双重条件**同时满足**才是汇总行，避免仅凭"有 AVERAGE"就判定：
-- **语义信号**（二选一）：用户 prompt 含"合计/汇总/总计/统计/各科平均分/最下面加一行算…/底部总计"等意图词；或上下文明确是"表尾追加一行做聚合"
-- **结构信号**：新行全行都在做聚合（含 `=SUM/AVERAGE/COUNT/MAX/MIN/SUBTOTAL(...)`，支持 IFERROR 包裹），**不是**单个 cell 算个参考值或每行都算的派生列
-
-满足上述时，**不要在本文里猜样式**，直接去读 `references/lark-sheets-visual-standards.md` 的「场景一 → 1A. 添加汇总行 / 表头行」章节，按那里的样式要点配齐 `font.bold / horizontal_alignment / background_color / border_styles`。
-
-反例（**不是**汇总行，避免自动加粗）：
-- 用户说"在 H5 帮我算个 AVERAGE 参考"→ 单 cell 计算
-- 每行都有 `=AVERAGE(本行区间)` 的派生列 → 属数据列
-- 用户明确说"不要加粗/样式和数据行保持一致"→ 遵循用户意图
-
-**正确做法**（二选一）：
-
-- **做法 A（推荐）**：先按正确类型写 value / formula，再用 `+cells-set-style` 或 `+styles-put` 对整行补齐 `cell_styles` + `border_styles`；不要用 `--copy-to-range` 纯刷样式。汇总行的 bold / 背景色 / 上边框见 `references/lark-sheets-visual-standards.md` 的「场景一 → 1A. 添加汇总行 / 表头行」。
-- **做法 B**：一次写入，但每个 cell（含空白格）都显式带 `cell_styles` + `border_styles`，**不能用 `{}`**。
-
-**判断是不是"新行"**：以已确认的完整目标表块范围区分追加行与已有行；不能仅因写入位置超出一次 `+csv-get` 的 `current_region` 就认定为新行。确认是追加行后按上述做法继承边框；已有行只改内容时保留原样式，范围不明时按「写入边界」取数。
-
-## 富文本单元格：超链接 / @人 / @文档（`rich_text`）
-
-带显示文本的超链接、@人、@文档这类富内容**建议**走 `+cells-set` 的 `rich_text` 字段（`cells[].rich_text` 数组，每段一个对象、带 `type`），**不能**直接传普通字符串——纯字符串只会被当作纯文本存进单元格。完整字段跑 `lark-cli sheets +cells-set --print-schema --flag-name cells`，常用段类型：
-
-- **超链接（带显示文本）**：`{"type":"link","text":"飞书","link":"https://www.feishu.cn"}`。纯 URL 不需要 `rich_text`，直接写普通字符串即可。
-- **@人**：`{"type":"mention","text":"@张三","mention_token":"ou_xxx","notify":false}`。`mention_token` **必须传 `open_id`（`ou_` 开头）或 `union_id`（`on_` 开头），禁止传短 `user_id` 或姓名**。**仅支持同租户用户，单次写入最多 50 人。** `notify` **默认 `true`**（会给被 @ 的人发通知），不想发务必显式传 `false`。
-- **@文档**：`{"type":"mention","text":"文档标题","mention_token":"shtXXX","mention_type":3,"link":"https://example.feishu.cn/sheets/shtXXX"}`。**必须显式传 `mention_type`**（`3`=电子表格、`22`=新版文档、`8`=多维表格等；省略视为 `0=@人` 并按人员 token 校验拒绝）**和 `link`**（否则卡片不可点）。
-
-完整 `mention_type` 枚举等字段以 `--print-schema` 输出为准。
-
-各段的 `style` 只设置字色、字体、字号、字重、字形与文字线条；背景、对齐、换行和数字格式放在同一单元格的 `cell_styles` 中。`font_line:"underline-line-through"` 表示同时开启下划线和删除线，`"none"` 清除两者。
-
-同格编辑 `rich_text` 时回传编辑后的完整段列表，给要保留字号的段带上读回的 `style.font_size`。无需再次通知时给沿用的 @ 人段传 `notify:false`。若沿用的 @ 人段读回的是存量短 `user_id`，即使传 `notify:false` 也会在写入前因非法 `mention_token` 被拒绝：先确认是同一人并解析为可写的 `open_id`（`ou_` 开头）或 `union_id`（`on_` 开头），再连同原段列表回写；无法确认人员身份时保留原格，不得为让请求通过而删掉已有 @ 人段。历史非半磅字号仅限在原格沿用，不能用 `--copy-to-range` 等方式复制到不含该字号的目标格。
-
-> ⚠️ `rich_text` 一旦设置会**忽略**同一 cell 的 `value`；它与 `formula` / `multiple_values` 三者只能选其一作为内容字段（可叠加 `cell_styles` / `note` 等）。
-
-> 下拉列表（`+dropdown-get` / `+dropdown-set` / `+dropdown-update` / `+dropdown-delete`）的选项来源、多选写入与保留、配色与 `--ranges` 写法已统一收拢至 `references/lark-sheets-dropdown.md`。
-
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+cells-set` | write | 单元格 |
-| `+cells-set-style` | write | 单元格 |
-| `+cells-set-image` | write | 单元格 |
-| `+csv-put` | write | 单元格 |
-| `+table-put` | write | 单元格 |
+带显示文本的超链接、@人、@文档走 `cells[].rich_text` 数组（不可传普通字符串；完整字段见 `+cells-set --print-schema --flag-name cells`）：
+- **超链接**：`{"type":"link","text":"飞书","link":"https://www.feishu.cn"}`（纯 URL 直接写普通字符串；`link` 须完整网址，不用裸 `子表名!A1` 冒充内部跳转，不批量替换已有内部位置链接）。
+- **@人**：`{"type":"mention","text":"@张三","mention_token":"ou_xxx","notify":false}`（`mention_token` 须传 `open_id`/`union_id`，禁短 `user_id` 或姓名；仅同租户、单次 ≤50 人；`notify` 默认 `true`，不发通知显式传 `false`）。
+- **@文档**：`{"type":"mention","text":"文档标题","mention_token":"shtXXX","mention_type":3,"link":"https://example.feishu.cn/sheets/shtXXX"}`（必传 `mention_type` 与 `link`，枚举见 `--print-schema`）。
+- 段内 `style` 仅控字色/字体/字号/字重/字形/文字线条（`font_line:"underline-line-through"` 双开，`"none"` 清除）；背景/对齐/换行/数字格式放 `cell_styles`。同格编辑 `rich_text` 时回传编辑后的完整段列表，给要保留字号的段带上读回的 `style.font_size`；无需再次通知时给沿用的 @ 人段传 `notify:false`。若沿用的 @ 人段读回的是存量短 `user_id`，写入前会因非法 `mention_token` 被拒绝：先确认是同一人并解析为可写的 `open_id`（`ou_` 开头）或 `union_id`（`on_` 开头）再回写；无法确认人员身份时保留原格，不得删掉已有 @ 人段。历史非半磅字号仅限在原格沿用，不能用 `--copy-to-range` 等方式复制到不含该字号的目标格。
+- ⚠️ `rich_text` 会**忽略**同格 `value`，且与 `formula`/`multiple_values` 互斥（可叠加 `cell_styles`/`note`）。下拉列表统一见 `references/lark-sheets-dropdown.md`。
 
 ## Flags
 
 ### `+cells-set`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | xor | 写入区域（A1 格式）。与 `--writes` 二选一（单区域用 --range+--cells，多区域用 --writes） |
-| `--start-cell` | string | optional | `--range` 的别名（与 `+csv-put` 一致，用 --start-cell 定左上角锚点）；传区间时按区间左上角起写（隐藏 flag：不在 `--help` 列出，但可正常传入） |
-| `--cells` | string + File + Stdin（复合 JSON） | xor | JSON：2D 数组 `[[{cell},...],...]`；裸 `--range A1`（或 `--start-cell`）是左上角锚点，写入范围按本数组的行列数推断；`--range` 写成矩形（`A1:B2`）则是边界——本数组比它小会收窄，比它大会被拒绝。每个 cell 可含 `value` / `formula` / `multiple_values` / `cell_styles` / `note` / `rich_text`（含 `type="embed-image"` 单元格嵌图）等。向启用多选的下拉单元格写入选中值时，必须用 `multiple_values:[{"value":...}]`，不要把多个选项用逗号拼成一个 `value`；完整字段跑 `--print-schema` |
-| `--writes` | string + File + Stdin（复合 JSON） | xor | 多区域写入 JSON 数组（最多 100 项），每项 `{sheet_name\|sheet_id, range, cells}`——**跨 sheet 的项把 sheet 定位写在项里**（与 +batch-update 子操作、+styles-put 项同惯例），项内没写则取顶层 `--sheet-name` / `--sheet-id`，cells 结构同 `--cells`（二维数组，可逐格带 cell_styles/border_styles）。整批展开为**单次批量提交**（fail-fast，失败后先回读再补发），支持跨 sheet；典型场景：批量修复散布多处的公式、跨表同构写入——不要为此拼 +batch-update 的 --operations。与 `--range`+`--cells` 二选一；范围级统一样式不在此做，写完接 +styles-put |
+| `--cells` | json(@/-) | xor | JSON：2D 数组 `[[{cell},...],...]`；裸 `--range A1`（或 `--start-cell`）是左上角锚点，写入范围按本数组的行列数推断；`--range` 写成矩形（`A1:B2`）则是边界——本数组比它小会收窄，比它大会被拒绝。每个 cell 可含 `value` / `formula` / `multiple_values` / `cell_styles` / `note` / `rich_text`（含 `type="embed-image"` 单元格嵌图）等。向启用多选的下拉单元格写入选中值时，必须用 `multiple_values:[{"value":...}]`，不要把多个选项用逗号拼成一个 `value`；完整字段跑 `--print-schema` |
+| `--writes` | json(@/-) | xor | 多区域写入 JSON 数组（最多 100 项），每项 `{sheet_name\|sheet_id, range, cells}`——**跨 sheet 的项把 sheet 定位写在项里**（与 +batch-update 子操作、+styles-put 项同惯例），项内没写则取顶层 `--sheet-name` / `--sheet-id`，cells 结构同 `--cells`（二维数组，可逐格带 cell_styles/border_styles）。整批展开为**单次批量提交**（fail-fast，失败后先回读再补发），支持跨 sheet；典型场景：批量修复散布多处的公式、跨表同构写入——不要为此拼 +batch-update 的 --operations。与 `--range`+`--cells` 二选一；范围级统一样式不在此做，写完接 +styles-put |
 | `--allow-overwrite` | bool | optional | 允许覆盖非空 cell（默认 true）；设为 false 时遇非空 cell 报错 |
-| `--max-cells` | int | optional | 防爆，默认 50000（隐藏 flag：不在 `--help` 列出，但可正常传入） |
 | `--copy-to-range` | string | optional | 复制范围（A1 表示法）：把 --range 中 --cells 写入的内容（值/公式/样式，取决于实际传入字段）复制到该区域，公式引用自动平移（如 C2=B2 → C3=B3）。适合先写一行/一块模板再扩展填充整列/整区域（如 --range A1:G1 写模板、--copy-to-range A1:G100 填充 100 行）。支持整行 3:6、整列 C:E、到列尾 D3:D、到行尾 D3:3；支持英文逗号分隔多个目标区域，如 C1:D2,E5:F6 |
 
-> ⏬ 未完——继续调整 offset 续读，直到末行「全文完」标记。
-
 ### `+cells-set-style`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 目标范围（A1 格式，如 `A1:B2`） |
 | `--background-color` | string | optional | 背景颜色（十六进制，如 `#ffffff`） |
+| `--fill-pattern-type` | string | optional | 单元格图案填充样式（画在背景色之上）；传 `none` 清除已有图案并保留背景色；只传本字段时图案颜色为自动（可选值：`none` / `mediumGray` / `darkGray` / `lightGray` / `darkHorizontal` / `darkVertical` / `darkDown` / `darkUp` / `darkGrid` / `darkTrellis` / `lightHorizontal` / `lightVertical` / `lightDown` / `lightUp` / `lightGrid` / `lightTrellis` / `gray125` / `gray0625`） |
+| `--fill-pattern-color` | string | optional | 图案填充前景色（不透明 6 位十六进制，如 `#C00000`）；省略时为自动颜色；只传本字段时沿用目标格已有图案样式（目标单元格无图案时会报错），不能与 `--fill-pattern-type none` 同时传 |
 | `--font-color` | string | optional | 字体颜色（十六进制，如 `#000000`） |
 | `--font-family` | string | optional | 字体名称（如 `Arial`、`微软雅黑`） |
 | `--font-size` | float64 | optional | 字体大小（pt/磅，范围 1..409，按 0.5 步长；例：10、10.5、12） |
@@ -273,11 +170,9 @@ _公共四件套 · 系统：`--dry-run`_
 | `--vertical-alignment` | string | optional | 垂直对齐（可选值：`top` / `middle` / `bottom`） |
 | `--word-wrap` | string | optional | 换行策略（可选值：`overflow` / `auto-wrap` / `word-clip`） |
 | `--number-format` | string | optional | 数字格式（例：文本 `@`、数字 `0.00`、货币 `$#,##0.00`、日期 `mm/dd/yyyy`） |
-| `--border-styles` | string + File + Stdin（复合 JSON） | optional | 边框配置 JSON：`{ top: {style,weight,color}, bottom: ..., left: ..., right: ... }`；4 方向结构相同。style = 线型（solid\|dashed\|dotted\|double\|none）；weight = 粗细（thin\|medium\|thick —— 字符串，不是像素数字）；color = 十六进制如 #000000。`{ all: {...} }` 一次设置四边。用此 flag 选择边；--border-color / --border-weight 仅补充显式选择的边框属性 |
+| `--border-styles` | json(@/-) | optional | 边框配置 JSON：`{ top: {style,weight,color}, bottom: ..., left: ..., right: ... }`；4 方向结构相同。style = 线型（solid\|dashed\|dotted\|double\|none）；weight = 粗细（thin\|medium\|thick —— 字符串，不是像素数字）；color = 十六进制如 #000000。`{ all: {...} }` 一次设置四边。用此 flag 选择边；--border-color / --border-weight 仅补充显式选择的边框属性 |
 
 ### `+cells-set-image`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -287,30 +182,24 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+csv-put`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--start-cell` | string | required | 目标区域起点 A1（如 `A1`、`B5`，不带 sheet 前缀；用 `--sheet-id` / `--sheet-name` 指定 sheet）；必须是单个单元格，不接受范围写法；终点按 CSV 实际行列数自动推断 |
-| `--csv` | string + File + Stdin（非 JSON 文本） | required | RFC 4180 CSV 文本；可写值或公式（以 = 开头的单元格按公式计算）；不带样式 / 批注 / 图片，需要这些用 +cells-set。 |
+| `--csv` | text(@/-) | required | RFC 4180 CSV 文本；可写值或公式（以 = 开头的单元格按公式计算）；不带样式 / 批注 / 图片，需要这些用 +cells-set。 |
 | `--allow-overwrite` | bool | optional | 允许覆盖（默认 true）；设为 false 时若目标非空报错 |
-| `--range` | string | optional | --start-cell 的别名（与 +csv-get / +cells-set 一致，用 --range 定位）；传区间（如 A1:H17）时自动取其左上角单元格（隐藏 flag：不在 `--help` 列出，但可正常传入） |
 
 ### `+table-put`
 
-_公共：URL/token（无 sheet 定位） · 系统：`--dry-run`_
+_无 sheet 定位（仅 URL/token）_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--sheets` | string + File + Stdin（复合 JSON） | required | Typed 表格协议（pandas-DataFrame-shaped）JSON：顶层 `{"sheets":[...]}`，每个数组项是一张子表 `{name, start_cell?, mode?, header?, allow_overwrite?, columns:["colA","colB",...], data:[[...]], dtypes?:{colA:pandasDtype, ...}, formats?:{colA:numberFormat, ...}}` —— `name` 与外层 `sheets` 数组都不可省。Agents 用 `scripts/lark_sheets_df.py` 的 `df_to_sheet(df, name)` 一行把 DataFrame 转成一项（多子表就 list 拼起来再包 `{"sheets":[...]}`）。`dtypes` 值是 pandas dtype 字符串（`int64`、`float64`、`Int64`、`bool`、`boolean`、`datetime64[ns]`、`object`、...），CLI 端映射成内部 string/number/date/bool —— 省略 `dtypes` 时该列按文本写入（适合原始 CSV-shaped 数据）。`formats[col]` 是 Excel number_format 字符串（如 `#,##0.00`、`0.0%`、`yyyy-mm`）；缺省时 date 列用 `yyyy-mm-dd`，string 列用文本格式 `@`。 |
-| `--range` | string | optional | 兼容单元格矩阵写入：与 --data 或 --values 同时给出时，写入该 A1 范围；不走 typed table 协议（隐藏 flag：不在 `--help` 列出，但可正常传入） |
-| `--data` | string + File + Stdin（简单 JSON） | optional | 兼容单元格矩阵写入：二维 JSON 数组；与 --range 和子表定位一起使用，值和公式按 +cells-set 写入（隐藏 flag：不在 `--help` 列出，但可正常传入） |
-| `--values` | string + File + Stdin（简单 JSON） | optional | 兼容单元格矩阵写入：二维 JSON 数组；与 --range 和子表定位一起使用，值和公式按 +cells-set 写入（隐藏 flag：不在 `--help` 列出，但可正常传入） |
-| `--styles` | string + File + Stdin（复合 JSON） | optional | 类型保真写入后再应用的视觉处理操作 JSON：顶层 `{styles:[...]}`，每项对应一个被写入的子表、含 `name`，并至少给 `cell_styles` / `row_sizes` / `col_sizes` / `cell_merges` 之一。`cell_styles` 用 A1 单元格 range + 扁平样式字段（字段同 +cells-set-style，含 number_format / 颜色 / 对齐 / border_styles）；row/col sizes 用行/列范围 + type/size；merges 用单元格 range + 可选 merge_type。styles 数组的长度/顺序/name 必须与被写入的子表对应（与 --sheets.sheets 一一对应）。完整 cell_styles 字段结构跑 `+table-put --print-schema --flag-name styles`。 |
+| `--sheets` | json(@/-) | required | Typed 表格协议（pandas-DataFrame-shaped）JSON：顶层 `{"sheets":[...]}`，每个数组项是一张子表 `{name, start_cell?, mode?, header?, allow_overwrite?, columns:["colA","colB",...], data:[[...]], dtypes?:{colA:pandasDtype, ...}, formats?:{colA:numberFormat, ...}}` —— `name` 与外层 `sheets` 数组都不可省。Agents 用 `scripts/lark_sheets_df.py` 的 `df_to_sheet(df, name)` 一行把 DataFrame 转成一项（多子表就 list 拼起来再包 `{"sheets":[...]}`）。`dtypes` 值是 pandas dtype 字符串（`int64`、`float64`、`Int64`、`bool`、`boolean`、`datetime64[ns]`、`object`、...），CLI 端映射成内部 string/number/date/bool —— 省略 `dtypes` 时该列按文本写入（适合原始 CSV-shaped 数据）。`formats[col]` 是 Excel number_format 字符串（如 `#,##0.00`、`0.0%`、`yyyy-mm`）；缺省时 date 列用 `yyyy-mm-dd`，string 列用文本格式 `@`。 |
+| `--styles` | json(@/-) | optional | 类型保真写入后再应用的视觉处理操作 JSON：顶层 `{styles:[...]}`，每项对应一个被写入的子表、含 `name`，并至少给 `cell_styles` / `row_sizes` / `col_sizes` / `cell_merges` 之一。`cell_styles` 用 A1 单元格 range + 扁平样式字段（字段同 +cells-set-style，含 number_format / 颜色 / 对齐 / border_styles）；row/col sizes 用行/列范围 + type/size；merges 用单元格 range + 可选 merge_type。styles 数组的长度/顺序/name 必须与被写入的子表对应（与 --sheets.sheets 一一对应）。完整 cell_styles 字段结构跑 `+table-put --print-schema --flag-name styles`。 |
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+cells-set` `--cells`
 
@@ -366,7 +255,7 @@ _一个或多个子表的 typed 数据，每个数组元素写入一张子表；
 
 **数组项**（类型 object）：
 - `cell_merges` (array<object>?) — 单元格合并操作数组；range 使用 A1 单元格范围，merge_type 默认 all each: { merge_type?: enum, range: string }
-- `cell_styles` (array<object>?) — 单元格样式操作数组；每项用 A1 单元格 range 指定范围，字段名与 +cells-set-style 对齐 each: { background_color?: string, border?: object, border_styles?: object, font_color?: string, font_family?: string, …共 14 项 }
+- `cell_styles` (array<object>?) — 单元格样式操作数组；每项用 A1 单元格 range 指定范围，字段名与 +cells-set-style 对齐 each: { background_color?: string, border?: object, border_styles?: object, fill_pattern_color?: string, fill_pattern_type?: enum, …共 16 项 }
 - `col_sizes` (array<object>?) — 列宽操作数组；range 使用列范围如 A:C，给 size（px）即像素列宽（type 可省略）；type 为 standard 时不带 size each: { range: string, size?: number, type?: enum }
 - `freeze` (object?) — 冻结行列：rows = 冻结前 N 行，cols = 冻结前 N 列（0 或省略 = 该维度不冻结） { cols?: integer, rows?: integer }
 - `name` (string) — 子表名
@@ -374,58 +263,40 @@ _一个或多个子表的 typed 数据，每个数组元素写入一张子表；
 
 ## Examples
 
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR）。
-
-### `+cells-set` 的拆分与转介绍
-
-「使用场景」段已讲清 `+csv-put` / `+table-put` / `+cells-set` 的分流边界。下表补 CLI 侧的 `+cells-set` **兄弟拆分**，以及不属于本 reference 的**跨 reference 转介绍**——避免 agent 用 `+cells-set` 硬扛所有写入场景。
-
-| 写入场景 | 用这个 | 不要用 |
-|---------|--------|--------|
-| 只改**已有 cell 的样式**，不动 value/formula | `+cells-set-style` | `+cells-set`（会触发不必要的值写入） |
-| 把**单张图片嵌入**到某个 cell | `+cells-set-image` | `+cells-set`（参数更繁琐） |
-| **插行/列 + 写入** 这种多步组合，且要一次交付 | `+batch-update`（见 lark-sheets-batch-update） | 多次独立 `+cells-set`（插入会扰动后续调用的 range） |
-| 在**多个不连续 range** 上应用同一组样式 | `+styles-put`（cell_styles 多项即多区域，见 lark-sheets-styles-put） | 多次 `+cells-set-style`（多次往返） |
+（插行列+写链用 `+batch-update`；多区成套美化用 `+styles-put`。）
 
 ### `+cells-set`
 
-示例：
-
 ```bash
-# 纯值（数组形态）；默认即覆盖非空 cell，无需显式传 --allow-overwrite
+# 纯值（默认覆盖非空 cell）
 lark-cli sheets +cells-set --url "https://example.feishu.cn/sheets/shtXXX" \
   --sheet-name "Sheet1" --range "A1:B2" \
   --cells '[[{"value":"name"},{"value":"score"}],[{"value":"alice"},{"value":95}]]'
 
-# 富 cell（公式 + 样式，cells 是二维矩阵每元素一个 cell schema）
+# 富 cell（公式 + 样式，从文件读取）
 lark-cli sheets +cells-set --spreadsheet-token shtXXX --sheet-id "$SID" \
   --range "C2:C10" --cells @rich-cells.json
 ```
 
-`--cells` 富格式见 `## Schemas` 段（cells 元素含 value / formula / cell_styles / border_styles / data_validation / multiple_values / note / rich_text）；值 / 公式 / 样式 / 批注 / 嵌入图片可同一次写入混合提交。
-
-> 中间想跳过的 cell 用空对象 `{}` 占位（底层语义为"保留原值不变"）。例：`--range A1:A5 --cells '[[{"value":1}],[{}],[{}],[{}],[{"value":5}]]'` 只写 A1 和 A5。
->
-> 跨多个不连续区域散点写入（如 `D2` + `F7` + `J15`）超出单次 `--range` + `--cells` 的范围，但**仍在 `+cells-set` 之内**：用本命令的 `--writes` 复数形态一次批量交付（每项 `{sheet_name, range, cells}`，可跨 sheet，见上方「多个不连续区域写入」）。**不要为此拼 `+batch-update` 的 `--operations`**——那是给跨类型、有顺序依赖的操作链用的。
+跳过中间格用 `{}`（如 `'[[ {"value":1}],[{}],[{"value":5}]]'`）；多不连续/跨表写入用上方 `--writes`。
 
 ### `+cells-set-style`
 
-只改样式，不动 value / formula。10 个 cell_styles 字段拍平为独立 flag，边框走 `--border-styles` JSON。
+只改样式不动值/公式；图案填充用 `--fill-pattern-type` / `--fill-pattern-color`，清除图案用 `--fill-pattern-type none`（保留底色）；边框走 `--border-styles`：
 
 ```bash
-# 加粗 + 黄底
 lark-cli sheets +cells-set-style --url "..." --sheet-name "Sheet1" \
   --range "A1:B2" --font-weight bold --background-color "#FFFF00"
 
-# 配套边框
+lark-cli sheets +cells-set-style --url "..." --sheet-name "Sheet1" \
+  --range "A1:B2" --background-color "#FFF2CC" --fill-pattern-type darkUp --fill-pattern-color "#C00000"
+
 lark-cli sheets +cells-set-style --url "..." --sheet-id "$SID" \
   --range "A1:D10" --font-size 12 --horizontal-alignment center \
   --border-styles '{"top":{"style":"solid","color":"#000","weight":"thin"},"bottom":{"style":"solid","color":"#000","weight":"thin"}}'
 ```
 
 ### `+cells-set-image`
-
-把单张图片嵌入 cell（必须单 cell 范围）：
 
 ```bash
 lark-cli sheets +cells-set-image --url "..." --sheet-name "Sheet1" \
@@ -434,80 +305,35 @@ lark-cli sheets +cells-set-image --url "..." --sheet-name "Sheet1" \
 
 ### `+csv-put`
 
-示例：
-
 ```bash
-# 内联 CSV
+# 内联 / 文件
 lark-cli sheets +csv-put --url "https://example.feishu.cn/sheets/shtXXX" \
-  --sheet-name "Sheet1" --start-cell "A1" \
-  --csv $'name,score\nalice,95\nbob,87'
+  --sheet-name "Sheet1" --start-cell "A1" --csv $'name,score\nalice,95\nbob,87'
 
-# 从文件
 lark-cli sheets +csv-put --spreadsheet-token shtXXX --sheet-id "$SID" \
   --start-cell "A1" --csv @data.csv
 ```
 
-> `+csv-put` 适用于无类型歧义的纯文本平铺；含逗号/引号/换行的公式、需样式/批注/图片或仅局部补值保留原逐格样式时，按上方「使用场景」使用 `+cells-set`。
->
-> ✅ `=` 开头的单元格会被当作公式计算（不是字面量文本）：
->
-> ```bash
-> lark-cli sheets +csv-put --url "..." --sheet-name "Sheet1" \
->   --start-cell "A1" \
->   --csv $'name,score\nalice,=SUM(B2:B10)'
-> # ↑ B2 写入公式 =SUM(B2:B10)，读回 formula 保留、value 为计算结果。
-> # 反过来：无法用 +csv-put 写「= 开头的字面量文本」（会被当公式）；样式/批注/图片仍用 +cells-set。
-> ```
->
-> ⚠️ **公式内部含逗号 / 引号建议 RFC 4180 转义**：CSV 用逗号分隔字段，公式里的逗号（如 `COUNTIF(D5:D22,"及格")` 的参数分隔逗号）会被解析器当成字段分隔符，把一格拆成多格、整块二维结构压扁错位。规则：**含逗号的字段整格用双引号包裹，字段内部的引号再翻倍**：
->
-> ```bash
-> # 从 G4 写一个 2 列 3 行的统计块；=COUNTIF 含逗号 + 内部引号，建议转义
-> lark-cli sheets +csv-put --url "..." --sheet-name "Sheet1" \
->   --start-cell "G4" \
->   --csv $'统计项,结果\n成绩总和,=SUM(C5:C22)\n及格人数,"=COUNTIF(D5:D22,""及格"")"'
-> # ↑ "=COUNTIF(D5:D22,""及格"")"：外层双引号包裹整格，内部 "及格" 的引号翻倍成 ""及格""。
-> # 裸写 =COUNTIF(D5:D22,"及格") 会被 CSV 按逗号拆成两格、写入区域从 G4:H6 错位成 G4:K4。
-> ```
->
-> 💡 **含逗号 / 引号 / 换行的公式优先用 `+cells-set`（JSON 二维数组）写入**——`cells[r][c].formula` 直接放公式串，没有 CSV 转义负担。`+table-put` 的 typed payload 可带 `name/start_cell/mode/header/allow_overwrite/columns/data/dtypes/formats`，但没有公式字段；公式写入用 `+cells-set` 或转义后的 `+csv-put`：
->
-> ```bash
-> # 同样的统计块，结构化写入无需任何转义
-> lark-cli sheets +cells-set --url "..." --sheet-name "Sheet1" --range "G4:H6" \
->   --cells '[[{"value":"统计项"},{"value":"结果"}],[{"value":"成绩总和"},{"formula":"=SUM(C5:C22)"}],[{"value":"及格人数"},{"formula":"=COUNTIF(D5:D22,\"及格\")"}]]'
-> ```
+> `=` 开头按公式计算，含逗号/引号公式须 RFC 4180 转义（如 `"=COUNTIF(D5:D22,""及格"")"`），优先改用 `+cells-set`。`--start-cell`（别名 `--range`）仅定锚点、自动展开且默认覆盖（可 `--dry-run` 核对 `writes_range`，保护非空加 `--allow-overwrite=false`）。
 
-> **定位 + 写入边界（关键，避免误覆盖）**：
-> - 定位用 `--start-cell`（锚点 = 左上角单元格）；也接受 `--range` 别名（与 `+csv-get` / `+cells-set` 一致，传区间会自动取左上角）。
-> - ⚠️ `--start-cell` / `--range` **只定左上角、不限制写入大小**：CSV 从锚点按自身行列数 auto-expand 铺开。给一个"小 range"**不会**截断数据——超出部分照写，且默认覆盖。`+cells-set` 只有裸 `--range A1` 是这个语义；`--range` 一旦写成矩形就是边界，`--cells` 超出它会被拒绝。
-> - dry-run 与成功响应都回显 `writes_range`（实际落区，如 `B2:D4`）：**写前先 `--dry-run` 看一眼落区**，确认不会盖到相邻数据。
-> - 要保护非空 cell：`--allow-overwrite=false`（落区内出现非空 cell 即报错）。
+### `+table-put`（类型保真写入）
 
-### `+table-put`（DataFrame → 飞书，类型保真写入）
-
-把结构化数据（DataFrame、list of dict、Counter）类型保真写入已有工作簿（支持新建子表、覆盖或追加；不支持公式，若已有区域仅局部补填内容且需严格保留原逐格样式，改用不带 `cell_styles` 的 `+cells-set --writes`）。协议形状**对齐 pandas `to_json(orient="split")`**：`columns:[列名]` + `data:[[行...]]`，可选 `dtypes:{列名:pandas_dtype}` 决定每列类型（number 保精度、date 落真日期），可选 `formats:{列名:number_format}` 覆盖显示格式（千分位 / 百分比 / 自定义日期）。dtypes 缺失时整张表按 string 写入（带 `@` 文本格式，邮编 / 订单号等含前导零的 id 保真）。
-
-只操作已存在的工作簿文件（`--url` / `--spreadsheet-token` 二选一必填），不新建工作簿——**要新建表格直接用 `+workbook-create --sheets`**（同协议、一步建表 + 类型保真写入，详见 workbook reference）。读回用镜像命令 `+table-get`（见 read-data reference），输出与 `--sheets` 同构、可 round-trip。
+面向**已有工作簿**（新建工作簿用 `+workbook-create --sheets`，镜像读回用 `+table-get`）。协议对齐 pandas `to_json(orient="split")`：`name/columns/data`，可选 `start_cell`/`mode`（`"overwrite"`/`"append"`）/`header`/`allow_overwrite`/`dtypes`/`formats`（`dtypes` 缺失默认全 string 带 `@` 保前导零；完整字段查 `+table-put --print-schema --flag-name sheets`）。
 
 ```bash
-# sheet 按 name 匹配、缺则新建；多 DataFrame 经 stdin 一次写多 sheet
+# 按 name 匹配、缺则新建；多 sheet 经 stdin 一次写
 python export.py | lark-cli sheets +table-put --url "<表URL>" --sheets -
-# 某 sheet 带 "mode":"append" 追加到已有数据末尾、默认不重复表头
+# 追加模式或文件输入
 lark-cli sheets +table-put --spreadsheet-token "<token>" --sheets @payload.json
-# --sheets 与 --styles 都是大 JSON 时：stdin 每次调用只能给一个 flag，一个走 -、另一个走 @cwd 相对路径
+# --sheets 与 --styles 均大 JSON 时：一个走 -、另一个走 @cwd 相对路径
 lark-cli sheets +table-put --url "<表URL>" --sheets - --styles @styles.json < sheets.json
 ```
 
-每个 sheet 还可带 `"allow_overwrite": false`（遇非空拒写、保护原数据）、`"header": false`（只写数据不写表头）。完整字段跑 `+table-put --print-schema --flag-name sheets`。
-
-`+table-put` 的 typed 落点写在每项 `start_cell`。兼容已有调用的 `--range + --data` 或 `--values` 二维矩阵：必须同时给 `--sheet-id` / `--sheet-name`，且不能与 `--sheets` / `--styles` 混用；CLI 按 `+cells-set` 写入，矩形范围不外溢。裸字符串始终是值，公式格写 `{"formula":"=…"}`。需要表头、类型或 formats 时仍使用 typed `--sheets`，不要混合两种协议。
+使用 `--range + --data/--values` 写二维矩阵：须配 `--sheet-id`/`--sheet-name` 且不与 `--sheets`/`--styles` 混用，按 `+cells-set` 写入、不外溢，裸字符串为值、公式写 `{"formula":"=…"}`。
 
 #### typed 空值、空字符串与短行省略
 
-**typed null 在允许覆盖时清空**：`--sheets` 给出 `columns` 的列具有类型（未给 `dtypes` 时默认 string）。在 `mode:"overwrite"` 且 `allow_overwrite:true` 时（均为该模式默认值），`data` 中显式 `null` 映射成底层 `value:null`，清除旧值或公式；短行未提供的位置保留原内容。string/object 列的 `""` 保存为空字符串；不要把空字符串当作数值、日期或布尔列的空值。
-
-下面这份最小 typed payload 用 `lark-cli sheets +table-put --url "<表格URL>" --sheets @payload.json` 演示空值语义：A1 清空、B1 保存空字符串、C1 保留原内容；`header:false` 避免另写表头（需严格保留原区样式时改用 `+cells-set`）。
+`--sheets` 含 `columns` 即 typed（默认 string）。在 `mode:"overwrite"` 且 `allow_overwrite:true`（默认）时，`data` 中 `null` 映射为 `value:null` 清除旧值/公式；`data` 短于 `columns` 时短行省略位置保留原内容；string/object 列的 `""` 写空字符串（勿用于数值/日期/布尔空值）。下例 `lark-cli sheets +table-put --url "<表格URL>" --sheets @payload.json` 使 A1 清空、B1 写空串、C1 保留（`header:false` 不写表头；需严格保留原区样式改用 `+cells-set`）：
 
 ```json
 {"sheets":[{
@@ -522,51 +348,26 @@ lark-cli sheets +table-put --url "<表URL>" --sheets - --styles @styles.json < s
 }]}
 ```
 
-`mode:"append"`、`allow_overwrite:false` 或未声明 `columns` 而推断出的无类型（type-less）列中，null 不作为清空操作；保护模式仍遵守遇非空拒写的约束。仅需清空既有内容时使用上方 `+cells-clear`，不要为此重写整张表。
+`mode:"append"`、`allow_overwrite:false` 或未声明 `columns` 的无类型（type-less）列中，null 不作为清空操作；仅清空既有内容请用 `+cells-clear`。
 
-#### DataFrame → 协议（用 `df_to_sheet` helper）
+#### DataFrame → 协议（`df_to_sheet` 与手写 JSON）
 
-pandas 的 `df.to_json(orient="split", date_format="iso")` 一步完成所有清洗（NaN→null、Timestamp→ISO 字符串、numpy 标量→原生数字），把 dtypes 拼上即可。本 skill 把这段 5 行 helper 打包成可 import 的 [`scripts/lark_sheets_df.py`](../scripts/lark_sheets_df.py)（含 `df_to_sheet` 和 `sheet_to_df`，写入 / 读回成对）：
+用 [`scripts/lark_sheets_df.py`](../scripts/lark_sheets_df.py) 的 `df_to_sheet`（底层走 `df.to_json(orient="split", date_format="iso")` 清洗 NaN/Timestamp/numpy 标量并转字符串列名）：
 
 ```python
-import sys; sys.path.insert(0, "scripts")  # cwd 不在 skill 根时改成 scripts/ 的实际路径
+import sys; sys.path.insert(0, "scripts")  # cwd 非 skill 根时改实际路径
 from lark_sheets_df import df_to_sheet
 
-# 单 sheet（显式 format 覆盖默认显示）
 payload = {"sheets": [df_to_sheet(df, "销售", {"营收": "#,##0.00", "毛利率": "0.0%"})]}
-
-# 多 sheet——helper 让每个 sheet 一行，不再重复 boilerplate
-payload = {"sheets": [df_to_sheet(df1, "销售"),
-                      df_to_sheet(df2, "成本"),
-                      df_to_sheet(df3, "利润")]}
 ```
 
-> **CSV-shaped 全文本数据**（不需要类型保真、含前导零的 id 也要保留）省掉 dtypes 即可，inline 一行写完，不必走 helper（注意保留 `date_format="iso"`，否则 datetime 列会被序列化成 epoch 毫秒数字，CLI 拒绝）：
-> ```python
-> payload = {"sheets": [{"name": "原始",
->                        **json.loads(df.to_json(orient="split", date_format="iso"))}]}
-> ```
-> **别把 `to_json + json.loads` 换成 `df.to_dict(orient="split")`**：会留 `numpy.int64` 让 `json.dumps` 后续报 "not serializable"——这一步是清洗的关键。
-> **列名必须是字符串**：整数列名（如未指定表头时 pandas 默认的 0/1/2）会以 JSON 数字进入 `columns` 被 CLI 拒收；inline 写法要先 `df.columns = df.columns.map(str)`。`df_to_sheet` 已自动完成这一步。
-
-不用 pandas 也行——typed 协议就是纯 JSON。手写场景：
-
-```python
-# Counter / dict / 手拼数据：直接写 columns + data，按需加 dtypes/formats
-payload = {"sheets": [{
-    "name": "渠道",
-    "columns": ["channel", "count", "rate"],
-    "data": [["app", 1240, 0.62], ["web", 760, 0.38]],
-    "dtypes": {"count": "int64", "rate": "float64"},
-    "formats": {"rate": "0.0%"},
-}]}
-```
-
-> **dtype 速查**：`int64`/`float64`（数值）、`Int64`（含空值的整数，nullable）、`bool`/`boolean`、`datetime64[ns]`（date，默认 `yyyy-mm-dd`）、`object`（string）。pandas dtype 字符串原样塞进 dtypes 即可，CLI 端按前缀匹配（`int*`/`uint*`/`Int*`/`float*` → number 等）。未识别 dtype 兜底为 string。
+- **全文本 inline**：`payload = {"sheets": [{"name": "原始", **json.loads(df.to_json(orient="split", date_format="iso"))}]}`（须保留 `date_format="iso"` 防 datetime 变 epoch 毫秒；勿改用 `df.to_dict(orient="split")` 防 `numpy.int64` 报错；整数列名先 `df.columns = df.columns.map(str)`）。
+- **无 pandas 手写**：`{"sheets":[{"name":"渠道","columns":["channel","count","rate"],"data":[["app",1240,0.62]],"dtypes":{"count":"int64","rate":"float64"},"formats":{"rate":"0.0%"}}]}`。
+- **dtype 速查**：`int64`/`float64`/`Int64` → number、`bool`/`boolean`、`datetime64[ns]` → date（默认 `yyyy-mm-dd`）、`object` → string（CLI 按前缀匹配，未识别兜底 string）。
 
 #### `--styles`（写入时同时套样式）
 
-`--styles` 在 typed 写入后顺带应用视觉处理，省掉一次 `+cells-set-style` 往返。协议与 `+workbook-create --styles` **完全同构**（详见 workbook reference）：顶层 `{styles:[...]}`，数组每项对应一个被写入的子表、含 `name`，并按能力拆成四类可选数组——`cell_styles`（A1 单元格 range + 扁平样式字段，含 `number_format` / 颜色 / 对齐 / `border_styles`，随内容在同一次写入里一并应用）、`cell_merges`、`row_sizes`、`col_sizes`。styles 数组的长度 / 顺序 / name 必须与被写入的子表对应（与 `--sheets.sheets` 一一对应）。
+与 `+workbook-create --styles` 同构：顶层 `{styles:[...]}` 与 `--sheets.sheets` 按长度/顺序/name 一一对应，每项含 `name` 及可选 `cell_styles`/`cell_merges`/`row_sizes`/`col_sizes`（完整字段查 `+table-put --print-schema --flag-name styles`）：
 
 ```bash
 lark-cli sheets +table-put --url "<表URL>" \
@@ -577,17 +378,8 @@ lark-cli sheets +table-put --url "<表URL>" \
     "col_sizes":[{"range":"A:B","type":"pixel","size":120}]}]}'
 ```
 
-完整字段跑 `+table-put --print-schema --flag-name styles`。
+### 校验约束
 
-### Validate / DryRun / Execute 约束
+- `+cells-set` 的 `--cells` 须为等宽二维 JSON；`+cells-set-style` 至少传一个样式 flag 或 `--border-styles`；`+cells-set-image` 须单 cell；`+csv-put` 须合法 RFC 4180；`+table-put` 的 `--styles` 须与 `--sheets.sheets` 数量/顺序/名称对齐。
 
-- `Validate`：XOR 公共四件套；`+cells-set` 的 `--cells` 必须能解析为各行等宽的 JSON 二维矩阵（落区按其行列数推断）；`+cells-set-style` 的样式 flag 至少一个非空（或带 `--border-styles`）；`+cells-set-image` 的 `--range` 必须是单 cell（起止 cell 相同）；`+csv-put` 的 `--csv` 必须能按 RFC 4180 解析；`+table-put` 给了 `--styles` 则按子表名 / 顺序 / 数量与 `--sheets.sheets` 对齐校验；防爆参数上限校验。
-- `DryRun`：输出目标 range + 推断尺寸 + 是否覆盖非空 cell 警告，零网络副作用。
-
-## 富文本网址链接
-
-`rich_text` 中的 `{"type":"link","text":"打开","link":"..."}` 用于网址链接，`link` 填完整网址。裸 `子表名!A1` 或 `#'子表名'!A1` 不会因此转换成内部单元格定位对象，不写进该字段充当内部跳转。在线位置导航使用平台提供的完整位置链接，并保留目标子表标识及定位参数。
-
-已有内部位置链接不因统一显示格式或清除公式而批量替换为普通富文本网址链接。内部链接的导入/导出语义见 `references/lark-sheets-workbook.md` 的「导出后的工作簿内导航」。
-
-===== 全文完（共 593 行）=====
+===== 全文完（共 385 行）=====

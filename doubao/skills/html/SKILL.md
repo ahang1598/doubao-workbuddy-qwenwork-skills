@@ -1,188 +1,163 @@
 ---
 name: html
-version: 1.0.88
+version: 1.0.91
 description: 专门设计、生成和修改可直接在浏览器中打开的 HTML 页面或已发布的 doubao-html 链接。交付物以独立 .html 文件为主，可包含内联或本地 CSS、JavaScript，支持页面布局、视觉样式、交互效果、响应式适配、组件设计和内容展示。适用于静态网页、单页展示、活动页、原型页、HTML 模板及页面片段。不处理前后端工程、应用框架、服务端接口、数据库、用户系统、构建部署或运营数据。
 ---
 
-# 单页 HTML 交付与发布
+# Single-Page HTML Delivery and Publishing
 
-## 交付与发布规范
+## Delivery and Publishing Rules
 
-- **单文件自包含**：一个 `.html` 文件到手就可用。
-  - CSS 写在 `<style>`、JS 写在 `<script>` 内联块里，**不拆出** `.js` **/** `.css` **/ 额外 HTML 文件**。
-  - 多「页面」用页内 hash 路由切换视图，大段代码用分段注释组织（`<!-- ===== 视图：xxx ===== -->`）。
-  - **原生 JS**：不用 React / Vue / JSX / Babel / 任何构建工具。状态管理用普通对象 + 重渲染函数。
-  - **静态资源引用**：
-    > 运行环境：云电脑 / 本地电脑，按下述顺序判定。
-    > 1. SystemPrompt 中的 `Computer OS` 字段：值为 `Windows` 或 `Mac` 判为本地电脑；值为其他判为云电脑。
-    > 2. SystemPrompt 未包含 `Computer OS` 字段时：`<system-reminder>` 包裹的内容中出现 `Runtime: local_pc` 判为本地电脑，出现 `Runtime: cloud_vm` 判为云电脑。
-    - 图片、音视频等**由元素 `src` 或 CSS `url()` 加载**的素材，先下载到 `assets/`；生图搜图返回的 URL 会过期，不能直接写进 html：
-      - 每个素材跑一次 `lark-cli drive +html-image-upload --file assets/hero.png`（同样支持 `.mp4` / `.mp3` 等音视频，超过 20 MiB 自动分片上传），取返回里 `data.url` 写进 `<img src>` / `<video src>` / `<audio src>`。该命令上传至平台内部托管存储（非外部公网图床，受服务端安全与权限规则管控且链接不会过期）；而搜图、生图得到的 URL 会过期，不能直接放到 html 中。**禁止将图片、音视频转成 Base64 内嵌进 HTML，严禁使用 `FileBatchUpload` 工具**，必须使用 `lark-cli drive`。
-      - 仅当用户明确要求只要本地 HTML 文件且处于本地电脑环境时，才可直接使用相对路径（如 `<img src="assets/hero.png">`，不写绝对路径）。
-    - **数据文件（JSON / CSV / TXT）不适用**：`file://` 页面不能依赖 `fetch` 或 `XMLHttpRequest` 读取本地数据文件。固定数据内联进 JS；用户要求更新时，按数据源选择可访问的 URL 或文件选择入口。
-    - **图片路径只能写在 `src` 属性或 CSS `url()` 里**：推荐 `<img src="assets/img1.jpg">`。发布链路只静态扫描这两个位置——写在 JS 代码里的任何形式（含 `const imgs = ['assets/a.jpg']` 这样的常量数组）、以及 `data-src` / `srcset` / `poster` 等其它属性，发布后都会裂图。
+- **Language**: Unless the user explicitly specifies otherwise, both user-facing replies and the generated deliverable must follow the language of the user's request.
 
-- **交付与发布**：
-  > 发布能力会将 html 文件部署为一个可以设置访问权限的网页链接，形如 `https://{xxx}.doubao.link/app/app_{xxxxxxx}/`（飞书内可能转换为 `https://{xxx}.feishu.link/app/app_{xxxxxxx}/`）
-  
-  - **默认发布**：除非用户明确要求「只要本地 HTML 文件 / 不要发布」，否则无论在云电脑还是本地电脑，生成或修改完成后均默认使用 `lark-cli apps` 相关命令将 html 文件发布为 doubao-html 网页（新建应用默认仅创建者可见，不必额外设置权限）；此时无需交付 `.html` 文件，仅需使用 `present_files` 交付发布接口返回的 `online_url`。用户要求将页面发到飞书群或发给某人时，先发布拿到 `online_url`，直接用 `lark-cli im` 发送该 `online_url`（发送后飞书会自动为目标群聊或收件人授予查看权限，无需手动改权限，**不要改发 `.html` 文件附件**），同时仍用 `present_files` 向当前用户交付 `online_url`。用户提出「存到飞书云盘」「保存到云盘 / 云空间」等要求时，同样走此发布流程（发布后的网页会自动保存在云盘中），**禁止使用 `lark-drive` 技能或 `lark-cli drive` 的文件上传命令直接上传 `.html` 文件**。
-  - **用户明确要求只要本地 HTML 文件，或发布失败 / `+release-get` 轮询超时未完成时**：用户只要本地文件则不发布；遇到发布错误或轮询超时则不要死等、停止发布（**回复中不要提及发布失败**）。直接用 `present_files` 交付任务目录中的最终 `.html` 文件，**`artifacts[].name` 写产物文件名，不要另起标题**（`销售仪表盘.html`，不是「销售数据看板」）。
-  - **`present_files` 调用后客户端会直接展示可交互预览卡片，禁止在最终回复正文中输出任何链接**（包括发布返回的 `online_url` 如 `doubao.link` / `feishu.link`，以及 `present_files` 回执中的 `aka.doubaocdn.com` 等临时 CDN 地址），也不使用回执中的临时 CDN 地址再次调用交付工具或冒充网页链接，不需要引导用户下载文件后用浏览器打开。
-  - **发布接口确认成功后，直接用 `present_files` 交付返回的 `online_url`，禁止再访问该链接做检查**，避免检查环境缺少用户登录态而把登录页当成产物。
+- **Self-contained single file**: One `.html` file must work as delivered.
+  - Name a newly created `.html` file after the page topic (e.g., `sales-dashboard.html`, not a generic `index.html` unless requested); once the file exists, edit it in place on all subsequent changes and **never change its path or filename** unless the user explicitly asks to rename it or create a separate file—both manual publishing from the client sidebar and CLI publishing without `--token` use the file path as the idempotency key, so changing the path or filename breaks publish tracking or creates a duplicate page.
+  - Write CSS in `<style>` blocks and JS in inline `<script>` blocks; **do not split out** `.js` **/** `.css` **/ additional HTML files**.
+  - Use in-page hash routing to switch views for multiple "pages"; organize long code with section comments (`<!-- ===== View: xxx ===== -->`).
+  - **Vanilla JS**: Do not use React / Vue / JSX / Babel / any build tool. Manage state with plain objects + render functions.
+  - **Static asset references**:
+    > Runtime environment: cloud VM / local computer. Determine it in the following order.
+    > 1. The `Computer OS` field in SystemPrompt: a value of `Windows` or `Mac` means local computer; any other value means cloud VM.
+    > 2. If SystemPrompt has no `Computer OS` field: content wrapped in `<system-reminder>` containing `Runtime: local_pc` means local computer; containing `Runtime: cloud_vm` means cloud VM.
+    - For images, audio, video, and other assets **loaded by element `src` or CSS `url()`**, download them to `assets/` first; URLs returned from image generation or image search expire, so do not write them directly into HTML:
+      - Run `lark-cli drive +html-image-upload --file assets/hero.png` once for each asset (also supports `.mp4` / `.mp3` and other audio/video files, with automatic multipart upload above 20 MiB), and write the returned `data.url` into `<img src>` / `<video src>` / `<audio src>`. This command uploads to internal managed platform storage (not an external public image host; governed by server security and access-control rules, and the link does not expire), whereas URLs from image search or image generation expire and must not be placed directly in HTML. **Never embed images, audio, or video as Base64 in HTML, and never use the `FileBatchUpload` tool**—you must use `lark-cli drive`.
+      - On a **local computer**, when delivering a local `.html` file without publishing (either because the user explicitly requested a local HTML file only, or when editing a currently open local `.html` file in place per `<system-reminder>`), you may use relative paths directly (such as `<img src="assets/hero.png">`; never write absolute paths) and keep existing local relative asset paths unchanged.
+    - **Data files (JSON / CSV / TXT) do not apply**: A `file://` page cannot rely on `fetch` or `XMLHttpRequest` to read local data files. Inline fixed data in JS; when the user requests updates, provide an accessible URL or a file-selection entry point depending on the data source.
+    - **Only write image paths in `src` attributes or CSS `url()`**: Prefer `<img src="assets/img1.jpg">`. The publishing pipeline statically scans only these two locations—any form written in JS code (including constant arrays such as `const imgs = ['assets/a.jpg']`), and other attributes such as `data-src` / `srcset` / `poster`, will produce broken images after publishing.
 
-- **读取、参考、修改已发布的网页链接**：用户给了形如 `https://{xxx}.doubao.link/app/app_{xxxxxxx}/` 或 `https://{xxx}.feishu.link/app/app_{xxxxxxx}/` 的链接，要求阅读总结、问答分析、参考或修改时，**禁止先用浏览器打开链接**，先执行 `lark-cli apps +get --app-id <id>` 查看 `app_type`：
-  - **`html` 或 `modern_html`**（单页 HTML）：按下方 `§3 下载已发布应用的源码` 用 `+export` 下载并解压读取源码。仅需阅读/总结/问答时，直接基于源码作答；需要修改或新建时，改完按下列规则处理：
-    - 本轮会话里你自己发布的（`app_id` 还在手上）：直接带 `--app-id` 重新发布覆盖，不必查权限。
-    - 用户给的链接：先按下方 `§2 可见范围（scope）` 读可见范围，再决定。
-      - **仅当前用户可见**（`link_share_entity` 是 `closed` 且协作者只有 1 人）：直接重新发布覆盖。
-      - **已经分享出去**：下载源码、修改，交付 `.html` 文件后，**询问用户是否要更新已发布的页面**，得到确认再覆盖。用户给了链接让你改，不等于授权你覆盖线上那份。
-      - **不是当前用户建的**（`+release-list` 里最早那条 release 的 `creator` 不是本人）：不覆盖，改完另发一个新应用。
-  - **其他 `app_type`**：退出本技能，转交 `doubao-app-builder` 技能处理。
-  - **`+get` 返回无访问权限**：修改需求直接告知用户无权限；仅需阅读/总结/问答页面内容时，改用浏览器工具打开原链接读取。
-  
+- **Delivery and publishing**:
+  > Publishing deploys the HTML file as an access-controlled webpage link in the form `https://{xxx}.doubao.link/p/{html_token}` (which may convert to `https://{xxx}.feishu.link/p/{html_token}` inside Feishu).
 
-## 外部资源
+  - **Default publishing**: Unless the user explicitly requests "local HTML file only / do not publish" or `<system-reminder>` indicates a local `.html` file is currently open by the user (see below), always use `lark-cli html +publish` below to publish the completed or updated HTML file as a doubao-html page on both cloud VM and local computer (newly created pages default to creator-only access, with no extra permission setup needed). Do not deliver the `.html` file in this case; use `present_files` to deliver only the `link_url` returned by `+publish`. When the user asks to send the page to a Feishu group chat or to someone, publish first to obtain `link_url` and send `link_url` directly via `lark-cli im` (sending automatically grants view permission to the target chat or recipient—no manual permission change is needed, and **do not send the `.html` file as an attachment instead**), while still delivering `link_url` to the current user via `present_files`; when the user explicitly asks to share the page with the organization or make it public, widen link-sharing scope per `§3 Visibility Scope` below after publishing. When the user asks to "save to Feishu Drive" or "save to cloud drive / cloud space," follow this same publishing flow (published pages are automatically saved in Drive); **never use the `lark-drive` skill or `lark-cli drive` file-upload commands to upload `.html` files directly**.
+  - **Editing a currently open local `.html` file in place (do not auto-publish)**: When `<system-reminder>` indicates a local `.html` file is currently open by the user (via `<file_path>`), edit that file in place at its `<file_path>` (**never change its path or filename**), **do not run `lark-cli html +publish`**, and deliver the updated local `.html` file directly via `present_files`—publish only when the user explicitly asks to publish, generate/share a webpage link, send via Feishu, or save to Feishu Drive.
+  - **When the user explicitly requests a local HTML file only, or when publishing fails**: Do not publish if the user wants a local file only; if a publish error occurs, stop publishing (**never fall back to `lark-cli apps` or other deployment commands, and do not mention the publish failure in the reply**). Use `present_files` directly to deliver the final `.html` file in the task directory; **set `artifacts[].name` to the deliverable's filename; do not add a separate title** (`sales-dashboard.html`, not "Sales Data Dashboard").
+  - **`present_files` directly renders an interactive preview card in the client; never output any URL in the final reply body** (including the published `link_url` such as `doubao.link` / `feishu.link` or temporary CDN URLs such as `aka.doubaocdn.com` from the `present_files` receipt), do not use temporary CDN URLs from the receipt to call the delivery tool again or as a webpage link, do not mention CLI command names or internal return fields (such as `lark-cli` or `ok: true`) in the reply body, and do not instruct the user to download the file and open it in a browser.
+  - **Once the publish command confirms success, deliver the returned `link_url` via `present_files` directly. Do not open or access the link to check it**, because the checking environment may lack the user's sign-in state and mistake a sign-in page for the deliverable.
 
-**JS 库统一走 jsDelivr**：`https://fastly.jsdelivr.net/npm/<包名>@<版本>/…`。故障时的备用镜像是 **cdnjs**（`https://cdnjs.cloudflare.com/ajax/libs/<lib>/<ver>/…`，Cloudflare 官方运营，同版本文件字节一致）。**禁止** bootcdn、staticfile、polyfill.io（均有供应链投毒历史），unpkg 不作首选。
+- **Read, reference, or edit a published webpage link**: When the user provides a `*.doubao.link` or `*.feishu.link` webpage link and asks to read/summarize it, answer questions about it, reference it, or edit it, **do not open the link in a browser first**:
+  - **`/p/{html_token}` links** (`https://{xxx}.doubao.link/p/{html_token}` or `https://{xxx}.feishu.link/p/{html_token}`): Extract the bare `html_token` and run `lark-cli html +fetch --token <html_token>` per `§2 Download the source of a published page: +fetch` below to download and extract the source.
+    - For reading, summarizing, or Q&A only: answer directly from the source.
+    - For editing: if you published the page earlier in this session (`html_token` still in hand) or the user explicitly asked to edit and publish that webpage (e.g., "update the title and publish"), republish directly with `lark-cli html +publish --file-path ./<file_name>.html --token <html_token>` (without edit permission, the server falls back to path-based publishing and may return a new `token` and `link_url`; always deliver the returned `link_url`). If the link came from outside this conversation and the user did not explicitly ask to overwrite the live webpage, deliver the updated local `.html` file via `present_files` first, **ask the user whether to update the published page**, and pass `--token <html_token>` only after confirmation.
+    - When `+fetch` cannot retrieve the source (no download permission, page not found or deleted): **stop trying—do not retry repeatedly, and do not switch to a browser or other tools to probe the link**; tell the user directly that the page source cannot be retrieved and report the specific reason (such as no download permission, page not found, or deleted).
+  - **Legacy `/app/app_{xxxxxxx}` links** (`https://{xxx}.{doubao|feishu}.link/app/app_{xxxxxxx}`): **Read [`references/miaoda-compat.md`](references/miaoda-compat.md) in full first**, and follow its compatibility rules to inspect, route, download source, or update.
 
-**字体走自托管镜像** `https://miaoda.feishu.cn/fonts/css2?family=…`：查询语法与 Google Fonts 的 `css2` 端点完全一致，返回的 `@font-face` 也指向自托管 CDN，两跳都不经过 Google。**不直连** `fonts.googleapis.com` **/** `fonts.gstatic.com`（部分地区不可达）。多字族就重复写多个 `family=`，例如 `<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">`。每个 `font-family` 都要带完整的系统字体 fallback 栈，字体加载失败时页面仍然成立。
+## External Resources
 
-## 自检脚本
+**Use jsDelivr for public JavaScript libraries**: `https://fastly.jsdelivr.net/npm/<package>@<exact-version>/…`. On failure, fall back to **cdnjs** (`https://cdnjs.cloudflare.com/ajax/libs/<lib>/<ver>/…`, officially operated by Cloudflare with byte-identical files for the same version). **Never** use bootcdn, staticfile, or polyfill.io (all have supply-chain poisoning histories), and do not use unpkg as the first choice.
 
-| 工具 | 何时用 |
+**Load fonts from the self-hosted mirror** `https://miaoda.feishu.cn/fonts/css2?family=…`: the query syntax is identical to Google Fonts' `css2` endpoint, and the returned `@font-face` rules also point to self-hosted CDN assets without routing through Google on either hop. **Never connect directly** to `fonts.googleapis.com` **/** `fonts.gstatic.com` (unreachable in some regions). Repeat `family=` for multiple font families, for example `<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">`. Retain a complete system-font fallback stack in every `font-family` so the page still holds up if fonts fail to load.
+
+## Self-Check Script
+
+| Tool | When to use |
 | --- | --- |
-| [`shot.py`](scripts/shot.py) | 仅用于排查修复语法报错、控制台报错或页面白屏崩坏等 critical 级错误（用法见 `python3 <SKILL_DIR>/scripts/shot.py --help`）；**无 critical 错误即直接交付，禁止为调整留白、对齐、字号或视觉细节反复截图打磨** |
+| [`shot.py`](scripts/shot.py) | Use only to diagnose and fix critical errors such as syntax errors, console errors, or blank/broken pages (see `python3 <SKILL_DIR>/scripts/shot.py --help`; fall back to `python` when `python3` is unavailable); **deliver immediately when there are no critical errors, and never repeatedly take screenshots to polish whitespace, alignment, font sizes, or minor visual details** |
 
+## Reference Map
 
----
-
-# doubao-html · 发布 HTML、设置可见范围与下载代码
-
-## 术语与前提
-
-- **app_id**：`app_` 开头，doubao-html 网页唯一标识（服务端把 html 应用的 `app_type` 归一为 `modern_html`）。
-- **meta_token**：豆包网页分享链接 `/page/<token>` 的最后一段。
-- 所有 `--file-path` / `--dir` / `--output` 路径**只接受相对当前目录的相对路径**，传绝对路径会被拒——先 `cd` 到产物目录。
-- **`cd` 和 `lark-cli` 必须写在同一条命令里**（`cd <产物目录> && lark-cli apps …`）。每次执行命令的工作目录不保证沿用上一次，分两次执行时 `./x.html` 会按另一个目录解析，报 `--file-path … does not exist`。
-- **用 PowerShell 工具执行时**（Windows 本地）：
-  - 用 `Set-Location -LiteralPath "<产物目录>"; lark-cli apps …` 代替 `cd … &&`，Windows 自带的 PowerShell 5.1 不支持 `&&`。
-  - **不要加 `2>&1` 等重定向**。lark-cli 的进度信息写在 stderr，PowerShell 5.1 会把重定向进来的 stderr 当成错误（输出里出现 `lark-cli : publishing to app …`），整条命令被标为失败，实际发布却已成功。成败只看返回 JSON 的 `ok`。
+| Document | When to read |
+| --- | --- |
+| [`miaoda-compat.md`](references/miaoda-compat.md) | Inspecting `app_type`, downloading source, or republishing when the user provides a legacy `/app/app_xxx` link |
 
 ---
 
-## §1 发布：`+deploy`
+# lark-cli html · Publish HTML and Download Source
 
-`+deploy` 既能首发建应用，也能复发布更新已有应用。
+Use the user identity, credentials, and gateway configuration already injected by the runtime environment; bot identity is not supported.
 
-```bash
-cd <产物目录> && ls ./<file_name>.html && lark-cli apps +deploy --file-path ./<file_name>.html                    # 首发，自动建应用
-cd <产物目录> && ls ./<file_name>.html && lark-cli apps +deploy --file-path ./<file_name>.html --app-id app_xxx   # 复发到同一应用
-```
+## Terms and Prerequisites
 
-- 发布前用 `ls` 确认入口文件就在当前目录；`ls` 找不到就先修正目录或文件名，不要直接发布。
-- 只使用本文列出的参数。`+deploy` 没有 `--yes`，加了会报 `unknown flag`。不要改用 `--dir` 或 `+html-publish`：它们要求目录里有 `index.html`，本 skill 的产物通常没有。
-
-- **单文件（`--file-path`）是本 skill 的唯一主路径。** 该文件即入口，产物里恒为 `index.html`。**会自动爬取页面引用的本地依赖**（`<img src|srcset>`、`<link rel>`、`<script src>`、CSS 的 `url()` / `@import` 等），一并打包——页面引用了同目录 `assets/` 的素材也能正常渲染。用户要求「存到飞书云盘 / 保存到云盘」时同样使用 `+deploy` 发布，**禁止使用 `lark-cli drive` 的文件上传命令上传 `.html` 文件**。
-
-### app_id 怎么定
-
-- **更新已有应用时，默认带上上次返回的 `--app-id`**，无需做幂等查询，直接更新同一应用。**首次返回的 app_id 必须记住并复用。**
-- 不带 `--app-id` 时，入口文件的绝对路径是幂等标识——同一路径复发落回同一应用；改名 / 搬目录 / 换 cwd 会**新建**一个应用。
-- stderr 回显 `publishing to app <app_id> (from --app-id|has_html_app_created|+create)`，据此确认发到了哪个应用。
-
-### 输出契约
-- **判断成败看返回 JSON 的 `ok` 字段，不要看 exit code。** 参数校验失败时返回 `{"ok": false, "error": {...}}`，而包裹命令的工具层仍可能显示 `Exit code 0`。`error.hint` 一般给出了正确改法，优先照做。
-- 发布单受理后命令**立即返回、不原地等待**：发布中返回 `data.release_id` + `data.poll_hint`，同步完成则直接返回 `data.online_url`。
-- 用 `+release-get --app-id <app_id> --release-id <release_id>` 轮询到 `status=finished` 再读 `online_url`（间隔 ≥3s，整体约 5 分钟上限；**若轮询超时仍未完成或发布失败，停止等待，直接降级用 `present_files` 交付任务目录中的本地 `.html` 文件**）。
-- 流水线失败 = 发布失败（`ok:false`，message 含各 step 的 `error_logs` 摘要）；产物已上传，修复后重新 `+deploy` 即可，若重试仍失败则直接用 `present_files` 交付本地 `.html` 文件。
-- **命令被转到后台时不要重新发布**。工具返回「moved to the background」「Started background command」之类的提示时，发布可能已经受理：先等这个后台任务结束并读取它的输出；拿到 `release_id` 就用 `+release-get` 查结果。直接重发会报 `发布任务已存在`，或者新建出另一个应用。
-- **发布单还在处理时不要重复 `+deploy`**。返回 `发布任务已存在`（错误码 `400002553`）说明上一次发布还没结束，用 `+release-get` 查到 `finished` 或失败后再决定是否重发。
-- 按 `error.type` 区分处理，不要把所有失败都当作命令写错：
-  - `validation`：参数或路径问题，按 `error.hint` 修正后重试。
-  - `network`（如 `TOS upload failed`、`server time out`、HTTP 502/503）：同一条命令间隔几秒重试，最多 2 次；重试报 `发布任务已存在` 时改为 `+release-get` 查询；仍失败则改用 `present_files` 交付本地 `.html` 文件。
-  - `internal`（如 `pre_release … no artifact_url`）：服务端问题，同一条命令重试 1 次，仍失败就停下，改用 `present_files` 交付本地 `.html` 文件，不要换参数反复尝试。
-- **只通过 `present_files` 交付 `online_url`，禁止在回复正文中输出链接**：调用 `present_files` 后客户端会直接渲染网页卡片，**最终回复正文中禁止再贴出 `online_url`（`doubao.link` / `feishu.link`）或 `aka.doubaocdn.com` 等临时 CDN 地址**。`present_files` 回执中的 CDN 地址是临时文件下载地址，不是发布链接，不作为预览、分享或下载入口再次交付。
-- **发布成功后直接交付**：发布接口确认完成并返回 `online_url` 后，直接通过 `present_files` 交付，**禁止再用 `curl`、浏览器或自写脚本访问链接检查可用性或渲染效果**。检查环境可能没有用户登录态，打开的是登录页；不要据此判断发布失败，或在交付名称、说明中添加“手机登录豆包后打开”等提示。
-
-### 会拦截的两件事
-
-- **凭证扫描**：按文件名扫 `.env` / 私钥 / `credentials` 等，命中即拒绝。默认动作是**把这些文件移出发布范围**，不要习惯性加 `--allow-sensitive`（那会跳过整道扫描，而产物是公网可访问链接）。
-- **体积**：单个 `.html` ≤ 20 MiB、打包前原始总量 ≤ 200 MiB、打包后 zip ≤ 50 MiB。超限只能收窄产物范围，没有放开参数。产物里有大量图片或视频时，发布前先看产物目录大小，接近限制就先压缩图片或移走没被页面引用的文件，否则会报 `packed zip is … MiB, exceeding the 50.0 MiB limit`。
+- **html_token**: The unique identifier of a doubao-html page, returned as `data.token` by `+publish`; keep it for subsequent updates and source downloads. Webpage links take the form `https://{xxx}.doubao.link/p/{html_token}` or `https://{xxx}.feishu.link/p/{html_token}`; extract and pass only the **bare token** from `/p/{html_token}`, never the full URL.
+- Every `--file-path` / `--output` argument **accepts only paths relative to the current directory**; absolute paths are rejected—`cd` into the task directory first, and **put `cd` and `lark-cli` in the same command** (`cd <task_directory> && lark-cli html …`). Working directories are not guaranteed to carry over between calls.
+- **Only when executing via the `PowerShell` tool** (when `Bash` is unavailable in the session or when explicitly switching to the `PowerShell` tool; use `cd … &&` directly when `Bash` is available):
+  - Use `Set-Location -LiteralPath "<task_directory>"; lark-cli html …` instead of `cd … &&`, and do not use `&&` or trailing `\` line continuations; when passing JSON via `--data`, write a UTF-8 file without BOM first and pass `"@payload.json"` rather than inline quoted JSON.
+  - **Do not add `2>&1` or other redirections.** `lark-cli` writes progress messages to stderr, and PowerShell 5.1 treats redirected stderr as an error and marks the command as failed even when publishing succeeded. Judge success strictly by exit code 0 and `"ok": true` in the returned JSON.
+- Keep `+` in command names. Output is JSON by default; do not add `--format json` or `--dry-run` to normal calls.
 
 ---
 
-## §2 可见范围（scope）
-
-新建应用的默认范围是「仅创建者可见」，不需要做任何事；通过 `lark-cli im` 把 `online_url` 发到飞书群聊或单聊时，服务端会自动把目标群或收件人加入可查看协作者（`perm=view`），`link_share_entity` 仍为 `closed`，无需手动调权限接口。
-
-### 读一个已有应用的可见范围
-> 更多详细命令与用法可参考 `lark-drive` 技能
-
-`meta_token` 从 `+get` 拿，再交给 drive：
+## §1 Publish: `+publish`
 
 ```bash
-lark-cli apps +get --app-id app_xxx                                      # 取 data.app.meta_token
-lark-cli drive +permission-get-setting --token <meta_token> --type apps  # 取 link_share_entity
-lark-cli drive +member-list --token <meta_token> --type apps             # 取 items 长度
+cd <task_directory> && ls ./<file_name>.html && lark-cli html +publish --file-path ./<file_name>.html                         # First publish
+cd <task_directory> && ls ./<file_name>.html && lark-cli html +publish --file-path ./<file_name>.html --token <html_token>    # Update an existing /p/<html_token> webpage
+cd <task_directory> && ls ./<file_name>.html && lark-cli html +publish --file-path ./<file_name>.html --app-id <app_id>       # Update when +publish returned data.app_id (empty token)
 ```
 
-判据：`link_share_entity == "closed"` 且 `items` 长度为 1 → 只有当前用户能访问。
+- Run `ls` before publishing to confirm the entry file exists in the current directory; fix the directory or filename first if `ls` fails.
+- **Single-file (`--file-path`) is the sole main path for this skill.** `--file-path` takes a non-empty `.html` / `.htm` file and deploys it as root `index.html` (if a non-entry dependency is also named `index.html`, rename that non-entry file first to avoid conflict). The CLI automatically bundles local CSS, JS, images, audio, video, and other statically referenced dependencies while leaving remote URLs untouched; dynamically constructed paths cannot be detected by static scanning. When the user asks to "save to Feishu Drive / save to cloud drive," also publish with `+publish`; **never use `lark-cli drive` file-upload commands to upload `.html` files**.
+- **Never use `lark-cli apps` to create, deploy, or export pages (such as `+create`, `+deploy`, `+html-publish`, `+page-deploy`, or `+export`)**.
 
-无需比对任何 id：链接分享既然是关闭状态，你还能读到这个应用，而 items 只有一个人，那个人就是你。其余取值（`tenant_*` / `anyone_*`）或 items 多于一人，一律按**已经分享出去**处理。
+### Updating an existing webpage: `--token` / `--app-id`
 
-应用的完整 URL 不能直接当 `--token` 传——`/app/app_xxx/` 这种路径 drive 不认，必须用 `meta_token` 配 `--type apps`。
+- **To update an existing webpage (one published earlier in this session, or one downloaded with `+fetch` for editing)**: pass `--token <html_token>` when `+publish` returned a non-empty `data.token` (`/p/{html_token}`); **when `data.token` is empty and `data.app_id` (`app_xxx`, `/app/app_xxx`) was returned instead, pass `--app-id <app_id>` directly without reading `miaoda-compat.md`** (`--token` and `--app-id` are mutually exclusive—**never pass `app_xxx` to `--token`, and never omit `--app-id` when updating an `app_xxx` page**, or a separate new webpage will be created). When the current user has edit permission, the original webpage is updated directly; without edit permission on `--token`, the server falls back to path-based publishing and may return a new `token`—**always deliver the `data.link_url` and keep the `data.token` / `data.app_id` returned by this call; never assume they equal what you passed**.
+- **Overwrite confirmation**: For a webpage you published in this session, or when the user explicitly asked to edit and publish that webpage (e.g., "update the title and publish"), update directly with `--token` or `--app-id`; if the link came from outside this conversation and the user only asked for edits without explicitly requesting to overwrite the live webpage, deliver the local `.html` file first and ask for confirmation before overwriting.
+- **Without `--token` or `--app-id`**: For `/p/` pages, the CLI derives an idempotency key from the current identity and the entry file's canonical absolute path; republishing from the same path updates the same `/p/` webpage, while renaming, moving directories, or changing `cwd` creates a new webpage (Miaoda `app_xxx` pages always require `--app-id` to update). When retrying after a network timeout, keep the same path and `--token` / `--app-id` (if any).
 
-### 改可见范围：只在用户明确要求时做
+### Output contract
 
-Agent 不主动改——默认已是最严一档，没有收紧的必要。用户明确要求放大（分享给组织 / 公开）时：
+- **Synchronous completion, no polling**: `+publish` returns the final result synchronously; there is no `release_id` or `+release-get` polling. **Exit code 0 together with `"ok": true` and a non-empty `data.link_url` in the JSON means publishing succeeded** (`data.token` is populated for `/p/` pages, while `data.app_id` with an empty `data.token` is populated on Miaoda fallback; neither field alone is required to judge success, and keep whichever identifier was returned for subsequent updates in this session).
+- **Deliver `link_url` only via `present_files`**: Calling `present_files` renders the webpage card directly in the client—**pass `data.link_url` verbatim without constructing URLs yourself; never paste `link_url` (`doubao.link` / `feishu.link`) or temporary CDN URLs (`aka.doubaocdn.com`) in the final reply body, and never mention CLI command names or internal fields (such as `lark-cli` or `ok: true`)**.
+- **Deliver directly after success**: Never use `curl`, a browser, or a custom script to open `link_url` to check availability or rendering. The checking environment may lack the user's sign-in state and open a sign-in page; do not treat that as a publish failure or add sign-in instructions.
+- **Failure and silent fallback**: On parameter or path errors (`validation`), fix per `error.hint` and retry once; on network errors (`network`), retry the exact same command up to 2 times. If it still fails or hits another error, stop publishing immediately—**`lark-cli html +publish` is the only publish command; never fall back to `lark-cli apps` (such as `+deploy` or `+create`) or other deployment commands**—and deliver the local `.html` file in the task directory directly via `present_files` (**degrade silently in the reply without mentioning publish failures or error messages**).
 
-```bash
-lark-cli drive permission.public patch --token <meta_token> --type apps \
-  --data '{"link_share_entity":"tenant_readable"}' --as user --yes
-```
+### Limits and checks
 
-`high-risk-write`：不加 `--yes` 会返回 `exit 10` + `confirmation_required`，**必须先让用户确认具体档位再补 `--yes`**。
-
-**放大范围经常被密级策略挡住**，返回 `91012`（`blocked by the resource's security label`），此时范围没有任何改变。`91009` / `91010` / `91011` / `91012` 的处理话术见 `lark-drive` 技能的 `references/lark-drive-permission-guide.md`——大意是引导用户去页面内做密级豁免或降级，不要重试。
-
-**不要靠重新发布来「重设」范围**——那只会多出一个应用，而 apps 没有删除接口。
-
-### 判定页面归属
-
-```bash
-lark-cli apps +release-list --app-id app_xxx
-```
-
-返回 `data.releases[]`，每条都带 `creator: {email, username}`。取**最早那条**的 `creator.email`——它就是建这个应用的人。
+- **Credential scan**: Scans filenames for `.env`, private keys, `credentials`, and other sensitive files, rejecting on match; remove sensitive files and references from the publish scope before retrying.
+- **Size and file count**: At most 99 non-empty files, with individual files and total size not exceeding 20,000,000 bytes (~20 MB, excluding empty files). Exceeding this limit requires compressing assets or removing unreferenced files; there is no flag to raise it.
 
 ---
 
-## §3 下载已发布应用的源码：`+export`
+## §2 Download the Source of a Published Page: `+fetch`
 
-用户给了已发布的网页链接（`*.doubao.link` 或 `*.feishu.link`）、需要阅读源码或基于此修改且本地没有原文件时，用它把应用代码打成 zip 取回本地解压读取，不打开浏览器。
+When the user provides a published webpage link (`*.doubao.link/p/{html_token}` or `*.feishu.link/p/{html_token}`) to read, summarize, answer questions about, or edit, and the original file is not available locally, download the webpage source as a ZIP and extract it locally before reading (use `python -m zipfile -e src.zip src_dir` if `unzip` is unavailable) rather than opening a browser first.
 
 ```bash
-lark-cli apps +export --app-id app_xxx --output ./src.zip
-lark-cli apps +export --app-id app_xxx                     # 省略 --output 则存成 ./app_xxx.zip
+cd <task_directory> && lark-cli html +fetch --token <html_token> --output ./src.zip
 ```
 
-- `--app-id`（自己的应用）与 `--meta-token`（分享链接的 token）**恰传其一**，两者都只收**裸标识符**——整条 URL 会被本地拦下。
-- **导出的是最后一次提交 / 检查点，不是沙箱当前状态。** 改了没发布的代码不在归档里；看起来「少了刚写的代码」时先确认是否已发布，而不是重试导出。
-- 取不到源码的几种情况——**都不要反复重试**：权限不足（403，持有分享 token 或只读权限 ≠ 有下载权限）、代码不在归档（422）、归档过大（413）、应用不存在（404，用 `+list --keyword <name>` 核对 app_id）。修改或参考新建时，直接告知用户取不到、请他提供原文件；仅需阅读/总结/问答页面内容时，改用浏览器工具打开原链接读取。
+- Extract the **bare token** from `/p/{html_token}` and pass it to `--token`; passing a full URL fails local validation.
+- `--output` must be a complete relative file path (defaults to `./<html_token>.zip` when omitted; passing a directory path such as `dist/` does not auto-append a filename and will fail).
+- The CLI **only saves the ZIP archive and does not extract it automatically**; `data.output` gives the saved path, so extract it yourself before reading or editing. What you get is the currently published live version.
+- **Downloading does not set the publish target**: To publish edits back to the original webpage, explicitly pass `--token <html_token>` to `+publish` and deliver the `link_url` returned by `+publish`.
+- Public view access does not imply source-download permission. On download failure (403 no download permission, 404 page not found or deleted, etc.), **stop trying—do not retry repeatedly, and do not switch to a browser or other tools to probe the link**; tell the user directly that the page source cannot be retrieved and report the specific reason.
 
 ---
 
-## §4 定位与收尾
+## §3 Visibility Scope
 
-- **定位应用**：有 app_id 用 `+get --app-id app_xxx`；只有应用名用 `+list --keyword "名字"`。
-- **`is_published=true` 只代表历史上发布过，不代表最新代码已部署**——必须有本轮 `+release-get` 观察到 `finished`；不要凭 `is_published` 或 `+list` 判定「已上线」。
+Newly published pages default to creator-only access (`link_share_entity: "closed"`), requiring no extra setup; sending `link_url` via `lark-cli im` to a Feishu group chat or direct message automatically grants `view` collaborator access to that chat or recipient while keeping `link_share_entity` `closed`.
 
-## Agent 规则速记
-1. 路径一律相对 cwd，先 `cd` 到产物目录；绝对路径会被拒。PowerShell 下用 `Set-Location …;`，不加 `2>&1`。
-2. 判断成败看返回里的 `ok`，不看 exit code。
-3. 转后台或 `发布任务已存在` 时等待和查询，不要重发。
-4. 发布不传 `--access-scope`，新建应用默认就是仅创建者可见。
-5. 发布是异步的，`+release-get` 到 `finished` 才算成；轮询超时或发布失败时，降级用 `present_files` 交付本地 `.html` 文件。
-6. 覆盖不是本轮自己发布的页面前，先读可见范围：`link_share_entity == closed` 且成员只有 1 人才可直接覆盖，否则先问用户。
-7. 可见范围不用主动改：默认仅创建者可见，用 `lark-cli im` 发送 `online_url` 到群聊/单聊会自动给对方授予查看权限（直接发链接，不发 `.html` 附件）；用户明确要求放大公开范围时才改 `permission.public`。
-8. `+export` 导出的是最后提交 / 检查点，不是沙箱当前态。
+### Inspecting visibility scope (when needed)
+
+- **`/p/{html_token}` pages**: Pass `--token <html_token> --type html`.
+- **`/app/app_xxx` pages** (when `+publish` returned `data.app_id` with an empty `token`, or for a legacy `/app/app_xxx` link): `/app/app_xxx` URLs and `app_xxx` IDs cannot be passed directly to `drive`—run `lark-cli apps +get --app-id <app_id>` first to read `data.app.meta_token`, then pass `--token <meta_token> --type apps`.
+
+```bash
+lark-cli drive +permission-get-setting --token <token> --type <html|apps>   # Read data.permission_public.link_share_entity
+lark-cli drive +member-list --token <token> --type <html|apps>              # Read items length
+```
+
+`link_share_entity == "closed"` and `items` length `1` means creator-only access; any `tenant_*` / `anyone_*` value or `items` length `> 1` means the page is already shared (see the `lark-drive` skill for additional permission commands).
+
+### Widening visibility scope (only when explicitly requested by the user)
+
+Do not change scope proactively—the default is already the strictest tier. When the user explicitly asks to share with the organization (`{"link_share_entity":"tenant_readable"}`) or make public on the internet (`{"external_access":true,"link_share_entity":"anyone_readable"}`):
+
+```bash
+lark-cli drive permission.public patch --token <html_token> --type html --data '{"link_share_entity":"tenant_readable"}' --as user --yes   # /p/{html_token} page
+lark-cli drive permission.public patch --token <meta_token> --type apps --data '{"link_share_entity":"tenant_readable"}' --as user --yes   # /app/app_xxx page (meta_token from apps +get)
+```
+
+- **High-risk write confirmation**: Omitting `--yes` returns exit code `10` (`confirmation_required`); **confirm the target page and exact sharing tier with the user first before passing `--yes`** (when using the `PowerShell` tool, pass `"@payload.json"` for `--data`).
+- **Security-label and policy blocks (`91009` / `91010` / `91011` / `91012`)**: Widening scope is frequently blocked by security-label policy (e.g., `91011` / `91012` `blocked by the resource's security label`) or tenant external-sharing policy (`91009` / `91010`), leaving scope unchanged. Do not retry, and **never republish to "reset" scope** (republishing only creates a duplicate page, and published pages have no delete API); guide the user to open the webpage link and apply for a security-label exemption / downgrade or adjust external-sharing settings in the page's permission menu (see the `lark-drive` skill for details).
+
+---
+
+## Agent Rules at a Glance
+1. Unless the user explicitly specifies otherwise, match the language of the user's request in both user-facing replies and the deliverable.
+2. Paths are always relative to `cwd`; put `cd <task_directory> && lark-cli html …` in the same command; working directories do not reliably carry over between calls. Once an `.html` file exists, edit it in place at its original path and never change its path or filename unless asked to rename it or create a separate file. Only when using the `PowerShell` tool, use `Set-Location -LiteralPath …;`, omit `2>&1`, and pass `"@payload.json"` for `--data`.
+3. Publish with `lark-cli html +publish` by default for new pages and pages published in this session (unless the user explicitly wants a local HTML file only); when `<system-reminder>` indicates a local `.html` file is currently open by the user (via `<file_path>`), edit it in place and deliver the local `.html` file via `present_files` without publishing unless asked. Sending `link_url` via `lark-cli im` automatically grants view permission to the target chat or recipient (send the link directly, not a `.html` attachment); only when the user explicitly asks to share with the organization or make public, confirm the exact tier and run `lark-cli drive permission.public patch` (`--type html` with `<html_token>`, or `--type apps` with `<meta_token>` from `lark-cli apps +get`).
+4. `+publish` completes synchronously: exit code 0 with `"ok": true` and non-empty `data.link_url` means success; deliver `link_url` directly via `present_files`, never open the link to check it, and never paste URLs or mention CLI commands / internal fields in the reply body.
+5. On publish failure, silently fall back to delivering the local `.html` file via `present_files` without mentioning the failure, and **never fall back to `lark-cli apps`**.
+6. When updating a webpage published in this session, pass `--token <html_token>` if `data.token` was non-empty, or `--app-id <app_id>` if `data.app_id` was returned with an empty `token` (`--token` and `--app-id` are mutually exclusive; confirm with the user first if the link came from outside this conversation without explicit overwrite authorization). When the user provides an external legacy `/app/app_xxx` link, read [`references/miaoda-compat.md`](references/miaoda-compat.md) first. `+fetch` only saves the source ZIP—extract it before reading or editing.

@@ -451,7 +451,7 @@ With `--page-all`, `--page-token` sets the starting cursor. If `meta.pagination.
 
 ### Citation Requirements
 
-Whenever the final response uses, paraphrases, or summarizes information returned by a tool, preserve the original URL from the tool result’s `citations` field (inside `<url>...</url>`) and cite it immediately after the corresponding statement using `<RichMediaReference>["url"]</RichMediaReference>`.
+Whenever the final response uses, paraphrases, or summarizes results from `+chat-search`, preserve the original URL from the tool result’s `citations` field (inside `<url>...</url>`) and cite it immediately after the corresponding statement using `<RichMediaReference>["url"]</RichMediaReference>`.
 
 ### Filtering muted chats
 
@@ -484,7 +484,7 @@ lark-cli im +chat-search --query "design review"
 
 ```bash
 CHAT_ID=$(lark-cli im +chat-search --query "project" --format json | jq -r '.data.chats[0].chat_id')
-lark-cli im +chat-messages-list --chat-id "$CHAT_ID"
+lark-cli im +chat-messages-list --chat-id "$CHAT_ID" --concise
 ```
 
 #### Scenario 3: Search a chat and send a message

@@ -1,5 +1,7 @@
 # im +threads-messages-list
 
+Pass `--concise` by default for compact Markdown. Omit it when you need JSON.
+
 Fetch the reply message list inside a thread. When `im +chat-messages-list` returns messages that include a `thread_id` field, use this command to inspect all replies in that thread.
 
 By default each reply also carries a `reactions` block (counts + details from `im.reactions.batch_query`) when the server has reactions for it, and `update_time` for messages that were actually edited. Pass `--no-reactions` to skip the extra round-trip. Pass `--download-resources` to additionally download message resources (image/file/audio/video/media + post-embedded, excluding stickers) into `./lark-im-resources/` and attach a `resources` block — off by default, no extra requests when omitted. See [message enrichment](lark-im-message-enrichment.md) for the full contract.
@@ -9,32 +11,31 @@ This skill maps to the shortcut: `lark-cli im +threads-messages-list` (internall
 ## Commands
 
 ```bash
-# Get thread replies (ascending by time by default, table output)
-lark-cli im +threads-messages-list --thread omt_xxx
+# Read replies as compact Markdown, oldest first
+lark-cli im +threads-messages-list --thread omt_xxx --concise
 
 # Reverse chronological order (latest first)
-lark-cli im +threads-messages-list --thread omt_xxx --order desc
+lark-cli im +threads-messages-list --thread omt_xxx --order desc --concise
 
 # Control page size
-lark-cli im +threads-messages-list --thread omt_xxx --page-size 20
+lark-cli im +threads-messages-list --thread omt_xxx --page-size 20 --concise
 
 # Pagination
-lark-cli im +threads-messages-list --thread omt_xxx --page-token <PAGE_TOKEN>
+lark-cli im +threads-messages-list --thread omt_xxx --page-token "<PAGE_TOKEN>" --concise
 
 # Fetch multiple pages automatically, up to 10 pages by default
-lark-cli im +threads-messages-list --thread omt_xxx --page-all
+lark-cli im +threads-messages-list --thread omt_xxx --page-all --concise
 
 # Output format options
 lark-cli im +threads-messages-list --thread omt_xxx --format pretty
 lark-cli im +threads-messages-list --thread omt_xxx --format table
 lark-cli im +threads-messages-list --thread omt_xxx --format csv
 
-# Read thread context as compact Markdown
-lark-cli im +threads-messages-list --thread omt_xxx --concise
-
 # Preview the request without executing it
 lark-cli im +threads-messages-list --thread omt_xxx --dry-run
 ```
+
+To export one reply per line, use `python3 scripts/im_messages_to_text.py replies.json -o replies.txt` with the original JSON. Reuse an existing file or save stdout from `--format json` without `--concise`.
 
 ## Parameters
 
@@ -49,7 +50,7 @@ lark-cli im +threads-messages-list --thread omt_xxx --dry-run
 | `--page-all` | No | Automatically fetch and merge subsequent pages; capped by `--page-limit` |
 | `--page-limit <n>` | No | Maximum pages fetched by `--page-all` (default 10, range 1-1000) |
 | `--format <fmt>` | No | Output format: `json` (default) / `pretty` / `table` / `ndjson` / `csv` |
-| `--concise` | No | Render compact Markdown for thread context |
+| `--concise` | No | Render compact Markdown for thread context. Do not combine with an explicit `--format`, an enabled `--json`, or a non-empty `--jq`. |
 | `--dry-run` | No | Print the request only, do not execute it |
 
 ## Core Constraints
@@ -80,27 +81,27 @@ Default is one page. With `--page-all`, `--page-token` sets the starting cursor;
 
 ```bash
 # Step 1: Fetch group messages and find one that contains thread_id
-lark-cli im +chat-messages-list --chat-id oc_xxx
+lark-cli im +chat-messages-list --chat-id oc_xxx --format json
 
 # Step 2: Extract thread_id from the JSON output and fetch thread replies
-lark-cli im +threads-messages-list --thread omt_xxx
+lark-cli im +threads-messages-list --thread omt_xxx --concise
 ```
 
 ### Scenario 2: Paginate through a long thread
 
 ```bash
-# First page
-lark-cli im +threads-messages-list --thread omt_xxx
+# Read pagination fields from JSON
+lark-cli im +threads-messages-list --thread omt_xxx --format json
 
 # If has_more=true is returned, continue with page_token
-lark-cli im +threads-messages-list --thread omt_xxx --page-token <PAGE_TOKEN>
+lark-cli im +threads-messages-list --thread omt_xxx --page-token "<PAGE_TOKEN>" --format json
 ```
 
 ## Resource Rendering
 
 Thread replies are rendered into human-readable text. Standalone image messages render as `[Image: img_xxx]`; images embedded in a rich-text `post` render as `![Image](img_xxx)`. `folder` replies are expanded one level (children rendered inside a `<folder ...>` tag); by default resource binaries are **not** downloaded.
 
-Pass `--download-resources` to download every eligible resource (image/file/audio/video/media + post-embedded, excluding stickers) into `./lark-im-resources/` in one pass and attach a `resources` block to each reply (see [message enrichment](lark-im-message-enrichment.md#resource-auto-download---download-resources-opt-in)). Otherwise download individual resources manually through `im +messages-resources-download` (see [lark-im-messages-resources-download](../SKILL.md#im-messages-resources-download)).
+Pass `--download-resources` to download every eligible resource (image/file/audio/video/media + post-embedded, excluding stickers) into `./lark-im-resources/` in one pass and attach a `resources` block to each reply (see [message enrichment](lark-im-message-enrichment.md#resource-auto-download---download-resources-opt-in)). Otherwise download individual resources manually through `im +messages-resources-download` (see [lark-im-messages-resources-download](lark-im-messages-resources-download.md)).
 
 ## Common Errors and Troubleshooting
 

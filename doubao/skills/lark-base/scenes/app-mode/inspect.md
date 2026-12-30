@@ -24,7 +24,7 @@
 
 ### 第 1 步：解析入口
 
-- `/app/` URL：`+url-resolve --url '<url>'`，使用真实返回的 `app_token` 及链接携带的 `workspace_token`、`page_id`。
+- `/app/` URL 先[区分 BaseApp 和妙搭](../../SKILL.md#区分-baseapp-和妙搭)。确认是 BaseApp 后执行 `+url-resolve --url '<url>'`，使用真实返回的 `app_token` 及链接携带的 `workspace_token`、`page_id`。
 - 只有 Workspace：`+workspace-entity-list --workspace-token <token> --type baseapp --page-size 30`，`has_more=true` 时继续分页。
 - 只有标题：说明没有全局 `+app-list`，请用户给链接或 Workspace，不按名称猜 token。
 

@@ -1,6 +1,6 @@
 ---
 name: lark-base
-version: 1.5.11
+version: 1.5.12
 description: 多维表格：可视化表格数据库与业务系统，可搭建台账/进度/项目/订单/客户/排班等业务场景，具备多表联动、多视图、表单问卷、仪表盘、自动化工作流、行列权限；遇到 /record/ 记录分享链接时使用
 metadata:
   requires:
@@ -20,10 +20,19 @@ metadata:
 ## 使用场景与能力边界
 
 - 用 `lark-cli base +...` shortcut，不用旧聚合式 `+table / +field / +record / +view / +history / +workspace`，不依赖 `lark-cli schema`。`lark-cli api` 只用于尚无类型化命令的仪表盘权限统计开关、全局筛选、按钮绑定，按 [Dashboard 入口](scenes/dashboard.md#任务导航)的专属协议并满足功能开关和资源条件，不作通用回退。
+- 收到 `/app/` 链接先[区分 BaseApp 和妙搭](#区分-baseapp-和妙搭)，再选择场景。
 - BaseApp 的搭建、迭代、页面／组件配置与信息获取进入 [AppMode](scenes/app-mode.md#任务分流)。
-- 本轮交付物包含 App（已有 `/app/` 链接、`app_token`，或本轮新建）且涉及角色、成员、分享授权或权限申请时，进入 [App 权限](scenes/app-permission.md)；新建 App 时排在 `+app-create` 成功后。新建角色未提页面时，全部已有页面默认可阅读且按钮可见；有页面范围要求时按原话和真实对象配置，不从数据表权限反推页面范围。数据表不因页面可见或取数补权；更新保留未触及源权限。App 使用 `app_token` 与 `+app-role-*`，不在关联 Base 上建普通 Base 角色代替（用户明确要求该 Base 自身权限的除外）。
+- 本轮交付物包含 App（已有 BaseApp 链接、`app_token`，或本轮新建）且涉及角色、成员、分享授权或权限申请时，进入 [App 权限](scenes/app-permission.md)；新建 App 时排在 `+app-create` 成功后。新建角色未提页面时，全部已有页面默认可阅读且按钮可见；有页面范围要求时按原话和真实对象配置，不从数据表权限反推页面范围。数据表不因页面可见或取数补权；更新保留未触及源权限。App 使用 `app_token` 与 `+app-role-*`，不在关联 Base 上建普通 Base 角色代替（用户明确要求该 Base 自身权限的除外）。
 - 模板 App 的分享授权和权限申请先按 [模板 App 的权限边界](references/lark-base-app-role-config.md#模板-app-的权限边界)处理；角色预览仍可用。
 - 只用当前用户身份 `--as user`。凭证、scope 或资源权限不足按实际错误和平台现有授权入口处理，不调未提供的认证命令，不换身份或接口绕过拒绝；Context／SQL 明确拒绝时停止受影响分析。
+
+### 区分 BaseApp 和妙搭
+
+两者都使用 `/app/<id>`。用户明确说明或纠正应用类型时，以用户说明为准。否则先看 URL 域名，不能仅凭 `app_` 前缀或 `+url-resolve` 返回的 `resource_type=baseapp` 判断。
+
+- 用户明确说是 **BaseApp（多维表格应用模式）**，或未说明类型且 URL 域名匹配 `*.larkoffice.com`、`*.feishu.cn`（除 `miaoda.feishu.cn`）、`*.larksuite.com`、`*.doubao.com` 之一时，先用 `lark-cli base +url-resolve --url '<url>'` 解析，再用 `lark-cli base +app-get --app-token <app_token>` 只读核实。
+- 用户明确指定的 **妙搭** 应用，或 `miaoda.feishu.cn` 域名，跳过 BaseApp 命令。将原链接和用户诉求交给 [lark-apps](../lark-apps/SKILL.md)。
+- 用户未说明类型且 URL 属于其他域名，或 `+app-get` 返回 `91402 NOTEXIST` 时，可能是妙搭的 URL，转 [lark-apps](../lark-apps/SKILL.md) 用原链接尝试一次，无需用户重发。权限不足或超时不切换入口，确认目标前不写入。
 
 ## 核心概念与对象关系
 
@@ -91,7 +100,7 @@ Query、Mock、计算字段也可承接独立目标；用到依赖能力不改�
 | 新建或追加 Dashboard 组件 | 交 [Dashboard](scenes/dashboard.md)，第一条 `+dashboard-block-create` 前读其[开工必读](scenes/dashboard.md#开工必读)（指标口径在此）；原话里的筛选、分组、排序写进图表组件本身，另建筛选视图只算补充，“出单／单量”用计数；**规划任何组件坐标前完整读 [视觉规范](references/dashboard-visual-standards.md)（Read 传 `limit: 600`）**（画布 48 列、组件清单决策树、尺寸表、骨架只在此），按它定好每个组件坐标；为凑页面类别补建或顺带建的看板同样适用，不因是补充产物跳过；完成组件配置与布局 | 不能只建组件而漏掉布局操作 |
 | 报名、登记、收集、问卷、表单链接，或本轮实际创建表单（包括视图组合中的表单） | 设计底表字段及创建或改题前读 [Form 开工必读](scenes/form.md#开工必读)：指定底表原表绑定、原字段 ID／原名复用，显式题型优先；完成题目、题序、有效期、原生通知与提交按钮，再按需交付入口 | 不新建同义表／字段，不用文案或 Workflow 替代实际表单配置 |
 | 未来触发的提醒、定时、事件触发的通知、自动汇总、状态联动或自动写入 | 表单提交／定时通知（含群接收人）交 [Form 通知](references/form-settings.md#通知配置form-notifications-get--form-notifications-update)；非表单通知交 [Workflow](scenes/workflow.md)，第一条 `+workflow-create` 前读其[开工必读](scenes/workflow.md#开工必读)定动作、写入目标和接收人，再按协议写请求体 | 禁止 Base 外 scheduled job（包括平台的定时任务工具，如 `create_cron_job`）；禁止只建字段、视图或发一条即时消息代替未来执行 |
-| 出现 /app/ 链接、app_token，或原话明确 AppMode、应用页面、页面组、导航、应用组件、应用内入口 | 交 [AppMode](scenes/app-mode.md#任务分流)；泛称“应用/入口/看板”不单独触发 | 不用普通 Base 产物替代 App |
+| 已确认的 BaseApp 链接、app_token，或原话明确 AppMode、应用页面、页面组、导航、应用组件、应用内入口 | 交 [AppMode](scenes/app-mode.md#任务分流)；泛称“应用/入口/看板”不单独触发 | 不用普通 Base 产物替代 App |
 | 交付物包含 App（含本轮新建）时的角色、页面可见性、表／字段／记录范围或复制限制 | 交 [App 权限](scenes/app-permission.md)；先分新建 / 更新，分别固定页面、数据表的授权原句与对象，再生成权限并逐角色回读 | 页面可见、组件取数和关联关系不授权数据表，数据表授权也不开放页面；不得用关联 Base 角色代替 App 权限 |
 | 普通 Base 的角色、字段/记录范围、敏感数据或排他访问 | 交 [Permission](scenes/permission.md)，第一条 `+role-create` 前读其[开工必读](scenes/permission.md#开工必读)（原话到 table_rule_map 的对照表在此）；生成“允许主体 × 排除主体 × 资源 × 能力”账本并按权限安全流程执行；只为题面出现的角色建角色，只对题面点名的表授权，能力不超过原话（“查看”即 `read_only`，未点名的表不写入角色）；“所有数据表”“其他表保持只读”等集合表述按 Permission 正文展开 | 不自建题面没有的「普通用户」等兜底角色，不借它给未点名的表开放编辑 |
 | 只要求当前一次性总结、即时通知或会话内分析 | 即时通知走消息路径，不因“提醒/通知”字样建 Workflow；分析交 Analyze-data；明确要求保存/沉淀才建持久结果 | 不得擅自新增 Workflow、总结表、Helper 表或下游表；一次性但未来执行的表单提醒交原生 Form 通知，其他未来执行任务交 Workflow |
@@ -140,7 +149,7 @@ Query、Mock、计算字段也可承接独立目标；用到依赖能力不改�
 适用：只读某张表的原始记录（查看、筛选、排序、取前 N 条）。命中时直接执行，不必先读 Record 场景。
 不适用：计数、求和、排名、占比、跨表 → [Analyze-data](scenes/analyze-data.md)；要写入 → [Record](scenes/record.md)。
 
-1. 坐标：给了链接先 `+url-resolve --url`（wiki、分享链接同样走它，不从链接里截 token）；上下文已有 base_token 直接用。
+1. 坐标：`/app/` 先[区分 BaseApp 和妙搭](#区分-baseapp-和妙搭)。Base 链接先 `+url-resolve --url`（wiki、分享链接同样走它，不从链接里截 token）；上下文已有 base_token 直接用。
 2. 表和字段传名字或 ID 都行。表名来自用户原话或上文返回就直接传；不知道是哪张表才 `+table-list`。
 3. 字段名来自用户原话或上文返回才用于 `--field-id`。不确定时先不带投影预览一次（`--format json --limit 5`），返回的 `data.fields` 就是真实字段名；要按单选筛选且不知道选项时用 `+field-list`。
 4. 两种固定搭配，不混用：

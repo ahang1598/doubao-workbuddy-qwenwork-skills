@@ -16,12 +16,7 @@
 
 ## 使用场景
 
-读写。管理子表结构与布局。本 reference 覆盖 9 个 shortcut（按用途分两类）：
-
-| 操作需求 | 使用工具 | 说明 |
-|---------|---------|------|
-| 查看子表布局 | `+sheet-info` | 获取行高、列宽、隐藏行列、行列分组、合并单元格等信息 |
-| 变更子表结构 | `+dim-insert` / `+dim-delete` / `+dim-hide` / `+dim-unhide` / `+dim-freeze` / `+dim-group` / `+dim-ungroup` / `+dim-move` | 插入/删除/隐藏/取消隐藏/冻结/分组/移动行列 |
+管理子表结构与布局：`+sheet-info`（行高/列宽/隐藏/分组/合并）及 `+dim-insert|delete|hide|unhide|freeze|group|ungroup|move`。
 
 注意：
 
@@ -49,25 +44,9 @@
 - **插入列按原分组维护多行表头**：基于已有合并信息定位标题组；新列属于同一标题组且合并仅覆盖空标题格时，才用 `+cells-merge` / `+cells-unmerge` 调整对应表头。新增结果列独立写表头，不因版式连续扩并原区或跨越已有值 / 公式；信息不足时用 `+sheet-info --include merges` 补读相关结构。
 - **公式写入范围跳过表头行**：写入公式时从数据行开始（不是第 1 行）。先确认表头占几行（可能 1-3 行），公式的起始行 = 表头行数 + 1
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+sheet-info` | read | 工作表 |
-| `+dim-insert` | write | 工作表 |
-| `+dim-delete` | high-risk-write | 工作表 |
-| `+dim-hide` | write | 工作表 |
-| `+dim-unhide` | write | 工作表 |
-| `+dim-freeze` | write | 工作表 |
-| `+dim-group` | write | 工作表 |
-| `+dim-ungroup` | write | 工作表 |
-| `+dim-move` | write | 工作表 |
-
 ## Flags
 
 ### `+sheet-info`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -76,26 +55,20 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+dim-insert`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--inherit-style` | string | optional | 新行/列样式继承 enum：`before`（继承前一行/列）/ `after`（继承后一行/列）；不传时默认继承后一行/列（同 `after`），底层无法插入无格式行/列。只决定继承哪侧样式、不改变插入方向（始终插在 `--position` 之前）；要纯空白行/列请插入后用 `+cells-clear --scope formats`（可选值：`before` / `after`） |
 | `--position` | string | required | 插入位置（在此行/列**之前**插入）：行用 1-based 行号如 `3`；列用字母如 `C` |
 | `--count` | int | required | 插入数量（>0） |
 
-### `+dim-delete`
-
-_公共四件套 · 系统：`--yes`、`--dry-run`_
+### `+dim-delete`（high-risk）
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | xor | 要删除的行/列闭区间；行用 1-based 数字如 `3:7` 或单行 `5`，列用字母如 `C:F` 或单列 `C`。与 `--ranges` 二选一 |
-| `--ranges` | string + File + Stdin（简单 JSON） | xor | 要删除的多个行/列区间 JSON 数组（最多 100 个，如 `["5:5","8:8","11:13"]` 或 `["C:C","F:G"]`），全行或全列不可混用，区间不可重叠；与 `--range` 二选一。CLI 按位置**从大到小逆序**合成一次批量删除（fail-fast，失败后先回读再补发）——正序删除会因前面的行/列被删导致后续索引前移错位，逆序由 CLI 代劳，无需自行排序 |
+| `--ranges` | json-arr(@/-) | xor | 要删除的多个行/列区间 JSON 数组（最多 100 个，如 `["5:5","8:8","11:13"]` 或 `["C:C","F:G"]`），全行或全列不可混用，区间不可重叠；与 `--range` 二选一。CLI 按位置**从大到小逆序**合成一次批量删除（fail-fast，失败后先回读再补发）——正序删除会因前面的行/列被删导致后续索引前移错位，逆序由 CLI 代劳，无需自行排序 |
 
 ### `+dim-hide`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -103,15 +76,11 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+dim-unhide`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 要取消隐藏的行/列闭区间；行如 `3:7`，列如 `C:F` |
 
 ### `+dim-freeze`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -119,8 +88,6 @@ _公共四件套 · 系统：`--dry-run`_
 | `--cols` | int | optional | 冻结前 N 列；与 --rows 一起描述完整冻结状态，省略的轴即为不冻结（0 表示不冻结列） |
 
 ### `+dim-group`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -130,16 +97,12 @@ _公共四件套 · 系统：`--dry-run`_
 
 ### `+dim-ungroup`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--depth` | int | optional | 要取消的分组层级，默认 1（1=最外层，数字越大越内层） |
 | `--range` | string | required | 要取消分组的行/列闭区间；行如 `3:7`，列如 `C:F` |
 
 ### `+dim-move`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
@@ -148,11 +111,9 @@ _公共四件套 · 系统：`--dry-run`_
 
 ## Examples
 
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR）。
-
 ### `+sheet-info`
 
-输出契约：返回子表的行高 / 列宽 / 隐藏 / 合并 / 分组等布局元信息；自动行高只判断模式，数值含义见 `references/lark-sheets-range-operations.md`「按需设置行高列宽」。该命令不支持 `--output-path`，需存盘直接用 shell 重定向 `> file.json`。
+输出契约：返回子表的行高 / 列宽 / 隐藏 / 合并 / 分组等布局元信息；自动行高只判断模式，数值含义见 `references/lark-sheets-range-operations.md`「按需设置行高列宽」。该命令不支持 `--output-path`，需存盘时 Bash（含 Git Bash）/ zsh 用 `> file.json`；PowerShell 用 Python `subprocess.run(..., capture_output=True)` 将 `stdout` 原始字节写入二进制文件并分开处理 `stderr` 与退出码。
 
 ### `+dim-insert`
 
@@ -220,9 +181,8 @@ lark-cli sheets +dim-freeze --url "..." --sheet-id "$SID" --rows 0 --cols 2
 
 > 仅当用户明确说"行分组 / 列分组 / 大纲 / outline"时触发；按字段做数据分组用 `+pivot-create`。
 
-### Validate / DryRun / Execute 约束
+### 校验约束
 
-- `Validate`：XOR 公共四件套；`--range` / `--source-range` 必须是合法 A1 闭区间（行用数字、列用字母，不可混用）；`+dim-insert` 的 `--count` > 0；`+dim-freeze` 至少给 `--rows` / `--cols` 之一；`+dim-move` 的 `--target` 必须与 `--source-range` 同维度（行 vs 列）；`+dim-delete` 强制 `--yes` 或 `--dry-run`，`--range` 与 `--ranges` 二选一、`--ranges` 各区间同维度且不可重叠（≤100 个）；`+rows-resize` / `+cols-resize` 的统一形态（`--range` + `--height`/`--width` 或 `--type`）与 map 形态（`--heights`/`--widths`）二选一、不可混用；详见 `references/lark-sheets-range-operations.md`。
-- `DryRun`：写操作输出"将要 PATCH 的目标范围 + 目标参数"。
+- `--range`/`--source-range` 须合法 A1 闭区间（行数字/列字母不混用）；`+dim-insert` `--count > 0`；`+dim-freeze` 至少给 `--rows`/`--cols` 之一；`+dim-move` `--target` 须与 `--source-range` 同维度；`+dim-delete` 的 `--range` 与 `--ranges` 二选一（`--ranges` 同维度、不重叠、≤100 个）；resize 约束见 `references/lark-sheets-range-operations.md`。
 
-===== 全文完（共 228 行）=====
+===== 全文完（共 188 行）=====

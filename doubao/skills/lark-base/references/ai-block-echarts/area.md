@@ -2,7 +2,7 @@
 
 ## 公开子类型
 
-`chart_type` 为 `area`。全部至少 1 个度量；除 `verticalArea` 恰好 1 个分类维度外，维度无上限。
+`chart_type` 为 `area`。全部至少 1 个度量；除 `verticalArea` 恰好 1 个分类维度外，维度无上限。单系列 subtype（`area`、`smoothArea`、`stepArea`、`verticalArea`）只接受 1 个度量；多系列 subtype 也可用 1 个维度 + 至少 2 个度量，每个度量为一个系列。
 
 | sub_chart_type | 最少维度 | 形态 | Dashboard 已覆盖 |
 |---|---:|---|---|
@@ -10,13 +10,13 @@
 | smoothArea | 1 | 平滑面积 | 是 |
 | stepArea | 1 | 阶梯面积 | 是 |
 | verticalArea | 1 | 转置坐标轴 | 否 |
-| multiSeriesArea | 2 | 多系列面积 | 是 |
-| percentArea | 2 | 百分比堆叠 | 是 |
-| stackedArea | 2 | 堆叠面积 | 是 |
+| multiSeriesArea | 2 或 1 维 + ≥2 度量 | 多系列面积 | 是 |
+| percentArea | 2 或 1 维 + ≥2 度量 | 百分比堆叠 | 是 |
+| stackedArea | 2 或 1 维 + ≥2 度量 | 堆叠面积 | 是 |
 
 ## 数据角色
 
-角色由 `dimensions/measures` 顺序推导：首个维度为分类，多维系列型的末位维度为系列；度量提供数值。不允许用多度量规避最少维度要求。
+角色由 `dimensions/measures` 顺序推导：首个维度为分类。多系列 subtype 的系列来自末位维度（此时只放 1 个度量），或在只有 1 个维度时来自多个度量（每个度量一个系列，图例显示度量名），两种方式不能同时使用。
 
 ## ECharts 样式 option
 
@@ -44,3 +44,5 @@ ECharts 面积图使用 `series[].type:"line"` 与 `areaStyle`，不能把 `area
 - `area` 与 `verticalArea` 之间交换 `xAxis.type`/`yAxis.type` 时，服务端会切换 subtype；其他面积 subtype 没有垂直形态，改方向会返回错误。
 - 常用配置包括 `areaStyle.color/opacity`、`lineStyle.color/width`、`label.show/position/fontSize/color`、`legend.show`。
 - 数据标签默认不显示；“标签放底部”写 `series[].label:{"show":true,"position":"bottom"}`，不是 `legend.bottom`。单位写进组件名称或 `yAxis.axisLabel.formatter`，有图例时不写 `yAxis.name`（会与顶部图例重叠）。
+- 只有一个数值轴，不写 `yAxis`/`xAxis` 多轴数组或非 0 的 `yAxisIndex`；多个度量共用该轴，量级差异很大时仍建一张图，并告诉用户可拆图。
+- 按月、季度、年或周统计日期（如“按启动月份”“月度趋势”）时，分类维度用年月等公式字段，不直接用日期字段，见 [数据源](../ai-block.md#数据源)。

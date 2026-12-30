@@ -19,6 +19,12 @@ from zipfile import ZIP64_LIMIT, ZIP_DEFLATED, BadZipFile, ZipFile
 SHEET_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 DOC_REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+STRICT_SHEET_NS = 'http://purl.oclc.org/ooxml/spreadsheetml/main'
+STRICT_DOC_REL_NS = 'http://purl.oclc.org/ooxml/officeDocument/relationships'
+_INSPECT_SHEET_KINDS = {namespace + '/' + kind: kind for namespace in (DOC_REL_NS, STRICT_DOC_REL_NS)
+                        for kind in ('worksheet', 'chartsheet', 'dialogsheet')}
+_MACRO_REL = 'http://schemas.microsoft.com/office/2006/relationships/'
+_INSPECT_SHEET_KINDS.update({_MACRO_REL + name: 'macrosheet' for name in ('xlMacrosheet', 'xlIntlMacrosheet')})
 CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
 XML_NS = "http://www.w3.org/XML/1998/namespace"
 
@@ -33,9 +39,6 @@ STYLES_TYPE = (
 )
 STYLES_REL = (
     "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
-)
-WORKSHEET_REL = (
-    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
 )
 OFFICE_DOC_REL = (
     "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
@@ -75,6 +78,9 @@ class _LimitedReader:
         return self
 
     def __exit__(self, *args):
+        self.close()
+
+    def close(self):
         self.stream.close()
 
     def read(self, size=CHUNK_BYTES):
@@ -88,7 +94,7 @@ class _LimitedReader:
 
 class _CheckedZipFile(ZipFile):
     def __init__(self, source):
-        super().__init__(str(source), 'r')
+        super().__init__(source, 'r')
         self.bytes_read = 0
         try:
             members = self.infolist()
@@ -120,7 +126,7 @@ class _CheckedZipFile(ZipFile):
         return content
 
 
-def _stream_xml(archive, part, start, end, text):
+def _xml_parser(start, end, text):
     parser = expat.ParserCreate(namespace_separator='}')
     depth = 0
 
@@ -144,6 +150,45 @@ def _stream_xml(archive, part, start, end, text):
     parser.CharacterDataHandler = text
     parser.StartDoctypeDeclHandler = reject_doctype
     parser.EntityDeclHandler = reject_doctype
+    return parser
+
+
+class GuardedXmlReader:
+    """Check each chunk before handing it to an external XML consumer."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.parser = _xml_parser(lambda tag, attrs: None, lambda tag: None, None)
+        self.count = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()
+
+    def close(self):
+        self.stream.close()
+
+    def read(self, size=CHUNK_BYTES):
+        block = self.stream.read(size)
+        if block:
+            self.parser.Parse(block, False)
+            self.count += len(block)
+            if self.count - self.parser.CurrentByteIndex > MAX_TREE_BYTES:
+                raise CompatibilityLimitError('XLSX XML token size limit exceeded')
+        return block
+
+
+class ReadOnlyXmlArchive(_CheckedZipFile):
+    """Only used by the range reader, which opens XML parts exclusively."""
+
+    def open(self, name, mode='r', pwd=None, *, force_zip64=False):
+        return GuardedXmlReader(super().open(name, mode, pwd, force_zip64=force_zip64))
+
+
+def _stream_xml(archive, part, start, end, text):
+    parser = _xml_parser(start, end, text)
     parsed_bytes = 0
     with archive.open(part) as stream:
         for block in iter(stream.read, b''):
@@ -437,64 +482,80 @@ def _worksheet_part_names(names):
     )
 
 
-def _parse_workbook_rels(archive, wb_rels_part, wb_dir):
-    rels_root = _parse_xml(archive.read(wb_rels_part))
-    rels = {}
-    for rel in rels_root.findall(Q_REL + "Relationship"):
-        rid = rel.get("Id")
-        target = (rel.get("Target") or "").strip()
-        if not rid or not target:
-            continue
-        rels[rid] = (
-            rel.get("Type") or "",
-            (rel.get("TargetMode") or "").strip().lower(),
-            _resolve_target_path(wb_dir, target),
-        )
-    return rels
-
-
-def _is_worksheet_rel_type(rel_type):
-    if not rel_type:
-        return True
-    return rel_type == WORKSHEET_REL or rel_type.endswith("/worksheet")
-
-
-def _resolve_worksheet_parts(archive):
+def _resolve_worksheet_parts(archive, risk_scan=None):
     """Resolve internal worksheet parts and sheet titles via the workbook part and rels.
 
     Falls back to xl/worksheets/*.xml only for synthetic test archives without
     _rels/.rels or xl/workbook.xml. Raises CompatibilityError if a declared
-    worksheet cannot be located so callers never silently skip it.
+    worksheet cannot be located. When collecting risks, ambiguous sheet
+    relationships mark the scan incomplete and are not used to rewrite worksheets.
     """
+    def incomplete(error):
+        if risk_scan is None:
+            raise error
+        if risk_scan.error is None:
+            risk_scan.error = str(error)
+        return []
+
     namelist = archive.namelist()
     names = set(namelist)
     wb_part, wb_rels_part, wb_dir = _resolve_workbook_parts(archive)
     if wb_part is None:
-        return [(part, posixpath.basename(part)) for part in _worksheet_part_names(namelist)]
+        parts = [(part, posixpath.basename(part)) for part in _worksheet_part_names(namelist)]
+        if not parts and risk_scan is not None:
+            return incomplete(CompatibilityError('No workbook or worksheet parts found'))
+        return parts
     wb_root = _parse_xml(archive.read(wb_part))
     sheets = list(wb_root.iter(Q + "sheet"))
+    if risk_scan is not None:
+        risk_scan.read_workbook(wb_root, has_sheet_declarations=bool(sheets))
     if not sheets:
         return []
     if not wb_rels_part or wb_rels_part not in names:
         raise CompatibilityError("XLSX workbook relationships missing: " + str(wb_rels_part))
-    rels = _parse_workbook_rels(archive, wb_rels_part, wb_dir)
+    rels_root = _parse_xml(archive.read(wb_rels_part))
+    rels = _workbook_relationships(rels_root, reject_duplicates=True, on_duplicate=incomplete)
     r_id_attr = "{" + DOC_REL_NS + "}id"
-    resolved = []
-    seen = set()
+    resolved = {}
+    ambiguous = set()
     for sheet in sheets:
         title = sheet.get("name") or ""
         rid = sheet.get(r_id_attr)
-        if not rid or rid not in rels:
-            raise CompatibilityError("XLSX worksheet relationship missing for sheet: " + (title or str(rid)))
-        rel_type, target_mode, part = rels[rid]
-        if target_mode == "external" or not _is_worksheet_rel_type(rel_type):
+        if rid and rid in rels and rels[rid] is None:
+            # Duplicate IDs were already reported by on_duplicate.
             continue
+        relationship = rels.get(rid) if rid else None
+        target = (relationship.get("Target") or "").strip() if relationship is not None else ""
+        if not target:
+            raise CompatibilityError("XLSX worksheet relationship missing for sheet: " + (title or str(rid)))
+        try:
+            kind = _checked_sheet_kind(title, relationship)
+        except CompatibilityError as exc:
+            incomplete(exc)
+            continue
+        if (relationship.get("TargetMode") or "").strip().lower() == "external":
+            if kind != 'worksheet' or risk_scan is not None:
+                incomplete(CompatibilityError("cannot scan external " + kind + ": " + title))
+            continue
+        part = _resolve_target_path(wb_dir, target)
         if part not in names:
             raise CompatibilityError("XLSX worksheet part missing: " + part)
-        if part not in seen:
-            seen.add(part)
-            resolved.append((part, title or posixpath.basename(part)))
-    return resolved
+        if kind != "worksheet":
+            try:
+                is_strict_sheet_part(archive, title, part, kind)
+            except CompatibilityLimitError:
+                raise
+            except CompatibilityError as exc:
+                incomplete(exc)
+            continue
+        if part in resolved or part in ambiguous:
+            # Neither owner of a shared part can be selected unambiguously.
+            resolved.pop(part, None)
+            ambiguous.add(part)
+            incomplete(CompatibilityError("multiple worksheets share ZIP member: " + part))
+            continue
+        resolved[part] = title or posixpath.basename(part)
+    return list(resolved.items())
 
 
 def _ensure_content_type_override(ct_bytes, part_name):
@@ -771,7 +832,7 @@ def _finalize_inline_cell(cur, ensure_ss_state, patch_bytes_total):
     return cell_patches, next_total, delta
 
 
-def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state):
+def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state, probe=None):
     """Stream-scan a worksheet XML and produce byte-level patches for inline rich text."""
     with archive.open(part) as peek_stream:
         head = peek_stream.read(256)
@@ -779,6 +840,8 @@ def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state):
         raw = archive.read(part)
         ss_state = ensure_ss_state()
         sheet_bytes, converted = _convert_sheet_inline_rich_text(raw, ss_state)
+        if probe is not None:
+            _stream_xml(archive, part, probe.start, probe.end, probe.text)
         return sheet_bytes, converted
 
     parser = expat.ParserCreate(namespace_separator='}')
@@ -820,6 +883,8 @@ def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state):
         ns_scopes.append(pending_ns[:])
         pending_ns.clear()
         qname = '{' + name if '}' in name else name
+        if probe is not None:
+            probe.start(qname, attributes)
         if cur is None and qname == Q + 'c' and attributes.get('t') == 'inlineStr':
             c_start = parser.CurrentByteIndex
             c_open_end = buf_base + _xml_tag_end(buf, c_start - buf_base)
@@ -845,6 +910,8 @@ def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state):
     def finish(name):
         nonlocal depth, cur, patch_bytes_total, size_delta, converted
         qname = '{' + name if '}' in name else name
+        if probe is not None:
+            probe.end(qname)
         if cur is not None and cur['is_depth'] == depth and qname == Q + 'is':
             if cur['has_r']:
                 is_close_start = parser.CurrentByteIndex
@@ -871,6 +938,8 @@ def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state):
     parser.StartNamespaceDeclHandler = start_ns
     parser.StartElementHandler = begin
     parser.EndElementHandler = finish
+    if probe is not None:
+        parser.CharacterDataHandler = probe.text
     parser.StartDoctypeDeclHandler = reject_doctype
     parser.EntityDeclHandler = reject_doctype
 
@@ -902,7 +971,7 @@ def _scan_and_patch_sheet_streaming(archive, part, ensure_ss_state):
     return _PatchedMember(patches, out_size), converted
 
 
-def _build_rich_text_replacements(archive):
+def _build_rich_text_replacements(archive, risk_scan=None):
     names = archive.namelist()
     ss_holder = {}
 
@@ -937,10 +1006,14 @@ def _build_rich_text_replacements(archive):
 
     updated_sheets = {}
     converted = 0
-    for part, _title in _resolve_worksheet_parts(archive):
+    worksheet_parts = risk_scan.worksheet_parts if risk_scan is not None else _resolve_worksheet_parts(archive)
+    for part, title in worksheet_parts:
+        probe = risk_scan.probe(title) if risk_scan is not None else None
         sheet_replacement, sheet_converted = _scan_and_patch_sheet_streaming(
-            archive, part, ensure_ss_state
+            archive, part, ensure_ss_state, probe=probe
         )
+        if probe is not None:
+            risk_scan.record(probe)
         if sheet_converted > 0:
             updated_sheets[part] = sheet_replacement
             converted += sheet_converted
@@ -1099,7 +1172,7 @@ def normalize_inline_rich_text_to_shared_strings(source_path, target_path=None):
         raise CompatibilityError('XLSX rich-text normalization failed: {}'.format(exc)) from exc
 
 
-def normalize_for_online_import(source_path, target_path=None):
+def normalize_for_online_import(source_path, target_path=None, *, compatibility=None):
     """Apply lossless OOXML normalizations on a staged copy before Lark Sheets import.
 
     Combines in a single ZIP rewrite:
@@ -1108,6 +1181,7 @@ def normalize_for_online_import(source_path, target_path=None):
       3. Solid <dxf> patternFill with <fgColor> but no valid <bgColor> -> mirror to <bgColor>
 
     Returns total number of normalized items (0 means no staged rewrite is needed).
+    When supplied, compatibility receives the risk scan of the original workbook.
     """
     src = Path(source_path)
     if src.suffix.lower() != ".xlsx":
@@ -1116,14 +1190,17 @@ def normalize_for_online_import(source_path, target_path=None):
         raise CompatibilityError('XLSX source is not an existing file')
     try:
         with _CheckedZipFile(src) as archive:
-            replacements, total = _build_rich_text_replacements(archive)
+            risk_scan = _OnlineRiskScan(archive) if compatibility is not None else None
+            replacements, total = _build_rich_text_replacements(archive, risk_scan=risk_scan)
             style_replacements, style_patched = _build_styles_import_replacements(archive)
             replacements.update(style_replacements)
             total += style_patched
-            if total == 0:
-                return 0
-            dest = Path(target_path) if target_path is not None else src
-            _write_replaced_zip(archive, replacements, dest)
+            if total:
+                dest = Path(target_path) if target_path is not None else src
+                _write_replaced_zip(archive, replacements, dest)
+            if risk_scan is not None:
+                scan, risks = risk_scan.result()
+                compatibility.update(local_scan=scan, local_risks=risks)
             return total
     except CompatibilityError:
         raise
@@ -1131,17 +1208,61 @@ def normalize_for_online_import(source_path, target_path=None):
         raise CompatibilityError('XLSX import normalization failed: {}'.format(exc)) from exc
 
 
-def _collect_defined_names(archive):
-    names = set()
-    wb_part, _wb_rels_part, _wb_dir = _resolve_workbook_parts(archive)
-    if not wb_part:
-        return names
-    wb_root = _parse_xml(archive.read(wb_part))
-    for dn in wb_root.iter(Q + "definedName"):
-        name = (dn.get("name") or "").strip()
-        if name and not name.startswith("_xlnm."):
-            names.add(name.casefold())
-    return names
+_CELL_RANGE_REF_RE = re.compile(
+    r'^\$?([A-Za-z]{1,3})\$?([1-9]\d*)(?::\$?([A-Za-z]{1,3})\$?([1-9]\d*))?$'
+)
+_COL_RANGE_REF_RE = re.compile(r'^\$?([A-Za-z]{1,3}):\$?([A-Za-z]{1,3})$')
+_ROW_RANGE_REF_RE = re.compile(r'^\$?([1-9]\d*):\$?([1-9]\d*)$')
+_QUOTED_SHEET_NAME_RE = re.compile(r"^'(?:[^']|'')+'$")
+_MAX_EXCEL_COL = 16384  # XFD
+_MAX_EXCEL_ROW = 1048576
+
+
+def _col_letters_to_index(col):
+    index = 0
+    for char in col.upper():
+        index = index * 26 + (ord(char) - ord('A') + 1)
+    return index
+
+
+def _is_valid_simple_range_ref(cell_ref):
+    """Return True only for 1D single-cell, single-column, or single-row Excel references."""
+    match = _CELL_RANGE_REF_RE.match(cell_ref)
+    if match:
+        start_col, start_row, end_col, end_row = match.groups()
+        start_col_idx = _col_letters_to_index(start_col)
+        start_row_num = int(start_row)
+        if start_col_idx > _MAX_EXCEL_COL or start_row_num > _MAX_EXCEL_ROW:
+            return False
+        if end_col is None:
+            return True
+        end_col_idx = _col_letters_to_index(end_col)
+        end_row_num = int(end_row)
+        if end_col_idx > _MAX_EXCEL_COL or end_row_num > _MAX_EXCEL_ROW:
+            return False
+        return start_col_idx == end_col_idx or start_row_num == end_row_num
+    match = _COL_RANGE_REF_RE.match(cell_ref)
+    if match:
+        start_col, end_col = match.groups()
+        start_col_idx = _col_letters_to_index(start_col)
+        end_col_idx = _col_letters_to_index(end_col)
+        return start_col_idx <= _MAX_EXCEL_COL and start_col_idx == end_col_idx
+    match = _ROW_RANGE_REF_RE.match(cell_ref)
+    if match:
+        start_row, end_row = match.groups()
+        start_row_num = int(start_row)
+        end_row_num = int(end_row)
+        return start_row_num <= _MAX_EXCEL_ROW and start_row_num == end_row_num
+    return False
+
+
+def _strip_single_leading_equals(text):
+    value = (text or '').strip()
+    if value.startswith('='):
+        remainder = value[1:].strip()
+        if remainder:
+            return remainder
+    return value
 
 
 def _without_formula_strings(formula):
@@ -1150,84 +1271,168 @@ def _without_formula_strings(formula):
                   formula, flags=re.VERBOSE)
 
 
-def _complex_list_reference(formula, sheet_name, defined_names):
-    reference = formula.lstrip('=').strip()
-    if reference.startswith('"') and reference.endswith('"'):
+def _is_simple_list_range(reference, sheet_names, require_sheet=False):
+    """Return True if reference is a valid 1D single-area ref Lark Sheets preserves on import/export."""
+    if not reference:
         return False
-    if reference.casefold() in defined_names:
-        return True
     if '!' not in reference:
+        if require_sheet:
+            return False
+        return _is_valid_simple_range_ref(reference)
+    raw_target, cell_ref = reference.rsplit('!', 1)
+    if not raw_target or not _is_valid_simple_range_ref(cell_ref):
         return False
-    target = reference.rsplit('!', 1)[0].strip()
-    if target.startswith("'") and target.endswith("'"):
-        target = target[1:-1].replace("''", "'")
-    return target.casefold() != sheet_name.casefold()
+    if raw_target.startswith("'") or raw_target.endswith("'"):
+        if not _QUOTED_SHEET_NAME_RE.match(raw_target):
+            return False
+        target = raw_target[1:-1].replace("''", "'")
+    else:
+        if not all(char.isalnum() or char in ('_', '.') for char in raw_target):
+            return False
+        target = raw_target
+    return target in sheet_names
 
 
-def _worksheet_features(archive, part, sheet_name, defined_names):
-    result = dict(inline_rich_text=False, external_formula=False, validations=[])
-    stack = []
-    cell_type = None
-    validation = None
-    capture = None
-    captured = []
-    captured_size = 0
+def _complex_list_reference(formula, sheet_names, defined_names, shadowed_names):
+    """Return True only when a list DataValidation formula cannot round-trip cleanly via Lark Sheets.
 
-    def start(name, attributes):
-        nonlocal cell_type, validation, capture, captured, captured_size
-        stack.append(name)
-        if name == Q + 'c':
-            cell_type = attributes.get('t')
-        elif name == Q + 'r' and cell_type == 'inlineStr' and Q + 'is' in stack:
-            result['inline_rich_text'] = True
-        elif name in (Q + 'dataValidation', X14 + 'dataValidation'):
-            validation = dict(attributes)
-        is_validation_text = validation is not None and (
-            name in (Q + 'formula1', XM + 'sqref') or (name == XM + 'f' and X14 + 'formula1' in stack))
-        if name == Q + 'f' or is_validation_text:
-            capture, captured, captured_size = name, [], 0
+    Lark Sheets preserves inline double-quoted lists, 1D same-sheet or cross-sheet cell/row/col
+    ranges referencing an exact-case workbook sheet, and unshadowed exact-case workbook-scoped
+    definedNames resolving to a sheet-qualified 1D range. Dynamic formulas (INDIRECT/OFFSET/IF),
+    2D/multi-area ranges, malformed sheet quoting or whitespace around '!', sheet-scoped shadowing,
+    and unresolved/case-mismatched sheet or definedName references remain flagged.
+    """
+    reference = _strip_single_leading_equals(formula)
+    if not reference:
+        return False
+    if re.fullmatch(r'"(?:[^"]|"")*"', reference):
+        return False
+    if reference.casefold() in shadowed_names:
+        return True
+    if reference in defined_names:
+        target_ref = _strip_single_leading_equals(defined_names[reference])
+        return not _is_simple_list_range(target_ref, sheet_names, require_sheet=True)
+    if _is_simple_list_range(reference, sheet_names):
+        return False
+    return True
 
-    def text(value):
-        nonlocal captured_size
-        if capture is not None:
-            captured_size += len(value)
-            if captured_size > CHUNK_BYTES:
-                raise CompatibilityLimitError('XLSX formula size limit exceeded')
-            captured.append(value)
 
-    def record_formula(name, formula):
-        if name == Q + 'f':
-            result['external_formula'] = result['external_formula'] or bool(
-                _EXTERNAL_LINK_FORMULA_RE.search(_without_formula_strings(formula)))
+class _WorksheetRiskProbe:
+    def __init__(self, title, sheet_names, defined_names, shadowed_names):
+        self.title = title
+        self.sheet_names = sheet_names
+        self.defined_names = defined_names
+        self.shadowed_names = shadowed_names
+        self.external_formula = False
+        self.validations = []
+        self.error = None
+        self._seen_root = False
+        self._validation = None
+        self._x14_formula_depth = 0
+        self._capture = None
+        self._parts = []
+        self._size = 0
+
+    def start(self, name, attributes):
+        if self.error is not None:
             return
-        if validation is None:
+        if not self._seen_root:
+            self._seen_root = True
+            if name != Q + 'worksheet':
+                self.error = 'unsupported worksheet root for {!r}: {!r}'.format(self.title, name)
             return
-        if name == XM + 'sqref':
-            validation['sqref'] = formula
+        if name in (Q + 'dataValidation', X14 + 'dataValidation'):
+            self._validation = dict(attributes)
+        elif name == X14 + 'formula1':
+            self._x14_formula_depth += 1
+        if name == Q + 'f' or (self._validation is not None and (
+            name in (Q + 'formula1', XM + 'sqref') or (name == XM + 'f' and self._x14_formula_depth)
+        )):
+            self._capture, self._parts, self._size = name, [], 0
+
+    def text(self, value):
+        if self._capture is not None:
+            self._size += len(value)
+            if self._size > CHUNK_BYTES:
+                self.error = 'XLSX formula size limit exceeded'
+                self._capture, self._parts = None, []
+            else:
+                self._parts.append(value)
+
+    def end(self, name):
+        if self.error is not None:
+            return
+        if name == self._capture:
+            value = ''.join(self._parts).strip()
+            self._capture, self._parts = None, []
+            if name == Q + 'f':
+                if not self.external_formula and '[' in value:
+                    self.external_formula = bool(_EXTERNAL_LINK_FORMULA_RE.search(_without_formula_strings(value)))
+            elif self._validation is not None:
+                self._validation['sqref' if name == XM + 'sqref' else 'formula'] = value
+        if name in (Q + 'dataValidation', X14 + 'dataValidation'):
+            validation, self._validation = self._validation, None
+            if validation is not None and validation.get('type') == 'list' and len(self.validations) < 8:
+                formula = validation.get('formula', '')
+                if _complex_list_reference(formula, self.sheet_names, self.defined_names, self.shadowed_names):
+                    self.validations.append('{}({})'.format(self.title, validation.get('sqref') or formula))
+        elif name == X14 + 'formula1':
+            self._x14_formula_depth -= 1
+
+
+class _OnlineRiskScan:
+    def __init__(self, archive):
+        self.external_parts = sorted(name for name in archive.namelist()
+                                     if name.startswith('xl/externalLinks/') and name.endswith('.xml'))
+        self.defined_names = {}
+        self.shadowed_names = set()
+        self.external_sheets = set()
+        self.validations = []
+        self.error = None
+        self.worksheet_parts = _resolve_worksheet_parts(archive, self)
+        self.sheet_names = {title for _, title in self.worksheet_parts}
+
+    def read_workbook(self, root, has_sheet_declarations):
+        if root.tag != Q + 'workbook':
+            self.error = 'unsupported workbook namespace; worksheet coverage is unknown'
+        elif not has_sheet_declarations:
+            self.error = 'no worksheet declarations found in workbook'
         else:
-            validation['formula'] = formula
+            for defined_name in root.iter(Q + 'definedName'):
+                name = (defined_name.get('name') or '').strip()
+                if not name or name.startswith('_xlnm.'):
+                    continue
+                if defined_name.get('localSheetId') is not None:
+                    self.shadowed_names.add(name.casefold())
+                else:
+                    self.defined_names[name] = (defined_name.text or '').strip()
 
-    def record_validation():
-        if validation is None or validation.get('type') != 'list' or len(result['validations']) >= 8:
+    def probe(self, title):
+        if self.error is not None:
+            return None
+        return _WorksheetRiskProbe(title, self.sheet_names, self.defined_names, self.shadowed_names)
+
+    def record(self, probe):
+        if probe.error is not None:
+            self.error = probe.error
             return
-        formula = validation.get('formula', '')
-        if _complex_list_reference(formula, sheet_name, defined_names):
-            result['validations'].append('{}({})'.format(sheet_name, validation.get('sqref') or formula))
+        if probe.external_formula:
+            self.external_sheets.add(probe.title)
+        self.validations.extend(probe.validations[:8 - len(self.validations)])
 
-    def end(name):
-        nonlocal cell_type, validation, capture, captured
-        if name == capture:
-            record_formula(name, ''.join(captured).strip())
-            capture, captured = None, []
-        if name == Q + 'c':
-            cell_type = None
-        elif name in (Q + 'dataValidation', X14 + 'dataValidation'):
-            record_validation()
-            validation = None
-        stack.pop()
-
-    _stream_xml(archive, part, start, end, text)
-    return result
+    def result(self):
+        if self.error is not None:
+            return dict(status='incomplete', error='XLSX compatibility scan incomplete: ' + self.error), []
+        risks = []
+        if self.external_parts or self.external_sheets:
+            risks.append(dict(code='external_links',
+                              summary='工作簿含外部工作簿链接公式，在线导入导出可能改写原引用公式（如自动包裹 IFERROR）',
+                              details=self.external_parts or sorted(self.external_sheets)))
+        if self.validations:
+            risks.append(dict(code='complex_list_data_validation',
+                              summary='工作簿含动态公式、二维/多区域或无法直接解析的列表型数据验证（下拉规则），在线导入导出后可能丢失',
+                              details=self.validations))
+        return dict(status='complete'), risks
 
 
 def scan_online_compatibility_risks(source_path):
@@ -1237,51 +1442,206 @@ def scan_online_compatibility_risks(source_path):
     during Lark Sheets import/export (zero data.extra warning from server) and
     not already mitigated by normalize_for_online_import:
       1. external_links: workbook external link parts or [N]Sheet! formulas
-      2. complex_list_data_validation: list DataValidation referencing another
-         sheet (contains '!') or a workbook definedName
+      2. complex_list_data_validation: list DataValidation using dynamic formulas
+         (e.g. INDIRECT/OFFSET), multi-area unions, or unresolved/case-mismatched
+         sheet or definedName references
     """
     src = Path(source_path)
     if src.suffix.lower() != ".xlsx":
         return []
     if not src.is_file():
         raise CompatibilityError('XLSX source is not an existing file')
-    risks = []
     try:
         with _CheckedZipFile(src) as archive:
-            names = archive.namelist()
-            external_parts = [
-                part_name
-                for part_name in names
-                if part_name.startswith("xl/externalLinks/") and part_name.endswith(".xml")
-            ]
-            defined_names = _collect_defined_names(archive)
-            worksheet_parts = _resolve_worksheet_parts(archive)
-
-            ext_formula_sheets = set()
-            complex_dv_hits = []
-
-            for part, sheet_name in worksheet_parts:
-                features = _worksheet_features(archive, part, sheet_name, defined_names)
-                if not external_parts and features['external_formula']:
-                    ext_formula_sheets.add(sheet_name)
-                complex_dv_hits.extend(features['validations'][:8 - len(complex_dv_hits)])
-
-            if external_parts or ext_formula_sheets:
-                risks.append(
-                    dict(
-                        code="external_links",
-                        summary="工作簿含外部工作簿链接公式，在线导入导出可能改写原引用公式（如自动包裹 IFERROR）",
-                        details=sorted(external_parts) if external_parts else sorted(ext_formula_sheets),
-                    )
-                )
-            if complex_dv_hits:
-                risks.append(
-                    dict(
-                        code="complex_list_data_validation",
-                        summary="工作簿含跨表或命名区域列表型数据验证（下拉规则），在线导入导出后可能丢失",
-                        details=complex_dv_hits[:8],
-                    )
-                )
+            risk_scan = _OnlineRiskScan(archive)
+            for part, title in risk_scan.worksheet_parts:
+                if risk_scan.error is not None:
+                    break
+                probe = risk_scan.probe(title)
+                _stream_xml(archive, part, probe.start, probe.end, probe.text)
+                risk_scan.record(probe)
+            scan, risks = risk_scan.result()
+            if scan['status'] == 'incomplete':
+                raise CompatibilityError(scan['error'])
     except (BadZipFile, ET.ParseError, expat.ExpatError, OSError, RuntimeError, ZlibError) as exc:
         raise CompatibilityError('XLSX compatibility scan incomplete: {}'.format(exc)) from exc
     return risks
+
+
+def open_checked_xlsx_zip(source):
+    """Open an .xlsx archive with member-count, single-member, and total decompression limits."""
+    return _CheckedZipFile(source)
+
+
+def _normalize_ooxml_path(path):
+    return posixpath.normpath((path or '').replace('\\', '/').lstrip('/'))
+
+
+def index_ooxml_members(archive, reject_ambiguous=False):
+    """Index package parts by normalized path without losing their actual ZIP names."""
+    members = {}
+    for name in archive.namelist():
+        if name.endswith(('/', '\\')):
+            continue
+        key = _normalize_ooxml_path(name).lower()
+        previous = members.setdefault(key, name)
+        if reject_ambiguous and previous != name:
+            raise CompatibilityError('ambiguous ZIP member paths: {!r} and {!r}'.format(previous, name))
+    return members
+
+
+def is_strict_sheet_part(archive, title, member, kind):
+    """Verify the root matches the declared sheet kind, and report its namespace variant."""
+    class RootFound(Exception):
+        pass
+
+    def found(tag, attrs):
+        raise RootFound(tag)
+
+    parser = _xml_parser(found, lambda tag: None, None)
+    try:
+        with archive.open(member) as stream:
+            size = 0
+            while True:
+                block = stream.read(CHUNK_BYTES)
+                size += len(block)
+                if size > MAX_TREE_BYTES:
+                    raise CompatibilityLimitError('XLSX XML root size limit exceeded')
+                parser.Parse(block, not block)
+                if not block:
+                    raise CompatibilityError('Missing XML root')
+    except RootFound as root:
+        tag = root.args[0]
+    except expat.ExpatError as exc:
+        raise CompatibilityError('sheet {!r} target {!r} has no readable XML root: {}'.format(title, member, exc)) from exc
+    if kind == 'macrosheet' and tag == '{http://schemas.microsoft.com/office/excel/2006/main}macrosheet':
+        return False
+    if tag == '{' + STRICT_SHEET_NS + '}' + kind:
+        return True
+    if tag != Q + kind:
+        raise CompatibilityError('sheet {!r} target {!r}: expected {}, found {!r}'.format(title, member, kind, tag))
+    return False
+
+
+def _workbook_relationships(root, reject_duplicates, on_duplicate=None):
+    relationships = {}
+    for rel in root:
+        if rel.tag.rsplit('}', 1)[-1] != 'Relationship':
+            continue
+        rel_id = rel.get('Id')
+        if reject_duplicates and rel_id in relationships:
+            error = CompatibilityError('duplicate workbook relationship Id: {}'.format(rel_id))
+            if on_duplicate is None:
+                raise error
+            on_duplicate(error)
+            relationships[rel_id] = None
+            continue
+        relationships[rel_id] = rel
+    return relationships
+
+
+def _checked_sheet_kind(name, relationship):
+    rel_type = relationship.get('Type', '')
+    kind = _INSPECT_SHEET_KINDS.get(rel_type)
+    if kind is None:
+        raise CompatibilityError('sheet {!r} target {!r}: unsupported relationship type {!r}'.format(
+            name, relationship.get('Target'), rel_type))
+    return kind
+
+
+def resolve_ooxml_sheet_parts(archive, raise_on_missing=False):
+    """Map worksheet display name -> actual ZIP member name.
+
+    Supports case-insensitive ZIP paths, Windows backslash rel targets,
+    custom officeDocument paths via _rels/.rels, and both Transitional
+    and Strict OOXML namespaces. Strict inspection requires an unambiguous
+    internal ZIP member for each sheet; only verified non-grid sheets are skipped.
+    """
+    by_lower = index_ooxml_members(archive, reject_ambiguous=raise_on_missing)
+
+    wb_member = None
+    pkg_rels = by_lower.get('_rels/.rels')
+    if pkg_rels:
+        rels_root = _parse_xml(archive.read(pkg_rels))
+        for rel in rels_root:
+            if rel.tag.rsplit('}', 1)[-1] != 'Relationship':
+                continue
+            rel_type = rel.attrib.get('Type') or ''
+            if not rel_type.endswith('/officeDocument'):
+                continue
+            target = (rel.attrib.get('Target') or '').strip()
+            if not target:
+                continue
+            candidate = _normalize_ooxml_path(target)
+            actual = by_lower.get(candidate.lower())
+            if actual:
+                wb_member = actual
+                break
+    if not wb_member:
+        wb_member = by_lower.get('xl/workbook.xml')
+    if not wb_member:
+        return {}
+
+    wb_norm = _normalize_ooxml_path(wb_member)
+    wb_dir = posixpath.dirname(wb_norm)
+    wb_rels_key = _rels_part_for(wb_norm).lower()
+    rels_member = by_lower.get(wb_rels_key)
+    if not rels_member and not raise_on_missing:
+        return {}
+
+    wb_root = _parse_xml(archive.read(wb_member))
+    rels_root = _parse_xml(archive.read(rels_member)) if rels_member else ()
+    relationships = _workbook_relationships(rels_root, raise_on_missing)
+
+    parts = {}
+    part_owners = {}
+    titles = {}
+    missing = []
+    for el in wb_root.iter():
+        if el.tag.rsplit('}', 1)[-1] != 'sheet':
+            continue
+        name = el.attrib.get('name')
+        rid = None
+        for k, v in el.attrib.items():
+            if k.endswith('}id') or k == 'r:id':
+                rid = v
+                break
+        if not name:
+            continue
+        title_key = name.lower()
+        if raise_on_missing and title_key in titles:
+            raise CompatibilityError('duplicate sheet names: {!r} and {!r}'.format(titles[title_key], name))
+        titles[title_key] = name
+        relationship = relationships.get(rid) if rid else None
+        if relationship is None:
+            missing.append((name, 'unknown relationship ' + rid if rid else 'missing r:id'))
+            continue
+        rel_type = relationship.get('Type', '')
+        kind = _checked_sheet_kind(name, relationship) if raise_on_missing else _INSPECT_SHEET_KINDS.get(rel_type)
+        if not raise_on_missing and not rel_type.endswith('/worksheet'):
+            continue
+        if relationship.get('TargetMode', '').strip().lower() == 'external':
+            if raise_on_missing:
+                raise CompatibilityError('sheet {!r} has an external relationship ({}): {!r}'.format(
+                    name, rid, relationship.get('Target')))
+            continue
+        raw_target = relationship.get('Target', '').strip().replace('\\', '/')
+        if raw_target.startswith('/'):
+            norm = posixpath.normpath(raw_target.lstrip('/'))
+        else:
+            norm = posixpath.normpath(posixpath.join(wb_dir, raw_target)) if wb_dir else posixpath.normpath(raw_target)
+        actual = by_lower.get(norm.lstrip('/').lower())
+        if not actual:
+            missing.append((name, norm))
+            continue
+        if kind != 'worksheet':
+            is_strict_sheet_part(archive, name, actual, kind)
+            continue
+        if raise_on_missing and actual in part_owners:
+            raise CompatibilityError('worksheets {!r} and {!r} share ZIP member {!r}'.format(part_owners[actual], name, actual))
+        part_owners[actual] = name
+        parts[name] = actual
+    if raise_on_missing and missing:
+        detail = ', '.join('{} ({})'.format(sheet_name, target_path) for sheet_name, target_path in missing)
+        raise CompatibilityError('missing worksheet XML part(s) in archive: {}'.format(detail))
+    return parts

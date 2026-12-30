@@ -95,7 +95,7 @@ def _scan_compatibility_target(source, request, scan_source, staging_parent=None
         return dict(status='incomplete', error=str(exc)), []
 
 
-def _handoff(result, *, scan_source=None, staging_parent=None):
+def _handoff(result, *, scan_source=None, staging_parent=None, prepared_scan=None):
     request = result.get('request', {})
     source = Path(result['source'])
     name = request.get('name') or source.stem
@@ -107,9 +107,12 @@ def _handoff(result, *, scan_source=None, staging_parent=None):
         if isinstance(data, dict) and data.get('extra'):
             compatibility.append(dict(stage=stage, extra=data['extra']))
     cleaned = {key: value for key, value in result.items() if key != 'local_snapshot'}
-    local_scan, local_risks = _scan_compatibility_target(
-        source, request, scan_source, staging_parent=staging_parent
-    )
+    if prepared_scan:
+        local_scan, local_risks = prepared_scan['local_scan'], prepared_scan['local_risks']
+    else:
+        local_scan, local_risks = _scan_compatibility_target(
+            source, request, scan_source, staging_parent=staging_parent
+        )
     compat_payload = dict(reports=compatibility, local_scan=local_scan)
     if local_risks:
         compat_payload['local_risks'] = local_risks
@@ -128,10 +131,25 @@ def _handoff(result, *, scan_source=None, staging_parent=None):
             '用户明确只要在线时不附本地，如实说明限制；仅本地、上传/分享受限或在线不可用时按原交付契约处理。'
             '不重复导入、不为双交额外导出或校验；仅当宿主未提供交付工具时才在正文返回真实URL/路径。'
         )
+    elif local_scan['status'] == 'complete':
+        action = (
+            '已导入但尚未交付；本次导入没有兼容提示（reports 与 local_risks 均为空），默认仅交付在线表格，不做额外在线回查。'
+            '若用户明确要求在线核验、已有具体异常或存在未在本地构建的对象，按涉及范围处理后再交付；'
+            '否则直接将 host_delivery.artifacts 交给宿主产物工具（如 present_files，参数以宿主为准）交付，'
+            'URL只填工具参数，回复正文只用产物名指代、不输出URL；'
+            '不要附带本地源文件或默认双交（source 仅为导入中间文件，不含后续在线修改）。'
+            '用户口语要求“生成/输出/构建 Excel”不等于要求本地文件，也不得以“含飞书支持的常规图表/活公式/方便离线查看”为由自行附带本地副本。'
+            '仅当用户明确要求下载/离线/打印文件，或确认存在飞书无法在线替代的实质性原生特性损失'
+            '（如原生敏感性Data Table、飞书无法在线重建的特殊图表）时，才追加本轮完整本地文件并说明差异，'
+            '不把固定结果或=常数当作模型仍可联动。'
+            '用户明确只要在线时不附本地，如实说明限制；仅本地、上传/分享受限或在线不可用时按原交付契约处理。'
+            '不重复导入、不为双交额外导出或校验；仅当宿主未提供交付工具时才在正文返回真实URL。'
+        )
     else:
         action = (
-            '已导入但尚未交付；本次导入无任何兼容告警（reports 与 local_risks 均为空），默认仅交付在线表格。'
-            '完成剩余在线操作后，只将 host_delivery.artifacts 交给宿主产物工具（如 present_files，参数以宿主为准），'
+            '已导入但尚未交付；当前非 .xlsx 源未执行本地归一化与兼容扫描（local_scan.status=not_applicable），'
+            '服务端导入无兼容告警，默认仅交付在线表格；若用户明确要求核验、已有具体异常或源表含复杂公式/格式，按涉及范围抽查处理后再将 '
+            'host_delivery.artifacts 交给宿主产物工具（如 present_files，参数以宿主为准）交付，'
             'URL只填工具参数，回复正文只用产物名指代、不输出URL；'
             '不要附带本地源文件或默认双交（source 仅为导入中间文件，不含后续在线修改）。'
             '用户口语要求“生成/输出/构建 Excel”不等于要求本地文件，也不得以“含飞书支持的常规图表/活公式/方便离线查看”为由自行附带本地副本。'
@@ -187,7 +205,7 @@ def _stage_verified_copy(source, expected_sha256, staging_parent):
         raise
 
 
-def _finish_import(result, receipt, lock, descriptor, *, already_persisted=False, scan_source=None):
+def _finish_import(result, receipt, lock, descriptor, *, already_persisted=False, scan_source=None, prepared_scan=None):
     result['action'] = '导入已完成；保留现有在线URL和原始回执，完成剩余操作后交付，不重复导入。'
     calculation = result.get('calculation')
     if isinstance(calculation, dict) and 'action' in calculation:
@@ -198,7 +216,7 @@ def _finish_import(result, receipt, lock, descriptor, *, already_persisted=False
         result['compatibility'] = dict(local_scan=dict(status='incomplete'))
         _lock_identity(lock, descriptor)
         _save(receipt, result)
-    completed = _handoff(result, scan_source=scan_source, staging_parent=receipt.parent)
+    completed = _handoff(result, scan_source=scan_source, staging_parent=receipt.parent, prepared_scan=prepared_scan)
     _lock_identity(lock, descriptor)
     try:
         _save(receipt, completed)
@@ -429,7 +447,7 @@ def publish(file, state, *, name=None, folder_token=None, read_ranges=None, time
             if any(selection.get('error_cells') for selection in calculated.get('ranges', [])):
                 return dict(result, status='calculation_errors',
                             action='所需范围含公式错误，尚未导入；处理 calculation 中已报告的错误。')
-        if _digest(source) != request['sha256']:
+        if read_ranges and _digest(source) != request['sha256']:
             return dict(result, status='source_changed', action='取值期间源文件变化，尚未导入；使用完成写入的源文件。')
         staged_dir = None
         import_filename = source.name
@@ -455,11 +473,13 @@ def publish(file, state, *, name=None, folder_token=None, read_ranges=None, time
                 return dict(result, status='source_changed',
                             action='准备导入期间源文件变化，尚未导入；使用完成写入的源文件。')
             upload_cwd = staged_dir
+            prepared_scan = {}
             if source.suffix.lower() == '.xlsx':
                 normalized_dir = staged_dir / 'normalized'
                 normalized_target = normalized_dir / source.name
                 try:
-                    normalized = normalize_for_online_import(raw_staged_file, target_path=normalized_target)
+                    normalized = normalize_for_online_import(raw_staged_file, target_path=normalized_target,
+                                                             compatibility=prepared_scan)
                 except CompatibilityError as exc:
                     if isinstance(exc, CompatibilityLimitError):
                         compat_action = (
@@ -529,7 +549,8 @@ def publish(file, state, *, name=None, folder_token=None, read_ranges=None, time
             result['status'] = _import_status(envelope, completed.returncode)
             if result['status'] == 'imported':
                 result['url'] = data['url']
-                return _finish_import(result, receipt, lock, descriptor, scan_source=raw_staged_file)
+                return _finish_import(result, receipt, lock, descriptor, scan_source=raw_staged_file,
+                                      prepared_scan=prepared_scan)
             elif result['status'] == 'import_pending':
                 result['action'] = '导入尚未完成；同一命令按原ticket和安全next_command续查一次，不重算或重导。'
             elif result['status'] == 'import_failed':

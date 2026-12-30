@@ -2,9 +2,10 @@
 from datetime import date, time, timedelta
 import re
 
+from openpyxl.cell.read_only import EMPTY_CELL, ReadOnlyCell
 from openpyxl.cell.text import Text
 from openpyxl.reader.excel import ExcelReader
-from openpyxl.utils.cell import get_column_letter, range_boundaries
+from openpyxl.utils.cell import coordinate_from_string, get_column_letter, range_boundaries
 from openpyxl.worksheet._reader import WorkSheetParser
 from openpyxl.xml.constants import SHARED_STRINGS, SHEET_MAIN_NS
 from openpyxl.xml.functions import iterparse
@@ -35,7 +36,8 @@ def parse_read_ranges(items):
 
 
 _OOXML_ESCAPE = re.compile(r'_x([0-9A-Fa-f]{4})_')
-_INLINE_STRING_TAG = '{' + SHEET_MAIN_NS + '}is'
+_TEXT_NS = '{' + SHEET_MAIN_NS + '}'
+_INLINE_STRING_TAG = _TEXT_NS + 'is'
 
 
 def _unescape_ooxml(value):
@@ -88,24 +90,50 @@ class _RangeReader(ExcelReader):
         part = self.package.find(SHARED_STRINGS)
         if part is None:
             return
+        rich_indices = self.shared_rich_text_indices
         with self.archive.open(part.PartName.lstrip('/')) as source:
-            for _, node in iterparse(source):
-                if node.tag == '{' + SHEET_MAIN_NS + '}si':
-                    self.shared_strings.append(_compact_text_entry(_extract_text_segments(node)))
-                    node.clear()
+            events = iterparse(source, events=('start', 'end'))
+            _, root = next(events)
+            for event, node in events:
+                if event != 'end' or node.tag != _TEXT_NS + 'si':
+                    continue
+                if rich_indices is not None and node.find(_TEXT_NS + 'r') is not None:
+                    rich_indices.add(len(self.shared_strings))
+                self.shared_strings.append(_compact_text_entry(_extract_text_segments(node)))
+                root.remove(node)
+
+
+def infer_worksheet_row(row, cell_tag, fallback):
+    for cell in row.iterfind(cell_tag):
+        address = cell.get('r')
+        if address:
+            return coordinate_from_string(address)[1]
+    return fallback
 
 
 class _RangeWorkSheetParser(WorkSheetParser):
+    def parse_row(self, row):
+        if row.get('r') is None:
+            inferred_row = infer_worksheet_row(row, _TEXT_NS + 'c', self.row_counter + 1)
+            row.set('r', str(inferred_row))
+        return super().parse_row(row)
+
     def parse_formula(self, element):
         formula = element.find('{' + SHEET_MAIN_NS + '}f')
         if formula is not None and formula.get('t') == 'dataTable' and formula.get('ref') is None:
             from openpyxl.worksheet.formula import DataTableFormula
             return DataTableFormula(ref=None, **formula.attrib)
+        if formula is not None and formula.get('t') == 'shared' and not element.get('r'):
+            element.set('r', get_column_letter(self.col_counter) + str(self.row_counter))
         return super().parse_formula(element)
 
     def parse_cell(self, element):
         """Preserve raw OOXML text segments so decoding runs only on selected cells."""
         raw_type = element.get('t', 'n')
+        if raw_type == 's':
+            index = element.findtext(_TEXT_NS + 'v')
+            if index and (not index.strip().isdecimal() or len(index.strip()) > 10):
+                raise ValueError('invalid shared string index at {}'.format(element.get('r', '?')))
         cell = super().parse_cell(element)
         if self.data_only and raw_type == 'str':
             cached = element.find('{' + SHEET_MAIN_NS + '}v')
@@ -123,14 +151,102 @@ class _RangeWorkSheetParser(WorkSheetParser):
         return cell
 
 
-def load_range_workbook(path, data_only=True):
-    reader = _RangeReader(path, read_only=True, data_only=data_only, keep_links=False)
+class _InspectionReader(_RangeReader):
+    def __init__(self, path, data_only):
+        if __package__:
+            from ._xlsx_compat import ReadOnlyXmlArchive
+        else:
+            from _xlsx_compat import ReadOnlyXmlArchive
+
+        # ExcelReader normally opens an unrestricted ZipFile in its constructor.
+        self.archive = ReadOnlyXmlArchive(path)
+        self.valid_files = self.archive.namelist()
+        self.read_only = True
+        self.data_only = data_only
+        self.keep_vba = self.keep_links = self.rich_text = False
+        self.shared_strings = []
+
+    def read(self):
+        super().read()
+        # openpyxl exposes dialog and macro sheets as ordinary worksheets.
+        # Remove them after local defined names have been bound in workbook order.
+        non_grid = {sheet.name for sheet, rel in self.parser.find_sheets()
+                    if rel.Type.endswith(('/dialogsheet', '/xlMacrosheet', '/xlIntlMacrosheet'))}
+        for ws in self.wb.worksheets:
+            if ws.title in non_grid:
+                self.wb.remove(ws)
+
+    def read_chartsheet(self, sheet, rel):
+        # Keep sheet order for scoped names without loading chart drawings.
+        from openpyxl.chartsheet.chartsheet import Chartsheet
+        self.wb._add_sheet(Chartsheet(parent=self.wb, title=sheet.name))
+
+
+def load_range_workbook(path, data_only=True, track_rich_text=False, inspection=False):
+    reader = (_InspectionReader(path, data_only) if inspection else
+              _RangeReader(path, read_only=True, data_only=data_only, keep_links=False))
+    reader.shared_rich_text_indices = set() if track_rich_text else None
     try:
         reader.read()
     except Exception:
         reader.archive.close()
         raise
+    if track_rich_text:
+        reader.wb._shared_rich_text_indices = reader.shared_rich_text_indices
     return reader.wb
+
+
+def _inspection_rows(parser):
+    """Parse cell rows only. Optional merge/drawing metadata is inspected separately."""
+    sheet_data = None
+    for event, node in iterparse(parser.source, events=('start', 'end')):
+        if event == 'start':
+            if node.tag == _TEXT_NS + 'sheetData':
+                sheet_data = node
+        elif node is sheet_data:
+            break
+        elif sheet_data is None:
+            node.clear()
+        elif node.tag == _TEXT_NS + 'row':
+            row = parser.parse_row(node)
+            sheet_data.remove(node)
+            yield row
+
+
+def iter_inspection_cells(worksheet, min_row=1, max_row=None, min_col=1, max_col=None):
+    """Yield read-only cells with decoded text, retaining types and coordinates for inspection."""
+    workbook = worksheet.parent
+    empty_row = (EMPTY_CELL,) * (max_col - min_col + 1) if max_col is not None else ()
+    next_row = min_row
+    with worksheet._get_source() as source:
+        parser = _RangeWorkSheetParser(source, worksheet._shared_strings, data_only=workbook.data_only,
+                                       epoch=workbook.epoch, date_formats=workbook._date_formats,
+                                       timedelta_formats=workbook._timedelta_formats)
+        for row, cells in _inspection_rows(parser):
+            if row < next_row:
+                continue
+            gap_end = min(row, max_row + 1) if max_row is not None else row
+            for _ in range(next_row, gap_end):
+                yield empty_row
+            if max_row is not None and row > max_row:
+                break
+            for cell in cells:
+                value = cell['value']
+                column = cell['column']
+                if isinstance(value, _RawTextSegments) and column >= min_col and (max_col is None or column <= max_col):
+                    cell['value'] = value.decode()
+            if max_col is None:
+                # Summaries and searches need coordinates, not padding up to XFD.
+                yield sorted((ReadOnlyCell(worksheet, **cell) for cell in cells
+                              if cell['column'] >= min_col and cell['value'] is not None),
+                             key=lambda cell: cell.column)
+            else:
+                yield worksheet._get_row(cells, min_col, max_col)
+            next_row = row + 1
+
+
+def is_typed_error(data_type, value):
+    return data_type == 'e' and value not in (None, '')
 
 
 def _value(cell):
@@ -153,7 +269,7 @@ def _store_requested_cell(result, cell, destinations):
     coordinate = get_column_letter(cell['column']) + str(cell['row'])
     for index, target_row, target_column in destinations:
         result[index]['values'][target_row][target_column] = value
-        if cell['data_type'] == 'e' and cell['value'] is not None:
+        if is_typed_error(cell['data_type'], cell['value']):
             result[index]['error_cells'].append(dict(cell=coordinate, value=cell['value']))
 
 

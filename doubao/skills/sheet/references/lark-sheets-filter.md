@@ -25,63 +25,42 @@
 - **”调整筛选逻辑”要先读旧配置**：用户说”调整筛选”时，先读取现有筛选器的完整配置，理解当前规则后再修改，不要从零创建
 - **筛选不支持正则表达式**：飞书表格筛选器不支持正则表达式，传入正则会当成普通文本处理。
 
-## Shortcuts
-
-| Shortcut | Risk | 分组 |
-| --- | --- | --- |
-| `+filter-list` | read | 对象 |
-| `+filter-create` | write | 对象 |
-| `+filter-update` | write | 对象 |
-| `+filter-delete` | high-risk-write | 对象 |
-
 ## Flags
 
-### `+filter-list`
-
-_公共四件套 · 系统：`--dry-run`_
-
-_仅含公共 / 系统 flag。_
+### `+filter-list` — _仅公共四件套（无专有 flag）_
 
 ### `+filter-create`
-
-_公共四件套 · 系统：`--dry-run`_
 
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `--range` | string | required | 筛选范围（A1 表示法，含表头行，如 `A1:F1000`）；不要重复写入 `--properties` 中的 range 字段 |
-| `--properties` | string + File + Stdin（复合 JSON） | optional | 筛选规则 JSON：`rules`（列级筛选规则数组）+ `filtered_columns?`（激活列索引提示）。`--properties` 整体可选——传它时 `rules` 不可为空；不传则只在 `--range` 上建立空筛选器（无列条件）。`range` 是独立 flag（不要再放此 JSON 里） |
+| `--properties` | json(@/-) | optional | 筛选规则 JSON：`rules`（列级筛选规则数组）+ `filtered_columns?`（激活列索引提示）。`--properties` 整体可选——传它时 `rules` 不可为空；不传则只在 `--range` 上建立空筛选器（无列条件）。`range` 是独立 flag（不要再放此 JSON 里） |
 
 ### `+filter-update`
 
-_公共四件套 · 系统：`--dry-run`_
-
 | Flag | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `--properties` | string + File + Stdin（复合 JSON） | required | 筛选规则 JSON，含 `rules` 和 `filtered_columns?`；update 是整组覆盖式（传空 `rules: []` 清空）。`range` 已拎为独立 flag |
+| `--properties` | json(@/-) | required | 筛选规则 JSON，含 `rules` 和 `filtered_columns?`；update 是整组覆盖式（传空 `rules: []` 清空）。`range` 已拎为独立 flag |
 | `--range` | string | required | 筛选作用的单元格范围（A1 表示法，如 `A1:F1000`）；优先级高于 `--properties` 中同名字段 |
 
-### `+filter-delete`
-
-_公共四件套 · 系统：`--yes`、`--dry-run`_
-
-_仅含公共 / 系统 flag。_
+### `+filter-delete`（high-risk） — _仅公共四件套（无专有 flag）_
 
 ## Schemas
 
-> 复合 JSON flag 字段速查（只列顶层 + 一层嵌套）。深层结构看下方 `## Examples`，或用 `--print-schema` 读完整 JSON Schema（用法见 SKILL.md「公共 flag 速查」与「Agent 使用提示」）。
+> 顶层字段速查；深层见示例或 `--print-schema`。
 
 ### `+filter-create` `--properties` / `+filter-update` `--properties`
 
 _创建/更新的筛选器属性_
 
 **顶层字段**：
-- `range` (string) — 筛选对象作用的单元格范围（A1 表示法） — ⚠️ 已拎为独立 flag `--range`，请勿在此 JSON 内重复填写（同名以独立 flag 为准）
+- `range` (string) — 筛选对象作用的单元格范围（A1 表示法） — ⚠️ 已独立为 `--range`，勿重复填
 - `rules` (array<object>) — 列级筛选规则列表，每一项对应一个具体列的筛选条件 each: { column_index: string, conditions: array<oneOf>, filtered_rows?: array<number> }
 - `filtered_columns` (array<string>?) — 可选
 
 ## Examples
 
-公共四件套：所有 shortcut 顶部排列 `--url` / `--spreadsheet-token` / `--sheet-id` / `--sheet-name`（XOR）。`filter_id` 等同于 `sheet_id`（每个工作表至多一个筛选器）。
+`filter_id` 等同于 `sheet_id`（每个工作表至多一个筛选器）。
 
 ### `+filter-list`
 
@@ -121,9 +100,8 @@ lark-cli sheets +filter-create --url "..." --sheet-id "$SID" \
 lark-cli sheets +filter-delete --url "..." --sheet-id "$SID" --yes
 ```
 
-### Validate / DryRun / Execute 约束
+### 校验约束
 
-- `Validate`：XOR 公共四件套；`+filter-create` 校验 `--range` 至少 2 行（表头 + 至少 1 行数据）；`+filter-update` 必须先 `+filter-list` 确认目标存在；`+filter-delete` 强制 `--yes` 或 `--dry-run`。
-- `DryRun`：输出"将要 POST/PATCH/DELETE 的 filter 请求模板"。
+- `+filter-create` 的 `--range` 至少 2 行（表头 + ≥1 行数据）；`+filter-update` 须先 `+filter-list` 确认筛选器存在。
 
-===== 全文完（共 129 行）=====
+===== 全文完（共 107 行）=====

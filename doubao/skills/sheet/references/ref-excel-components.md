@@ -9,7 +9,7 @@
 ```python
 from scripts.excel_book import Book, Col
 
-book = Book(theme="湖蓝珊瑚")  # 按 ref-excel-visual-standards 第 4 节选主题
+book = Book(theme="湖蓝珊瑚")  # 预设见 ref-excel-visual-standards「配色与主题」
 records = book.table(
     "明细",
     [

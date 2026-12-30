@@ -23,7 +23,7 @@
 
 ## 任务导航
 
-- 明确 AppMode、应用页面／组件或给出 `/app/`、`app_token` 时，由 [AppMode](app-mode.md#任务分流) 组织应用交付；本页只承接确需新建或修改的 Base 数据依赖。App 角色在 `+app-create` 成功后交 [App 权限](app-permission.md)，不用普通 Base 权限替代。
+- 明确 AppMode、应用页面／组件或给出已确认的 BaseApp 链接、`app_token` 时，由 [AppMode](app-mode.md#任务分流) 组织应用交付；本页只承接确需新建或修改的 Base 数据依赖。App 角色在 `+app-create` 成功后交 [App 权限](app-permission.md)，不用普通 Base 权限替代。
 
 - 本轮产生新 Base（创建、复制、模板、导入）都先读本页，即使已点明表名和字段；类别下限和保真例外按 [Base 交付类别](base.md#新-base-的交付类别)。
 - 已有 Base 的多模块搭建由本页编排；目的模糊或要完整可用系统时，按下方模块选择补齐。

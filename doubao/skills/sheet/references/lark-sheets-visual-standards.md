@@ -85,7 +85,7 @@
 - 优先沿用原表色板与明暗层级（见「继承原表风格」），新增区域不凭空换色，确保视觉连续。
 - 用户未指定分类配色时，同一工作簿的实际、预测/假设和预算数据沿用同一主题，通过标题、表头或说明文字区分。
 - 新建通用表优先采用用户指定的配色或品牌色，再按用途、读者和内容气质选择主色与中性色。主色突出重点，状态色按异常、预警、成功等业务含义使用。手写 CLI 样式与组件使用相同颜色角色。专业财务报表按财务主题处理。
-- **默认仅限从零新建表**：在线直建新工作簿或全新空白子表时，用 `scripts/lark_theme_styles.py` 生成取色和版式（已有表仅在用户明确要求调整样式/版式时按需参考），它和 Excel 引擎的 `Book` 组件同源，在线直建的表和本地构建导入的表长得一样。主题按 `references/ref-excel-visual-standards.md` 第 4 节的预设表选（高考、节庆等需要鲜明色相时用 `--primary "#C83E3B"` 这类主色），同一工作簿各子表用同一主题：
+- **默认仅限从零新建表**：在线直建新工作簿或全新空白子表时，用 `scripts/lark_theme_styles.py` 生成取色和版式（已有表仅在用户明确要求调整样式/版式时按需参考），它和 Excel 引擎的 `Book` 组件同源，在线直建的表和本地构建导入的表长得一样。主题按 `references/ref-excel-visual-standards.md`「配色与主题」选（高考、节庆等需要鲜明色相时用 `--primary "#C83E3B"` 这类主色），同一工作簿各子表用同一主题：
 
   ```bash
   python3 scripts/lark_theme_styles.py --theme 湖蓝珊瑚            # 只要颜色角色
@@ -97,23 +97,12 @@
 - 页面背景和卡面使用当前明暗模式的颜色角色。图表用同一主题的系列色区分独立类别，用有序深浅表达强弱。
 - 新建多子表工作簿时，可按总览、明细、参数等用途，选用当前主题色设置子表标签颜色，便于定位（用法见 `references/lark-sheets-workbook.md` 的 `+sheet-set-tab-color`）。
 
-### 6. 图表展示
+### 6. 图表展示与防重叠
 
-- 遵循用户指令选择图表类型，或匹配用户意图（饼图 → 占比，折线图 → 趋势）。
-- 包含必要元素：标题、坐标轴标题、多系列图例；折线图及组合图中的折线系列默认关闭整系列的逐点标签，仅用户明确要求时开启；末点、峰值、关键点等单点标签可按展示需要单独设置；其他基础图先按开启数值标签运行尺寸建议器并默认展示，密集时依次采用建议尺寸、稀疏标签、Top-N 或拆图；目标线等常量系列不显示逐点重复标签。
-- Y 轴显示范围默认交给图表引擎，不按数据源单列的最小值 / 最大值主动设限；组合图先比较系列单位和量级，把会被压扁的系列放到右轴。
-- 饼图默认将图例放在底部；尺寸建议器保持相对固定的饼区，主要按最长标签增加两侧留白。类别过多或数值高度偏斜时优先 Top-N 或条形图，避免靠无限加宽解决。
-- 创建前运行 `scripts/lark_chart_size_advisor.py`，使用其 `create_flags`；若提示仅放大无法解决，则改用条形图、Top-N 或拆图。
-- 新建图表且用户未指定配色时，省略 `--colors` / `--color-palette`，使用 tool 默认色板；已有图未要求改色时保留原配色。用户明确指定配色或要求复刻原图时才覆盖，同一指标跨图保持同色。分类色过多时优先精简数据。
-- **图表放置防重叠**：新增图表前须计算放置区域，避免与已有图表重叠。具体步骤：
-  1. 调用 `+chart-list` 获取当前工作表所有已有图表的 `position`（锚点单元格：`col` 是列字母如 "A"/"B"、`row` 是 0-based 行索引，首行 = 0，与 `+chart-create-basic` 的 `position.row` 一致；以 `+chart-list` 实际返回字段为准）、`offset`（锚点内偏移：`row_offset`、`col_offset`，单位像素）以及 `size`（`width`、`height`，单位像素）。
-  2. 获取工作表的行高和列宽信息（像素）。
-  3. 根据每个图表的锚点 `position.row`/`position.col` + 偏移 `offset.row_offset`/`offset.col_offset` + 尺寸 `size.width`/`size.height`，结合行高列宽，计算出每个已有图表覆盖的像素矩形区域 `(x_min, y_min, x_max, y_max)`。
-  4. 为新图表选定大小后，候选放置位置应避开所有已有矩形区域；若存在重叠则向下或向右偏移，直至找到无冲突位置。
-  5. 若工作表已无足够空间，优先向下方空白区域放置，保持图表间至少 1 行或 1 列的间距。
+- 选型、标题/轴/图例/标签策略、双轴、饼图布局、配色及创建前必跑 `scripts/lark_chart_size_advisor.py`（消费 `create_flags`）统一见 `references/lark-sheets-chart.md`。
+- **图表放置防重叠**：用仍有效的图表清单（缺失时调 `+chart-list`）中 `details.position`（`col` 列字母、`row` 0-based）、`details.offset`（`row_offset`/`col_offset` px）与 `details.size`（`width`/`height` px），结合行高列宽算每个已有图的像素矩形 `(x_min, y_min, x_max, y_max)`，新图落点避开全部已有矩形并留至少 1 行或 1 列间距（空间不足优先放下方空白区域）。
 
-> 飞书表格中颜色需带 `#` 前缀（如 `#0070C0`），与 openpyxl 的无前缀写法不同。
-> 具体工具调用参数格式，请读取对应工具 skill（`references/lark-sheets-write-cells.md`、`references/lark-sheets-conditional-format.md`、`references/lark-sheets-range-operations.md` 等）。
+> 飞书表格中颜色需带 `#` 前缀（如 `#0070C0`），与 openpyxl 的无前缀写法不同；工具参数格式见对应工具 reference。
 
 ---
 
@@ -166,67 +155,18 @@
 
 > 具体继承哪些字段、怎么采样与写入（`+cells-get` 读源行 `cell_styles` + `border_styles`、`+sheet-info --include row_heights,merges` 读行高合并、带齐 6 类样式写入）见 `references/lark-sheets-write-cells.md` 的「新增列 / 新增行的样式继承」章节——`border_styles` 四边易遗漏，以那里为准。
 
-#### 2B. 基于模板区域的修改（copy 保留所有格式）
+#### 2B. 基于模板区域的修改（三步分层法）
 
-**核心思路：三步分层法**
+1. **铺格式**：`+range-copy --paste-type formats` 复制模板全部格式（样式/边框/数字格式/验证），保留目标值/公式；若需连带平移公式则改用 `+range-fill --series-type copy`（`auto`/`linear`/`date` 会自动递增序列）。
+2. **填内容**：`+cells-set` 仅传值/公式（省略 `cell_styles`，默认覆盖原值）。
+3. **按需补齐**：仅对确有缺口的区域用 `+rows-resize --heights` / `+cols-resize --widths` 一次设足（已适配不重设）；copy/fill 不复制合并与条件格式范围，须按需补 `+cells-merge` 与 `+cond-format-update`。
 
-```
-Step 1 — 格式铺开：`+range-copy --paste-type formats`
-  └── 将模板行/区域的 **全部格式**（样式、边框、数字格式、数据验证等）复制到目标区域
-  └── 即"格式刷"——只复制格式，目标值/公式保留
-  └── 若需连带公式平移填充（如公式列结构一致），改用 `+range-fill --series-type copy`
-
-Step 2 — 内容覆写：`+cells-set`（仅传 value/formula，不传任何样式）
-  └── 将每行实际数据写入，cell_styles 全部省略，因为格式已在 Step 1 中就位
-
-Step 3 — 按需补齐：确有尺寸缺口时，用 `+rows-resize --heights` / `+cols-resize --widths` 一次设置，已适配的不重设
-  └── 合并单元格、条件格式范围等仅按本次新增内容和授权范围处理
-```
-
-**关键注意事项：**
-- Step 1 用 `+range-copy --paste-type formats` 时只铺格式、不动值/公式，Step 2 再用 `+cells-set` 写值即可（`+cells-set` 默认覆盖，无需额外 flag）；若 Step 1 用 `--paste-type all` 连带复制了值/公式，Step 2 写入同样会覆盖（默认行为）
-- `+range-fill --series-type auto`（或 `linear`/`date`）会自动递增数字序列（1→2→3）和日期序列，`+range-fill --series-type copy` 则原样复制值但公式引用会自动平移
-- 如果模板区域存在合并单元格，copy/fill 不会复制合并状态，必须在 Step 3 中用 `+cells-merge` 补全
-- 如果模板区域有条件格式，需要在 Step 3 中通过 `+cond-format-update` 扩展 ranges
-
-**场景：纯"格式刷"（用户说"把 A 列样式应用到 B 列"、"格式复制过去"、"只刷格式不改数据"）**
-
-单步即可，无需三步分层：调用 `+range-copy --paste-type formats`，`--source-range` 为样式来源、`--target-range` 为目标起点。参数细节见 `references/lark-sheets-range-operations.md`。
+**纯“格式刷”**（把 A 列样式应用到 B 列、不改数据）：单步 `+range-copy --paste-type formats --source-range ... --target-range ...`（见 `references/lark-sheets-range-operations.md`）。
 
 ### 场景三：已有区域格式美化
 
-> 适用情况：对已存在数据的区域进行格式美化（不改变数据内容），重点处理表头、汇总行等特殊行的识别与格式设置，需特别注意合并单元格的安全操作。
 > ⚠️ **既有表红线**：除非用户明确要求调整对应样式或版式，否则本场景**禁止调用** `scripts/lark_theme_styles.py`，**禁止**新增 A 列留白、插入或合并第 2–3 行页头、改动原表数据起点与已有合并区域，也**禁止**顺手执行 `+sheet-hide-gridline`；用户明确要求美化已有表时，仅在原表位置按指定范围调整样式，未经要求不改版式与合并结构。
+1. **探查**：`+workbook-info` 查表清单与尺寸 → `+sheet-info --include merges` 查冻结与合并区 → `+cells-get --include style` 采样首末几行，确定表头行、数据起止行、汇总行与合并区地图。
+2. **执行**：如需改动合并范围先 `unmerge` 再 `merge`（原合并范围不变直接设样式，不为新增列扩并原区；合并区样式只写左上角）；随后一次性用 `+styles-put` 设置表头/数据/汇总样式与必要列宽行高（合并安全规则详见 `references/lark-sheets-range-operations.md`）。
 
-#### 整体操作流程
-
-```
-1. 探查阶段
-   ├── `+workbook-info` → 获取子表列表、行列数
-   ├── `+sheet-info --include merges` → 获取冻结位置与合并区域
-   ├── `+cells-get`（前几行 + 末尾几行，`--include style`）→ 采样表头/数据区/汇总行样式
-   └── 分析结果 → 建立区域地图（表头行号、数据起止行号、汇总行号、合并区域列表）
-
-2. 规划阶段
-   ├── 判断表头行：通常第 1 行或前 2 行，特征为加粗/背景色/合并/居中
-   ├── 判断汇总行：通常最后 1~2 行，特征为加粗/SUM/AVERAGE 公式/更深背景色
-   ├── 判断合并区域：从 `+cells-get` 返回中识别（多个单元格同值且样式相同通常暗示合并）
-   └── 制定美化方案：按区域分别设置样式
-
-3. 执行阶段（按顺序）
-   ├── 先处理合并单元格（如需取消合并再重新合并，必须先 unmerge 再 merge）
-   ├── 设置表头样式
-   ├── 设置数据区域样式
-   ├── 设置汇总行样式
-   └── 调整列宽行高
-```
-
-#### 美化中的合并单元格要点
-
-- 编辑前先识别已有合并区域（见探查阶段），避免破坏原有语义分区。
-- 美化表头 / 分组标题时，原合并范围不变就直接设置样式；仅改变合并范围时才先 `unmerge` → 调整 → 再 `merge`，不为新增结果列扩并原区。
-- 合并区域样式只写左上角，不要对合并内的其他单元格重复写入样式。
-
-> 合并单元格完整的安全操作规则（含数据保护、样式占位等 5 条）见 `references/lark-sheets-range-operations.md` 的 `+cells-merge` / `+cells-unmerge` 章节。
-
-===== 全文完（共 232 行）=====
+===== 全文完（共 172 行）=====

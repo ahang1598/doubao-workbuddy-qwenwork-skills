@@ -4,8 +4,9 @@
 python3 scripts/im_messages_to_text.py messages.json -o today_msgs.txt
 lark-cli im +chat-messages-list --chat-id oc_xxx --format json | python3 scripts/im_messages_to_text.py
 
-输入只能是 lark-cli 输出的原始 JSON（.json 文件或标准输入）；不要把 -o 生成的
-.txt、表格/Markdown 预览或混入 `Exit code` 前缀的工具落盘文件再传进来。
+输入为完整 JSON 或 NDJSON（文件或标准输入）。可直接传入带 Exit code 0、
+citation 或 reactions 已知告警的完整 Bash_*.txt。勿传截断预览、表格、
+Markdown 或 -o 生成的逐行文本。
 
 默认按北京时间升序，保留同一时间的输入顺序。正文保留 CLI 已渲染的标签，
 换行合并为空格。仅解析输入中已有的消息，不追查下一页、联系人或附件。
@@ -20,6 +21,10 @@ import sys
 TZ = dt.timezone(dt.timedelta(hours=8))
 BREAKS = re.compile(r"(?:[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]+[ \t]*)+")
 AT_KEY = re.compile(r"@_user_\d+|@_all\b")
+TOOL_WARNINGS = {
+    "warning: citation meta report failed": "引用元数据上报失败，请核对原响应中的 citations。",
+    "warning: reactions_partial_failed": "部分消息的表情获取失败，表情数据可能不完整。",
+}
 
 
 def compact(value):
@@ -170,26 +175,57 @@ def unpack(obj, warnings):
     raise ValueError("无法识别消息结构，请提供含 create_time 的消息或 messages / items 列表")
 
 
+def unwrap_output(text, warnings):
+    """只移除首尾的已知独立行。告警本身可能带 JSON，不能按第一个花括号切割。"""
+    def is_wrapper(raw):
+        value = raw.strip(" \t\r\ufeff")
+        if not value:
+            return True
+        status = re.fullmatch(r"Exit code (-?[0-9]+)", value)
+        if status:
+            if status[1] != "0":
+                raise ValueError(f"上游命令失败（{value}），请检查 stderr")
+            return True
+        for label, notice in TOOL_WARNINGS.items():
+            if value == label or value.startswith(label + ":"):
+                warnings.add(notice)
+                return True
+        return False
+
+    # 只检查边界行，避免把 --page-all 的整个响应拆成行。
+    start, end = 0, len(text)
+    while start < end:
+        stop = text.find("\n", start)
+        if stop < 0:
+            stop = end
+        if not is_wrapper(text[start:stop]):
+            break
+        start = stop + 1
+    while start < end:
+        last = text.rfind("\n", start, end)
+        if last < 0 or not is_wrapper(text[last + 1:end]):
+            break
+        end = last
+    if start >= end:
+        raise ValueError("未找到消息 JSON，请检查上游命令是否成功")
+    return text[start:end].strip("\ufeff \t\r")
+
+
 def records(text, warnings):
-    text = text.lstrip("\ufeff")
-    if not text.strip():
-        raise ValueError("输入为空，请检查上游命令是否成功")
-    if not text.lstrip().startswith(("{", "[")):
-        head = text.strip().splitlines()[0][:120]
+    text = unwrap_output(text, warnings)
+    if not text.startswith(("{", "[")):
         raise ValueError(
-            "输入不是 lark-cli 输出的 JSON（开头：%s）。请勿传入转换后的 .txt、"
-            "表格/Markdown 预览，或混入 `Exit code`、日志前缀的工具落盘文件；"
-            "请用 `lark-cli ... --format json > messages.json` 只重定向标准输出，"
-            "或通过管道直接传入。" % head
+            "输入含未知前缀或不是消息 JSON。请用 `lark-cli ... --format json > messages.json` "
+            "保存完整 stdout，勿传表格、Markdown 预览或已转换的逐行文本。"
         )
     try:
         doc = json.loads(text)
     except json.JSONDecodeError as exc:
         if exc.msg != "Extra data":
             raise ValueError(
-                "JSON 解析失败（%s，位置 %s），常见原因是文件混入了 Exit code/日志前缀、"
+                "JSON 解析失败（%s，位置 %s），常见原因是混入未知日志、"
                 "未转义控制字符或内容被截断。请重新用 `--format json > messages.json` "
-                "生成完整 JSON，不要把 .txt 或工具预览文本作为输入。" % (exc.msg, exc.pos)
+                "生成完整 JSON，不要把逐行文本或截断预览作为输入。" % (exc.msg, exc.pos)
             ) from exc
         for n, raw in enumerate(text.split("\n"), 1):
             if raw.strip():
@@ -249,12 +285,6 @@ def main():
     try:
         if src and dst and dst.exists() and src.samefile(dst):
             raise ValueError("输出路径不能与输入文件相同")
-        if src is not None and src.suffix.lower() == ".txt":
-            raise ValueError(
-                f"{src} 是 .txt 文本，不是 JSON。本脚本只接受 lark-cli 的原始 JSON"
-                "（通常为 .json）或标准输入；-o 生成的 .txt 是输出，不能再作为输入。"
-                "请用 `lark-cli ... --format json > messages.json` 重新拉取。"
-            )
         data = src.read_bytes() if src else sys.stdin.buffer.read()
         result, warnings = render(data.decode("utf-8"), args.order, args.include_replies, args.with_id)
         result = result.encode("utf-8")

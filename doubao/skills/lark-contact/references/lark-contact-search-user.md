@@ -22,6 +22,8 @@
 | `--has-enterprise-email` | 仅搜有企业邮箱的 |
 | `--exclude-external-users` | 仅搜同租户(排除外部联系人) |
 | `--left-organization` | 仅搜已离职的 |
+| `--only-agent` | 仅搜数字员工(Agent Employee);与 `--exclude-agent` 互斥 |
+| `--exclude-agent` | 排除数字员工(仅搜真人);租户开启 AE 时默认包含数字员工;与 `--only-agent` 互斥 |
 | `--lang <locale>` | 覆盖 `localized_name` 的语种(如 `zh_cn` / `en_us` / `ja_jp`) |
 | `--page-size <n>` | 单页大小 1-30,默认 20 |
 
@@ -45,6 +47,12 @@ lark-cli contact +search-user --query "王" --exclude-external-users --has-enter
 
 # filter-only 枚举:列出所有"聊过天的离职同事"(无关键词)
 lark-cli contact +search-user --has-chatted --left-organization
+
+# 仅搜数字员工(Agent Employee)
+lark-cli contact +search-user --query "助手" --only-agent
+
+# 排除数字员工,仅搜真人同事
+lark-cli contact +search-user --query "张三" --exclude-agent
 ```
 
 ## 批量并行查询 (fanout)

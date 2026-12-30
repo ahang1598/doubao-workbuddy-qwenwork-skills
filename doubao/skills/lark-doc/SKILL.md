@@ -1,6 +1,6 @@
 ---
 name: lark-doc
-description: 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改以及操作思维笔记，使用此技能。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档
+description: 飞书/豆包在线文档（`/docx`、`/wiki`）的阅读、新建和修改，可多人协同编辑。不处理 Office Word(.docx)、PDF文件；创建文档副本走 drive；`/page/{token}` 为妙搭应用，非飞书云文档
 metadata:
   version: v9
   requires:
@@ -9,6 +9,22 @@ metadata:
 ---
 
 # lark-doc
+
+## skill 边界
+
+- 典型应该使用本 skill 的情况：读取、编辑或生成飞书/豆包云文档，读取云文档及其评论
+
+- 典型不应该使用本 skill 的情况：
+  - 读取、生成和编辑 Word 文件应使用 [`word`](../word/SKILL.md) skill
+  - 以下场景应使用 [`lark-drive`](../lark-drive/SKILL.md) skill:
+    - 要求把一个飞书/豆包在线文档导出为 Word 文件
+    - 添加、分页查看、回复评论或增删 reaction；读取文档评论先用 `docs +fetch`，仅当返回的评论信息无法满足需求时再用 `lark-drive` 补查。
+    - 给定一个 Word 文件要求上传为在线文档
+    - 找文档、导入导出、云空间文件上传 / 下载 / 权限管理
+    - 复制文档、创建副本或另存为副本时，按其指引使用 `drive +copy`
+  - 写作类场景，若用户未明确指定出飞书/豆包云文档，也未指出需要协同编辑，则默认都使用 `word` skill 交付 word 产物，例如公文、简历、分析报告、行业研究报告等都应交付 word
+
+> ⚠️ 交付载体为在线文档的才应该使用本 skill，本 skill 可以与其他 skill 一起共同解决用户的问题。比如使用别的 skill/工具获取用户提供的非在线文档信息，再使用本 skill 的能力输出在线文档；或者使用本 skill 的能力先读取在线文档，然后交由别的 skill/工具完成后续的非在线文档产物交付。
 
 ## 权威经验
 
@@ -31,57 +47,15 @@ system reminder 中可能已经加载了文档内容，truncated 字段表示文
 
 
 
-## skill 边界
-
-明确本 skill 的适用边界，并非所有写作任务都适用于此 skill，对于不应使用本文能力的情况请选择更加合适的 skill
-
-- 典型应该使用本 skill 的情况：
-  - 明确要求交付的是飞书/豆包在线文档
-  - 明确给定的是飞书/豆包在线文档要求基于此编辑
-  - 读取在线云文档及其评论
-
-- 典型不应该使用本 skill 的情况：
-  - 应路由到 [`word`](../word/SKILL.md) Skill：
-    - 给定 PDF 文件要求转换为 Word 文件
-    - 用户明确要求交付 Word 文件
-    - 用户提供一份 Word 文件作为模板要求基于此进行 Word 写作
-    - 用户提供一份 Word 文件要求基于此进行修改编辑
-  - 应路由到 [`lark-drive`](../lark-drive/SKILL.md):
-    - 要求把一个飞书/豆包在线文档导出为 Word 文件
-    - 添加、分页查看、回复评论或增删 reaction；读取文档评论先用 `docs +fetch`，仅当返回的评论信息无法满足需求时再用 `lark-drive` 补查。
-    - 给定一个 Word 文件要求上传为在线文档
-    - 找文档、导入导出、云空间文件上传 / 下载 / 权限管理
-    - 复制文档、创建副本或另存为副本时，按其指引使用 `drive +copy`
-
-- 对于一个**写作类**任务，但用户没有明确告知交付载体时，应该遵循如下判断
-
-  | 体裁 | 典型场景 | 默认交付载体 |
-  |---|---|---|
-  | 学术教研与基础教育教学 | 学习计划、备考路径、复习讲义、试卷与讲评、教案、公开课、教学设计、课程材料、论文写作与指导 | Word |
-  | 党政公文和其他正式文书写作 | 党政机关、事业单位、基层党组织面向体系内或公共部门的正式文书；企业、社会组织等境内法人向党政部门、事业单位提交的正式文书及党建材料；个人向政府、基层村居或党组织提交的思想汇报、申请等材料 | Word |
-  | 事业单位/国有企业/人民团体组织内的职场文书 | 事业单位、人民团体、国有企业的总结、计划、汇报、方案、会议材料、制度、发言稿等非党建公文材料正式文书 | Word |
-  | 专业法律文书与商务协议 | 围绕具体案件、法律问题或权利义务关系的法律意见、律师函、催告、起诉、答辩、上诉、代理、辩护、仲裁及程序申请；采购、服务、合作、买卖、租赁、承揽、补充协议、履约约定 | Word |
-  | 专业领域文书 | 工程技术方案与医疗文书、财务与审计报告，以及其他需要适用于现行专业规则的文书 | Word |
-  | 媒体与传播 | 微信公众号推文、小红书图文笔记、邮件、短视频口播稿、短视频分镜脚本、平台标题、封面文案和标题库 | 在线文档 |
-  | 创意写作 | 网文、小说、故事、同人、剧本、互动叙事、故事大纲 | 在线文档 |
-  | 品牌营销 | 营销策划、品牌认知、产品上市、内容种草、活动战役、增长转化、客户经营、渠道动销与整合营销 | 在线文档 |
-  | 生活应用与攻略 | 旅行计划、旅行路书、城市或景点攻略、健身计划、减脂计划、生活指南 | 在线文档 |
-  | 分析报告与决策支持 | 基于表格、数据、调研材料、多个附件或可核验来源形成详细分析、研究、比较、诊断或建议 | 在线文档 |
-  | 市场化企业职场文书 | 民营、外资及一般商业组织的项目提案、工作总结、正式汇报、项目提案、岗位说明、培训材料、会议纪要（非政务党建类） | 在线文档 |
-  | 无法判断 | 没有明确载体要求，且无法匹配以上体裁 | Word |
-
-> ⚠️ 交付载体为在线文档的才应该使用本 skill，本 skill 可以与其他 skill 一起共同解决用户的问题。比如使用别的 skill/工具获取用户提供的非在线文档信息，再使用本 skill 的能力输出在线文档；或者使用本 skill 的能力先读取在线文档，然后交由别的 skill/工具完成后续的非在线文档产物交付。
-
 ## 在线文档场景与 Shortcut 路由
 
 - **CRITICAL：先判断场景，再读取该场景的参考文件；不要在任务开始时一次性读取全部参考文件。每个文件只在首次进入对应阶段时读取一次。**
 - 同一阶段需要读取多个文件时，将已确定需要且互不依赖的文件放在同一批次并发读取。文件路径或是否需要读取取决于前一步结果时，取得结果后再读。
 - 用户附件必须**逐一盘点**，完整提取结果可以落盘保存，只把当前任务需要的证据载入上下文。
 - **本地文件引用统一遵循文件访问权限：CWD 内优先使用 `@./相对路径`，其他目录使用 `@绝对路径`。XML 内的相对资源路径先查 CWD；仅文件不存在时再查源 XML 文件所在目录，同名文件以 CWD 为准。内联内容、stdin、在线文档没有源文件目录，不执行回退。**
-- **Windows 兼容性**：SystemPrompt 出现 `Computer OS: Windows` 或为 windows os 时遵循以下指令
-  - Bash 工具实际按 PowerShell 语法执行：每次 Bash 调用只执行一条外部命令；禁止使用 `&&` / `||` 串联命令，多步操作拆成多次 Bash 调用。禁止使用 PowerShell `Get-Content` 读取待传给 `lark-cli` 的本地文件，也不得通过变量或管道中转文件内容；
-  - 参数支持文件输入时，必须直接使用上述 `@file` 形式（`@` 前必须加双引号），避免文本解码或重编码导致内容损坏。常见问题：在 PowerShell 5.X 上，双引号会被直接移除，导致内容解码失败。
-  - 文件读写走工具本身或 Python**：不要用 `>` / `Out-File` / `Get-Content ... | cli --xxx -`，PowerShell 5 默认非 UTF-8、加 BOM、走 stdin 时非 ASCII 字节会被重编码。读写文件形式时使用统一编码，比如 utf-8
+- **使用 PowerShell 执行命令时**，为兼容 Windows PowerShell 5.x，每次调用只执行一条外部命令，避免用 `&&` 或 `||` 串联。
+  - 参数支持文件输入时，直接传入带双引号的 `@file`，如 `--content "@./draft.xml"`。
+  - 用文件工具或 Python 按 UTF-8 读写正文，避免通过 `Get-Content`、变量、管道、`>` 或 `Out-File` 中转导致引号丢失或中文乱码。
 - **身份：文档操作推荐显式指定 `--as user`。**
 
 ### 文档意图澄清
@@ -149,6 +123,7 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 |`--start-block-id`|否|`range` 的起点，或 `section` 的锚点（`section` 必填）|
 |`--end-block-id`|否|`range` 的终点；`-1` 表示读到末尾|
 |`--keyword`|否|`keyword` 模式的关键词；支持多级自动匹配和多分支 OR|
+|`--include-heading-path`|否|返回命中内容的标题路径，仅用于 `keyword` 的 XML 输出|
 |`--context-before`|否|返回命中项之前的顶层兄弟块数量（默认 `0`）|
 |`--context-after`|否|返回命中项之后的顶层兄弟块数量（默认 `0`）|
 |`--max-depth`|否|`outline` 表示标题层级上限；其它模式表示子树深度（默认 `-1`，不限）|
@@ -185,7 +160,7 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 
 |已知信息|首选方式|后续动作|
 |-|-|-|
-|具体术语、错误码或标识|`keyword`|上下文不足时，用返回的 `top-block-id` 再执行 `section` 或 `range`|
+|具体术语、错误码或标识|`keyword`|需要定位章节时加 `--include-heading-path`，可用标题的 `block-id` 执行 `section`|
 |章节或标题|`outline --max-depth 3`|获取标题 ID 后执行 `section`|
 |精确起止位置|`range`|按需调整端点或深度|
 |没有关键词，也不了解结构|`outline`|根据目录转入 `section` 或 `range`|
@@ -229,9 +204,9 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 
 ### 参数
 
-设置 `--scope` 后，`content` 外层是 `<fragment>`，并按需携带 `mode`、`requested-start`、`requested-end` 或 `keyword` 属性。其子节点有两种形式：
+设置 `--scope` 后，`content` 外层是 `<fragment>`，并按需携带 `mode`、`requested-start`、`requested-end` 或 `keyword` 属性。`keyword` 的 XML 结果按 `<segment>` 分段，启用标题路径后，段首可包含 `<heading-path>`。正文有两种形式：
 
-- **顶层块**：直接作为 `<fragment>` 的子节点，表示返回了完整块。
+- **顶层块**：直接返回完整块。
 - **`<excerpt top-block-id="..." parent-block-path="...">`**：表示只返回了容器或表格中的节选。
   - `top-block-id` 是节选所在的顶层块 ID。需要查看完整块时，可将它作为 `section` 或 `range` 的锚点重新读取。
   - `parent-block-path` 是从顶层块到节选内容直接父节点的 ID 路径，以 `/` 分隔；表格切片中即表格自身 ID。
@@ -248,6 +223,7 @@ lark-cli docs +fetch --doc Z1Fj...tnAc --scope section --start-block-id blkTitle
 |-|-|
 |`<img>`、`<source>`|有 `url` 时仅下载可信的公开 HTTPS URL：拒绝 userinfo 及解析到 private、loopback、link-local、multicast、unspecified 地址的 host，并逐次校验重定向；不满足时禁止请求。无 `url` 时提取 `token`，预览用 `docs +media-preview`，下载用 `docs +media-download`|
 |`<whiteboard>`|查看画板或导出静态图时用 `docs +media-download --type whiteboard` 获取缩略图|
+|`<cite file-type="docx-md">`|提取 `doc-id`，转到 [`lark-markdown`](../lark-markdown/SKILL.md) 处理文档链接或读取正文|
 |`<sheet>`、`<cite file-type="sheets">`|提取 `token` 和 `sheet-id`，转到 [`sheet`](../sheet/SKILL.md)|
 |`<bitable>`、`<cite file-type="bitable">`|提取 `token` 和 `table-id`，转到 [`lark-base`](../lark-base/SKILL.md)|
 |`<vc-transcribe-tab>`|提取 `vc-node-id`，使用 [`lark-meeting`](../lark-meeting/SKILL.md) 的 `note +detail`|

@@ -24,7 +24,7 @@ lark-cli task +tasklist-search --query "Q2" --create-time "-30d,+0d"
 |-----------|----------|-------------|
 | `--query <string>` | No | Search keyword. If omitted, at least one filter must be provided. |
 | `--creator <ids>` | No | Creator open_ids, comma-separated. |
-| `--create-time <range>` | No | Creation time range in `start,end` form. Each side supports ISO/date/relative/ms input. |
+| `--create-time <range>` | No | Creation time range in `start,end` form. Each side supports ISO/date/relative/s input. |
 | `--page-token <string>` | No | Page token for pagination. |
 | `--page-all` | No | Automatically paginate through all pages (max 40). |
 | `--page-limit <int>` | No | Max page limit (default 20). |

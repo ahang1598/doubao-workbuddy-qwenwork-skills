@@ -352,7 +352,8 @@ class OutputReuse:
                                 'LANG', 'LANGUAGE', 'LC_ALL', 'LC_NUMERIC', 'LC_TIME', 'LC_CTYPE',
                                 'LC_COLLATE', 'LC_MONETARY', 'TZ')},
                             implementation={n:digest_file(scripts/n) for n in (
-                                '_lo_reuse.py', 'excel_lo_runtime.py', 'excel_lo_convert.py', 'excel_recalculate.py')})
+                                '_lo_reuse.py', 'excel_lo_runtime.py', 'excel_lo_convert.py', 'excel_recalculate.py',
+                                '_excel_ranges.py', '_xlsx_compat.py')})
             if managed:
                 identity = {name: value for name, value in self.key.items() if name != 'output'}
                 suffix = hashlib.sha256(json.dumps(identity, sort_keys=True).encode('utf-8')).hexdigest()
@@ -462,7 +463,7 @@ class OutputReuse:
             pass  # Reuse metadata is optional; successful conversion remains usable.
 
 
-def dumps_stdout_json(payload, stream=None):
+def dumps_stdout_json(payload, stream=None, *, separators=None):
     """Serialize single-line JSON: readable UTF-8 on UTF-8 stdout, ASCII-safe otherwise."""
     target = sys.stdout if stream is None else stream
     encoding = getattr(target, 'encoding', None)
@@ -473,10 +474,10 @@ def dumps_stdout_json(payload, stream=None):
         except LookupError:
             use_utf8 = False
     if use_utf8:
-        text = json.dumps(payload, ensure_ascii=False)
+        text = json.dumps(payload, ensure_ascii=False, separators=separators)
         try:
             text.encode('utf-8')
             return text
         except UnicodeEncodeError:
             pass
-    return json.dumps(payload, ensure_ascii=True)
+    return json.dumps(payload, ensure_ascii=True, separators=separators)
